@@ -87,6 +87,7 @@ import Artifact.Layer.Text;
 import Layer.Blend;
 import Artifact.Service.Playback;
 import Artifact.Widgets.CompositionRenderController;
+import UI.View.Orientation.Navigator;
 import Artifact.Widgets.CompositionHostFrameSnapshot;
 import Artifact.Service.Project;
 import Artifact.Project.Manager;
@@ -396,7 +397,9 @@ void exerciseCompositionLight(Artifact::LightType type,
                               bool verifyDeferredShadowOverlap = false,
                               bool verifyDedicatedFrameThread = false,
                               bool verifyWorkerCompositionPresent = false,
-                              bool verifyRamPreviewFallback = false)
+                              bool verifyRamPreviewFallback = false,
+                              bool verifyLocalFog = false,
+                              bool verifyLocalFogBothProjections = false)
 {
     auto& app = application();
     struct RamPreviewStateRestore {
@@ -460,6 +463,20 @@ void exerciseCompositionLight(Artifact::LightType type,
         << "The configured GPU backend could not initialize the production composition viewport";
     ASSERT_NE(controller.renderer(), nullptr)
         << "The initialized composition viewport did not expose its production renderer";
+    if (verifyLocalFog && !controller.renderer()->hasSwapChain()) {
+        controller.destroy();
+        GTEST_SKIP() << "The production preview requires a native swapchain";
+    }
+    if (verifyLocalFog) {
+        // Start in perspective. The optional orthographic check below reuses
+        // this controller and GPU device because Diligent's Vulkan loader is
+        // process-global and does not support a second device instance here.
+        controller.setViewportOrientation(
+            ArtifactCore::ViewOrientationHotspot::FrontTop);
+        controller.setShowOriginOverlay(false);
+        controller.setShowAnchorCenterOverlay(false);
+        controller.setShowGizmoOverlay(false);
+    }
 
     Artifact::ArtifactCompositionInitParams params(
         ArtifactCore::UniString(QStringLiteral("LightIntegration")),
@@ -477,11 +494,15 @@ void exerciseCompositionLight(Artifact::LightType type,
     // Keep the generated low-poly sphere near the production viewport's
     // default model framing while exposing multiple surface normals to light.
     model->transform3D().setCurrentScale(60.0f, 60.0f);
+    if (verifyLocalFog) {
+        model->transform3D().setCurrentPosition(
+            kViewportSize.width() * 0.5f, kViewportSize.height() * 0.5f);
+    }
     ASSERT_TRUE(model->setLayerPropertyValue(
         QStringLiteral("material.base.color"), QColor(255, 255, 255)));
     auto captureCamera = ArtifactCore::makeShared<Artifact::ArtifactCameraLayer>();
     ASSERT_TRUE(captureCamera);
-    if (verifyRayTracingRegistration) {
+    if (verifyRayTracingRegistration || verifyLocalFog) {
         const QVector3D modelCenter = model->getGlobalTransform4x4().map(
             QVector3D(0.0f, 0.0f, 0.0f));
         captureCamera->setLayerName(QStringLiteral("FBX RT capture camera"));
@@ -499,6 +520,10 @@ void exerciseCompositionLight(Artifact::LightType type,
     auto light = ArtifactCore::makeShared<Artifact::ArtifactLightLayer>();
     light->setLightType(type);
     light->setColor(ArtifactCore::FloatColor(1.0f, 0.04f, 0.02f, 1.0f));
+    if (verifyLocalFog) {
+        light->transform3D().setCurrentPosition(
+            kViewportSize.width() * 0.5f, kViewportSize.height() * 0.5f);
+    }
     light->setIntensity(ArtifactCore::Units::Percent{
         type == Artifact::LightType::Ambient
             ? 100.0f : (verifyTwoPointLights ? 250.0f : 1000.0f)});
@@ -1085,6 +1110,10 @@ void exerciseCompositionLight(Artifact::LightType type,
             ? controller.currentFrameSerial() : quint64{0};
     };
     const auto readPresentedFrame = [&] {
+        if (verifyLocalFog) {
+            ++directRendererReadbackCount;
+            return controller.readbackPresentedFrameImage();
+        }
         if (verifyDedicatedFrameThread || verifyWorkerCompositionPresent ||
             verifyRamPreviewFallback) {
             // Compare the same GPU render target on both backends. Presented
@@ -1111,7 +1140,7 @@ void exerciseCompositionLight(Artifact::LightType type,
         }
         return image;
     };
-    const quint64 firstRenderedFrame = waitForFrame(0);
+    const quint64 firstRenderedFrame = verifyLocalFog ? renderDirtyFrame(0) : waitForFrame(0);
     if (firstRenderedFrame == 0) {
         controller.stop();
         controller.destroy();
@@ -1200,6 +1229,92 @@ void exerciseCompositionLight(Artifact::LightType type,
 
     }
     const QImage baselineImage = readPresentedFrame();
+    if (verifyLocalFog) {
+        auto fog = composition->localFog();
+        const auto center = model->getGlobalTransform4x4().map(QVector3D{});
+        fog.enabled = true;
+        fog.minimum = center - QVector3D(240.f, 240.f, 240.f);
+        fog.maximum = center + QVector3D(240.f, 240.f, 240.f);
+        fog.tint = QVector3D(0.12f, 0.65f, 0.95f);
+        fog.density = 0.015f;
+        composition->setLocalFog(fog);
+        const auto serial = controller.currentFrameSerial();
+        const auto fogSerial = renderDirtyFrame(serial);
+        const QImage fogImage = readPresentedFrame();
+
+        quint64 orthographicBaselineSerial = 0;
+        quint64 orthographicFogSerial = 0;
+        QImage orthographicBaselineImage;
+        QImage orthographicFogImage;
+        if (verifyLocalFogBothProjections) {
+            fog.enabled = false;
+            composition->setLocalFog(fog);
+            controller.setViewportOrientation(
+                ArtifactCore::ViewOrientationHotspot::Front);
+            const auto orthographicOffFrame = controller.currentFrameSerial();
+            orthographicBaselineSerial = renderDirtyFrame(orthographicOffFrame);
+            orthographicBaselineImage = readPresentedFrame();
+
+            fog.enabled = true;
+            composition->setLocalFog(fog);
+            const auto orthographicFogBefore = controller.currentFrameSerial();
+            orthographicFogSerial = renderDirtyFrame(orthographicFogBefore);
+            orthographicFogImage = readPresentedFrame();
+        }
+
+        controller.stop();
+        controller.destroy();
+        ASSERT_GT(fogSerial, serial);
+        ASSERT_FALSE(baselineImage.isNull());
+        ASSERT_FALSE(fogImage.isNull());
+        const auto validateFogImages = [](const QImage& off,
+                                          const QImage& on,
+                                          const QString& projection) {
+            if (off.isNull() || on.isNull()) {
+                ADD_FAILURE() << projection.toStdString()
+                              << " fog capture is empty";
+                return;
+            }
+            EXPECT_NE(off, on) << projection.toStdString()
+                               << " local fog did not change the frame";
+            const QColor offCenter = off.pixelColor(
+                kViewportSize.width() / 2, kViewportSize.height() / 2);
+            const QColor onCenter = on.pixelColor(
+                kViewportSize.width() / 2, kViewportSize.height() / 2);
+            EXPECT_GT(onCenter.blue(), onCenter.red())
+                << projection.toStdString()
+                << " blue local-fog tint must move the center model pixel toward blue; RGB="
+                << onCenter.red() << ", " << onCenter.green() << ", "
+                << onCenter.blue();
+            EXPECT_EQ(onCenter.alpha(), offCenter.alpha())
+                << projection.toStdString()
+                << " applying local fog must preserve the model pixel alpha";
+        };
+        validateFogImages(baselineImage, fogImage, QStringLiteral("perspective"));
+        if (verifyLocalFogBothProjections) {
+            ASSERT_GT(orthographicBaselineSerial, fogSerial);
+            ASSERT_GT(orthographicFogSerial, orthographicBaselineSerial);
+            ASSERT_FALSE(orthographicBaselineImage.isNull());
+            ASSERT_FALSE(orthographicFogImage.isNull());
+            validateFogImages(orthographicBaselineImage, orthographicFogImage,
+                              QStringLiteral("orthographic"));
+        }
+        const auto directory = qEnvironmentVariable("ARTIFACT_MODEL3D_LIGHT_CAPTURE_DIR");
+        if (!directory.isEmpty()) {
+            ASSERT_TRUE(QDir().mkpath(directory));
+            EXPECT_TRUE(baselineImage.save(QDir(directory).filePath(
+                QStringLiteral("composition_local_fog_off.png"))));
+            EXPECT_TRUE(fogImage.save(QDir(directory).filePath(
+                QStringLiteral("composition_local_fog_on.png"))));
+            if (verifyLocalFogBothProjections) {
+                EXPECT_TRUE(orthographicBaselineImage.save(QDir(directory).filePath(
+                    QStringLiteral("composition_orthographic_local_fog_off.png"))));
+                EXPECT_TRUE(orthographicFogImage.save(QDir(directory).filePath(
+                    QStringLiteral("composition_orthographic_local_fog_on.png"))));
+            }
+        }
+        return;
+    }
     QImage ramPreviewFallbackImage;
     if (verifyRamPreviewFallback) {
         auto* playback = ramPreviewStateRestore.playback;
@@ -2048,6 +2163,17 @@ TEST(Model3DLightCompositionIntegrationTest,
     EXPECT_EQ(changedScenePacket.serializedComposition.object()
                   .value(QStringLiteral("currentFrame")).toInteger(),
               12);
+    auto fog = composition->localFog();
+    fog.enabled = true;
+    fog.windSpeed = 2.5f;
+    fog.useSceneLight = true;
+    composition->setLocalFog(fog);
+    const auto fogPacket = cache.capture(host, composition);
+    EXPECT_EQ(cache.sceneSerializationCount(), 3u);
+    auto fogComposition = Artifact::ArtifactAbstractComposition::fromJson(
+        fogPacket.serializedComposition);
+    ASSERT_TRUE(fogComposition);
+    EXPECT_TRUE(fog == fogComposition->localFog());
 }
 
 TEST(Model3DLightCompositionIntegrationTest,
@@ -2201,6 +2327,14 @@ TEST(Model3DLightCompositionIntegrationTest,
      CompositionControllerAppliesSpotLightLayer)
 {
     exerciseCompositionLight(Artifact::LightType::Spot);
+}
+
+TEST(Model3DLightCompositionIntegrationTest,
+     CompositionControllerAppliesLocalFog)
+{
+    exerciseCompositionLight(Artifact::LightType::Spot, false, false, false,
+                             {}, false, false, false, false, false, false,
+                             false, false, true, true);
 }
 
 TEST(Model3DLightCompositionIntegrationTest,
