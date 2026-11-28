@@ -495,6 +495,10 @@ void exerciseCompositionLight(Artifact::LightType type,
     // default model framing while exposing multiple surface normals to light.
     model->transform3D().setCurrentScale(60.0f, 60.0f);
     if (verifyLocalFog) {
+        // setCurrentScale updates X/Y only; keep Z equally deep so the fog
+        // capture has a meaningful variation in world-space ray length.
+        ASSERT_TRUE(model->setLayerPropertyValue(
+            QStringLiteral("transform.scale.z"), 60.0));
         model->transform3D().setCurrentPosition(
             kViewportSize.width() * 0.5f, kViewportSize.height() * 0.5f);
     }
@@ -1243,9 +1247,18 @@ void exerciseCompositionLight(Artifact::LightType type,
         const QImage fogImage = readPresentedFrame();
 
         quint64 orthographicBaselineSerial = 0;
+        quint64 moderateFogSerial = 0;
+        quint64 orthographicModerateFogSerial = 0;
         quint64 orthographicFogSerial = 0;
         QImage orthographicBaselineImage;
+        QImage moderateFogImage;
+        QImage orthographicModerateFogImage;
         QImage orthographicFogImage;
+        fog.density = 0.003f;
+        composition->setLocalFog(fog);
+        const auto moderateFogBefore = controller.currentFrameSerial();
+        moderateFogSerial = renderDirtyFrame(moderateFogBefore);
+        moderateFogImage = readPresentedFrame();
         if (verifyLocalFogBothProjections) {
             fog.enabled = false;
             composition->setLocalFog(fog);
@@ -1256,6 +1269,15 @@ void exerciseCompositionLight(Artifact::LightType type,
             orthographicBaselineImage = readPresentedFrame();
 
             fog.enabled = true;
+            fog.density = 0.003f;
+            composition->setLocalFog(fog);
+            const auto orthographicModerateBefore =
+                controller.currentFrameSerial();
+            orthographicModerateFogSerial =
+                renderDirtyFrame(orthographicModerateBefore);
+            orthographicModerateFogImage = readPresentedFrame();
+
+            fog.density = 0.015f;
             composition->setLocalFog(fog);
             const auto orthographicFogBefore = controller.currentFrameSerial();
             orthographicFogSerial = renderDirtyFrame(orthographicFogBefore);
@@ -1265,39 +1287,106 @@ void exerciseCompositionLight(Artifact::LightType type,
         controller.stop();
         controller.destroy();
         ASSERT_GT(fogSerial, serial);
+        ASSERT_GT(moderateFogSerial, fogSerial);
         ASSERT_FALSE(baselineImage.isNull());
         ASSERT_FALSE(fogImage.isNull());
+        ASSERT_FALSE(moderateFogImage.isNull());
         const auto validateFogImages = [](const QImage& off,
                                           const QImage& on,
-                                          const QString& projection) {
+                                          const QString& projection,
+                                          bool requireStrongBlueTint) {
             if (off.isNull() || on.isNull()) {
                 ADD_FAILURE() << projection.toStdString()
                               << " fog capture is empty";
                 return;
             }
+            int alphaMismatchCount = 0;
+            int transparentPixelMismatchCount = 0;
+            for (int y = 0; y < off.height(); ++y) {
+                for (int x = 0; x < off.width(); ++x) {
+                    const QRgb source = off.pixel(x, y);
+                    const QRgb result = on.pixel(x, y);
+                    if (qAlpha(source) != qAlpha(result)) {
+                        ++alphaMismatchCount;
+                    }
+                    if (qAlpha(source) == 0 && source != result) {
+                        ++transparentPixelMismatchCount;
+                    }
+                }
+            }
+            EXPECT_EQ(alphaMismatchCount, 0)
+                << projection.toStdString()
+                << " local fog must preserve alpha across the full frame";
+            EXPECT_EQ(transparentPixelMismatchCount, 0)
+                << projection.toStdString()
+                << " local fog must leave transparent background pixels unchanged";
             EXPECT_NE(off, on) << projection.toStdString()
                                << " local fog did not change the frame";
             const QColor offCenter = off.pixelColor(
                 kViewportSize.width() / 2, kViewportSize.height() / 2);
             const QColor onCenter = on.pixelColor(
                 kViewportSize.width() / 2, kViewportSize.height() / 2);
-            EXPECT_GT(onCenter.blue(), onCenter.red())
-                << projection.toStdString()
-                << " blue local-fog tint must move the center model pixel toward blue; RGB="
-                << onCenter.red() << ", " << onCenter.green() << ", "
-                << onCenter.blue();
+            if (requireStrongBlueTint) {
+                EXPECT_GT(onCenter.blue(), onCenter.red())
+                    << projection.toStdString()
+                    << " dense blue local-fog tint must move the center model pixel toward blue; RGB="
+                    << onCenter.red() << ", " << onCenter.green() << ", "
+                    << onCenter.blue();
+            }
             EXPECT_EQ(onCenter.alpha(), offCenter.alpha())
                 << projection.toStdString()
                 << " applying local fog must preserve the model pixel alpha";
         };
-        validateFogImages(baselineImage, fogImage, QStringLiteral("perspective"));
+        const auto rgbDeltaOverOpaquePixels = [](const QImage& off,
+                                                 const QImage& on) {
+            const auto channelDelta = [](int left, int right) -> quint64 {
+                return static_cast<quint64>(left > right ? left - right
+                                                        : right - left);
+            };
+            quint64 delta = 0;
+            for (int y = 0; y < off.height(); ++y) {
+                for (int x = 0; x < off.width(); ++x) {
+                    const QRgb source = off.pixel(x, y);
+                    if (qAlpha(source) == 0) {
+                        continue;
+                    }
+                    const QRgb result = on.pixel(x, y);
+                    delta += channelDelta(qRed(source), qRed(result));
+                    delta += channelDelta(qGreen(source), qGreen(result));
+                    delta += channelDelta(qBlue(source), qBlue(result));
+                }
+            }
+            return delta;
+        };
+        validateFogImages(baselineImage, fogImage, QStringLiteral("perspective"),
+                          true);
+        validateFogImages(baselineImage, moderateFogImage,
+                          QStringLiteral("perspective moderate-density"), false);
+        EXPECT_GT(rgbDeltaOverOpaquePixels(baselineImage, fogImage),
+                  rgbDeltaOverOpaquePixels(baselineImage, moderateFogImage))
+            << "dense local fog should move opaque pixels farther from the "
+            << "baseline than moderate density";
         if (verifyLocalFogBothProjections) {
-            ASSERT_GT(orthographicBaselineSerial, fogSerial);
-            ASSERT_GT(orthographicFogSerial, orthographicBaselineSerial);
+            ASSERT_GT(orthographicBaselineSerial, moderateFogSerial);
+            ASSERT_GT(orthographicModerateFogSerial,
+                      orthographicBaselineSerial);
+            ASSERT_GT(orthographicFogSerial, orthographicModerateFogSerial);
             ASSERT_FALSE(orthographicBaselineImage.isNull());
+            ASSERT_FALSE(orthographicModerateFogImage.isNull());
             ASSERT_FALSE(orthographicFogImage.isNull());
             validateFogImages(orthographicBaselineImage, orthographicFogImage,
-                              QStringLiteral("orthographic"));
+                              QStringLiteral("orthographic"), true);
+            validateFogImages(orthographicBaselineImage,
+                              orthographicModerateFogImage,
+                              QStringLiteral("orthographic moderate-density"),
+                              false);
+            EXPECT_GT(
+                rgbDeltaOverOpaquePixels(orthographicBaselineImage,
+                                         orthographicFogImage),
+                rgbDeltaOverOpaquePixels(orthographicBaselineImage,
+                                         orthographicModerateFogImage))
+                << "dense orthographic local fog should move opaque pixels "
+                << "farther from the baseline than moderate density";
         }
         const auto directory = qEnvironmentVariable("ARTIFACT_MODEL3D_LIGHT_CAPTURE_DIR");
         if (!directory.isEmpty()) {
@@ -1306,11 +1395,16 @@ void exerciseCompositionLight(Artifact::LightType type,
                 QStringLiteral("composition_local_fog_off.png"))));
             EXPECT_TRUE(fogImage.save(QDir(directory).filePath(
                 QStringLiteral("composition_local_fog_on.png"))));
+            EXPECT_TRUE(moderateFogImage.save(QDir(directory).filePath(
+                QStringLiteral("composition_local_fog_moderate.png"))));
             if (verifyLocalFogBothProjections) {
                 EXPECT_TRUE(orthographicBaselineImage.save(QDir(directory).filePath(
                     QStringLiteral("composition_orthographic_local_fog_off.png"))));
                 EXPECT_TRUE(orthographicFogImage.save(QDir(directory).filePath(
                     QStringLiteral("composition_orthographic_local_fog_on.png"))));
+                EXPECT_TRUE(orthographicModerateFogImage.save(
+                    QDir(directory).filePath(
+                        QStringLiteral("composition_orthographic_local_fog_moderate.png"))));
             }
         }
         return;
