@@ -1,6 +1,6 @@
 # Fog HDR Lab 評価計画
 
-**最終更新:** 2026-11-28
+**最終更新:** 2026-11-29
 
 ## 最初のキャプチャ
 
@@ -131,9 +131,9 @@ HDR の実レンダラー検証では `initializeHeadless()` が作る既定の�
 
 原因候補をコードで確認した。テストの `setCurrentScale(60, 60)` は X/Y のみを設定し、Z は既定値 1 のままだったため、直径約 3.24 unit の薄い球になっていた。`transform.scale.z` は `getProperty` の animation channel として解決されるが、`setLayerPropertyValue` はこの transform channel を更新しない。fog fixture は既存の3軸 API `setScale(RationalTime(0, 24), 60, 60, 60)` で深さを設定する。fog の箱はモデル中心から Z 方向へ ±240 unit、カメラは中心の +500 unit 側にある。現行式は `T = exp(-density * rayLengthInsideBox)` で、代表長 240 unit の場合、密度 `0.015` は `T ≈ 0.027`、密度 `0.003` は `T ≈ 0.487` となる。これは単純化した代表光路の計算であり、各画素の実際の光路長や画質を示す測定値ではない。
 
-2026-11-29、Z scale 60 の fixture を使い、同じ視点・light・volume で density `0.001` と stress 値 `0.015` を含む perspective / orthographic の OFF・moderate・dense 6枚を再取得した。`CompositionControllerAppliesLocalFog` は Vulkan で合格。density `0.003` の初回画像は青 tint が強すぎたため、moderate を `0.001` に下げた。画像の8-bit alpha は OFF との差が最大1コード値（perspective 407画素、orthographic 796画素）で、透明背景 RGBA は全画素で一致した。テストは全フレーム alpha 差を1以下、透明画素を完全一致とし、モデル中央は alpha 完全一致を確認する。
+2026-11-29、Z scale 60 の fixture を使い、同じ視点・ライト・volume で density `0.001` と stress 値 `0.015` を含む perspective / orthographic の OFF・moderate・dense 6枚を取得した。統合後のソースから作ったバイナリで最初に実行したとき、fog 適用が失敗し、dense と moderate の出力が一致してテストが落ちた。原因は HDR layer target が UAV bind flag なしで作られ、fog compute pass の出力ビューが null だったこと。`hdrLayerRaster` が有効なときだけ `RenderPipeline.Layer` に UAV を追加した後、Vulkan の `CompositionControllerAppliesLocalFog` が合格した。BGRA の channel 契約は維持した。
 
-PNG を目視すると moderate は両投影で低ポリ球の面を識別でき、dense はほぼ均一な tint まで寄る。OFF→moderate / OFF→dense の不透明画素 RGB 平均絶対差（8-bit channel code）は perspective `37.402 / 56.051`、orthographic `28.286 / 39.401`。perspective 中央 RGBA は `(156,123,122,255)` → `(129,152,201,255)` → `(100,206,246,255)`、orthographic は `(216,134,128,255)` → `(138,161,255,255)` → `(104,204,255,255)`。キャプチャは `output/FogHdrLab/preview-dual-projection/composition_local_fog_{off,moderate,on}.png` と `composition_orthographic_local_fog_{off,moderate,on}.png`。現状は合成プレビューの単一低ポリ球での見え方確認であり、自然な密度調整、複雑な実シーン、箱境界の連続性、動き、フレーム安定性、GPU 時間・メモリ、D3D12 は未評価。
+修正後の PNG を目視すると moderate は両投影でモデル面を見分けられ、dense は青寄りの fog が強く形状情報が減る。8-bit PNG 上の不透明画素 RGB 平均絶対差（コード値）は OFF→moderate / OFF→dense で perspective `20.061 / 54.016`、orthographic `13.674 / 36.125`。perspective 中央 RGBA は `(156,123,122,255)` → `(177,152,162,255)` → `(105,206,244,255)`、orthographic は `(216,134,128,255)` → `(241,161,162,255)` → `(129,204,240,255)`。密度間の不透明画素 RGB 平均絶対差は perspective `45.179`、orthographic `32.015`。OFF との差分で alpha 最大差は1コード値、透明背景 RGBA の不一致は0画素。画像は `output/FogHdrLab/preview-dual-projection/composition_local_fog_{off,moderate,on}.png` と `composition_orthographic_local_fog_{off,moderate,on}.png`。これらは8-bit Presented Frame の表示確認で、HDR float の物理値を証明しない。現状は単一低ポリ球での見え方確認であり、自然な密度調整、複雑な実シーン、箱境界の連続性、動き、フレーム安定性、GPU 時間・メモリ、D3D12 は未評価。
 
 ### 製品と同じ形式の深度ビューを使った検証
 
