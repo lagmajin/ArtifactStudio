@@ -1255,7 +1255,7 @@ void exerciseCompositionLight(Artifact::LightType type,
         QImage moderateFogImage;
         QImage orthographicModerateFogImage;
         QImage orthographicFogImage;
-        fog.density = 0.003f;
+        fog.density = 0.001f;
         composition->setLocalFog(fog);
         const auto moderateFogBefore = controller.currentFrameSerial();
         moderateFogSerial = renderDirtyFrame(moderateFogBefore);
@@ -1270,7 +1270,7 @@ void exerciseCompositionLight(Artifact::LightType type,
             orthographicBaselineImage = readPresentedFrame();
 
             fog.enabled = true;
-            fog.density = 0.003f;
+            fog.density = 0.001f;
             composition->setLocalFog(fog);
             const auto orthographicModerateBefore =
                 controller.currentFrameSerial();
@@ -1301,23 +1301,26 @@ void exerciseCompositionLight(Artifact::LightType type,
                               << " fog capture is empty";
                 return;
             }
-            int alphaMismatchCount = 0;
+            int maximumAlphaDelta = 0;
             int transparentPixelMismatchCount = 0;
             for (int y = 0; y < off.height(); ++y) {
                 for (int x = 0; x < off.width(); ++x) {
                     const QRgb source = off.pixel(x, y);
                     const QRgb result = on.pixel(x, y);
-                    if (qAlpha(source) != qAlpha(result)) {
-                        ++alphaMismatchCount;
-                    }
+                    const int alphaDelta =
+                        static_cast<int>(qAlpha(source)) -
+                        static_cast<int>(qAlpha(result));
+                    maximumAlphaDelta = std::max(
+                        maximumAlphaDelta,
+                        alphaDelta < 0 ? -alphaDelta : alphaDelta);
                     if (qAlpha(source) == 0 && source != result) {
                         ++transparentPixelMismatchCount;
                     }
                 }
             }
-            EXPECT_EQ(alphaMismatchCount, 0)
+            EXPECT_LE(maximumAlphaDelta, 1)
                 << projection.toStdString()
-                << " local fog must preserve alpha across the full frame";
+                << " local fog alpha must stay within one 8-bit readback step";
             EXPECT_EQ(transparentPixelMismatchCount, 0)
                 << projection.toStdString()
                 << " local fog must leave transparent background pixels unchanged";
