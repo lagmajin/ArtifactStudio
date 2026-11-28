@@ -13,6 +13,10 @@
 
 - **字幕＋Karaoke:** 字幕の取込／合成／書き出し UI は既に実装済み（`ArtifactCompositionEditor` の "Import SRT/WebVTT as Text Keyframes" / "Export ... as SRT/WebVTT"、Core の `SubtitleCue` と `OtioAdapter`）。不足は **単語単位タイミング**、字幕スタイル、cue 編集 UI、字幕検証ルール、i18n、Render Queue への sidecar 出力。実装軸は (A) 既存 Text レイヤ運用を拡張 / (B) 専用 `LayerType::Caption` 新設 の 2 案で、Phase 0 で分岐を決める。`ArtifactCore` / `ArtifactWidgets` は変更せず import して使うだけ。詳細: `docs/planned/MILESTONE_CAPTION_KARAOKE_LAYER_2026-11-28.md`
 
+### 2026-11-28: Shot Continuity（作品横断のスタイル一貫性チェック）
+
+- **作品横断スタイル一貫性:** 「各コンポは正常なのに作品としてズレている」を検出する。`ArtifactProjectHealthChecker` が既にプロジェクト全体の 7 チェック（循環参照・重複 ID・フレーム範囲・壊れた参照・命名・綴り・欠損アセット）と自動修復 3 種を持つため、**新系統ではなく HealthChecker への `checkStyleConsistency` 追加**として設計。比較対象は解像度・fps・背景色・フォント・文字色、比較単位は ProjectItem の Folder グループ。参照（anchor）規則と適用操作（Undo 可否）は Phase 0 の判断点。詳細: `docs/planned/MILESTONE_SHOT_CONTINUITY_CHECKER_2026-11-28.md`
+
 ### 2026-11-23: 既存基盤の「配線・Undo・翻訳」タスク
 
 - **Timeline work area / 複数レイヤー timing の Undo 接続（実装済み、未ビルド）:** `ArtifactTimelineTrackPainterView.cpp` の "Set Work Area to Selected" は既存 `SetCompositionWorkAreaCommand` を通すように修正。"Move Selected to Playhead" / "Fit Selected to Work Area" は before/after スナップショットを持つ `TimelineLayerRangeCommand` を追加して 1 Undo に束ねた。
