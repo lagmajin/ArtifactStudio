@@ -17,6 +17,12 @@
 
 - **作品横断スタイル一貫性:** 「各コンポは正常なのに作品としてズレている」を検出する。`ArtifactProjectHealthChecker` が既にプロジェクト全体の 7 チェック（循環参照・重複 ID・フレーム範囲・壊れた参照・命名・綴り・欠損アセット）と自動修復 3 種を持つため、**新系統ではなく HealthChecker への `checkStyleConsistency` 追加**として設計。比較対象は解像度・fps・背景色・フォント・文字色、比較単位は ProjectItem の Folder グループ。参照（anchor）規則と適用操作（Undo 可否）は Phase 0 の判断点。詳細: `docs/planned/MILESTONE_SHOT_CONTINUITY_CHECKER_2026-11-28.md`
 
+### 2026-11-29: 残り 3 案（設計のみ）
+
+- **Motion Doctor（動きの静的診断）:** 構造 QC（`AppValidationRules` の 3 ルール＝MissingFile / Performance / MatteReference）が既にあるのに対し、**動きの破綻（キーの重複・端数キー・速度不連続・ease 矛盾）を検出するルールは 0 件**。既存 `IValidationRule` / `ValidationRuleRegistry` / Problem View 経路に「モーション系ルール」を追加する方式で、描画・合成経路には触れない。判定の速度定義・閾値・Suppress 機構が Phase 0 の判断点。詳細: `docs/planned/MILESTONE_MOTION_DOCTOR_2026-11-29.md`
+- **Semantic Diff（構造・値の差分）:** `ArtifactSnapshotCompareWidget` は**ピクセル比較専用**で、意味単位の差分計算は 0 件（`diffLayers` / `propertyDiff` / `compareCompositions` 相当なし）。2 コンポのレイヤー集合・プロパティ値・キーフレーム列・Effect スタックを比較し、差分一覧＋個別適用（1 Undo）を持つ。`ArtifactCompositionGraphWidget` の可視化前例あり。詳細: `docs/planned/MILESTONE_SEMANTIC_DIFF_2026-11-29.md`
+- **Motion Trail Overlay（ビューポート軌跡表示）:** `MotionTrailEffect` はレンダリング効果で別物。オーバーレイ群（`ArtifactCompositionRenderOverlay.ixx`、20 種以上、`ArtifactIRenderer` 経由で QPainter を回避）にも軌跡が無い。`transform.position.*` を `interpolateValue` で評価して位置履歴を線描画する**編集支援のみ**（出力には含めない）。親変換・3D 投影は Phase 4。詳細: `docs/planned/MILESTONE_MOTION_TRAIL_OVERLAY_2026-11-29.md`
+
 ### 2026-11-23: 既存基盤の「配線・Undo・翻訳」タスク
 
 - **Timeline work area / 複数レイヤー timing の Undo 接続（実装済み、未ビルド）:** `ArtifactTimelineTrackPainterView.cpp` の "Set Work Area to Selected" は既存 `SetCompositionWorkAreaCommand` を通すように修正。"Move Selected to Playhead" / "Fit Selected to Work Area" は before/after スナップショットを持つ `TimelineLayerRangeCommand` を追加して 1 Undo に束ねた。
