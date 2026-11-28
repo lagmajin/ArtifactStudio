@@ -129,7 +129,7 @@ HDR の実レンダラー検証では `initializeHeadless()` が作る既定の�
 
 上記の既存 PNG を開いて確認したところ、OFF はほぼ均一な赤みのある八角形、ON はほぼ均一な水色の八角形で、奥行き方向の霧としては読めない。これは画素差が大きいことだけでは視覚品質を示さない例であり、現状画像はフォグの見た目の合格証拠にしない。
 
-原因候補をコードで確認した。テストの `setCurrentScale(60, 60)` は X/Y のみを設定し、Z は既定値 1 のままだったため、直径約 3.24 unit の薄い球になっていた。fog の箱はモデル中心から Z 方向へ ±240 unit、カメラは中心の +500 unit 側にある。現行式は `T = exp(-density * rayLengthInsideBox)` で、代表長 240 unit の場合、密度 `0.015` は `T ≈ 0.027`、密度 `0.003` は `T ≈ 0.487` となる。これは単純化した代表光路の計算であり、各画素の実際の光路長や画質を示す測定値ではない。
+原因候補をコードで確認した。テストの `setCurrentScale(60, 60)` は X/Y のみを設定し、Z は既定値 1 のままだったため、直径約 3.24 unit の薄い球になっていた。`transform.scale.z` は `getProperty` の animation channel として解決されるが、`setLayerPropertyValue` はこの transform channel を更新しない。fog fixture は既存の3軸 API `setScale(RationalTime(0, 24), 60, 60, 60)` で深さを設定する。fog の箱はモデル中心から Z 方向へ ±240 unit、カメラは中心の +500 unit 側にある。現行式は `T = exp(-density * rayLengthInsideBox)` で、代表長 240 unit の場合、密度 `0.015` は `T ≈ 0.027`、密度 `0.003` は `T ≈ 0.487` となる。これは単純化した代表光路の計算であり、各画素の実際の光路長や画質を示す測定値ではない。
 
 次の preview capture では fog 用 fixture だけ Z scale を 60 にし、同じ視点・light・volume で密度 `0.003` と既存 stress 値 `0.015` を続けて保存するよう integration test を更新した。出力は perspective と orthographic それぞれの OFF / moderate / dense の6枚。期待する比較は、球の表面形状が判別できること、長い箱内光路ほど tint が強くなること、密度増加で結果が単調に tint へ近づくこと、alpha が維持され透明背景 RGBA が不変なこと。箱外にある不透明面の保存と箱境界の連続性は、この fixture では評価しない。差分と光路長で予測した透過率を測ってから目視判定する。source change は作成済みだが、この更新後の capture はまだ build / test していない。
 

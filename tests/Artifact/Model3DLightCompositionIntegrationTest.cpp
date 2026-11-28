@@ -493,14 +493,15 @@ void exerciseCompositionLight(Artifact::LightType type,
         << "The OBJ fixture did not produce renderable mesh geometry";
     // Keep the generated low-poly sphere near the production viewport's
     // default model framing while exposing multiple surface normals to light.
-    model->transform3D().setCurrentScale(60.0f, 60.0f);
     if (verifyLocalFog) {
-        // setCurrentScale updates X/Y only; keep Z equally deep so the fog
-        // capture has a meaningful variation in world-space ray length.
-        ASSERT_TRUE(model->setLayerPropertyValue(
-            QStringLiteral("transform.scale.z"), 60.0));
+        // The two-axis current-scale setter leaves Z at one; use the
+        // three-axis keyframe API for a genuinely three-dimensional fixture.
+        model->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
+                                     60.0f, 60.0f, 60.0f);
         model->transform3D().setCurrentPosition(
             kViewportSize.width() * 0.5f, kViewportSize.height() * 0.5f);
+    } else {
+        model->transform3D().setCurrentScale(60.0f, 60.0f);
     }
     ASSERT_TRUE(model->setLayerPropertyValue(
         QStringLiteral("material.base.color"), QColor(255, 255, 255)));
