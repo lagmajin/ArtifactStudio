@@ -1,6 +1,25 @@
 # Milestones Backlog
 
-**最終更新:** 2026-11-20
+**最終更新:** 2026-11-28
+
+### 2026-11-28: 2.5D モーショングラフィックス基盤（設計のみ）
+
+- **Collapse Transformations / Continuously Rasterize:** プリコンポを平面カードではなく親カメラ・共有 depth で評価する。既存の `draw3DTexturedCard` / `renderPrecomp2DGpuOutput` の制約を整理し、フォールバック契約を先に固定する。詳細: `docs/planned/MILESTONE_COLLAPSE_TRANSFORMATIONS_2026-11-28.md`
+- **Camera Focus Rig:** フォーカス対象レイヤー、view-space depth による自動ピント、レンズプリセット、ラックフォーカス。既存 DOF パスと親 pick-whip 状態機械を再利用する。詳細: `docs/planned/MILESTONE_CAMERA_FOCUS_RIG_2026-11-28.md`
+- **2.5D Scene Builder:** Layered Art / Flat+Depth からカードスタックを自動生成。Phase A は既存機能のみ、Phase B は `DepthMeshGenerator` と UV 付きメッシュ。画像評価計画を事前登録。詳細: `docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md`
+- **Depth-Linked Effects:** Scene depth を Composition ポストの共通入力にし、Depth Fog / Matte / Tint を追加。既存 fog の `fogModel` 依存を外す。詳細: `docs/planned/MILESTONE_DEPTH_LINKED_EFFECTS_2026-11-28.md`
+
+### 2026-11-28: Caption / Karaoke Layer（設計のみ）
+
+- **字幕＋Karaoke:** 字幕の取込／合成／書き出し UI は既に実装済み（`ArtifactCompositionEditor` の "Import SRT/WebVTT as Text Keyframes" / "Export ... as SRT/WebVTT"、Core の `SubtitleCue` と `OtioAdapter`）。不足は **単語単位タイミング**、字幕スタイル、cue 編集 UI、字幕検証ルール、i18n、Render Queue への sidecar 出力。実装軸は (A) 既存 Text レイヤ運用を拡張 / (B) 専用 `LayerType::Caption` 新設 の 2 案で、Phase 0 で分岐を決める。`ArtifactCore` / `ArtifactWidgets` は変更せず import して使うだけ。詳細: `docs/planned/MILESTONE_CAPTION_KARAOKE_LAYER_2026-11-28.md`
+
+### 2026-11-23: 既存基盤の「配線・Undo・翻訳」タスク
+
+- **Timeline work area / 複数レイヤー timing の Undo 接続（実装済み、未ビルド）:** `ArtifactTimelineTrackPainterView.cpp` の "Set Work Area to Selected" は既存 `SetCompositionWorkAreaCommand` を通すように修正。"Move Selected to Playhead" / "Fit Selected to Work Area" は before/after スナップショットを持つ `TimelineLayerRangeCommand` を追加して 1 Undo に束ねた。
+- **翻訳 parity ツール（実装済み）:** `tools/i18n/check_locale_keysets.py` が `en − locale` の欠落キーを列挙（セクション別件数 + 先頭 20 件 + 全一覧を一時ディレクトリへ出力）。実測: `zh` / `zh-TW` は各 1521 キー欠落（timeline 255 / layer_panel 169 / property 66 を含む）。
+- **未実装（母語レビュー必要）:** 欠落キーの実際の中国語訳。ツールで一覧化はできるが、255 × 2 の翻訳は人手レビューが必要で今回は追加していない。
+- **設計判断待ち:** `ArtifactTimelineScrubBar::setIsPlaying` の呼び出しが 0 件で「再生中シークロック」が効かない。MILESTONE_PLAYHEAD と audio playback ドキュメントで挙動が矛盾するため、配線せず現状をコメント化。
+- 2026-11-23: ユーザー許可でビルド実行。`ArtifactVirtualTransitionStackContractTest` ターゲットのリンク成功。変更した VP/Timeline/ColorSciencePanel/ParticleLayer の各 `.obj` はソースより新しい（コンパイル済み）。既存テスト（transition 用）は今回の変更と無関係のため、新規の受入テストは未追加。i18n ツールは動作確認済み（一覧を一時ディレクトリへ出力、生成物は Git 追跡外）。欠落数は作業ツリーの並行翻訳変更により 1521 → 1536 に変化。
 
 ### Motion Handoff / Match Cut（モーション受け渡し）
 - **M-MOTION-HANDOFF-1** カット地点をまたぐ終端速度の受け渡し（Not Started / メモのみ）
