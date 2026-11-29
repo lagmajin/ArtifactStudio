@@ -225,91 +225,6 @@ def validate(root: Path) -> list[str]:
         return [f"cannot read manifest: {error}"]
     if manifest.get("manifestVersion") != 1 or manifest.get("evaluation") != "shader-graph-rd":
         errors.append("manifest identity/version is invalid")
-    evidence_schema = manifest.get("captureEvidenceRecordSchema", {})
-    if not isinstance(evidence_schema, dict):
-        evidence_schema = {}
-    performance_schema = evidence_schema.get("performanceMeasurementRecordSchema", {})
-    if not isinstance(performance_schema, dict):
-        performance_schema = {}
-    performance_analyzer_path = root / performance_schema.get("analyzer", "")
-    if not performance_analyzer_path.is_file():
-        errors.append("performance evidence analyzer is missing")
-    else:
-        spec = importlib.util.spec_from_file_location(
-            "shader_graph_performance_analyzer_schema", performance_analyzer_path)
-        if spec is None or spec.loader is None:
-            errors.append("cannot load performance evidence analyzer schema")
-        else:
-            performance_analyzer = importlib.util.module_from_spec(spec)
-            sys.modules[spec.name] = performance_analyzer
-            try:
-                spec.loader.exec_module(performance_analyzer)
-                declared_sample_fields = set(
-                    performance_schema.get("sampleRecordFields", []))
-                analyzer_sample_fields = (
-                    performance_analyzer.REQUIRED_SAMPLE_FIELDS |
-                    performance_analyzer.OPTIONAL_SAMPLE_FIELDS)
-                if (performance_schema.get("version") !=
-                        performance_analyzer.SCHEMA_VERSION or
-                        performance_schema.get("conditionalRequiredFields") != {
-                            performance_analyzer.COLD_COMPILE_PHASE: sorted(
-                                performance_analyzer.COLD_COMPILE_REQUIRED_FIELDS),
-                        } or
-                        set(evidence_schema.get("requiredFields", [])) !=
-                        performance_analyzer.EVIDENCE_ENVELOPE_REQUIRED_FIELDS or
-                        set(performance_schema.get("rawInputFields", [])) !=
-                        performance_analyzer.REQUIRED_RECORD_FIELDS or
-                        set(performance_schema.get("contextFields", [])) !=
-                        performance_analyzer.REQUIRED_CONTEXT_FIELDS or
-                        set(performance_schema.get("requiredFields", [])) !=
-                        performance_analyzer.OUTPUT_REQUIRED_FIELDS or
-                        set(performance_schema.get("requiredSampleFields", [])) !=
-                        performance_analyzer.REQUIRED_SAMPLE_FIELDS or
-                        declared_sample_fields != analyzer_sample_fields or
-                        set(performance_schema.get("captureEvidenceFields", [])) !=
-                        performance_analyzer.CAPTURE_EVIDENCE_FIELDS or
-                        performance_schema.get("captureContextFieldsMustMatch") !=
-                        performance_analyzer.CAPTURE_CONTEXT_FIELDS or
-                        performance_schema.get("captureContextNormalization") != {
-                            "deviceType": "integer rendered as base-10 string",
-                            "unavailableValues":
-                                performance_analyzer.CAPTURE_CONTEXT_UNAVAILABLE_VALUES,
-                        } or
-                        set(performance_schema.get("summaryFields", [])) !=
-                        performance_analyzer.SUMMARY_FIELDS or
-                        set(performance_schema.get("runSummaryFields", [])) !=
-                        performance_analyzer.RUN_SUMMARY_FIELDS or
-                        set(performance_schema.get("pairSummaryFields", [])) !=
-                        performance_analyzer.PAIR_SUMMARY_FIELDS or
-                        set(performance_schema.get("phaseValues", [])) !=
-                        performance_analyzer.VALID_PHASES or
-                        set(performance_schema.get("measurementKindValues", [])) !=
-                        performance_analyzer.MEASUREMENT_KINDS or
-                        performance_schema.get("percentileMinimumSampleCounts") !=
-                        performance_analyzer.PERCENTILE_MIN_SAMPLE_COUNTS or
-                        performance_schema.get("steadyStateRequirements") != {
-                            "minimumPairedRuns": performance_analyzer.MIN_PAIRED_RUNS,
-                            "measuredFramesPerRun": performance_analyzer.STEADY_STATE_SAMPLES_PER_RUN,
-                            "frameIndices": "contiguous",
-                        } or
-                        performance_schema.get("coldCompileRequirements") != {
-                            "minimumIndependentRuns":
-                                performance_analyzer.COLD_COMPILE_MIN_INDEPENDENT_RUNS,
-                            "samplesPerRun":
-                                performance_analyzer.COLD_COMPILE_SAMPLES_PER_RUN,
-                            "runIdentity":
-                                "unique process/run identity per independently reset run",
-                            "cacheStateField": "cacheState",
-                        } or
-                        set(performance_schema.get("pairedComparison", {}).get(
-                            "resultFields", [])) !=
-                        performance_analyzer.COMPARISON_RESULT_FIELDS or
-                        performance_schema.get("optionalObjects", {}).get(
-                            "captureEvidence") != "captureEvidenceFields"):
-                    errors.append(
-                        "performance record manifest schema differs from analyzer contract")
-            except (AttributeError, ImportError, OSError, SyntaxError) as error:
-                errors.append(f"cannot inspect performance evidence analyzer schema: {error}")
     candidate_generator = (root / manifest.get("coreTypedOperationSchemaProposal", {})
                           .get("dynamicGraphPrototype", {})
                           .get("legacyCoreProjection", {}).get("generator", ""))
@@ -491,9 +406,8 @@ def validate(root: Path) -> list[str]:
         for fragment in source_contract.get("fragments", []):
             if fragment not in source_text:
                 errors.append(f"application outcome source evidence drift in {source_contract['path']}: {fragment}")
-    if apply_contract.get("runtimeStatus") != (
-            "partial-runtime-evidence; supported numeric conversion document loads and targeted Vulkan captures passed; compile-failure/effective-material recovery contract remains unverified"):
-        errors.append("application outcome runtime state must record the authorized pre-lowering rejection and retain later stages as unverified")
+    if apply_contract.get("runtimeStatus") != "not-run-no-build-or-test-authorized":
+        errors.append("application outcome runtime state must remain unverified until authorized execution")
 
     diagnostic = manifest.get("documentDiagnosticContract", {})
     promotion = diagnostic.get("promotionContract", {})
@@ -663,21 +577,20 @@ def validate(root: Path) -> list[str]:
         "status": "source-audited-legacy-behavior-not-core-validation-policy",
         "unknownParameterKeys": "legacy loader ignores keys not consumed by matReadParams; proposed adapter must preserve opaque extensions or report loss before Core promotion",
         "nonFiniteScalarValues": "matFiniteDouble falls back to the constructor value before float conversion",
-        "enumValues": "Math, MixRGB, ColorRamp, ImageTexture, and MapRange integer values are validated and rejected when outside each enum's valid range",
-        "colorRampStops": "explicit empty stop arrays and arrays over 64 entries are rejected; populated arrays validate binary32 numeric range, clamp stop position to [0,1] at lowering, and replace non-finite channels with per-channel defaults",
-        "linkResolution": "JSON load validates direction, graph-owned pins, lowering-supported type conversion, and single-writer input cardinality before atomically replacing the graph; direct NodeGraph::link applies the same ownership/type/cardinality invariants",
-        "materialOutputSelection": "compilation rejects multiple MaterialOutput nodes because explicit output selection is not represented",
-        "graphTraversalDepth": "compile traversal rejects output-reachable graphs deeper than 1024 node levels",
-        "runtimeStatus": "source-audited-and-39-case-contract-suite-passed-on-2026-11-25",
+        "enumValues": "Math, MixRGB, ColorRamp, ImageTexture, and MapRange integer values are clamped to each enum's valid range",
+        "colorRampStops": "empty stop arrays leave constructor defaults; populated arrays clamp stop position to [0,1] at lowering, replace non-finite channels with per-channel defaults, and loader truncates after 64 entries",
+        "linkResolution": "legacy lowering resolves the first matching link encountered for an input; input cardinality and incompatible links are not validated atomically",
+        "materialOutputSelection": "the first stored MaterialOutput node is selected; extra outputs are ignored by legacy lowering",
+        "runtimeStatus": "source-inspection-only-no-loader-contract-test-executed",
     }
     if compatibility_policy != compatibility_expected:
         errors.append("legacy parameter/link/output compatibility policy differs from the source-audited contract")
     compatibility_fragments = (
-        'matReadEnumParam(p, "op", op, 0, 16, op, error)',
-        'matReadEnumParam(p, "blend", blend, 0, 7, blend, error)',
-        'if (stops.size() > 64)',
+        'std::clamp(p.value(QStringLiteral("op")).toInt(0), 0, 16)',
+        'std::clamp(p.value(QStringLiteral("blend")).toInt(0), 0, 7)',
+        'if (v->stops.size() >= 64)',
         'if (l->toPin == inPin.get())',
-        'multiple Material Output nodes require explicit selection',
+        'MaterialOutputNode* root = outputs.front();',
     )
     compatibility_source = (root / "ArtifactCore/src/ShaderNode/ArtifactShaderNode.cpp").read_text(encoding="utf-8")
     if any(fragment not in compatibility_source for fragment in compatibility_fragments):
@@ -996,8 +909,7 @@ def validate(root: Path) -> list[str]:
             apply_failure_case.get("rendererBehavior", {}).get("storesJson") is not True):
         errors.append("paired JSON-import/direct-API compatibility observations are incomplete or contradictory")
     expected_observation_sources = (
-        'bool matCanConvert(PinType from, PinType to)',
-        '!matCanConvert(fromPin->type, toPin->type)',
+        'if (!fromPin || !toPin || fromPin->type != toPin->type)',
         'if (l->toPin == inPin.get())',
         'MaterialOutputNode* root = outputs.front();',
         'float4({0},{0},{0},1.0f)',
@@ -4486,7 +4398,7 @@ def validate(root: Path) -> list[str]:
             "graphParametersExposeShareAndEditTypedNodeValues": dynamic_contract.get("graphParameterLayoutContract") == {"valueTypes": ["Float32", "Vector3F32", "Vector4F32"], "vector3Cbuffer": "float3 at an explicit 16-byte register start; reserve all 16 bytes in host layout", "vector3ResidentAbi": "three consecutive scalar float lanes lowered as float3; capacity remains sixteen lanes", "status": "source-candidate-no-compiler-reflection-or-runtime-upload"} and shared_graph_parameter["schemaVersion"] == 2 and shared_graph_parameter["graphParameters"] == [{"parameterId": "shared_gain", "label": "Shared Gain", "valueType": "Float32", "value": 0.25, "bindings": [{"nodeId": "source_left", "parameterId": "value"}, {"nodeId": "source_right", "parameterId": "value"}]}] and graph_parameter_baseline_compile["semanticHashSha256"] != shared_graph_parameter_compile["semanticHashSha256"] and graph_parameter_uniforms_stable and edited_graph_parameter_compile["semanticHashSha256"] != shared_graph_parameter_compile["semanticHashSha256"] and bound_node_parameter_edit_diagnostic == {"code": "node.parameter.exposed", "severity": "error", "path": "/graphParameters/0/bindings/value"} and duplicate_graph_parameter_binding_diagnostic == {"code": "graph.parameter.binding.duplicate", "severity": "error", "path": "/graphParameters/0/bindings"} and invalid_graph_parameter_value_diagnostic == {"code": "graph.parameter.value.invalid", "severity": "error", "path": "/graphParameters/0/value"} and incompatible_graph_parameter_type_diagnostic == {"code": "graph.parameter.type.incompatible", "severity": "error", "path": "/graphParameters/shared_gain/valueType"} and duplicate_graph_parameter_compile_diagnostic == {"code": "graph.parameter.binding.duplicate", "severity": "error", "path": "/graphParameters/0/bindings/2"} and graph_parameter_undo == shared_graph_parameter and graph_parameter_redo == edited_graph_parameter and not deleted_graph_parameter_node["graphParameters"] and round_trip_graph_parameter == shared_graph_parameter and graph_parameter_session_document["graphParameters"][0]["value"] == 0.625 and graph_parameter_exposure_session_document["schemaVersion"] == 2 and graph_parameter_exposure_session_undo == graph_parameter_source and graph_parameter_exposure_session_redo == graph_parameter_exposure_session_document and dynamic_module.validate_document_for_editing(shared_graph_parameter, dynamic_registry)["status"] == "valid" and vector4_edited_graph_parameter["graphParameters"][0]["value"] == [0.10000000149011612, 0.20000000298023224, 0.30000001192092896, 0.4000000059604645] and vector4_graph_parameter_compile["outputType"] == "Vector4" and vector4_graph_parameter_compile["semanticHashSha256"] != vector4_graph_parameter_base_compile["semanticHashSha256"] and vector4_graph_parameter_compile["shaderStructureHashSha256"] == vector4_graph_parameter_base_compile["shaderStructureHashSha256"] and "float4 P_surface_tint : packoffset(c0.x);" in vector4_graph_parameter_compile["hlslBody"] and "n_color_source_value = P_surface_tint;" in vector4_graph_parameter_compile["hlslBody"] and "0.400000006f" not in vector4_graph_parameter_compile["hlslBody"] and vector3_edited_graph_parameter["graphParameters"][0]["value"] == [0.10000000149011612, 0.20000000298023224, 0.30000001192092896] and vector3_graph_parameter_compile["outputType"] == "Vector3" and vector3_graph_parameter_compile["semanticHashSha256"] != vector3_graph_parameter_base_compile["semanticHashSha256"] and vector3_graph_parameter_compile["shaderStructureHashSha256"] == vector3_graph_parameter_base_compile["shaderStructureHashSha256"] and "float3 P_surface_normal : packoffset(c0.x);" in vector3_graph_parameter_compile["hlslBody"] and "n_vector_source_value = P_surface_normal;" in vector3_graph_parameter_compile["hlslBody"] and vector3_graph_parameter_compile["parameterBlock"]["byteSize"] == 16 and vector3_graph_parameter_compile["parameterBindings"][0]["byteSize"] == 16 and vector3_resident_parameter_candidate["parameterBindings"][0]["slotCount"] == 3 and vector3_resident_parameter_candidate["parameterBindings"][0]["hlslExpression"] == "float3(g_P0, g_P1, g_P2)" and vector3_resident_parameter_values["lanes"][:4] == [0.10000000149011612, 0.20000000298023224, 0.30000001192092896, 0.0] and dynamic_vector3_graph_parameter_candidate == dynamic_module.compile_document_from_data(dynamic_vector3_graph_parameter_document, dynamic_registry) and dynamic_vector3_graph_parameter_document["graphParameters"] == [{"parameterId": "surface_normal", "label": "Surface Normal", "valueType": "Vector3F32", "value": [0.25, -0.5, 0.75], "bindings": [{"nodeId": "vector_source", "parameterId": "value"}]}] and dynamic_vector3_graph_parameter_candidate["outputType"] == "Vector3" and dynamic_vector3_graph_parameter_candidate["parameterBlock"]["byteSize"] == 16 and dynamic_vector3_graph_parameter_candidate["parameterBindings"][0]["byteSize"] == 16 and "float3 P_surface_normal : packoffset(c0.x);" in dynamic_vector3_graph_parameter_candidate["hlslBody"] and "n_vector_source_value = P_surface_normal;" in dynamic_vector3_graph_parameter_candidate["hlslBody"] and hashlib.sha256(dynamic_vector3_graph_parameter_document_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3GraphParameterDocumentSha256") and hashlib.sha256(dynamic_vector3_graph_parameter_candidate_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3GraphParameterCandidateSha256") and vector3_resident_parameter_candidate["parameterBindings"][0]["slotCount"] == 3 and vector3_resident_parameter_candidate["parameterBindings"][0]["hlslExpression"] == "float3(g_P0, g_P1, g_P2)" and vector3_resident_parameter_values["lanes"][:4] == [0.10000000149011612, 0.20000000298023224, 0.30000001192092896, 0.0] and unreachable_parameter_hash_unchanged,
             "parameterEditsRejectAtomically": atomic_parameter_diagnostic == {"code": "node.parameter.unknown", "severity": "error", "path": "/nodes/0/parameters/unknown"} and invalid_parameter_diagnostic == {"code": "parameter.float32.invalid", "severity": "error", "path": "/nodes/0/parameters/value"} and created_constant_document["nodes"][0]["parameters"] == {"value": 0.0},
             "vector3ConstantUsesTypedFloat3Path": dynamic_vector3_constant_candidate == vector3_constant_compile and dynamic_vector3_constant_document["nodes"][0]["parameters"]["value"] == [0.25, -0.5, 0.75] and vector3_constant_compile["outputType"] == "Vector3" and "float3 n_vector_source_value = float3(0.25f, -0.5f, 0.75f);" in vector3_constant_compile["hlslBody"] and "float3 n_vector_sum_result = (n_vector_source_value + float3(0.0f, 0.0f, 0.0f));" in vector3_constant_compile["hlslBody"] and vector3_constant_compile["typedIR"]["operations"][1]["inputs"][1]["defaultValue"] == [0.0, 0.0, 0.0] and invalid_vector3_parameter_diagnostic == {"code": "parameter.vector3.invalid", "severity": "error", "path": "/nodes/0/parameters/value"} and vector3_graph_parameter_exposure_diagnostic is None and hashlib.sha256(dynamic_vector3_constant_document_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3ConstantDocumentSha256") and hashlib.sha256(dynamic_vector3_constant_candidate_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3ConstantCandidateSha256"),
-            "vector3DotProducesTypedFloatAndRejectsMismatchedLinks": dynamic_vector3_dot_candidate == vector3_dot_compile and vector3_dot_compile["outputType"] == "Float" and "float n_dot_value = dot(n_direction_a_value, n_direction_b_value);" in vector3_dot_compile["hlslBody"] and "float n_sum_result = (n_dot_value + n_bias_value);" in vector3_dot_compile["hlslBody"] and "return n_sum_result;" in vector3_dot_compile["hlslBody"] and "float n_dot_value = dot(n_direction_a_value, n_direction_b_value);" in vector3_dot_glsl and sum(a * b for a, b in zip(dynamic_vector3_dot_document["nodes"][0]["parameters"]["value"], dynamic_vector3_dot_document["nodes"][1]["parameters"]["value"])) == 5.0 and vector3_dot_type_mismatch_diagnostic == {"code": "link.type.incompatible", "severity": "error", "path": "/links/1"} and hashlib.sha256(dynamic_vector3_dot_document_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3DotDocumentSha256") and hashlib.sha256(dynamic_vector3_dot_candidate_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3DotCandidateSha256"),
+            "vector3DotProducesTypedFloatAndRejectsMismatchedLinks": dynamic_vector3_dot_candidate == vector3_dot_compile and vector3_dot_compile["outputType"] == "Float" and "float n_dot_value = dot(n_direction_a_value, n_direction_b_value);" in vector3_dot_compile["hlslBody"] and "return n_dot_value;" in vector3_dot_compile["hlslBody"] and "float n_dot_value = dot(n_direction_a_value, n_direction_b_value);" in vector3_dot_glsl and sum(a * b for a, b in zip(dynamic_vector3_dot_document["nodes"][0]["parameters"]["value"], dynamic_vector3_dot_document["nodes"][1]["parameters"]["value"])) == 5.0 and vector3_dot_type_mismatch_diagnostic == {"code": "link.type.incompatible", "severity": "error", "path": "/links/1"} and hashlib.sha256(dynamic_vector3_dot_document_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3DotDocumentSha256") and hashlib.sha256(dynamic_vector3_dot_candidate_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3DotCandidateSha256"),
             "vector3ArithmeticUsesTypedOperationsAndRejectsMismatchedLinks": dynamic_vector3_arithmetic_candidate == vector3_arithmetic_compile and vector3_arithmetic_compile["outputType"] == "Vector3" and "float3 n_sum_result = (n_left_value + n_right_value);" in vector3_arithmetic_compile["hlslBody"] and "float3 n_difference_result = (n_sum_result - n_right_value);" in vector3_arithmetic_compile["hlslBody"] and "float3 n_product_result = (n_difference_result * n_right_value);" in vector3_arithmetic_compile["hlslBody"] and "float n_scale_factor_value = -2.0f;" in vector3_arithmetic_compile["hlslBody"] and "float3 n_rescale_result = (n_product_result * n_scale_factor_value);" in vector3_arithmetic_compile["hlslBody"] and "vec3 n_rescale_result = (n_product_result * n_scale_factor_value);" in vector3_arithmetic_glsl and [item["implementationId"] for item in vector3_arithmetic_compile["typedIR"]["operations"]] == ["vector3.constant", "vector3.constant", "float.constant", "vector3.add", "vector3.subtract", "vector3.multiply", "vector3.scale"] and [(((a + b) - b) * b) * -2.0 for a, b in zip(dynamic_vector3_arithmetic_document["nodes"][0]["parameters"]["value"], dynamic_vector3_arithmetic_document["nodes"][1]["parameters"]["value"])] == [-2.0, -2.0, -6.0] and vector3_type_mismatch_diagnostic == {"code": "link.type.incompatible", "severity": "error", "path": "/links/1"} and vector3_scale_type_mismatch_diagnostic == {"code": "link.type.incompatible", "severity": "error", "path": "/links/7"} and vector3_scale_vector_type_mismatch_diagnostic == {"code": "link.type.incompatible", "severity": "error", "path": "/links/6"} and [vector3_scale_sample_compiles[factor]["outputType"] for factor in (0.5, -2.0, 0.0)] == ["Vector3", "Vector3", "Vector3"] and all(f"float n_scale_factor_value = {dynamic_module._hlsl_float(factor)};" in vector3_scale_sample_compiles[factor]["hlslBody"] and "float3 n_rescale_result = (n_product_result * n_scale_factor_value);" in vector3_scale_sample_compiles[factor]["hlslBody"] and "vec3 n_rescale_result = (n_product_result * n_scale_factor_value);" in vector3_scale_sample_glsl[factor] for factor in (0.5, -2.0, 0.0)) and [factor * value for factor in (0.5, -2.0, 0.0) for value in (1.0, 1.0, 3.0)] == [0.5, 0.5, 1.5, -2.0, -2.0, -6.0, 0.0, 0.0, 0.0] and len({vector3_scale_sample_compiles[factor]["semanticHashSha256"] for factor in (0.5, -2.0, 0.0)}) == 3 and hashlib.sha256(dynamic_vector3_arithmetic_document_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3ArithmeticDocumentSha256") and hashlib.sha256(dynamic_vector3_arithmetic_candidate_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector3ArithmeticCandidateSha256"),
             "vector4ConstantParametersCanonicalizeAndLower": vector4_constant_node["parameters"]["value"] == [0.0, 0.0, 0.0, 1.0] and vector4_default_compile["outputType"] == "Vector4" and "float4 n_color_source_value = float4(0.0f, 0.0f, 0.0f, 1.0f);" in vector4_default_compile["hlslBody"] and vector4_edited_document["nodes"][0]["parameters"]["value"] == [0.25, 0.5, 0.75, 0.4000000059604645] and vector4_edited_compile["semanticHashSha256"] != vector4_default_compile["semanticHashSha256"] and vector4_extract_compile["outputType"] == "Float" and "float n_color_x_value = (n_color_source_value).x;" in vector4_extract_compile["hlslBody"] and invalid_vector4_parameter_diagnostic == {"code": "parameter.vector4.invalid", "severity": "error", "path": "/nodes/0/parameters/value"} and invalid_vector4_component_diagnostic == {"code": "parameter.float32.invalid", "severity": "error", "path": "/nodes/0/parameters/value/2"} and vector4_boundaries_document["nodes"][0]["parameters"]["value"] == [0.0, 1.0, 1.401298464324817e-45, -1.401298464324817e-45] and vector4_boundaries_compile["semanticHashSha256"] == vector4_repeated_edit_compile["semanticHashSha256"] and vector4_constant_undo_document == vector4_constant_document and vector4_constant_redo_document == vector4_boundaries_document and vector4_constant_document["nodes"][0]["parameters"]["value"] == [0.0, 0.0, 0.0, 1.0],
             "vector4ArithmeticLowersComponentwiseWithTypedLinks": vector4_arithmetic_compile["outputType"] == "Vector4" and "float4 n_v4_sum_result = (n_v4_left_value + n_v4_right_value);" in vector4_arithmetic_compile["hlslBody"] and "float4 n_v4_product_result = (n_v4_sum_result * n_v4_right_value);" in vector4_arithmetic_compile["hlslBody"] and vector4_arithmetic_edited_compile["semanticHashSha256"] != vector4_arithmetic_compile["semanticHashSha256"] and vector4_arithmetic_type_diagnostic == {"code": "link.type.incompatible", "severity": "error", "path": "/links/0"} and vector4_cpu_candidate == [0.3499999940395355, 0.16249999403953552, 3.1499998569488525, 1.1624999046325684] and vector4_cpu_candidate[3] > 1.0,
@@ -4577,7 +4489,7 @@ def validate(root: Path) -> list[str]:
             "rampDuplicateStopOracleAndDynamicCandidateAgree": ramp_duplicate_formula_golden.get("exactTieRule") == "last authored stop at the exact tied position after stable ordering; interpolate adjacent distinct-position intervals on either side" and ramp_duplicate_formula_golden.get("cases", [])[0].get("samples", [])[2].get("linearRgbaBinary32") == [0.0, 0.0, 1.0, 0.75] and ramp_duplicate_formula_golden.get("cases", [])[1].get("samples", [])[2].get("linearRgbaBinary32") == [1.0, 0.0, 0.0, 0.25] and dynamic_vector4_ramp_golden.get("exactDuplicatePositionPolicy") == "last-authored-stop-is-the-left-endpoint-at-the-exact-boundary" and dynamic_vector4_ramp_golden.get("cases", [])[2].get("color") == [0.0, 1.0, 0.0, 0.800000011920929] and "deterministic last-authored exact-tie candidate after stable sorting" in ramp_duplicate_execution_baseline and "does not model Core sequential lerp lowering" in ramp_duplicate_execution_baseline and "unspecified std::sort tie ordering" in ramp_duplicate_execution_baseline and "not runtime parity evidence" in ramp_duplicate_execution_baseline,
             "rampBinary32GoldenPinsDuplicateBoundaryAndImagePlan": hashlib.sha256(dynamic_vector4_ramp_golden_path.read_bytes()).hexdigest().upper() == dynamic_contract.get("vector4RampFormulaGoldenSha256") and dynamic_vector4_ramp_golden.get("sourceDocumentSha256") == dynamic_contract.get("vector4RampDocumentSha256") and dynamic_vector4_ramp_golden.get("factors") == [0.0, 0.4999, 0.5, 0.5001, 1.0] and dynamic_vector4_ramp_golden.get("cases", [])[2].get("selection") == {"kind": "segment", "leftAuthoredIndex": 2, "rightAuthoredIndex": 3} and dynamic_vector4_ramp_golden.get("cases", [])[2].get("color") == [0.0, 1.0, 0.0, 0.800000011920929] and (root / dynamic_contract.get("vector4RampFormulaGoldenGenerator", "")).is_file() and dynamic_contract.get("rampImageEvaluationPlan", {}).get("captureRoute") == "vulkan-meshrenderer-rgba32f-capture-source-added-not-run-candidate-injected-via-setMaterialGraphBlock" and dynamic_contract.get("rampImageEvaluationPlan", {}).get("comparison", "").startswith("legacy Core ColorRamp GPU output at all samples as a characterization baseline") and "repeat baseline captures five times" in dynamic_contract.get("rampImageEvaluationPlan", {}).get("acceptance", "") and dynamic_contract.get("rampImageEvaluationPlan", {}).get("captureConditions", {}).get("alpha") == "record raw alpha and composite the same capture over black and white",
             "rampCpuImageOracleArtifactsAreDeterministicAndFinite": dynamic_ramp_image_report.get("kind") == "artifact-shader-graph-ramp-cpu-image-oracle" and dynamic_ramp_image_report.get("status") == "cpu-formula-image-only-no-core-hlsl-runtime-or-backend-capture" and dynamic_ramp_image_report.get("sourceDocumentSha256") == dynamic_contract.get("vector4RampDocumentSha256") and dynamic_ramp_image_report.get("width") == 256 and dynamic_ramp_image_report.get("height") == 256 and dynamic_ramp_image_report.get("swatchFactors") == [0.0, 0.4999, 0.5, 0.5001, 1.0] and dynamic_ramp_image_report.get("swatchCenterSamples", [])[2].get("rgba") == dynamic_vector4_ramp_golden.get("cases", [])[2].get("color") and dynamic_ramp_image_report.get("swatchCenterSamples", [])[2].get("selection") == {"kind": "segment", "leftAuthoredIndex": 2, "rightAuthoredIndex": 3} and hashlib.sha256(dynamic_ramp_image_report_path.read_bytes()).hexdigest().upper() == dynamic_ramp_image_plan.get("generatedOracle", {}).get("reportSha256") and all((root / artifact.get("rawPath", "")).is_file() and (root / artifact.get("rawPath", "")).stat().st_size == 256 * 256 * 16 and hashlib.sha256((root / artifact.get("rawPath", "")).read_bytes()).hexdigest().upper() == artifact.get("rawSha256") and all(channel.get("nonFiniteCount") == 0 for channel in artifact.get("statistics", {}).values()) and all((root / image.get("path", "")).is_file() and hashlib.sha256((root / image.get("path", "")).read_bytes()).hexdigest().upper() == image.get("sha256") for image in artifact.get("displayPngs", {}).values()) for artifact in dynamic_ramp_image_report.get("artifacts", {}).values()) and dynamic_ramp_image_plan.get("captureRoute") == "vulkan-meshrenderer-rgba32f-capture-source-added-not-run-candidate-injected-via-setMaterialGraphBlock",
-            "rampGpuCaptureSourcePinsHostAdapterAndFixtures": dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("status") == "runtime-captured-targeted-vulkan" and dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testName") in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "setMaterialGraphBlock(candidateBlock)" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "writeRgba32f" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "writeDisplayComposite" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and all(field in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") for field in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("reportEvidence", {}).get("inputSha256Fields", []) + dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("reportEvidence", {}).get("outputSha256Fields", []) + dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("reportEvidence", {}).get("measurementFields", [])) and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("legacyFixture", "")).is_file() and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("candidateFixture", "")).is_file() and "test-only host binding" in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("adapterScope", "") and any("compiler version and build identity are not exposed" in item for item in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("limitations", [])) and "Vulkan" in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("route", "") and "every supported backend" in dynamic_ramp_image_plan.get("captureConditions", {}).get("runtime", "") and dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("legacyFixture") == "tests/fixtures/shader-graph-rd/texcoord_math_roughness.json" and dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("projectionCandidate") == "experiments/ShaderGraphLab/core_math_add_projection_candidate.json" and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("legacyFixture", "")).is_file() and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("projectionCandidate", "")).is_file() and "renderer.setMaterialGraphJson" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "renderer.setMaterialGraphBlock(roughnessMathCandidateBlock)" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "redChannelNumericSamples" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8"),
+            "rampGpuCaptureSourcePinsHostAdapterAndFixtures": dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("status") == "source-added-not-run" and dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testName") in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "setMaterialGraphBlock(candidateBlock)" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "writeRgba32f" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "writeDisplayComposite" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and all(field in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") for field in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("reportEvidence", {}).get("inputSha256Fields", []) + dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("reportEvidence", {}).get("outputSha256Fields", []) + dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("reportEvidence", {}).get("measurementFields", [])) and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("legacyFixture", "")).is_file() and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("candidateFixture", "")).is_file() and "test-only host binding" in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("adapterScope", "") and "capture has not been run" in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("limitations", []) and any("compiler version and build identity are not exposed" in item for item in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("limitations", [])) and "Vulkan" in dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("route", "") and "every supported backend" in dynamic_ramp_image_plan.get("captureConditions", {}).get("runtime", "") and dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("legacyFixture") == "tests/fixtures/shader-graph-rd/texcoord_math_roughness.json" and dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("projectionCandidate") == "experiments/ShaderGraphLab/core_math_add_projection_candidate.json" and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("legacyFixture", "")).is_file() and (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("roughnessMathCapture", {}).get("projectionCandidate", "")).is_file() and "renderer.setMaterialGraphJson" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "renderer.setMaterialGraphBlock(roughnessMathCandidateBlock)" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8") and "redChannelNumericSamples" in (root / dynamic_ramp_image_plan.get("gpuCaptureSource", {}).get("testSource", "")).read_text(encoding="utf-8"),
             "rampGpuCaptureComparesBaseColorTypedMathVariants": (
                 base_color_capture_contract.get("variants") ==
                     ["add", "subtract", "multiply", "dividePositiveFloor"] and
@@ -4831,14 +4743,6 @@ def validate(root: Path) -> list[str]:
         registry_module = importlib.util.module_from_spec(registry_spec)
         registry_spec.loader.exec_module(registry_module)
         regenerated_registry_audit = registry_module.build_report(root)
-        manifest_projection = copy.deepcopy(manifest)
-        manifest_projection["coreTypedOperationSchemaProposal"][
-            "operationRegistryAudit"
-        ].pop("sha256", None)
-        manifest_projection_sha256 = hashlib.sha256(json.dumps(
-            manifest_projection, ensure_ascii=False, sort_keys=True,
-            separators=(",", ":"),
-        ).encode("utf-8")).hexdigest().upper()
         if (registry_audit_contract.get("runtimeStatus") != "manifest-derived-proposal-audit-no-core-registry" or
                 registry_audit_report != regenerated_registry_audit or
                 registry_audit_report.get("kind") != "artifact-shader-graph-operation-registry-audit" or
@@ -4856,7 +4760,7 @@ def validate(root: Path) -> list[str]:
                 len(registry_audit_report.get("legacyPinContractAudit", {}).get("operationSocketBindings", [])) != sum(len(item.get("operationIds", [])) for item in operation_schema.get("legacyNodeCoverage", {}).get("families", {}).values()) or
                 any(family.get("uncharacterizedSourcePins") or not family.get("completeDeclaredPinCoverage") for family in registry_audit_report.get("legacyPinContractAudit", {}).get("families", [])) or
                 any(not isinstance(family.get("sourcePins"), dict) or not isinstance(family.get("uncharacterizedSourcePins"), list) for family in registry_audit_report.get("legacyPinContractAudit", {}).get("families", [])) or
-                registry_audit_report.get("manifestProjectionSha256") != manifest_projection_sha256):
+                registry_audit_report.get("manifestSha256") != hashlib.sha256(manifest_path.read_bytes()).hexdigest().upper()):
             errors.append("operation registry audit report must reproduce the proposal catalog without duplicate IDs/versions")
     except (OSError, UnicodeError, json.JSONDecodeError, AttributeError, ImportError, TypeError) as error:
         errors.append(f"cannot validate operation registry audit report: {error}")
@@ -5474,9 +5378,9 @@ def validate(root: Path) -> list[str]:
         "wrong_kind_negative.json": ('root.value(QStringLiteral("version"))', 'root.value(QStringLiteral("kind"))', 'result.error = "unsupported material graph kind"'),
         "missing_arrays_negative.json": ('root.value(QStringLiteral("nodes")).toArray()', 'root.value(QStringLiteral("links")).toArray()'),
         "skipped_type_mismatch_link_negative.json": ('++skippedLinks;', 'result.ok = true;'),
-        "out_of_range_enum_negative.json": ('matReadEnumParam(p, "op", op, 0, 16, op, error)',),
+        "out_of_range_enum_negative.json": ('std::clamp(p.value(QStringLiteral("op")).toInt(0), 0, 16)',),
         "planned/separate_color_packed_mr.json": ('result.error = "unknown node type: " + type;',),
-        "empty_ramp_stops_negative.json": ('Color Ramp stops must not be empty',),
+        "empty_ramp_stops_negative.json": ('if (!stops.isEmpty())', 'if (v->stops.empty())'),
         "missing_output_compile_failure.json": ('return fail("no Material Output node")',),
     }
     for fixture_name, fragments in required_migration_source_fragments.items():
@@ -5641,272 +5545,30 @@ def validate(root: Path) -> list[str]:
     if not isinstance(expected_failure_cases, list):
         expected_failure_cases = []
     expected_failure_names = [item.get("testCase") for item in expected_failure_cases if isinstance(item, dict)]
-    required_expected_failure_cases: set[str] = set()
+    required_expected_failure_cases = {
+        "CanonicalSerializationIgnoresNodeAndLinkInsertionOrder",
+        "MultipleMaterialOutputsRequireExplicitSelection",
+        "DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph",
+        "EmptyColorRampStopsAreNotSilentlyIgnored",
+        "ExcessColorRampStopsAreNotSilentlyTruncated",
+        "LinkRejectsPinsOwnedByAnotherGraph",
+        "LinkRejectsIncompatiblePinTypes",
+        "LinkRejectsMultipleWritersForOneInput",
+        "SanitizedNodeIdentifiersDoNotCollide",
+        "OutOfRangeGraphBaseColorAlphaIsDiagnosed",
+    }
     source_coverage = evidence.get("contractTestSourceCoverage", {})
     coverage_keys = set(source_coverage) if isinstance(source_coverage, dict) else set()
-    historical_execution = evidence.get("contractTestHistoricalExecution", {})
-    if not isinstance(historical_execution, dict):
-        historical_execution = {}
-    post_run_cases = historical_execution.get("sourceCasesAddedAfterHistoricalRun", [])
-    post_run_case_names = [
-        item.get("testCase") for item in post_run_cases if isinstance(item, dict)
-    ] if isinstance(post_run_cases, list) else []
-    if (lane_plan.get("status") != "historical-and-current-executions-recorded"
-            or lane_plan.get("defaultLane") != "cpu-contract-passed-current-source"
-            or "latest 39-case execution passed" not in lane_plan.get("registrationPolicy", "")
+    if (lane_plan.get("status") != "source-classified-not-executed"
+            or lane_plan.get("defaultLane") != "unclassified-do-not-register-as-green"
+            or "stay outside the green target" not in lane_plan.get("registrationPolicy", "")
             or set(expected_failure_names) != required_expected_failure_cases
             or len(expected_failure_names) != len(set(expected_failure_names))
             or not required_expected_failure_cases <= set(found_cases)
             or any(item.get("sourceCoverageKey") not in coverage_keys for item in expected_failure_cases if isinstance(item, dict))
-            or evidence.get("contractTestRegistered") is not True
-            or evidence.get("buildOrTestExecuted") is not True
-            or historical_execution.get("caseCount") != 37
-            or historical_execution.get("currentSourceCaseCount") != len(found_cases)
-            or historical_execution.get("caseCount", 0) + len(post_run_case_names) != len(found_cases)
-            or set(post_run_case_names) != {
-                "WrongDocumentKindRejectsLoadWithoutMutatingGraph",
-                "DocumentLoadAcceptsLoweringSupportedNumericSocketConversions",
-            }
-            or len(post_run_case_names) != len(set(post_run_case_names))
-            or not set(post_run_case_names) <= set(found_cases)
-            or historical_execution.get("passed") != 25
-            or historical_execution.get("failed") != 12
-            or historical_execution.get("status") != "aggregate-summary-only-case-level-output-not-retained"):
-        errors.append("legacy C++ contract lane must distinguish the historical 37-case run from the passing current 39-case source inventory")
-
-    current_execution = historical_execution.get("currentExecution", {})
-    if not isinstance(current_execution, dict):
-        current_execution = {}
-    current_failed_cases = current_execution.get("failedCases", [])
-    current_test_log = current_execution.get("testLog", {})
-    if not isinstance(current_failed_cases, list):
-        current_failed_cases = []
-    if not isinstance(current_test_log, dict):
-        current_test_log = {}
-    test_log_path_value = current_test_log.get("path")
-    test_log_hash = current_test_log.get("sha256")
-    current_case_count = current_execution.get("caseCount")
-    current_passed = current_execution.get("passed")
-    current_failed = current_execution.get("failed")
-    cpu_build_logs = current_execution.get("cpuBuildLogs", [])
-    if not isinstance(cpu_build_logs, list):
-        cpu_build_logs = []
-    if (current_case_count != len(found_cases)
-            or isinstance(current_passed, bool)
-            or not isinstance(current_passed, int)
-            or isinstance(current_failed, bool)
-            or not isinstance(current_failed, int)
-            or current_passed + current_failed != current_case_count
-            or current_failed != len(current_failed_cases)
-            or current_execution.get("testExitCode") != 0
-            or len(current_failed_cases) != len(set(current_failed_cases))
-            or set(current_failed_cases) != set(expected_failure_names)
-            or len(cpu_build_logs) != 1
-            or any(not isinstance(item, dict)
-                   or not isinstance(item.get("path"), str)
-                   or not isinstance(item.get("sha256"), str)
-                   or not re.fullmatch(r"[0-9A-Fa-f]{64}", item["sha256"])
-                   for item in cpu_build_logs)
-            or current_execution.get("addedSincePreviousExecution") != {
-                "testCase": "DocumentLoadAcceptsLoweringSupportedNumericSocketConversions",
-                "result": "passed",
-            }
-            or not isinstance(test_log_path_value, str)
-            or not isinstance(test_log_hash, str)
-            or not re.fullmatch(r"[0-9A-Fa-f]{64}", test_log_hash)):
-        errors.append(
-            "current shader-graph contract execution must match the source case count, "
-            "pass/fail totals, expected-failure list, and pinned test/build-log metadata")
-    elif test_log_path_value:
-        test_log_path = root / test_log_path_value
-        if test_log_path.is_file():
-            try:
-                test_log_bytes = test_log_path.read_bytes()
-                test_log_text = test_log_bytes.decode("utf-8")
-                failed_summary_start = test_log_text.rfind(
-                    f"[  FAILED  ] {current_failed} tests, listed below:")
-                failed_summary = (test_log_text[failed_summary_start:]
-                                  if failed_summary_start >= 0 else "")
-                failed_summary = failed_summary.split(
-                    f"{current_failed} FAILED TESTS", 1)[0]
-                actual_failed_cases = [
-                    re.sub(r"\s+", "", case_name)
-                    for case_name in re.findall(
-                        r"\[  FAILED  \] ShaderGraphContractTest\.(.+?)"
-                        r"(?=\s+\(\d+ ms\)|\r?\n\[|$)",
-                        failed_summary, re.DOTALL)
-                ]
-                count_match = re.search(
-                    r"^\[==========\] (\d+) tests from .* ran\.",
-                    test_log_text, re.MULTILINE)
-                passed_match = re.search(
-                    r"^\[  PASSED  \] (\d+) tests?\.", test_log_text, re.MULTILINE)
-                failed_match = re.search(
-                    r"^\[  FAILED  \] (\d+) tests?, listed below:",
-                    test_log_text, re.MULTILINE)
-                if (hashlib.sha256(test_log_bytes).hexdigest().upper() !=
-                        test_log_hash.upper()
-                        or count_match is None
-                        or passed_match is None
-                        or (current_failed > 0 and failed_match is None)
-                        or int(count_match.group(1)) != current_case_count
-                        or int(passed_match.group(1)) != current_passed
-                        or (current_failed > 0 and int(failed_match.group(1)) != current_failed)
-                        or set(actual_failed_cases) != set(current_failed_cases)
-                        or len(actual_failed_cases) != len(current_failed_cases)):
-                    errors.append(
-                        "present CPU contract test log differs from its pinned execution record")
-            except (OSError, UnicodeError) as error:
-                errors.append(f"cannot read current CPU contract test log: {error}")
-    for build_log in cpu_build_logs:
-        if not isinstance(build_log, dict):
-            continue
-        build_log_path_value = build_log.get("path")
-        if not isinstance(build_log_path_value, str):
-            continue
-        build_log_path = root / build_log_path_value
-        if build_log_path.is_file():
-            try:
-                build_log_bytes = build_log_path.read_bytes()
-                if hashlib.sha256(build_log_bytes).hexdigest().upper() != \
-                        build_log["sha256"].upper():
-                    errors.append(
-                        f"present CPU contract build log differs from its pinned hash: "
-                        f"{build_log_path_value}")
-            except OSError as error:
-                errors.append(
-                    f"cannot read current CPU contract build log "
-                    f"{build_log_path_value}: {error}")
-    vulkan_capture = current_execution.get("vulkanCapture", {})
-    if isinstance(vulkan_capture, dict):
-        expected_vulkan_capture_summary = {
-            "dynamicRampCandidateVsFormulaGolden":
-                "exact-all-5-factor-4-channel-samples",
-            "legacyRampRepeatability": "exact-five-repeats",
-            "legacyVsCandidate":
-                "RGB-difference-at-duplicate-stop-factor-0.5; legacy red, candidate/formula green",
-            "baseColorMath":
-                "Add-Subtract-Multiply-positive-floor-Divide exact at 5 samples x 4 channels",
-            "roughnessMath":
-                "legacy-and-projected candidate exact to CPU golden at 5 UV0.x samples",
-        }
-        raw_capture_artifacts = vulkan_capture.get("rawCaptures", [])
-        if not isinstance(raw_capture_artifacts, list):
-            raw_capture_artifacts = []
-        expected_vulkan_limitations = {
-            "This is targeted Vulkan evidence only; no D3D12 paired capture.",
-            "No production persistence/reload or effective-material recovery validation.",
-            "No performance or steady-state allocation measurement.",
-        }
-        vulkan_limitations = vulkan_capture.get("limitations", [])
-        if not isinstance(vulkan_limitations, list):
-            vulkan_limitations = []
-        report_artifact = vulkan_capture.get("report", {})
-        analysis_artifact = vulkan_capture.get("analysis", {})
-        if not isinstance(report_artifact, dict):
-            report_artifact = {}
-        if not isinstance(analysis_artifact, dict):
-            analysis_artifact = {}
-        if (vulkan_capture.get("testName") !=
-                "VulkanMeshRendererAcceptanceTest.CapturesLegacyAndDynamicRampAndRoughnessMathCandidatesOnVulkanMeshRenderer"
-                or vulkan_capture.get("buildTarget") !=
-                "ArtifactCoreRayTracingAcceptanceTest"
-                or vulkan_capture.get("result") != "passed-targeted-capture-test"
-                or vulkan_capture.get("captureProduced") is not True
-                or vulkan_capture.get("reportProduced") is not True
-                or not all(isinstance(vulkan_capture.get(field), str)
-                           and vulkan_capture[field].strip()
-                           for field in ("device", "vulkanApiVersion", "driverVersion"))
-                or len(raw_capture_artifacts) != 4
-                or any(not isinstance(item, dict)
-                       or item.get("bytes") != 1_048_576
-                       or not isinstance(item.get("path"), str)
-                       or not isinstance(item.get("sha256"), str)
-                       or not re.fullmatch(r"[0-9A-Fa-f]{64}", item["sha256"])
-                       for item in raw_capture_artifacts)
-                or len({item.get("path") for item in raw_capture_artifacts
-                        if isinstance(item, dict)}) != 4
-                or not isinstance(report_artifact.get("path"), str)
-                or not isinstance(report_artifact.get("sha256"), str)
-                or not re.fullmatch(r"[0-9A-Fa-f]{64}",
-                                    report_artifact.get("sha256", ""))
-                or not isinstance(analysis_artifact.get("path"), str)
-                or not isinstance(analysis_artifact.get("sha256"), str)
-                or not re.fullmatch(r"[0-9A-Fa-f]{64}",
-                                    analysis_artifact.get("sha256", ""))
-                or analysis_artifact.get("status") !=
-                "analysis-generated-no-quality-decision"
-                or vulkan_capture.get("comparisonSummary") !=
-                expected_vulkan_capture_summary
-                or not expected_vulkan_limitations <= set(vulkan_limitations)):
-            errors.append(
-                "targeted Vulkan execution record must preserve its passing case, "
-                "four raw outputs, hashes, comparison scope, and limitations")
-        evidence_artifacts: list[dict[str, Any]] = []
-        for field in ("runLog", "report", "analysis"):
-            artifact = vulkan_capture.get(field)
-            if isinstance(artifact, dict):
-                evidence_artifacts.append(artifact)
-        raw_capture_artifacts = vulkan_capture.get("rawCaptures", [])
-        if isinstance(raw_capture_artifacts, list):
-            evidence_artifacts.extend(
-                item for item in raw_capture_artifacts if isinstance(item, dict))
-        for artifact in evidence_artifacts:
-            artifact_path_value = artifact.get("path")
-            artifact_hash = artifact.get("sha256")
-            if (not isinstance(artifact_path_value, str)
-                    or not isinstance(artifact_hash, str)
-                    or not re.fullmatch(r"[0-9A-Fa-f]{64}", artifact_hash)):
-                errors.append("Vulkan evidence artifact has invalid path/hash metadata")
-                continue
-            artifact_path = root / artifact_path_value
-            if not artifact_path.is_file():
-                continue
-            try:
-                artifact_bytes = artifact_path.read_bytes()
-                if hashlib.sha256(artifact_bytes).hexdigest().upper() != artifact_hash.upper():
-                    errors.append(
-                        f"present Vulkan evidence artifact hash differs: {artifact_path_value}")
-                    continue
-                expected_bytes = artifact.get("bytes")
-                if expected_bytes is not None and len(artifact_bytes) != expected_bytes:
-                    errors.append(
-                        f"present Vulkan raw capture size differs: {artifact_path_value}")
-                if artifact is vulkan_capture.get("runLog"):
-                    run_log_text = artifact_bytes.decode("utf-8")
-                    expected_test_name = vulkan_capture.get("testName")
-                    if (not isinstance(expected_test_name, str)
-                            or expected_test_name not in run_log_text
-                            or "[  PASSED  ] 1 test." not in run_log_text
-                            or "[  FAILED  ]" in run_log_text):
-                        errors.append(
-                            "present Vulkan run log differs from the pinned passing test case")
-                if artifact is vulkan_capture.get("report"):
-                    report = json.loads(artifact_bytes.decode("utf-8"))
-                    if (not isinstance(report, dict)
-                            or report.get("backend") != "Vulkan"
-                            or report.get("gpuAdapter") != vulkan_capture.get("device")
-                            or report.get("status") != "capture-source-executed-on-test-run"
-                            or report.get("width") != 256
-                            or report.get("height") != 256
-                            or report.get("deviceType") != 5):
-                        errors.append(
-                            "present Vulkan capture report differs from its execution metadata")
-                    elif (all(isinstance(item, dict)
-                              and isinstance(item.get("path"), str)
-                              and isinstance(item.get("sha256"), str)
-                              for item in raw_capture_artifacts)
-                          and any(Path(item["path"]).name not in
-                                  artifact_bytes.decode("utf-8")
-                                  or item["sha256"].upper() not in
-                                  artifact_bytes.decode("utf-8").upper()
-                                  for item in raw_capture_artifacts)):
-                        errors.append(
-                            "present Vulkan capture report does not reference every pinned raw output")
-            except (OSError, UnicodeError, json.JSONDecodeError) as error:
-                errors.append(
-                    f"cannot inspect present Vulkan evidence artifact "
-                    f"{artifact_path_value}: {error}")
+            or evidence.get("contractTestRegistered") is not False
+            or evidence.get("buildOrTestExecuted") is not False):
+        errors.append("legacy C++ contract test lanes must keep source-audited expected failures and unclassified cases out of the unexecuted green target")
     for item in expected_failure_cases:
         if not isinstance(item, dict):
             continue
@@ -5920,12 +5582,7 @@ def validate(root: Path) -> list[str]:
         if (not body or not isinstance(assertion_fragments, list) or not assertion_fragments
                 or any(not isinstance(fragment, str) or fragment not in body.group(1) for fragment in assertion_fragments)):
             errors.append(f"expected-failure lane must retain its declared assertion fragments: {test_case}")
-    required_contract_tests = {
-        "CanonicalSerializationIgnoresNodeAndLinkInsertionOrder",
-        "LayoutRoundTripsWithoutChangingSemanticCompileHash",
-        "FailedLoadPreservesExistingGraph",
-        "DocumentLoadAcceptsLoweringSupportedNumericSocketConversions",
-    }
+    required_contract_tests = {"CanonicalSerializationIgnoresNodeAndLinkInsertionOrder", "LayoutRoundTripsWithoutChangingSemanticCompileHash", "FailedLoadPreservesExistingGraph"}
     if not required_contract_tests <= set(found_cases):
         errors.append("contract source lacks canonicalization/layout/atomic-load gate cases")
     document_lowering = re.search(r"\bTEST\s*\(\s*ShaderGraphContractTest\s*,\s*DocumentLoadCanSucceedWhenMaterialLoweringFails\s*\)\s*\{(.*?)(?=\nTEST\s*\(|\Z)", source, re.DOTALL)
