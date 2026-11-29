@@ -1,6 +1,6 @@
 # Document Inventory (Auto-Generated)
 
-> Generated: 2026-11-30 01:10
+> Generated: 2026-11-30 01:15
 > Total documents: 1638
 
 ---
@@ -194,7 +194,7 @@
 | 17 | `docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md` | ArtifactCore モーショングラフィックスツールとしての欠落機能一覧 | 2026-04-19 | --- | 2026-04-20 | 4.1 KB | CORE, MODULE, MISSING, FEATURES |
 | 18 | `docs/analysis/CORRECTED_AUDIT_2026-08-02.md` | 全モジュール 修正監査 2026-08-02 | 2026-08-02 | --- | 2026-08-04 | 4.2 KB | CORRECTED, AUDIT |
 | 19 | `docs/analysis/CROSS_APP_COMPARISON_2026-08-01.md` | クロスアプリケーション機能比較 | 2026-08-01 | --- | 2026-08-03 | 21.1 KB | CROSS, APP, COMPARISON |
-| 20 | `docs/analysis/DAW_LIKE_AUDIO_FEASIBILITY_2026-11-29.md` | DAW 的プロ音声機能の実現可能性と設計方針 | 2026-11-29 | --- | --- | 13.2 KB | DAW, LIKE, AUDIO, FEASIBILITY |
+| 20 | `docs/analysis/DAW_LIKE_AUDIO_FEASIBILITY_2026-11-29.md` | DAW 的プロ音声機能の実現可能性と設計方針 | 2026-11-29 | --- | 2026-11-30 | 13.2 KB | DAW, LIKE, AUDIO, FEASIBILITY |
 | 21 | `docs/analysis/DCC_THIN_AREA_SURVEY_2026-11-18.md` | DCC ツールとして実装が薄い分野 継続サーベイ | 2026-11-19 | --- | 2026-11-23 | 14.9 KB | DCC, THIN, AREA, SURVEY |
 | 22 | `docs/analysis/DESIRED_IMPORT_FORMATS_2026-04-19.md` | モーショングラフィッカーが本当に欲しいファイルインポート一覧 | 2026-10-04 | --- | 2026-10-04 | 5.8 KB | DESIRED, IMPORT, FORMATS |
 | 23 | `docs/analysis/DILIGENT_PREVIEW_BOTTLENECK_MEMO_2026-08-27.md` | Diligent プレビュー ボトルネック メモ | 2026-11-18 | --- | 2026-11-23 | 5.3 KB | DILIGENT, PREVIEW, BOTTLENECK, MEMO |
@@ -228,7 +228,7 @@
 | 51 | `docs/analysis/MOTION_MODULATION_PHASE0_CONTRACT_2026-09-22.md` | Motion Modulation Phase 0 — 現行基盤監査と評価契約 | 2026-09-22 | --- | 2026-09-22 | 13.8 KB | MOTION, MODULATION, PHASE0, CONTRACT |
 | 52 | `docs/analysis/MULTITHREADING_OPPORTUNITY_AUDIT_2026-08-14.md` | Multithreading Opportunity Audit | 2026-08-14 | --- | 2026-08-14 | 12.4 KB | MULTITHREADING, OPPORTUNITY, AUDIT |
 | 53 | `docs/analysis/NEURAL_TEXTURE_COMPRESSION_FEASIBILITY_2026-07-27.md` | ニューラルテクスチャ圧縮 (NTC) 導入可能性調査 | 2026-07-27 | --- | 2026-07-28 | 5.7 KB | NEURAL, TEXTURE, COMPRESSION, FEASIBILITY |
-| 54 | `docs/analysis/NEW_FEATURE_PROPOSALS_2026-11-29.md` | 新機能提案 20 件（リポジトリ横断・証拠付き） | 2026-11-29 | --- | --- | 23.7 KB | NEW, FEATURE, PROPOSALS |
+| 54 | `docs/analysis/NEW_FEATURE_PROPOSALS_2026-11-29.md` | 新機能提案 20 件（リポジトリ横断・証拠付き） | 2026-11-29 | --- | 2026-11-30 | 23.7 KB | NEW, FEATURE, PROPOSALS |
 | 55 | `docs/analysis/OCCLUSION_CULLING_IMPLEMENTATION_MEMO_2026-08-13.md` | オクルージョンカリング 実装メモ | 2026-08-13 | --- | 2026-08-15 | 7.6 KB | OCCLUSION, CULLING, IMPLEMENTATION, MEMO |
 | 56 | `docs/analysis/OPERATION_STATE_MAP_2026-08-30.md` | Operation State Map (2026-08-30) | 2026-08-30 | --- | 2026-08-31 | 41.3 KB | OPERATION, STATE, MAP |
 | 57 | `docs/analysis/PERFORMANCE_ASYNC_GPU_OPTIMIZATION_2026-08-06.md` | 非同期化・GPU化 パフォーマンス調査 | 2026-08-06 | --- | 2026-08-06 | 40.5 KB | PERFORMANCE, ASYNC, GPU, OPTIMIZATION |
@@ -286,7 +286,7 @@
 | 109 | `docs/analysis/TIMELINE_PROPERTY_TERMINOLOGY_AUDIT_2026-11-21.md` | Timeline / Property Editor 用語・翻訳の静的監査 | 2026-11-21 | --- | 2026-11-29 | 9.4 KB | TIMELINE, PROPERTY, TERMINOLOGY, AUDIT |
 | 110 | `docs/analysis/VIDEO_LAYER_PREVIEW_LATENCY_2026-08-06.md` | 動画レイヤー プレビュー再生遅延 原因調査メモ | 2026-08-06 | --- | 2026-08-06 | 4.7 KB | VIDEO, LAYER, PREVIEW, LATENCY |
 | 111 | `docs/analysis/VIEWPORT_DCC_PARITY_C4D_HOUDINI_MAYA_2026-09-22.md` | ビューポート DCC パリティ分析（C4D / Houdini / Maya / Autograph / Blender / その他 → ArtifactStu | 2026-09-26 | --- | 2026-09-26 | 28.6 KB | VIEWPORT, DCC, PARITY, C4D, HOUDINI |
-| 112 | `docs/analysis/VP_OFFLINE_RENDER_NEW_IDEAS_2026-11-29.md` | VP とオフラインレンダリングでできそうな新機能（2026-11-29） | 2026-11-29 | --- | --- | 11.3 KB | OFFLINE, RENDER, NEW, IDEAS |
+| 112 | `docs/analysis/VP_OFFLINE_RENDER_NEW_IDEAS_2026-11-29.md` | VP とオフラインレンダリングでできそうな新機能（2026-11-29） | 2026-11-29 | --- | 2026-11-30 | 11.3 KB | OFFLINE, RENDER, NEW, IDEAS |
 | 113 | `docs/analysis/WIDGET_GAP_ANALYSIS_2026-06-03.md` | 各ウィジェット 不足機能分析 — 2026-06-03 | 2026-06-03 | --- | 2026-06-04 | 8.9 KB | WIDGET, GAP, ANALYSIS |
 | 114 | `docs/analysis/WORKFLOW_GAP_DEEP_DIVE_2026-06-16.md` | Workflow Gap Deep Dive — 2026-06-16 | 2026-06-16 | --- | 2026-09-08 | 20.6 KB | WORKFLOW, GAP, DEEP, DIVE |
 
@@ -909,37 +909,37 @@
 | 278 | `docs/planned/MILESTONE_DATA_DRIVEN_ENGINE_2026-04-21.md` | MILESTONE: Data-Driven Engine (CSV / Tabular Data) | 2026-08-04 | --- | 2026-11-10 | 6.4 KB | DATA, DRIVEN, ENGINE |
 | 279 | `docs/planned/MILESTONE_DATA_PERSISTENCE_2026-03-28.md` | データ永続化改善 Milestone | 2026-08-15 | 基盤実装済み・運用検証継続中 | 2026-08-16 | 8.3 KB | DATA, PERSISTENCE |
 | 280 | `docs/planned/MILESTONE_DATABASE_MODULE.md` | MILESTONE: General-Purpose Database Module (SQLite) | 2026-08-04 | --- | 2026-08-16 | 22.3 KB | DATABASE, MODULE |
-| 281 | `docs/planned/MILESTONE_DAW01_VCA_ROUTE_REJECTION_2026-11-29.md` | MILESTONE: VCA バスを宛先に選んだときの無音を防ぐ（DAW01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | DAW01, VCA, ROUTE, REJECTION |
-| 282 | `docs/planned/MILESTONE_DAW02_OUTPUT_LIMITER_CONTROLS_2026-11-29.md` | MILESTONE: 最終リミッタの公開と保存（DAW02） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | DAW02, OUTPUT, LIMITER, CONTROLS |
-| 283 | `docs/planned/MILESTONE_DAW03_FADER_AUTOMATION_TAKEOVER_2026-11-29.md` | MILESTONE: フェーダーのオートメーション・テイクオーバー（DAW03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.2 KB | DAW03, FADER, AUTOMATION, TAKEOVER |
-| 284 | `docs/planned/MILESTONE_DAW04_PITCH_PRESERVING_STRETCH_2026-11-29.md` | MILESTONE: ピッチ保持タイムストレッチの本番接続（DAW04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | DAW04, PITCH, PRESERVING, STRETCH |
-| 285 | `docs/planned/MILESTONE_DAW05_SEMITONE_PITCH_SHIFT_2026-11-29.md` | MILESTONE: 真の半音ピッチシフト（DAW05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW05, SEMITONE, PITCH, SHIFT |
-| 286 | `docs/planned/MILESTONE_DAW06_MATCH_TEMPO_2026-11-29.md` | MILESTONE: Match Tempo（音声クリップを BPM へ伸縮）（DAW06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | DAW06, MATCH, TEMPO |
-| 287 | `docs/planned/MILESTONE_DAW07_PRESERVE_PITCH_PLAYBACK_2026-11-29.md` | MILESTONE: 再生速度のピッチ保持オプション（DAW07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | DAW07, PRESERVE, PITCH, PLAYBACK |
-| 288 | `docs/planned/MILESTONE_DAW08_DECLICK_COMMIT_DOCK_2026-11-29.md` | MILESTONE: De-click 編集の永続化ドック（DAW08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW08, DECLICK, COMMIT, DOCK |
-| 289 | `docs/planned/MILESTONE_DAW09_CLIP_DSP_RACK_2026-11-29.md` | MILESTONE: オフライン音声クリップ処理ラック（DAW09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | DAW09, CLIP, DSP, RACK |
-| 290 | `docs/planned/MILESTONE_DAW10_SELECTION_WAV_BOUNCE_2026-11-29.md` | MILESTONE: 選択範囲の WAV 書き出し（DAW10） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW10, SELECTION, WAV, BOUNCE |
-| 291 | `docs/planned/MILESTONE_DAW11_REAL_STRIP_METERS_2026-11-29.md` | MILESTONE: ストリップ・メーターを実 RMS/ピークへ（DAW11） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | DAW11, REAL, STRIP, METERS |
-| 292 | `docs/planned/MILESTONE_DAW12_SEVEN_BAND_SPECTRUM_2026-11-29.md` | MILESTONE: 7 バンド・スペクトラム表示（DAW12） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.6 KB | DAW12, SEVEN, BAND, SPECTRUM |
-| 293 | `docs/planned/MILESTONE_DAW13_PHASE_SCOPE_2026-11-29.md` | MILESTONE: 位相相関／Lissajous スコープ（DAW13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW13, PHASE, SCOPE |
-| 294 | `docs/planned/MILESTONE_DAW14_PLUGIN_IN_COMPOSITION_MIXER_2026-11-29.md` | MILESTONE: コンポジション・ミキサーへのプラグイン挿入（DAW14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | DAW14, PLUGIN, COMPOSITION, MIXER |
-| 295 | `docs/planned/MILESTONE_DAW15_VST_STUB_GATING_2026-11-29.md` | MILESTONE: VST スタブのエフェクトメニュー露出停止（DAW15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW15, VST, STUB, GATING |
-| 296 | `docs/planned/MILESTONE_DAW16_AUDIO_FX_ENUM_UI_2026-11-29.md` | MILESTONE: Enum/Int 音声 FX パラメータの UI（DAW16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.5 KB | DAW16, AUDIO, ENUM |
-| 297 | `docs/planned/MILESTONE_DAW17_AUDIO_FX_PRESETS_2026-11-29.md` | MILESTONE: 音声 FX ユーザープリセット（DAW17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | DAW17, AUDIO, PRESETS |
-| 298 | `docs/planned/MILESTONE_DAW18_AUDIO_FX_PARAM_UNDO_2026-11-29.md` | MILESTONE: 音声 FX パラメータ編集の Undo 接続（DAW18） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.2 KB | DAW18, AUDIO, PARAM, UNDO |
-| 299 | `docs/planned/MILESTONE_DAW19_DYNAMIC_FX_SLOTS_2026-11-29.md` | MILESTONE: 詳細ミキサーの FX スロット動的化（DAW19） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW19, DYNAMIC, SLOTS |
-| 300 | `docs/planned/MILESTONE_DAW20_GAIN_REDUCTION_METER_2026-11-29.md` | MILESTONE: コンプのゲインリダクション・メーター（DAW20） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | DAW20, GAIN, REDUCTION, METER |
-| 301 | `docs/planned/MILESTONE_DAW21_FFMPEG_PLAYBACK_SPEED_2026-11-29.md` | MILESTONE: FFmpeg 再生速度の音声デコードへの反映（DAW21） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | DAW21, FFMPEG, PLAYBACK, SPEED |
-| 302 | `docs/planned/MILESTONE_DAW22_STRETCH_FX_REGISTRATION_2026-11-29.md` | MILESTONE: 伸縮／ピッチのミキサー FX 登録（DAW22） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW22, STRETCH, REGISTRATION |
-| 303 | `docs/planned/MILESTONE_DAW23_SPECTROGRAM_VIEW_2026-11-29.md` | MILESTONE: 波形エディタのスペクトログラム表示（DAW23） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | DAW23, SPECTROGRAM, VIEW |
-| 304 | `docs/planned/MILESTONE_DAW24_PR_CLIP_FADES_2026-11-29.md` | MILESTONE: ArtifactPr 音声クリップのフェード／クロスフェード（DAW24） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | DAW24, CLIP, FADES |
-| 305 | `docs/planned/MILESTONE_DAW25_MULTICHANNEL_METERS_2026-11-29.md` | MILESTONE: 5.1/7.1 の per-channel メーター（DAW25） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | DAW25, MULTICHANNEL, METERS |
-| 306 | `docs/planned/MILESTONE_DAW26_ANALYSIS_EXPORT_2026-11-29.md` | MILESTONE: 音声解析値の JSON／自動化インターフェース書き出し（DAW26） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | DAW26, ANALYSIS, EXPORT |
-| 307 | `docs/planned/MILESTONE_DAW27_LUFS_TREND_2026-11-29.md` | MILESTONE: LUFS トレンド表示（DAW27） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | DAW27, LUFS, TREND |
-| 308 | `docs/planned/MILESTONE_DAW28_VST_SCAN_PATH_SETTINGS_2026-11-29.md` | MILESTONE: VST／CLAP スキャンパスの設定公開（DAW28） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | DAW28, VST, SCAN, PATH, SETTINGS |
-| 309 | `docs/planned/MILESTONE_DAW29_AUDIO_FX_KEYFRAMES_2026-11-29.md` | MILESTONE: 音声 FX パラメータのキーフレーム（DAW29） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.2 KB | DAW29, AUDIO, KEYFRAMES |
-| 310 | `docs/planned/MILESTONE_DAW30_VST2_PARAM_METADATA_2026-11-29.md` | MILESTONE: VST2 パラメータ表示メタデータの保持（DAW30） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | DAW30, VST2, PARAM, METADATA |
-| 311 | `docs/planned/MILESTONE_DAW_AUDIO_INDEX_2026-11-29.md` | DAW 的プロ音声機能 実装案 索引（30 件） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 6.8 KB | DAW, AUDIO, INDEX |
+| 281 | `docs/planned/MILESTONE_DAW01_VCA_ROUTE_REJECTION_2026-11-29.md` | MILESTONE: VCA バスを宛先に選んだときの無音を防ぐ（DAW01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | DAW01, VCA, ROUTE, REJECTION |
+| 282 | `docs/planned/MILESTONE_DAW02_OUTPUT_LIMITER_CONTROLS_2026-11-29.md` | MILESTONE: 最終リミッタの公開と保存（DAW02） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | DAW02, OUTPUT, LIMITER, CONTROLS |
+| 283 | `docs/planned/MILESTONE_DAW03_FADER_AUTOMATION_TAKEOVER_2026-11-29.md` | MILESTONE: フェーダーのオートメーション・テイクオーバー（DAW03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.2 KB | DAW03, FADER, AUTOMATION, TAKEOVER |
+| 284 | `docs/planned/MILESTONE_DAW04_PITCH_PRESERVING_STRETCH_2026-11-29.md` | MILESTONE: ピッチ保持タイムストレッチの本番接続（DAW04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | DAW04, PITCH, PRESERVING, STRETCH |
+| 285 | `docs/planned/MILESTONE_DAW05_SEMITONE_PITCH_SHIFT_2026-11-29.md` | MILESTONE: 真の半音ピッチシフト（DAW05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW05, SEMITONE, PITCH, SHIFT |
+| 286 | `docs/planned/MILESTONE_DAW06_MATCH_TEMPO_2026-11-29.md` | MILESTONE: Match Tempo（音声クリップを BPM へ伸縮）（DAW06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | DAW06, MATCH, TEMPO |
+| 287 | `docs/planned/MILESTONE_DAW07_PRESERVE_PITCH_PLAYBACK_2026-11-29.md` | MILESTONE: 再生速度のピッチ保持オプション（DAW07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | DAW07, PRESERVE, PITCH, PLAYBACK |
+| 288 | `docs/planned/MILESTONE_DAW08_DECLICK_COMMIT_DOCK_2026-11-29.md` | MILESTONE: De-click 編集の永続化ドック（DAW08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW08, DECLICK, COMMIT, DOCK |
+| 289 | `docs/planned/MILESTONE_DAW09_CLIP_DSP_RACK_2026-11-29.md` | MILESTONE: オフライン音声クリップ処理ラック（DAW09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | DAW09, CLIP, DSP, RACK |
+| 290 | `docs/planned/MILESTONE_DAW10_SELECTION_WAV_BOUNCE_2026-11-29.md` | MILESTONE: 選択範囲の WAV 書き出し（DAW10） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW10, SELECTION, WAV, BOUNCE |
+| 291 | `docs/planned/MILESTONE_DAW11_REAL_STRIP_METERS_2026-11-29.md` | MILESTONE: ストリップ・メーターを実 RMS/ピークへ（DAW11） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | DAW11, REAL, STRIP, METERS |
+| 292 | `docs/planned/MILESTONE_DAW12_SEVEN_BAND_SPECTRUM_2026-11-29.md` | MILESTONE: 7 バンド・スペクトラム表示（DAW12） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.6 KB | DAW12, SEVEN, BAND, SPECTRUM |
+| 293 | `docs/planned/MILESTONE_DAW13_PHASE_SCOPE_2026-11-29.md` | MILESTONE: 位相相関／Lissajous スコープ（DAW13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW13, PHASE, SCOPE |
+| 294 | `docs/planned/MILESTONE_DAW14_PLUGIN_IN_COMPOSITION_MIXER_2026-11-29.md` | MILESTONE: コンポジション・ミキサーへのプラグイン挿入（DAW14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | DAW14, PLUGIN, COMPOSITION, MIXER |
+| 295 | `docs/planned/MILESTONE_DAW15_VST_STUB_GATING_2026-11-29.md` | MILESTONE: VST スタブのエフェクトメニュー露出停止（DAW15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW15, VST, STUB, GATING |
+| 296 | `docs/planned/MILESTONE_DAW16_AUDIO_FX_ENUM_UI_2026-11-29.md` | MILESTONE: Enum/Int 音声 FX パラメータの UI（DAW16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.5 KB | DAW16, AUDIO, ENUM |
+| 297 | `docs/planned/MILESTONE_DAW17_AUDIO_FX_PRESETS_2026-11-29.md` | MILESTONE: 音声 FX ユーザープリセット（DAW17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | DAW17, AUDIO, PRESETS |
+| 298 | `docs/planned/MILESTONE_DAW18_AUDIO_FX_PARAM_UNDO_2026-11-29.md` | MILESTONE: 音声 FX パラメータ編集の Undo 接続（DAW18） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.2 KB | DAW18, AUDIO, PARAM, UNDO |
+| 299 | `docs/planned/MILESTONE_DAW19_DYNAMIC_FX_SLOTS_2026-11-29.md` | MILESTONE: 詳細ミキサーの FX スロット動的化（DAW19） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW19, DYNAMIC, SLOTS |
+| 300 | `docs/planned/MILESTONE_DAW20_GAIN_REDUCTION_METER_2026-11-29.md` | MILESTONE: コンプのゲインリダクション・メーター（DAW20） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | DAW20, GAIN, REDUCTION, METER |
+| 301 | `docs/planned/MILESTONE_DAW21_FFMPEG_PLAYBACK_SPEED_2026-11-29.md` | MILESTONE: FFmpeg 再生速度の音声デコードへの反映（DAW21） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | DAW21, FFMPEG, PLAYBACK, SPEED |
+| 302 | `docs/planned/MILESTONE_DAW22_STRETCH_FX_REGISTRATION_2026-11-29.md` | MILESTONE: 伸縮／ピッチのミキサー FX 登録（DAW22） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW22, STRETCH, REGISTRATION |
+| 303 | `docs/planned/MILESTONE_DAW23_SPECTROGRAM_VIEW_2026-11-29.md` | MILESTONE: 波形エディタのスペクトログラム表示（DAW23） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | DAW23, SPECTROGRAM, VIEW |
+| 304 | `docs/planned/MILESTONE_DAW24_PR_CLIP_FADES_2026-11-29.md` | MILESTONE: ArtifactPr 音声クリップのフェード／クロスフェード（DAW24） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | DAW24, CLIP, FADES |
+| 305 | `docs/planned/MILESTONE_DAW25_MULTICHANNEL_METERS_2026-11-29.md` | MILESTONE: 5.1/7.1 の per-channel メーター（DAW25） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | DAW25, MULTICHANNEL, METERS |
+| 306 | `docs/planned/MILESTONE_DAW26_ANALYSIS_EXPORT_2026-11-29.md` | MILESTONE: 音声解析値の JSON／自動化インターフェース書き出し（DAW26） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | DAW26, ANALYSIS, EXPORT |
+| 307 | `docs/planned/MILESTONE_DAW27_LUFS_TREND_2026-11-29.md` | MILESTONE: LUFS トレンド表示（DAW27） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | DAW27, LUFS, TREND |
+| 308 | `docs/planned/MILESTONE_DAW28_VST_SCAN_PATH_SETTINGS_2026-11-29.md` | MILESTONE: VST／CLAP スキャンパスの設定公開（DAW28） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | DAW28, VST, SCAN, PATH, SETTINGS |
+| 309 | `docs/planned/MILESTONE_DAW29_AUDIO_FX_KEYFRAMES_2026-11-29.md` | MILESTONE: 音声 FX パラメータのキーフレーム（DAW29） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.2 KB | DAW29, AUDIO, KEYFRAMES |
+| 310 | `docs/planned/MILESTONE_DAW30_VST2_PARAM_METADATA_2026-11-29.md` | MILESTONE: VST2 パラメータ表示メタデータの保持（DAW30） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | DAW30, VST2, PARAM, METADATA |
+| 311 | `docs/planned/MILESTONE_DAW_AUDIO_INDEX_2026-11-29.md` | DAW 的プロ音声機能 実装案 索引（30 件） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 6.8 KB | DAW, AUDIO, INDEX |
 | 312 | `docs/planned/MILESTONE_DAW_STYLE_INPUT_SURFACE_2026-04-08.md` | DAW-Style Input Surface Milestone | 2026-08-15 | --- | 2026-08-16 | 8.0 KB | DAW, STYLE, INPUT, SURFACE |
 | 313 | `docs/planned/MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md` | DCC ツール機能ギャップ分析 (2026-03-28) | 2026-03-28 | --- | 2026-08-16 | 6.1 KB | DCC, FEATURE, GAPS |
 | 314 | `docs/planned/MILESTONE_DCC_INTEROP_2026-06-28.md` | M-DCC-1: DCCツール連携完全強化マスタープラン | 2026-06-28 | 計画中 | 2026-11-10 | 41.7 KB | DCC, INTEROP |
@@ -1166,41 +1166,41 @@
 | 535 | `docs/planned/MILESTONE_NATIVE_DOCK_TAB_ENHANCEMENT_2026-09-22.md` | Native Dock タブ操作強化マイルストーン | 2026-10-16 | In Progress | 2026-10-16 | 57.7 KB | NATIVE, DOCK, TAB, ENHANCEMENT |
 | 536 | `docs/planned/MILESTONE_NESTED_COMPOSITION_VISUALIZATION_2026-04-18.md` | マイルストーン: ネストコンポジション 視覚化実装 | 2026-04-18 | --- | 2026-11-10 | 6.6 KB | NESTED, COMPOSITION, VISUALIZATION |
 | 537 | `docs/planned/MILESTONE_NEURODIVERSITY_ACCESSIBILITY_2026-08-08.md` | Neurodiversity Accessibility (2026-08-08) | 2026-08-08 | ** 部分実装（N-1 Calm UIテーマのトークン適用済み。輝度上限・点滅検出は未完了） | 2026-08-16 | 17.3 KB | NEURODIVERSITY, ACCESSIBILITY |
-| 538 | `docs/planned/MILESTONE_NEW_FEATURE_IMPLEMENTATION_INDEX_2026-11-29.md` | 新機能実装案 索引（33 件・1 機能 1 ファイル） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 7.3 KB | NEW, FEATURE, IMPLEMENTATION, INDEX |
+| 538 | `docs/planned/MILESTONE_NEW_FEATURE_IMPLEMENTATION_INDEX_2026-11-29.md` | 新機能実装案 索引（33 件・1 機能 1 ファイル） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 7.3 KB | NEW, FEATURE, IMPLEMENTATION, INDEX |
 | 539 | `docs/planned/MILESTONE_NEW_IMAGE_RND_IDEAS_2026-11-16.md` | 新規画像処理 R&D 候補メモ | 2026-11-16 | Not Started | 2026-11-23 | 7.2 KB | NEW, IMAGE, RND, IDEAS |
-| 540 | `docs/planned/MILESTONE_NFP01_OFFLINE_FXAA_2026-11-29.md` | MILESTONE: 最終レンダーへの FXAA 配線（#01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | NFP01, OFFLINE, FXAA |
-| 541 | `docs/planned/MILESTONE_NFP02_OFFLINE_MSAA_2026-11-29.md` | MILESTONE: 最終レンダーへの MSAA 4x 配線（#02） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | NFP02, OFFLINE, MSAA |
-| 542 | `docs/planned/MILESTONE_NFP03_LAYER_HISTORY_INVALIDATION_2026-11-29.md` | MILESTONE: 時間履歴スロットの明示的解放（#03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | NFP03, LAYER, HISTORY, INVALIDATION |
-| 543 | `docs/planned/MILESTONE_NFP04_ACCUMULATOR_PASS_TRAILS_2026-11-29.md` | MILESTONE: AccumulatorPass の実利用（トレイル／長時間露光）（#04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | NFP04, ACCUMULATOR, PASS, TRAILS |
-| 544 | `docs/planned/MILESTONE_NFP05_OFFSCREEN_EFFECT_SAMPLER_2026-11-29.md` | MILESTONE: オフスクリーン EffectContext へのサンプラー配線（#05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.2 KB | NFP05, OFFSCREEN, EFFECT, SAMPLER |
-| 545 | `docs/planned/MILESTONE_NFP06_FINAL_RENDER_QUALITY_2026-11-29.md` | MILESTONE: 最終書き出しのエフェクト品質強制解除（#06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP06, FINAL, RENDER, QUALITY |
-| 546 | `docs/planned/MILESTONE_NFP07_SVG_CLIP_MASK_IMPORT_2026-11-29.md` | MILESTONE: SVG インポートの clip/mask/use 対応（#07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP07, SVG, CLIP, MASK, IMPORT |
-| 547 | `docs/planned/MILESTONE_NFP08_AVSYNC_BRIDGE_2026-11-29.md` | MILESTONE: AVSyncBridge の再生サービス接続（#08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | NFP08, AVSYNC, BRIDGE |
-| 548 | `docs/planned/MILESTONE_NFP09_AUDIO_MIXER_FX_CHAIN_2026-11-29.md` | MILESTONE: AudioMixerChannelStrip の FX チェーン配線（#09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.6 KB | NFP09, AUDIO, MIXER, CHAIN |
-| 549 | `docs/planned/MILESTONE_NFP10_SUBPROCESS_PLUGIN_REGISTRY_2026-11-29.md` | MILESTONE: サブプロセスプラグインのレジストリ登録（#10） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | NFP10, SUBPROCESS, PLUGIN, REGISTRY |
-| 550 | `docs/planned/MILESTONE_NFP11_AUDIO_TO_KEYFRAMES_2026-11-29.md` | MILESTONE: オーディオからキーフレームへの焼き込み（#11） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.2 KB | NFP11, AUDIO, KEYFRAMES |
-| 551 | `docs/planned/MILESTONE_NFP12_TEMPO_GRID_SNAP_2026-11-29.md` | MILESTONE: 既存キーのテンポグリッド・スナップ（#12） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP12, TEMPO, GRID, SNAP |
-| 552 | `docs/planned/MILESTONE_NFP13_COMPOSITION_SEARCH_2026-11-29.md` | MILESTONE: 構造化されたコンポジション検索 UI（#13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP13, COMPOSITION, SEARCH |
-| 553 | `docs/planned/MILESTONE_NFP14_CUSTOM_EXPRESSION_BUILTINS_2026-11-29.md` | MILESTONE: カスタム式関数レジストリの公開（#14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP14, CUSTOM, EXPRESSION, BUILTINS |
-| 554 | `docs/planned/MILESTONE_NFP15_HEALTH_PROBLEM_VIEW_DOCK_2026-11-29.md` | MILESTONE: Health Dashboard / Problem View のドック公開（#15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | NFP15, HEALTH, PROBLEM, VIEW, DOCK |
-| 555 | `docs/planned/MILESTONE_NFP16_SNAPSHOT_COMPARE_DOCK_2026-11-29.md` | MILESTONE: Snapshot Compare のドック公開（#16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP16, SNAPSHOT, COMPARE, DOCK |
-| 556 | `docs/planned/MILESTONE_NFP17_TEMPLATE_PARAM_WRITE_BACK_2026-11-29.md` | MILESTONE: テンプレートパラメータの書き戻し（#17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | NFP17, TEMPLATE, PARAM, WRITE, BACK |
-| 557 | `docs/planned/MILESTONE_NFP18_DEPTH_FLASH_FILL_2026-11-29.md` | MILESTONE: 深度連動フラッシュ／ストロボフィル（#18） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | --- | 3.9 KB | NFP18, DEPTH, FLASH, FILL |
-| 558 | `docs/planned/MILESTONE_NFP19_CONTENT_LOCK_DITHER_2026-11-29.md` | MILESTONE: 動きに追従するディザ位相（content-lock）（#19） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | --- | 3.4 KB | NFP19, CONTENT, LOCK, DITHER |
-| 559 | `docs/planned/MILESTONE_NFP20_CAMERA_FRUSTUM_STYLES_2026-11-29.md` | MILESTONE: カメラフラスタム表現モデルの切替（#20） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | NFP20, CAMERA, FRUSTUM, STYLES |
-| 560 | `docs/planned/MILESTONE_NFP21_SSGI_COLOR_BOUNCE_2026-11-29.md` | MILESTONE: SSGI の albedo/emission を使用した色付き間接光（#21） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | NFP21, SSGI, COLOR, BOUNCE |
-| 561 | `docs/planned/MILESTONE_NFP22_GI_SETTINGS_EXPOSURE_2026-11-29.md` | MILESTONE: GI 設定 API の公開と有効化（#22） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP22, SETTINGS, EXPOSURE |
-| 562 | `docs/planned/MILESTONE_NFP23_PROFILER_TELEMETRY_2026-11-29.md` | MILESTONE: パフォーマンスプロファイラのテレメトリ実測接続（#23） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | NFP23, PROFILER, TELEMETRY |
-| 563 | `docs/planned/MILESTONE_NFP24_PYTHON_LAYER_TYPES_2026-11-29.md` | MILESTONE: Python API のレイヤー種別拡張（#24） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP24, PYTHON, LAYER, TYPES |
-| 564 | `docs/planned/MILESTONE_NFP25_ROTATION_TURNS_UI_2026-11-29.md` | MILESTONE: RotationTurns の編集露出（#25） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | NFP25, ROTATION, TURNS |
-| 565 | `docs/planned/MILESTONE_NFP26_VIEWER_FOOTER_TELEMETRY_2026-11-29.md` | MILESTONE: Composition Viewer フッターの実データ接続（#26） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP26, VIEWER, FOOTER, TELEMETRY |
-| 566 | `docs/planned/MILESTONE_NFP27_STATUS_BAR_CONSOLE_2026-11-29.md` | MILESTONE: ステータスバー Console 項目の配線（#27） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | NFP27, STATUS, BAR, CONSOLE |
-| 567 | `docs/planned/MILESTONE_NFP28_TERRAIN_PARTICLE_EMISSION_2026-11-29.md` | MILESTONE: 地形駆動パーティクル放出（#28） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | --- | 3.0 KB | NFP28, TERRAIN, PARTICLE, EMISSION |
-| 568 | `docs/planned/MILESTONE_NFP29_BASE_DETAIL_SEPARATION_2026-11-29.md` | MILESTONE: Base/Detail 分離による質感と色調の独立編集（#29） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | --- | 3.4 KB | NFP29, BASE, DETAIL, SEPARATION |
-| 569 | `docs/planned/MILESTONE_NFP30_SEAMLESS_TEXTURE_2026-11-29.md` | MILESTONE: 写真からシームレステクスチャ生成（#30） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | --- | 3.1 KB | NFP30, SEAMLESS, TEXTURE |
-| 570 | `docs/planned/MILESTONE_NFP31_FBX_BONE_OVERLAY_2026-11-29.md` | MILESTONE: 3D FBX ボーン／ゴースト表示（#31） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.2 KB | NFP31, FBX, BONE, OVERLAY |
-| 571 | `docs/planned/MILESTONE_NFP32_METADATA_VECTOR_CONSUMER_2026-11-29.md` | MILESTONE: コンポジション特徴ベクトルの実利用（#32） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP32, METADATA, VECTOR, CONSUMER |
-| 572 | `docs/planned/MILESTONE_NFP33_COLOR_CONSTRAINTS_ENFORCEMENT_2026-11-29.md` | MILESTONE: Color Constraints の評価・保存接続（#33） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | NFP33, COLOR, CONSTRAINTS, ENFORCEMENT |
+| 540 | `docs/planned/MILESTONE_NFP01_OFFLINE_FXAA_2026-11-29.md` | MILESTONE: 最終レンダーへの FXAA 配線（#01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | NFP01, OFFLINE, FXAA |
+| 541 | `docs/planned/MILESTONE_NFP02_OFFLINE_MSAA_2026-11-29.md` | MILESTONE: 最終レンダーへの MSAA 4x 配線（#02） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP02, OFFLINE, MSAA |
+| 542 | `docs/planned/MILESTONE_NFP03_LAYER_HISTORY_INVALIDATION_2026-11-29.md` | MILESTONE: 時間履歴スロットの明示的解放（#03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | NFP03, LAYER, HISTORY, INVALIDATION |
+| 543 | `docs/planned/MILESTONE_NFP04_ACCUMULATOR_PASS_TRAILS_2026-11-29.md` | MILESTONE: AccumulatorPass の実利用（トレイル／長時間露光）（#04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP04, ACCUMULATOR, PASS, TRAILS |
+| 544 | `docs/planned/MILESTONE_NFP05_OFFSCREEN_EFFECT_SAMPLER_2026-11-29.md` | MILESTONE: オフスクリーン EffectContext へのサンプラー配線（#05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.2 KB | NFP05, OFFSCREEN, EFFECT, SAMPLER |
+| 545 | `docs/planned/MILESTONE_NFP06_FINAL_RENDER_QUALITY_2026-11-29.md` | MILESTONE: 最終書き出しのエフェクト品質強制解除（#06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP06, FINAL, RENDER, QUALITY |
+| 546 | `docs/planned/MILESTONE_NFP07_SVG_CLIP_MASK_IMPORT_2026-11-29.md` | MILESTONE: SVG インポートの clip/mask/use 対応（#07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP07, SVG, CLIP, MASK, IMPORT |
+| 547 | `docs/planned/MILESTONE_NFP08_AVSYNC_BRIDGE_2026-11-29.md` | MILESTONE: AVSyncBridge の再生サービス接続（#08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP08, AVSYNC, BRIDGE |
+| 548 | `docs/planned/MILESTONE_NFP09_AUDIO_MIXER_FX_CHAIN_2026-11-29.md` | MILESTONE: AudioMixerChannelStrip の FX チェーン配線（#09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.6 KB | NFP09, AUDIO, MIXER, CHAIN |
+| 549 | `docs/planned/MILESTONE_NFP10_SUBPROCESS_PLUGIN_REGISTRY_2026-11-29.md` | MILESTONE: サブプロセスプラグインのレジストリ登録（#10） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP10, SUBPROCESS, PLUGIN, REGISTRY |
+| 550 | `docs/planned/MILESTONE_NFP11_AUDIO_TO_KEYFRAMES_2026-11-29.md` | MILESTONE: オーディオからキーフレームへの焼き込み（#11） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.2 KB | NFP11, AUDIO, KEYFRAMES |
+| 551 | `docs/planned/MILESTONE_NFP12_TEMPO_GRID_SNAP_2026-11-29.md` | MILESTONE: 既存キーのテンポグリッド・スナップ（#12） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP12, TEMPO, GRID, SNAP |
+| 552 | `docs/planned/MILESTONE_NFP13_COMPOSITION_SEARCH_2026-11-29.md` | MILESTONE: 構造化されたコンポジション検索 UI（#13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP13, COMPOSITION, SEARCH |
+| 553 | `docs/planned/MILESTONE_NFP14_CUSTOM_EXPRESSION_BUILTINS_2026-11-29.md` | MILESTONE: カスタム式関数レジストリの公開（#14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP14, CUSTOM, EXPRESSION, BUILTINS |
+| 554 | `docs/planned/MILESTONE_NFP15_HEALTH_PROBLEM_VIEW_DOCK_2026-11-29.md` | MILESTONE: Health Dashboard / Problem View のドック公開（#15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP15, HEALTH, PROBLEM, VIEW, DOCK |
+| 555 | `docs/planned/MILESTONE_NFP16_SNAPSHOT_COMPARE_DOCK_2026-11-29.md` | MILESTONE: Snapshot Compare のドック公開（#16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP16, SNAPSHOT, COMPARE, DOCK |
+| 556 | `docs/planned/MILESTONE_NFP17_TEMPLATE_PARAM_WRITE_BACK_2026-11-29.md` | MILESTONE: テンプレートパラメータの書き戻し（#17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | NFP17, TEMPLATE, PARAM, WRITE, BACK |
+| 557 | `docs/planned/MILESTONE_NFP18_DEPTH_FLASH_FILL_2026-11-29.md` | MILESTONE: 深度連動フラッシュ／ストロボフィル（#18） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | 2026-11-30 | 3.9 KB | NFP18, DEPTH, FLASH, FILL |
+| 558 | `docs/planned/MILESTONE_NFP19_CONTENT_LOCK_DITHER_2026-11-29.md` | MILESTONE: 動きに追従するディザ位相（content-lock）（#19） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | 2026-11-30 | 3.4 KB | NFP19, CONTENT, LOCK, DITHER |
+| 559 | `docs/planned/MILESTONE_NFP20_CAMERA_FRUSTUM_STYLES_2026-11-29.md` | MILESTONE: カメラフラスタム表現モデルの切替（#20） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | NFP20, CAMERA, FRUSTUM, STYLES |
+| 560 | `docs/planned/MILESTONE_NFP21_SSGI_COLOR_BOUNCE_2026-11-29.md` | MILESTONE: SSGI の albedo/emission を使用した色付き間接光（#21） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | NFP21, SSGI, COLOR, BOUNCE |
+| 561 | `docs/planned/MILESTONE_NFP22_GI_SETTINGS_EXPOSURE_2026-11-29.md` | MILESTONE: GI 設定 API の公開と有効化（#22） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP22, SETTINGS, EXPOSURE |
+| 562 | `docs/planned/MILESTONE_NFP23_PROFILER_TELEMETRY_2026-11-29.md` | MILESTONE: パフォーマンスプロファイラのテレメトリ実測接続（#23） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP23, PROFILER, TELEMETRY |
+| 563 | `docs/planned/MILESTONE_NFP24_PYTHON_LAYER_TYPES_2026-11-29.md` | MILESTONE: Python API のレイヤー種別拡張（#24） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP24, PYTHON, LAYER, TYPES |
+| 564 | `docs/planned/MILESTONE_NFP25_ROTATION_TURNS_UI_2026-11-29.md` | MILESTONE: RotationTurns の編集露出（#25） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | NFP25, ROTATION, TURNS |
+| 565 | `docs/planned/MILESTONE_NFP26_VIEWER_FOOTER_TELEMETRY_2026-11-29.md` | MILESTONE: Composition Viewer フッターの実データ接続（#26） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP26, VIEWER, FOOTER, TELEMETRY |
+| 566 | `docs/planned/MILESTONE_NFP27_STATUS_BAR_CONSOLE_2026-11-29.md` | MILESTONE: ステータスバー Console 項目の配線（#27） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | NFP27, STATUS, BAR, CONSOLE |
+| 567 | `docs/planned/MILESTONE_NFP28_TERRAIN_PARTICLE_EMISSION_2026-11-29.md` | MILESTONE: 地形駆動パーティクル放出（#28） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP28, TERRAIN, PARTICLE, EMISSION |
+| 568 | `docs/planned/MILESTONE_NFP29_BASE_DETAIL_SEPARATION_2026-11-29.md` | MILESTONE: Base/Detail 分離による質感と色調の独立編集（#29） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | 2026-11-30 | 3.4 KB | NFP29, BASE, DETAIL, SEPARATION |
+| 569 | `docs/planned/MILESTONE_NFP30_SEAMLESS_TEXTURE_2026-11-29.md` | MILESTONE: 写真からシームレステクスチャ生成（#30） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | 2026-11-30 | 3.1 KB | NFP30, SEAMLESS, TEXTURE |
+| 570 | `docs/planned/MILESTONE_NFP31_FBX_BONE_OVERLAY_2026-11-29.md` | MILESTONE: 3D FBX ボーン／ゴースト表示（#31） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.2 KB | NFP31, FBX, BONE, OVERLAY |
+| 571 | `docs/planned/MILESTONE_NFP32_METADATA_VECTOR_CONSUMER_2026-11-29.md` | MILESTONE: コンポジション特徴ベクトルの実利用（#32） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP32, METADATA, VECTOR, CONSUMER |
+| 572 | `docs/planned/MILESTONE_NFP33_COLOR_CONSTRAINTS_ENFORCEMENT_2026-11-29.md` | MILESTONE: Color Constraints の評価・保存接続（#33） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP33, COLOR, CONSTRAINTS, ENFORCEMENT |
 | 573 | `docs/planned/MILESTONE_NLE_CORE_COMPLETION_2026-08-21.md` | マイルストーン: NLE Core 完成度向上(編集操作・OTIO・Undo) | 2026-08-21 | In Progress | 2026-08-22 | 7.2 KB | NLE, CORE, COMPLETION |
 | 574 | `docs/planned/MILESTONE_NOISE_LAYER_2026-08-24.md` | MILESTONE: 独立ノイズレイヤー（ArtifactNoiseLayer） | 2026-08-30 | In Progress（コア実装・詳細設定付き作成導線・プリセット選択 UI・Automation API・GPU compute 経路を実装済み。アニメーション、runtime parity は未完了） | 2026-08-31 | 5.5 KB | NOISE, LAYER |
 | 575 | `docs/planned/MILESTONE_NRD_RAY_TRACING_DENOISER_2026-07-19.md` | Milestone: NRD Ray-Tracing Denoiser Integration | 2026-08-04 | --- | 2026-11-10 | 2.7 KB | NRD, RAY, TRACING, DENOISER |
@@ -1476,34 +1476,34 @@
 | 845 | `docs/planned/MILESTONE_VIRTUAL_TRANSITION_STACK_2026-11-20.md` | Virtual Transition / Transition Stack | 2026-11-23 | In Progress | 2026-11-29 | 29.8 KB | VIRTUAL, TRANSITION, STACK |
 | 846 | `docs/planned/MILESTONE_VISUAL_EFFECT_BUS_2026-06-02.md` | MILESTONE: Visual Effect Bus | 2026-06-02 | --- | 2026-08-16 | 6.1 KB | VISUAL, EFFECT, BUS |
 | 847 | `docs/planned/MILESTONE_VP_MOTIONPATH_OVERLAY_FIXES_2026-08-30.md` | マイルストーン: VP Motion Path Overlay Fixes (2026-08-30) | 2026-08-30 | --- | 2026-08-31 | 18.1 KB | MOTIONPATH, OVERLAY, FIXES |
-| 848 | `docs/planned/MILESTONE_VP_OFFLINE_RENDER_INDEX_2026-11-29.md` | VP とオフラインレンダリング 新機能案 索引（17 件） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 4.4 KB | OFFLINE, RENDER, INDEX |
+| 848 | `docs/planned/MILESTONE_VP_OFFLINE_RENDER_INDEX_2026-11-29.md` | VP とオフラインレンダリング 新機能案 索引（17 件） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 4.4 KB | OFFLINE, RENDER, INDEX |
 | 849 | `docs/planned/MILESTONE_VP_PLANE_IMAGE_DIRECT_EDIT_TODO_2026-09-04.md` | MILESTONE: VP Plane/Image Layer Direct Edit TODO (2026-09-04) | 2026-09-04 | Draft (未着手) | 2026-09-18 | 9.9 KB | PLANE, IMAGE, DIRECT, EDIT |
 | 850 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-29.md` | マイルストーン: VP + Timeline Hot-Path Stability (2026-08-29) | 2026-08-29 | --- | 2026-08-30 | 14.1 KB | TIMELINE, HOTPATH, STABILITY |
 | 851 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30.md` | MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30 | 2026-08-29 | In Progress — static triage complete for Phase 1 | 2026-08-31 | 15.8 KB | TIMELINE, HOTPATH, STABILITY |
-| 852 | `docs/planned/MILESTONE_VPO01_GIZMO_DISPLAY_SCALE_2026-11-29.md` | MILESTONE: Gizmo 表示スケールの実装（VPO01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.6 KB | VPO01, GIZMO, DISPLAY, SCALE |
-| 853 | `docs/planned/MILESTONE_VPO02_RULER_UNITS_ORIGIN_2026-11-29.md` | MILESTONE: 定規単位と原点モードの描画反映（VPO02） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | VPO02, RULER, UNITS, ORIGIN |
-| 854 | `docs/planned/MILESTONE_VPO03_CULLING_STATS_OVERLAY_2026-11-29.md` | MILESTONE: Frustum culling 統計オーバーレイ（VPO03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | VPO03, CULLING, STATS, OVERLAY |
-| 855 | `docs/planned/MILESTONE_VPO04_ZOOM_LIMITS_CONFIG_2026-11-29.md` | MILESTONE: ズーム上限とフィット余白の設定化（VPO04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.5 KB | VPO04, ZOOM, LIMITS, CONFIG |
-| 856 | `docs/planned/MILESTONE_VPO05_SSGI_HISTORY_RESET_2026-11-29.md` | MILESTONE: SSGI 履歴のカット／シーク時リセット（VPO05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | VPO05, SSGI, HISTORY, RESET |
-| 857 | `docs/planned/MILESTONE_VPO06_MULTICHANNEL_FINAL_EFFECTS_2026-11-29.md` | MILESTONE: マルチチャンネル／Deep Beauty への最終効果（VPO06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | VPO06, MULTICHANNEL, FINAL, EFFECTS |
-| 858 | `docs/planned/MILESTONE_VPO07_ENV_MAP_OFFLINE_2026-11-29.md` | MILESTONE: HDRI／skybox のオフライン伝播（VPO07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | VPO07, ENV, MAP, OFFLINE |
-| 859 | `docs/planned/MILESTONE_VPO08_SCENE_LIGHTS_OFFLINE_2026-11-29.md` | MILESTONE: シーンライトのオフライン伝播（VPO08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.8 KB | VPO08, SCENE, LIGHTS, OFFLINE |
-| 860 | `docs/planned/MILESTONE_VPO09_INPLACE_FAILED_FRAME_REPAIR_2026-11-29.md` | MILESTONE: 失敗フレームの元シーケンスへの再描画（VPO09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | VPO09, INPLACE, FAILED, FRAME, REPAIR |
-| 861 | `docs/planned/MILESTONE_VPO10_REQUEUE_FIDELITY_2026-11-29.md` | MILESTONE: 完了履歴からの再キュー設定忠実性（VPO10） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | VPO10, REQUEUE, FIDELITY |
-| 862 | `docs/planned/MILESTONE_VPO11_VERSIONING_POLICY_2026-11-29.md` | MILESTONE: 全開始経路で統一した非上書きポリシー（VPO11） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | VPO11, VERSIONING, POLICY |
-| 863 | `docs/planned/MILESTONE_VPO12_EXTERNAL_ENCODE_FIDELITY_2026-11-29.md` | MILESTONE: 外部レンダラ後のエンコード設定忠実性（VPO12） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.7 KB | VPO12, EXTERNAL, ENCODE, FIDELITY |
-| 864 | `docs/planned/MILESTONE_VPO13_EFFECTIVE_SIZE_PROPAGATION_2026-11-29.md` | MILESTONE: 実解像度のエンコーダ／HTML への伝播（VPO13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | VPO13, EFFECTIVE, SIZE, PROPAGATION |
-| 865 | `docs/planned/MILESTONE_VPO14_OFFLINE_CACHE_AGE_2026-11-29.md` | MILESTONE: オフライン GPU キャッシュの経年退休（VPO14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | VPO14, OFFLINE, CACHE, AGE |
-| 866 | `docs/planned/MILESTONE_VPO15_SURFACE_CACHE_KEY_UNITY_2026-11-29.md` | MILESTONE: レイヤーサーフェス key の共通化（VPO15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 2.9 KB | VPO15, SURFACE, CACHE, KEY, UNITY |
-| 867 | `docs/planned/MILESTONE_VPO16_DETERMINISTIC_RNG_2026-11-29.md` | MILESTONE: フレーム／ジョブ key による RNG 決定性（VPO16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.1 KB | VPO16, DETERMINISTIC, RNG |
-| 868 | `docs/planned/MILESTONE_VPO17_OFFLINE_PRECOMP_RESOLVER_2026-11-29.md` | MILESTONE: オフライン 3D プリコンポの GPU resolver（VPO17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | --- | 3.0 KB | VPO17, OFFLINE, PRECOMP, RESOLVER |
+| 852 | `docs/planned/MILESTONE_VPO01_GIZMO_DISPLAY_SCALE_2026-11-29.md` | MILESTONE: Gizmo 表示スケールの実装（VPO01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.6 KB | VPO01, GIZMO, DISPLAY, SCALE |
+| 853 | `docs/planned/MILESTONE_VPO02_RULER_UNITS_ORIGIN_2026-11-29.md` | MILESTONE: 定規単位と原点モードの描画反映（VPO02） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO02, RULER, UNITS, ORIGIN |
+| 854 | `docs/planned/MILESTONE_VPO03_CULLING_STATS_OVERLAY_2026-11-29.md` | MILESTONE: Frustum culling 統計オーバーレイ（VPO03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO03, CULLING, STATS, OVERLAY |
+| 855 | `docs/planned/MILESTONE_VPO04_ZOOM_LIMITS_CONFIG_2026-11-29.md` | MILESTONE: ズーム上限とフィット余白の設定化（VPO04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.5 KB | VPO04, ZOOM, LIMITS, CONFIG |
+| 856 | `docs/planned/MILESTONE_VPO05_SSGI_HISTORY_RESET_2026-11-29.md` | MILESTONE: SSGI 履歴のカット／シーク時リセット（VPO05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO05, SSGI, HISTORY, RESET |
+| 857 | `docs/planned/MILESTONE_VPO06_MULTICHANNEL_FINAL_EFFECTS_2026-11-29.md` | MILESTONE: マルチチャンネル／Deep Beauty への最終効果（VPO06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO06, MULTICHANNEL, FINAL, EFFECTS |
+| 858 | `docs/planned/MILESTONE_VPO07_ENV_MAP_OFFLINE_2026-11-29.md` | MILESTONE: HDRI／skybox のオフライン伝播（VPO07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO07, ENV, MAP, OFFLINE |
+| 859 | `docs/planned/MILESTONE_VPO08_SCENE_LIGHTS_OFFLINE_2026-11-29.md` | MILESTONE: シーンライトのオフライン伝播（VPO08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO08, SCENE, LIGHTS, OFFLINE |
+| 860 | `docs/planned/MILESTONE_VPO09_INPLACE_FAILED_FRAME_REPAIR_2026-11-29.md` | MILESTONE: 失敗フレームの元シーケンスへの再描画（VPO09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | VPO09, INPLACE, FAILED, FRAME, REPAIR |
+| 861 | `docs/planned/MILESTONE_VPO10_REQUEUE_FIDELITY_2026-11-29.md` | MILESTONE: 完了履歴からの再キュー設定忠実性（VPO10） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO10, REQUEUE, FIDELITY |
+| 862 | `docs/planned/MILESTONE_VPO11_VERSIONING_POLICY_2026-11-29.md` | MILESTONE: 全開始経路で統一した非上書きポリシー（VPO11） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO11, VERSIONING, POLICY |
+| 863 | `docs/planned/MILESTONE_VPO12_EXTERNAL_ENCODE_FIDELITY_2026-11-29.md` | MILESTONE: 外部レンダラ後のエンコード設定忠実性（VPO12） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO12, EXTERNAL, ENCODE, FIDELITY |
+| 864 | `docs/planned/MILESTONE_VPO13_EFFECTIVE_SIZE_PROPAGATION_2026-11-29.md` | MILESTONE: 実解像度のエンコーダ／HTML への伝播（VPO13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO13, EFFECTIVE, SIZE, PROPAGATION |
+| 865 | `docs/planned/MILESTONE_VPO14_OFFLINE_CACHE_AGE_2026-11-29.md` | MILESTONE: オフライン GPU キャッシュの経年退休（VPO14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO14, OFFLINE, CACHE, AGE |
+| 866 | `docs/planned/MILESTONE_VPO15_SURFACE_CACHE_KEY_UNITY_2026-11-29.md` | MILESTONE: レイヤーサーフェス key の共通化（VPO15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO15, SURFACE, CACHE, KEY, UNITY |
+| 867 | `docs/planned/MILESTONE_VPO16_DETERMINISTIC_RNG_2026-11-29.md` | MILESTONE: フレーム／ジョブ key による RNG 決定性（VPO16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | VPO16, DETERMINISTIC, RNG |
+| 868 | `docs/planned/MILESTONE_VPO17_OFFLINE_PRECOMP_RESOLVER_2026-11-29.md` | MILESTONE: オフライン 3D プリコンポの GPU resolver（VPO17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | VPO17, OFFLINE, PRECOMP, RESOLVER |
 | 869 | `docs/planned/MILESTONE_VR_XR_SUPPORT_2026-06-16.md` | M-XR-1 VR / XR Support Milestone | 2026-06-16 | --- | 2026-08-16 | 12.0 KB | SUPPORT |
 | 870 | `docs/planned/MILESTONE_VST3_HOST_2026-07-03.md` | M-VST3-1 VST3 + CLAP Host Integration Milestone | 2026-07-03 | In Progress — VST3／CLAP host 経路、AudioBus連鎖を含むfixtureテスト基盤を実装。第三者プラグイン互換とruntime受入が未完了。 | 2026-10-23 | 13.2 KB | VST3, HOST |
 | 871 | `docs/planned/MILESTONE_WEB_EXPORT_SVG_CSS_2026-06-16.md` | Milestone M-WEBEXPORT-1: SVG + CSS Keyframes + HTML Player Export | 2026-06-16 | --- | 2026-08-16 | 16.7 KB | WEB, EXPORT, SVG, CSS |
 | 872 | `docs/planned/MILESTONE_WORKSPACE_MANAGER_2026-03-29.md` | Milestone: Workspace Manager (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 3.8 KB | WORKSPACE, MANAGER |
 | 873 | `docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md` | ワークスペースプリセット管理の実装 | 2026-08-04 | --- | 2026-11-10 | 5.3 KB | WORKSPACE, PRESETS |
 | 874 | `docs/planned/MILESTONE_ZOOM_TO_FIT_2026-04-10.md` | ズームtoフィット機能の拡張 | 2026-08-15 | 実装完了（runtime検証待ち） | 2026-11-10 | 5.9 KB | ZOOM, FIT |
-| 875 | `docs/planned/MILESTONES_BACKLOG.md` | Milestones Backlog | 2026-11-29 | --- | 2026-11-29 | 317.7 KB | BACKLOG |
+| 875 | `docs/planned/MILESTONES_BACKLOG.md` | Milestones Backlog | 2026-11-29 | --- | 2026-11-30 | 317.7 KB | BACKLOG |
 | 876 | `docs/planned/NEXT_PHASE_ROADMAP.md` | プロジェクトビュー → タイムライン統合の次フェーズ提案 | 2026-06-07 | --- | 2026-11-10 | 9.1 KB | NEXT, PHASE, ROADMAP |
 | 877 | `docs/planned/P0_DESIGN_NOTES_2026-09-22.md` | P0 設計メモ — VIEWPORT_DCC_PARITY_C4D_HOUDINI_MAYA_2026-09-22 着手前調査 | 2026-09-22 | 着手前調査のみ。コード変更なし。 | 2026-09-22 | 21.9 KB | DESIGN, NOTES |
 | 878 | `docs/planned/PHYSICAL_LENS_FLARE_IMPLEMENTATION_2026-08-13.md` | 物理ベース・レンズフレア実装 手順書 | 2026-08-13 | --- | 2026-08-16 | 17.8 KB | PHYSICAL, LENS, FLARE, IMPLEMENTATION |
@@ -1582,7 +1582,7 @@
 | 24 | `docs/IMPL_DOF.md` | DOF (被写界深度) 実装詳細参照書 | --- | --- | 2026-07-19 | 5.3 KB | IMPL, DOF |
 | 25 | `docs/IMPL_SSAO.md` | SSAO 実装詳細参照書 | --- | --- | 2026-07-19 | 3.8 KB | IMPL, SSAO |
 | 26 | `docs/IMPL_TONE_MAPPING.md` | トーンマッピング 実装詳細参照書 | --- | --- | 2026-07-19 | 2.6 KB | IMPL, TONE, MAPPING |
-| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-11-26 | --- | 2026-11-26 | 333.6 KB | INDEX, GENERATED |
+| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-11-30 | --- | 2026-11-30 | 358.0 KB | INDEX, GENERATED |
 | 28 | `docs/LAYER_COMPOSITE_TEST_WIDGET.md` | レイヤーコンポジットテストウィジェット | --- | --- | 2026-03-16 | 5.4 KB | LAYER, COMPOSITE, TEST, WIDGET |
 | 29 | `docs/M-CP-1_CAMERA_PROJECTION_LOG.md` | M-CP-1: Camera Projection Integration - 実装ログ | 2026-03-31 | --- | 2026-04-01 | 12.0 KB | CAMERA, PROJECTION |
 | 30 | `docs/MILESTONE_ANALYSIS_FINAL_2026-04-27.md` | Milestone Implementation Analysis - 2026-04-27 (Final) | 2026-04-27 | --- | 2026-04-27 | 2.7 KB | ANALYSIS, FINAL |
@@ -1790,7 +1790,7 @@
 | 25 | `docs/worklog/RIG2D_COLLAB_CORE_EXPANSION_WORKLOG_2026-07-25.md` | RIG2D_COLLAB_CORE_EXPANSION_WORKLOG_2026-07-25 | 2026-07-25 | --- | 2026-07-25 | 2.9 KB | RIG2D, COLLAB, CORE, EXPANSION, WORKLOG |
 | 26 | `docs/worklog/SOFTBODY_GPU_UV_DEFORM_PROGRESS_2026-07-20.md` | SoftBody GPU UV Deformation Progress | 2026-07-20 | --- | 2026-07-20 | 0.8 KB | SOFTBODY, GPU, DEFORM, PROGRESS |
 | 27 | `docs/worklog/TOOLMODE_PLUGIN_CORE_FIX_WORKLOG_2026-07-25.md` | TOOLMODE_PLUGIN_CORE_FIX_WORKLOG_2026-07-25 | 2026-07-25 | --- | 2026-07-25 | 2.1 KB | TOOLMODE, PLUGIN, CORE, FIX, WORKLOG |
-| 28 | `docs/worklog/WORKLOG_2026-11-29_VP_OFFLINE_IMPL.md` | Worklog: VP／オフラインレンダリング S コスト改善の実装 | 2026-11-29 | --- | --- | 3.8 KB | WORKLOG, OFFLINE, IMPL |
+| 28 | `docs/worklog/WORKLOG_2026-11-29_VP_OFFLINE_IMPL.md` | Worklog: VP／オフラインレンダリング S コスト改善の実装 | 2026-11-30 | --- | 2026-11-30 | 4.4 KB | WORKLOG, OFFLINE, IMPL |
 | 29 | `docs/worklog/WORKLOG_GPU_RESIDENT_2026-09-12.md` | 作業ログ：GPU常駐化（2026-09-12） | 2026-09-13 | --- | 2026-09-14 | 6.5 KB | WORKLOG, GPU, RESIDENT |
 
 ---
