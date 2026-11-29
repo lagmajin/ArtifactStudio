@@ -1,8 +1,8 @@
 # Audio Mixer concept
 
-**最終更新:** 2026-09-08
+**最終更新:** 2026-11-23
 
-**採用状況:** 2026-09-08 ユーザー採用済み。主要外観・操作部品を実装。静的確認のみ、ビルド・テスト・実画面・実音声検証は未実施。内蔵 imagegen を使用。
+**採用状況:** 2026-09-08 ユーザー採用済み。主要外観・操作部品を実装。2026-11-23 時点でビルドは成功、実画面・実音声検証は未実施。内蔵 imagegen を使用。
 
 [モック画像](audio-mixer-dcc-concept-2026-09-08.png)
 
@@ -16,6 +16,47 @@
 - ノブは相対ドラッグ、Shift微調整、フォーカス内の矢印キーとホイール、Home／ダブルクリックの中央復帰。フェーダーはダブルクリックで0 dB復帰、フォーカス中のみホイール入力。既存の音量・パン・Mute/Solo・Undo経路を利用。
 - `Artifact/App/Icon/Studio/mixer_*.svg`: panel / routing / mute / solo / power / play / pause / stop のオリジナルSVGを追加して使用。既存のアイコンGLOBにより収集される。CMake編集・実行は行っていない。
 - Masterメーターへフェーダー位置を信号レベルとして表示していた処理を撤去。MasterのPanは操作不能と明示。
+
+## 2026-11-22 実装: チャンネル名のインライン編集
+
+- `ArtifactCompositionAudioMixerPresentation.cpp`: 各 source strip の名前ラベルをダブルクリック、またはフォーカス中の Enter でインライン編集へ入る。Enter で確定、Escape でキャンセル、フォーカスアウトで確定。
+- 確定時は既存 `ArtifactProjectService::renameLayerInCurrentComposition()` を呼ぶため、リネームの Undo／プロジェクト保存は既存経路をそのまま利用する。
+- 新規 signal/slot 接続は追加していない。エディタはコールバックで確定し、既存 `eventFilter` を拡張して入力を受け取る。固定キーは追加せず、Enter はフォーカス中の標準活性化として扱う。
+- 2026-08 の既知課題だった「layer volume/pan の二重適用」は現行ツリーで修正済み（この作業では変更していない）。
+- 検証結果（2026-11-22）: 既存ビルドツリー `out/build/x64-Debug-Agent` を再利用し、`Artifact` ターゲットのビルドは成功。初回リンクは `rc.exe` 不在（LNK1158）で失敗したが、Windows SDK の bin を PATH に追加して解消。
+- `ArtifactAudioLayer*` 統合テストは 4 件中 1 件通過（`ArtifactAudioLayerSourceRecoveryIntegrationTest`）、3 件失敗（Render / ProjectReload / SeekAlignment）。失敗内容は render/mux、mute mix、seek alignment のサンプル差で、テストソースはミキサーウィジェットを参照しておらず今回の変更とは無関係。
+- `ArtifactCoreAudioMixerRoutingTest` は既存テスト側のコンパイルエラー（`AudioMixerRoutingTest.cpp:307` の `SharedPtr` への raw pointer 変換、C2440）のため未実行。
+- 実画面・実音声・Undo／保存の実機一致は未確認。
+
+## 2026-11-23 実装: 状態集約とメーター改善
+
+- `ArtifactCompositionAudioMixerPresentation.cpp`: Master の静的出力プレースホルダをラウドネス表示へ置換。`AudioSpectrum::measurement()`（M / S / I / LRA / TP）を Core から直接読み、近似値であることをツールチップで明示。取得元は `AudioMixerMasterBus::coreBus()` の output buffer で、Advanced Mixer と同じ契約。
+- メーター更新を 4 引数 `setLevels(left, right, peakLeft, peakRight)` に統一し、ピーク線が現在値で上書きされないようにした。
+- `ArtifactAudioMixerControls.cpp`: `AudioLevelMeterWidget` がピークホールドを自前で保持し、`timerEvent` で 3 dB/500 ms ずつ減衰。ダブルクリックで `resetPeaks()`。新規 signal/slot 接続なし。
+- ビルドは `Artifact` ターゲットで成功（2026-11-23）。実画面・実音声でのメーター追従、ラウドネス値の外部メーター一致は未検証。
+
+## 2026-11-23 実装: route graph 診断
+
+- `AudioMixerWidget` の既存 PDC / Tail ラベルを read-only の route graph 表示へ拡張。バス数、各バスの primary route（`bus -> target`）、sidechain send（送り先・量・pre/post）、PDC / Tail を 1 枚で読める。
+- Core の `getAllBuses()` / `getRoutingTarget()` / `getSideChainSends()` / `isSideChainSendPreFader()` / `graphLatencySamples()` / `graphTailSamples()` のみを使用。新規 signal/slot 接続なし。
+- 既存 `updateAllMeters()` のタイマーから 500 ms 間隔で更新し、30 fps のたびにバスを走査しない。表示行は 12 行までに制限。
+- 初回ビルドは別セッションのビルドと競合して post-build の翻訳コピーが失敗したが、競合終了後の再ビルドで成功。実画面での経路表示・更新頻度は未検証。
+
+## 2026-11-23 実装: gain staging 表示
+
+- 同じ診断ラベルへゲイン所有箇所を追加。各バス行に `bus neutral`（Layer bus は PCM 側でゲイン適用済みのためフェーダーが無効）または `bus X dB`（Group / Return / VCA）を表示。
+- 末尾に `Gain: layer PCM -> bus neutral -> master X dB -> out Y dB [MUTED]` を表示。X は Core master bus、Y は `ArtifactAudioService::masterVolume()` を dB 変換した playback 出力ゲイン。
+- layer 側の fader / clip gain / fade が先に掛かり、bus が中立であることを明示することで、二重適用や無音の原因を追えるようにした。新規 signal/slot 接続なし。
+- ビルドは `Artifact` ターゲットで成功。実画面での数値と実際の出力の一致は未検証。
+
+## 2026-11-23 精査結果の修正（1〜5）
+
+1. **ピークリセット**: `AudioLevelMeterWidget` に `peaksResetRequested` コールバックを追加し、ダブルクリック時に strip 側の保持ピークもクリア。未接続だった `AudioMixer::resetAllPeaks()` をフッターの `Reset Peaks` ボタンへ接続（既存 `AudioRoutingButton` の callback を使用、新規 signal/slot なし）。
+2. **Layer bus フェーダー**: `AudioMixerWidget` で Layer bus のフェーダーを disabled にし、音量はレイヤー PCM 側で行う旨をツールチップ／AccessibleDescription で明示。
+3. **停止時リセット**: strip / master 行の `timerEvent`（500 ms）で `ArtifactPlaybackService::isStopped()` を見て、ピークとラウドネス表示をリセット。`updateLoudness()` は停止中は測定を再開しない。
+4. **状態集約**: Composition Mixer のサマリに `gain: master X dB -> out Y dB` を追加。
+5. **waveform**: strip に `AudioMixerWaveformWidget`（owner-draw）を追加し、`ArtifactAudioLayer::buildWaveformData(128)` の peaks をレイヤー ID 変更時のみ再生成して表示。
+- ビルドは `Artifact` ターゲットで成功。実画面・実音声でのピーク／ラウドネス追従、waveform の見え方、多数レイヤー時のレイアウトは未検証。
 
 ## 部品生成と適用範囲
 
