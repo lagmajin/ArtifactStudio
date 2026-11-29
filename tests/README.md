@@ -1,19 +1,26 @@
 # Artifact Suite テストガイド
 
-**最終更新:** 2026-11-21
+**最終更新:** 2026-11-27
 
 ## テストの実行方法
 
+`x64-Debug-Tests` preset は `x64-Debug-Agent` と同じ build tree（同じ generator / toolchain / compiler / configuration）を使い、`ARTIFACT_BUILD_TESTS=ON` だけを追加します。既存の library / module artifact はそのまま再利用されます。
+
 ```bash
 # Configure the shared repository build tree with tests enabled
-cmake --preset x64-Debug-Agent -DARTIFACT_BUILD_TESTS=ON
+cmake --preset x64-Debug-Tests
 
 # Build only the requested test target
-cmake --build --preset x64-Debug-Agent --target <TestTarget>
+cmake --build --preset x64-Debug-Tests --target <TestTarget>
 
 # Run only the requested test
-ctest --test-dir out/build/x64-Debug-Agent -C Debug -R "^<TestName>$" --output-on-failure
+ctest --preset x64-Debug-Tests -R "^<TestName>$"
+
+# Filter by label
+ctest --preset x64-Debug-Tests -L contract
 ```
+
+`ctest --preset x64-Debug-Tests` は失敗したテストの出力を表示し、結果を `out/test-results/x64-Debug-Tests/results.xml`（JUnit XML）へ書き出します。テストが1件も登録されていない build tree では `noTestsAction: error` により明示的に失敗します。
 
 ルートのテスト target はアプリ本体と同じ CMake build tree に登録し、既存の production library target をリンクします。テストごとに別の `build` directory を作ると、共通 library・module・package の生成物を再利用できません。generator、toolchain、compiler、configuration が異なる場合は互換な生成物を共有できないため、preset ごとの build tree を維持してください。
 
@@ -31,8 +38,32 @@ artifact_add_test(MyComponentTest
         MyComponentTest.cpp
     LIBS
         MyComponentLib
+    LABELS "core;cpu;contract"
+    TIMEOUT 60
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+    RUN_SERIAL
 )
 ```
+
+`artifact_add_test()` は `SOURCES` / `LIBS` に加えて `LABELS` / `TIMEOUT` / `ENVIRONMENT` / `RUN_SERIAL` / `DISCOVER_CASES` を受け取ります。Windows では `$<TARGET_RUNTIME_DLLs>` を実行ファイル隣へコピーし、`PATH` の先頭にそのディレクトリを追加します。`QApplication` を `QT_QPA_PLATFORM=offscreen` で動かすテスト向けには、Qt の offscreen プラグインディレクトリを `QT_QPA_PLATFORM_PLUGIN_PATH` に設定するため、プラグインを手動配置する必要はありません。`ENVIRONMENT` に `VAR=VALUE` を複数並べると CTest の環境変数として登録されます。
+
+`GTEST_SKIP()` でスキップしたテストは CTest 上で `Skipped` と表示されます（helper が `SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]"` を設定）。スキップを「成功」と取り違えないよう、CI では `Skipped` 件数を確認してください。
+
+`DISCOVER_CASES` を付けると `TEST()` / `TEST_F()` ごとに CTest エントリが作られ、`ctest --preset x64-Debug-Tests -R "MyComponentTest.MySuite.MyCase"` のようにケース単体で実行できます。
+
+```cmake
+artifact_add_test(MyComponentTest
+    SOURCES MyComponentTest.cpp
+    LIBS MyComponentLib
+    LABELS "core;cpu;contract"
+    DISCOVER_CASES
+)
+```
+
+注意点:
+- ケース単位登録では CTest 名が `MyComponentTest.MySuite.MyCase` になるため、登録後に `set_tests_properties(MyComponentTest ...)` を呼んでも効きません。ラベル・タイムアウト・環境変数は `artifact_add_test()` の引数で渡してください。
+- discovery はビルド後に実行ファイルを `--gtest_list_tests` で起動します。ビルド時実行を避けたい場合は `DISCOVER_CASES` を使わず、実行ファイル単位の登録のままにしてください。
+- discovery 経路のプロパティは生成スクリプト経由で再生されるため、`$<TARGET_FILE_DIR:...>` のようなターゲット依存の生成式は評価されません。パスを渡す場合は configure 時に確定した値を使ってください。
 
 ## ArtifactCore standalone suites
 

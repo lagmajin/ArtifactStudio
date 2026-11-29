@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 #include <QApplication>
+#include <QColor>
 #include <QCoreApplication>
 #include <QJsonArray>
 #include <QImage>
@@ -8,10 +9,12 @@
 #include <QMouseEvent>
 #include <QJsonObject>
 #include <QPointF>
+#include <QSize>
 #include <QWidget>
 
 #include <array>
 #include <cstdint>
+#include <utility>
 
 import Artifact.Composition.Abstract;
 import Artifact.Composition.InitParams;
@@ -456,8 +459,8 @@ TEST(ArtifactVirtualTransitionStackContractTest,
         QStringLiteral("render-order"), 0));
     const auto moved = composition.evaluateTimelineTransitionAtFrame(15);
 
-    // This covers model-to-evaluation propagation only. Renderer insertion
-    // order remains a separate, still-unimplemented contract.
+    // Model-to-evaluation propagation only here; pixel-level insertion order is
+    // covered by DrawPlanPixelCompositeFollowsStackPosition below.
     EXPECT_NE(before.stackPosition, moved.stackPosition);
 }
 
@@ -626,5 +629,143 @@ TEST(ArtifactVirtualTransitionStackContractTest,
         }
     }
     EXPECT_TRUE(sawCompositeAtOne);
+}
+
+// Consumes the same draw plan the production CPU-final loop walks, using the
+// same public crossfade primitive (SoftwareRender::blendCrossfadeTile). This
+// closes the "insertion order only propagates to evaluation values" gap: the
+// visible pixel result must change when stackPosition moves the composite
+// across an opaque layer.
+TEST(ArtifactVirtualTransitionStackContractTest,
+     DrawPlanPixelCompositeFollowsStackPosition)
+{
+    constexpr int kSize = 16;
+    Artifact::ArtifactCompositionInitParams params(
+        ArtifactCore::UniString(QStringLiteral("PixelOrder")),
+        ArtifactCore::FloatColor(0.0f, 0.0f, 0.0f, 1.0f));
+    params.setResolution(kSize, kSize);
+    params.setFrameRate(24.0);
+    params.setDurationFrames(100);
+    Artifact::ArtifactAbstractComposition composition(
+        ArtifactCore::CompositionID(), params);
+    Artifact::ArtifactLayerFactory factory;
+
+    // Stack order (bottom -> top): A (red), Between (opaque green), B (blue).
+    const std::array<QColor, 3> layerColors = {
+        QColor(255, 0, 0, 255),
+        QColor(0, 255, 0, 255),
+        QColor(0, 0, 255, 255)};
+
+    ArtifactCore::ArtifactArray<Artifact::ArtifactAbstractLayerPtr> layers;
+    for (const auto& name : {QStringLiteral("A"), QStringLiteral("Between"),
+                             QStringLiteral("B")}) {
+        Artifact::ArtifactSolidLayerInitParams layerParams(name);
+        layerParams.setWidth(kSize);
+        layerParams.setHeight(kSize);
+        const auto result = factory.createLayer(layerParams);
+        ASSERT_TRUE(result.success);
+        ASSERT_TRUE(composition.appendLayerTop(result.layer).success);
+        layers.append(result.layer);
+    }
+
+    auto transition = makeTransition(QStringLiteral("pixel-order"),
+                                     QStringLiteral("A"), QStringLiteral("B"),
+                                     10, 20);
+    transition.leftLayerId = layers[0]->id();
+    transition.rightLayerId = layers[2]->id();
+    transition.easing = QStringLiteral("Linear");
+    composition.addTimelineTransition(transition);
+
+    const auto renderAtStackPosition = [&](qint32 stackPosition) {
+        ArtifactCore::ArtifactArray<
+            Artifact::CompositionTimelineTransitionEvaluation> evaluations;
+        ArtifactCore::ArtifactArray<
+            Artifact::CompositionTimelineTransitionDrawStep> steps;
+        evaluations.reserve(4);
+        steps.reserve(8);
+
+        EXPECT_TRUE(composition.setTimelineTransitionStackPosition(
+            QStringLiteral("pixel-order"), stackPosition));
+        composition.buildTimelineTransitionDrawPlan(15, evaluations, steps);
+
+        QImage canvas(kSize, kSize, QImage::Format_RGBA8888);
+        canvas.fill(Qt::transparent);
+
+        std::array<QImage, 2> capturedSourceTiles;
+        int capturedEvaluation = -1;
+        bool composited = false;
+        for (const auto& step : steps) {
+            const bool transitionStep =
+                step.evaluationIndex >= 0 &&
+                step.evaluationIndex <
+                    static_cast<qint32>(evaluations.size());
+            if (step.kind ==
+                Artifact::CompositionTimelineTransitionDrawStep::Kind::TransitionComposite) {
+                if (!transitionStep || capturedEvaluation != step.evaluationIndex ||
+                    capturedSourceTiles[0].isNull() ||
+                    capturedSourceTiles[1].isNull()) {
+                    continue;
+                }
+                const auto& evaluation = evaluations[step.evaluationIndex];
+                const QImage& leftTile = capturedSourceTiles[0];
+                const QImage& rightTile = capturedSourceTiles[1];
+                composited = Artifact::SoftwareRender::blendCrossfadeTile(
+                    canvas, leftTile.constBits(),
+                    static_cast<std::size_t>(leftTile.bytesPerLine()),
+                    rightTile.constBits(),
+                    static_cast<std::size_t>(rightTile.bytesPerLine()), 0, 0,
+                    kSize, kSize,
+                    static_cast<float>(evaluation.hardCut
+                        ? (evaluation.progress < 0.5 ? 0.0 : 1.0)
+                        : evaluation.progress),
+                    1.0f, 1.0f, ArtifactCore::BlendMode::Normal);
+                continue;
+            }
+            if (step.kind !=
+                    Artifact::CompositionTimelineTransitionDrawStep::Kind::Layer ||
+                step.layerIndex < 0 ||
+                step.layerIndex >= static_cast<qint32>(layers.size())) {
+                continue;
+            }
+            if (transitionStep) {
+                // Source A/B are staged for the composite instead of being
+                // drawn at their natural stack positions (double-draw
+                // suppression is already encoded in the plan).
+                const auto& evaluation = evaluations[step.evaluationIndex];
+                if (capturedEvaluation != step.evaluationIndex) {
+                    capturedSourceTiles = {};
+                    capturedEvaluation = step.evaluationIndex;
+                }
+                QImage tile(kSize, kSize, QImage::Format_ARGB32_Premultiplied);
+                tile.fill(layerColors[step.layerIndex]);
+                if (step.layerIndex == evaluation.leftLayerStackIndex) {
+                    capturedSourceTiles[0] = tile;
+                } else if (step.layerIndex ==
+                           evaluation.rightLayerStackIndex) {
+                    capturedSourceTiles[1] = tile;
+                }
+                continue;
+            }
+            canvas.fill(layerColors[step.layerIndex]);
+        }
+        return std::pair<QImage, bool>{canvas, composited};
+    };
+
+    // Composite inserted below the opaque "Between" layer: the green layer wins.
+    const auto below = renderAtStackPosition(1);
+    ASSERT_TRUE(below.second);
+    const QColor belowPixel = below.first.pixelColor(kSize / 2, kSize / 2);
+    EXPECT_GT(belowPixel.green(), 200);
+    EXPECT_LT(belowPixel.red(), 40);
+    EXPECT_LT(belowPixel.blue(), 40);
+
+    // Composite inserted above "Between": the red/blue crossfade wins and the
+    // sources are not double-drawn at their natural positions.
+    const auto above = renderAtStackPosition(2);
+    ASSERT_TRUE(above.second);
+    const QColor abovePixel = above.first.pixelColor(kSize / 2, kSize / 2);
+    EXPECT_GT(abovePixel.red(), 60);
+    EXPECT_GT(abovePixel.blue(), 60);
+    EXPECT_LT(abovePixel.green(), 60);
 }
 

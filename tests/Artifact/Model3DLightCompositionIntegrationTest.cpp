@@ -1843,8 +1843,8 @@ void exerciseCompositionLight(Artifact::LightType type,
             }
             QJsonObject manifest;
             manifest.insert(QStringLiteral("mode"), static_cast<int>(mode));
-            manifest.insert(QStringLiteral("width"), outputDesc.Width);
-            manifest.insert(QStringLiteral("height"), outputDesc.Height);
+            manifest.insert(QStringLiteral("width"), static_cast<qint64>(outputDesc.Width));
+            manifest.insert(QStringLiteral("height"), static_cast<qint64>(outputDesc.Height));
             manifest.insert(QStringLiteral("format"), QStringLiteral("RGBA32F"));
             manifest.insert(QStringLiteral("nonFiniteValues"),
                             static_cast<qint64>(nonFiniteValues));
@@ -3390,7 +3390,8 @@ TEST(Model3DLightCompositionIntegrationTest,
         Artifact::FixedGeometry3D::Cube);
     ASSERT_TRUE(model);
     model->setLayerName(QStringLiteral("Animated emissive 3D cube"));
-    model->transform3D().setCurrentScale(70.0f, 70.0f, 70.0f);
+    model->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
+                                 70.0f, 70.0f, 70.0f);
     model->transform3D().setCurrentPosition(width * 0.36f, height * 0.46f);
     model->transform3D().setCurrentPositionZ(0.0f);
     ASSERT_TRUE(model->setLayerPropertyValue(
@@ -3412,7 +3413,8 @@ TEST(Model3DLightCompositionIntegrationTest,
         Artifact::FixedGeometry3D::Cube);
     ASSERT_TRUE(verticalModel);
     verticalModel->setLayerName(QStringLiteral("Vertically animated 3D cube"));
-    verticalModel->transform3D().setCurrentScale(46.0f, 46.0f, 46.0f);
+    verticalModel->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
+                                         46.0f, 46.0f, 46.0f);
     verticalModel->transform3D().setCurrentPosition(width * 0.57f,
                                                     height * 0.42f);
     verticalModel->transform3D().setCurrentPositionZ(-120.0f);

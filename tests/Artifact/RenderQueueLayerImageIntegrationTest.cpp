@@ -1534,6 +1534,126 @@ TEST(RenderQueueLayerImageIntegrationTest,
 }
 
 TEST(RenderQueueLayerImageIntegrationTest,
+     BeautyPngAppliesLocalFog)
+{
+    QTemporaryDir projectRoot;
+    ASSERT_TRUE(projectRoot.isValid());
+    qputenv("ARTIFACT_UI_TEST_PROJECT_ROOT", projectRoot.path().toUtf8());
+    QCoreApplication::setApplicationName(QStringLiteral("ArtifactStudioUiTest"));
+    QStandardPaths::setTestModeEnabled(true);
+    auto& projects = Artifact::ArtifactProjectManager::getInstance();
+    auto* queue = Artifact::ArtifactRenderQueueService::instance();
+    ASSERT_NE(queue, nullptr);
+    queue->removeAllRenderQueues();
+    queue->clearCompletedJobHistory();
+    struct Cleanup final {
+        Artifact::ArtifactProjectManager& projects;
+        Artifact::ArtifactRenderQueueService* queue;
+        ~Cleanup()
+        {
+            queue->removeAllRenderQueues();
+            projects.closeCurrentProject();
+        }
+    } cleanup{projects, queue};
+
+    projects.closeCurrentProject();
+    projects.createProject(QStringLiteral("RenderQueueLocalFogTest"), true);
+    ASSERT_TRUE(projects.isProjectCreated());
+    constexpr int width = 320;
+    constexpr int height = 180;
+    Artifact::ArtifactCompositionInitParams params;
+    params.setCompositionName(ArtifactCore::UniString(QStringLiteral("Local Fog Beauty")));
+    params.setResolution(width, height);
+    params.setFrameRate(30.0);
+    params.setDurationFrames(3);
+    params.setBackgroundColor(
+        ArtifactCore::FloatColor(0.1f, 0.25f, 0.45f, 1.0f));
+    const auto created = projects.createComposition(params);
+    ASSERT_TRUE(created.success);
+    auto composition = projects.findComposition(created.id).ptr.lock();
+    ASSERT_TRUE(composition);
+
+    auto camera = ArtifactCore::makeShared<Artifact::ArtifactCameraLayer>();
+    camera->setActiveCamera(true);
+    camera->setProjectionMode(Artifact::ProjectionMode::Perspective);
+    camera->setUseManualFov(true);
+    camera->setFov(ArtifactCore::Units::Degrees{52.f});
+    camera->setNearClipPlane(ArtifactCore::Units::Pixels{1.f});
+    camera->setFarClipPlane(ArtifactCore::Units::Pixels{2000.f});
+    camera->transform3D().setCurrentPosition(width / 2.f, height / 2.f);
+    camera->transform3D().setCurrentPositionZ(500.f);
+    ASSERT_TRUE(composition->appendLayerTop(camera).success);
+
+    auto model = ArtifactCore::makeShared<Artifact::Artifact3DLayer>(
+        Artifact::FixedGeometry3D::Cube);
+    model->transform3D().setCurrentPosition(width / 2.f, height / 2.f);
+    ASSERT_TRUE(model->setLayerPropertyValue(
+        QStringLiteral("material.emission.color"), QColor(255, 255, 255)));
+    ASSERT_TRUE(model->setLayerPropertyValue(
+        QStringLiteral("material.emissionStrength"), 2.f));
+    ASSERT_TRUE(composition->appendLayerTop(model).success);
+
+    QString failure;
+    QImage baseline;
+    ASSERT_TRUE(addAndRender(queue, created.id, QStringLiteral("Local Fog Off"),
+        isolatedOutputPath(QStringLiteral("render_queue_local_fog_off.png")),
+        width, height, [&](const QImage& image) { baseline = image; return true; },
+        &failure)) << failure.toStdString();
+    ASSERT_FALSE(baseline.isNull());
+
+    auto fog = composition->localFog();
+    fog.enabled = true;
+    fog.minimum = QVector3D(0.f, -100.f, -200.f);
+    fog.maximum = QVector3D(320.f, 280.f, 300.f);
+    fog.tint = QVector3D(0.08f, 0.4f, 0.85f);
+    fog.density = 0.03f;
+    composition->setLocalFog(fog);
+    ASSERT_TRUE(addAndRender(queue, created.id, QStringLiteral("Local Fog On"),
+        isolatedOutputPath(QStringLiteral("render_queue_local_fog_on.png")),
+        width, height, [&](const QImage& image) {
+            if (image.size() != baseline.size()) {
+                return false;
+            }
+            const QColor background = baseline.pixelColor(0, 0);
+            bool foundBlueFogOnGeometry = false;
+            for (int y = 0; y < height && !foundBlueFogOnGeometry; ++y) {
+                for (int x = 0; x < width; ++x) {
+                    const QColor withoutFog = baseline.pixelColor(x, y);
+                    const QColor withFog = image.pixelColor(x, y);
+                    const int backgroundDistance = std::max({
+                        std::abs(withoutFog.red() - background.red()),
+                        std::abs(withoutFog.green() - background.green()),
+                        std::abs(withoutFog.blue() - background.blue())});
+                    if (backgroundDistance < 24 ||
+                        withFog.alpha() != withoutFog.alpha()) {
+                        continue;
+                    }
+                    const int rgbDifference = std::max({
+                        std::abs(withFog.red() - withoutFog.red()),
+                        std::abs(withFog.green() - withoutFog.green()),
+                        std::abs(withFog.blue() - withoutFog.blue())});
+                    foundBlueFogOnGeometry = rgbDifference > 20 &&
+                        withFog.blue() > withFog.red() && withFog.blue() > 20;
+                    if (foundBlueFogOnGeometry) {
+                        break;
+                    }
+                }
+            }
+            const std::array<QPoint, 4> corners = {
+                QPoint(0, 0), QPoint(width - 1, 0),
+                QPoint(0, height - 1), QPoint(width - 1, height - 1)};
+            const bool backgroundFogged = std::all_of(
+                corners.begin(), corners.end(), [&](const QPoint& point) {
+                    const QColor withoutFog = baseline.pixelColor(point);
+                    const QColor withFog = image.pixelColor(point);
+                    return withFog.alpha() == withoutFog.alpha() &&
+                        withFog != withoutFog;
+                });
+            return foundBlueFogOnGeometry && backgroundFogged;
+        }, &failure)) << failure.toStdString();
+}
+
+TEST(RenderQueueLayerImageIntegrationTest,
      DeepExrContainsResolvedRgbaAndDepthForEveryPixel)
 {
     QTemporaryDir projectRoot;
