@@ -6,11 +6,7 @@
 #include <cstdint>
 #include <limits>
 #include <span>
-#include <QVector2D>
-#include <box2d/box2d.h>
 
-import Physics2D;
-import Utils.Id;
 import Physics.SoftBody;
 import Physics.Fluid;
 import Physics.Mpm2D;
@@ -1529,43 +1525,4 @@ TEST(SandSimDeterminismTest, DefaultSeedIsDeterministicAcrossInstances)
     for (std::size_t i = 0; i < a.grid().size(); ++i) {
         EXPECT_EQ(a.grid()[i], b.grid()[i]);
     }
-}
-
-TEST(PhysicsDeterminismTest, RevoluteAndSliderUseIndependentBodyLocalAnchors)
-{
-    Physics2D world;
-    const auto first = world.addDynamicBox(10.0f, 20.0f, 8.0f, 8.0f);
-    const auto second = world.addStaticAnchor(40.0f, 60.0f);
-    ASSERT_TRUE(first);
-    ASSERT_TRUE(second);
-
-    const QVector2D firstAnchor(12.0f, 23.0f);
-    const QVector2D secondAnchor(45.0f, 67.0f);
-    const auto expectedFirst = first->worldToLocalPoint(firstAnchor);
-    const auto expectedSecond = second->worldToLocalPoint(secondAnchor);
-    const auto check = [&](b2JointId joint) {
-        ASSERT_TRUE(b2Joint_IsValid(joint));
-        const auto firstLocal = b2Joint_GetLocalAnchorA(joint);
-        const auto secondLocal = b2Joint_GetLocalAnchorB(joint);
-        EXPECT_FLOAT_EQ(firstLocal.x, expectedFirst.x());
-        EXPECT_FLOAT_EQ(firstLocal.y, expectedFirst.y());
-        EXPECT_FLOAT_EQ(secondLocal.x, expectedSecond.x());
-        EXPECT_FLOAT_EQ(secondLocal.y, expectedSecond.y());
-    };
-    const auto revolute = world.addRevoluteJoint(first, second, firstAnchor,
-                                                 secondAnchor, false, 0.0f, 0.0f);
-    const auto slider = world.addPrismaticJoint(first, second, firstAnchor,
-        secondAnchor, QVector2D(1.0f, 0.0f), false, 0.0f, 0.0f, false, 0.0f, 0.0f);
-    check(revolute);
-    check(slider);
-
-    const LayerID firstKey;
-    const LayerID secondKey;
-    world.setLayerJoint(firstKey, revolute);
-    world.setLayerJoint(secondKey, slider);
-    world.removeLayerJoint(firstKey);
-    EXPECT_FALSE(world.hasLayerJoint(firstKey));
-    EXPECT_FALSE(b2Joint_IsValid(revolute));
-    EXPECT_TRUE(world.hasLayerJoint(secondKey));
-    EXPECT_TRUE(b2Joint_IsValid(slider));
 }

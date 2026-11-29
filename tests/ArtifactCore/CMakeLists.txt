@@ -1343,10 +1343,6 @@ artifact_add_test(ArtifactCorePhysicsDeterminismTest
     LIBS
         ArtifactCore
 )
-if(TARGET Diligent-GraphicsEngineVk-static)
-    target_link_libraries(ArtifactCorePhysicsDeterminismTest PRIVATE
-        Diligent-GraphicsEngineVk-static)
-endif()
 set_tests_properties(ArtifactCorePhysicsDeterminismTest PROPERTIES
     LABELS "physics;cpu;contract;lod"
 )

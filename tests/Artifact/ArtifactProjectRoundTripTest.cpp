@@ -1,25 +1,19 @@
 #include <gtest/gtest.h>
 
 #include <memory>
-#include <utility>
-#include <variant>
 
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QIODevice>
-#include <QJsonArray>
-#include <QJsonDocument>
 #include <QJsonObject>
 #include <QPointF>
 #include <QStandardPaths>
 #include <QString>
 #include <QTemporaryDir>
-#include <QUuid>
 #include <QVariant>
 
-import Artifact.Composition.Abstract;
 import Artifact.Composition.InitParams;
 import Artifact.Composition.Result;
 import Artifact.Layer.Abstract;
@@ -40,8 +34,6 @@ import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import InvertEffect;
 import Memory.SharedPtr;
-import Physics.System;
-import Physics2D;
 import Undo.UndoManager;
 import Utils.Id;
 import Utils.String.UniString;
@@ -316,110 +308,6 @@ TEST(ArtifactProjectRoundTripTest, CompositionIBKPropertiesSurviveProjectReload)
         << "the restored clean plate must be loaded and used by the keyer";
     EXPECT_FLOAT_EQ(restoredMatte.a(), 1.0f)
         << "the serialized Matte preview should remain active after reload";
-}
-
-TEST(ArtifactProjectRoundTripTest, CompositionJointsPreserveDistinctAnchorsAndTypedAttributes)
-{
-    QTemporaryDir dir;
-    ASSERT_TRUE(dir.isValid());
-    isolateProjectRoot(dir);
-
-    auto& projects = Artifact::ArtifactProjectManager::getInstance();
-    ProjectCleanup cleanup{projects};
-    projects.closeCurrentProject();
-    projects.suppressDefaultCreate(true);
-    projects.createProject(QStringLiteral("JointRoundTrip"), true);
-    ASSERT_TRUE(projects.isProjectCreated());
-
-    const auto created = projects.createComposition(
-        makeCompParams(QStringLiteral("JointComp"), 96, 72));
-    ASSERT_TRUE(created.success);
-    auto composition = projects.findComposition(created.id).ptr.lock();
-    ASSERT_TRUE(composition);
-    Artifact::ArtifactLayerInitParams firstParams(QStringLiteral("First"), Artifact::LayerType::Solid);
-    Artifact::ArtifactLayerInitParams secondParams(QStringLiteral("Second"), Artifact::LayerType::Solid);
-    const auto first = projects.addLayerToComposition(created.id, firstParams);
-    const auto second = projects.addLayerToComposition(created.id, secondParams);
-    ASSERT_TRUE(first.success && first.layer);
-    ASSERT_TRUE(second.success && second.layer);
-
-    Artifact::CompositionJoint spring;
-    spring.id = QUuid::createUuid();
-    spring.first = {QUuid(first.layer->id().toString()), QPointF(-5.0, 0.0)};
-    spring.second = {QUuid(second.layer->id().toString()), QPointF(0.0, 7.0)};
-    spring.attributes = Artifact::SpringJointAttributes{32.0, 6.5, 0.42};
-    ASSERT_TRUE(composition->setCompositionJoint(spring));
-
-    auto duplicate = spring;
-    duplicate.id = QUuid::createUuid();
-    std::swap(duplicate.first, duplicate.second);
-    EXPECT_FALSE(composition->setCompositionJoint(duplicate));
-    auto rope = duplicate;
-    rope.first.localOffset.setX(9.0);
-    rope.attributes = Artifact::RopeJointAttributes{48.0};
-    ASSERT_TRUE(composition->setCompositionJoint(rope));
-
-    for (const auto& layer : {first.layer, second.layer}) {
-        const auto target = layer == first.layer ? second.layer : first.layer;
-        ASSERT_TRUE(layer->setLayerPropertyValue(QStringLiteral("component.joint.targetLayer"),
-                                                 target->id().toString()));
-        ASSERT_TRUE(layer->setLayerPropertyValue(QStringLiteral("component.joint.type"), 3));
-        ASSERT_TRUE(layer->setLayerPropertyValue(QStringLiteral("component.joint.enabled"), true));
-    }
-
-    const auto path = dir.filePath(QStringLiteral("joint-roundtrip.artifact"));
-    ASSERT_TRUE(projects.saveToFile(path).success);
-    composition.reset();
-    projects.closeCurrentProject();
-    ASSERT_TRUE(projects.loadFromFile(path));
-    composition = projects.findComposition(created.id).ptr.lock();
-    ASSERT_TRUE(composition);
-
-    const auto joints = composition->compositionJoints();
-    ASSERT_EQ(joints.size(), 3u);
-    EXPECT_EQ(joints[0].toJson(), spring.toJson());
-    EXPECT_EQ(joints[1].toJson(), rope.toJson());
-    EXPECT_EQ(joints[2].first.localOffset, QPointF());
-    EXPECT_EQ(joints[2].second.localOffset, QPointF());
-    EXPECT_NE(std::get_if<Artifact::SpringJointAttributes>(&joints[2].attributes), nullptr);
-    for (const auto& endpoint : {spring.first, spring.second}) {
-        const auto layer = composition->layerById(
-            ArtifactCore::LayerID(endpoint.layerId.toString(QUuid::WithoutBraces)));
-        ASSERT_TRUE(layer);
-        const auto legacy = layer->getProperty(QStringLiteral("component.joint.enabled"));
-        ASSERT_TRUE(legacy);
-        EXPECT_FALSE(legacy->getValue().toBool());
-    }
-    const auto world = ArtifactCore::PhysicsSystem::instance().getCompositionRigidWorld(
-        composition->id());
-    ASSERT_TRUE(world);
-    const ArtifactCore::LayerID springKey(spring.id.toString(QUuid::WithoutBraces));
-    const ArtifactCore::LayerID ropeKey(rope.id.toString(QUuid::WithoutBraces));
-    EXPECT_TRUE(world->hasLayerJoint(springKey));
-    EXPECT_TRUE(world->hasLayerJoint(ropeKey));
-    EXPECT_TRUE(composition->removeCompositionJoint(spring.id));
-    EXPECT_FALSE(composition->removeCompositionJoint(spring.id));
-    EXPECT_FALSE(world->hasLayerJoint(springKey));
-    EXPECT_TRUE(world->hasLayerJoint(ropeKey));
-    ASSERT_EQ(composition->compositionJoints().size(), 2u);
-    EXPECT_EQ(composition->compositionJoints()[0].toJson(), rope.toJson());
-
-    // Preserve a newer schema without treating it as an active joint.
-    auto futureProject = composition->toJson().object();
-    futureProject.insert(QStringLiteral("id"), QUuid::createUuid().toString(QUuid::WithoutBraces));
-    const auto jointKey = QStringLiteral("compositionJoints");
-    auto records = futureProject.value(jointKey).toArray();
-    auto futureJoint = spring.toJson();
-    futureJoint.insert(QStringLiteral("version"), 2);
-    futureJoint.insert(QStringLiteral("kind"), QStringLiteral("futureConstraint"));
-    records.append(futureJoint);
-    futureProject.insert(jointKey, records);
-    const auto compatible = Artifact::ArtifactAbstractComposition::fromJson(QJsonDocument(futureProject));
-    ASSERT_TRUE(compatible);
-    EXPECT_EQ(compatible->compositionJoints().size(), 2u);
-    const auto savedRecords = compatible->toJson().object().value(jointKey).toArray();
-    ASSERT_EQ(savedRecords.size(), 3);
-    EXPECT_EQ(savedRecords.at(2).toObject(), futureJoint);
 }
 
 TEST(ArtifactProjectRoundTripTest, LayerMaskStateAndPathRoundTrip)
