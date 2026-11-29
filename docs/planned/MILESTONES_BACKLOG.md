@@ -1,6 +1,29 @@
 # Milestones Backlog
 
-**最終更新:** 2026-11-28
+**最終更新:** 2026-11-29
+
+### 2026-11-29: VP とオフラインレンダリングの新機能案（設計のみ）
+
+- 実現可能性と選定根拠: `docs/analysis/VP_OFFLINE_RENDER_NEW_IDEAS_2026-11-29.md`
+- 実装案 17 件の索引: `docs/planned/MILESTONE_VP_OFFLINE_RENDER_INDEX_2026-11-29.md`（VPO01〜VPO17）
+- 主な結論: 「機能が無い」より「プレビュー側だけに実装され書き出しへ渡されていない」が支配的。キャッシュ有効期限、サーフェス key、環境マップ／ライト、失敗フレーム再描画、再キュー設定、外部エンコードに集中。
+- 優先: S コストの VPO01/02/03/05/10/11/12/14 を先に。子リポジトリ変更・ビルド・テストは未実施。
+
+### 2026-11-29: DAW 的プロ音声機能（設計のみ）
+
+- 実現可能性と選定根拠: `docs/analysis/DAW_LIKE_AUDIO_FEASIBILITY_2026-11-29.md`
+- 実装案 30 件の索引: `docs/planned/MILESTONE_DAW_AUDIO_INDEX_2026-11-29.md`（DAW01〜DAW30。うち DAW18〜DAW30 は元分析 §5 の候補プールを追加ファイル化）
+- 対象 5 領域: Mixer／時間伸縮・ピッチ／録音・波形編集／Loudness・メーター／音声 FX・プラグイン。MIDI は今回の対象外。
+- 主な結論: 新規 DSP より「実装済みだが未接続」の配線が支配的。まず S コストの DAW01 / DAW10 / DAW11 / DAW12 / DAW15 / DAW16 を優先。
+- 子リポジトリのコード変更・ビルド・テストは未実施（明示許可が必要）。
+
+### 2026-11-29: 新機能実装案（33 件、1 機能 1 ファイル・設計のみ）
+
+- `docs/analysis/NEW_FEATURE_PROPOSALS_2026-11-29.md` の 20 件を個別マイルストーンへ分割し、見送りだった 13 件も追加して計 33 件化。索引: `docs/planned/MILESTONE_NEW_FEATURE_IMPLEMENTATION_INDEX_2026-11-29.md`
+- 優先度 S（先に着手）: `MILESTONE_NFP01_OFFLINE_FXAA_2026-11-29.md`, `MILESTONE_NFP03_LAYER_HISTORY_INVALIDATION_2026-11-29.md`, `MILESTONE_NFP06_FINAL_RENDER_QUALITY_2026-11-29.md`, `MILESTONE_NFP15_HEALTH_PROBLEM_VIEW_DOCK_2026-11-29.md`, `MILESTONE_NFP16_SNAPSHOT_COMPARE_DOCK_2026-11-29.md`
+- 主な共通テーマ: 既に実装済みだが呼び出し／登録／書き戻しが無い機能（FXAA、履歴スロット、サンプラー、AVSync、診断 UI、Snapshot Compare、テンプレートパラメータ）
+- 第 2 波（#21〜#33）: SSGI 色付き間接光、GI 設定公開、プロファイラ実測、Python レイヤー種別、RotationTurns、フッター／ステータスバー配線、地形パーティクル、Base/Detail 分離、シームレステクスチャ、FBX ボーン、特徴ベクトル、Color Constraints。
+- 画像 R&D 由来の `#18` / `#19` / `#29` / `#30` は画像評価計画（gate 固定）を先に。全件ビルド・テスト・実装未実施。
 
 ### 2026-11-28: 2.5D モーショングラフィックス基盤（設計のみ）
 
