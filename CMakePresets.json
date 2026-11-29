@@ -1,5 +1,5 @@
 {
-    "version": 3,
+    "version": 6,
     "configurePresets": [
         {
             "name": "default",
@@ -40,6 +40,15 @@
             "inherits": "x64-Debug",
             "binaryDir": "${sourceDir}/out/build/x64-Debug-Agent",
             "installDir": "${sourceDir}/out/install/x64-Debug-Agent"
+        },
+        {
+            "name": "x64-Debug-Tests",
+            "displayName": "x64 Debug + CTest suites (shared agent build tree)",
+            "description": "Configures the x64-Debug-Agent build tree with ARTIFACT_BUILD_TESTS=ON. Same generator, toolchain, compiler and configuration as the shared agent tree, so existing library/module artifacts are reused.",
+            "inherits": "x64-Debug-Agent",
+            "cacheVariables": {
+                "ARTIFACT_BUILD_TESTS": "ON"
+            }
         },
         {
             "name": "x64-Release",
@@ -140,6 +149,35 @@
             "name": "x64-Debug-Agent",
             "configurePreset": "x64-Debug-Agent",
             "jobs": 1,
+            "environment": {
+                "VSLANG": "1033"
+            }
+        },
+        {
+            "name": "x64-Debug-Tests",
+            "configurePreset": "x64-Debug-Tests",
+            "jobs": 4,
+            "environment": {
+                "VSLANG": "1033"
+            }
+        }
+    ],
+    "testPresets": [
+        {
+            "name": "x64-Debug-Tests",
+            "displayName": "CTest (x64 Debug, shared agent build tree)",
+            "configurePreset": "x64-Debug-Tests",
+            "configuration": "Debug",
+            "output": {
+                "outputOnFailure": true,
+                "outputJUnitFile": "${sourceDir}/out/test-results/${presetName}/results.xml"
+            },
+            "execution": {
+                "noTestsAction": "error",
+                "stopOnFailure": false,
+                "jobs": 4,
+                "timeout": 300
+            },
             "environment": {
                 "VSLANG": "1033"
             }

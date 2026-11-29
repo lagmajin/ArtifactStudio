@@ -166,6 +166,7 @@ option(ARTIFACT_BUILD_CRYPTOMATTE_LAB "Build the standalone Cryptomatte research
 # so the burn look is judged from images.  It is a research tool, not a
 # shipping target, so it stays opt-in.
 option(ARTIFACT_BUILD_BURN_AWAY_LAB "Build the standalone Burn Away effect lab" OFF)
+option(ARTIFACT_BUILD_FOG_HDR_LAB "Build the offscreen Fog HDR capture lab" OFF)
 
 if(ARTIFACT_USE_LLD)
     if(NOT WIN32 OR NOT MSVC)
@@ -1214,6 +1215,9 @@ if(ARTIFACT_BUILD_CRYPTOMATTE_LAB)
 endif()
 if(ARTIFACT_BUILD_BURN_AWAY_LAB)
     add_subdirectory(tools/BurnAwayLab)
+endif()
+if(ARTIFACT_BUILD_FOG_HDR_LAB)
+    add_subdirectory(experiments/FogHdrLab)
 endif()
 add_subdirectory(ArtifactRenderer)
 add_subdirectory(artifacts-plugin-runner)
