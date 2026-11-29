@@ -1,6 +1,6 @@
 # AGENTS
 
-**最終更新:** 2026-11-19
+**最終更新:** 2026-11-30
 
 ### Windows UI 操作の既定禁止
 
@@ -19,6 +19,12 @@ Artifact の既存画面や新規評価用 UI を実行・観察するとき、�
 `docs/design/composition-viewport/composition-viewport-dcc-concept-2026-09-08.png` は **VP 周辺 UI のみ採用**。参照可能なのは描画領域外のタブ、上部ツールバー、下部の表示／再生コントロール、ステータス行の配置・密度・配色である。キャンバス内の絵・文字・背景・構図、選択枠、ハンドル、アンカー、変換軸、ギズモ、セーフガイド、HUD／方向表示は **参照・再現・変更の根拠にしてはならない**。既存の承認済みギズモ仕様、描画・入力・レンダリング経路を維持する。採用画像を理由に新機能・ショートカット・ビュー構造を追加変更しない。対象外の変更はユーザーの別途明示要求が必要。詳細は `docs/design/composition-viewport/README.md` を必ず読み、その採用範囲を画像および生成プロンプトより優先する。
 
 ## 🚫 CRITICAL: Parent-Child Repository Git Workflow
+
+### Git 操作ツールの方針
+
+- Git の状態確認・差分確認・ブランチ操作・コミット・push には通常の `git` CLI を使う。GitButler CLI（`but`）は使用しない。
+- GitButler の初期化（`but setup`）や GitButler 管理下への切り替えも行わない。
+- 以下の親子リポジトリ手順と Golden Rules を、利用する Git CLI のコマンドで実行する。
 
 This project uses a **parent-child submodule structure**:
 - **Parent**: `ArtifactStudio` (main branch)
@@ -66,7 +72,7 @@ AI が UI 名称やウィジェット責務で迷ったら、まず [docs/WIDGET
 
 ### ドキュメント検索
 
-全ドキュメント（952ファイル）のインベントリは `docs/INDEX_GENERATED.md` で管理されている。
+全ドキュメントのインベントリは `docs/INDEX_GENERATED.md` で管理されている。
 
 新しい作業を始める前にこのファイルを参照し、既存の関連文書を確認すること。
 特に `docs/analysis/` には最新のギャップ分析が、`docs/done/` には完了マイルストーンが、

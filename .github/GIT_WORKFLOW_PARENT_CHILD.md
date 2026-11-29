@@ -1,5 +1,11 @@
 # Git Workflow: Parent-Child Repository Structure
 
+## Git 操作ツール
+
+- 状態確認・差分確認・ブランチ操作・コミット・push には通常の `git` CLI を使う。
+- GitButler CLI（`but`）は使用しない。`but setup` による初期化や GitButler 管理下への切り替えも行わない。
+- 以下のコマンド例および親子の順序規則を通常の Git CLI で守る。
+
 このドキュメントは、**ArtifactStudio (親) → Artifact, ArtifactCore, ArtifactWidgets (子)** の親子リポジトリ構成での安全なコミット・プッシュ手順を定義します。
 
 AI エージェントは **必ずこの手順を守ること**。
