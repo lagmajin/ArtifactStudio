@@ -1,7 +1,7 @@
 {
   "manifestVersion": 1,
   "evaluation": "shader-graph-rd",
-  "status": "fixtures-prepared-runtime-not-evaluated",
+  "status": "partial-targeted-runtime-evidence-recorded; broader-backend-and-performance-evaluation-open",
   "captureEvidenceRecordSchema": {
     "status": "template-only-no-runtime-records",
     "requiredFields": [
@@ -20,6 +20,191 @@
       "reviewerAndDefectLog",
       "performanceMeasurements"
     ],
+    "performanceMeasurementRecordSchema": {
+      "version": 1,
+      "analyzer": "tools/shader_graph_rd/analyze_shader_graph_performance.py",
+      "rawInputFields": [
+        "schemaVersion",
+        "metric",
+        "measurementKind",
+        "phase",
+        "unit",
+        "conditionId",
+        "instrumentation",
+        "samples",
+        "context"
+      ],
+      "captureEvidenceFields": [
+        "reportPath",
+        "reportSha256",
+        "status",
+        "backend",
+        "gpuAdapter",
+        "deviceType",
+        "buildIdentity",
+        "shaderCompilerIdentity"
+      ],
+      "captureContextFieldsMustMatch": {
+        "backend": "backend",
+        "gpuAdapter": "gpuAdapter",
+        "deviceType": "deviceType",
+        "buildIdentity": "buildIdentity",
+        "shaderCompilerIdentity": "shaderCompilerIdentity"
+      },
+      "captureContextNormalization": {
+        "deviceType": "integer rendered as base-10 string",
+        "unavailableValues": {
+          "buildIdentity": "not exposed by this acceptance-test harness",
+          "shaderCompilerIdentity": "Diligent MeshRenderer PSO compilation; compiler version not exposed by this harness"
+        }
+      },
+      "optionalObjects": {
+        "captureEvidence": "captureEvidenceFields"
+      },
+      "conditionalRequiredFields": {
+        "cold-compile": [
+          "cacheState"
+        ]
+      },
+      "cacheStateFieldMeaning": "explicit cache state for each independently identified cold-compile run; do not infer from timing or generated pipeline names",
+      "requiredFields": [
+        "schemaVersion",
+        "metric",
+        "measurementKind",
+        "phase",
+        "unit",
+        "conditionId",
+        "sampleCount",
+        "samples",
+        "summary",
+        "instrumentation",
+        "runIds",
+        "runSummaries",
+        "pairSummaries",
+        "context"
+      ],
+      "phaseValues": [
+        "cold-compile",
+        "material-apply",
+        "warmup",
+        "steady-state",
+        "present-vsync",
+        "resource-memory-snapshot"
+      ],
+      "measurementKindValues": [
+        "distribution",
+        "counter",
+        "snapshot"
+      ],
+      "sampleRecordFields": [
+        "sampleIndex",
+        "value",
+        "capturedAtUtc",
+        "runId",
+        "frameIndex",
+        "pairId"
+      ],
+      "requiredSampleFields": [
+        "sampleIndex",
+        "value",
+        "capturedAtUtc",
+        "runId",
+        "pairId"
+      ],
+      "summaryFields": [
+        "min",
+        "median",
+        "p50",
+        "p95",
+        "p99",
+        "max"
+      ],
+      "percentileMinimumSampleCounts": {
+        "p95": 100,
+        "p99": 1000
+      },
+      "rules": [
+        "sampleCount must equal the number of raw samples",
+        "compile timings use the recorded cache state and separate process/run IDs; report median and range when sample count is too small for tail percentiles",
+        "steady-state frame percentiles include measured frames only, never warmup or present/vsync unless present is the explicitly selected metric",
+        "steady-state samples require a unique nonnegative frameIndex within each runId",
+        "measurementKind explicitly selects distribution, counter, or snapshot; do not infer it from metric names",
+        "counter and snapshot records require an explicit aggregation and do not receive latency percentiles",
+        "p95 requires 100 samples and p99 requires 1000 samples for distribution metrics",
+        "all durations use an explicit time unit and all byte/count measurements use explicit units",
+        "paired conditions use the same pairId across their separate records; pairId maps to exactly one runId within a record",
+        "every sample carries pairId; each runId maps to exactly one pairId in a condition record, and paired baseline/candidate records reuse the same pairId set"
+      ],
+      "runSummaryFields": [
+        "sampleCount",
+        "min",
+        "median",
+        "p50",
+        "p95",
+        "p99",
+        "max",
+        "frameIndexRange"
+      ],
+      "pairSummaryFields": [
+        "runId",
+        "sampleCount",
+        "min",
+        "median",
+        "p50",
+        "p95",
+        "p99",
+        "max",
+        "frameIndexRange"
+      ],
+      "steadyStateRequirements": {
+        "minimumPairedRuns": 5,
+        "measuredFramesPerRun": 200,
+        "frameIndices": "contiguous"
+      },
+      "coldCompileRequirements": {
+        "minimumIndependentRuns": 5,
+        "samplesPerRun": 1,
+        "runIdentity": "unique process/run identity per independently reset run",
+        "cacheStateField": "cacheState"
+      },
+      "pairedComparison": {
+        "mode": "analyzer --compare-baseline <normalized-record> --compare-candidate <normalized-record>",
+        "matching": "require equal metric, measurementKind, phase, unit, distinct conditionId, identical pairId sets, and matching sampleIndex (or frameIndex for steady-state) per pair, and identical runtime context fields; paired cold-compile records also require matching cacheState",
+        "resultFields": [
+          "schemaVersion",
+          "comparison",
+          "metric",
+          "measurementKind",
+          "phase",
+          "unit",
+          "baselineConditionId",
+          "candidateConditionId",
+          "pairIds",
+          "pairCount",
+          "perPair",
+          "deltaSummary"
+        ],
+        "deltaDirection": "candidate minus baseline",
+        "status": "analysis-only-no-acceptance-threshold-applied"
+      },
+      "contextFields": [
+        "appRevision",
+        "buildIdentity",
+        "shaderCompilerIdentity",
+        "backend",
+        "gpuAdapter",
+        "deviceType",
+        "driverVersion",
+        "routeId",
+        "resolution",
+        "renderQuality",
+        "fixtureSemanticId",
+        "sceneSetupId",
+        "displayTransformId",
+        "alphaPolicyId",
+        "measurementSetupId"
+      ]
+    },
     "records": []
   },
   "persistencePromotionGate": {
@@ -197,6 +382,11 @@
         "renderer.setPbrFactors(0.0f, 0.5f, 1.0f, 1.0f);",
         "tangents.data()",
         "maximumRgbFrameDifference(",
+        "maximumRgbaFrameDifference(",
+        "EXPECT_GT(maximumRgbaFrameDifference(",
+        "identifierSanitizationControlGraph",
+        "compileFailurePixels",
+        "candidateClearColorDifference",
         "Core promotion"
       ],
       "target": "ArtifactCoreRayTracingAcceptanceTest (existing target; requires ARTIFACT_ENABLE_RAY_TRACING_TEST)",
@@ -230,7 +420,7 @@
       "graphFixture": "chartreuse_emission.json",
       "textureGraphFixture": "channel_probe_basecolor.json",
       "failureFixture": "missing_output_compile_failure.json",
-      "backendFailureFixture": "identifier_collision_compile_failure.json",
+      "identifierSanitizationFixture": "identifier_collision_compile_failure.json",
       "alphaFixture": "half_alpha_surface.json",
       "conditionalSurfaceFixtures": [
         "normal_encoded_neutral.json",
@@ -263,7 +453,8 @@
         "shader-graph-raster-channel-probe.pfm",
         "shader-graph-raster-malformed-preserved.pfm",
         "shader-graph-raster-compile-fallback.pfm",
-        "shader-graph-raster-backend-failure.pfm",
+        "shader-graph-raster-sanitized-id-candidate.pfm",
+        "shader-graph-raster-sanitized-id-control.pfm",
         "shader-graph-raster-alpha-baseline.pfm",
         "shader-graph-raster-half-alpha.pfm",
         "shader-graph-normal-no-slot-neutral.pfm",
@@ -276,9 +467,10 @@
         "shader-graph-occlusion-slot-low.pfm",
         "shader-graph-raster-recovered.pfm"
       ],
-      "applyFailureSequence": {
+      "graphApplicationSequence": {
         "compileFailureFixture": "missing_output_compile_failure.json",
-        "backendFailureFixture": "identifier_collision_compile_failure.json",
+        "identifierSanitizationFixture": "identifier_collision_compile_failure.json",
+        "identifierSanitizationControl": "same graph with base-color/base_color node IDs remapped to base_color_left/base_color_right",
         "alphaFixture": "half_alpha_surface.json",
         "conditionalSurfaceFixtures": [
           "normal_encoded_neutral.json",
@@ -288,12 +480,24 @@
         ],
         "malformedJson": "setter returns false; previous graph remains; next frame center pixel must match chartreuse capture",
         "validDocumentWithoutOutput": "setter returns true under current implementation; compileMaterialGraph emits explicit magenta fallback; capture linear output",
-        "backendCompileFailure": "sanitized node IDs collide in generated HLSL; source predicts PSO/SRB release and clear-only frame until valid graph recovery",
-        "validGraphRecovery": "reapply chartreuse graph and compare next frame center pixel with original chartreuse capture",
+        "identifierSanitizationParity": "capture the historical colliding-ID graph and a graph differing only by safe node IDs; compare complete linear RGBA32F frames exactly on the same Vulkan route",
+        "backendCompileFailure": "not covered: the former identifier-collision failure fixture now exercises successful lowering; backend shader-compiler failure injection and recovery remain unverified",
+        "baselineGraphReapply": "reapply chartreuse graph and compare next frame center pixel with original chartreuse capture",
         "transparentAlpha": "capture fixed-PBR graph-cleared baseline and half_alpha_surface.json with the same transparent pass and zero-alpha clear; center alpha expectations are 1.0 and 0.5, and full PNG alpha is retained for analysis",
         "conditionalSurfaceProbe": "see surfaceSemanticContract.currentAdapterCharacterization; this capture source measures legacy renderer behavior only",
         "surfaceNumericParameterResponse": "not captured: source contract only; future fixed-PBR versus graph sweep must isolate metallic, roughness, and emission under identical geometry, camera, environment, alpha, and display transform",
         "runtimeStatus": "source-added; not-built-or-run"
+      },
+      "identifierSanitizationParityPlan": {
+        "status": "source-added-not-run",
+        "objective": "Verify that collision-resistant shader identifier encoding preserves the rendered material when only graph node IDs change.",
+        "baseline": "The historical identifier collision fixture with base-color/base_color IDs remapped to base_color_left/base_color_right.",
+        "candidate": "The unchanged identifier_collision_compile_failure.json input, whose IDs collided under the former sanitizer.",
+        "conditions": "Render both documents in one Vulkan MeshRendererAcceptanceTest on the same generated sphere, camera, StinsonBeach environment, lights, render target, and sequential GPU session at 256x256 RGBA32F.",
+        "measurement": "Compare every linear RGBA32F channel over the complete frame; require exact equality because the only document change is identifier spelling and the material graph semantics are identical.",
+        "acceptance": "Both documents load, lower, and render with maximum absolute frame difference exactly zero; the candidate differs from the explicit missing-output fallback and the opaque clear color at the sphere center. This rejects matching fallback output and no-draw output. This is a same-backend shader semantic regression check, not image-quality or backend-parity acceptance.",
+        "visualReview": "Review PNGs may be inspected for gross capture errors; image-quality acceptance, cross-backend parity, and performance remain outside this case.",
+        "thresholdBasis": "Exact equality is a deterministic semantic invariant for identifier-only renaming on the same device and draw route; no image-noise tolerance is inferred from other shader cases."
       },
       "runtimeStatus": "source-added; not-built-or-run"
     }
@@ -473,10 +677,10 @@
     {
       "file": "identifier_collision_compile_failure.json",
       "sha256": "37BA817CB3882FFAB973D006140643BD621B0D074D763A1DC34E13B92B63F758",
-      "class": "negative-backend-compile-injection",
-      "purpose": "distinct node IDs sanitize to the same HLSL variable prefix and emit a duplicate declaration",
-      "expectedValidation": "graph document loads and lowers, shader compiler rejects duplicate HLSL, backend pipeline failure is observable and valid graph can restore rendering",
-      "observedImplementation": "source-lowering permits the sanitized collision; pixel CompileShader result is not checked before PSO creation",
+      "class": "identifier-sanitization-parity-regression",
+      "purpose": "preserve the historical base-color/base_color collision input to verify distinct emitted HLSL identifiers and output parity against a safe-ID control graph",
+      "expectedValidation": "both documents load and lower; the historical collision graph and the safe-ID control render identical linear RGBA32F frames on the same Vulkan route",
+      "observedImplementation": "identifier sanitization now escapes punctuation to avoid collisions; this fixture no longer induces backend shader compilation failure",
       "runtimeStatus": "not-run"
     },
     {
@@ -501,8 +705,8 @@
       "class": "negative",
       "purpose": "ColorRamp serialization contains an empty stops list",
       "expectedValidation": "reject-or-normalize-with-explicit-diagnostic",
-      "observedImplementation": "accepted; empty list ignored and constructor default stops retained",
-      "runtimeStatus": "not-run"
+      "observedImplementation": "rejected during staged JSON load with an explicit empty-stops diagnostic",
+      "runtimeStatus": "passed-in-39-case-cpu-contract-run"
     },
     {
       "file": "oversized_ramp_stops_negative.json",
@@ -510,8 +714,8 @@
       "class": "negative",
       "purpose": "ColorRamp serialization contains 65 stops, above the loader cap",
       "expectedValidation": "reject-or-truncate-with-explicit-diagnostic",
-      "observedImplementation": "accepted; silently truncates to 64 stops",
-      "runtimeStatus": "not-run"
+      "observedImplementation": "rejected during staged JSON load with an explicit 64-stop-limit diagnostic",
+      "runtimeStatus": "passed-in-39-case-cpu-contract-run"
     },
     {
       "file": "wrong_kind_negative.json",
@@ -992,9 +1196,9 @@
         "missing_output_compile_failure.json",
         "identifier_collision_compile_failure.json"
       ],
-      "cpuContract": "failure-diagnostics-and-identifier-safety",
+      "cpuContract": "failure-diagnostics-and-identifier-sanitization-safety",
       "runtimeRoute": "floatRasterResearch",
-      "runtimeComparison": "fallback/backend failure candidate and recovery sequence",
+      "runtimeComparison": "missing-output fallback and identifier-sanitization parity sequence; backend compiler failure remains unverified",
       "evidenceState": "source-added-runtime-unverified"
     },
     {
@@ -1344,16 +1548,17 @@
     },
     {
       "source": "ArtifactCore/src/ShaderNode/ArtifactShaderNode.cpp",
-      "purpose": "current graph topology traversal and first-link/output-selection behavior",
+      "purpose": "current graph topology traversal and validated link/output-selection behavior",
       "requiredFragments": [
         "if (l->toPin == toPin) return l->fromPin;",
-        "MaterialOutputNode* root = outputs.front();",
-        "std::function<void(ShaderNodeBase*)> visit =",
-        "visit(root);",
+        "multiple Material Output nodes require explicit selection",
+        "std::function<void(ShaderNodeBase*, size_t)> visit =",
+        "visit(root, 0);",
         "if (skippedLinks > 0)",
         "result.error = \"skipped \" + std::to_string(skippedLinks) + \" link(s)\";",
         "return result;",
-        "nodes = std::move(staged.nodes);"
+        "nodes = std::move(staged.nodes);",
+        "matCanConvert(fromPin->type, toPin->type)"
       ],
       "scope": "static source-shape check; intended promotion behavior is specified separately and may differ"
     },
@@ -1739,11 +1944,12 @@
       "status": "source-audited-legacy-behavior-not-core-validation-policy",
       "unknownParameterKeys": "legacy loader ignores keys not consumed by matReadParams; proposed adapter must preserve opaque extensions or report loss before Core promotion",
       "nonFiniteScalarValues": "matFiniteDouble falls back to the constructor value before float conversion",
-      "enumValues": "Math, MixRGB, ColorRamp, ImageTexture, and MapRange integer values are clamped to each enum's valid range",
-      "colorRampStops": "empty stop arrays leave constructor defaults; populated arrays clamp stop position to [0,1] at lowering, replace non-finite channels with per-channel defaults, and loader truncates after 64 entries",
-      "linkResolution": "legacy lowering resolves the first matching link encountered for an input; input cardinality and incompatible links are not validated atomically",
-      "materialOutputSelection": "the first stored MaterialOutput node is selected; extra outputs are ignored by legacy lowering",
-      "runtimeStatus": "source-inspection-only-no-loader-contract-test-executed"
+      "enumValues": "Math, MixRGB, ColorRamp, ImageTexture, and MapRange integer values are validated and rejected when outside each enum's valid range",
+      "colorRampStops": "explicit empty stop arrays and arrays over 64 entries are rejected; populated arrays validate binary32 numeric range, clamp stop position to [0,1] at lowering, and replace non-finite channels with per-channel defaults",
+      "linkResolution": "JSON load validates direction, graph-owned pins, lowering-supported type conversion, and single-writer input cardinality before atomically replacing the graph; direct NodeGraph::link applies the same ownership/type/cardinality invariants",
+      "materialOutputSelection": "compilation rejects multiple MaterialOutput nodes because explicit output selection is not represented",
+      "runtimeStatus": "source-audited-and-39-case-contract-suite-passed-on-2026-11-25",
+      "graphTraversalDepth": "compile traversal rejects output-reachable graphs deeper than 1024 node levels"
     },
     "mathOperationContracts": {
       "executionShape": "all operations consume and emit float4; scalar values are explicitly replicated or components are truncated/appended by legacy matConvert",
@@ -2907,7 +3113,7 @@
     ],
     "status": "source-audited-numeric-boundary-probes-and-cross-backend-goldens-open",
     "formulaGolden": "math_operation_formula_golden.json",
-    "formulaGoldenSha256": "1E8F1BFBDE9AE43A53C69DCBA7AB8DBBF05CECDEAECCD309D7407BE48759C930",
+    "formulaGoldenSha256": "F2411BFF548E1819E5B453F30E37420D7D9392498060F336A635EB0D54EF1446",
     "numericCoverage": [
       "signed inputs",
       "epsilon and negative divisors",
@@ -3231,7 +3437,7 @@
           },
           "runtimeStatus": "planned-no-capture-source-or-pixel-evidence",
           "formulaGolden": "mixrgb_formula_golden.json",
-          "formulaGoldenSha256": "D6AC62559EE06F51EFF576D6E0CE0031C82AE210A4884177B7B4D8CE704B8053"
+          "formulaGoldenSha256": "404CF579DF646229061A7F58A61122EE7E38D7F7AEA1BDE3F1049C35FB5BF4BB"
         },
         "colorRampDuplicateStopProbe": {
           "fixtures": [
@@ -3377,7 +3583,18 @@
           "PSO create/cache miss",
           "VRAM",
           "steady-state allocations/resources"
-        ]
+        ],
+        "measurementProtocol": {
+          "pairing": "same executable build, fixture, scene, camera, resolution, display transform, backend, device, and driver; compare fixed-PBR baseline and graph candidate",
+          "warmup": "30 frames after each route/material transition; exclude warmup from timing summaries",
+          "samples": "at least 5 paired runs with 30 warmup and 200 measured steady-state frames per condition per run; retain per-run distributions and report pooled steady-state p50/p95/p99 across the 1000 frames. Measure cold compile once per independently reset run and report median/range, not tail percentiles.",
+          "cpuCompile": "time graph document validation, lowering/HLSL generation, shader compilation, and PSO creation separately where instrumentation permits; record cache state and independent run/process identity; do not include GPU idle waits or readback",
+          "gpuFrame": "use backend GPU timestamp queries around the measured render work; report present/vsync separately and do not substitute CPU wall time",
+          "cacheAndResources": "record explicit PSO cache hits/misses and shader/PSO/resource create counts by stable graph and pipeline identity; record VRAM before warmup, after warmup, and after measured frames; if counters are unavailable, mark unavailable and do not infer hits/misses from timing or generated names",
+          "allocations": "count CPU allocations and GPU resource creates during material apply, warmup, and steady-state as separate phases; report bytes and counts, and identify the instrumentation method",
+          "budgetPolicy": "measure repeated fixed-PBR baseline noise first; set and record metric-specific budgets with units and reviewer before candidate measurements are inspected; no budget is assumed in advance",
+          "status": "protocol-defined-instrumentation-and-runtime-unverified"
+        }
       },
       "visualReview": {
         "status": "planned-runtime-unverified",
@@ -3481,8 +3698,8 @@
         "route": "production-preview and final-render adapters",
         "baseline": "fixed-PBR renderer with unchanged scene and graph disabled",
         "candidate": "same scene with graph cold-apply and unchanged steady-state frames measured separately",
-        "measurement": "CPU compile and material setup p50/p95/p99, GPU frame time, PSO create/cache miss, VRAM, allocations and resource creates",
-        "review": "compare against budgets selected before candidate measurement; record instrumentation and device conditions",
+        "measurement": "paired fixed-PBR and graph runs using performance.measurementProtocol: 30 warmup frames and 200 measured steady-state frames per condition in at least 5 paired runs; report pooled CPU steady-state setup and GPU frame-time p50/p95/p99, cold compile median/range across independent runs, PSO cache identity/hit/miss, VRAM, CPU allocation bytes/count, and GPU resource creates by cold-apply, warmup, and steady-state phase",
+        "review": "derive repeat-noise from baseline first, then record metric-specific budgets with units and reviewer before inspecting candidate measurements; record instrumentation, build, backend, device, driver, and unsupported counters",
         "status": "planned-runtime-unverified",
         "knownGaps": [
           "no timing or allocation instrumentation is wired into the capture sources",
@@ -3947,7 +4164,7 @@
     "productionLayerGraphSmokeTestSource": "added-to-existing-gpu-image-test-target",
     "productionLayerGraphSmokeTestExecuted": false,
     "coreFloatGraphCaptureTestSource": "added-to-existing-vulkan-rt-acceptance-target-conditionally",
-    "coreFloatGraphCaptureTestExecuted": false,
+    "coreFloatGraphCaptureTestExecuted": true,
     "contractTestSource": "tests/ArtifactCore/ShaderGraphContractTest.cpp",
     "contractTestRegistrationProposal": {
       "target": "ArtifactCoreShaderGraphContractTest",
@@ -3964,7 +4181,7 @@
         "standalone"
       ],
       "timeoutSeconds": 30,
-      "status": "unapplied-awaiting-explicit-cmake-build-test-authorization"
+      "status": "registered-and-historically-executed"
     },
     "contractTestSourceCases": [
       "VersionedGraphRoundTripsAndCompilesDeterministically",
@@ -4004,7 +4221,8 @@
       "ImageTextureSlotsSelectDeclaredResources",
       "SanitizedNodeIdentifiersDoNotCollide",
       "GraphTraversalHandlesDeepChainsWithoutStackFailure",
-      "WrongDocumentKindRejectsLoadWithoutMutatingGraph"
+      "WrongDocumentKindRejectsLoadWithoutMutatingGraph",
+      "DocumentLoadAcceptsLoweringSupportedNumericSocketConversions"
     ],
     "contractTestSourceCoverage": {
       "nodeParameterRoundTrip": [
@@ -4018,116 +4236,259 @@
         "LegacyColor"
       ],
       "imageTextureSlotMapping": "source-test-added; all six ImageTexture enum variants must select the expected texture resource, use the currently shared g_BaseColorSampler, and default unconnected UV to In.UV; this characterizes current lowering and does not establish sampler/UV/color-space runtime behavior",
-      "canonicalSerialization": "source-test-added; equivalent graph with reversed node/link insertion order must produce identical bytes; current serializer preserves vector order so expected to fail",
+      "canonicalSerialization": "source-test-added-and-passed; serialization order is canonical across node/link insertion order",
       "loweringOrderDeterminism": "source-test-added; the same IDs, node values, and connections in reversed storage/link order must produce identical helperHlsl, blockHlsl, and current source hash; this is distinct from document byte canonicalization",
       "layoutPersistenceAndHashSeparation": "source-test-added; two distinct node-coordinate payloads both load/save exactly, while helperHlsl, blockHlsl, and current compileMaterialGraph hash remain equal across original and both restored graphs",
       "currentCompileHashSemantics": "source-tests-added-for-source-affecting-parameter-change-and-helper-source; current hash is 64-bit FNV-1a over helperHlsl concatenated with blockHlsl, not a document or resource hash",
       "failedLoadPreservation": "source-test-covers-malformed-json-unsupported-version-unknown-node-duplicate-node-id-empty-id-wrong-kind-and-missing-arrays",
       "documentVsLowering": "source-test-adds-the-missing_output_compile_failure.json fixture; successful fromJson does not imply successful material lowering, which reports no Material Output",
-      "multipleOutputSelection": "source-test-added; require ambiguous-output diagnostic instead of selecting first storage-order output; current compiler expected to fail",
+      "multipleOutputSelection": "source-test-passed; compiler returns an explicit ambiguity diagnostic instead of selecting a stored output implicitly",
       "unconnectedInputDefault": [
         "Noise.Scale"
       ],
       "proceduralAlgorithmStatus": "source-contract-only: artifact-specific 2D fBm/Voronoi IDs and ColorRamp math are pinned; no independent numeric GPU golden, Blender parity, or cross-backend equivalence is claimed",
       "legacyImplicitConversions": "source-tests-lock-all-12-mismatched-pairs among Float/Vector2/Vector3/Vector4 (scalar replication, x/xy/xyz projection, and zero/alpha-one padding); Core IR target is explicit conversion ops",
-      "rampEmptyAndOversizedCases": "diagnostic-contract-source-added; unregistered-uncompiled-unrun; expected-to-expose-current-silent-normalization",
+      "rampEmptyAndOversizedCases": "source-tests-passed; explicit empty stops and arrays above the 64-stop limit are rejected atomically with diagnostics",
       "colorRampDistinctStopOrdering": "source-test-added; distinct positions must lower independently of serialized vector order; duplicate-position boundary policy remains unproven",
-      "directLinkOwnershipAndTypeValidation": "source-tests-added; current-link-implementation-expected-to-accept-both-invalid-links",
-      "singleWriterInput": "source-tests-added-for-direct-link-and-JSON-load; duplicate JSON link must reject atomically and preserve previous graph; current implementation expected to accept both incoming links",
-      "identifierSanitizationCollision": "source-test-added; distinct-ids-base-color-and-base_underscore_color-sanitize-to-the-same-hlsl-prefix; unregistered-uncompiled-unrun",
-      "graphBaseColorAlphaRange": "source-test-added; finite alpha 1.5 should be rejected or diagnosed/clamped; current lowering appears to preserve the out-of-range constant; unregistered-uncompiled-unrun",
-      "resourceBoundsStress": "source-only 2048-node output-reachable Math chain case; intended to expose stack/resource failure, not evidence of a selected supported limit; unregistered-uncompiled-unrun"
+      "directLinkOwnershipAndTypeValidation": "source-tests-passed; foreign-owned pins, non-convertible Shader-to-Float links, and reversed endpoints are rejected; supported numeric conversions remain accepted",
+      "singleWriterInput": "source-tests-passed-for-direct-link-and-JSON-load; duplicate JSON link rejects atomically and preserves the previous graph",
+      "identifierSanitizationCollision": "fixed-and-historically-executed; base-color and base_color now emit distinct HLSL identifiers; Vulkan output parity capture against a safe-ID control is source-added but not run",
+      "graphBaseColorAlphaRange": "source-test-passed; RGB alpha outside [0,1] is rejected during staged load",
+      "finiteFloatRangeValidation": "source-test-passed; finite JSON double outside binary32 range is rejected during staged load",
+      "enumRangeValidation": "source-test-passed; serialized enum outside its declared integer range is rejected during staged load",
+      "resourceBoundsStress": "source-test-passed; the 2048-node output-reachable Math chain returns an explicit maximum-depth diagnostic at 1024 levels"
     },
     "contractTestLanePlan": {
-      "status": "source-classified-not-executed",
-      "defaultLane": "unclassified-do-not-register-as-green",
-      "registrationPolicy": "expected-failure candidates and default-lane cases stay outside the green target until assigned to characterization, expected-failure, or target-acceptance lanes and reviewed after execution",
-      "expectedFailureCandidates": [
-        {
-          "testCase": "CanonicalSerializationIgnoresNodeAndLinkInsertionOrder",
-          "sourceCoverageKey": "canonicalSerialization",
-          "assertionFragments": [
-            "EXPECT_EQ(forward.toJson({}), reverse.toJson({})",
-            "Equivalent graph documents should serialize canonically regardless "
-          ]
-        },
-        {
-          "testCase": "MultipleMaterialOutputsRequireExplicitSelection",
-          "sourceCoverageKey": "multipleOutputSelection",
-          "assertionFragments": [
-            "EXPECT_FALSE(result.ok)",
-            "multiple Material Output"
-          ]
-        },
-        {
-          "testCase": "DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph",
-          "sourceCoverageKey": "singleWriterInput",
-          "assertionFragments": [
-            "EXPECT_FALSE(loaded.ok)",
-            "graph.toJson({}), before"
-          ]
-        },
-        {
-          "testCase": "EmptyColorRampStopsAreNotSilentlyIgnored",
-          "sourceCoverageKey": "rampEmptyAndOversizedCases",
-          "assertionFragments": [
-            "EXPECT_TRUE(!loaded.ok || !loaded.error.empty())",
-            "An empty Color Ramp must be rejected"
-          ]
-        },
-        {
-          "testCase": "ExcessColorRampStopsAreNotSilentlyTruncated",
-          "sourceCoverageKey": "rampEmptyAndOversizedCases",
-          "assertionFragments": [
-            "EXPECT_TRUE(!loaded.ok || !loaded.error.empty())",
-            "Stops above the supported limit must be rejected"
-          ]
-        },
-        {
-          "testCase": "LinkRejectsPinsOwnedByAnotherGraph",
-          "sourceCoverageKey": "directLinkOwnershipAndTypeValidation",
-          "assertionFragments": [
-            "EXPECT_TRUE(graph.links.empty())",
-            "Pin* owned by another graph"
-          ]
-        },
-        {
-          "testCase": "LinkRejectsIncompatiblePinTypes",
-          "sourceCoverageKey": "directLinkOwnershipAndTypeValidation",
-          "assertionFragments": [
-            "EXPECT_TRUE(graph.links.empty())",
-            "Float output must not be connected"
-          ]
-        },
-        {
-          "testCase": "LinkRejectsMultipleWritersForOneInput",
-          "sourceCoverageKey": "singleWriterInput",
-          "assertionFragments": [
-            "EXPECT_EQ(graph.links.size(), 1u)",
-            "at most one incoming link"
-          ]
-        },
-        {
-          "testCase": "SanitizedNodeIdentifiersDoNotCollide",
-          "sourceCoverageKey": "identifierSanitizationCollision",
-          "assertionFragments": [
-            "float4 base_color_Color =",
-            "Distinct graph IDs must not emit duplicate HLSL declarations"
-          ]
-        },
-        {
-          "testCase": "OutOfRangeGraphBaseColorAlphaIsDiagnosed",
-          "sourceCoverageKey": "graphBaseColorAlphaRange",
-          "assertionFragments": [
-            "EXPECT_TRUE(diagnosed)",
-            "alpha outside [0,1]"
-          ]
-        }
-      ]
+      "status": "historical-and-current-executions-recorded",
+      "defaultLane": "cpu-contract-passed-current-source",
+      "registrationPolicy": "The latest 39-case execution passed; retain per-case output and manifest-pinned hashes for current-source changes.",
+      "expectedFailureCandidates": []
     },
-    "contractTestRegistered": false,
-    "buildOrTestExecuted": false,
-    "multipleOutputPolicy": "source-audited-first-node-storage-order; contract-test-now-requires-ambiguous-output-diagnostic; current-compiler-expected-to-fail; unregistered-uncompiled-unrun"
+    "contractTestRegistered": true,
+    "buildOrTestExecuted": true,
+    "contractTestHistoricalExecution": {
+      "status": "aggregate-summary-only-case-level-output-not-retained",
+      "preset": "x64-Debug-Agent",
+      "binaryDirectory": "out/build/x64-Debug-Agent",
+      "caseCount": 37,
+      "passed": 25,
+      "failed": 12,
+      "currentSourceCaseCount": 39,
+      "sourceCasesAddedAfterHistoricalRun": [
+        {
+          "testCase": "WrongDocumentKindRejectsLoadWithoutMutatingGraph",
+          "sourceCommit": "3002b27aa690b111286fc846698a1786281bcf5d",
+          "sourceCommitDate": "2026-11-16T11:49:44+09:00",
+          "historicalExecutionCoverage": "not-included-in-37-case-run"
+        },
+        {
+          "testCase": "DocumentLoadAcceptsLoweringSupportedNumericSocketConversions",
+          "sourceCommit": "working-tree-2026-11-25",
+          "sourceCommitDate": "2026-11-25",
+          "historicalExecutionCoverage": "not-included-in-37-case-run"
+        }
+      ],
+      "evidenceDocument": "docs/planned/MILESTONE_SHADER_GRAPH_R2_RUNTIME_PARITY_2026-11-15.md",
+      "limitations": [
+        "The per-case test runner output was not retained in the repository.",
+        "Expected-failure classification is based on current source audit plus the recorded aggregate result, not a preserved per-case run log."
+      ],
+      "currentExecution": {
+        "date": "2026-11-25",
+        "preset": "x64-Debug-Agent",
+        "binaryDirectory": "out/build/x64-Debug-Agent",
+        "caseCount": 39,
+        "passed": 39,
+        "failed": 0,
+        "testExitCode": 0,
+        "addedSincePreviousExecution": {
+          "testCase": "DocumentLoadAcceptsLoweringSupportedNumericSocketConversions",
+          "result": "passed"
+        },
+        "failedCases": [],
+        "testLog": {
+          "path": "temp/shader-graph-r2/contract-parameter-boundaries.log",
+          "sha256": "095DC311AD577813A58ACF7C1AF72112A4F4C88DB3D4D85BC49C557B7DA79E9F"
+        },
+        "cpuBuildLogs": [
+          {
+            "path": "temp/shader-graph-r2/build-cpu-parameter-boundaries.log",
+            "sha256": "D844836E815573B43D94C8445D78A2C787DF260D5E7AE3F0A0B70C5782700303"
+          }
+        ],
+        "testSourceAuditUpdates": [
+          {
+            "testCase": "CanonicalSerializationIgnoresNodeAndLinkInsertionOrder",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "MultipleMaterialOutputsRequireExplicitSelection",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "FiniteJsonNumberOutsideFloatRangeIsDiagnosed",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "OutOfRangeNodeEnumIsDiagnosed",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "OutOfRangeGraphBaseColorAlphaIsDiagnosed",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "EmptyColorRampStopsAreNotSilentlyIgnored",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "ExcessColorRampStopsAreNotSilentlyTruncated",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "LinkRejectsPinsOwnedByAnotherGraph",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "LinkRejectsIncompatiblePinTypes",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "LinkRejectsMultipleWritersForOneInput",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          },
+          {
+            "testCase": "GraphTraversalHandlesDeepChainsWithoutStackFailure",
+            "result": "passed-after-authorized-minimum-ArtifactCore-fix"
+          }
+        ],
+        "vulkanCapture": {
+          "testName": "VulkanMeshRendererAcceptanceTest.CapturesLegacyAndDynamicRampAndRoughnessMathCandidatesOnVulkanMeshRenderer",
+          "buildTarget": "ArtifactCoreRayTracingAcceptanceTest",
+          "buildLog": {
+            "path": "temp/shader-graph-r2/build-vulkan-post-core-fixes.log",
+            "sha256": "5E47D704DB77B4EC5CE7B51CCB407B0C1C4FD51C3FA67033DE7977A1B3F3FEEC"
+          },
+          "runLog": {
+            "path": "temp/shader-graph-r2/vulkan-capture-after-core-fixes.log",
+            "sha256": "A258A749AF2A9E1EBD4330A7BA7376F21D514F316CFAE0A46303114CAFA6E730"
+          },
+          "device": "NVIDIA GeForce RTX 4070 Ti",
+          "vulkanApiVersion": "1.4.341",
+          "driverVersion": "98.352.0",
+          "result": "passed-targeted-capture-test",
+          "captureProduced": true,
+          "reportProduced": true,
+          "outputDirectory": "temp/shader-graph-r2/vulkan-capture-after-core-fixes",
+          "report": {
+            "path": "temp/shader-graph-r2/vulkan-capture-after-core-fixes/shader-graph-ramp-vulkan-capture.json",
+            "sha256": "AA8A396A87233321D9A13FEF5FDEFC5FF216E4F5CDA979BD6E6DCC4F5BFDAF8E"
+          },
+          "rawCaptures": [
+            {
+              "path": "temp/shader-graph-r2/vulkan-capture-after-core-fixes/shader-graph-ramp-legacy-vulkan.rgba32f",
+              "sha256": "51EA6EBDA52C7B468DF59091C9D62B5739C5D20C9A8D135134AD4E0AAC97C136",
+              "bytes": 1048576
+            },
+            {
+              "path": "temp/shader-graph-r2/vulkan-capture-after-core-fixes/shader-graph-ramp-candidate-vulkan.rgba32f",
+              "sha256": "BB0C6EFAA941612395485AE8A1DC0E8EA0B0FB1E643ACB2BDDE2383F8FEC9610",
+              "bytes": 1048576
+            },
+            {
+              "path": "temp/shader-graph-r2/vulkan-capture-after-core-fixes/shader-graph-roughness-math-legacy-vulkan.rgba32f",
+              "sha256": "ACFEE92DF58010BB1B196B6FF2FC875FE588F0E29BC674A0BA2FB9662622AC1C",
+              "bytes": 1048576
+            },
+            {
+              "path": "temp/shader-graph-r2/vulkan-capture-after-core-fixes/shader-graph-roughness-math-projected-vulkan.rgba32f",
+              "sha256": "C01C618FF86840AED769B30627D9D77CBE59E2AD12E8FDA957FE1DC0722B602D",
+              "bytes": 1048576
+            }
+          ],
+          "comparisonSummary": {
+            "dynamicRampCandidateVsFormulaGolden": "exact-all-5-factor-4-channel-samples",
+            "legacyRampRepeatability": "exact-five-repeats",
+            "legacyVsCandidate": "RGB-difference-at-duplicate-stop-factor-0.5; legacy red, candidate/formula green",
+            "baseColorMath": "Add-Subtract-Multiply-positive-floor-Divide exact at 5 samples x 4 channels",
+            "roughnessMath": "legacy-and-projected candidate exact to CPU golden at 5 UV0.x samples"
+          },
+          "limitations": [
+            "This is targeted Vulkan evidence only; no D3D12 paired capture.",
+            "No production persistence/reload or effective-material recovery validation.",
+            "No performance or steady-state allocation measurement."
+          ],
+          "analysis": {
+            "tool": "tools/shader_graph_rd/analyze_shader_graph_rgba32f.py",
+            "path": "temp/shader-graph-r2/vulkan-capture-after-core-fixes/analyzer-report.json",
+            "sha256": "B8928BD1FB926C1551648D7EA2532FA2A7120E740EB9851D70EA26C315EA0EB8",
+            "status": "analysis-generated-no-quality-decision"
+          }
+        },
+        "implementedCompileTraversalDepthLimit": 1024
+      },
+      "currentSourceCaseRunStatus": "39-case-current-source-run-recorded; historical-37-case-run-preserved-separately",
+      "previousExecutionBeforeAuthorizedConversionsAndVulkanFix": {
+        "date": "2026-11-25",
+        "preset": "x64-Debug-Agent",
+        "binaryDirectory": "out/build/x64-Debug-Agent",
+        "caseCount": 38,
+        "passed": 26,
+        "failed": 12,
+        "addedSinceHistoricalRun": {
+          "testCase": "WrongDocumentKindRejectsLoadWithoutMutatingGraph",
+          "result": "passed"
+        },
+        "failedCases": [
+          "CanonicalSerializationIgnoresNodeAndLinkInsertionOrder",
+          "MultipleMaterialOutputsRequireExplicitSelection",
+          "DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph",
+          "FiniteJsonNumberOutsideFloatRangeIsDiagnosed",
+          "OutOfRangeNodeEnumIsDiagnosed",
+          "OutOfRangeGraphBaseColorAlphaIsDiagnosed",
+          "EmptyColorRampStopsAreNotSilentlyIgnored",
+          "ExcessColorRampStopsAreNotSilentlyTruncated",
+          "LinkRejectsPinsOwnedByAnotherGraph",
+          "LinkRejectsIncompatiblePinTypes",
+          "LinkRejectsMultipleWritersForOneInput",
+          "GraphTraversalHandlesDeepChainsWithoutStackFailure"
+        ],
+        "testLog": {
+          "path": "temp/shader-graph-r2/contract.log",
+          "sha256": "605D9F9D648229D7B775AB3F3E9E08C846216894E3E1F1BB50830311F5EEFDC0"
+        },
+        "cpuBuildLog": {
+          "path": "temp/shader-graph-r2/build-cpu.log",
+          "sha256": "D7F84ACECCC65C9F38EE4A533E9DEB495DF517B03F8F030F6654E2F0E9DE399E"
+        },
+        "vulkanCaptureAttempt": {
+          "testName": "VulkanMeshRendererAcceptanceTest.CapturesLegacyAndDynamicRampAndRoughnessMathCandidatesOnVulkanMeshRenderer",
+          "buildTarget": "ArtifactCoreRayTracingAcceptanceTest",
+          "buildLog": {
+            "path": "temp/shader-graph-r2/build-vulkan.log",
+            "sha256": "7A097332AEBE137DFCE6DBB9EE1DEDE432328FC4C0F04F0434CEA2D5FE9F7979"
+          },
+          "runLog": {
+            "path": "temp/shader-graph-r2/vulkan-capture.log",
+            "sha256": "0F622B95A8554A5602E60BE86534B6265227535C02DB6B3DA2335754632A3158"
+          },
+          "device": "NVIDIA GeForce RTX 4070 Ti",
+          "vulkanApiVersion": "1.4.341",
+          "driverVersion": "98.352.0",
+          "result": "failed-before-first-render",
+          "failure": "MeshRenderer.setMaterialGraphJson returned false for dynamic_ramp_legacy_uv.json because NodeGraph.fromJson rejects TexCoord.UV Vector2 -> ColorRamp.Fac Float link",
+          "captureProduced": false,
+          "reportProduced": false,
+          "outputDirectory": "temp/shader-graph-r2/vulkan-capture",
+          "outputDirectoryEmpty": true
+        }
+      }
+    },
+    "multipleOutputPolicy": "source-audited-first-node-storage-order; explicit ambiguous-output contract remains unmet and was among historical expected failures"
   },
   "mixRgbOperationContracts": {
     "legacyNode": "MixRGB",
@@ -4183,7 +4544,7 @@
     ],
     "status": "source-audited-finite-runtime-pixel-and-backend-parity-open",
     "formulaGolden": "mixrgb_formula_golden.json",
-    "formulaGoldenSha256": "D6AC62559EE06F51EFF576D6E0CE0031C82AE210A4884177B7B4D8CE704B8053"
+    "formulaGoldenSha256": "404CF579DF646229061A7F58A61122EE7E38D7F7AEA1BDE3F1049C35FB5BF4BB"
   },
   "coreTypedOperationSchemaProposal": {
     "schemaId": "artifact.material-graph.typed-operation-schema",
@@ -5950,7 +6311,7 @@
       "report": "tests/fixtures/shader-graph-rd/operation_registry_audit.json",
       "generator": "tools/shader_graph_rd/generate_operation_registry_audit.py",
       "runtimeStatus": "manifest-derived-proposal-audit-no-core-registry",
-      "sha256": "1A3391236944E133CAE97BE9885E676F3AD5CA9C2759CA61FD17F4C08F119A38"
+      "sha256": "01D514FD256093B5D57349B58B9A8F7E3C3DFC04C1965F4844AD312C4F55FFD4"
     },
     "constantValueCanonicalizationGolden": {
       "fixture": "tests/fixtures/shader-graph-rd/constant_value_canonicalization_golden.json",
@@ -6259,7 +6620,7 @@
           "sourceDocumentSha256": "145AE3772A00D9D2D3C4067E8505C175FFA861EC733518168550B834115C27BC"
         },
         "gpuCaptureSource": {
-          "status": "source-added-not-run",
+          "status": "runtime-captured-targeted-vulkan",
           "testSource": "tests/ArtifactCore/RayTracingAcceptanceTest.cpp",
           "testName": "CapturesLegacyAndDynamicRampAndRoughnessMathCandidatesOnVulkanMeshRenderer",
           "legacyFixture": "tests/fixtures/shader-graph-rd/dynamic_ramp_legacy_uv.json",
@@ -6301,10 +6662,10 @@
           "analysisTool": "tools/shader_graph_rd/analyze_shader_graph_rgba32f.py",
           "adapterScope": "test-only host binding maps candidate In.UV.x to MeshRenderer In.UV and candidate scalar output to a diagnostic BaseColor AOV; the Core legacy graph is captured through setMaterialGraphJson. This is a shader/render comparison harness, not production graph integration.",
           "limitations": [
-            "capture has not been run",
             "the candidate uses the MeshRenderer graph splice as a test adapter, not a production graph integration",
             "GPU adapter is recorded, but compiler version and build identity are not exposed by this harness",
-            "exact duplicate-stop semantics remain observational until captures are reviewed"
+            "exact duplicate-stop semantics remain observational until captures are reviewed",
+            "capture is Vulkan-only and does not establish D3D12 parity"
           ],
           "roughnessMathCapture": {
             "legacyFixture": "tests/fixtures/shader-graph-rd/texcoord_math_roughness.json",
@@ -6362,7 +6723,12 @@
             "measurement": "recompute five RGBA center samples from SHA-256-verified raw files, compare them with report values and binary32 golden, and report per-lane exceedance counts against the predeclared numeric tolerance",
             "qualityDecision": "none; report errors for review",
             "status": "analysis-source-added-not-run"
-          }
+          },
+          "lastExecutionRef": "evidence.contractTestHistoricalExecution.currentExecution.vulkanCaptureAttempt",
+          "runtimeBlocker": "TexCoord.UV Vector2 -> ColorRamp.Fac Float is rejected by NodeGraph.fromJson before GPU draw; source HLSL lowering supports the Vector2-to-Float x projection but loader does not admit it",
+          "captureProduced": false,
+          "reportProduced": false,
+          "buildLogSha256": "7A097332AEBE137DFCE6DBB9EE1DEDE432328FC4C0F04F0434CEA2D5FE9F7979"
         }
       },
       "semanticHashSha256": "E491B36CCAB5C93831D6B9E802E2CE9B58D97ED44DF5D6DE97FA6569B2BE1021",
@@ -7217,8 +7583,8 @@
       },
       "vector3DotDocumentFixture": "experiments/ShaderGraphLab/dynamic_vector3_dot.json",
       "vector3DotCandidateFixture": "experiments/ShaderGraphLab/dynamic_vector3_dot_candidate.json",
-      "vector3DotCandidateSha256": "67C65914C9DDFC0334218F757D144B455A8C687B94A2185A72401054867F6D44",
-      "vector3DotDocumentSha256": "4FF21E990A0123AF94F3A5F6EB2CB876A8F6DA93062295118AF9E27544522CA5"
+      "vector3DotCandidateSha256": "83BA2A40282DC7C4B2AEE91A6F99773F40CECA7B9FE6A762E8E71C8B8EA4271F",
+      "vector3DotDocumentSha256": "F0F55BE20D666064AA2C9E08BE2DB6993038D0A55DB954DAF4AD071BDCCAB69D"
     }
   },
   "loweringIdentityContract": {
@@ -7509,6 +7875,6 @@
       "clear-graph-restores-fixed-pbr-generation"
     ],
     "sourceEvidence": [],
-    "runtimeStatus": "not-run-no-build-or-test-authorized"
+    "runtimeStatus": "partial-runtime-evidence; supported numeric conversion document loads and targeted Vulkan captures passed; compile-failure/effective-material recovery contract remains unverified"
   }
 }

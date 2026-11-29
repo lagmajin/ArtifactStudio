@@ -14945,6 +14945,25 @@ TEST_F(RayTracingAcceptanceTest, CapturesPbrSphereSweepUnderStinsonHdr) {
         }
         return maximum;
     };
+    const auto maximumRgbaFrameDifference = [](
+        const std::vector<std::array<float, 4>>& left,
+        const std::vector<std::array<float, 4>>& right) {
+        if (left.size() != right.size() || left.empty()) {
+            return std::numeric_limits<float>::infinity();
+        }
+        float maximum = 0.0f;
+        for (size_t pixel = 0; pixel < left.size(); ++pixel) {
+            for (size_t channel = 0; channel < 4; ++channel) {
+                if (!std::isfinite(left[pixel][channel]) ||
+                    !std::isfinite(right[pixel][channel])) {
+                    return std::numeric_limits<float>::infinity();
+                }
+                maximum = std::max(maximum,
+                    std::fabs(left[pixel][channel] - right[pixel][channel]));
+            }
+        }
+        return maximum;
+    };
 
     auto vertexBuffer = makeBuffer(positions.data(),
         positions.size() * sizeof(float), 3u * sizeof(float),
@@ -15111,34 +15130,102 @@ TEST_F(RayTracingAcceptanceTest, CapturesPbrSphereSweepUnderStinsonHdr) {
     ASSERT_TRUE(renderer.hasMaterialGraph());
     ASSERT_TRUE(renderRaster("shader-graph-raster-compile-fallback.png", true));
     const auto compileFailurePixel = lastSavedCenterPixel;
+    const auto compileFailurePixels = lastSavedFloatPixels;
 
-    const auto backendFailurePath = projectRoot / "tests" / "fixtures" /
+    const auto identifierSanitizationPath = projectRoot / "tests" / "fixtures" /
         "shader-graph-rd" / "identifier_collision_compile_failure.json";
-    QFile backendFailureFile(QString::fromStdString(backendFailurePath.string()));
-    ASSERT_TRUE(backendFailureFile.open(QIODevice::ReadOnly))
-        << backendFailurePath.string();
-    const QByteArray backendFailureBytes = backendFailureFile.readAll();
-    const std::string backendFailureGraph(
-        backendFailureBytes.constData(),
-        static_cast<size_t>(backendFailureBytes.size()));
-    ASSERT_TRUE(renderer.setMaterialGraphJson(backendFailureGraph));
-    ASSERT_TRUE(renderer.hasMaterialGraph());
-    ASSERT_TRUE(renderRaster("shader-graph-raster-backend-failure.png", true));
-    constexpr std::array<float, 4> expectedClearPixel{
-        0.018f, 0.022f, 0.030f, 1.0f};
-    for (size_t channel = 0; channel < 4; ++channel) {
-        EXPECT_NEAR(lastSavedCenterPixel[channel], expectedClearPixel[channel],
-                    1.0e-5f)
-            << "A pixel-shader/opaque-PSO failure currently leaves no active draw pipeline, channel "
-            << channel;
+    QFile identifierSanitizationFile(
+        QString::fromStdString(identifierSanitizationPath.string()));
+    ASSERT_TRUE(identifierSanitizationFile.open(QIODevice::ReadOnly))
+        << identifierSanitizationPath.string();
+    const QByteArray identifierSanitizationBytes =
+        identifierSanitizationFile.readAll();
+    const auto identifierSanitizationDocument =
+        QJsonDocument::fromJson(identifierSanitizationBytes);
+    ASSERT_TRUE(identifierSanitizationDocument.isObject());
+    // Keep the historical colliding IDs as the candidate and make a control
+    // document that changes only those IDs to non-colliding spellings.
+    QJsonObject controlRoot = identifierSanitizationDocument.object();
+    QJsonArray controlNodes = controlRoot.value(QStringLiteral("nodes")).toArray();
+    int remappedNodeIds = 0;
+    for (qsizetype index = 0; index < controlNodes.size(); ++index) {
+        QJsonObject node = controlNodes.at(index).toObject();
+        const QString id = node.value(QStringLiteral("id")).toString();
+        if (id == QStringLiteral("base-color")) {
+            node.insert(QStringLiteral("id"), QStringLiteral("base_color_left"));
+            ++remappedNodeIds;
+        } else if (id == QStringLiteral("base_color")) {
+            node.insert(QStringLiteral("id"), QStringLiteral("base_color_right"));
+            ++remappedNodeIds;
+        }
+        controlNodes.replace(index, node);
     }
+    ASSERT_EQ(remappedNodeIds, 2);
+    controlRoot.insert(QStringLiteral("nodes"), controlNodes);
+    QJsonArray controlLinks = controlRoot.value(QStringLiteral("links")).toArray();
+    for (qsizetype index = 0; index < controlLinks.size(); ++index) {
+        QJsonObject link = controlLinks.at(index).toObject();
+        for (const QString& endpoint : {QStringLiteral("from"),
+                                        QStringLiteral("to")}) {
+            const QString id = link.value(endpoint).toString();
+            if (id == QStringLiteral("base-color")) {
+                link.insert(endpoint, QStringLiteral("base_color_left"));
+            } else if (id == QStringLiteral("base_color")) {
+                link.insert(endpoint, QStringLiteral("base_color_right"));
+            }
+        }
+        controlLinks.replace(index, link);
+    }
+    controlRoot.insert(QStringLiteral("links"), controlLinks);
+    const QByteArray identifierSanitizationControlBytes =
+        QJsonDocument(controlRoot).toJson(QJsonDocument::Compact);
+    const std::string identifierSanitizationGraph(
+        identifierSanitizationBytes.constData(),
+        static_cast<size_t>(identifierSanitizationBytes.size()));
+    const std::string identifierSanitizationControlGraph(
+        identifierSanitizationControlBytes.constData(),
+        static_cast<size_t>(identifierSanitizationControlBytes.size()));
+
+    ASSERT_TRUE(renderer.setMaterialGraphJson(
+        identifierSanitizationControlGraph));
+    ASSERT_TRUE(renderer.hasMaterialGraph());
+    ASSERT_TRUE(renderRaster(
+        "shader-graph-raster-sanitized-id-control.png", true));
+    const auto identifierSanitizationControlPixels = lastSavedFloatPixels;
+
+    ASSERT_TRUE(renderer.setMaterialGraphJson(identifierSanitizationGraph));
+    ASSERT_TRUE(renderer.hasMaterialGraph());
+    ASSERT_TRUE(renderRaster(
+        "shader-graph-raster-sanitized-id-candidate.png", true));
+    EXPECT_EQ(maximumRgbaFrameDifference(
+                  identifierSanitizationControlPixels,
+                  lastSavedFloatPixels),
+              0.0f)
+        << "Renaming graph nodes to avoid the historical sanitizer collision "
+           "must preserve the complete linear RGBA32F output";
+    EXPECT_GT(maximumRgbaFrameDifference(
+                  compileFailurePixels, lastSavedFloatPixels),
+              0.0f)
+        << "The identifier-sanitization graph must render a different output "
+           "from the explicit missing-output fallback graph";
+    constexpr std::array<float, 4> opaqueClearColor{
+        0.018f, 0.022f, 0.030f, 1.0f};
+    float candidateClearColorDifference = 0.0f;
+    for (size_t channel = 0; channel < opaqueClearColor.size(); ++channel) {
+        candidateClearColorDifference = std::max(
+            candidateClearColorDifference,
+            std::fabs(lastSavedCenterPixel[channel] - opaqueClearColor[channel]));
+    }
+    EXPECT_GT(candidateClearColorDifference, 0.0f)
+        << "The identifier-sanitization graph must draw the sphere instead of "
+           "leaving the render target at its clear color";
 
     ASSERT_TRUE(renderer.setMaterialGraphJson(chartreuseMaterialGraph));
     ASSERT_TRUE(renderRaster("shader-graph-raster-recovered.png", true));
     for (size_t channel = 0; channel < 4; ++channel) {
         EXPECT_NEAR(lastSavedCenterPixel[channel],
                     chartreuseCenterPixel[channel], 1.0e-5f)
-            << "A valid graph should restore its prior effective output, channel "
+            << "Reapplying the baseline graph should restore its prior output, channel "
             << channel;
     }
     EXPECT_TRUE(std::isfinite(compileFailurePixel[0]));

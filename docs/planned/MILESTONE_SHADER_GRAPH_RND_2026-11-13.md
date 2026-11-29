@@ -1,6 +1,6 @@
 # Blender-style Shader Graph R&D
 
-**最終更新:** 2026-11-16
+**最終更新:** 2026-11-25
 **ステータス:** In Progress
 
 ## 目的
@@ -8,6 +8,8 @@
 既存の3D material shader graphを、再現可能な評価を通して成熟させ、成立したデータモデル・検証・コンパイル機構から順にArtifactCoreへ昇格できるか判断する。ノード追加数やBlender互換率自体を成功指標にせず、shaderの正しさ、保存互換性、backend間の安定性、性能、Core境界の明確さで採否を決める。
 
 ## 現状確認（2026-11-13）
+
+> **履歴スナップショット:** 以下は11/13時点のsource auditで、C++ contract targetの未登録・未実行記述を含む。登録と37ケースの集計実行は後続のR2記録を参照し、最新状態は文末の「Current-state correction」に従う。
 
 - `ArtifactCore/include/ShaderNode/ArtifactShaderNode.ixx` と `ArtifactCore/src/ShaderNode/ArtifactShaderNode.cpp` に `Artifact.ShaderNode.Core`、typed pins、node/link、material graph HLSL lowering、JSON round-tripがある。
 - `Artifact/src/Widgets/ArtifactShaderGraphWidget.cpp` にノード編集面があり、選択中3D layerへgraph JSONを適用する。
@@ -424,9 +426,19 @@ Wave 1の独立候補golden `constant_value_canonicalization_golden.json` はFin
 
 ### R&D test lanes and evidence status
 
+#### Current-state correction (2026-11-25)
+
+The 11/16 source-only lane snapshot described below was superseded by R2: the C++ contract target is registered. The historical run recorded 37 cases, 25 passing and 12 failing after test-expectation and implementation fixes; its case-level log was not retained. The current 39-case CPU contract suite now passes all 39 cases after the authorized minimum ArtifactCore fixes. `TypeMismatchLinkDoesNotReportSuccessfulDocumentLoad`, `SanitizedNodeIdentifiersDoNotCollide`, and the previously listed contract gaps are fixed. The type-link test uses a non-convertible Shader→Float pair; Float→Vector4 remains a supported numeric conversion. Empty Ramp stop arrays, over-64 stop arrays, invalid enum values, binary32 overflow, invalid RGB alpha, multiple Material Outputs, invalid direct links, and graph depth over 1024 are explicitly rejected. The latest CPU log and exact test/build hashes are recorded in the R2 milestone and evaluation manifest.
+
+The historical `identifier_collision_compile_failure.json` fixture is now used as a positive identifier-renaming parity candidate: the Vulkan capture source compares it with the same graph using safe node IDs. It no longer represents backend compiler-failure injection. Backend failure recovery remains unverified.
+
+The historical 37-case C++ execution predates `WrongDocumentKindRejectsLoadWithoutMutatingGraph`, added in commit `3002b27aa690b111286fc846698a1786281bcf5d` on 2026-11-16 11:49 JST, and `DocumentLoadAcceptsLoweringSupportedNumericSocketConversions`, added during the authorized 2026-11-25 loader fix. The current source inventory contains 39 cases; both additions are included in the latest run. Its case-level log is `temp/shader-graph-r2/contract-parameter-boundaries.log` (SHA-256 `095DC311AD577813A58ACF7C1AF72112A4F4C88DB3D4D85BC49C557B7DA79E9F`); 39 pass, 0 fail, exit code 0.
+
+The explicitly scoped Vulkan capture was built and executed on an NVIDIA GeForce RTX 4070 Ti (Vulkan 1.4.341, driver 98.352.0). The targeted capture test passed and emitted four 256×256 RGBA32F outputs plus a report. Candidate Ramp values match the formula golden for the five selected factors; the exact duplicate-stop tie at factor 0.5 differs from legacy Core (legacy red, candidate/formula green). This remains targeted Vulkan evidence only; D3D12 paired capture, production persistence/reload, failure recovery, and performance measurement are not established. Full report and hashes are recorded in the R2 milestone and evaluation manifest.
+
 「dynamic graph prototype」と既存C++ graphのcontract corpusは別の検査対象である。`experiments/ShaderGraphLab/dynamic_graph_prototype.py`のoperation registry、typed validation、canonical lowering、document/session編集は、`tools/shader_graph_rd/validate_shader_graph_manifest.py`がdynamic prototypeをimportして行うsource/fixture contract checksの対象であり、親repo内の`tests/ArtifactCore/ShaderGraphContractTest.cpp`を登録しても代用できない。source validatorは2026-11-16に実行し、manifest consistency、dynamic prototype contract、Python local editor sessionとloopback HTTP smokeを含めて通過した。これはR&D Python prototypeの実行証拠であり、C++ contract testのbuild/run、アプリ実行、GPU capture、backend parityの証拠ではない。
 
-`ShaderGraphContractTest.cpp`の37ケースは既存`Artifact.ShaderNode.Core`の`NodeGraph`を検査する別laneで、保存順依存、複数Outputの先頭選択、link型/多重接続の受理など、source監査で確認した現行挙動と、新しいCore候補として要求する厳格契約が同居する。manifestはsource監査で現行gapが明示された10件をexpected-failure候補として列挙し、各test本文のassertion fragmentとsource coverage keyを固定する。残るケースのdefault laneはunclassified/do-not-register-as-greenとする。validator sourceは候補名・根拠key・assertion fragmentの存在、およびtarget未登録・未実行を照合する。実行許可後は、現行挙動を固定するcharacterization、現行不適合を示すexpected-failure候補、dynamic Python prototypeのcontract checksを別々に報告する。GPU captureもさらに独立したlaneとし、CPU契約やsource validatorの成功からbackend/image acceptanceを推定しない。
+`ShaderGraphContractTest.cpp`の39ケースは既存`Artifact.ShaderNode.Core`の`NodeGraph`を検査する別laneで、現行挙動のcharacterizationと新しいCore候補として要求する厳格契約が同居する。11/16時点のmanifest lane snapshotは10件をexpected-failure候補として列挙し、target未登録・未実行としていたが、R2で更新済み。ArtifactCoreの最小修正後は全39件がPASSし、expected-failure一覧は空になった。manifest validatorは最新CPU log（存在する環境ではSHAとcase summaryも）、expected-failure一覧、Vulkan report/raw capture証跡を照合する。C++集計結果、Python prototype contract checks、Vulkan GPU captureは別の証拠レーンとして扱い、CPU契約やsource validatorの成功からD3D12/backend/image acceptance全般を推定しない。
 
 ## 未確認事項
 
@@ -864,3 +876,23 @@ Added `artifact.rd.math.dot.vector3.float32@1` / `vector3.dot` with two required
 ### Legacy Core Ramp Vulkan capture attempt (2026-11-16)
 
 The explicitly approved single `ArtifactCoreRayTracingAcceptanceTest` capture case was configured and built, then executed on Vulkan using an NVIDIA GeForce RTX 4070 Ti. It failed before the first render: `MeshRenderer::setMaterialGraphJson()` returned false for `dynamic_ramp_legacy_uv.json`, so no RGBA32F capture or analyzer report was produced. Source inspection identifies the blocker in the legacy adapter: `TexCoord.UV` is `Vector2`, while `ColorRamp.Fac` is `Float`; `fromJson()` rejects any non-identical pin types even though lowering's `matConvert()` can project Vector2 to Float `.x`. A second source incompatibility remains for the proposed explicit legacy Math adapter: `MathNode`'s pins and lowering are hard-coded as `Vector4`, and `ColorRampNode` declares `Color` as `Vector4` while its lowering emits `float4` values but `MatResolver::valueExpr()` still returns the linked source's actual pin type without consulting generated value types. The authored duplicate stop positions also pass through an unstable `std::sort` comparator in Core lowering, with zero-width spans replaced by `1e-5`, so a valid capture would only characterize this current legacy behavior. The fixture was restored unchanged after probing; no product/Core source was modified. The approved runtime lane remains blocked until the legacy graph adapter and typed lowering contract can represent UV.x and Ramp color links consistently. No capture parity or Core promotion claim is made.
+
+### Authorized CPU contract and Vulkan capture update (2026-11-25)
+
+After explicit authorization for the minimum ArtifactCore change, JSON loading was aligned with existing numeric lowering conversions: `NodeGraph::fromJson()` accepts linked numeric pin types only when `matConvert()` can lower them. The graph contract suite now includes conversion-backed loads for the dynamic ramp and roughness-math fixtures. The first post-fix Vulkan attempt exposed an unrelated shader-source issue: the graph epilogue referenced `ViewMatrix` in the pixel shader, where it was undeclared. The MeshRenderer pixel shader now binds the existing view/projection constant buffer under a pixel-stage graph constant block. The target Vulkan capture then passed.
+
+Current run: the 39-case CPU contract target reports **39 passed / 0 failed**. After the Core changes, the same targeted Vulkan test was rebuilt and rerun; it passes on NVIDIA GeForce RTX 4070 Ti, Vulkan 1.4.341, driver 98.352.0. Its RGBA32F report records exact candidate-vs-formula-golden values for all five ramp factors, exact legacy/candidate/golden values for the four BaseColor Math operations, and exact legacy/projected/golden values for all five UV0 roughness samples. At the duplicate-stop tie `factor=0.5`, the current legacy Core ramp outputs red while the deterministic candidate/formula golden outputs green. That is an observed legacy-vs-candidate difference at the unstable duplicate-position boundary, not a capture failure or full parity pass. The old failed-before-render attempt above is historical and superseded by this successful capture.
+
+Capture report: `temp/shader-graph-r2/vulkan-capture-after-core-fixes/shader-graph-ramp-vulkan-capture.json`, SHA-256 `AA8A396A87233321D9A13FEF5FDEFC5FF216E4F5CDA979BD6E6DCC4F5BFDAF8E`. CPU log: `temp/shader-graph-r2/contract-parameter-boundaries.log`, SHA-256 `095DC311AD577813A58ACF7C1AF72112A4F4C88DB3D4D85BC49C557B7DA79E9F`. No D3D12 pair, production persistence/reload, effective-material recovery, or performance/allocation measurement was part of this authorized run.
+
+### Initial authorized runtime rerun (2026-11-25, superseded)
+
+This records the first 38-case / pre-fix execution only. The subsequent 39-case CPU run, passing Vulkan capture, and manifest validator result are recorded above.
+
+Rebuilt the existing `ArtifactCoreShaderGraphContractTest` and `ArtifactCoreRayTracingAcceptanceTest` targets from the matching `x64-Debug-Agent` tree without reconfiguring. The current 38-case CPU contract suite ran with **26 passed / 12 failed**; `WrongDocumentKindRejectsLoadWithoutMutatingGraph`, added after the historical 37-case run, passed. The 12 failures match the recorded expected-failure candidates. Full per-case output is in `temp/shader-graph-r2/contract.log` (SHA-256 `605D9F9D648229D7B775AB3F3E9E08C846216894E3E1F1BB50830311F5EEFDC0`).
+
+Ran only `VulkanMeshRendererAcceptanceTest.CapturesLegacyAndDynamicRampAndRoughnessMathCandidatesOnVulkanMeshRenderer` on the NVIDIA GeForce RTX 4070 Ti (Vulkan API 1.4.341, driver 98.352.0). The renderer and device initialized, but `setMaterialGraphJson()` rejected `dynamic_ramp_legacy_uv.json` before the first draw because its `TexCoord.UV` Vector2 output links to the Float `ColorRamp.Fac` input; the loader requires exact pin types while lowering has a Vector2-to-Float `.x` projection. No capture or report was emitted. The execution log is `temp/shader-graph-r2/vulkan-capture.log` (SHA-256 `0F622B95A8554A5602E60BE86534B6265227535C02DB6B3DA2335754632A3158`). No ArtifactCore source or fixture was changed. This confirms the loader/lowering adapter mismatch; image parity, typed Ramp comparison, and effective-material recovery remain unverified.
+
+### Manifest self-consistency restored (2026-11-25)
+
+After the ArtifactShaderNode source change, MixRGB and Math formula goldens retained correct numeric cases but pinned the old source SHA; both artifacts and manifest digests were regenerated. The Vector3 Dot prototype already feeds its Float output into an Add root, so the validator now checks that composed HLSL return rather than a Dot-only return. The operation registry report now hashes a canonical manifest projection with its own report SHA pin omitted, removing the previous self-referential digest. Its report hash, fixture hashes, and the MixRGB evaluation-plan hash are synchronized. `python tools/shader_graph_rd/validate_shader_graph_manifest.py` passes with `Shader Graph R&D manifest is consistent.` This validates source/fixture/manifest consistency only; it adds no runtime or performance evidence.

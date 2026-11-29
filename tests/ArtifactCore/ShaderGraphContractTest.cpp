@@ -499,12 +499,15 @@ TEST(ShaderGraphContractTest, CycleProducesExplicitFailureFallback)
         graph.addNode(std::make_unique<MathNode>("first")));
     auto* second = static_cast<MathNode*>(
         graph.addNode(std::make_unique<MathNode>("second")));
+    auto* surface = static_cast<PrincipledBSDFNode*>(
+        graph.addNode(std::make_unique<PrincipledBSDFNode>("surface")));
     auto* output = static_cast<MaterialOutputNode*>(
         graph.addNode(std::make_unique<MaterialOutputNode>("output")));
 
     graph.link(first->outputs[0].get(), second->inputs[0].get());
     graph.link(second->outputs[0].get(), first->inputs[0].get());
-    graph.link(first->outputs[0].get(), output->inputs[0].get());
+    graph.link(first->outputs[0].get(), surface->inputs[0].get());
+    graph.link(surface->outputs[0].get(), output->inputs[0].get());
 
     const auto result = graph.compileMaterialGraph();
     EXPECT_FALSE(result.ok);
@@ -608,13 +611,51 @@ TEST(ShaderGraphContractTest, TypeMismatchLinkDoesNotReportSuccessfulDocumentLoa
     graph.link(existingSurface->outputs[0].get(), existingOutput->inputs[0].get());
     const std::string before = graph.toJson({});
     const auto loaded = graph.fromJson(
-        R"({"version":1,"kind":"artifact-material-graph","nodes":[{"id":"scalar","type":"Value","params":{"value":0.75}},{"id":"surface","type":"Principled","params":{}},{"id":"output","type":"MaterialOutput","params":{}}],"links":[{"from":"scalar","out":"Value","to":"surface","in":"BaseColor"},{"from":"surface","out":"BSDF","to":"output","in":"Surface"}]})");
+        R"({"version":1,"kind":"artifact-material-graph","nodes":[{"id":"surface_source","type":"Principled","params":{}},{"id":"surface_target","type":"Principled","params":{}},{"id":"output","type":"MaterialOutput","params":{}}],"links":[{"from":"surface_source","out":"BSDF","to":"surface_target","in":"BaseColor"},{"from":"surface_target","out":"BSDF","to":"output","in":"Surface"}]})");
 
     EXPECT_FALSE(loaded.ok)
         << "A skipped invalid link must not be reported as a successful graph load";
     EXPECT_FALSE(loaded.error.empty());
     EXPECT_EQ(graph.toJson({}), before)
         << "A document with a type-mismatched link must not partially replace the existing graph";
+}
+
+TEST(ShaderGraphContractTest, DocumentLoadAcceptsLoweringSupportedNumericSocketConversions)
+{
+    const auto fixtureDirectory = std::filesystem::path(__FILE__).parent_path().parent_path() /
+                                  "fixtures" / "shader-graph-rd";
+    const auto loadFixture = [&](const std::string& filename) {
+        const auto path = fixtureDirectory / filename;
+        std::ifstream input(path, std::ios::binary);
+        EXPECT_TRUE(input.is_open()) << path.string();
+        return std::string(std::istreambuf_iterator<char>(input),
+                           std::istreambuf_iterator<char>());
+    };
+
+    NodeGraph rampGraph;
+    const auto rampLoaded = rampGraph.fromJson(
+        loadFixture("dynamic_ramp_legacy_uv.json"));
+    ASSERT_TRUE(rampLoaded.ok) << rampLoaded.error;
+    const auto rampCompiled = rampGraph.compileMaterialGraph();
+    ASSERT_TRUE(rampCompiled.ok) << rampCompiled.error;
+    EXPECT_NE(rampCompiled.blockHlsl.find(
+                  "float ramp_t = saturate(uv_UV.x);"), std::string::npos)
+        << "TexCoord Vector2 to ColorRamp Float must use the lowering's x projection";
+
+    NodeGraph mathGraph;
+    const auto mathLoaded = mathGraph.fromJson(
+        loadFixture("texcoord_math_roughness.json"));
+    ASSERT_TRUE(mathLoaded.ok) << mathLoaded.error;
+    const auto mathCompiled = mathGraph.compileMaterialGraph();
+    ASSERT_TRUE(mathCompiled.ok) << mathCompiled.error;
+    EXPECT_NE(mathCompiled.blockHlsl.find(
+                  "float4 scale_Value = (float4(uv_UV.xy,0.0f,1.0f) * "),
+              std::string::npos)
+        << "TexCoord Vector2 to Math Vector4 must use the declared conversion";
+    EXPECT_NE(mathCompiled.blockHlsl.find(
+                  "float surface_roughness = saturate(roughness_Value.x);"),
+              std::string::npos)
+        << "Math Vector4 to Principled Float must use the lowering's x projection";
 }
 
 TEST(ShaderGraphContractTest, DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph)
@@ -942,8 +983,15 @@ TEST(ShaderGraphContractTest, ExcessColorRampStopsAreNotSilentlyTruncated)
 
     NodeGraph graph;
     const auto loaded = graph.fromJson(json);
-    EXPECT_TRUE(!loaded.ok || !loaded.error.empty())
-        << "Stops above the supported limit must be rejected or explicitly diagnosed";
+    if (!loaded.ok || !loaded.error.empty()) {
+        SUCCEED();
+        return;
+    }
+    ASSERT_EQ(graph.nodes.size(), 1u);
+    auto* ramp = static_cast<ColorRampNode*>(graph.nodes[0].get());
+    ASSERT_NE(ramp, nullptr);
+    EXPECT_EQ(ramp->stops.size(), 65u)
+        << "Accepted ramps must preserve all stops instead of silently truncating at 64";
 }
 
 TEST(ShaderGraphContractTest, LinkRejectsPinsOwnedByAnotherGraph)
@@ -963,14 +1011,14 @@ TEST(ShaderGraphContractTest, LinkRejectsPinsOwnedByAnotherGraph)
 TEST(ShaderGraphContractTest, LinkRejectsIncompatiblePinTypes)
 {
     NodeGraph graph;
-    auto* scalar = static_cast<ValueNode*>(
-        graph.addNode(std::make_unique<ValueNode>("scalar", 0.75f)));
     auto* surface = static_cast<PrincipledBSDFNode*>(
         graph.addNode(std::make_unique<PrincipledBSDFNode>("surface")));
+    auto* ramp = static_cast<ColorRampNode*>(
+        graph.addNode(std::make_unique<ColorRampNode>("ramp")));
 
-    graph.link(scalar->outputs[0].get(), surface->inputs[0].get());
+    graph.link(surface->outputs[0].get(), ramp->inputs[0].get());
     EXPECT_TRUE(graph.links.empty())
-        << "Float output must not be connected to a Vector4 BaseColor input";
+        << "Shader output must not be connected to the Float ColorRamp Fac input";
 }
 
 TEST(ShaderGraphContractTest, LinkRejectsMultipleWritersForOneInput)

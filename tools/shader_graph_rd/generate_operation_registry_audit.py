@@ -13,6 +13,17 @@ import re
 def build_report(root: Path) -> dict:
     manifest_path = root / "tests/fixtures/shader-graph-rd/evaluation_manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    # The manifest pins this report's file hash, so hash a projection that
+    # omits that self-referential pin. The report can then be regenerated and
+    # its digest updated in the manifest without a hash cycle.
+    manifest_projection = json.loads(json.dumps(manifest))
+    manifest_projection["coreTypedOperationSchemaProposal"][
+        "operationRegistryAudit"
+    ].pop("sha256", None)
+    manifest_projection_sha256 = hashlib.sha256(json.dumps(
+        manifest_projection, ensure_ascii=False, sort_keys=True,
+        separators=(",", ":"),
+    ).encode("utf-8")).hexdigest().upper()
     schema = manifest["coreTypedOperationSchemaProposal"]
     records = schema["exampleOperationRecords"]
     families = schema["legacyNodeCoverage"]["families"]
@@ -174,7 +185,7 @@ def build_report(root: Path) -> dict:
         "kind": "artifact-shader-graph-operation-registry-audit",
         "status": "manifest-derived-proposal-audit-no-core-registry",
         "manifest": manifest_path.relative_to(root).as_posix(),
-        "manifestSha256": hashlib.sha256(manifest_path.read_bytes()).hexdigest().upper(),
+        "manifestProjectionSha256": manifest_projection_sha256,
         "operationCount": len(entries),
         "uniqueRegistryKeyCount": len(set(keys)),
         "duplicateRegistryKeys": [list(key) for key in sorted({key for key in keys if keys.count(key) > 1})],
