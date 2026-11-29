@@ -1,8 +1,8 @@
 # M-VP-DCC-1: ビューポート DCC パリティ導入（C4D / Houdini / Maya）
 
-**最終更新:** 2026-11-19
+**最終更新:** 2026-11-25
 
-**ステータス:** P0-1 / P0-2 / P0-3（a / b.0 / b.1 / b.2 / d）/ P0-4 / P1-5 / P1-6 / P1-10 は以前の記録どおり。P1-4 と P1-14 は renderer / controller backend と Shading メニュー操作を追加済み。メニュー状態は hide event で適用し、新しい signal/slot 接続は使わない。変更は未ビルド・実機未確認のため部分実装。P0-3d.1（ProgressiveRenderer 統合）/ P1-1〜P1-3 / P1-7〜P1-9 / P1-11 以降 / P2 は未着手または一部実装（分析完了）。
+**ステータス:** P0-1 / P0-2 / P0-3（a / b.0 / b.1 / b.2 / d）/ P0-4 / P1-5 / P1-6 / P1-10 は以前の記録どおり。P1-4 と P1-14 は renderer / controller backend と Shading メニュー操作を追加済み。メニュー状態は hide event で適用し、新しい signal/slot 接続は使わない。2026-11-21 の VP コードはビルド成功済み（2026-11-22 時点で「未ビルド」表記は古い）。実機未確認のため部分実装。P0-3d.1（ProgressiveRenderer 統合）/ P1-1〜P1-3 / P1-7〜P1-9 / P1-11 以降 / P2 は未着手または一部実装（分析完了）。P1-13 は 2026-11-22 に設計レビューへ差し戻し。
 C4D / Houdini / Maya / Autograph / Blender / 3ds Max / Unreal / Nuke を含む
 
 ## 目的
@@ -28,7 +28,7 @@ C4D / Houdini / Maya / Autograph / Blender / 3ds Max / Unreal / Nuke を含む
 | P0-2 | Tumble pivot under cursor | Code Changes Pending（実装追加、ビルド未確認） | 同上 |
 | P0-3 | Interactive Render Region（ROI + Progressive） | **P0-3a / P0-3b.0 / P0-3b.1 / P0-3b.2 / P0-3d 実装済み（ビルド・実機未確認）** / P0-3d.1（ProgressiveRenderer 統合）は未着手 | `ArtifactFrameCache` / ROI / overlay / `ArtifactCompositionRenderController` / `ArtifactRenderLayerPipeline` |
 | P0-4 | ビューポート タイプ別フィルタ | **実装済み（コード変更のみ、ビルド・実機未確認）** | `ArtifactCompositionRenderController` |
-| P1-1 | Isolate Select の状態復元 | Not Started | 同上 |
+| P1-1 | Isolate Select の状態復元 | 未着手（2026-11-22 に未定義ヘルパーを削除、設計レビューに戻す） | 同上 |
 | P1-2 | Ghosted context display | Not Started | 同上 |
 | P1-3 | Per-viewport 設定 + Apply to all split views | Not Started | `PaneState` / 表示設定 |
 | P1-4 | Maya 風シェーディングトグル | **部分実装** — Shaded / Wireframe / Wireframe on Shaded / Bounding Box / Backface Culling / X-Ray 不透明度の renderer/controller とメニュー操作を追加。状態適用は menu hide event を使い、新規 signal/slot 接続なし。未ビルド・未検証。Cycle rig display は対象外 | 同上。詳細設計は `DESIGN_VIEWPORT_SHADING_MODES_XRAY_2026-11-13.md` |
@@ -40,7 +40,7 @@ C4D / Houdini / Maya / Autograph / Blender / 3ds Max / Unreal / Nuke を含む
 | P1-10 | Clipping 警告（over/under exposure の false color、HieroPlayer 由来） | **コード変更のみ、ビルド・実機未確認（2026-09-26）** | P1-5 の表示専用 compute 段 |
 | P1-11 | スコープ（Histogram / Waveform / Vector）+ ROI（HieroPlayer 由来） | **⚠ 一部実装済（2026-09-26 実コード照合）** — 4 スコープの表示は**既に存在**（`ArtifactColorSciencePanel` の 2×2 ダッシュボード、`ArtifactCompositionEditor` の dialog）。GPU 版 `ScopeComputer` / `Histogram` はソース完全だが `.cppm` がビルド除外。**残るのは ROI 集計と部分 readback のみ**。GPU 化は submodule 変更を要する | 既存 4 スコープ widget / `ArtifactColorSciencePanel` |
 | P1-12 | カラーサンプルバー（ソース RGBA 生値、HieroPlayer 由来） | **✅ 実装済み（2026-09-26 実コード照合）** — 再実装不要。`updateColorSamplerOverlay` がカーソル下 1px を `captureCurrentFrameImage()` から読み、RGB / HSL / hex / Layer ID / canvas XY / image pixel を HUD 表示。トグルと状態復元は `ArtifactCompositionEditor` に既存。`finalPresentReadbackSRV_` を読むため今回の露出（P1-5）の影響を受けない |
-| P1-13 | OCIO 表示色空間切替（Viewer color transform、HieroPlayer 由来） | **⚠ 一部実装済（2026-09-26 実コード照合）** — OCIO は実依存として**統合済み**、`bakeViewTransformLUT` による 33³ LUT も存在する。ただし適用は `applyDisplayColorTransform` 経由で **composition-space cache 経路の 2 か所だけ**で、メインの `finalizeGpuRenderToViewport` には入っていない。**残るのは present 経路への適用・per-pane 状態・UI 接続**。`setOCIOConfig` は未実装（文書の通り） | `ViewportColorPipeline` / `PaneState` |
+| P1-13 | OCIO 表示色空間切替（Viewer color transform、HieroPlayer 由来） | **設計レビュー中（2026-11-22）** — baked 33³ LUT が view transform の正規経路。CPU 側 `applyViewTransformToImage` を呼ぶと cache 経路で二重変換になるため、present 経路への単純追加はしない。cache-hit 状態の受け渡し設計が先。`useDisplayColorManagementAction` は意図的未接続としてコメント化 | `ViewportColorPipeline` / `finalizeGpuRenderToViewport` / `ArtifactViewMenu` |
 | P1-14 | アスペクトマスク（16:9 等の表示専用マスク、HieroPlayer 由来） | **部分実装** — controller / overlay backend と Off / 1:1 / 4:3 / 16:9 / 2.39:1 の Shading メニュー操作を追加。状態適用は submenu hide event。未ビルド・未検証 | overlay / safe-area |
 | P2-1 | C4D HUD 相当のパラメータ常設表示 | Not Started | オーバーレイ / 既存 modal gizmo |
 | P2-2 | Hardware fog / volumetric fog / bloom | Not Started | Diligent パス |
@@ -347,6 +347,23 @@ C4D / Houdini / Maya / Autograph / Blender / 3ds Max / Unreal / Nuke を含む
   decision doc §3 P0-3d.1 で ProgressiveRenderer 統合または別経路で
   実装する想定。`Insight.md` に着手記録を追加。ビルド・実機確認は
   未実施。
+
+## 2026-11-22 の追加作業
+
+- **デッド API の整理（提案 1）:** `CompositionRenderController::Impl` の未定義・未呼び出しだった isolation ヘルパー 4 つと未使用の `isolatedLayerIds_` / `isolationSetRevision_` を削除。P1-1 / P1-9 は snapshot 契約を共有してから再導入する旨をコメント化。`ArtifactViewMenu` の `useDisplayColorManagementAction` は P1-13 の設計レビュー待ちのため残し、意図的未接続の理由をコメント化。
+- **present/readback 契約（提案 2）:** `finalizeGpuRenderToViewport` の readback 取得点と `presentationSRV` 選択点に、表示専用変換が readback を汚さない旨の契約コメントを追加。契約テスト `PresentReadbackStaysBeautyUnderChannelInspection` を `Model3DLightCompositionIntegrationTest.cpp` に追加し、CTest `ArtifactCompositionPresentReadbackContractTest` として登録。チャンネル表示中も beauty readback が不変であることを検証する。
+- **P1-13 OCIO:** 実装せず設計レビューへ差し戻し（二重変換リスク）。
+- **P1-13 View メニュー項目の扱い（2026-11-25）:** `useDisplayColorManagementAction` はチェック可能表示だけで動作せず、baked LUT の正規経路へ単純接続すると二重変換になる。設計判断として QAction と Preview メニュー項目を削除し、P1-13 の将来設計が cache-hit 状態を安全に伝搬できると決まるまで UI に露出しない。対象コードは `Artifact` サブモジュール内で、親リポジトリの作業指示がサブモジュール変更を禁止しているため、この作業ではコード削除を適用していない。
+- ビルド・テスト実行は今回もユーザー明示指示がないため未実施。
+
+## 2026-11-23 の追加作業（推奨 1→2→3）
+
+- **P0-3d プリセット復元バグを修正:** IRR が `Final` を `Preview` へ強制する際、元値を `previewQualityPresetBeforeIrr_` へ保存し、解除時に復元するようになった。`previewQualityPreset_` は `setPreviewQualityPreset()` で上書きされるため専用フィールドが必要だった。
+- **P1-11 Scope ROI クロップ:** `ArtifactColorSciencePanel::applyScopeFrame()` で、IRR が有効なら canvas 座標の矩形を readback 画像へ写像して `QImage::copy()` し、4 スコープと QC サマリだけに渡す。`lastScopeFrame_` はフルフレームのまま（ピクセル読み出し・スペクトラム用）。許容される読み出し境界（約 2 秒スロットル）での明示的なコピーとして AGENTS.md:142 の例外をコメント化。
+- **P1-3 Apply to all split views:** `displayMenu` を `ViewportStateMenu` 化し、hideEvent でプライマリ controller の表示/ナビ状態（zoom/pan/rotation、grid/guides/safe area、reference、channel、color sampler、X-Ray + opacity）を全セカンダリへコピー。新規 signal/slot 接続なし。composition / selection / IRR / modal 状態は対象外。
+- 未実装（残留）: P0-3d.1 ProgressiveRenderer 実質化、P1-7 path overlay モード、永続ガイド、P1-8 local camera、P1-2 ghosted context。
+- 監査で判明: パイメニュー 8 項目・View Navigator Cube/Simple 永続化・Diligent 側ズームスケールゴーストは実装済み。`ArtifactCompositionEditor::drawScaleGhost(QPainter&)` は呼び出し 0 の死にコード（削除候補）。
+- ビルド・テストは未実施（明示指示待ち）。
 
 ## 関連文書
 
