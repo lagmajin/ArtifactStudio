@@ -106,4 +106,3 @@ ArtifactCoreターゲットのビルドは完了。Artifact全体ビルドは、
 - ビルド未実行（AGENTS.md のビルド禁止に従う）。型・モジュール import の整合は静的確認のみ。
 - 実機で「ハンドルが gizmo と重ならない」「ドラッグ 1 回 = Undo 1 回」「Esc で戻る」を未確認。
 - Polygon 頂点編集（Phase 3）、寸法 HUD、元形状ゴーストは未実装。
-
