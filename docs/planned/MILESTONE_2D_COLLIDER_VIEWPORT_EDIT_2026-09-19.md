@@ -1,8 +1,8 @@
 # M-COLLIDER-VP-1: 2D Collider Viewport Edit
 
-**最終更新:** 2026-10-02
+**最終更新:** 2026-11-26
 
-**状態:** Phase 0 実装完了。Coreの値DTOとレイヤーの一括適用入口に加え、Layer Editorの読み取り専用輪郭プレビューを確認。専用編集モード、ハンドル、入力、Undo接続、実機検証は未完了。
+**状態:** Phase 0 / Phase 1 / Phase 2 のコード実装完了（ビルド・実機未検証）。Core の値DTOと幾何基盤、明示的な Collider Edit モード、Box/Circle ハンドル描画、ドラッグ、Esc 取消、1ドラッグ1 Undo まで接続した。Polygon 頂点編集（Phase 3）と実機受入は未着手。
 
 ## 2026-10-02 現行コード再監査
 
@@ -72,3 +72,38 @@ Collision componentが有効な2Dレイヤーについて、物理シミュレ�
 ## 検証状況
 
 ArtifactCoreターゲットのビルドは完了。Artifact全体ビルドは、既存の未関連変更（VST3/Localization）のコンパイルエラーと、環境側のWindows resource compiler失敗により未完了。ユニットテストと実機Viewport操作は未実行。
+
+## 2026-11-26 — Phase 1 / Phase 2 実装
+
+### 編集モード（Phase 1）
+
+- `CompositionRenderController::setColliderEditMode(bool)` / `isColliderEditMode()` / `canEditCollider()` を追加。Display メニューの `Edit Collider`（checkable）から入る。
+- モードを明示化した理由: `width`/`height`/`radius` が 0 の Collider は物理側でレイヤー bounds にフォールバックするため、そのハンドルは Transform gizmo のスケールハンドルと完全に重なる。モード OFF では gizmo が、ON では Collider ハンドルが press を所有する。
+- 未authoringの Box/Circleは press 時に現 bounds から実寸を seed してからドラッグを始める（`seedAuthoredColliderGeometry`）。押しただけで動かさなかった場合は seed を永続化しない。
+
+### 描画（Phase 1）
+
+- `ArtifactCompositionRenderOverlay.ixx` に `ColliderEditOverlayState` と `drawColliderEditOverlay()` を追加。描画は既存 Diligent primitive（`drawCircle` / `drawThickLineLocal`）のみ。
+- ハンドルはスクリーン空間サイズ（`5.5 / zoom` 半径）。hover=橙、active=赤、通常=ティール。
+- 呼び出しは `Impl::drawViewportOverlayPass` の canvas 空間（`drawParticle2DControlOverlay` の直後）。`colliderEditMode_` の時だけ、選択中の非3Dレイヤーに描く。
+- Layer Editor 側の既存 `drawLayerEditorColliderOverlay()`（読み取り専用輪郭）はそのまま。
+
+### 入力と Undo（Phase 2）
+
+- `handleMousePress`: Collider Edit モード時、Shape ハンドルより先に `beginColliderEditDrag`。ヒット耐性 10px。
+- `handleMouseMove`: `updateColliderEditDrag`。毎回 press 時 baseline から delta を再適用するので、掴んだ位置へ戻すと元の値に戻る（float 蓄積なし）。
+- `handleMouseRelease`: `endColliderEditDrag`。`setCollision2DEditState()` を 1 回だけ呼び（物理再同期はこの中で 1 回）、`Collider2DEditUndoCommand` を 1 つ push。push 失敗時は before へ戻す。
+- `cancelGizmoInteraction`: Esc で preview を破棄。ドラッグ中はレイヤーへ書いていないため、破棄だけで元の Collider が残る。
+- hover は `updateColliderEditHover` で毎 move 更新し、変化時のみ `invalidateOverlayComposite()`。
+
+### 設計上の判断
+
+- `component.collision.width` 等は Inspector の Components 面に AbstractProperty 実体を持たない（routed setter のみ）ため `SetLayerPropertyValueCommand` では Undo を積めない。専用の `Collider2DEditUndoCommand`（`Artifact/src/Widgets/Render/ArtifactCompositionLayerUndoCommands.cpp`）を追加し、`setCollision2DEditState()` を介して往復する。
+- 新規 signal/slot、QtCSS、QImage 経由描画、QPainter 合成は追加していない。
+
+### 未検証・未着手
+
+- ビルド未実行（AGENTS.md のビルド禁止に従う）。型・モジュール import の整合は静的確認のみ。
+- 実機で「ハンドルが gizmo と重ならない」「ドラッグ 1 回 = Undo 1 回」「Esc で戻る」を未確認。
+- Polygon 頂点編集（Phase 3）、寸法 HUD、元形状ゴーストは未実装。
+

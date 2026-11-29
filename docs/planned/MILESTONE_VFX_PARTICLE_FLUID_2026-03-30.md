@@ -2,7 +2,7 @@
 
 # Milestone: Real-time Particle & Fluid Simulation (M-VFX-1)
 
-**最終更新:** 2026-08-15
+**最終更新:** 2026-11-22
 
 **ステータス:** SUPERSEDED — Surface FX System（2026-08-15 現行コード照合）
 
@@ -59,5 +59,13 @@
 `ParticleCompute` のGPU structured buffer／compute dispatch基盤、layer内 `FluidSolver2D` の密度・速度更新、設定保存／復元、低密度 preview particle 描画を再確認した。Fluid component は既存layer previewへ接続済みだが、GPU particleのemit／draw経路、GPU pressure solve、layer入力・mouse interaction、専用VFX render pass、depth／mask、bakeは未完了または未検証である。
 
 この文書は Surface FX System へ統合済みのため、次の実装判断は既存component／renderer契約を利用し、独立したVFX経路を重複追加しない。
+
+## 2026-11-22 VP 支援（診断経路の第一段）
+
+- `ArtifactParticleLayer::debugState()` に `fixedStep` / `maxSubSteps` を追加（cold/on-demand のみ。Insight 2026-11-19 の「大きな delta は clamp される」契約を VP 診断から読めるようにした）。
+- `CompositionRenderController::frameDebugSnapshot()` の選択レイヤー resource で、particle layer は固定文字列 `"particle layer"` ではなく `debugState()` を表示するよう接続。App Debugger で alive / bounds / substep が読める。
+- "Particle Draw" レコードが `drawParticles` を通る fluid smoke preview / MPM surface の描画数も含むことをコメント化。fluid / MPM は public `debugState()` が無いため個別数値レコードは作成していない。
+- 未実装（残留）: View ▸ Overlays の particle emitter / fluid velocity / MPM collider overlay。新規 `QAction::toggled` 接続は AGENTS.md で禁止されており、`displayMenu` を `ViewportStateMenu` 化して hideEvent で適用する設計レビューが必要。fluid の grid / checkpoint 数値を出すには layer 側に公開 accessor の追加も必要。
+- ビルド・テストは未実施（明示指示待ち）。
 
 独立 Particle／Fluid の GPU emit／draw、pressure solve、mouse interaction、専用 pass、bake をこのマイルストーンから新規実装することは見送る。Particle／Fluid の将来実装が必要になった場合は、Surface FX または既存 layer component の責務と統合契約を先に更新する。
