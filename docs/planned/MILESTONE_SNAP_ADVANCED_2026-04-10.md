@@ -1,18 +1,33 @@
 # 高度なスナップ機能の実装
 
-**最終更新:** 2026-08-15
+**最終更新:** 2026-11-30
+**ステータス:** In Progress
 **マイルストーン**: M-SN-1 Advanced Snapping System
 **作成日**: 2026-04-10
 **見積もり**: 12-15h
 **優先度**: Low (細かいUX改善)
 
-## 2026-08-15 現行コード照合
+## 2026-11-30 現行コード照合
 
-- ✅ `TransformGizmo` は他レイヤーの bounds／center／edge、composition 基準、spacing guide を検出し、移動・リサイズの snap と active line／label 表示へ接続している。
-- ✅ ViewMenu には grid／guide の表示・スナップ切替があり、ショートカットと `QSettings` による状態復元がある。GridSettings には snapToGrid が含まれる。
-- ✅ 回転には `Viewport/RotationSnapDegrees` 設定と軸／角度スナップの既存経路がある。
-- ⚠️ 旧案の専用 Snap Manager、ターゲット別 ON／OFF、許容範囲・磁石強度・色の設定ダイアログ、safe margin／custom guide の統一モデルは確認できない。
-- ⏳ Alt トグル、優先順位設定、音 feedback、全操作モードの runtime 精度・性能 QA、設定 UI の完全接続は未完了。
+- ✅ `TransformGizmo` は他レイヤーの bounds／center、composition、spacing、construction guide、80%／90% safe-area guide を移動・アンカー・リサイズ候補として扱う。
+- ✅ ViewMenu の「コンポジション／ガイドにスナップ」状態は2Dギズモにも反映される。既定は有効、Alt は移動／リサイズの一時解除、アンカーはCtrlで有効化する。
+- ✅ `SmartGuidesManager` のターゲット別ON/OFFとスナップ許容距離をギズモ初期化時に反映する。設定読み込みは最初の manager access 時のみ。
+- ✅ 3D projected-frame もドラッグ開始時に同じターゲット設定・許容距離・ターゲット別カラーを取得し、レイヤー端／中心、コンポジション端／中心、construction guide、safe area をフィルタする。
+- ✅ 2D の複数レイヤー変形では、選択中の全レイヤーを整列・間隔候補から除外し、選択物自身への吸着を防ぐ。
+- ✅ 間隔候補のソート／重複除去をドラッグ開始時へ移し、ドラッグ中の候補配列コピーをなくした。
+- ✅ ターゲット別の優先順位で候補を選び、同一優先度では近い候補を選択する。優先度は View > Overlay > Grid and Snap から変更できる。
+- ✅ 2D／3D の移動スナップに等間隔配置を追加し、ターゲット別優先順位に従って整列スナップと選択する。
+- ✅ 2D／3D の移動ドラッグ中は前フレームのターゲットを解除倍率まで保持し、倍率を1.0〜3.0で設定できる。
+- ✅ ターゲット別カラー設定をスナップ線の描画に反映する。
+- ✅ View > Overlay > Grid and Snap に7種類のターゲット切り替えと0〜50画面ピクセルの許容距離スライダーを追加し、`SmartGuides` 設定へ保存する。
+- ✅ ターゲットごとの色を承認済み `FloatColorPicker` から編集し、スウォッチ、既存 Composition View のギズモ、設定保存へ反映する。
+- ✅ Composition View の2D移動・リサイズ・アンカー操作で既存のPixel／等角／極座標グリッド設定を利用する。グリッドの有効状態は既存の「グリッドにスナップ」操作に従い、Altで一時解除する。
+- ✅ 等角グリッドのスナップ点は表示と同じコンポジション中心を原点にし、三方向のグリッド線が交わる最近点を選ぶ。
+- ✅ 2Dグリッド主間隔はピクセルまたはコンポジション百分率で指定できる。長方形グリッドは横間隔をコンポジション幅、縦間隔を高さに対する割合で計算し、極座標／等角グリッドは短辺を基準にする。主線間隔が画面上2px未満なら過密表示を抑え、スナップ刻みは維持する。3D ground-gridは従来のワールド単位を維持する。
+- ✅ 3DギズモのControl移動スナップは、現在のビュー投影と自動間隔設定から求めたground-gridの細分間隔を使う。グリッドスナップ無効時は従来の1ワールド単位へ戻る。
+- ✅ 開いている Composition View の既存ギズモへ切り替えを即時反映し、Layer Editor は次の変形操作開始時に設定を同期する。
+- ⚠️ 百分率間隔はComposition View専用の `QSettings` 値として保存し、既存 `GridSettings.majorInterval` のピクセル値は保持する。百分率モードでは2D Composition Viewのズーム連動間隔より百分率を優先し、3D ground-gridは影響を受けない。3Dギズモのグリッド間隔はドラッグ開始時に取得し、Controlスナップ時に適用する。
+- ⏳ 図形編集など全操作モードの runtime 精度・性能 QA は未実施。ビルド／テストも未実施。
 
 ## 概要
 

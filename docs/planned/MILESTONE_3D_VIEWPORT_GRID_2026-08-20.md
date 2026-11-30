@@ -1,7 +1,7 @@
 # M-GRID-3D-1 DCC風3D Viewport Grid
 
-**最終更新:** 2026-08-20
-ステータス: In Progress（既存の3D XZグリッド描画経路を確認。Viewport設定UIと受入確認が未完了）
+**最終更新:** 2026-11-30
+ステータス: In Progress（3DギズモのControl移動スナップを既存XZ ground-gridの細分間隔へ接続。Viewport設定UIとruntime受入確認が未完了）
 
 ## 1. 目的
 
@@ -23,6 +23,8 @@ ArtifactStudioの3D Viewportに、Blender／Maya系DCCで一般的な作業用�
 - `CompositionRenderController`は`showGrid_`、3D Viewport判定、ギズモ用カメラ行列が有効な場合に`GroundGridSettings`を生成し、`GridSystem::computeGroundGridLines()`からXZ平面の線を描画している。
 - 3DグリッドはPerspectiveの投影スケールからMajor間隔を自動計算し、カメラ距離に応じて範囲とフェードを調整している。
 - 3D軸線は`GridSettings::axisColor`を参照し、汎用グリッド設定と色設定を共有するようにした。
+- 3DギズモのControl移動スナップは、現在の投影で計算したground-gridの細分間隔を使う。グリッドスナップを無効にすると従来の1ワールド単位へ戻る。間隔はドラッグ開始時に取得する。
+- Composition Viewのピクセル／百分率グリッド設定は3D ground-gridへ持ち込まず、ワールド単位の間隔を維持する。
 - 残りは3D Viewportでの表示導線、平面切替、ラベル／軸色の統一、グリッドスナップの実機受入である。
 
 新しいグリッド設定体系や別レンダーパスは作らず、既存の汎用設定を3D Viewportへ接続する。
