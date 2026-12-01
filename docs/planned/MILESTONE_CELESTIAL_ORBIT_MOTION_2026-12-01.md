@@ -1,7 +1,7 @@
 # Celestial Orbit Motion（天体軌道モーション）
 
 **最終更新:** 2026-12-01
-ステータス: 基盤実装（Core 評価器 + Artifact レイヤー統合）／runtime 受入・ビルド未確認
+ステータス: 基盤実装＋ビルド／契約テスト成功（runtime 受入・翻訳は未実施）
 
 ## 1. 目的
 
@@ -93,10 +93,29 @@
   `getLayerPropertyGroups()` を呼んでから.Deserialize する
   （先に呼んでいないと `getProperty()` が null を返しカーブが落ちる）。
 
-## 4. 制約と未実施事項
+## 4. ビルドとテスト結果
 
-- **ビルド未実行**。`AGENTS.md` の規定により、ビルド／テストは利用者の明示指示があるまで
-  実行していない。したがって本件はコンパイル未確認である。
+- **ArtifactCore ビルド成功**（Ninja ツリー `out/build/x64-Debug-Agent`、
+  VS 18 Insiders MSVC 14.52、CMake 4.4.4）。
+- **Artifact ビルド成功**。`bin/Debug/Artifact.exe` を生成。
+- **契約テスト成功**。`ArtifactCoreTransformHelperContractTest` は 14 ケース
+  （既存 6 ＋ 軌道力学 8）すべて PASSED。
+
+## 5. 併せて修正した既存欠陥
+
+本件とは無関係だが、ビルドを成立させるために HEAD で既に壊れていた箇所を
+4 件修正した。いずれも `git show HEAD:<file>` で同じ形の記述が既にあり、
+本件が混入した的回帰ではない。
+| ファイル | 内容 | 修正 |
+| --- | --- | --- |
+| `ArtifactCompositionRenderControllerViewportGeometry.cpp` | `spacingVerticalGuides` / `spacingHorizontalGuides` をローカル未定義として参照 | `cache.` 経由のローカル束縛 2 行を追加 |
+| `ArtifactViewMenu.cpp` | `Impl::Impl` の引数 `menu` を lambda 内で参照（スコープ外） | lambda 内の 2 箇所をメンバ `menu_` に変更 |
+| `ArtifactCompositionRenderControllerViewportSettings.cpp` | `double` から `float` への縮小変換エラー | 明示 `static_cast<float>` を追加 |
+| `ArtifactCompositionRenderControllerFrameExecution.cpp` | `Impl::renderOneFrameImpl` 内で `impl_->lastGiFrame_` を参照 | `this` 直参照へ変更 |
+
+## 6. 制約と未実施事項
+
+- **ビルド／テストは実施済み**（利用者承認のもと）。結果は第 4 節を参照。
 - **UI 露出** — Property Editor はグループ通用的描画のため追加 UI 作業は無い。
   タイムライン左ペインには `Transform` のみを出す既存ルール（`AGENTS.md`）に従い、
   `Celestial Orbit` は Inspector のみに表示される（Motion と同扱い）。
@@ -117,13 +136,14 @@
   本件の `evaluateCelestialOrbit` はその軌道モデルと同じ軌道要素の並びを持つため
   接続可能だが、現時点で接続はしていない。
 
-## 5. 受け入れ基準
+## 7. 受け入れ基準
 
-- [ ] `ArtifactCoreTransformHelperContractTest` が通る（軌道力学 8 ケース追加済み）
-- [ ] Inspector で `Celestial Orbit` グループが出る
-- [ ] `orbit.enabled` を有効化し、3D Viewport でレイヤー、公転する
-- [ ] 離心率 0.6 程度では楕円になり、近日点で速い
-- [ ] 傾斜 45 度で軌道面が傾く
-- [ ] Orbit パラメータにキーフレームを打つと軌道形状が補間される
-- [ ] 保存／再読み込みで Orbit 設定が復元される
-- [ ] Undo/Redo で Orbit 設定が戻る
+- [x] `ArtifactCoreTransformHelperContractTest` が通る（軌道力学 8 ケース追加、14/14 PASSED）
+- [x] Core / Artifact がコンパイルできる（`bin/Debug/Artifact.exe` 生成）
+- [ ] Inspector で `Celestial Orbit` グループが出る（`presentationAllowsGroup()` の共通許可は実装済み。実機表示は未確認）
+- [ ] `orbit.enabled` を有効化し、3D Viewport でレイヤー公転する（runtime 未確認）
+- [x] 離心率 0.6 で楕円になり、近日点で速い（契約テストで確認）
+- [x] 傾斜 45 度で軌道面が傾く（契約テストで確認）
+- [ ] Orbit パラメータにキーフレームを打つと軌道形状が補間される（実装済み・実機未確認）
+- [ ] 保存／再読み込みで Orbit 設定とカーブが復元される（実装済み・実機未確認）
+- [ ] Undo/Redo で Orbit 設定が戻る（`syncRoutedPropertyCache` 実装済み・実機未確認）
