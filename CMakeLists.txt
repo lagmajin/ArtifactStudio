@@ -414,6 +414,9 @@ option(ARTIFACT_USE_SCCACHE "Use sccache compiler launcher when available" ON)
 option(ARTIFACT_USE_SCCACHE_WITH_CLANG_CL
     "Opt in to sccache for clang-cl; C++ module caching is partial and unsupported commands bypass the cache"
     OFF)
+option(ARTIFACT_USE_SCCACHE_DILIGENT_WITH_CLANG_CL
+    "Use sccache for DiligentEngine with clang-cl; enable before the first build to avoid changing existing Ninja compile commands"
+    OFF)
 option(ARTIFACT_ENABLE_SYCL "Enable Intel oneAPI DPC++/SYCL build flags" OFF)
 option(ARTIFACT_BUILD_PR "Build the ArtifactPr NLE application" OFF)
 option(ARTIFACT_BUILD_PR_TESTS
@@ -647,6 +650,15 @@ if(MSVC)
                     get_filename_component(_ATL_INCLUDE_DIR "${_atl_found_h}" DIRECTORY)
                     # atlmfc root -> lib/x64
                     get_filename_component(_atl_mfc_root "${_ATL_INCLUDE_DIR}" DIRECTORY)
+                    get_filename_component(_atl_toolchain_root "${_atl_mfc_root}" DIRECTORY)
+                    # clang-cl lives under VC/Tools/Llvm, so walking up
+                    # from the compiler does not locate the MSVC CRT.
+                    if(NOT EXISTS "${_MSVC_INCLUDE_DIR}/vcruntime.h" AND
+                       EXISTS "${_atl_toolchain_root}/include/vcruntime.h" AND
+                       EXISTS "${_atl_toolchain_root}/lib/x64/libcmt.lib")
+                        set(_MSVC_TOOLCHAIN_DIR "${_atl_toolchain_root}")
+                        set(_MSVC_INCLUDE_DIR "${_MSVC_TOOLCHAIN_DIR}/include")
+                    endif()
                     if(EXISTS "${_atl_mfc_root}/lib/x64")
                         set(_ATL_LIB_DIR "${_atl_mfc_root}/lib/x64")
                     endif()
@@ -852,6 +864,18 @@ endif()
 set(DILIGENT_BUILD_SAMPLES OFF CACHE BOOL "" FORCE)
 set(DILIGENT_BUILD_FX      OFF CACHE BOOL "" FORCE)
 
+# D3D12 debug groups (IDeviceContext::BeginDebugGroup) only reach PIX /
+# RenderDoc / Nsight when Diligent is built against WinPixEventRuntime.
+# Without it CommandContext turns PixBeginEvent into a logged no-op, so every
+# existing BeginDebugGroup call in the renderer is invisible to a GPU capture.
+# The app already brackets its passes with debug groups on both backends; this
+# makes the D3D12 side actually emit them. Opt out with
+# -DARTIFACT_ENABLE_PIX_MARKERS=OFF. Vulkan needs no change: it maps the same
+# calls to vkCmdBeginDebugUtilsLabelEXT.
+option(ARTIFACT_ENABLE_PIX_MARKERS
+    "Build Diligent D3D12 with WinPixEventRuntime so debug groups appear in PIX/RenderDoc" ON)
+set(DILIGENT_LOAD_PIX_EVENT_RUNTIME ${ARTIFACT_ENABLE_PIX_MARKERS} CACHE BOOL "" FORCE)
+
 # Graphics backend selection
 set(DILIGENT_NO_DIRECT3D11 ON  CACHE BOOL "" FORCE)  # DX11 is not supported in the development configuration
 set(DILIGENT_NO_DIRECT3D12 OFF CACHE BOOL "" FORCE)  # DX12 enabled for Agility SDK retail runtime
@@ -869,7 +893,25 @@ set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
 # probes, so keep it disabled while configuring the third-party subtree.
 set(_artifact_cxx_module_std_for_local_targets OFF)
 set(CMAKE_CXX_MODULE_STD OFF CACHE BOOL "Disable std module during Diligent probes" FORCE)
-add_subdirectory(libs/DiligentEngine EXCLUDE_FROM_ALL)
+block()
+    # The clang-cl module launcher is opt-in for application targets.
+    # Diligent and its bundled dependencies use ordinary translation units.
+    if(ARTIFACT_USE_SCCACHE AND ARTIFACT_USE_SCCACHE_DILIGENT_WITH_CLANG_CL AND
+       ARTIFACT_COMPILER_CLANG_CL AND
+       NOT ARTIFACT_USE_SCCACHE_WITH_CLANG_CL)
+        find_program(SCCACHE_PROGRAM NAMES sccache sccache.exe
+            HINTS
+                "${VCPKG_INSTALLED}/tools/sccache"
+                "${VCPKG_ROOT}/installed/x64-windows/tools/sccache"
+                "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows/tools/sccache")
+        if(SCCACHE_PROGRAM)
+            set(CMAKE_C_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
+            set(CMAKE_CXX_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
+            message(STATUS "sccache enabled for DiligentEngine with clang-cl")
+        endif()
+    endif()
+    add_subdirectory(libs/DiligentEngine EXCLUDE_FROM_ALL)
+endblock()
 set(CMAKE_CXX_MODULE_STD ${_artifact_cxx_module_std_for_local_targets} CACHE BOOL "Generate the C++ standard library module" FORCE)
 # Diligent's nested configure may leave the cache with its older import-std
 # gate value. Reassert the gate used by the active CMake before configuring
@@ -1426,6 +1468,19 @@ function(artifact_add_cppwinrt_include target_name)
             endif()
         endif()
     endforeach()
+
+    # The GNU-style Windows Clang driver discovers SDK headers itself, so
+    # CMAKE_CXX_STANDARD_INCLUDE_DIRECTORIES may not list its SDK.
+    if(DEFINED _artifact_windows_sdk_include_root AND
+       CMAKE_VS_WINDOWS_TARGET_PLATFORM_VERSION)
+        set(_artifact_cppwinrt_include
+            "${_artifact_windows_sdk_include_root}/${CMAKE_VS_WINDOWS_TARGET_PLATFORM_VERSION}/cppwinrt")
+        if(EXISTS "${_artifact_cppwinrt_include}/winrt/base.h")
+            target_include_directories(${target_name} PRIVATE
+                "${_artifact_cppwinrt_include}")
+            return()
+        endif()
+    endif()
 
     message(FATAL_ERROR
         "Could not locate the Windows SDK C++/WinRT include directory for ${target_name}")

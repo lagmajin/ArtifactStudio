@@ -1,0 +1,129 @@
+# Celestial Orbit Motion（天体軌道モーション）
+
+**最終更新:** 2026-12-01
+ステータス: 基盤実装（Core 評価器 + Artifact レイヤー統合）／runtime 受入・ビルド未確認
+
+## 1. 目的
+
+レイヤーごとに「天体が軌道を公転する」手続き的モーションを付与する基盤を実装する。
+円軌道だけでなく、Kepler の法則に従う楕円軌道（離心率・傾斜・軌道面の回転・近日点通過時の加速）を
+再現し、既存のキーフレーム／レイヤー階層／親変換合成と整合する形で組み込む。
+
+## 2. 既存基盤の再利用
+
+本件は新規の描画パイプラインやイベント配線を持たない。以下の既存資産を土台に据える。
+
+- **3D 親変換の合成** — `Artifact/src/Layer/ArtifactLayerTransformSupport.cpp:107-159`
+  の `getGlobalTransform4x4` / `getGlobalTransform4x4At` が `combineLayerTransform3D`
+  （`ArtifactCore/src/Transform/TransformHelper.cpp`）で親行列を合成する。
+  したがって「親 Null を回すと子が周回する」円軌道は既に成立していた。本件が足すのは
+  円以外の軌道形状である。
+- **3D 変換チャンネル** — `ArtifactCore/include/Animation/AnimatableTransform3D.ixx:33-42`
+  に positionXYZ / rotationXYZ / scaleXYZ が既に存在し、キーフレーム対象。
+- **プロパティ基盤** — `persistentLayerProperty` ＋ `setAnimatable(true)` で、
+  Inspector 表示・キーフレーム・Undo・永続化を既存経路で得られる。
+- **ルーティング表** — `Artifact/src/Layer/ArtifactAbstractLayerPropertyRouting.cpp` の
+  `routedPropertyMetaTable()`（型・priority・impl 読み戻し）と `syncRoutedPropertyCache()`
+  により、Undo 記録が成立する。
+
+## 3. 実装範囲
+
+### 3.1 Core: 軌道力学評価器（`ArtifactCore/include/Transform/TransformHelper.ixx` / `src/Transform/TransformHelper.cpp`）
+
+既存の `Transform.Hlper` モジュールへ追記した。**新規 `.ixx` を追加していない**のは、
+新規モジュール追加が `ArtifactCore/cmake/ArtifactCoreSources.cmake` の編集と
+モジュール再スキャン（Winnt 側の実装単位再分類）を伴うため（`AGENTS.md` の
+「新規 `.cppm` / `.ixx` 追加は全体再スキャン要因」）。
+
+- `CelestialOrbitElements` — 軌道要素（半長軸・離心率・傾斜・昇交点長・近点引数・
+  公転周期・位相・進行方向・自転角速度）。
+- `CelestialOrbitState` — 評価結果（位置・自転角・速度・進行方向ベクトル）。
+- `evaluateCelestialOrbit(elements, timeSeconds)` — Kepler 方程式
+  `M = E - e sin E` を**有界 Newton 反復**（最大 8 回）で解き、真近点角 →
+  半径 → 軌道面内座標を算出する。弧面積速度が一定なので、離心率 > 0 では
+  近日点付近が速く、apoapsis 付近が遅くなる。
+- `makeCelestialOrbitOrientation(state, inclination, node, periapsis)` — 進行方向を
+  前方軸、軌道面法線を上軸とする回転行列。`QMatrix4x4` の列として
+  (right, up, forward) を組む。
+
+いずれも純粋関数で**割り当てなし・決定論的**。ホットパスで呼び出し可能。
+
+### 3.2 Artifact: レイヤー統合
+
+- **状態保持** — `Artifact/include/Layer/ArtifactAbstractLayer.ixx` に
+  `LayerCelestialOrbitSettings` 構造体、`Artifact/src/Layer/ArtifactAbstractLayerImpl.cpp`
+  に `celestialOrbit_` を保持。
+- **プロパティグループ** — `Artifact/src/Layer/ArtifactAbstractLayerPropertyGroups.cpp` に
+  `Celestial Orbit` グループを追加（Motion グループの直後）。14 プロパティ:
+  `orbit.enabled` / `semiMajorAxis` / `eccentricity` / `inclination` /
+  `ascendingNode` / `argumentOfPeriapsis` / `period` / `phase` / `direction` /
+  `spin` / `center.x` / `center.y` / `center.z` / `orientToVelocity`。
+  数値 12 個は `setAnimatable(true)` なのでキーフレーム／Expression の対象になる。
+- **値の設定** — `Artifact/src/Layer/ArtifactAbstractLayerPropertyRouting.cpp` の
+  ルーティング表に同パスを追加（priority はプロパティ定義と一致させる。不一致だと
+  同一パスが二重登録され、Inspector の並びが崩れる）。
+  setter は `notifyLayerMutation`（キャッシュ無効化と Undo 通知）＋
+  `syncRoutedPropertyCache`（キャッシュ書き戻し。**これを漏らすと before == after となり
+  Undo が no-op になる**）を呼ぶ。
+- **毎フレーム評価** — `ArtifactAbstractLayer::celestialOrbitMotionAt(time)`。
+  Orbit パラメータはアニメート値から読む（キーフレームが無ければ保存値で既定）。
+  パラメータの `AbstractProperty` ハンドルは Impl に事前保持
+  （`celestialOrbitChannels_` / `celestialOrbitChannelsCached_`）し、ホットパスで
+  `QString` を生成したりプロパティキャッシュを引いたりしない。キャッシュは
+  `getLayerPropertyGroups()` 構築時と、`celestialOrbitMotionAt` 内の遅延確保の
+  両方で埋まる。
+- **変換への適用（4 経路すべて）** —
+  - `getLocalTransformAt()`（`ArtifactAbstractLayerTransform.cpp`）:
+    Motion Dynamics の後・レイアウト適用前に位置を加算し、自転角を Z 回転に加算。
+  - `getLocalTransform()`（同ファイル）: プレビュー経路。`getLocalTransformAt()`
+    と同じ位相になるよう同一位置で適用。
+  - `getLocalTransform4x4At()`（`ArtifactLayerTransformSupport.cpp`）:
+    3D 分岐でスナップショット合成後に軌道位置を translate し、`orientToVelocity` が
+    有効なら軌道面回転行列を前置。
+  - `getLocalTransform4x4()`（`ArtifactAbstractLayerTransform.cpp`）:
+    GPU 描画の主経路。3D 分岐と 2D 分岐の両方で適用。
+- **Inspector 露出** — `Artifact/src/Widgets/ArtifactPropertyPresentation.cpp` の
+  `presentationAllowsGroup()` で `Celestial Orbit` を全プロファイルに対して許可。
+  allow-list はレイヤー種別ごとの許可リストなので、ここに追記しないと
+  グループが Inspector にも現れない。
+- **永続化** — `Artifact/src/Layer/ArtifactAbstractLayerPersistence.cpp` に
+  `orbit` オブジェクトの書き出し／読み込み。Motion グループと同じ明示方式。
+  加えてアニメート済みパラメータは `orbit.animatedProperties` に
+  keyframes／expression／envelopes として保存し、復元時に
+  `getLayerPropertyGroups()` を呼んでから.Deserialize する
+  （先に呼んでいないと `getProperty()` が null を返しカーブが落ちる）。
+
+## 4. 制約と未実施事項
+
+- **ビルド未実行**。`AGENTS.md` の規定により、ビルド／テストは利用者の明示指示があるまで
+  実行していない。したがって本件はコンパイル未確認である。
+- **UI 露出** — Property Editor はグループ通用的描画のため追加 UI 作業は無い。
+  タイムライン左ペインには `Transform` のみを出す既存ルール（`AGENTS.md`）に従い、
+  `Celestial Orbit` は Inspector のみに表示される（Motion と同扱い）。
+  Inspector への露出は `presentationAllowsGroup()` の共通許可で実現している。
+- **翻訳** — プロパティ表示ラベルは Motion グループと同じく平文。ja/en の
+  キー追加は未実施。
+- **runtime 受入** — 実機での軌道動作確認（3D Viewport での見え方、親レイヤーとの
+  合成、Software render 経路との一致）は未実施。
+- **Motion Path オーバーレイとの整合** — `getGlobalTransformAt()` は Motion Path
+  オーバーレイから 300 回の反復で呼ばれる。既存の `motionPathCache_` は
+  (layerId, frame, overlaySerial) をキーにするため、Orbit パラメータを変更した
+  だけではキャッシュが失效せず、軌跡が更新されない可能性がある。Orbit 有効時の
+  キャッシュキー拡張は未実装。
+- **`StarfieldGenerator` の接続** — 本件とは独立。`ArtifactCore/src/Generate/StarfieldGenerator.cpp`
+  は既に軌道モデル（`PlanetData` の orbital パラメータ列）を持つが、Artifact アプリから
+  未参照で、CPU float4 ラスタ＋`std::vector`/`std::unique_ptr` 実装のため
+  独自コンテナ優先・PImpl 規約に不適合。再利用する場合は Core 側書き直しが前提。
+  本件の `evaluateCelestialOrbit` はその軌道モデルと同じ軌道要素の並びを持つため
+  接続可能だが、現時点で接続はしていない。
+
+## 5. 受け入れ基準
+
+- [ ] `ArtifactCoreTransformHelperContractTest` が通る（軌道力学 8 ケース追加済み）
+- [ ] Inspector で `Celestial Orbit` グループが出る
+- [ ] `orbit.enabled` を有効化し、3D Viewport でレイヤー、公転する
+- [ ] 離心率 0.6 程度では楕円になり、近日点で速い
+- [ ] 傾斜 45 度で軌道面が傾く
+- [ ] Orbit パラメータにキーフレームを打つと軌道形状が補間される
+- [ ] 保存／再読み込みで Orbit 設定が復元される
+- [ ] Undo/Redo で Orbit 設定が戻る

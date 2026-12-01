@@ -236,7 +236,7 @@ if(ARTIFACT_ENABLE_FBX_IMPORT_TEST)
         SOURCES
             ArtifactCore/MeshImporterFbxTest.cpp
         LIBS
-            ArtifactCore
+            ArtifactCoreMeshImport
     )
     if(WIN32)
         add_custom_command(TARGET ArtifactCoreMeshImporterFbxTest POST_BUILD

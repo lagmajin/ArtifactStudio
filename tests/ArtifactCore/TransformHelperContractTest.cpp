@@ -1,5 +1,7 @@
 #include <gtest/gtest.h>
 
+#include <cmath>
+
 #include <QMatrix4x4>
 #include <QPointF>
 #include <QTransform>
@@ -113,4 +115,140 @@ TEST(TransformHelperContractTest, TwoDimensionalHierarchyAppliesParentAfterLocal
 
     EXPECT_NEAR(mappedOrigin.x(), 20.0, 1.0e-9);
     EXPECT_NEAR(mappedOrigin.y(), 0.0, 1.0e-9);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitKeepsCircularRadiusConstant)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 100.0;
+    elements.eccentricity = 0.0;
+    elements.periodSeconds = 4.0;
+
+    for (int step = 0; step < 16; ++step) {
+        const double time = step * 0.25;
+        const auto state = ArtifactCore::evaluateCelestialOrbit(elements, time);
+        const float radius = std::sqrt(state.positionX * state.positionX +
+                                       state.positionY * state.positionY +
+                                       state.positionZ * state.positionZ);
+        EXPECT_NEAR(radius, 100.0f, 1.0e-3f);
+    }
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitCompletesOneRevolutionPerPeriod)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 100.0;
+    elements.eccentricity = 0.0;
+    elements.periodSeconds = 5.0;
+
+    const auto start = ArtifactCore::evaluateCelestialOrbit(elements, 0.0);
+    const auto afterPeriod = ArtifactCore::evaluateCelestialOrbit(elements, 5.0);
+
+    EXPECT_NEAR(start.positionX, afterPeriod.positionX, 1.0e-2f);
+    EXPECT_NEAR(start.positionY, afterPeriod.positionY, 1.0e-2f);
+    EXPECT_NEAR(start.positionZ, afterPeriod.positionZ, 1.0e-2f);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitEllipseUsesFocusAtTheCentre)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 100.0;
+    elements.eccentricity = 0.6;
+    elements.periodSeconds = 6.0;
+
+    // Periapsis sits at a * (1 - e) from the centre, apoapsis at a * (1 + e).
+    const auto periapsis = ArtifactCore::evaluateCelestialOrbit(elements, 0.0);
+    const float periapsisRadius =
+        std::sqrt(periapsis.positionX * periapsis.positionX +
+                  periapsis.positionY * periapsis.positionY +
+                  periapsis.positionZ * periapsis.positionZ);
+    EXPECT_NEAR(periapsisRadius, 100.0 * (1.0 - 0.6), 1.0e-2f);
+
+    const auto apoapsis = ArtifactCore::evaluateCelestialOrbit(elements, 3.0);
+    const float apoapsisRadius =
+        std::sqrt(apoapsis.positionX * apoapsis.positionX +
+                  apoapsis.positionY * apoapsis.positionY +
+                  apoapsis.positionZ * apoapsis.positionZ);
+    EXPECT_NEAR(apoapsisRadius, 100.0 * (1.0 + 0.6), 1.0e-2f);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitSweepsFasterNearPeriapsis)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 100.0;
+    elements.eccentricity = 0.7;
+    elements.periodSeconds = 8.0;
+
+    const auto nearPeriapsis = ArtifactCore::evaluateCelestialOrbit(elements, 0.0);
+    const auto nearApoapsis = ArtifactCore::evaluateCelestialOrbit(elements, 4.0);
+
+    // Kepler's second law: the areal velocity is constant, so the body moves
+    // faster when it is closest to the centre.
+    EXPECT_GT(nearPeriapsis.speed, nearApoapsis.speed);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitInclinationLiftsThePathOutOfPlane)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 100.0;
+    elements.eccentricity = 0.0;
+    elements.inclinationDegrees = 45.0;
+    elements.periodSeconds = 4.0;
+
+    bool sawOutOfPlane = false;
+    for (int step = 0; step < 8; ++step) {
+        const auto state = ArtifactCore::evaluateCelestialOrbit(elements, step * 0.5);
+        if (std::abs(state.positionZ) > 1.0f) {
+            sawOutOfPlane = true;
+        }
+    }
+    EXPECT_TRUE(sawOutOfPlane);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitDirectionReversesTravel)
+{
+    ArtifactCore::CelestialOrbitElements counterClockwise;
+    counterClockwise.semiMajorAxis = 100.0;
+    counterClockwise.periodSeconds = 4.0;
+    counterClockwise.direction = 1.0;
+
+    ArtifactCore::CelestialOrbitElements clockwise = counterClockwise;
+    clockwise.direction = -1.0;
+
+    const auto ccw = ArtifactCore::evaluateCelestialOrbit(counterClockwise, 0.5);
+    const auto cw = ArtifactCore::evaluateCelestialOrbit(clockwise, 0.5);
+
+    EXPECT_NEAR(ccw.positionX, cw.positionX, 1.0e-3f);
+    EXPECT_NEAR(ccw.positionY, -cw.positionY, 1.0e-3f);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitWithZeroPeriodHoldsItsPhase)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 100.0;
+    elements.periodSeconds = 0.0;
+    elements.phaseDegrees = 45.0;
+
+    const auto first = ArtifactCore::evaluateCelestialOrbit(elements, 0.0);
+    const auto later = ArtifactCore::evaluateCelestialOrbit(elements, 12.0);
+
+    EXPECT_NEAR(first.positionX, later.positionX, 1.0e-4f);
+    EXPECT_NEAR(first.positionY, later.positionY, 1.0e-4f);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitOrientationFacesTheDirectionOfTravel)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 100.0;
+    elements.periodSeconds = 4.0;
+
+    const auto state = ArtifactCore::evaluateCelestialOrbit(elements, 1.0);
+    const QMatrix4x4 orientation = ArtifactCore::makeCelestialOrbitOrientation(
+        state, 0.0, 0.0, 0.0);
+
+    // The forward axis is the third column of the rotation matrix.
+    const QVector3D forward(orientation(0, 2), orientation(1, 2), orientation(2, 2));
+    EXPECT_NEAR(forward.x(), state.velocityX, 1.0e-4f);
+    EXPECT_NEAR(forward.y(), state.velocityY, 1.0e-4f);
+    EXPECT_NEAR(forward.z(), state.velocityZ, 1.0e-4f);
 }

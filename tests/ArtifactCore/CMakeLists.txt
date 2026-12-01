@@ -45,7 +45,7 @@ if(ARTIFACT_ENABLE_RAY_TRACING_TEST)
         SOURCES
             RayTracingAcceptanceTest.cpp
         LIBS
-            ArtifactCore
+            ArtifactCoreMeshImport
             ${_artifact_rt_test_backend}
     )
     if(EXISTS "${PROJECT_SOURCE_DIR}/tests/fixtures/fbx-materials/separate-pbr.fbx")
@@ -1874,13 +1874,13 @@ artifact_add_test(ArtifactCoreMeshImporterPlyTest
     SOURCES
         MeshImporterPlyTest.cpp
     LIBS
-        ArtifactCore
+        ArtifactCoreMeshImport
 )
 artifact_add_test(ArtifactCoreMeshImporterLasTest
     SOURCES
         MeshImporterLasTest.cpp
     LIBS
-        ArtifactCore
+        ArtifactCoreMeshImport
 )
 artifact_add_test(ArtifactCorePathTubeTrimTest
     SOURCES

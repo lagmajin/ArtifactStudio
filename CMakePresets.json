@@ -72,6 +72,7 @@
                 "CMAKE_CXX_COMPILER": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin/clang-cl.exe",
                 "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin/clang-scan-deps.exe",
                 "CMAKE_CXX_SCAN_FOR_MODULES": "ON",
+                "CMAKE_NINJA_FORCE_RESPONSE_FILE": "ON",
                 "VCPKG_ROOT": "C:/vcpkg",
                 "VCPKG_TARGET_TRIPLET": "x64-windows",
                 "VCPKG_INSTALLED_DIR": "C:/vcpkg/installed",
