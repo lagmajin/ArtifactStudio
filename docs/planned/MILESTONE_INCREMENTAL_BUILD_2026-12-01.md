@@ -3,7 +3,7 @@
 **最終更新:** 2026-12-02
 **ステータス:** In Progress
 
-既存の ClangCL / Ninja ツリーで、日常の実装変更を対象オブジェクトと必要な再リンクに収める。Diligent と OpenUSD の成果物は、依存側のソース、構成、ツールチェーンに変更がない限り再利用する。
+既存の ClangCL / MSVC / Ninja ツリーで、日常の実装変更を対象オブジェクトと必要な再リンクに収める。Diligent と OpenUSD の成果物は、依存側のソース、構成、ツールチェーンに変更がない限り再利用する。
 
 ## 確認できた範囲
 
@@ -124,3 +124,9 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 `ArtifactMaterialContainerLayer.cpp` と `ArtifactPreviewVideoLayer.cpp` は Composition Abstract の型・APIを直接使わず、`ArtifactPerformanceHUD.cpp`、`ArtifactSolidImageLayerPersistence.cpp`、`ArtifactSolidImageLayerRender.cpp` も Layer Abstract を直接使っていなかったため、5実装から不要な import を外した。MSVC / Ninja で対象オブジェクトを生成でき、各オブジェクトの module map から該当する直接参照が消えた。無変更の再実行は `ninja: no work to do.`。
 
 `ArtifactProjectStatistics.ixx` の公開宣言は Effect 型を使わないため、`Artifact.Effect.Abstract` import を外した。MSVC / Ninja で IFC を生成でき、module map の直接参照5件に Effect Abstract が含まれないことと、無変更再実行の `ninja: no work to do.` を確認した。
+
+### MSVC / D3D12 統合ビルド（2026-12-02）
+
+既存 `x64-Debug-Agent` MSVC / Ninja ツリーで `Artifact` を統合ビルドした。CMake の再生成後にアプリ側の依存が収束し、最初の Ninja 計画は462 actionだった。途中、`Artifact.Audio.Mixer` の公開 IFC から `Artifact.Layer.Abstract` を外した結果、実装が推移 import の可視性に依存していることが分かった。layer API を呼び出す `ArtifactAudioMixer.cpp` に同 import を直接追加し、残り317 actionを完了した。Diligent と OpenUSD の再コンパイルは発生しなかった。
+
+最初の最終リンクは、`manifest.rc` がある一方でシェルの `PATH` に `rc.exe` がなく失敗した。CMake が検出した Windows SDK の `x64` bin をその実行時だけ `PATH` に加えてリンクと runtime 配置が成功し、ソースと CMake 設定は変更していない。同じターゲットの直後の再実行は `ninja: no work to do.`。ClangCL ツリーは初回ビルドに4,922 actionを要し、そのうち Diligent 内 SPIRV-Tools が先行したため23 compile 後に中断した。ClangCL の統合リンクは未確認である。
