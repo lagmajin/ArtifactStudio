@@ -130,3 +130,9 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 既存 `x64-Debug-Agent` MSVC / Ninja ツリーで `Artifact` を統合ビルドした。CMake の再生成後にアプリ側の依存が収束し、最初の Ninja 計画は462 actionだった。途中、`Artifact.Audio.Mixer` の公開 IFC から `Artifact.Layer.Abstract` を外した結果、実装が推移 import の可視性に依存していることが分かった。layer API を呼び出す `ArtifactAudioMixer.cpp` に同 import を直接追加し、残り317 actionを完了した。Diligent と OpenUSD の再コンパイルは発生しなかった。
 
 最初の最終リンクは、`manifest.rc` がある一方でシェルの `PATH` に `rc.exe` がなく失敗した。CMake が検出した Windows SDK の `x64` bin をその実行時だけ `PATH` に加えてリンクと runtime 配置が成功し、ソースと CMake 設定は変更していない。同じターゲットの直後の再実行は `ninja: no work to do.`。ClangCL ツリーは初回ビルドに4,922 actionを要し、そのうち Diligent 内 SPIRV-Tools が先行したため23 compile 後に中断した。ClangCL の統合リンクは未確認である。
+
+### ArtifactAppRuntime の条件付き定義をソース単位へ限定（2026-12-02）
+
+テスト用 Render Queue hook は `ArtifactRenderQueueService.cpp` だけで使用し、Agility SDK のエントリーポイント定義は `AppMain.cpp` だけで使用する。コマンドパレット定義も `ArtifactMainWindow.ixx` と `ArtifactMainWindow.cpp` に限られるため、3つを `ArtifactAppRuntime`／`Artifact` のターゲット全体から対応するソース単位の `COMPILE_DEFINITIONS` に移した。既存 `x64-Debug-Agent` の CMake 再生成後に生成コマンドを照合し、テスト hook は Render Queue のみ、無関係な `AIClient.cpp` には付かないことを確認した。現在の構成では Agility SDK と Command Palette が無効なため、それらを有効にしたコンパイルは未確認。
+
+完全な構成とリンクは未確認。最初の `Artifact` 要求は実行中の `Artifact.exe` がロックされ `LNK1168` で終了した。続く Render Queue オブジェクトの単独要求も、依存ターゲットを含む4,621 action の計画になり、Diligent の再コンパイル開始後に中断した。これは通常のソース変更の差分ビルド計測とは分けて扱う。MSVC の include 出力も日本語で Ninja の英語 `msvc_deps_prefix` と一致しなかったため、次回ビルド前に `VSLANG` の反映を再確認する。
