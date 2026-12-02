@@ -3067,10 +3067,10 @@
     },
     {
       "fixture": "planned/separate_color_packed_mr.json",
-      "sourceBehavior": "current node factory does not recognize SeparateColor and rejects the staged load",
-      "adapterPolicy": "keep the document outside the active validated schema until SeparateColor has an explicit typed resource/swizzle contract",
-      "lossPrevention": "retain original bytes and do not approximate B/G channel extraction as implicit Vector4-to-Float conversion",
-      "expected": "reject-and-retain-source"
+      "sourceBehavior": "current source recognizes RGB SeparateColor and lowers explicit R/G/B/A scalar outputs; GPU and production-layer behavior remain unverified",
+      "adapterPolicy": "map each output to an explicit typed swizzle operation and reject unsupported color modes",
+      "lossPrevention": "preserve raw component semantics and do not approximate B/G extraction as implicit Vector4-to-Float conversion",
+      "expected": "migrate-with-explicit-swizzle"
     },
     {
       "fixture": "missing_output_compile_failure.json",
@@ -3083,8 +3083,8 @@
   "plannedFixtures": [
     {
       "file": "planned/separate_color_packed_mr.json",
-      "sha256": "B76D527E7CE8EF11136BEB2E415E70F0F6142CC59802FBDD5746B8A5837EDBB6",
-      "status": "planned; current version-1 loader rejects unknown SeparateColor node",
+      "sha256": "466226272F9DC3627531339F95E414863558E5334463E27C8CD993E1C34F3620",
+      "status": "source-implemented RGB mode; runtime and image evaluation pending",
       "contract": "packed metallic-roughness sample B channel feeds Metallic and G channel feeds Roughness through explicit SeparateColor outputs",
       "runtimeStatus": "not-run"
     }

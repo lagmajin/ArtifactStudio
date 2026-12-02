@@ -1,7 +1,7 @@
 {
   "version": 1,
   "kind": "artifact-material-graph",
-  "status": "planned-unsupported-by-current-node-schema",
+  "status": "source-implemented-runtime-unverified",
   "nodes": [
     {"id": "packed_mr", "type": "ImageTexture", "params": {"slot": 3}},
     {"id": "channels", "type": "SeparateColor", "params": {"mode": "RGB"}},

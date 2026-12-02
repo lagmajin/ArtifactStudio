@@ -749,7 +749,7 @@ def validate(root: Path) -> list[str]:
         "missing_arrays_negative.json": "reject-and-retain-source",
         "skipped_type_mismatch_link_negative.json": "reject-and-retain-source",
         "out_of_range_enum_negative.json": "reject-and-retain-source",
-        "planned/separate_color_packed_mr.json": "reject-and-retain-source",
+        "planned/separate_color_packed_mr.json": "migrate-with-explicit-swizzle",
         "missing_output_compile_failure.json": "preserve-document-report-lowering-diagnostic",
     }
     if {name: case.get("expected") for name, case in migration_by_fixture.items()} != expected_migration_actions:

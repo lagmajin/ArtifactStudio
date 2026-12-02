@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
-**最終更新:** 2026-11-16
-**ステータス:** 契約テスト実行済み。テスト側誤り 3 件 + 実バグ 4 件を修正。Vulkan GPU capture source を追加したが未実行。残り12件は既知ギャップの expected failure
+**最終更新:** 2026-12-03
+**ステータス:** 契約テストは2026-11-16時点で37件中25件成功・12件が既知ギャップ。2026-12-03にSeparateColor RGB、Vector2 Mapping、Emission closure mixのsourceを追加したが、この変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -125,16 +125,17 @@ Selected BaseColor Vector4 and Roughness Float adapters now map unclamped Add/Su
 
 ## 非対象
 
-- ArtifactCore / Artifact / ArtifactWidgets の実装変更（分類・記録のみ。テスト側の誤り 3 件以外は未変更）
+- backend-neutral Core IRへの昇格およびRaster shader適用境界の再設計
 - GPU capture（D3D12/Vulkan）の paired run
 - hot-path allocation の steady-state 計測
 
 ## 次の作業
 
-1. 追加した Vulkan capture source を許可後にビルド・実行し、Coreとtyped projectionの5 sample値およびraw capture reportを確認。
-2. 実装ギャップ12件の優先順位付け（load検証 / `link()` 事前条件 / canonical serialization）。
-3. production layer smokeを経て、D3D12/Vulkan paired runとsave/reload評価へ進む。
-4. hot-path allocation の steady-state 計測。
+1. SeparateColorのsource change後、`planned/separate_color_packed_mr.json`を含む既存契約/C++ compilation pathを許可後に確認し、RGB component loweringとsave/reloadを記録。
+2. 追加した Vulkan capture source を許可後にビルド・実行し、Coreとtyped projectionの5 sample値およびraw capture reportを確認。
+3. 実装ギャップ12件の優先順位付け（load検証 / `link()` 事前条件 / canonical serialization）。
+4. production layer smokeを経て、D3D12/Vulkan paired runとsave/reload評価へ進む。
+5. hot-path allocation の steady-state 計測。
 
 ## 関連
 
