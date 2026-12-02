@@ -114,3 +114,5 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 `Artifact.Widgets.TransformGizmo` の公開宣言も Composition 型を使わないため、直接 import を外した。MSVC / Ninja で対象 IFC を生成でき、module map から直接の `Artifact.Composition.Abstract` 参照が消えた。無変更の再実行は `ninja: no work to do.`。
 
 `Artifact.Timeline.KeyframeModel` の公開 API が使う ID は `Utils.Id`、プロパティグループは `Property.Group` の所有だったため、公開インターフェースから `Artifact.Service.Project`、`Artifact.Composition.Abstract`、`Artifact.Layer.Abstract` の直接 import を外し、`Property.Group` を明示した。MSVC / Ninja で IFC 生成と無変更再実行を確認した。module map から3つの Artifact モジュール参照が消えた。実装ファイル側の Project・Layer import は処理で使うため維持した。
+
+`Artifact.Audio.Mixer` は `LayerID` のためだけに `Artifact.Layer.Abstract` を import していた。`Artifact.Layer.SpatialAudio` は基底の `Artifact.Layer.Audio` を import 済みで、公開宣言から Abstract の名前を直接使っていなかった。`Artifact.Project.Statistics` も公開宣言で Layer 型を使わないため、3つの公開インターフェースから `Artifact.Layer.Abstract` の直接 import を外した。各 IFC の MSVC / Ninja コンパイルと無変更再実行が成功した。ArtifactAppRuntime の現在の DDI では `Artifact.Layer.Abstract` の直接参照が294から290に、`Artifact.Composition.Abstract` が213から210に減った。これは直接参照行の数であり、推移的な依存数ではない。
