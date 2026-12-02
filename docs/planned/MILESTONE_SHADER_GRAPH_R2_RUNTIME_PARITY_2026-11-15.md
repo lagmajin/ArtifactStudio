@@ -180,6 +180,10 @@ Image Texture nodes now carry stable project asset IDs and a per-node sRGB/Linea
 
 This remains source-only. AssetDatabase now serializes registry reads/writes and returns a copied path before image decoding; source-file replacement/relink with the same graph payload still does not invalidate the renderer automatically, and concurrent file replacement during decode is not evaluated. Diligent shader compilation, descriptor creation, GPU lifetime, Vulkan/D3D12 parity, image color/alpha behavior, save/reload, and performance have not been exercised. Do not treat this as accepted resource recovery or runtime parity; the paired capture listed above remains required.
 
+## BSDF Normal input space handling (2026-12-03)
+
+Only a direct `NormalMap` output uses the existing tangent-normal decode and UV selection path. Other direct Vector3 producers use the world-normal override, including `Geometry.Normal`, `Bump.Normal`, and `Combine XYZ.Vector`. This prevents world-space vectors from being remapped as tangent RGB data. An intermediate vector chain after Normal Map loses space provenance and is not yet represented by a typed socket-space contract. This is source-only; no compile, contract suite, save/reload, or D3D12/Vulkan image capture was run.
+
 ## 関連
 
 - `docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md`
