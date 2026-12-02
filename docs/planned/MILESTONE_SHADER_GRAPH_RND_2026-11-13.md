@@ -116,7 +116,7 @@ JSON parameter values outside known ranges are clamped for enum-like fields; non
 
 対象は最初に3D Raster material graphとそのCore候補境界。既存編集UI、JSON persistence、shader generation、Raster bindingへの適用を評価する。R&D中は既定material変更と本番renderer/RTの広範な改変をしない。ユーザーが求める柔軟なshader構築に必要なclosure-preserving output/evaluation architectureは次の設計・実装段階として評価する。任意コード/HLSL入力、外部shader compiler、Geometry/Compositor graphへの一般化は別判断とする。
 
-**2026-12-03 scope note:** continued shader-graph implementation was explicitly authorized, and the requested product direction is flexible shader construction comparable in intent to Blender. RGB `SeparateColor`, 2D scale/rotation/offset `Mapping`, and weighted Principled/Diffuse/Glossy/Emission raster closures are source-level slices toward that direction. The `Shader` socket remains a connection marker lowered into the fixed raster evaluator; a backend-neutral closure representation and broader closure-preserving output/evaluation remain required. These changes do not accept the R0/R1/R2 gates, promote the nodes to backend-neutral Core IR, or claim image/backend parity.
+**2026-12-03 scope note:** continued shader-graph implementation was explicitly authorized, and the requested product direction is flexible shader construction comparable in intent to Blender. RGB `SeparateColor`, Vector3 `Separate XYZ`, 2D scale/rotation/offset `Mapping`, and weighted Principled/Diffuse/Glossy/Emission raster closures are source-level slices toward that direction. The `Shader` socket remains a connection marker lowered into the fixed raster evaluator; a backend-neutral closure representation and broader closure-preserving output/evaluation remain required. These changes do not accept the R0/R1/R2 gates, promote the nodes to backend-neutral Core IR, or claim image/backend parity.
 
 ## 段階
 
@@ -909,3 +909,7 @@ The Shader Graph add menu and versioned graph loader now recognize `Diffuse BSDF
 ### Glossy BSDF closure implementation (2026-12-03)
 
 The Shader Graph add menu and versioned graph loader now recognize `Glossy BSDF` with typed Color, Roughness, Anisotropy, Rotation, and Normal sockets. It participates in the same independent weighted closure path. Artifact maps the node to its metallic GGX reflection path, converts the wrapped 0–1 rotation cycle to radians, and bypasses the renderer-wide anisotropy texture so this closure's authored input controls the lobe. The renderer's 0.04 roughness floor, tangent derivation, and legacy encoded-normal socket mean this is a raster approximation, not proven Blender parity. Blender describes Glossy as a colored microfacet reflection and marks anisotropy as Cycles-only in its current manual. No compile, contract test, save/reload, backend capture, or image comparison was run. Reference: [Blender Glossy BSDF manual](https://docs.blender.org/manual/en/5.3/render/shader_nodes/shader/glossy.html).
+
+### Separate XYZ source implementation (2026-12-03)
+
+The graph editor and versioned loader recognize `Separate XYZ` with a Vector3 input and typed Float X/Y/Z outputs. Material lowering reads the raw vector lanes, allowing any lane to feed existing scalar operations and material sockets without an implicit Vector3-to-Float conversion. This is a source implementation only; compile, JSON save/reload, and rendered value checks have not been run.
