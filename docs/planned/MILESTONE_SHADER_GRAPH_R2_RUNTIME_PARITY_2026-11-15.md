@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse/Glossy BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -94,6 +94,10 @@ Material Outputが1つなら従来どおりそこから到達グラフを評価�
 ## Diffuse BSDF closure（2026-12-03、sourceのみ）
 
 `Diffuse BSDF` node now exposes Color, Roughness, and Normal as typed sockets and can be mixed as an independent weighted closure alongside Principled and Emission. Artifact's shared raster evaluator uses a Lambert base response at zero roughness and its rough-diffuse/Oren-Nayar path for nonzero roughness, with metallic, specular, transmission, coat, sheen, and subsurface contributions disabled for this branch. The node is serialized through the existing typed socket graph and appears in the Shader Graph add menu. This is source implementation only; Core contract tests, HLSL compilation, save/reload, and D3D12/Vulkan rendering were not run. Nonzero-roughness image parity against Blender remains unverified.
+
+## Glossy BSDF closure（2026-12-03、sourceのみ）
+
+`Glossy BSDF` exposes Color, Roughness, Anisotropy, Rotation, and Normal sockets and can be mixed as an independently weighted closure. Artifact routes it through the existing metallic GGX path, maps the color to reflected energy, bypasses the renderer-wide anisotropy texture, and converts the wrapped rotation cycle to radians. The current renderer imposes a 0.04 roughness floor, derives its tangent from mesh data/UVs, and consumes the graph Normal through the legacy encoded-normal path. Blender image parity and the behavior of these limits are unverified. This source change has not been compiled, contract-tested, saved/reloaded, or rendered on D3D12/Vulkan. Reference: [Blender Glossy BSDF manual](https://docs.blender.org/manual/en/5.3/render/shader_nodes/shader/glossy.html).
 
 ## JSON numeric and ColorRamp limits（2026-12-03、sourceのみ）
 
