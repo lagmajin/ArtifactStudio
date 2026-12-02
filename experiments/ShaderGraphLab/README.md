@@ -62,6 +62,38 @@ descriptor/register map is still a candidate proposal. Diligent integration
 and GPU validation remain open; the full manifest validator has not been
 executed.
 
+## Typed surface-closure IR candidate
+
+`surface_ir_prototype.py` defines a separate `artifact.shadergraph.surface-ir`
+schema. It merges selected-output `artifact.shadergraph.typed-ir` value
+programs, records typed Principled, Diffuse, Glossy, or Emission closure inputs,
+preserves Mix Shader as a weighted composition tree (factor saturated to [0,1],
+A receives 1−factor and B receives factor), and declares Surface, Displacement,
+and Volume output fields independently. Producer references and literal
+operands carry Float/Vector2/Vector3/Vector4 types. The candidate keeps
+logical image-resource requirements and typed source-context identities while
+projecting away renderer slots and HLSL symbol names. Canonical operation order
+and a SHA-256 identity are derived from the typed records, not shader text.
+Finite numeric values are canonical binary32, including one canonical zero.
+Normal inputs are only typed as Vector3: coordinate space, tangent basis, and
+normalization rules are still unresolved and must not be inferred from the type.
+
+The saved `surface_ir_weighted_diffuse_glossy.json` fixture shows a texture-fed
+Diffuse/Glossy mix and shared Vector3 Normal value. Inspect and canonicalize the
+fixture with:
+
+```powershell
+python -B experiments/ShaderGraphLab/surface_ir_prototype.py `
+  experiments/ShaderGraphLab/surface_ir_weighted_diffuse_glossy.json
+```
+
+This remains an R&D contract candidate. It has not been executed, integrated
+with the editable Artifact graph or renderer, compared with the current Core
+lowering, compiled to shader code, or rendered. The prototype currently
+rejects non-null Volume output and accepts only the closure kinds listed above;
+the closed serializer does not validate arbitrary operation IDs against a
+semantic registry. R0/R1/R2 evidence and the Core promotion review remain open.
+
 Measure five fixed Ramp samples through both compiler frontends and compare
 their constant-folded SPIR-V outputs with the independent CPU binary32 formula
 golden:
