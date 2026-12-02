@@ -88,13 +88,20 @@ operation; a supplied hash is checked, making normalized records safe to pass
 through the canonicalizer again.
 
 The saved `surface_ir_weighted_diffuse_glossy.json` fixture shows a texture-fed
-Diffuse/Glossy mix and a shared World-space Normal value. Inspect and canonicalize the
-fixture with:
+Diffuse/Glossy mix and a shared World-space Normal value. The
+`surface_ir_nested_diffuse_glossy_emission.json` fixture adds an Emission closure
+as an outer Mix branch, so its surface tree contains both a nested mix and three
+closure records. Both are source-only examples; the prototype has not been run.
+Inspect and canonicalize either fixture with:
 
 ```powershell
 python -B experiments/ShaderGraphLab/surface_ir_prototype.py `
   --registry experiments/ShaderGraphLab/registry.json `
   experiments/ShaderGraphLab/surface_ir_weighted_diffuse_glossy.json
+
+python -B experiments/ShaderGraphLab/surface_ir_prototype.py `
+  --registry experiments/ShaderGraphLab/registry.json `
+  experiments/ShaderGraphLab/surface_ir_nested_diffuse_glossy_emission.json
 ```
 
 This remains an R&D contract candidate. It has not been executed, integrated
