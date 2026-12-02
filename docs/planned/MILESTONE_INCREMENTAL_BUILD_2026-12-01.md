@@ -118,3 +118,5 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 `Artifact.Audio.Mixer` は `LayerID` のためだけに `Artifact.Layer.Abstract` を import していた。`Artifact.Layer.SpatialAudio` は基底の `Artifact.Layer.Audio` を import 済みで、公開宣言から Abstract の名前を直接使っていなかった。`Artifact.Project.Statistics` も公開宣言で Layer 型を使わないため、3つの公開インターフェースから `Artifact.Layer.Abstract` の直接 import を外した。各 IFC の MSVC / Ninja コンパイルと無変更再実行が成功した。ArtifactAppRuntime の現在の DDI では `Artifact.Layer.Abstract` の直接参照が294から290に、`Artifact.Composition.Abstract` が213から210に減った。これは直接参照行の数であり、推移的な依存数ではない。
 
 `ProjectFilterProxyModel.cpp` とプレビュー描画3ファイル (`ArtifactPreviewOtherLayers.cpp`、`ArtifactPreviewRasterLayers.cpp`、`ArtifactPreviewSolidLayers.cpp`) は Composition Abstract の型・APIを使っていなかったため、不要な import を除いた。MSVC / Ninja で4オブジェクトを生成でき、各オブジェクトの module map から `Artifact.Composition.Abstract` が外れた。最初のビルドでは依存グラフ再収束に伴い `ArtifactProjectService.ixx` も再生成されたが、直後の同一ターゲット再実行は `ninja: no work to do.` だった。
+
+`ArtifactCompositionRenderWidget.ixx` は Renderer の型・APIを使っておらず、`Color.Float` など必要な依存を個別 import 済みだったため、未使用の `Artifact.Render.IRenderer` import を除いた。MSVC / Ninja で IFC を生成でき、module map の直接参照3件から Renderer が外れた。無変更の再実行は `ninja: no work to do.`。
