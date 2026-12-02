@@ -122,3 +122,5 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 `ArtifactCompositionRenderWidget.ixx` は Renderer の型・APIを使っておらず、`Color.Float` など必要な依存を個別 import 済みだったため、未使用の `Artifact.Render.IRenderer` import を除いた。MSVC / Ninja で IFC を生成でき、module map の直接参照3件から Renderer が外れた。無変更の再実行は `ninja: no work to do.`。
 
 `ArtifactMaterialContainerLayer.cpp` と `ArtifactPreviewVideoLayer.cpp` は Composition Abstract の型・APIを直接使わず、`ArtifactPerformanceHUD.cpp`、`ArtifactSolidImageLayerPersistence.cpp`、`ArtifactSolidImageLayerRender.cpp` も Layer Abstract を直接使っていなかったため、5実装から不要な import を外した。MSVC / Ninja で対象オブジェクトを生成でき、各オブジェクトの module map から該当する直接参照が消えた。無変更の再実行は `ninja: no work to do.`。
+
+`ArtifactProjectStatistics.ixx` の公開宣言は Effect 型を使わないため、`Artifact.Effect.Abstract` import を外した。MSVC / Ninja で IFC を生成でき、module map の直接参照5件に Effect Abstract が含まれないことと、無変更再実行の `ninja: no work to do.` を確認した。
