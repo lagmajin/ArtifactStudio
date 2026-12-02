@@ -62,7 +62,7 @@ set_tests_properties(ArtifactCoreShaderGraphContractTest PROPERTIES
 |---|---|---|
 | Value / RGB | output: Float / Vector4 | scalar / RGBA constants; values serialized |
 | Texture Coordinate | output: UV Vector2 | only `In.UV` |
-| Mapping | Vector Vector2 → Vector Vector2 | per-axis scale and offset; parameters serialized; rotation and implicit per-slot transforms are absent |
+| Mapping | Vector Vector2 → Vector Vector2 | per-axis scale, one Z rotation, and offset; parameters serialized; 2D Point mode only; 3D mapping modes and implicit per-slot transforms are absent |
 | Geometry | Position, Normal, Incoming Vector3 | world position/normal and camera incoming direction |
 | Image Texture | UV Vector2 → Color Vector4, Alpha Float | selects an already-bound slot (BaseColor/Opacity/Emission/MetallicRoughness/Normal/Occlusion); lowering samples the explicitly connected UV or raw `In.UV` with `g_BaseColorSampler`; custom file slot and built-in slot-specific UV transforms are absent. A Mapping node can transform UV explicitly in the graph. |
 | Noise / Voronoi | Vector Vector2 + Scale Float → Fac/Distance Float, Color Vector4 | fixed procedural HLSL; scale input, not node parameter |
@@ -116,7 +116,7 @@ JSON parameter values outside known ranges are clamped for enum-like fields; non
 
 対象は最初に3D Raster material graphとそのCore候補境界。既存編集UI、JSON persistence、shader generation、Raster bindingへの適用を評価する。R&D中は既定material変更と本番renderer/RTの広範な改変をしない。ユーザーが求める柔軟なshader構築に必要なclosure-preserving output/evaluation architectureは次の設計・実装段階として評価する。任意コード/HLSL入力、外部shader compiler、Geometry/Compositor graphへの一般化は別判断とする。
 
-**2026-12-03 scope note:** continued shader-graph implementation was explicitly authorized, and the requested product direction is flexible shader construction comparable in intent to Blender. RGB `SeparateColor`, scale/offset `Mapping`, and a partial `Emission` closure path are source-level slices toward that direction. The `Shader` socket still falls back to a fixed PBR parameter bundle for multiple or implicit Principled branches; general closure-preserving output and evaluation remain required. These changes do not accept the R0/R1/R2 gates, promote the nodes to backend-neutral Core IR, or claim image/backend parity.
+**2026-12-03 scope note:** continued shader-graph implementation was explicitly authorized, and the requested product direction is flexible shader construction comparable in intent to Blender. RGB `SeparateColor`, 2D scale/rotation/offset `Mapping`, and a partial `Emission` closure path are source-level slices toward that direction. The `Shader` socket still falls back to a fixed PBR parameter bundle for multiple or implicit Principled branches; general closure-preserving output and evaluation remain required. These changes do not accept the R0/R1/R2 gates, promote the nodes to backend-neutral Core IR, or claim image/backend parity.
 
 ## 段階
 
@@ -874,8 +874,12 @@ The explicitly approved single `ArtifactCoreRayTracingAcceptanceTest` capture ca
 
 The existing C++ material graph now recognizes `SeparateColor` in RGB mode. It accepts a Vector4 `Color` input and exposes explicit Float `R`, `G`, `B`, and `A` outputs; the JSON `mode` defaults to RGB and any explicit unsupported mode is rejected. The graph compiler emits each output as a direct component swizzle, and the existing node editor registers the node under Color. This makes the planned packed MetallicRoughness graph express `B -> Metallic` and `G -> Roughness` without relying on the legacy implicit Vector4-to-Float `.x` conversion.
 
-The existing C++ material graph also recognizes `Mapping` with a Vector2 `Vector` input/output and four serialized finite float parameters (`scaleX`, `scaleY`, `offsetX`, `offsetY`). The existing node editor exposes those values for editing, and material lowering emits `((vector * scale) + offset)`, defaulting the input to `In.UV`. This supports explicit UV0→Mapping→Image Texture composition. Rotation, UV set selection, and automatic slot-specific transforms are not part of this node.
+The existing C++ material graph also recognizes `Mapping` with a Vector2 `Vector` input/output and five serialized finite float parameters (`scaleX`, `scaleY`, `rotationRadians`, `offsetX`, `offsetY`). The existing node editor exposes scale, Z rotation in degrees, and offset for editing; JSON stores the angle in radians. Material lowering performs the 2D Point subset of Blender's scale→rotate→translate order and defaults the input to `In.UV`. This supports explicit UV0→Mapping→Image Texture composition. Other 3D mapping modes, connected transform sockets, UV set selection, and automatic slot-specific transforms are not part of this node.
 
 The graph now also has an `Emission` Shader node with Color and Strength inputs. The compiler emits a weighted emission-radiance contribution separately from the PBR parameter bundle. `Mix Shader` combines that radiance with one Principled branch, and `MeshRenderer` adds it after both lit and studio PBR evaluation. Graphs with multiple Principled closures or implicit Mix Shader branches still use legacy per-field interpolation and do not have closure parity.
 
 These are source changes only. The C++ contract test, shader compiler, project save/reload, actual material texture binding, Vulkan/D3D12 image capture, and Blender comparison were not run. The planned packed-channel and mapped-texture fixtures remain outside the evaluated fixture set until their gates produce evidence; HSV/SeparateXYZ modes, built-in per-slot UV transforms, and general multi-Principled closure evaluation remain unsupported.
+
+### 2D Mapping Z rotation source implementation (2026-12-03)
+
+`Mapping` now serializes an optional finite `rotationRadians` value, preserving older graphs with a zero default. The node editor accepts `scaleX scaleY rotationDegrees offsetX offsetY`; the compiler lowers a two-dimensional scale, then a Z-axis rotation, then translation. This follows Blender's Point-mode transform order for the UV subset. It does not implement Texture/Vector/Normal modes, three-axis rotation, connected transform sockets, or per-slot UV conventions, and no shader compiler or rendered-image evidence was produced. Reference: [Blender Mapping Node manual](https://docs.blender.org/manual/en/latest/render/shader_nodes/utilities/vector/mapping.html).
