@@ -112,3 +112,5 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 `Artifact.Project.Health` の公開宣言は Composition の型を使わないため、公開インターフェースから `Artifact.Composition.Abstract` の import を外した。実装側は検査処理で Composition を使うため import を維持した。MSVC / Ninja で対象 IFC のコンパイルが成功し、更新された module map は `Artifact.Project` と `Utils.Id` のみを参照する。今回の実行では対象 IFC のほかに86個のターゲット別 CXX.dd と AppMain.cpp の依存スキャンも生成された。これは更新途中の共有ビルドツリーの再スキャンを含むため、通常のソース編集後の増分計測とは分けて扱う。
 
 `Artifact.Widgets.TransformGizmo` の公開宣言も Composition 型を使わないため、直接 import を外した。MSVC / Ninja で対象 IFC を生成でき、module map から直接の `Artifact.Composition.Abstract` 参照が消えた。無変更の再実行は `ninja: no work to do.`。
+
+`Artifact.Timeline.KeyframeModel` の公開 API が使う ID は `Utils.Id`、プロパティグループは `Property.Group` の所有だったため、公開インターフェースから `Artifact.Service.Project`、`Artifact.Composition.Abstract`、`Artifact.Layer.Abstract` の直接 import を外し、`Property.Group` を明示した。MSVC / Ninja で IFC 生成と無変更再実行を確認した。module map から3つの Artifact モジュール参照が消えた。実装ファイル側の Project・Layer import は処理で使うため維持した。
