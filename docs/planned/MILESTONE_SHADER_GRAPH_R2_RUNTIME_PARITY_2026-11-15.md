@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストは2026-11-16時点で37件中25件成功・12件が既知ギャップ。2026-12-03にSeparateColor RGB、2D Point Mapping（scale/rotation/offset/connected sockets）、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位の画像アセット参照とSRV binding sourceを追加したが、この変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照と、NodeGraph接続時の所有権／型／single-writer検査を追加したが、今回の変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -59,21 +59,29 @@
 | 5 | `AllLegacySocketConversionsHaveExplicitExpressions` | テスト側の誤り | `matConvert()` の Vector3/Vector4→Vector2 は `v + ".xy"`（すでに float2 式）で、`float2(...)` ラップは出力しない | 修正（下記） |
 | 6 | `MultipleMaterialOutputsRequireExplicitSelection` | 既知ギャップ | 複数 MaterialOutput は `ok=true` のまま storage 順先頭を採用。警告文も `Surface unconnected` 警告が先に入ると設定されない | EF 登録 |
 | 7 | `FailedLoadPreservesExistingGraph` | **実際のバグ → 修正済み** | `kind` 不一致・`nodes` 欠落/非配列を拒否、skipped link 時は graph を置換しないよう fromJson を修正 | 修正済み |
-| 8 | `TypeMismatchLinkDoesNotReportSuccessfulDocumentLoad` | 既知ギャップ | 不正 link を skip して `ok=true` + warning。既存 graph も置換される | EF 登録 |
-| 9 | `DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph` | 既知ギャップ | 同一 input への複数 link を格納し、解決時に storage 順先頭を採用 | EF 登録 |
+| 8 | `TypeMismatchLinkDoesNotReportSuccessfulDocumentLoad` | **source 修正済み・再実行待ち** | `fromJson()` は型不一致 link を拒否し、staged graph のみを破棄して既存 graph を維持 | source確認のみ。契約テスト未再実行 |
+| 9 | `DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph` | **source 修正済み・再実行待ち** | `link()` は既存 input の second writer を拒否。`fromJson()` は追加されなかった link を検出して document 全体を拒否 | source修正（2026-12-03） |
 | 10 | `FiniteJsonNumberOutsideFloatRangeIsDiagnosed` | 既知ギャップ | `1e100` を double→float 変換で inf にし、診断なし | EF 登録 |
 | 11 | `OutOfRangeNodeEnumIsDiagnosed` | 既知ギャップ | `op:17` を範囲検査せず `static_cast` で正規化 | EF 登録 |
 | 12 | `VoronoiFixtureConnectsCellColorAndDistance` | テスト側の誤り | `sqrt` は helper 内 `dist = sqrt(dist)` で実行され、block は `artMatGraph_voronoi(voronoi_p, voronoi_Distance, voronoi_cell)` として out 引数で渡すだけ | 修正（下記） |
 | 13 | `OutOfRangeGraphBaseColorAlphaIsDiagnosed` | 既知ギャップ | RGB の alpha literal は [0,1] 検査なし（Principled Alpha のみ `saturate`） | EF 登録 |
 | 14 | `EmptyColorRampStopsAreNotSilentlyIgnored` | 既知ギャップ | 空 stops を受理し、lowering で黒 fallback | EF 登録 |
 | 15 | `ExcessColorRampStopsAreNotSilentlyTruncated` | 既知ギャップ | stop 数上限なし（65 stops を受理） | EF 登録 |
-| 16 | `LinkRejectsPinsOwnedByAnotherGraph` | 既知ギャップ | `NodeGraph::link()` は owner graph を検査しない | EF 登録 |
-| 17 | `LinkRejectsIncompatiblePinTypes` | 既知ギャップ | `link()` は PinType 整合性を検査しない（暗黙変換で吸収） | EF 登録 |
-| 18 | `LinkRejectsMultipleWritersForOneInput` | 既知ギャップ | `link()` は single-writer を強制しない（2 本保持） | EF 登録 |
+| 16 | `LinkRejectsPinsOwnedByAnotherGraph` | **source 修正済み・再実行待ち** | `link()` は両 pin の owner が当該 graph の node であり、pin pointer が正しい input/output 配列に含まれることを検査 | source修正（2026-12-03） |
+| 17 | `LinkRejectsIncompatiblePinTypes` | **source 修正済み・再実行待ち** | `link()` と `fromJson()` は型の異なる pin 接続を拒否。値変換は対応する graph lowering 上の明示的変換経路に限定 | source修正（2026-12-03） |
+| 18 | `LinkRejectsMultipleWritersForOneInput` | **source 修正済み・再実行待ち** | input は single-writer。UI の再配線は既存どおり disconnect 後に接続し、Core API の重複／二重接続は既存 link を保持して拒否 | source修正（2026-12-03） |
 | 19 | `SanitizedNodeIdentifiersDoNotCollide` | **実際のバグ → 修正済み** | `sanitizeShaderId` で非識別子文字（`-` 等）を `_XX` にエスケープし、`base-color` と `base_color` が衝突しないように修正 | 修正済み |
 | 20 | `GraphTraversalHandlesDeepChainsWithoutStackFailure` | 既知ギャップ | 深さ上限・診断が未定義（2048 chain をそのまま `ok=true` で compile）。`evaluation_manifest.json` の `supportedLimits` も全て `null` | EF 登録 |
 
-集計（修正後）: テスト側の誤り 3 件（#2 / #5 / #12、修正済み）、実際のバグ 4 件（#3 / #4 / #7 / #19、全て修正済み）、既知ギャップ 12 件（EF 登録）。修正後の契約テスト結果: 37 件中 PASS 25 / FAIL 12。#3 / #4 はテストの期待（`1.0f`）が正しく、実装が不正 HLSL を出しているためテストは変更せず EF とした。
+2026-11-16実行時の集計: テスト側の誤り 3 件（#2 / #5 / #12、修正済み）、実際のバグ 4 件（#3 / #4 / #7 / #19、全て修正済み）、既知ギャップ 12 件（EF 登録）。契約テスト結果は37件中PASS 25 / FAIL 12。#3 / #4 はテスト期待の `1.0f` が正しく、実装が不正HLSLを出すためテストを変えずEFとした。
+
+この集計と PASS/FAIL 数は2026-11-16の実行記録であり、2026-12-03のsource修正を反映した再実行結果ではない。特に #8 / #9 / #16〜18 は現行sourceを静的確認した状態で、契約テストによる確認は未実施。
+
+## NodeGraph接続制約（2026-12-03、sourceのみ）
+
+`NodeGraph::link()` は source が当該graphに属する実output pin、targetが当該graphに属する実input pinであること、型が一致すること、target inputに既存linkがないことを確かめてから接続する。異なるgraphのpin、input/outputの向き違い、異なる型、複数writer、同じlinkの二重追加は何も変更せず拒否する。公開linkとJSON接続は同じ `PinType` のみに限定する。既存 `matConvert()` は lowering 内で明示的に呼ばれる変換経路に残り、型の違うpin接続を許可するものではない。Shader Graph UI は再配線前に既存input linkを外すため、UIの置換操作は維持される。
+
+`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。これによりraw `Pin*` の所有境界とsingle-writer契約を堅くするが、canonical serialization、複数 Material Output の選択、有限値／enum範囲検査、ColorRamp stop数、deep graph limitは未解決のまま。
 
 ### テスト側の誤り（修正済み 3 件）
 
