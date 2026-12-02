@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストは2026-11-16時点で37件中25件成功・12件が既知ギャップ。2026-12-03にSeparateColor RGB、2D Point Mapping（scale/rotation/offset/connected sockets）、Emission mix、複数closureの枝別評価、Principledの追加factor入力、および数値socket defaultの保存・編集・lowering sourceを追加したが、この変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストは2026-11-16時点で37件中25件成功・12件が既知ギャップ。2026-12-03にSeparateColor RGB、2D Point Mapping（scale/rotation/offset/connected sockets）、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位の画像アセット参照とSRV binding sourceを追加したが、この変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -136,6 +136,13 @@ Selected BaseColor Vector4 and Roughness Float adapters now map unclamped Add/Su
 3. 実装ギャップ12件の優先順位付け（load検証 / `link()` 事前条件 / canonical serialization）。
 4. production layer smokeを経て、D3D12/Vulkan paired runとsave/reload評価へ進む。
 5. hot-path allocation の steady-state 計測。
+6. graph version 3 の個別画像アセットを、二画像・sRGB/Linear・missing asset・8-resource limitでVulkan/D3D12 captureし、save/reloadと色・alpha応答を評価。
+
+## Node-scoped Image Texture resource source (2026-12-03)
+
+Image Texture nodes now carry stable project asset IDs and a per-node sRGB/Linear flag. Core lowering emits stable shader register slots and returns a fixed-capacity binding list; MeshRenderer resolves IDs through AssetDatabase only when the graph JSON changes, creates SRVs through the existing image importer, and binds them on the next prepare. Same asset plus interpretation shares a GPU resource. This keeps file decoding and allocation on the graph-change path and leaves identical-JSON calls on the existing compare-only path.
+
+This remains source-only. AssetDatabase now serializes registry reads/writes and returns a copied path before image decoding; source-file replacement/relink with the same graph payload still does not invalidate the renderer automatically, and concurrent file replacement during decode is not evaluated. Diligent shader compilation, descriptor creation, GPU lifetime, Vulkan/D3D12 parity, image color/alpha behavior, save/reload, and performance have not been exercised. Do not treat this as accepted resource recovery or runtime parity; the paired capture listed above remains required.
 
 ## 関連
 
