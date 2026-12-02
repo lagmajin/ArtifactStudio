@@ -110,3 +110,5 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 既存 `x64-Debug-Agent` MSVC / Ninja ツリーで CMake 再生成後に新 target をビルドし、2 オブジェクトと static library を生成した。module map は modulation helper の4件、session state の1件の ArtifactCore IFC のみを参照し、`Artifact.exe` の link graph に新 static library が入ることを確認した。無変更の再実行は `ninja: no work to do.`。同ツリーの ArtifactAppRuntime DDI では `Artifact.Layer.Abstract` への直接参照が294オブジェクト、`Artifact.Composition.Abstract` が213オブジェクト。Artifact 実行ファイルの最終リンクは未検証。
 
 `Artifact.Project.Health` の公開宣言は Composition の型を使わないため、公開インターフェースから `Artifact.Composition.Abstract` の import を外した。実装側は検査処理で Composition を使うため import を維持した。MSVC / Ninja で対象 IFC のコンパイルが成功し、更新された module map は `Artifact.Project` と `Utils.Id` のみを参照する。今回の実行では対象 IFC のほかに86個のターゲット別 CXX.dd と AppMain.cpp の依存スキャンも生成された。これは更新途中の共有ビルドツリーの再スキャンを含むため、通常のソース編集後の増分計測とは分けて扱う。
+
+`Artifact.Widgets.TransformGizmo` の公開宣言も Composition 型を使わないため、直接 import を外した。MSVC / Ninja で対象 IFC を生成でき、module map から直接の `Artifact.Composition.Abstract` 参照が消えた。無変更の再実行は `ninja: no work to do.`。
