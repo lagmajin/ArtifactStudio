@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照と、NodeGraph接続時の所有権／型／single-writer検査を追加したが、今回の変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、およびJSON node/link canonical orderingを追加したが、今回の変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -52,7 +52,7 @@
 
 | # | テスト | 分類 | 現行挙動 / 根拠 | 今回の扱い |
 |---|---|---|---|---|
-| 1 | `CanonicalSerializationIgnoresNodeAndLinkInsertionOrder` | 既知ギャップ | `toJson()` は `nodes`/`links` を格納順に出力。挿入順が違う等価 graph で JSON が一致しない | EF 登録 |
+| 1 | `CanonicalSerializationIgnoresNodeAndLinkInsertionOrder` | **source 修正済み・再実行待ち** | unique ID の node をID順、linkを(from ID, output, to ID, input)順に並べて出力 | source修正（2026-12-03） |
 | 2 | `CompileHashTracksHelperAndBlockSource` | テスト側の誤り | `matEmitProceduralHelpers()` は graph 内容に関係なく helper 全文を常に出力するため `helperHlsl` は一致する。hash は helper+block の両方を畳み込む | 修正（下記） |
 | 3 | `ColorRampInterpolationUsesExplicitDomainAndEaseMath` | **実際のバグ → 修正済み** | `matFloatLit()` を整数値に `.0` を補うよう修正。ColorNode の直接 `{}`f も matFloatLit 経由に変更 | 修正済み |
 | 4 | `ColorRampFixtureClampsStopPositionsBeforeInterpolation` | **実際のバグ → 修正済み** | 同上 | 修正済み |
@@ -75,13 +75,17 @@
 
 2026-11-16実行時の集計: テスト側の誤り 3 件（#2 / #5 / #12、修正済み）、実際のバグ 4 件（#3 / #4 / #7 / #19、全て修正済み）、既知ギャップ 12 件（EF 登録）。契約テスト結果は37件中PASS 25 / FAIL 12。#3 / #4 はテスト期待の `1.0f` が正しく、実装が不正HLSLを出すためテストを変えずEFとした。
 
-この集計と PASS/FAIL 数は2026-11-16の実行記録であり、2026-12-03のsource修正を反映した再実行結果ではない。特に #8 / #9 / #16〜18 は現行sourceを静的確認した状態で、契約テストによる確認は未実施。
+この集計と PASS/FAIL 数は2026-11-16の実行記録であり、2026-12-03のsource修正を反映した再実行結果ではない。特に #1 / #8 / #9 / #16〜18 は現行sourceを静的確認した状態で、契約テストによる確認は未実施。
 
 ## NodeGraph接続制約（2026-12-03、sourceのみ）
 
 `NodeGraph::link()` は source が当該graphに属する実output pin、targetが当該graphに属する実input pinであること、型が一致すること、target inputに既存linkがないことを確かめてから接続する。異なるgraphのpin、input/outputの向き違い、異なる型、複数writer、同じlinkの二重追加は何も変更せず拒否する。公開linkとJSON接続は同じ `PinType` のみに限定する。既存 `matConvert()` は lowering 内で明示的に呼ばれる変換経路に残り、型の違うpin接続を許可するものではない。Shader Graph UI は再配線前に既存input linkを外すため、UIの置換操作は維持される。
 
-`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。これによりraw `Pin*` の所有境界とsingle-writer契約を堅くするが、canonical serialization、複数 Material Output の選択、有限値／enum範囲検査、ColorRamp stop数、deep graph limitは未解決のまま。
+`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。link guard とcanonical orderingはsource実装済みだが再確認待ち。複数 Material Output の選択、有限値／enum範囲検査、ColorRamp stop数、deep graph limitは未解決のまま。
+
+## Canonical JSON ordering（2026-12-03、sourceのみ）
+
+`toJson()` は既知型でunique IDを持つnodeをID順、linkを `(from node ID, output pin name, to node ID, input pin name)` の辞書順で出力する。JSON schema version 3、node内容、接続内容、inline layout表現は変えない。保存時のnode/link挿入順差をなくし、同一内容のgraph JSON比較とプロジェクトdiffを安定させる。既存の契約ケースはあるが、このsource変更後のcompile/test/save-reloadは未実行。
 
 ### テスト側の誤り（修正済み 3 件）
 
@@ -141,7 +145,7 @@ Selected BaseColor Vector4 and Roughness Float adapters now map unclamped Add/Su
 
 1. SeparateColorのsource change後、`planned/separate_color_packed_mr.json`を含む既存契約/C++ compilation pathを許可後に確認し、RGB component loweringとsave/reloadを記録。
 2. 追加した Vulkan capture source を許可後にビルド・実行し、Coreとtyped projectionの5 sample値およびraw capture reportを確認。
-3. 実装ギャップ12件の優先順位付け（load検証 / `link()` 事前条件 / canonical serialization）。
+3. 2026-12-03のcanonical serializationとNodeGraph link guard source changesを、明示許可後に既存契約suiteで再確認する。残る複数Output、JSON数値／enum範囲、ColorRamp stop境界、deep graph limitの採否と順序を決める。
 4. production layer smokeを経て、D3D12/Vulkan paired runとsave/reload評価へ進む。
 5. hot-path allocation の steady-state 計測。
 6. graph version 3 の個別画像アセットを、二画像・sRGB/Linear・missing asset・8-resource limitでVulkan/D3D12 captureし、save/reloadと色・alpha応答を評価。
