@@ -20,7 +20,7 @@ from typing import Any
 
 
 SCHEMA_ID = "artifact.shadergraph.surface-ir"
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 3
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 MAX_VALUE_OPERATIONS = 16384
 MAX_SURFACE_NODES = 4096
@@ -113,6 +113,8 @@ GENERIC_TEXTURE_RESOURCE_CONTRACTS = {
     "uvContract": "explicit-Vector2-input-no-implicit-transform",
     "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode",
 }
+NORMAL_COORDINATE_SPACES = {"Tangent", "World"}
+NORMALIZATION_POLICIES = {"normalizeAtClosure"}
 
 
 class SurfaceIRDiagnostic(ValueError):
@@ -167,6 +169,21 @@ def _typed_value(value_type: Any, value: Any, path: str) -> tuple[str, Any]:
         _fail("surface.ir.value.arity", path, f"{value_type} requires {lanes} lanes")
     return value_type, [_f32(component, f"{path}/{index}")
                         for index, component in enumerate(value)]
+
+
+def _normalize_value_semantic(raw: Any, path: str) -> dict[str, str]:
+    if (not isinstance(raw, dict) or
+            set(raw) != {"semanticType", "coordinateSpace", "normalization"} or
+            raw.get("semanticType") != "Normal" or
+            not isinstance(raw.get("coordinateSpace"), str) or
+            raw.get("coordinateSpace") not in NORMAL_COORDINATE_SPACES or
+            not isinstance(raw.get("normalization"), str) or
+            raw.get("normalization") not in NORMALIZATION_POLICIES):
+        _fail("surface.ir.semantic.invalid", path,
+              "value semantic must declare a supported Normal space and normalization policy")
+    return {"semanticType": "Normal",
+            "coordinateSpace": raw["coordinateSpace"],
+            "normalization": raw["normalization"]}
 
 
 def _parameter_value(value_type: Any, value: Any, path: str) -> tuple[str, Any]:
@@ -286,7 +303,7 @@ def _normalize_operation(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple
         _fail("surface.ir.operation.invalid", path, "value operation must be an object")
     required = {"nodeId", "operationId", "semanticVersion", "implementationId",
                 "inputs", "outputs", "parameters"}
-    allowed = required | {"resourceDependencies", "sourceContext",
+    allowed = required | {"resourceDependencies", "sourceContext", "outputSemantics",
                          "registryContractSha256"}
     if not required <= set(raw) or set(raw) - allowed:
         _fail("surface.ir.operation.shape.invalid", path,
@@ -370,6 +387,34 @@ def _normalize_operation(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple
         _fail("surface.ir.operation.output.missing", path + "/outputs",
               "value operation must provide at least one typed output")
 
+    output_semantics = []
+    if "outputSemantics" in raw:
+        raw_semantics = raw["outputSemantics"]
+        if not isinstance(raw_semantics, list):
+            _fail("surface.ir.semantic.invalid", path + "/outputSemantics",
+                  "output semantics must be an array")
+        semantics_by_socket = {item["socketId"]: item["valueType"]
+                               for item in outputs}
+        semantic_socket_ids: set[str] = set()
+        for index, item in enumerate(raw_semantics):
+            semantic_path = f"{path}/outputSemantics/{index}"
+            if not isinstance(item, dict) or set(item) != {"socketId", "semantic"}:
+                _fail("surface.ir.semantic.invalid", semantic_path,
+                      "output semantic has an invalid shape")
+            socket_id = _identifier(item["socketId"], semantic_path + "/socketId",
+                                    "surface.ir.semantic.invalid")
+            if (socket_id in semantic_socket_ids or
+                    semantics_by_socket.get(socket_id) != "Vector3"):
+                _fail("surface.ir.semantic.type.invalid", semantic_path + "/socketId",
+                      "Normal semantics require a unique Vector3 output")
+            semantic_socket_ids.add(socket_id)
+            output_semantics.append({
+                "socketId": socket_id,
+                "semantic": _normalize_value_semantic(
+                    item["semantic"], semantic_path + "/semantic"),
+            })
+        output_semantics.sort(key=lambda item: item["socketId"])
+
     parameters = []
     parameter_ids: set[str] = set()
     for index, item in enumerate(raw_parameters):
@@ -414,6 +459,8 @@ def _normalize_operation(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple
         "outputs": sorted(outputs, key=lambda item: item["socketId"]),
         "parameters": sorted(parameters, key=lambda item: item["parameterId"]),
     }
+    if "outputSemantics" in raw:
+        result["outputSemantics"] = output_semantics
     if "registryContractSha256" in raw:
         contract_hash = raw["registryContractSha256"]
         if not isinstance(contract_hash, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}",
@@ -742,10 +789,12 @@ def _normalize_closure(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple[s
     roots: set[tuple[str, str]] = set()
     for socket_id in sorted(schema):
         raw_operand = raw_inputs[socket_id]
-        if not isinstance(raw_operand, dict) or set(raw_operand) != {"valueType", "operand"}:
+        expected_fields = ({"valueType", "operand", "semantic"}
+                           if socket_id == "normal" else {"valueType", "operand"})
+        if not isinstance(raw_operand, dict) or set(raw_operand) != expected_fields:
             _fail("surface.ir.closure.input.invalid",
                   path + "/inputs/" + _pointer(socket_id),
-                  "closure socket requires valueType and operand")
+                  "closure socket record does not match its typed schema")
         if raw_operand["valueType"] != schema[socket_id]:
             _fail("surface.ir.type.mismatch",
                   path + "/inputs/" + _pointer(socket_id) + "/valueType",
@@ -755,6 +804,15 @@ def _normalize_closure(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple[s
             path + "/inputs/" + _pointer(socket_id) + "/operand")
         inputs[socket_id] = {"valueType": schema[socket_id],
                              "operand": normalized_operand}
+        if socket_id == "normal":
+            semantic = _normalize_value_semantic(
+                raw_operand["semantic"], path + "/inputs/normal/semantic")
+            if (semantic["coordinateSpace"] != "World" or
+                    semantic["normalization"] != "normalizeAtClosure"):
+                _fail("surface.ir.normal.contract.unsupported",
+                      path + "/inputs/normal/semantic",
+                      "surface closures require a World-space Normal normalized at closure evaluation")
+            inputs[socket_id]["semantic"] = semantic
         roots.update(operand_roots)
     return {"nodeId": node_id, "closureKind": closure_kind, "inputs": inputs}, roots
 
@@ -844,10 +902,14 @@ def normalize_surface_ir(raw: Any, operation_registry: Any) -> tuple[dict[str, A
             shared_parameter_bindings[binding_key] = parameter_id
 
     outputs: dict[tuple[str, str], str] = {}
+    output_semantics: dict[tuple[str, str], dict[str, str]] = {}
     for node_id, operation in operations.items():
         for output in operation["outputs"]:
             key = (node_id, output["socketId"])
             outputs[key] = output["valueType"]
+        for semantic_output in operation.get("outputSemantics", []):
+            output_semantics[(node_id, semantic_output["socketId"])] = \
+                semantic_output["semantic"]
 
     operation_dependency_nodes: dict[str, set[str]] = {}
     consumers: dict[str, set[str]] = {node_id: set() for node_id in operations}
@@ -1009,10 +1071,15 @@ def normalize_surface_ir(raw: Any, operation_registry: Any) -> tuple[dict[str, A
         _fail("surface.ir.mix_cycle", "/mixes", "surface mix graph contains a cycle")
 
     typed_root_operands: list[tuple[dict[str, Any], str]] = []
+    typed_normal_operands: list[
+        tuple[dict[str, Any], dict[str, str], str]] = []
     for closure in closures.values():
         for socket_id, item in closure["inputs"].items():
-            typed_root_operands.append((
-                item["operand"], f"/closures/{closure['nodeId']}/inputs/{socket_id}"))
+            operand_path = f"/closures/{closure['nodeId']}/inputs/{socket_id}"
+            typed_root_operands.append((item["operand"], operand_path))
+            if socket_id == "normal":
+                typed_normal_operands.append((item["operand"], item["semantic"],
+                                              operand_path + "/semantic"))
     for mix in mixes.values():
         typed_root_operands.append((mix["factor"], f"/mixes/{mix['nodeId']}/factor"))
     if displacement is not None:
@@ -1031,6 +1098,15 @@ def normalize_surface_ir(raw: Any, operation_registry: Any) -> tuple[dict[str, A
         if actual_type != operand["valueType"]:
             _fail("surface.ir.type.mismatch", path + "/producer",
                   "typed value producer does not match the surface socket")
+    for operand, expected_semantic, path in typed_normal_operands:
+        producer = operand.get("producer")
+        if producer is None:
+            continue
+        key = (producer["nodeId"], producer["socketId"])
+        actual_semantic = output_semantics.get(key)
+        if actual_semantic != expected_semantic:
+            _fail("surface.ir.semantic.mismatch", path,
+                  "Normal producer semantic does not match the closure input space")
     for node_id, socket_id in value_roots:
         if (node_id, socket_id) not in value_output_types:
             _fail("surface.ir.reference.missing", "/valueOperations",

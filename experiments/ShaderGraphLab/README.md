@@ -64,7 +64,7 @@ executed.
 
 ## Typed surface-closure IR candidate
 
-`surface_ir_prototype.py` defines schema v2 of
+`surface_ir_prototype.py` defines schema v3 of
 `artifact.shadergraph.surface-ir`. It merges selected-output
 `artifact.shadergraph.typed-ir` value
 programs, records typed Principled, Diffuse, Glossy, or Emission closure inputs,
@@ -76,8 +76,10 @@ logical image-resource requirements and typed source-context identities while
 projecting away renderer slots and HLSL symbol names. Canonical operation order
 and a SHA-256 identity are derived from the typed records, not shader text.
 Finite numeric values are canonical binary32, including one canonical zero.
-Normal inputs are only typed as Vector3: coordinate space, tangent basis, and
-normalization rules are still unresolved and must not be inferred from the type.
+Normal semantics annotate Vector3 outputs with `Tangent` or `World` space.
+Principled, Diffuse, and Glossy closure inputs require a producer explicitly
+annotated as `World` and declare `normalizeAtClosure`. Tangent-to-world
+conversion is not implemented; the space annotation does not imply a transform.
 Every value operation must match the checked-in operation registry by ID,
 semantic version, implementation, socket signature, and parameter signature.
 The canonical IR carries a per-operation registry-contract hash that excludes
@@ -86,7 +88,7 @@ operation; a supplied hash is checked, making normalized records safe to pass
 through the canonicalizer again.
 
 The saved `surface_ir_weighted_diffuse_glossy.json` fixture shows a texture-fed
-Diffuse/Glossy mix and shared Vector3 Normal value. Inspect and canonicalize the
+Diffuse/Glossy mix and a shared World-space Normal value. Inspect and canonicalize the
 fixture with:
 
 ```powershell

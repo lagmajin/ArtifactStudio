@@ -1,6 +1,6 @@
 {
   "schemaId": "artifact.shadergraph.surface-ir",
-  "schemaVersion": 2,
+  "schemaVersion": 3,
   "valueOperations": [
     {
       "nodeId": "uv0",
@@ -51,6 +51,10 @@
       "implementationId": "vector3.constant",
       "inputs": [],
       "outputs": [{"socketId": "value", "valueType": "Vector3"}],
+      "outputSemantics": [{
+        "socketId": "value",
+        "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"}
+      }],
       "parameters": [{
         "parameterId": "value",
         "valueType": "Vector3F32",
@@ -136,7 +140,7 @@
       "closureKind": "diffuse",
       "inputs": {
         "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "producer": {"nodeId": "albedo", "socketId": "color"}}},
-        "normal": {"valueType": "Vector3", "operand": {"valueType": "Vector3", "producer": {"nodeId": "normal", "socketId": "value"}}},
+        "normal": {"valueType": "Vector3", "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"}, "operand": {"valueType": "Vector3", "producer": {"nodeId": "normal", "socketId": "value"}}},
         "roughness": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "rough_diffuse", "socketId": "value"}}}
       }
     },
@@ -146,7 +150,7 @@
       "inputs": {
         "anisotropy": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "anisotropy", "socketId": "value"}}},
         "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "producer": {"nodeId": "albedo", "socketId": "color"}}},
-        "normal": {"valueType": "Vector3", "operand": {"valueType": "Vector3", "producer": {"nodeId": "normal", "socketId": "value"}}},
+        "normal": {"valueType": "Vector3", "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"}, "operand": {"valueType": "Vector3", "producer": {"nodeId": "normal", "socketId": "value"}}},
         "roughness": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "rough_glossy", "socketId": "value"}}},
         "rotation": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "rotation", "socketId": "value"}}}
       }
