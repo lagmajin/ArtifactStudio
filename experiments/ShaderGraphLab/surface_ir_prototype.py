@@ -20,7 +20,7 @@ from typing import Any
 
 
 SCHEMA_ID = "artifact.shadergraph.surface-ir"
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 MAX_VALUE_OPERATIONS = 16384
 MAX_SURFACE_NODES = 4096
@@ -29,6 +29,7 @@ ASSET_UUID = re.compile(
     r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 
 VALUE_TYPES = {"Float", "Vector2", "Vector3", "Vector4"}
+CONTEXT_TYPES = VALUE_TYPES | {"TangentFrame"}
 VECTOR_LANES = {"Vector2": 2, "Vector3": 3, "Vector4": 4}
 PARAMETER_TYPES = {"Float32", "Vector3F32", "Vector4F32", "RampStops"}
 RESOURCE_FIELDS = {
@@ -91,7 +92,13 @@ SOURCE_CONTEXT_REQUIREMENTS = {
         "component": "xy",
         "valueType": "Vector2",
     },
+    "artifact.normal.map.tangent_to_world": {
+        "contextId": "artifact.material.surface.tangent_frame",
+        "component": "worldFromTangent",
+        "valueType": "TangentFrame",
+    },
 }
+TANGENT_TO_WORLD_NORMAL_OPERATION = "artifact.normal.map.tangent_to_world"
 FIXED_TEXTURE_RESOURCE_KEYS = {
     "artifact.texture.sample.base_color": "base_color",
     "artifact.texture.sample.opacity": "opacity",
@@ -492,7 +499,7 @@ def _normalize_operation(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple
         if (not isinstance(context, dict) or
                 set(context) != {"contextId", "component", "valueType"} or
                 not isinstance(context["valueType"], str) or
-                context["valueType"] not in VALUE_TYPES):
+                context["valueType"] not in CONTEXT_TYPES):
             _fail("surface.ir.context.invalid", path + "/sourceContext",
                   "source context must contain a typed identity")
         result["sourceContext"] = {
@@ -692,6 +699,20 @@ def _validate_operation_requirements(operation: dict[str, Any], path: str) -> No
     elif operation.get("sourceContext") != context:
         _fail("surface.ir.context.contract.mismatch", path + "/sourceContext",
               "source context does not match the operation contract")
+
+    if operation_id == TANGENT_TO_WORLD_NORMAL_OPERATION:
+        expected_semantics = [{
+            "socketId": "normal",
+            "semantic": {
+                "semanticType": "Normal",
+                "coordinateSpace": "World",
+                "normalization": "normalizeAtClosure",
+            },
+        }]
+        if operation.get("outputSemantics") != expected_semantics:
+            _fail("surface.ir.normal_map.semantic.contract_mismatch",
+                  path + "/outputSemantics",
+                  "tangent-to-world Normal Map must declare a World-space Normal output")
 
     dependencies = operation.get("resourceDependencies", [])
     if operation_id in FIXED_TEXTURE_RESOURCE_KEYS:

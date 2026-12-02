@@ -163,6 +163,20 @@
       "parameters": []
     },
     {
+      "operationId": "artifact.normal.map.tangent_to_world",
+      "semanticVersion": 1,
+      "displayName": "Normal Map (Tangent to World)",
+      "category": "Vector",
+      "implementationId": "normal.map.tangent_to_world.input_uv",
+      "inputs": [
+        {"socketId": "color", "valueType": "Vector4", "required": true},
+        {"socketId": "uv", "valueType": "Vector2", "required": true},
+        {"socketId": "strength", "valueType": "Float", "required": true}
+      ],
+      "outputs": [{"socketId": "normal", "valueType": "Vector3"}],
+      "parameters": []
+    },
+    {
       "operationId": "artifact.texture.sample.occlusion",
       "semanticVersion": 1,
       "displayName": "Image Texture Occlusion",

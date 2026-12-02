@@ -64,7 +64,7 @@ executed.
 
 ## Typed surface-closure IR candidate
 
-`surface_ir_prototype.py` defines schema v3 of
+`surface_ir_prototype.py` defines schema v4 of
 `artifact.shadergraph.surface-ir`. It merges selected-output
 `artifact.shadergraph.typed-ir` value
 programs, records typed Principled, Diffuse, Glossy, or Emission closure inputs,
@@ -78,8 +78,11 @@ and a SHA-256 identity are derived from the typed records, not shader text.
 Finite numeric values are canonical binary32, including one canonical zero.
 Normal semantics annotate Vector3 outputs with `Tangent` or `World` space.
 Principled, Diffuse, and Glossy closure inputs require a producer explicitly
-annotated as `World` and declare `normalizeAtClosure`. Tangent-to-world
-conversion is not implemented; the space annotation does not imply a transform.
+annotated as `World` and declare `normalizeAtClosure`. The registered
+`artifact.normal.map.tangent_to_world` candidate takes explicit Color, UV, and
+Strength inputs plus a typed `TangentFrame` source context, then declares a
+World-space Normal output. This pins a conversion boundary only: no executable
+adapter consumes it, and parity with the renderer or Blender is unestablished.
 Every value operation must match the checked-in operation registry by ID,
 semantic version, implementation, socket signature, and parameter signature.
 The canonical IR carries a per-operation registry-contract hash that excludes
@@ -88,7 +91,9 @@ operation; a supplied hash is checked, making normalized records safe to pass
 through the canonicalizer again.
 
 The saved `surface_ir_weighted_diffuse_glossy.json` fixture shows a texture-fed
-Diffuse/Glossy mix and a shared World-space Normal value. The
+Diffuse/Glossy mix and a shared World-space Normal Map candidate. Its explicit
+normal texture, UV, and strength inputs feed a registry-locked conversion record
+with a typed TangentFrame context. The
 `surface_ir_nested_diffuse_glossy_emission.json` fixture adds an Emission closure
 as an outer Mix branch, so its surface tree contains both a nested mix and three
 closure records. Both are source-only examples; the prototype has not been run.

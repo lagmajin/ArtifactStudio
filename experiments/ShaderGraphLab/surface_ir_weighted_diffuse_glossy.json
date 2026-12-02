@@ -1,6 +1,6 @@
 {
   "schemaId": "artifact.shadergraph.surface-ir",
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "valueOperations": [
     {
       "nodeId": "uv0",
@@ -8,7 +8,12 @@
       "semanticVersion": 1,
       "implementationId": "vector2.uv0",
       "inputs": [],
-      "outputs": [{"socketId": "value", "valueType": "Vector2"}],
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Vector2"
+        }
+      ],
       "parameters": [],
       "sourceContext": {
         "contextId": "artifact.material.surface.uv0",
@@ -21,46 +26,41 @@
       "operationId": "artifact.texture.sample.base_color",
       "semanticVersion": 1,
       "implementationId": "texture.sample.base_color",
-      "inputs": [{
-        "socketId": "uv",
-        "valueType": "Vector2",
-        "required": true,
-        "defaultValue": null,
-        "producer": {"nodeId": "uv0", "socketId": "value"}
-      }],
+      "inputs": [
+        {
+          "socketId": "uv",
+          "valueType": "Vector2",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "uv0",
+            "socketId": "value"
+          }
+        }
+      ],
       "outputs": [
-        {"socketId": "color", "valueType": "Vector4"},
-        {"socketId": "alpha", "valueType": "Float"}
+        {
+          "socketId": "color",
+          "valueType": "Vector4"
+        },
+        {
+          "socketId": "alpha",
+          "valueType": "Float"
+        }
       ],
       "parameters": [],
-      "resourceDependencies": [{
-        "resourceKey": "artifact.material.texture.base_color",
-        "resourceKind": "sampledTexture2D",
-        "slot": "BaseColor",
-        "shaderSymbol": "g_BaseColorTexture",
-        "samplerSymbol": "g_BaseColorSampler",
-        "samplerContract": "legacy-shared-sampler-uncharacterized",
-        "uvContract": "explicit-Vector2-input-no-implicit-transform",
-        "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode"
-      }]
-    },
-    {
-      "nodeId": "normal",
-      "operationId": "artifact.rd.constant.vector3.float32",
-      "semanticVersion": 1,
-      "implementationId": "vector3.constant",
-      "inputs": [],
-      "outputs": [{"socketId": "value", "valueType": "Vector3"}],
-      "outputSemantics": [{
-        "socketId": "value",
-        "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"}
-      }],
-      "parameters": [{
-        "parameterId": "value",
-        "valueType": "Vector3F32",
-        "value": [0.0, 0.0, 1.0],
-        "graphParameterId": null
-      }]
+      "resourceDependencies": [
+        {
+          "resourceKey": "artifact.material.texture.base_color",
+          "resourceKind": "sampledTexture2D",
+          "slot": "BaseColor",
+          "shaderSymbol": "g_BaseColorTexture",
+          "samplerSymbol": "g_BaseColorSampler",
+          "samplerContract": "legacy-shared-sampler-uncharacterized",
+          "uvContract": "explicit-Vector2-input-no-implicit-transform",
+          "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode"
+        }
+      ]
     },
     {
       "nodeId": "rough_diffuse",
@@ -68,13 +68,20 @@
       "semanticVersion": 1,
       "implementationId": "float.constant",
       "inputs": [],
-      "outputs": [{"socketId": "value", "valueType": "Float"}],
-      "parameters": [{
-        "parameterId": "value",
-        "valueType": "Float32",
-        "value": 0.35,
-        "graphParameterId": null
-      }]
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [
+        {
+          "parameterId": "value",
+          "valueType": "Float32",
+          "value": 0.35,
+          "graphParameterId": null
+        }
+      ]
     },
     {
       "nodeId": "rough_glossy",
@@ -82,13 +89,20 @@
       "semanticVersion": 1,
       "implementationId": "float.constant",
       "inputs": [],
-      "outputs": [{"socketId": "value", "valueType": "Float"}],
-      "parameters": [{
-        "parameterId": "value",
-        "valueType": "Float32",
-        "value": 0.2,
-        "graphParameterId": null
-      }]
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [
+        {
+          "parameterId": "value",
+          "valueType": "Float32",
+          "value": 0.2,
+          "graphParameterId": null
+        }
+      ]
     },
     {
       "nodeId": "anisotropy",
@@ -96,13 +110,20 @@
       "semanticVersion": 1,
       "implementationId": "float.constant",
       "inputs": [],
-      "outputs": [{"socketId": "value", "valueType": "Float"}],
-      "parameters": [{
-        "parameterId": "value",
-        "valueType": "Float32",
-        "value": 0.5,
-        "graphParameterId": null
-      }]
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [
+        {
+          "parameterId": "value",
+          "valueType": "Float32",
+          "value": 0.5,
+          "graphParameterId": null
+        }
+      ]
     },
     {
       "nodeId": "rotation",
@@ -110,13 +131,20 @@
       "semanticVersion": 1,
       "implementationId": "float.constant",
       "inputs": [],
-      "outputs": [{"socketId": "value", "valueType": "Float"}],
-      "parameters": [{
-        "parameterId": "value",
-        "valueType": "Float32",
-        "value": 0.25,
-        "graphParameterId": null
-      }]
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [
+        {
+          "parameterId": "value",
+          "valueType": "Float32",
+          "value": 0.25,
+          "graphParameterId": null
+        }
+      ]
     },
     {
       "nodeId": "mix_factor",
@@ -124,13 +152,142 @@
       "semanticVersion": 1,
       "implementationId": "float.constant",
       "inputs": [],
-      "outputs": [{"socketId": "value", "valueType": "Float"}],
-      "parameters": [{
-        "parameterId": "value",
-        "valueType": "Float32",
-        "value": 0.4,
-        "graphParameterId": null
-      }]
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [
+        {
+          "parameterId": "value",
+          "valueType": "Float32",
+          "value": 0.4,
+          "graphParameterId": null
+        }
+      ]
+    },
+    {
+      "nodeId": "normal_sample",
+      "operationId": "artifact.texture.sample.normal",
+      "semanticVersion": 1,
+      "implementationId": "texture.sample.normal",
+      "inputs": [
+        {
+          "socketId": "uv",
+          "valueType": "Vector2",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "uv0",
+            "socketId": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "socketId": "color",
+          "valueType": "Vector4"
+        },
+        {
+          "socketId": "alpha",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [],
+      "resourceDependencies": [
+        {
+          "resourceKey": "artifact.material.texture.normal",
+          "resourceKind": "sampledTexture2D",
+          "slot": "Normal",
+          "shaderSymbol": "g_NormalTexture",
+          "samplerSymbol": "g_BaseColorSampler",
+          "samplerContract": "legacy-shared-sampler-uncharacterized",
+          "uvContract": "explicit-Vector2-input-no-implicit-transform",
+          "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode"
+        }
+      ]
+    },
+    {
+      "nodeId": "normal_strength",
+      "operationId": "artifact.rd.constant.float32",
+      "semanticVersion": 1,
+      "implementationId": "float.constant",
+      "inputs": [],
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [
+        {
+          "parameterId": "value",
+          "valueType": "Float32",
+          "value": 1.0,
+          "graphParameterId": null
+        }
+      ]
+    },
+    {
+      "nodeId": "normal_map",
+      "operationId": "artifact.normal.map.tangent_to_world",
+      "semanticVersion": 1,
+      "implementationId": "normal.map.tangent_to_world.input_uv",
+      "inputs": [
+        {
+          "socketId": "color",
+          "valueType": "Vector4",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "normal_sample",
+            "socketId": "color"
+          }
+        },
+        {
+          "socketId": "uv",
+          "valueType": "Vector2",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "uv0",
+            "socketId": "value"
+          }
+        },
+        {
+          "socketId": "strength",
+          "valueType": "Float",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "normal_strength",
+            "socketId": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "socketId": "normal",
+          "valueType": "Vector3"
+        }
+      ],
+      "outputSemantics": [
+        {
+          "socketId": "normal",
+          "semantic": {
+            "semanticType": "Normal",
+            "coordinateSpace": "World",
+            "normalization": "normalizeAtClosure"
+          }
+        }
+      ],
+      "parameters": [],
+      "sourceContext": {
+        "contextId": "artifact.material.surface.tangent_frame",
+        "component": "worldFromTangent",
+        "valueType": "TangentFrame"
+      }
     }
   ],
   "graphParameters": [],
@@ -139,32 +296,128 @@
       "nodeId": "diffuse",
       "closureKind": "diffuse",
       "inputs": {
-        "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "producer": {"nodeId": "albedo", "socketId": "color"}}},
-        "normal": {"valueType": "Vector3", "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"}, "operand": {"valueType": "Vector3", "producer": {"nodeId": "normal", "socketId": "value"}}},
-        "roughness": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "rough_diffuse", "socketId": "value"}}}
+        "color": {
+          "valueType": "Vector4",
+          "operand": {
+            "valueType": "Vector4",
+            "producer": {
+              "nodeId": "albedo",
+              "socketId": "color"
+            }
+          }
+        },
+        "normal": {
+          "valueType": "Vector3",
+          "semantic": {
+            "semanticType": "Normal",
+            "coordinateSpace": "World",
+            "normalization": "normalizeAtClosure"
+          },
+          "operand": {
+            "valueType": "Vector3",
+            "producer": {
+              "nodeId": "normal_map",
+              "socketId": "normal"
+            }
+          }
+        },
+        "roughness": {
+          "valueType": "Float",
+          "operand": {
+            "valueType": "Float",
+            "producer": {
+              "nodeId": "rough_diffuse",
+              "socketId": "value"
+            }
+          }
+        }
       }
     },
     {
       "nodeId": "glossy",
       "closureKind": "glossy",
       "inputs": {
-        "anisotropy": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "anisotropy", "socketId": "value"}}},
-        "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "producer": {"nodeId": "albedo", "socketId": "color"}}},
-        "normal": {"valueType": "Vector3", "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"}, "operand": {"valueType": "Vector3", "producer": {"nodeId": "normal", "socketId": "value"}}},
-        "roughness": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "rough_glossy", "socketId": "value"}}},
-        "rotation": {"valueType": "Float", "operand": {"valueType": "Float", "producer": {"nodeId": "rotation", "socketId": "value"}}}
+        "anisotropy": {
+          "valueType": "Float",
+          "operand": {
+            "valueType": "Float",
+            "producer": {
+              "nodeId": "anisotropy",
+              "socketId": "value"
+            }
+          }
+        },
+        "color": {
+          "valueType": "Vector4",
+          "operand": {
+            "valueType": "Vector4",
+            "producer": {
+              "nodeId": "albedo",
+              "socketId": "color"
+            }
+          }
+        },
+        "normal": {
+          "valueType": "Vector3",
+          "semantic": {
+            "semanticType": "Normal",
+            "coordinateSpace": "World",
+            "normalization": "normalizeAtClosure"
+          },
+          "operand": {
+            "valueType": "Vector3",
+            "producer": {
+              "nodeId": "normal_map",
+              "socketId": "normal"
+            }
+          }
+        },
+        "roughness": {
+          "valueType": "Float",
+          "operand": {
+            "valueType": "Float",
+            "producer": {
+              "nodeId": "rough_glossy",
+              "socketId": "value"
+            }
+          }
+        },
+        "rotation": {
+          "valueType": "Float",
+          "operand": {
+            "valueType": "Float",
+            "producer": {
+              "nodeId": "rotation",
+              "socketId": "value"
+            }
+          }
+        }
       }
     }
   ],
-  "mixes": [{
-    "nodeId": "mix_surface",
-    "factor": {"valueType": "Float", "producer": {"nodeId": "mix_factor", "socketId": "value"}},
-    "factorPolicy": "saturate01",
-    "a": {"nodeId": "diffuse"},
-    "b": {"nodeId": "glossy"}
-  }],
+  "mixes": [
+    {
+      "nodeId": "mix_surface",
+      "factor": {
+        "valueType": "Float",
+        "producer": {
+          "nodeId": "mix_factor",
+          "socketId": "value"
+        }
+      },
+      "factorPolicy": "saturate01",
+      "a": {
+        "nodeId": "diffuse"
+      },
+      "b": {
+        "nodeId": "glossy"
+      }
+    }
+  ],
   "output": {
-    "surface": {"nodeId": "mix_surface"},
+    "surface": {
+      "nodeId": "mix_surface"
+    },
     "displacement": null,
     "volume": null
   }

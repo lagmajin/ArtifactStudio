@@ -1,6 +1,6 @@
 {
   "schemaId": "artifact.shadergraph.surface-ir",
-  "schemaVersion": 3,
+  "schemaVersion": 4,
   "valueOperations": [
     {
       "nodeId": "uv0",
@@ -59,41 +59,6 @@
           "samplerContract": "legacy-shared-sampler-uncharacterized",
           "uvContract": "explicit-Vector2-input-no-implicit-transform",
           "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode"
-        }
-      ]
-    },
-    {
-      "nodeId": "normal",
-      "operationId": "artifact.rd.constant.vector3.float32",
-      "semanticVersion": 1,
-      "implementationId": "vector3.constant",
-      "inputs": [],
-      "outputs": [
-        {
-          "socketId": "value",
-          "valueType": "Vector3"
-        }
-      ],
-      "outputSemantics": [
-        {
-          "socketId": "value",
-          "semantic": {
-            "semanticType": "Normal",
-            "coordinateSpace": "World",
-            "normalization": "normalizeAtClosure"
-          }
-        }
-      ],
-      "parameters": [
-        {
-          "parameterId": "value",
-          "valueType": "Vector3F32",
-          "value": [
-            0.0,
-            0.0,
-            1.0
-          ],
-          "graphParameterId": null
         }
       ]
     },
@@ -222,6 +187,128 @@
           "graphParameterId": null
         }
       ]
+    },
+    {
+      "nodeId": "normal_sample",
+      "operationId": "artifact.texture.sample.normal",
+      "semanticVersion": 1,
+      "implementationId": "texture.sample.normal",
+      "inputs": [
+        {
+          "socketId": "uv",
+          "valueType": "Vector2",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "uv0",
+            "socketId": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "socketId": "color",
+          "valueType": "Vector4"
+        },
+        {
+          "socketId": "alpha",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [],
+      "resourceDependencies": [
+        {
+          "resourceKey": "artifact.material.texture.normal",
+          "resourceKind": "sampledTexture2D",
+          "slot": "Normal",
+          "shaderSymbol": "g_NormalTexture",
+          "samplerSymbol": "g_BaseColorSampler",
+          "samplerContract": "legacy-shared-sampler-uncharacterized",
+          "uvContract": "explicit-Vector2-input-no-implicit-transform",
+          "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode"
+        }
+      ]
+    },
+    {
+      "nodeId": "normal_strength",
+      "operationId": "artifact.rd.constant.float32",
+      "semanticVersion": 1,
+      "implementationId": "float.constant",
+      "inputs": [],
+      "outputs": [
+        {
+          "socketId": "value",
+          "valueType": "Float"
+        }
+      ],
+      "parameters": [
+        {
+          "parameterId": "value",
+          "valueType": "Float32",
+          "value": 1.0,
+          "graphParameterId": null
+        }
+      ]
+    },
+    {
+      "nodeId": "normal_map",
+      "operationId": "artifact.normal.map.tangent_to_world",
+      "semanticVersion": 1,
+      "implementationId": "normal.map.tangent_to_world.input_uv",
+      "inputs": [
+        {
+          "socketId": "color",
+          "valueType": "Vector4",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "normal_sample",
+            "socketId": "color"
+          }
+        },
+        {
+          "socketId": "uv",
+          "valueType": "Vector2",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "uv0",
+            "socketId": "value"
+          }
+        },
+        {
+          "socketId": "strength",
+          "valueType": "Float",
+          "required": true,
+          "defaultValue": null,
+          "producer": {
+            "nodeId": "normal_strength",
+            "socketId": "value"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "socketId": "normal",
+          "valueType": "Vector3"
+        }
+      ],
+      "outputSemantics": [
+        {
+          "socketId": "normal",
+          "semantic": {
+            "semanticType": "Normal",
+            "coordinateSpace": "World",
+            "normalization": "normalizeAtClosure"
+          }
+        }
+      ],
+      "parameters": [],
+      "sourceContext": {
+        "contextId": "artifact.material.surface.tangent_frame",
+        "component": "worldFromTangent",
+        "valueType": "TangentFrame"
+      }
     }
   ],
   "graphParameters": [],
@@ -250,8 +337,8 @@
           "operand": {
             "valueType": "Vector3",
             "producer": {
-              "nodeId": "normal",
-              "socketId": "value"
+              "nodeId": "normal_map",
+              "socketId": "normal"
             }
           }
         },
@@ -301,8 +388,8 @@
           "operand": {
             "valueType": "Vector3",
             "producer": {
-              "nodeId": "normal",
-              "socketId": "value"
+              "nodeId": "normal_map",
+              "socketId": "normal"
             }
           }
         },
