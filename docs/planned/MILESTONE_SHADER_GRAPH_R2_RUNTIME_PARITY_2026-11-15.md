@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、曖昧な複数Material Outputの拒否、およびloaderのfloat／enum／ColorRamp値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -57,7 +57,7 @@
 | 3 | `ColorRampInterpolationUsesExplicitDomainAndEaseMath` | **実際のバグ → 修正済み** | `matFloatLit()` を整数値に `.0` を補うよう修正。ColorNode の直接 `{}`f も matFloatLit 経由に変更 | 修正済み |
 | 4 | `ColorRampFixtureClampsStopPositionsBeforeInterpolation` | **実際のバグ → 修正済み** | 同上 | 修正済み |
 | 5 | `AllLegacySocketConversionsHaveExplicitExpressions` | テスト側の誤り | `matConvert()` の Vector3/Vector4→Vector2 は `v + ".xy"`（すでに float2 式）で、`float2(...)` ラップは出力しない | 修正（下記） |
-| 6 | `MultipleMaterialOutputsRequireExplicitSelection` | **source 修正済み・再実行待ち** | 複数 Material Output をstorage順で選ばず、安定したerrorでcompileを拒否。明示的な出力選択UI/APIは未実装 | source修正（2026-12-03） |
+| 6 | `MultipleMaterialOutputsRequireExplicitSelection` | **source実装済み・再実行待ち** | 右クリックでactive出力を選択し、JSONへ保存。複数出力時は唯一のactiveをloweringに使い、未選択／複数activeを安定したerrorで拒否。既存契約ケースの再実行と選択保存の検証が残る | source修正（2026-12-03） |
 | 7 | `FailedLoadPreservesExistingGraph` | **実際のバグ → 修正済み** | `kind` 不一致・`nodes` 欠落/非配列を拒否、skipped link 時は graph を置換しないよう fromJson を修正 | 修正済み |
 | 8 | `TypeMismatchLinkDoesNotReportSuccessfulDocumentLoad` | **source 修正済み・再実行待ち** | `fromJson()` は型不一致 link を拒否し、staged graph のみを破棄して既存 graph を維持 | source確認のみ。契約テスト未再実行 |
 | 9 | `DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph` | **source 修正済み・再実行待ち** | `link()` は既存 input の second writer を拒否。`fromJson()` は追加されなかった link を検出して document 全体を拒否 | source修正（2026-12-03） |
@@ -90,6 +90,10 @@
 ## Material Output disambiguation（2026-12-03、sourceのみ）
 
 Material Outputが1つなら従来どおりそこから到達グラフを評価し、2つ以上ならactive指定が1つだけの出力を選ぶ。複数activeまたは複数出力でactive指定なしの場合はmagenta fallbackと診断を返す。Shader Graphの右クリックメニューからactive出力を切り替えられ、状態はgraph JSONに保存される。既存graphは単一出力ならactiveキーなしでも互換。source実装のみでcompile/test/GPU確認は未実行。複数target別出力は未対応。
+
+## Diffuse BSDF closure（2026-12-03、sourceのみ）
+
+`Diffuse BSDF` node now exposes Color, Roughness, and Normal as typed sockets and can be mixed as an independent weighted closure alongside Principled and Emission. Artifact's shared raster evaluator uses a Lambert base response at zero roughness and its rough-diffuse/Oren-Nayar path for nonzero roughness, with metallic, specular, transmission, coat, sheen, and subsurface contributions disabled for this branch. The node is serialized through the existing typed socket graph and appears in the Shader Graph add menu. This is source implementation only; Core contract tests, HLSL compilation, save/reload, and D3D12/Vulkan rendering were not run. Nonzero-roughness image parity against Blender remains unverified.
 
 ## JSON numeric and ColorRamp limits（2026-12-03、sourceのみ）
 
