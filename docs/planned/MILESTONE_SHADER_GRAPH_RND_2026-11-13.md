@@ -116,7 +116,7 @@ JSON parameter values outside known ranges are clamped for enum-like fields; non
 
 対象は最初に3D Raster material graphとそのCore候補境界。既存編集UI、JSON persistence、shader generation、Raster bindingへの適用を評価する。R&D中は既定material変更と本番renderer/RTの広範な改変をしない。ユーザーが求める柔軟なshader構築に必要なclosure-preserving output/evaluation architectureは次の設計・実装段階として評価する。任意コード/HLSL入力、外部shader compiler、Geometry/Compositor graphへの一般化は別判断とする。
 
-**2026-12-03 scope note:** continued shader-graph implementation was explicitly authorized, and the requested product direction is flexible shader construction comparable in intent to Blender. RGB `SeparateColor`, Vector3 `Separate XYZ`, 2D scale/rotation/offset `Mapping`, and weighted Principled/Diffuse/Glossy/Emission raster closures are source-level slices toward that direction. The `Shader` socket remains a connection marker lowered into the fixed raster evaluator; a backend-neutral closure representation and broader closure-preserving output/evaluation remain required. These changes do not accept the R0/R1/R2 gates, promote the nodes to backend-neutral Core IR, or claim image/backend parity.
+**2026-12-03 scope note:** continued shader-graph implementation was explicitly authorized, and the requested product direction is flexible shader construction comparable in intent to Blender. RGB `SeparateColor`, Vector3 `Separate XYZ`/`Combine XYZ`, 2D scale/rotation/offset `Mapping`, and weighted Principled/Diffuse/Glossy/Emission raster closures are source-level slices toward that direction. The `Shader` socket remains a connection marker lowered into the fixed raster evaluator; a backend-neutral closure representation and broader closure-preserving output/evaluation remain required. These changes do not accept the R0/R1/R2 gates, promote the nodes to backend-neutral Core IR, or claim image/backend parity.
 
 ## 段階
 
@@ -913,3 +913,7 @@ The Shader Graph add menu and versioned graph loader now recognize `Glossy BSDF`
 ### Separate XYZ source implementation (2026-12-03)
 
 The graph editor and versioned loader recognize `Separate XYZ` with a Vector3 input and typed Float X/Y/Z outputs. Material lowering reads the raw vector lanes, allowing any lane to feed existing scalar operations and material sockets without an implicit Vector3-to-Float conversion. This is a source implementation only; compile, JSON save/reload, and rendered value checks have not been run.
+
+### Combine XYZ source implementation (2026-12-03)
+
+The graph editor and versioned loader recognize `Combine XYZ` with Float X/Y/Z inputs and a Vector3 output. Material lowering forms the Vector3 from the three scalar expressions, with zero-valued unconnected inputs. Together with Separate XYZ, this supplies explicit scalar/vector decomposition and composition without implicit casts. This is a source implementation only; compile, JSON save/reload, and rendered value checks have not been run.

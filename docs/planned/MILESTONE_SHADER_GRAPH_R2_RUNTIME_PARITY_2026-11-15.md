@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、Separate XYZ、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse/Glossy BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、Separate/Combine XYZ、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse/Glossy BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -102,6 +102,10 @@ Material Outputが1つなら従来どおりそこから到達グラフを評価�
 ## Separate XYZ（2026-12-03、sourceのみ）
 
 `Separate XYZ` accepts a typed Vector3 and exposes Float X/Y/Z outputs. The node reads explicit lanes from the input expression, preserving pin types through scalar graph links. This source change has not been compiled, contract-tested, or saved/reloaded in the application.
+
+## Combine XYZ（2026-12-03、sourceのみ）
+
+`Combine XYZ` accepts Float X/Y/Z expressions and constructs a typed Vector3 output. Unconnected inputs default to zero. Pairing it with Separate XYZ supports explicit vector decomposition and composition without implicit type conversion. This source change has not been compiled, contract-tested, or saved/reloaded in the application.
 
 ## JSON numeric and ColorRamp limits（2026-12-03、sourceのみ）
 
