@@ -62,7 +62,7 @@ set_tests_properties(ArtifactCoreShaderGraphContractTest PROPERTIES
 |---|---|---|
 | Value / RGB | output: Float / Vector4 | scalar / RGBA constants; values serialized |
 | Texture Coordinate | output: UV Vector2 | only `In.UV` |
-| Mapping | Vector Vector2 → Vector Vector2 | per-axis scale, one Z rotation, and offset; parameters serialized; 2D Point mode only; 3D mapping modes and implicit per-slot transforms are absent |
+| Mapping | Vector, Location, Scale: Vector2; Rotation: Float → Vector Vector2 | 2D Point mode; Vector/Location/Scale can be linked or set as socket defaults, Rotation is a scalar in radians; legacy scale/rotation/offset parameters remain serialized as unconnected fallbacks; 3D mapping modes and implicit per-slot transforms are absent |
 | Geometry | Position, Normal, Incoming Vector3 | world position/normal and camera incoming direction |
 | Image Texture | UV Vector2 → Color Vector4, Alpha Float | selects an already-bound slot (BaseColor/Opacity/Emission/MetallicRoughness/Normal/Occlusion); lowering samples the explicitly connected UV or raw `In.UV` with `g_BaseColorSampler`; custom file slot and built-in slot-specific UV transforms are absent. A Mapping node can transform UV explicitly in the graph. |
 | Noise / Voronoi | Vector Vector2 + Scale Float → Fac/Distance Float, Color Vector4 | fixed procedural HLSL; scale input, not node parameter |
@@ -882,10 +882,14 @@ These are source changes only. The C++ contract test, shader compiler, project s
 
 ### 2D Mapping Z rotation source implementation (2026-12-03)
 
-`Mapping` now serializes an optional finite `rotationRadians` value, preserving older graphs with a zero default. The node editor accepts `scaleX scaleY rotationDegrees offsetX offsetY`; the compiler lowers a two-dimensional scale, then a Z-axis rotation, then translation. This follows Blender's Point-mode transform order for the UV subset. It does not implement Texture/Vector/Normal modes, three-axis rotation, connected transform sockets, or per-slot UV conventions, and no shader compiler or rendered-image evidence was produced. Reference: [Blender Mapping Node manual](https://docs.blender.org/manual/en/latest/render/shader_nodes/utilities/vector/mapping.html).
+`Mapping` now serializes an optional finite `rotationRadians` value, preserving older graphs with a zero default. The node editor accepts `scaleX scaleY rotationDegrees offsetX offsetY`; the compiler lowers a two-dimensional scale, then a Z-axis rotation, then translation. This follows Blender's Point-mode transform order for the UV subset. At this stage, Texture/Vector/Normal modes, three-axis rotation, connected transform sockets, and per-slot UV conventions were absent, and no shader compiler or rendered-image evidence was produced. Connected 2D transform inputs are covered in the following source update. Reference: [Blender Mapping Node manual](https://docs.blender.org/manual/en/latest/render/shader_nodes/utilities/vector/mapping.html).
 
 ### C++ graph numeric socket defaults (2026-12-03)
 
 The production C++ graph now carries optional Float and Vector2/3/4 defaults on input pins. JSON writes them as `params.socketDefaults` under graph document version 2; version 1 remains loadable, and malformed, non-finite, out-of-range, wrong-arity, or unknown socket defaults reject the staged load without replacing the live graph. When a socket is linked, its producer takes precedence and the saved default remains dormant. When it is unlinked, material lowering uses the explicit socket value; otherwise the existing renderer/node fallback remains in effect. The node editor displays explicit values and opens a numeric editor on double-click, with `inherit` clearing the override.
 
 This implementation is limited to numeric socket defaults; Shader and texture/resource sockets do not have defaults. It is a source change only. The existing C++ contract suite, compilation, project save/reload, shader compilation, and GPU image evaluation were not run, so persistence and rendering behavior still need runtime verification. This C++ document version is separate from the dynamic Python prototype's schema v3.
+
+### Connected Mapping transform sockets (2026-12-03)
+
+`Mapping` now also exposes `Location` (Vector2), `Rotation` (Float radians), and `Scale` (Vector2) sockets in addition to `Vector` (Vector2). Links or explicit numeric socket defaults drive the corresponding transform inputs; when unset, the existing `offsetX`/`offsetY`, `rotationRadians`, and `scaleX`/`scaleY` parameters remain the fallback, so saved version 1/2 graphs keep their prior transform. Lowering still applies scale, then Z rotation, then translation. This is a 2D Point-mode subset: Blender's 3D transform modes, UV set selection, and automatic per-material-slot transforms remain absent. The source change has not been compiled or rendered.

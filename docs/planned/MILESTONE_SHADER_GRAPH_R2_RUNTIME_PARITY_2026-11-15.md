@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストは2026-11-16時点で37件中25件成功・12件が既知ギャップ。2026-12-03にSeparateColor RGB、2D Point Mapping（scale/rotation/offset）、Emission mix、複数closureの枝別評価、Principledの追加factor入力、および数値socket defaultの保存・編集・lowering sourceを追加したが、この変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストは2026-11-16時点で37件中25件成功・12件が既知ギャップ。2026-12-03にSeparateColor RGB、2D Point Mapping（scale/rotation/offset/connected sockets）、Emission mix、複数closureの枝別評価、Principledの追加factor入力、および数値socket defaultの保存・編集・lowering sourceを追加したが、この変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
