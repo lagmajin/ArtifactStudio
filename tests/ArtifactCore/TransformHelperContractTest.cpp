@@ -251,4 +251,36 @@ TEST(TransformHelperContractTest, CelestialOrbitOrientationFacesTheDirectionOfTr
     EXPECT_NEAR(forward.x(), state.velocityX, 1.0e-4f);
     EXPECT_NEAR(forward.y(), state.velocityY, 1.0e-4f);
     EXPECT_NEAR(forward.z(), state.velocityZ, 1.0e-4f);
+    EXPECT_NEAR(orientation.determinant(), 1.0f, 1.0e-4f);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitReportsPhysicalSpeedAndRetrogradeTangent)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 240.0;
+    elements.eccentricity = 0.6;
+    elements.periodSeconds = 12.0;
+
+    const auto periapsis = ArtifactCore::evaluateCelestialOrbit(elements, 0.0);
+    const auto apoapsis = ArtifactCore::evaluateCelestialOrbit(elements, 6.0);
+    EXPECT_NEAR(periapsis.speed, 251.3274f, 1.0e-3f);
+    EXPECT_NEAR(apoapsis.speed, 62.8319f, 1.0e-3f);
+
+    elements.direction = -1.0;
+    const auto retrograde = ArtifactCore::evaluateCelestialOrbit(elements, 0.0);
+    EXPECT_NEAR(retrograde.speed, periapsis.speed, 1.0e-4f);
+    EXPECT_LT(retrograde.velocityY, 0.0f);
+}
+
+TEST(TransformHelperContractTest, CelestialOrbitKeepsPhaseAfterManyPeriods)
+{
+    ArtifactCore::CelestialOrbitElements elements;
+    elements.semiMajorAxis = 240.0;
+    elements.eccentricity = 0.999999;
+    elements.periodSeconds = 8.0;
+    const auto early = ArtifactCore::evaluateCelestialOrbit(elements, 0.125);
+    const auto late = ArtifactCore::evaluateCelestialOrbit(elements, 8.0e12 + 0.125);
+    EXPECT_GT(early.positionY, 0.0f);
+    EXPECT_NEAR(late.positionX, early.positionX, 1.0e-4f);
+    EXPECT_NEAR(late.positionY, early.positionY, 1.0e-4f);
 }
