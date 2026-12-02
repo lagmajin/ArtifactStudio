@@ -25,6 +25,8 @@ IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 MAX_VALUE_OPERATIONS = 16384
 MAX_SURFACE_NODES = 4096
 MAX_RAMP_STOPS = 32
+ASSET_UUID = re.compile(
+    r"^[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}$")
 
 VALUE_TYPES = {"Float", "Vector2", "Vector3", "Vector4"}
 VECTOR_LANES = {"Vector2": 2, "Vector3": 3, "Vector4": 4}
@@ -77,6 +79,39 @@ CLOSURE_INPUTS = {
         "rotation": "Float", "normal": "Vector3",
     },
     "emission": {"color": "Vector4", "strength": "Float"},
+}
+SOURCE_CONTEXT_REQUIREMENTS = {
+    "artifact.input.texcoord.uv0.x": {
+        "contextId": "artifact.material.surface.uv0",
+        "component": "x",
+        "valueType": "Float",
+    },
+    "artifact.input.texcoord.uv0.vector2": {
+        "contextId": "artifact.material.surface.uv0",
+        "component": "xy",
+        "valueType": "Vector2",
+    },
+}
+FIXED_TEXTURE_RESOURCE_KEYS = {
+    "artifact.texture.sample.base_color": "base_color",
+    "artifact.texture.sample.opacity": "opacity",
+    "artifact.texture.sample.emission": "emission",
+    "artifact.texture.sample.metallic_roughness": "metallic_roughness",
+    "artifact.texture.sample.normal": "normal",
+    "artifact.texture.sample.occlusion": "occlusion",
+}
+GENERIC_TEXTURE_OPERATION = "artifact.texture.sample.image2d"
+TEXTURE_RESOURCE_CONTRACTS = {
+    "resourceKind": "sampledTexture2D",
+    "samplerContract": "legacy-shared-sampler-uncharacterized",
+    "uvContract": "explicit-Vector2-input-no-implicit-transform",
+    "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode",
+}
+GENERIC_TEXTURE_RESOURCE_CONTRACTS = {
+    "resourceKind": "sampledTexture2D",
+    "samplerContract": "resolved-per-node-binding",
+    "uvContract": "explicit-Vector2-input-no-implicit-transform",
+    "sampleContract": "raw-float4-no-implicit-swizzle-or-color-decode",
 }
 
 
@@ -597,6 +632,57 @@ def _validate_operation_contract(operation: dict[str, Any],
     operation["registryContractSha256"] = contract["contractSha256"]
 
 
+def _validate_operation_requirements(operation: dict[str, Any], path: str) -> None:
+    operation_id = operation["operationId"]
+    context = SOURCE_CONTEXT_REQUIREMENTS.get(operation_id)
+    if context is None:
+        if operation_id.startswith("artifact.input."):
+            _fail("surface.ir.context.contract.unsupported", path + "/operationId",
+                  "input operation has no declared source-context contract")
+        if "sourceContext" in operation:
+            _fail("surface.ir.context.unexpected", path + "/sourceContext",
+                  "operation is not permitted to declare a source context")
+    elif operation.get("sourceContext") != context:
+        _fail("surface.ir.context.contract.mismatch", path + "/sourceContext",
+              "source context does not match the operation contract")
+
+    dependencies = operation.get("resourceDependencies", [])
+    if operation_id in FIXED_TEXTURE_RESOURCE_KEYS:
+        expected = {
+            "resourceKey": "artifact.material.texture." +
+                           FIXED_TEXTURE_RESOURCE_KEYS[operation_id],
+            **TEXTURE_RESOURCE_CONTRACTS,
+        }
+        if dependencies != [expected]:
+            _fail("surface.ir.resource.contract.mismatch",
+                  path + "/resourceDependencies",
+                  "fixed texture dependency does not match its operation contract")
+    elif operation_id == GENERIC_TEXTURE_OPERATION:
+        if len(dependencies) != 1:
+            _fail("surface.ir.resource.contract.missing",
+                  path + "/resourceDependencies",
+                  "generic Image Texture requires exactly one asset dependency")
+        dependency = dependencies[0]
+        expected_fields = {"resourceKey", "resourceId", "nodeId", *
+                           GENERIC_TEXTURE_RESOURCE_CONTRACTS.keys()}
+        expected_key = f"artifact.shadergraph.image.{operation['nodeId']}"
+        if (set(dependency) != expected_fields or
+                dependency["resourceKey"] != expected_key or
+                dependency["nodeId"] != operation["nodeId"] or
+                not ASSET_UUID.fullmatch(dependency["resourceId"]) or
+                any(dependency.get(key) != value for key, value in
+                    GENERIC_TEXTURE_RESOURCE_CONTRACTS.items())):
+            _fail("surface.ir.resource.contract.mismatch",
+                  path + "/resourceDependencies/0",
+                  "generic Image Texture dependency does not match its node-scoped asset contract")
+    elif operation_id.startswith("artifact.texture.sample."):
+        _fail("surface.ir.resource.contract.unsupported", path + "/operationId",
+              "texture operation has no declared resource contract")
+    elif "resourceDependencies" in operation:
+        _fail("surface.ir.resource.unexpected", path + "/resourceDependencies",
+              "operation is not permitted to declare resource dependencies")
+
+
 def _normalize_graph_parameter(raw: Any, path: str) -> dict[str, Any]:
     keys = {"parameterId", "valueType", "value", "bindings"}
     if not isinstance(raw, dict) or set(raw) != keys:
@@ -728,6 +814,7 @@ def normalize_surface_ir(raw: Any, operation_registry: Any) -> tuple[dict[str, A
         path = f"/valueOperations/{index}"
         operation, _ = _normalize_operation(item, path)
         _validate_operation_contract(operation, operation_contracts, path)
+        _validate_operation_requirements(operation, path)
         node_id = operation["nodeId"]
         if node_id in operations:
             if operations[node_id] != operation:

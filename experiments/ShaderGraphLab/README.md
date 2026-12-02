@@ -101,9 +101,13 @@ lowering, compiled to shader code, or rendered. The prototype currently
 rejects non-null Volume output and accepts only the closure kinds listed above;
 registry validation locks signatures and declared defaults but does not prove
 that implementation code still matches those declarations. Resource and
-source-context records are checked for shape and included in the IR hash, but
-are not yet constrained by operation-specific registry contracts. R0/R1/R2
-evidence and the Core promotion review remain open.
+source-context records are also closed by operation identity: UV0-X/UV0-Vector2
+must declare their fixed typed contexts, six material-slot texture operations
+must declare their fixed logical resource requirements, and generic Image
+Texture must declare a node-scoped key plus a UUID asset identity. Adapter
+symbols and slot labels are discarded. This pins the current prototype's
+metadata, not sampler correctness, image decoding, or implementation source
+behavior. R0/R1/R2 evidence and the Core promotion review remain open.
 
 Measure five fixed Ramp samples through both compiler frontends and compare
 their constant-folded SPIR-V outputs with the independent CPU binary32 formula
