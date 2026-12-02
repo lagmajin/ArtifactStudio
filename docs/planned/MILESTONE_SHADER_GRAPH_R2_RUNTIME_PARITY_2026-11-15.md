@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、および曖昧な複数Material Outputの拒否をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、曖昧な複数Material Outputの拒否、およびloaderのfloat／enum／ColorRamp値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -61,12 +61,12 @@
 | 7 | `FailedLoadPreservesExistingGraph` | **実際のバグ → 修正済み** | `kind` 不一致・`nodes` 欠落/非配列を拒否、skipped link 時は graph を置換しないよう fromJson を修正 | 修正済み |
 | 8 | `TypeMismatchLinkDoesNotReportSuccessfulDocumentLoad` | **source 修正済み・再実行待ち** | `fromJson()` は型不一致 link を拒否し、staged graph のみを破棄して既存 graph を維持 | source確認のみ。契約テスト未再実行 |
 | 9 | `DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph` | **source 修正済み・再実行待ち** | `link()` は既存 input の second writer を拒否。`fromJson()` は追加されなかった link を検出して document 全体を拒否 | source修正（2026-12-03） |
-| 10 | `FiniteJsonNumberOutsideFloatRangeIsDiagnosed` | 既知ギャップ | `1e100` を double→float 変換で inf にし、診断なし | EF 登録 |
-| 11 | `OutOfRangeNodeEnumIsDiagnosed` | 既知ギャップ | `op:17` を範囲検査せず `static_cast` で正規化 | EF 登録 |
+| 10 | `FiniteJsonNumberOutsideFloatRangeIsDiagnosed` | **source 修正済み・再実行待ち** | Value／RGB／LegacyColor／ColorRamp stop／Mapping numeric parameterはfinite float rangeを確認してからcast | source修正（2026-12-03） |
+| 11 | `OutOfRangeNodeEnumIsDiagnosed` | **source 修正済み・再実行待ち** | Math／MixRGB／ImageTexture／MapRange／ColorRamp enumを範囲と整数値で検証し、黙ってclampしない | source修正（2026-12-03） |
 | 12 | `VoronoiFixtureConnectsCellColorAndDistance` | テスト側の誤り | `sqrt` は helper 内 `dist = sqrt(dist)` で実行され、block は `artMatGraph_voronoi(voronoi_p, voronoi_Distance, voronoi_cell)` として out 引数で渡すだけ | 修正（下記） |
-| 13 | `OutOfRangeGraphBaseColorAlphaIsDiagnosed` | 既知ギャップ | RGB の alpha literal は [0,1] 検査なし（Principled Alpha のみ `saturate`） | EF 登録 |
-| 14 | `EmptyColorRampStopsAreNotSilentlyIgnored` | 既知ギャップ | 空 stops を受理し、lowering で黒 fallback | EF 登録 |
-| 15 | `ExcessColorRampStopsAreNotSilentlyTruncated` | 既知ギャップ | stop 数上限なし（65 stops を受理） | EF 登録 |
+| 13 | `OutOfRangeGraphBaseColorAlphaIsDiagnosed` | **source 修正済み・再実行待ち** | RGB／LegacyColor のalphaは[0,1]、ColorRamp stop alphaも[0,1]に制約 | source修正（2026-12-03） |
+| 14 | `EmptyColorRampStopsAreNotSilentlyIgnored` | **source 修正済み・再実行待ち** | `stops:[]` をrejectし、既定stopsへ黙って戻さない | source修正（2026-12-03） |
+| 15 | `ExcessColorRampStopsAreNotSilentlyTruncated` | **source 修正済み・再実行待ち** | ColorRampは1〜64 stopsに制約し、65件をtruncateせずreject | source修正（2026-12-03） |
 | 16 | `LinkRejectsPinsOwnedByAnotherGraph` | **source 修正済み・再実行待ち** | `link()` は両 pin の owner が当該 graph の node であり、pin pointer が正しい input/output 配列に含まれることを検査 | source修正（2026-12-03） |
 | 17 | `LinkRejectsIncompatiblePinTypes` | **source 修正済み・再実行待ち** | `link()` と `fromJson()` は型の異なる pin 接続を拒否。値変換は対応する graph lowering 上の明示的変換経路に限定 | source修正（2026-12-03） |
 | 18 | `LinkRejectsMultipleWritersForOneInput` | **source 修正済み・再実行待ち** | input は single-writer。UI の再配線は既存どおり disconnect 後に接続し、Core API の重複／二重接続は既存 link を保持して拒否 | source修正（2026-12-03） |
@@ -75,13 +75,13 @@
 
 2026-11-16実行時の集計: テスト側の誤り 3 件（#2 / #5 / #12、修正済み）、実際のバグ 4 件（#3 / #4 / #7 / #19、全て修正済み）、既知ギャップ 12 件（EF 登録）。契約テスト結果は37件中PASS 25 / FAIL 12。#3 / #4 はテスト期待の `1.0f` が正しく、実装が不正HLSLを出すためテストを変えずEFとした。
 
-この集計と PASS/FAIL 数は2026-11-16の実行記録であり、2026-12-03のsource修正を反映した再実行結果ではない。特に #1 / #8 / #9 / #16〜18 は現行sourceを静的確認した状態で、契約テストによる確認は未実施。
+この集計と PASS/FAIL 数は2026-11-16の実行記録であり、2026-12-03のsource修正を反映した再実行結果ではない。特に #1 / #6 / #8〜11 / #13〜18 は現行sourceを静的確認した状態で、契約テストによる確認は未実施。
 
 ## NodeGraph接続制約（2026-12-03、sourceのみ）
 
 `NodeGraph::link()` は source が当該graphに属する実output pin、targetが当該graphに属する実input pinであること、型が一致すること、target inputに既存linkがないことを確かめてから接続する。異なるgraphのpin、input/outputの向き違い、異なる型、複数writer、同じlinkの二重追加は何も変更せず拒否する。公開linkとJSON接続は同じ `PinType` のみに限定する。既存 `matConvert()` は lowering 内で明示的に呼ばれる変換経路に残り、型の違うpin接続を許可するものではない。Shader Graph UI は再配線前に既存input linkを外すため、UIの置換操作は維持される。
 
-`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。link guard、canonical ordering、曖昧な複数Outputの拒否はsource実装済みだが再確認待ち。明示的な複数Output選択、有限値／enum範囲検査、ColorRamp stop数、deep graph limitは未解決のまま。
+`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。link guard、canonical ordering、曖昧な複数Outputの拒否、float／enum／ColorRamp値域検査はsource実装済みだが再確認待ち。明示的な複数Output選択とdeep graph limitは未解決のまま。
 
 ## Canonical JSON ordering（2026-12-03、sourceのみ）
 
@@ -90,6 +90,10 @@
 ## Material Output disambiguation（2026-12-03、sourceのみ）
 
 material loweringはMaterial Outputが1つなら従来どおりそこから到達グラフを評価し、0個なら既存のmissing-output診断を返す。2個以上ある場合はstorage順に依存した結果を生成せず、`multiple Material Output nodes require explicit selection` でmagenta fallbackを返す。active outputの選択保存や複数target別出力は未対応。既存契約ケースはあるがsource変更後のcompile/testは未実行。
+
+## JSON numeric and ColorRamp limits（2026-12-03、sourceのみ）
+
+`fromJson()` はfloatへcastされるValue／RGB／LegacyColor／Mapping／ColorRamp stop数値をbinary32の有限範囲で検査し、Math／MixRGB／ImageTexture／MapRange／ColorRamp enumの整数範囲外値をrejectする。RGB／LegacyColorとColorRamp stopのalphaは[0,1]に制限する。ColorRampの明示的なstop配列は1〜64件とし、空・超過・非object stopを拒否する。失敗時はstaged graphだけを破棄し、既存graphを維持する。現状はsource実装のみで契約test／compile未実行。
 
 ### テスト側の誤り（修正済み 3 件）
 
@@ -149,7 +153,7 @@ Selected BaseColor Vector4 and Roughness Float adapters now map unclamped Add/Su
 
 1. SeparateColorのsource change後、`planned/separate_color_packed_mr.json`を含む既存契約/C++ compilation pathを許可後に確認し、RGB component loweringとsave/reloadを記録。
 2. 追加した Vulkan capture source を許可後にビルド・実行し、Coreとtyped projectionの5 sample値およびraw capture reportを確認。
-3. 2026-12-03のcanonical serialization、NodeGraph link guard、multiple-output rejectionを、明示許可後に既存契約suiteで再確認する。active output selection、JSON数値／enum範囲、ColorRamp stop境界、deep graph limitの採否と順序を決める。
+3. 2026-12-03のcanonical serialization、NodeGraph link guard、multiple-output rejection、loader値域検査を、明示許可後に既存契約suiteで再確認する。active output selectionとdeep graph limitの採否・順序を決める。
 4. production layer smokeを経て、D3D12/Vulkan paired runとsave/reload評価へ進む。
 5. hot-path allocation の steady-state 計測。
 6. graph version 3 の個別画像アセットを、二画像・sRGB/Linear・missing asset・8-resource limitでVulkan/D3D12 captureし、save/reloadと色・alpha応答を評価。
