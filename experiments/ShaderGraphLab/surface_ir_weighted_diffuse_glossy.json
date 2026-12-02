@@ -1,6 +1,6 @@
 {
   "schemaId": "artifact.shadergraph.surface-ir",
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "valueOperations": [
     {
       "nodeId": "uv0",

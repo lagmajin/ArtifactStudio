@@ -20,7 +20,7 @@ from typing import Any
 
 
 SCHEMA_ID = "artifact.shadergraph.surface-ir"
-SCHEMA_VERSION = 1
+SCHEMA_VERSION = 2
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 MAX_VALUE_OPERATIONS = 16384
 MAX_SURFACE_NODES = 4096
@@ -251,7 +251,8 @@ def _normalize_operation(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple
         _fail("surface.ir.operation.invalid", path, "value operation must be an object")
     required = {"nodeId", "operationId", "semanticVersion", "implementationId",
                 "inputs", "outputs", "parameters"}
-    allowed = required | {"resourceDependencies", "sourceContext"}
+    allowed = required | {"resourceDependencies", "sourceContext",
+                         "registryContractSha256"}
     if not required <= set(raw) or set(raw) - allowed:
         _fail("surface.ir.operation.shape.invalid", path,
               "value operation has missing or unsupported fields")
@@ -378,6 +379,14 @@ def _normalize_operation(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple
         "outputs": sorted(outputs, key=lambda item: item["socketId"]),
         "parameters": sorted(parameters, key=lambda item: item["parameterId"]),
     }
+    if "registryContractSha256" in raw:
+        contract_hash = raw["registryContractSha256"]
+        if not isinstance(contract_hash, str) or not re.fullmatch(r"[0-9A-Fa-f]{64}",
+                                                                  contract_hash):
+            _fail("surface.ir.registry.contract_hash.invalid",
+                  path + "/registryContractSha256",
+                  "registry contract hash must be a 64-character hexadecimal string")
+        result["registryContractSha256"] = contract_hash.upper()
     if "resourceDependencies" in raw:
         dependencies = raw["resourceDependencies"]
         if not isinstance(dependencies, list):
@@ -414,6 +423,178 @@ def _normalize_operation(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple
             "valueType": context["valueType"],
         }
     return result, roots
+
+
+def _load_operation_contracts(raw: Any) -> dict[tuple[str, int], dict[str, Any]]:
+    path = "/operationRegistry"
+    if (not isinstance(raw, dict) or set(raw) != {"schemaVersion", "kind", "operations"} or
+            isinstance(raw.get("schemaVersion"), bool) or
+            not isinstance(raw.get("schemaVersion"), int) or
+            raw.get("schemaVersion") != 1 or
+            raw.get("kind") != "artifact-shader-graph-rd-operation-registry" or
+            not isinstance(raw.get("operations"), list)):
+        _fail("surface.ir.registry.invalid", path,
+              "operation registry has an unsupported schema or shape")
+    if len(raw["operations"]) > MAX_VALUE_OPERATIONS:
+        _fail("surface.ir.limit.exceeded", path + "/operations",
+              "operation registry exceeds the prototype bound")
+    if not raw["operations"]:
+        _fail("surface.ir.registry.operation.missing", path + "/operations",
+              "operation registry must contain at least one operation")
+
+    contracts: dict[tuple[str, int], dict[str, Any]] = {}
+    for index, item in enumerate(raw["operations"]):
+        item_path = f"{path}/operations/{index}"
+        required_fields = {"operationId", "semanticVersion", "displayName", "category",
+                           "implementationId", "inputs", "outputs", "parameters"}
+        if not isinstance(item, dict) or set(item) != required_fields:
+            _fail("surface.ir.registry.operation.invalid", item_path,
+                  "registered operation has an unsupported shape")
+        operation_id = _identifier(item["operationId"], item_path + "/operationId",
+                                    "surface.ir.registry.operation.invalid")
+        version = item["semanticVersion"]
+        if isinstance(version, bool) or not isinstance(version, int) or version < 1:
+            _fail("surface.ir.registry.operation.invalid", item_path + "/semanticVersion",
+                  "registered semantic version must be a positive integer")
+        implementation_id = _identifier(
+            item["implementationId"], item_path + "/implementationId",
+            "surface.ir.registry.operation.invalid")
+        for field in ("displayName", "category"):
+            if not isinstance(item[field], str) or not item[field]:
+                _fail("surface.ir.registry.operation.invalid", item_path + "/" + field,
+                      "registered presentation fields must be non-empty strings")
+        if not all(isinstance(item[field], list) for field in
+                   ("inputs", "outputs", "parameters")):
+            _fail("surface.ir.registry.operation.invalid", item_path,
+                  "registered operation signatures must be arrays")
+
+        inputs = []
+        input_ids: set[str] = set()
+        for input_index, socket in enumerate(item["inputs"]):
+            socket_path = f"{item_path}/inputs/{input_index}"
+            if (not isinstance(socket, dict) or
+                    not {"socketId", "valueType", "required"} <= set(socket) or
+                    set(socket) - {"socketId", "valueType", "required", "default"}):
+                _fail("surface.ir.registry.input.invalid", socket_path,
+                      "registered input has an unsupported shape")
+            socket_id = _identifier(socket["socketId"], socket_path + "/socketId",
+                                    "surface.ir.registry.input.invalid")
+            value_type = socket["valueType"]
+            if (socket_id in input_ids or not isinstance(value_type, str) or
+                    value_type not in VALUE_TYPES or
+                    not isinstance(socket["required"], bool)):
+                _fail("surface.ir.registry.input.invalid", socket_path,
+                      "registered input identity, type, or required flag is invalid")
+            input_ids.add(socket_id)
+            normalized_socket = {"socketId": socket_id, "valueType": value_type,
+                                 "required": socket["required"]}
+            if "default" in socket:
+                _, normalized_socket["defaultValue"] = _typed_value(
+                    value_type, socket["default"], socket_path + "/default")
+            inputs.append(normalized_socket)
+
+        outputs = []
+        output_ids: set[str] = set()
+        for output_index, socket in enumerate(item["outputs"]):
+            socket_path = f"{item_path}/outputs/{output_index}"
+            if not isinstance(socket, dict) or set(socket) != {"socketId", "valueType"}:
+                _fail("surface.ir.registry.output.invalid", socket_path,
+                      "registered output has an unsupported shape")
+            socket_id = _identifier(socket["socketId"], socket_path + "/socketId",
+                                    "surface.ir.registry.output.invalid")
+            value_type = socket["valueType"]
+            if (socket_id in output_ids or not isinstance(value_type, str) or
+                    value_type not in VALUE_TYPES):
+                _fail("surface.ir.registry.output.invalid", socket_path,
+                      "registered output identity or type is invalid")
+            output_ids.add(socket_id)
+            outputs.append({"socketId": socket_id, "valueType": value_type})
+        if not outputs:
+            _fail("surface.ir.registry.output.missing", item_path + "/outputs",
+                  "registered operation must provide a typed output")
+
+        parameters = []
+        parameter_ids: set[str] = set()
+        for parameter_index, parameter in enumerate(item["parameters"]):
+            parameter_path = f"{item_path}/parameters/{parameter_index}"
+            if (not isinstance(parameter, dict) or
+                    set(parameter) != {"parameterId", "valueType", "default"}):
+                _fail("surface.ir.registry.parameter.invalid", parameter_path,
+                      "registered parameter has an unsupported shape")
+            parameter_id = _identifier(
+                parameter["parameterId"], parameter_path + "/parameterId",
+                "surface.ir.registry.parameter.invalid")
+            value_type = parameter["valueType"]
+            if (parameter_id in parameter_ids or not isinstance(value_type, str) or
+                    value_type not in PARAMETER_TYPES):
+                _fail("surface.ir.registry.parameter.invalid", parameter_path,
+                      "registered parameter identity or type is invalid")
+            parameter_ids.add(parameter_id)
+            _, default_value = _parameter_value(
+                value_type, parameter["default"], parameter_path + "/default")
+            parameters.append({"parameterId": parameter_id, "valueType": value_type,
+                               "defaultValue": default_value})
+
+        contract = {
+            "operationId": operation_id,
+            "semanticVersion": version,
+            "implementationId": implementation_id,
+            "inputs": sorted(inputs, key=lambda socket: socket["socketId"]),
+            "outputs": sorted(outputs, key=lambda socket: socket["socketId"]),
+            "parameters": sorted(parameters, key=lambda parameter: parameter["parameterId"]),
+        }
+        canonical = json.dumps(contract, sort_keys=True, separators=(",", ":"),
+                               ensure_ascii=False, allow_nan=False).encode("utf-8")
+        key = (operation_id, version)
+        if key in contracts:
+            _fail("surface.ir.registry.operation.duplicate", item_path,
+                  "operation ID and semantic version are duplicated")
+        contracts[key] = {
+            "implementationId": implementation_id,
+            "inputs": {(socket["socketId"]): (socket["valueType"], socket["required"])
+                       for socket in inputs},
+            "outputs": {socket["socketId"]: socket["valueType"] for socket in outputs},
+            "parameters": {parameter["parameterId"]: parameter["valueType"]
+                           for parameter in parameters},
+            "contractSha256": hashlib.sha256(canonical).hexdigest().upper(),
+        }
+    return contracts
+
+
+def _validate_operation_contract(operation: dict[str, Any],
+                                 contracts: dict[tuple[str, int], dict[str, Any]],
+                                 path: str) -> None:
+    key = (operation["operationId"], operation["semanticVersion"])
+    contract = contracts.get(key)
+    if contract is None:
+        _fail("surface.ir.operation.registry.missing", path + "/operationId",
+              "operation ID and semantic version are not registered")
+    if operation["implementationId"] != contract["implementationId"]:
+        _fail("surface.ir.operation.implementation.mismatch", path + "/implementationId",
+              "operation implementation does not match the registry contract")
+    input_signature = {
+        item["socketId"]: (item["valueType"], item["required"])
+        for item in operation["inputs"]
+    }
+    if input_signature != contract["inputs"]:
+        _fail("surface.ir.operation.inputs.mismatch", path + "/inputs",
+              "operation inputs do not match the registry contract")
+    output_signature = {item["socketId"]: item["valueType"]
+                        for item in operation["outputs"]}
+    if output_signature != contract["outputs"]:
+        _fail("surface.ir.operation.outputs.mismatch", path + "/outputs",
+              "operation outputs do not match the registry contract")
+    parameter_signature = {item["parameterId"]: item["valueType"]
+                           for item in operation["parameters"]}
+    if parameter_signature != contract["parameters"]:
+        _fail("surface.ir.operation.parameters.mismatch", path + "/parameters",
+              "operation parameters do not match the registry contract")
+    existing_hash = operation.get("registryContractSha256")
+    if existing_hash is not None and existing_hash != contract["contractSha256"]:
+        _fail("surface.ir.registry.contract_hash.mismatch",
+              path + "/registryContractSha256",
+              "operation registry contract hash does not match the registry")
+    operation["registryContractSha256"] = contract["contractSha256"]
 
 
 def _normalize_graph_parameter(raw: Any, path: str) -> dict[str, Any]:
@@ -514,8 +695,9 @@ def _normalize_mix(raw: Any, path: str) -> tuple[dict[str, Any], set[tuple[str, 
             "a": {"nodeId": branches[0]}, "b": {"nodeId": branches[1]}}, roots
 
 
-def normalize_surface_ir(raw: Any) -> tuple[dict[str, Any], str]:
+def normalize_surface_ir(raw: Any, operation_registry: Any) -> tuple[dict[str, Any], str]:
     """Validate and canonicalize a typed, backend-neutral surface program."""
+    operation_contracts = _load_operation_contracts(operation_registry)
     if (not isinstance(raw, dict) or
             set(raw) != {"schemaId", "schemaVersion", "valueOperations",
                          "graphParameters", "closures", "mixes", "output"} or
@@ -545,6 +727,7 @@ def normalize_surface_ir(raw: Any) -> tuple[dict[str, Any], str]:
     for index, item in enumerate(raw_operations):
         path = f"/valueOperations/{index}"
         operation, _ = _normalize_operation(item, path)
+        _validate_operation_contract(operation, operation_contracts, path)
         node_id = operation["nodeId"]
         if node_id in operations:
             if operations[node_id] != operation:
@@ -802,6 +985,7 @@ def assemble_surface_ir(
     closures: list[dict[str, Any]],
     mixes: list[dict[str, Any]],
     output: dict[str, Any],
+    operation_registry: Any,
 ) -> tuple[dict[str, Any], str]:
     """Merge selected-output typed value programs into one surface program."""
     if not isinstance(typed_value_programs, list):
@@ -849,16 +1033,19 @@ def assemble_surface_ir(
         "mixes": mixes,
         "output": output,
     }
-    return normalize_surface_ir(raw_surface_ir)
+    return normalize_surface_ir(raw_surface_ir, operation_registry)
 
 
 def _main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("surface_ir", type=Path)
+    parser.add_argument("--registry", type=Path,
+                        default=Path(__file__).with_name("registry.json"))
     args = parser.parse_args()
     try:
         raw = json.loads(args.surface_ir.read_text(encoding="utf-8"))
-        normalized, digest = normalize_surface_ir(raw)
+        registry = json.loads(args.registry.read_text(encoding="utf-8"))
+        normalized, digest = normalize_surface_ir(raw, registry)
     except (OSError, json.JSONDecodeError, SurfaceIRDiagnostic) as error:
         if isinstance(error, SurfaceIRDiagnostic):
             print(json.dumps(error.to_json(), ensure_ascii=False, sort_keys=True))
