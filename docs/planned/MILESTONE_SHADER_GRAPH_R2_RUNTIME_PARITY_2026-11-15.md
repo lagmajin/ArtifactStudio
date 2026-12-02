@@ -1,7 +1,7 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
 **最終更新:** 2026-12-03
-**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、およびJSON node/link canonical orderingを追加したが、今回の変更後のコンパイル・テスト・GPU captureは未実行
+**ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、および曖昧な複数Material Outputの拒否をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
 
@@ -57,7 +57,7 @@
 | 3 | `ColorRampInterpolationUsesExplicitDomainAndEaseMath` | **実際のバグ → 修正済み** | `matFloatLit()` を整数値に `.0` を補うよう修正。ColorNode の直接 `{}`f も matFloatLit 経由に変更 | 修正済み |
 | 4 | `ColorRampFixtureClampsStopPositionsBeforeInterpolation` | **実際のバグ → 修正済み** | 同上 | 修正済み |
 | 5 | `AllLegacySocketConversionsHaveExplicitExpressions` | テスト側の誤り | `matConvert()` の Vector3/Vector4→Vector2 は `v + ".xy"`（すでに float2 式）で、`float2(...)` ラップは出力しない | 修正（下記） |
-| 6 | `MultipleMaterialOutputsRequireExplicitSelection` | 既知ギャップ | 複数 MaterialOutput は `ok=true` のまま storage 順先頭を採用。警告文も `Surface unconnected` 警告が先に入ると設定されない | EF 登録 |
+| 6 | `MultipleMaterialOutputsRequireExplicitSelection` | **source 修正済み・再実行待ち** | 複数 Material Output をstorage順で選ばず、安定したerrorでcompileを拒否。明示的な出力選択UI/APIは未実装 | source修正（2026-12-03） |
 | 7 | `FailedLoadPreservesExistingGraph` | **実際のバグ → 修正済み** | `kind` 不一致・`nodes` 欠落/非配列を拒否、skipped link 時は graph を置換しないよう fromJson を修正 | 修正済み |
 | 8 | `TypeMismatchLinkDoesNotReportSuccessfulDocumentLoad` | **source 修正済み・再実行待ち** | `fromJson()` は型不一致 link を拒否し、staged graph のみを破棄して既存 graph を維持 | source確認のみ。契約テスト未再実行 |
 | 9 | `DuplicateInputLinksAreRejectedWithoutReplacingExistingGraph` | **source 修正済み・再実行待ち** | `link()` は既存 input の second writer を拒否。`fromJson()` は追加されなかった link を検出して document 全体を拒否 | source修正（2026-12-03） |
@@ -81,11 +81,15 @@
 
 `NodeGraph::link()` は source が当該graphに属する実output pin、targetが当該graphに属する実input pinであること、型が一致すること、target inputに既存linkがないことを確かめてから接続する。異なるgraphのpin、input/outputの向き違い、異なる型、複数writer、同じlinkの二重追加は何も変更せず拒否する。公開linkとJSON接続は同じ `PinType` のみに限定する。既存 `matConvert()` は lowering 内で明示的に呼ばれる変換経路に残り、型の違うpin接続を許可するものではない。Shader Graph UI は再配線前に既存input linkを外すため、UIの置換操作は維持される。
 
-`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。link guard とcanonical orderingはsource実装済みだが再確認待ち。複数 Material Output の選択、有限値／enum範囲検査、ColorRamp stop数、deep graph limitは未解決のまま。
+`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。link guard、canonical ordering、曖昧な複数Outputの拒否はsource実装済みだが再確認待ち。明示的な複数Output選択、有限値／enum範囲検査、ColorRamp stop数、deep graph limitは未解決のまま。
 
 ## Canonical JSON ordering（2026-12-03、sourceのみ）
 
 `toJson()` は既知型でunique IDを持つnodeをID順、linkを `(from node ID, output pin name, to node ID, input pin name)` の辞書順で出力する。JSON schema version 3、node内容、接続内容、inline layout表現は変えない。保存時のnode/link挿入順差をなくし、同一内容のgraph JSON比較とプロジェクトdiffを安定させる。既存の契約ケースはあるが、このsource変更後のcompile/test/save-reloadは未実行。
+
+## Material Output disambiguation（2026-12-03、sourceのみ）
+
+material loweringはMaterial Outputが1つなら従来どおりそこから到達グラフを評価し、0個なら既存のmissing-output診断を返す。2個以上ある場合はstorage順に依存した結果を生成せず、`multiple Material Output nodes require explicit selection` でmagenta fallbackを返す。active outputの選択保存や複数target別出力は未対応。既存契約ケースはあるがsource変更後のcompile/testは未実行。
 
 ### テスト側の誤り（修正済み 3 件）
 
@@ -145,7 +149,7 @@ Selected BaseColor Vector4 and Roughness Float adapters now map unclamped Add/Su
 
 1. SeparateColorのsource change後、`planned/separate_color_packed_mr.json`を含む既存契約/C++ compilation pathを許可後に確認し、RGB component loweringとsave/reloadを記録。
 2. 追加した Vulkan capture source を許可後にビルド・実行し、Coreとtyped projectionの5 sample値およびraw capture reportを確認。
-3. 2026-12-03のcanonical serializationとNodeGraph link guard source changesを、明示許可後に既存契約suiteで再確認する。残る複数Output、JSON数値／enum範囲、ColorRamp stop境界、deep graph limitの採否と順序を決める。
+3. 2026-12-03のcanonical serialization、NodeGraph link guard、multiple-output rejectionを、明示許可後に既存契約suiteで再確認する。active output selection、JSON数値／enum範囲、ColorRamp stop境界、deep graph limitの採否と順序を決める。
 4. production layer smokeを経て、D3D12/Vulkan paired runとsave/reload評価へ進む。
 5. hot-path allocation の steady-state 計測。
 6. graph version 3 の個別画像アセットを、二画像・sRGB/Linear・missing asset・8-resource limitでVulkan/D3D12 captureし、save/reloadと色・alpha応答を評価。
