@@ -1,6 +1,7 @@
 # 差分ビルドの最適化
 
-**最終更新:** 2026-12-01
+**最終更新:** 2026-12-02
+**ステータス:** In Progress
 
 既存の ClangCL / Ninja ツリーで、日常の実装変更を対象オブジェクトと必要な再リンクに収める。Diligent と OpenUSD の成果物は、依存側のソース、構成、ツールチェーンに変更がない限り再利用する。
 
@@ -101,3 +102,9 @@ RevisionService の ProjectManager import は公開宣言で使っていなか�
 RevisionService のリカバリーポイント記録を専用の実装ファイルへ移し、Render.Queue.Service と SessionLedger の import をそこで扱うようにした。既存の ClangCL ツリーで本体と記録処理の両方をコンパイルできた。それぞれのモジュールマップは BMI 参照140件と23件。ApplicationManager と ProjectService 本体、および統合リンクは引き続き未検証。
 
 ProjectService のプロジェクト診断・検証・オーディオスクラブ診断を専用の実装ファイルへ移した。そのオブジェクトを ClangCL で生成できた。キュー処理分離と診断分離の前に197件あった本体の BMI 参照は189件になった。本体は RevisionService の import で引き続きソース位置上限に達する。
+
+### Core-only 実装のターゲット分離（2026-12-02）
+
+`ArtifactAbstractLayerModulation.cpp` と `ArtifactSessionState.cpp` は、Artifact の公開 module を使わず ArtifactCore の module だけを import していた。両方を `ArtifactAppCoreSupport` static target に移し、ArtifactAppRuntime の全リンク依存をコンパイル時に要求しないようにした。レイヤー生成設定の実装は `Artifact.Layer.Abstract` でなく `Artifact.Layer.Type` を直接 import する。
+
+既存 `x64-Debug-Agent` MSVC / Ninja ツリーで CMake 再生成後に新 target をビルドし、2 オブジェクトと static library を生成した。module map は modulation helper の4件、session state の1件の ArtifactCore IFC のみを参照し、`Artifact.exe` の link graph に新 static library が入ることを確認した。無変更の再実行は `ninja: no work to do.`。同ツリーの ArtifactAppRuntime DDI では `Artifact.Layer.Abstract` への直接参照が294オブジェクト、`Artifact.Composition.Abstract` が213オブジェクト。Artifact 実行ファイルの最終リンクは未検証。
