@@ -136,3 +136,9 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 テスト用 Render Queue hook は `ArtifactRenderQueueService.cpp` だけで使用し、Agility SDK のエントリーポイント定義は `AppMain.cpp` だけで使用する。コマンドパレット定義も `ArtifactMainWindow.ixx` と `ArtifactMainWindow.cpp` に限られるため、3つを `ArtifactAppRuntime`／`Artifact` のターゲット全体から対応するソース単位の `COMPILE_DEFINITIONS` に移した。既存 `x64-Debug-Agent` の CMake 再生成後に生成コマンドを照合し、テスト hook は Render Queue のみ、無関係な `AIClient.cpp` には付かないことを確認した。現在の構成では Agility SDK と Command Palette が無効なため、それらを有効にしたコンパイルは未確認。
 
 完全な構成とリンクは未確認。最初の `Artifact` 要求は実行中の `Artifact.exe` がロックされ `LNK1168` で終了した。続く Render Queue オブジェクトの単独要求も、依存ターゲットを含む4,621 action の計画になり、Diligent の再コンパイル開始後に中断した。これは通常のソース変更の差分ビルド計測とは分けて扱う。MSVC の include 出力も日本語で Ninja の英語 `msvc_deps_prefix` と一致しなかったため、次回ビルド前に `VSLANG` の反映を再確認する。
+
+### ArtifactApplicationManager の公開 import を削減（2026-12-02）
+
+`ArtifactApplicationManager.ixx` は、公開 getter のポインター戻り値型を解決するためだけに11モジュールを import していた。型名を global module fragment の前方宣言に置き換え、インターフェースから11 import を除いた。`Artifact.Application.Manager` を直接 import する利用ファイルを静的走査し、呼び出す getter の所有モジュールを個別に import 済みであることを確認した。利用側の未使用モジュール依存を増やさない変更である。BMI 参照数とコンパイル時間の差は未計測。
+
+この module interface の MSVC / ClangCL コンパイルは未確認。既存 MSVC Ninja グラフでは、この source の依存スキャン出力が `ArtifactAppRuntime` 全体の CXX dyndep 生成と target-order 依存につながっており、単一 source だけの通常ビルドでは検証できなかった。全体ビルドの再実行は、実行中アプリのロックと大規模な依存再生成を解消してから行う。
