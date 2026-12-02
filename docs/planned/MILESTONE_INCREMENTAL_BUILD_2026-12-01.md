@@ -120,3 +120,5 @@ ProjectService のプロジェクト診断・検証・オーディオスクラ�
 `ProjectFilterProxyModel.cpp` とプレビュー描画3ファイル (`ArtifactPreviewOtherLayers.cpp`、`ArtifactPreviewRasterLayers.cpp`、`ArtifactPreviewSolidLayers.cpp`) は Composition Abstract の型・APIを使っていなかったため、不要な import を除いた。MSVC / Ninja で4オブジェクトを生成でき、各オブジェクトの module map から `Artifact.Composition.Abstract` が外れた。最初のビルドでは依存グラフ再収束に伴い `ArtifactProjectService.ixx` も再生成されたが、直後の同一ターゲット再実行は `ninja: no work to do.` だった。
 
 `ArtifactCompositionRenderWidget.ixx` は Renderer の型・APIを使っておらず、`Color.Float` など必要な依存を個別 import 済みだったため、未使用の `Artifact.Render.IRenderer` import を除いた。MSVC / Ninja で IFC を生成でき、module map の直接参照3件から Renderer が外れた。無変更の再実行は `ninja: no work to do.`。
+
+`ArtifactMaterialContainerLayer.cpp` と `ArtifactPreviewVideoLayer.cpp` は Composition Abstract の型・APIを直接使わず、`ArtifactPerformanceHUD.cpp`、`ArtifactSolidImageLayerPersistence.cpp`、`ArtifactSolidImageLayerRender.cpp` も Layer Abstract を直接使っていなかったため、5実装から不要な import を外した。MSVC / Ninja で対象オブジェクトを生成でき、各オブジェクトの module map から該当する直接参照が消えた。無変更の再実行は `ninja: no work to do.`。
