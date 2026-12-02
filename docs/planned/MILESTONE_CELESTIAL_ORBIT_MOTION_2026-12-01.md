@@ -1,6 +1,6 @@
 # Celestial Orbit Motion（天体軌道モーション）
 
-**最終更新:** 2026-12-01
+**最終更新:** 2026-12-02
 ステータス: 基盤実装＋ビルド／契約テスト成功（runtime 受入・翻訳は未実施）
 
 ## 1. 目的
@@ -39,8 +39,8 @@
   公転周期・位相・進行方向・自転角速度）。
 - `CelestialOrbitState` — 評価結果（位置・自転角・速度・進行方向ベクトル）。
 - `evaluateCelestialOrbit(elements, timeSeconds)` — Kepler 方程式
-  `M = E - e sin E` を**有界 Newton 反復**（最大 8 回）で解き、真近点角 →
-  半径 → 軌道面内座標を算出する。弧面積速度が一定なので、離心率 > 0 では
+  `M = E - e sin E` を Newton 法と二分法の組み合わせ（最大 40 回）で解き、
+  離心近点角から軌道面内座標と接線速度を算出する。弧面積速度が一定なので、離心率 > 0 では
   近日点付近が速く、apoapsis 付近が遅くなる。
 - `makeCelestialOrbitOrientation(state, inclination, node, periapsis)` — 進行方向を
   前方軸、軌道面法線を上軸とする回転行列。`QMatrix4x4` の列として
@@ -78,10 +78,12 @@
   - `getLocalTransform()`（同ファイル）: プレビュー経路。`getLocalTransformAt()`
     と同じ位相になるよう同一位置で適用。
   - `getLocalTransform4x4At()`（`ArtifactLayerTransformSupport.cpp`）:
-    3D 分岐でスナップショット合成後に軌道位置を translate し、`orientToVelocity` が
-    有効なら軌道面回転行列を前置。
+    3D 分岐で親座標系の軌道位置を基準位置に加算し、レイヤーのアンカーを中心に
+    進行方向への回転と自転を適用する。
   - `getLocalTransform4x4()`（`ArtifactAbstractLayerTransform.cpp`）:
-    GPU 描画の主経路。3D 分岐と 2D 分岐の両方で適用。
+    GPU 描画の主経路。3D 分岐は現在時刻を渡して `getLocalTransform4x4At()` と同じ実装を使う。
+
+2026-12-02 の軌道計算と 3D 変換の修正は静的確認段階。下記のビルドと契約テスト結果は修正前の記録。
 - **Inspector 露出** — `Artifact/src/Widgets/ArtifactPropertyPresentation.cpp` の
   `presentationAllowsGroup()` で `Celestial Orbit` を全プロファイルに対して許可。
   allow-list はレイヤー種別ごとの許可リストなので、ここに追記しないと

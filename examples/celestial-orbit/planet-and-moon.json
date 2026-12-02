@@ -1,0 +1,66 @@
+{
+  "version": "1.1",
+  "minVersion": "1.0",
+  "name": "Planet and Moon",
+  "compositions": [
+    {
+      "id": "49107f32-1040-434b-9d28-7030364d3c01",
+      "name": "Planet and Moon",
+      "width": 1280,
+      "height": 720,
+      "frameRate": 30,
+      "frameRange": {"start": 0, "end": 359},
+      "backgroundColor": {"r": 0.018, "g": 0.027, "b": 0.055, "a": 1},
+      "layers": [
+        {
+          "id": "49107f32-1040-434b-9d28-7030364d3c02",
+          "name": "Planet",
+          "layerType": "Shape",
+          "isVisible": true,
+          "is3D": true,
+          "inPoint": 0,
+          "outPoint": 360,
+          "shapeType": 1,
+          "shapeWidth": 96,
+          "shapeHeight": 96,
+          "fillR": 0.09,
+          "fillG": 0.48,
+          "fillB": 0.82,
+          "transform": {"px": 640, "py": 360, "ax": 48, "ay": 48},
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 240,
+            "eccentricity": 0.6,
+            "inclination": 45,
+            "period": 12
+          }
+        },
+        {
+          "id": "49107f32-1040-434b-9d28-7030364d3c03",
+          "parentId": "49107f32-1040-434b-9d28-7030364d3c02",
+          "name": "Moon",
+          "layerType": "Shape",
+          "isVisible": true,
+          "is3D": true,
+          "inPoint": 0,
+          "outPoint": 360,
+          "shapeType": 1,
+          "shapeWidth": 26,
+          "shapeHeight": 26,
+          "fillR": 0.94,
+          "fillG": 0.77,
+          "fillB": 0.46,
+          "transform": {"px": 48, "py": 48, "ax": 13, "ay": 13},
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 83,
+            "eccentricity": 0.12,
+            "inclination": 20,
+            "period": 3,
+            "phase": 45
+          }
+        }
+      ]
+    }
+  ]
+}
