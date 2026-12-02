@@ -89,7 +89,7 @@
 
 ## Material Output disambiguation（2026-12-03、sourceのみ）
 
-material loweringはMaterial Outputが1つなら従来どおりそこから到達グラフを評価し、0個なら既存のmissing-output診断を返す。2個以上ある場合はstorage順に依存した結果を生成せず、`multiple Material Output nodes require explicit selection` でmagenta fallbackを返す。active outputの選択保存や複数target別出力は未対応。既存契約ケースはあるがsource変更後のcompile/testは未実行。
+Material Outputが1つなら従来どおりそこから到達グラフを評価し、2つ以上ならactive指定が1つだけの出力を選ぶ。複数activeまたは複数出力でactive指定なしの場合はmagenta fallbackと診断を返す。Shader Graphの右クリックメニューからactive出力を切り替えられ、状態はgraph JSONに保存される。既存graphは単一出力ならactiveキーなしでも互換。source実装のみでcompile/test/GPU確認は未実行。複数target別出力は未対応。
 
 ## JSON numeric and ColorRamp limits（2026-12-03、sourceのみ）
 
