@@ -64,6 +64,13 @@ executed.
 
 ## Typed surface-closure IR candidate
 
+The production Shader Graph now has a source-level Glass BSDF closure candidate;
+its editable graph fixture and planned image-evaluation record are
+`glass_bsdf_environment_candidate.json` and
+`glass_bsdf_evaluation_manifest.json`. The separate surface-IR prototype below
+still supports only Principled, Diffuse, Glossy, and Emission closures. Glass
+IR normalization and renderer parity remain follow-up work.
+
 `surface_ir_prototype.py` defines schema v4 of
 `artifact.shadergraph.surface-ir`. It merges selected-output
 `artifact.shadergraph.typed-ir` value

@@ -1,0 +1,79 @@
+{
+  "manifestVersion": 1,
+  "evaluation": "shader-graph-glass-bsdf",
+  "updatedOn": "2026-12-03",
+  "status": "fixture-prepared-runtime-not-evaluated",
+  "sourcePlan": "docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md",
+  "application": {
+    "graphFormat": "artifact-material-graph",
+    "graphFormatVersion": 3,
+    "nodeType": "GlassBSDF",
+    "renderScope": "3D Raster MeshRenderer",
+    "backendsPlanned": ["D3D12", "Vulkan"]
+  },
+  "captureRoutes": {
+    "linearFloatImageEvaluation": {
+      "target": "ArtifactCoreRayTracingAcceptanceTest (Raster MeshRenderer capture path)",
+      "backend": "Vulkan only",
+      "dimensions": [256, 256],
+      "format": "linear RGBA32F plus ACES/sRGB PNG review image preserving source alpha"
+    },
+    "crossBackendParity": {
+      "backends": ["D3D12", "Vulkan"],
+      "status": "planned-for-R2-runtime-evaluation"
+    }
+  },
+  "inputFixture": {
+    "path": "experiments/ShaderGraphLab/glass_bsdf_environment_candidate.json",
+    "sha256": "C4977108310E54B01725104368CA37FD183D7C865ED0BFAF25774A22BA0260B2"
+  },
+  "imageConditions": {
+    "status": "planned-not-captured",
+    "dimensions": [256, 256],
+    "format": "linear RGBA32F plus ACES/sRGB PNG review image preserving source alpha",
+    "geometry": "sphere radius 0.44 at (0,0,0.5)",
+    "environment": {
+      "asset": "StinsonBeach.hdr",
+      "intensity": 1.0,
+      "rotationDegrees": 31,
+      "assetSha256": null,
+      "assetIdentityNote": "Record the exact environment file hash before capture."
+    },
+    "camera": {
+      "origin": [0, 0, -1.5],
+      "target": [0, 0, 0.5],
+      "verticalFovDegrees": 48
+    },
+    "clearColorLinear": [0.018, 0.022, 0.03, 1.0],
+    "sweeps": {
+      "ior": [1.0, 1.33, 1.5, 2.4],
+      "roughness": [0.0, 0.25, 0.7],
+      "color": ["white", "red-tinted", "green-tinted", "blue-tinted"],
+      "normal": ["unconnected", "encoded-neutral", "encoded-tilted"]
+    },
+    "comparison": "Selected cases paired with a Principled closure using Transmission=1 and matching Color/Roughness/IOR; renderer-local comparison only",
+    "regionsOfInterest": [
+      "full-frame glass silhouette",
+      "grazing-angle environment reflection",
+      "transmitted-environment color",
+      "roughness-dependent environment blur"
+    ]
+  },
+  "measurements": {
+    "planned": [
+      "linear RGB and alpha distribution, percentiles, histogram, non-finite values",
+      "baseline difference metrics after five repeat captures establish capture noise",
+      "visual review of full-frame and named regions",
+      "GPU time, CPU time, memory, and shader/PSO churn per backend"
+    ],
+    "tolerance": "not-set; determine from repeated baseline captures before candidate image review"
+  },
+  "knownLimitations": [
+    "The raster evaluator samples the environment in a refracted direction and does not sample scene color behind the glass.",
+    "MeshRenderer clamps graph roughness to a 0.04 minimum.",
+    "Glass Color alpha is ignored and the closure output alpha is fixed at 1.",
+    "The separate typed surface-closure IR prototype does not yet represent GlassBSDF.",
+    "No shader compile, GPU capture, image analysis, visual review, backend parity, or performance measurement has been run."
+  ],
+  "captureEvidenceRecords": []
+}

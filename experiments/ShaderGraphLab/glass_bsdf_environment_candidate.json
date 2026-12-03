@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "kind": "artifact-material-graph",
+  "nodes": [
+    {
+      "id": "glass",
+      "type": "GlassBSDF",
+      "params": {
+        "socketDefaults": {
+          "Color": [1.0, 1.0, 1.0, 1.0],
+          "Roughness": [0.0],
+          "IOR": [1.5]
+        }
+      }
+    },
+    {"id": "output", "type": "MaterialOutput", "params": {}}
+  ],
+  "links": [
+    {"from": "glass", "out": "BSDF", "to": "output", "in": "Surface"}
+  ]
+}
