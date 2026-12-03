@@ -1,0 +1,98 @@
+{
+  "manifestVersion": 1,
+  "evaluation": "shader-graph-gradient-texture",
+  "updatedOn": "2026-12-03",
+  "status": "source-implemented-not-evaluated",
+  "sourcePlan": "docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md",
+  "application": {
+    "graphFormat": "artifact-material-graph",
+    "graphFormatVersion": 3,
+    "nodeType": "Gradient",
+    "renderScope": "3D Raster MeshRenderer",
+    "backendsPlanned": ["Vulkan"],
+    "backendsDeferredToR2": ["D3D12"]
+  },
+  "sourceImplementation": {
+    "core": "ArtifactCore/src/ShaderNode/ArtifactShaderNode.cpp",
+    "editor": "Artifact/src/Widgets/ArtifactShaderGraphWidget.cpp",
+    "coordinateAdapter": "TexCoord.UV3 maps UV0 to float3(UV0, 0)",
+    "verification": "static source/diff inspection only; no build, shader compile, save/reload, or runtime capture"
+  },
+  "inputFixtures": [
+    {
+      "path": "experiments/ShaderGraphLab/gradient_texture_color_candidate.json",
+      "sha256": "1C36754CDDFA47F54BE8BB602F956F710D12DFBBE38C6247C546DC2619717365",
+      "purpose": "Gradient Color output routed to Emission Color"
+    },
+    {
+      "path": "experiments/ShaderGraphLab/gradient_texture_factor_candidate.json",
+      "sha256": "5C9ACA05D85BC89565A25765B8CE75C41A5300362115884365208BE4A9D127DF",
+      "purpose": "Gradient Fac expanded to grayscale through Combine Color and routed to Emission"
+    }
+  ],
+  "reference": {
+    "manual": "https://docs.blender.org/manual/en/5.3/render/shader_nodes/textures/gradient.html",
+    "implementation": "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/shader/nodes/node_shader_tex_gradient.cc"
+  },
+  "coordinateContract": {
+    "vectorPinType": "Vector3",
+    "unconnectedVector": "float3(In.UV, 0.0f)",
+    "explicitTextureCoordinateOutput": "TexCoord.UV3 = float3(In.UV, 0.0f)",
+    "uvDomain": "unit plane with UV0 spanning [0,1] x [0,1]",
+    "hostDefaultDifference": "Blender defaults Vector to Generated coordinates; Artifact uses its existing UV0 graph convention."
+  },
+  "modeSweep": [
+    {"gradientType": 0, "name": "Linear", "formula": "Vector.x"},
+    {"gradientType": 1, "name": "Quadratic", "formula": "Vector.x * Vector.x"},
+    {"gradientType": 2, "name": "Easing", "formula": "saturate(x)^2 * (3 - 2 * saturate(x))"},
+    {"gradientType": 3, "name": "Diagonal", "formula": "saturate((Vector.x + Vector.y) * 0.5)"},
+    {"gradientType": 4, "name": "Radial", "formula": "atan2(Vector.y, Vector.x) / (2 * PI) + 0.5"},
+    {"gradientType": 5, "name": "Quadratic Sphere", "formula": "max(0, 0.999999 - length(Vector)) squared"},
+    {"gradientType": 6, "name": "Spherical", "formula": "max(0, 0.999999 - length(Vector))"}
+  ],
+  "imageConditions": {
+    "status": "planned-not-captured",
+    "dimensions": [256, 256],
+    "format": "linear RGBA32F",
+    "geometry": "unit UV plane with UV0 spanning [0,1] x [0,1]",
+    "uvAdapter": "float3(UV0.x, UV0.y, 0)",
+    "modeSweep": [0, 1, 2, 3, 4, 5, 6],
+    "regionsOfInterest": ["full plane", "radial seam", "sphere radius boundary", "axis crossings"],
+    "colorExpectation": "RGB equals Fac; alpha equals 1"
+  },
+  "numericOracle": {
+    "status": "planned-not-generated",
+    "coordinates": [
+      [-1.0, 0.0, 0.0],
+      [-0.5, 0.5, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.25, 0.25, 0.0],
+      [0.5, 0.5, 0.0],
+      [0.999999, 0.0, 0.0],
+      [1.0, 0.0, 0.0],
+      [1.25, -1.25, 2.0]
+    ],
+    "specialCases": ["atan2 seam around +π/-π", "vector length immediately below/at/above 1", "negative x and y"],
+    "tolerance": "Require exact binary32 agreement at named samples away from seam and radius boundaries; establish image tolerances from five repeated baseline captures before candidate review."
+  },
+  "measurements": {
+    "planned": [
+      "Fac and RGBA value distribution, percentiles, alpha, and non-finite counts",
+      "CPU formula oracle versus selected HLSL output samples",
+      "full-frame and radial-seam/sphere-boundary visual review",
+      "compile cost, steady-state render cost, and backend image differences"
+    ],
+    "captureEvidenceRecords": []
+  },
+  "comparison": {
+    "baseline": "five repeated captures of the selected production graph and conditions before tolerance selection",
+    "candidate": "each Gradient mode with identical fixture, mesh, camera, resolution, color space, exposure, and alpha handling",
+    "tolerancePolicy": "set from baseline repeatability before candidate comparison; no generic image threshold",
+    "review": "visual review of full image plus named seam/boundary crops, combined with numeric oracle"
+  },
+  "knownLimitations": [
+    "The unconnected Vector fallback uses UV0 rather than Blender Generated coordinates.",
+    "Radial seam continuity and spherical boundary response have not been evaluated.",
+    "No build, shader compile, save/reload, GPU capture, image analysis, Blender comparison, or performance measurement has run."
+  ]
+}

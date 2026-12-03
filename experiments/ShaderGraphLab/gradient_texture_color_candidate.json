@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "kind": "artifact-material-graph",
+  "nodes": [
+    {"id": "texcoord", "type": "TexCoord", "params": {}},
+    {"id": "gradient", "type": "Gradient", "params": {"gradientType": 0}},
+    {"id": "emission", "type": "Emission", "params": {}},
+    {"id": "output", "type": "MaterialOutput", "params": {}}
+  ],
+  "links": [
+    {"from": "texcoord", "out": "UV3", "to": "gradient", "in": "Vector"},
+    {"from": "gradient", "out": "Color", "to": "emission", "in": "Color"},
+    {"from": "emission", "out": "BSDF", "to": "output", "in": "Surface"}
+  ]
+}
