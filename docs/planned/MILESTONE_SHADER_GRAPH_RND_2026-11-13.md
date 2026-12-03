@@ -1,6 +1,6 @@
 # Blender-style Shader Graph R&D
 
-**最終更新:** 2026-12-03
+**最終更新:** 2026-12-04
 **ステータス:** In Progress
 
 ## 目的
@@ -131,6 +131,8 @@ JSON parameter values outside known ranges are clamped for enum-like fields; non
 **2026-12-03 Glass BSDF source slice:** production graph source now supports a Shader closure with Color, Roughness, IOR, Normal, and Normal UV inputs, JSON persistence, and the existing raster environment-transmission evaluator. Color defaults to white, Roughness to 0, and IOR to 1.5; IOR is clamped to [1,3], and an unconnected Normal uses the renderer's existing normal. Color alpha is ignored and output alpha is fixed at 1. It samples the environment in the refracted direction; it does not sample scene color or distort objects behind the glass. The renderer clamps roughness to its 0.04 floor. The source-only typed surface-closure IR prototype has a schema-v5 Glass record and weighted-mix fixture; Core integration and renderer parity remain pending. Source integration is not runtime, image-quality, or Blender-parity evidence.
 
 **2026-12-03 Holdout source slice:** production graph source adds a zero-input `Holdout` closure with a `Holdout` Shader output and zero alpha. `MaterialGraphResult` reports whether a reachable Holdout requires source-over blending; `MeshRenderer` combines that requirement with the caller's material pass request and selects its existing transparent PSO. Mix Shader keeps each closure branch and combines its alpha with the branch weight. This implements an uncolored cutout only; no colored transmission or Film Transparent setting is added. `experiments/ShaderGraphLab/holdout_bsdf_evaluation_manifest.json` was authored before this source change with direct/mixed fixtures, black/white backgrounds, alpha and edge measurements, baseline-derived tolerance, and Vulkan/D3D12 lanes. JSON/source checks do not establish blend output, capture-route alpha, backend parity, or Blender parity; runtime evaluation is still unrun.
+
+**2026-12-04 typed Surface Program source slice:** `compileMaterialGraph()` now emits a versioned `MaterialGraphSurfaceProgram` and `surfaceProgramJson` alongside the existing HLSL. The typed topology preserves closure and nested Mix nodes, typed value-socket references/default policy, a separate Surface and Displacement output, and an explicit null Volume output. The compact JSON embeds the canonical source graph without editor layout. The existing HLSL compatibility adapter now derives its leaf list and Mix weights from this topology, while value-expression lowering and lighting remain tied to the current fixed `MeshRenderer` evaluator. This does not yet provide a typed value-operation DAG, a standalone decoder, an independent backend consumer, a semantic program hash, or typed resource/coordinate-space contracts. The source is unbuilt and unevaluated; no serializer round-trip, shader compilation, image capture, backend parity, or performance evidence is claimed.
 
 ## 段階
 

@@ -20,7 +20,8 @@
     "status": "written-not-built",
     "coreNode": "ArtifactCore::ShaderNode::HoldoutNode",
     "loweringResult": "MaterialGraphResult.requiresTransparentPass",
-    "rendererBehavior": "Reachable Holdout requires the existing transparent source-over PSO; the caller's material pass request remains independent."
+    "rendererBehavior": "Reachable Holdout requires the existing transparent source-over PSO; the caller's material pass request remains independent.",
+    "typedSurfaceProgram": "MaterialGraphResult.surfaceProgramJson schema v1 preserves Holdout and Mix topology; the compatibility HLSL adapter derives its leaf list and weights from the same typed topology."
   },
   "captureRoutes": {
     "linearFloatImageEvaluation": {
