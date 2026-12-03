@@ -1,0 +1,50 @@
+{
+  "manifestVersion": 1,
+  "evaluation": "typed-surface-ir-glass-mix",
+  "updatedOn": "2026-12-03",
+  "status": "source-candidate-not-executed",
+  "candidate": {
+    "path": "experiments/ShaderGraphLab/surface_ir_nested_glass_diffuse_glossy_emission.json",
+    "sha256": "ACACB342D4E8EC823C3E13C931BB345E6CF9AF48689678DAD67F8507B55B053F",
+    "schemaId": "artifact.shadergraph.surface-ir",
+    "schemaVersion": 5,
+    "closureKinds": ["glass", "diffuse", "glossy", "emission"],
+    "mixNodeCount": 3,
+    "expectedSurfaceLeaves": 4
+  },
+  "normalizer": {
+    "path": "experiments/ShaderGraphLab/surface_ir_prototype.py",
+    "sha256": "4C4100E45C234ABD8FCFAA0A67D40F145DEB63976D85C304B3EB4308D31A8E13"
+  },
+  "operationRegistry": {
+    "path": "experiments/ShaderGraphLab/registry.json",
+    "sha256": "E8390D1377FA02FC2AE078277B5D4F92E653F69E5887C7F8221E0AF8347958A9"
+  },
+  "fixtureSemantics": {
+    "allClosureInputsAreExplicitTypedLiterals": true,
+    "glassDefaults": {
+      "color": [1.0, 1.0, 1.0, 1.0],
+      "roughness": 0.0,
+      "ior": 1.5,
+      "normal": [0.0, 0.0, 1.0]
+    },
+    "normalInterpretation": "authored unit Vector3 in World space, normalized at closure evaluation",
+    "valueOperations": 0,
+    "imageEvaluation": "not-applicable-to-structural-IR-fixture"
+  },
+  "evidence": {
+    "fixtureJsonParsed": true,
+    "normalizerExecuted": false,
+    "canonicalSemanticHash": null,
+    "shaderCompile": false,
+    "rendererIntegration": false,
+    "imageCapture": false,
+    "backendParity": false
+  },
+  "knownLimits": [
+    "The prototype is independent of ArtifactCore and does not lower the fixture to HLSL or another shader language.",
+    "The authored unit normal is a fixture literal and does not model the production renderer's unconnected Normal fallback.",
+    "Glass Color transfer and ignored alpha, raster roughness flooring, and environment-only transmission remain adapter-level semantics.",
+    "The fixture proves no production, Blender, runtime, image, or performance behavior."
+  ]
+}

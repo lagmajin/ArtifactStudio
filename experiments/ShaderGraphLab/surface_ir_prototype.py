@@ -20,7 +20,7 @@ from typing import Any
 
 
 SCHEMA_ID = "artifact.shadergraph.surface-ir"
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 IDENTIFIER = re.compile(r"^[A-Za-z_][A-Za-z0-9_.-]*$")
 MAX_VALUE_OPERATIONS = 16384
 MAX_SURFACE_NODES = 4096
@@ -78,6 +78,10 @@ CLOSURE_INPUTS = {
     "glossy": {
         "color": "Vector4", "roughness": "Float", "anisotropy": "Float",
         "rotation": "Float", "normal": "Vector3",
+    },
+    "glass": {
+        "color": "Vector4", "roughness": "Float", "ior": "Float",
+        "normal": "Vector3",
     },
     "emission": {"color": "Vector4", "strength": "Float"},
 }

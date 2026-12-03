@@ -68,13 +68,14 @@ The production Shader Graph now has a source-level Glass BSDF closure candidate;
 its editable graph fixture and planned image-evaluation record are
 `glass_bsdf_environment_candidate.json` and
 `glass_bsdf_evaluation_manifest.json`. The separate surface-IR prototype below
-still supports only Principled, Diffuse, Glossy, and Emission closures. Glass
-IR normalization and renderer parity remain follow-up work.
+now has a schema-v5 Glass closure record and a nested Glass/Diffuse/Glossy/Emission
+fixture. This remains a source-only candidate; Core integration and renderer
+parity are follow-up work.
 
-`surface_ir_prototype.py` defines schema v4 of
+`surface_ir_prototype.py` defines schema v5 of
 `artifact.shadergraph.surface-ir`. It merges selected-output
 `artifact.shadergraph.typed-ir` value
-programs, records typed Principled, Diffuse, Glossy, or Emission closure inputs,
+programs, records typed Principled, Diffuse, Glossy, Glass, or Emission closure inputs,
 preserves Mix Shader as a weighted composition tree (factor saturated to [0,1],
 A receives 1−factor and B receives factor), and declares Surface, Displacement,
 and Volume output fields independently. Producer references and literal
@@ -103,8 +104,12 @@ normal texture, UV, and strength inputs feed a registry-locked conversion record
 with a typed TangentFrame context. The
 `surface_ir_nested_diffuse_glossy_emission.json` fixture adds an Emission closure
 as an outer Mix branch, so its surface tree contains both a nested mix and three
-closure records. Both are source-only examples; the prototype has not been run.
-Inspect and canonicalize either fixture with:
+closure records. The new `surface_ir_nested_glass_diffuse_glossy_emission.json`
+fixture adds a Glass closure above a nested Diffuse/Glossy/Emission mix and
+records Color, Roughness, IOR, and world-space Normal inputs. These are source-only
+examples; the prototype has not been run. The Glass mix fixture's provenance and
+static validation status are recorded in `surface_ir_glass_mix_manifest.json`.
+Inspect and canonicalize each fixture with:
 
 ```powershell
 python -B experiments/ShaderGraphLab/surface_ir_prototype.py `
@@ -114,6 +119,10 @@ python -B experiments/ShaderGraphLab/surface_ir_prototype.py `
 python -B experiments/ShaderGraphLab/surface_ir_prototype.py `
   --registry experiments/ShaderGraphLab/registry.json `
   experiments/ShaderGraphLab/surface_ir_nested_diffuse_glossy_emission.json
+
+python -B experiments/ShaderGraphLab/surface_ir_prototype.py `
+  --registry experiments/ShaderGraphLab/registry.json `
+  experiments/ShaderGraphLab/surface_ir_nested_glass_diffuse_glossy_emission.json
 ```
 
 This remains an R&D contract candidate. It has not been executed, integrated

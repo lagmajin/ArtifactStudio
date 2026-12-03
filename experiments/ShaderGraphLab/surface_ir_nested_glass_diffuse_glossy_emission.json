@@ -1,0 +1,86 @@
+{
+  "schemaId": "artifact.shadergraph.surface-ir",
+  "schemaVersion": 5,
+  "valueOperations": [],
+  "graphParameters": [],
+  "closures": [
+    {
+      "nodeId": "glass",
+      "closureKind": "glass",
+      "inputs": {
+        "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "defaultValue": [1.0, 1.0, 1.0, 1.0]}},
+        "ior": {"valueType": "Float", "operand": {"valueType": "Float", "defaultValue": 1.5}},
+        "normal": {
+          "valueType": "Vector3",
+          "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"},
+          "operand": {"valueType": "Vector3", "defaultValue": [0.0, 0.0, 1.0]}
+        },
+        "roughness": {"valueType": "Float", "operand": {"valueType": "Float", "defaultValue": 0.0}}
+      }
+    },
+    {
+      "nodeId": "diffuse",
+      "closureKind": "diffuse",
+      "inputs": {
+        "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "defaultValue": [0.8, 0.8, 0.8, 1.0]}},
+        "normal": {
+          "valueType": "Vector3",
+          "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"},
+          "operand": {"valueType": "Vector3", "defaultValue": [0.0, 0.0, 1.0]}
+        },
+        "roughness": {"valueType": "Float", "operand": {"valueType": "Float", "defaultValue": 0.2}}
+      }
+    },
+    {
+      "nodeId": "glossy",
+      "closureKind": "glossy",
+      "inputs": {
+        "anisotropy": {"valueType": "Float", "operand": {"valueType": "Float", "defaultValue": 0.25}},
+        "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "defaultValue": [0.8, 0.8, 0.8, 1.0]}},
+        "normal": {
+          "valueType": "Vector3",
+          "semantic": {"semanticType": "Normal", "coordinateSpace": "World", "normalization": "normalizeAtClosure"},
+          "operand": {"valueType": "Vector3", "defaultValue": [0.0, 0.0, 1.0]}
+        },
+        "roughness": {"valueType": "Float", "operand": {"valueType": "Float", "defaultValue": 0.15}},
+        "rotation": {"valueType": "Float", "operand": {"valueType": "Float", "defaultValue": 0.0}}
+      }
+    },
+    {
+      "nodeId": "emission",
+      "closureKind": "emission",
+      "inputs": {
+        "color": {"valueType": "Vector4", "operand": {"valueType": "Vector4", "defaultValue": [0.1, 0.5, 2.0, 1.0]}},
+        "strength": {"valueType": "Float", "operand": {"valueType": "Float", "defaultValue": 1.0}}
+      }
+    }
+  ],
+  "mixes": [
+    {
+      "nodeId": "mix_diffuse_glossy",
+      "factor": {"valueType": "Float", "defaultValue": 0.35},
+      "factorPolicy": "saturate01",
+      "a": {"nodeId": "diffuse"},
+      "b": {"nodeId": "glossy"}
+    },
+    {
+      "nodeId": "mix_surface_emission",
+      "factor": {"valueType": "Float", "defaultValue": 0.25},
+      "factorPolicy": "saturate01",
+      "a": {"nodeId": "mix_diffuse_glossy"},
+      "b": {"nodeId": "emission"}
+    },
+    {
+      "nodeId": "mix_glass_surface",
+      "factor": {"valueType": "Float", "defaultValue": 0.5},
+      "factorPolicy": "saturate01",
+      "a": {"nodeId": "glass"},
+      "b": {"nodeId": "mix_surface_emission"}
+    }
+  ],
+  "output": {
+    "surface": {"nodeId": "mix_glass_surface"},
+    "displacement": {"valueType": "Vector3", "defaultValue": [0.0, 0.0, 0.0]},
+    "volume": null
+  }
+}
