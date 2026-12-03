@@ -182,7 +182,7 @@ This remains source-only. AssetDatabase now serializes registry reads/writes and
 
 ## BSDF Normal input space handling (2026-12-03)
 
-Only a direct `NormalMap` output uses the existing tangent-normal decode and UV selection path. Other direct Vector3 producers use the world-normal override, including `Geometry.Normal`, `Bump.Normal`, and `Combine XYZ.Vector`. This prevents world-space vectors from being remapped as tangent RGB data. An intermediate vector chain after Normal Map loses space provenance and is not yet represented by a typed socket-space contract. This is source-only; no compile, contract suite, save/reload, or D3D12/Vulkan image capture was run.
+The `NormalMap` node now decodes its tangent-space Color and emits a world-space `Normal`; a private tangent-encoded local remains for the direct BSDF adapter so a BSDF `Normal UV` can override the node UV. Downstream `Separate XYZ`, `Combine XYZ`, and `Bump.Normal` consumers use the world-space vector. The compiler propagates that known space through a Combine XYZ whose channels come from Separate XYZ outputs of world-space vectors. An explicit BSDF `Normal UV` opts an otherwise unclassified custom vector into tangent decoding, while known world-space producers (`Geometry`, `NormalMap`, and `Bump`) remain world-space. The saved graph socket layout is unchanged. This is source-only; no compile, contract suite, save/reload, or D3D12/Vulkan image capture was run.
 
 ## 関連
 
