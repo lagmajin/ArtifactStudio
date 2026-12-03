@@ -73,10 +73,12 @@ set_tests_properties(ArtifactCoreShaderGraphContractTest PROPERTIES
 | Separate Color | Color Vector4 → R/G/B/A Float | RGB mode; raw sampled components are exposed through explicit scalar outputs; HSV mode is absent |
 | Separate XYZ | Vector3 → X/Y/Z Float | emits scalar components with explicit output pins |
 | Combine XYZ | X/Y/Z Float → Vector3 | combines scalar inputs, using socket defaults or zero when unconnected |
+| Vector Math Scale | Vector3 + Float → Vector3 | multiplies the vector by a scalar without clamping or implicit type conversion |
+| Vector Math Dot Product | Vector3 + Vector3 → Float | emits the scalar dot product without clamping |
 | Emission | Color Vector4 + Strength Float → Shader | emits weighted radiance; Mix Shader preserves it beside at most one Principled branch |
 | Map Range / Clamp | scalar controls → scalar | 4 interpolation modes for Map Range; Map Range mode/clamp serialized |
 | Principled BSDF | BaseColor, Metallic, Roughness, EmissionColor/Strength, Alpha, Normal, Occlusion, Normal UV → Shader | fixed renderer bundle contract; Normal UV is an optional tangent-basis override; node-owned params are absent, while explicit socket defaults can override lowering fallbacks |
-| Diffuse / Glossy BSDF | Color/Roughness/(Anisotropy/Rotation)/Normal/Normal UV → Shader | renderer closure adapters; optional Normal UV selects the tangent basis for connected tangent-space normal expressions |
+| Diffuse / Glossy / Glass BSDF | Color/Roughness/(Anisotropy/Rotation/IOR)/Normal/Normal UV → Shader | renderer closure adapters; Glass uses raster environment transmission, and optional Normal UV selects the tangent basis for connected tangent-space normal expressions |
 | Mix Shader | Fac + Shader A/B → Shader | mixes the renderer bundle channels; no node params serialized |
 | Fresnel / Layer Weight / Blackbody | scalar/vector inputs → scalar/color | phase approximations; exact Blender parity is not claimed |
 | Normal Map / Bump | color/height/normal controls → world/vector normal | Normal Map supports Tangent/Object/World spaces and OpenGL/DirectX convention, then emits a world-space Normal; Bump output is also world-space and can drive BSDF Normal or Material Output Displacement |
@@ -874,6 +876,12 @@ Added `artifact.rd.math.scale.vector3.float32@1` / `vector3.scale` to the data-o
 ### Vector3 Dot Product typed Float output (2026-11-16)
 
 Added `artifact.rd.math.dot.vector3.float32@1` / `vector3.dot` with two required Vector3 inputs (`a`, `b`) and one Float `value` output. The fixture composes that output into the existing Float Add node with a `0.25` bias, so vectors `(0.5, 2, -1)` and `(2, 0.5, -3)` produce dot value `5.0` and graph output `5.25`. HLSL and GLSL candidate emitters both lower through their typed `dot()` intrinsic and then feed its Float result into scalar addition. The manifest validator checks the Float root output, both generated expressions, the composed scalar result, and rejection of a Float producer connected to a Vector3 input. This follows Blender Vector Math's documented scalar Dot Product output and demonstrates Vector3→Float→Float graph composition; it does not establish shader compiler equivalence, GPU precision, production material application, or Blender runtime parity. Reference: [Blender Vector Math manual](https://docs.blender.org/manual/en/latest/render/shader_nodes/utilities/vector/vector_math.html).
+
+### Vector3 Scale and Dot production source slice (2026-12-03)
+
+ArtifactCore now exposes fixed `Vector3ScaleNode` and `Vector3DotNode` operations, persists them as `Vector3Scale` / `Vector3Dot`, and lowers them to `float3 * float` and `dot(float3, float3)`. Their Vector3/Float socket types are explicit; Scale defaults to a zero vector and factor 1, while Dot defaults both vectors to zero. The Artifact node search catalog creates both nodes under Vector Math. This is production source integration only; no C++ build, contract test, shader compiler, project reload, renderer capture, backend comparison, or Blender runtime comparison was run. The typed Python prototype and its fixtures remain separate evidence and do not verify this C++ path.
+
+**Evaluation plan, pending execution:** save and reload graphs containing both nodes and custom numeric socket defaults; verify link type rejection, the negative/zero/positive Scale cases, Dot-to-Float composition, and deterministic graph HLSL; compile on D3D12 and Vulkan; capture vector-driven material output against CPU binary32 formula goldens; record full-frame and crops, device/backend/driver, compiler identity, and render cost. Compare matching simple Blender Vector Math graphs as a behavior reference, while reporting renderer differences separately. Until these checks run, persistence, shader compilation, image output, backend parity, performance, and Blender parity remain unverified.
 
 ### Legacy Core Ramp Vulkan capture attempt (2026-11-16)
 
