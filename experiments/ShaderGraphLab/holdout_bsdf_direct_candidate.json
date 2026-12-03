@@ -1,0 +1,11 @@
+{
+  "version": 3,
+  "kind": "artifact-material-graph",
+  "nodes": [
+    {"id": "holdout", "type": "Holdout", "params": {}},
+    {"id": "output", "type": "MaterialOutput", "params": {}}
+  ],
+  "links": [
+    {"from": "holdout", "out": "Holdout", "to": "output", "in": "Surface"}
+  ]
+}

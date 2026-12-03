@@ -1,0 +1,100 @@
+{
+  "manifestVersion": 1,
+  "evaluation": "shader-graph-holdout-bsdf",
+  "updatedOn": "2026-12-03",
+  "status": "source-written-runtime-not-evaluated",
+  "sourcePlan": "docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md",
+  "semanticReference": {
+    "source": "https://docs.blender.org/manual/en/3.0/render/shader_nodes/shader/holdout.html",
+    "contract": "A zero-input Holdout shader creates a hole by producing zero alpha when composited with a transparent destination.",
+    "productScope": "Raster material-graph alpha behavior; not scene-through refraction or colored transmission."
+  },
+  "application": {
+    "graphFormat": "artifact-material-graph",
+    "graphFormatVersion": 3,
+    "nodeType": "Holdout",
+    "renderScope": "3D Raster MeshRenderer",
+    "backendsPlanned": ["Vulkan", "D3D12"]
+  },
+  "sourceImplementation": {
+    "status": "written-not-built",
+    "coreNode": "ArtifactCore::ShaderNode::HoldoutNode",
+    "loweringResult": "MaterialGraphResult.requiresTransparentPass",
+    "rendererBehavior": "Reachable Holdout requires the existing transparent source-over PSO; the caller's material pass request remains independent."
+  },
+  "captureRoutes": {
+    "linearFloatImageEvaluation": {
+      "target": "ArtifactCoreRayTracingAcceptanceTest (Raster MeshRenderer capture path)",
+      "backend": "Vulkan first",
+      "dimensions": [256, 256],
+      "format": "linear RGBA32F source-over composite plus PNG review images"
+    },
+    "crossBackendParity": {
+      "backends": ["Vulkan", "D3D12"],
+      "status": "planned-after-vulkan-source-over-contract"
+    }
+  },
+  "inputFixtures": [
+    {
+      "path": "experiments/ShaderGraphLab/holdout_bsdf_direct_candidate.json",
+      "sha256": "874C063848A3F274A5F61DEACF3B717E8AE3BC9A8640901C9D915046EFA59E7C",
+      "case": "direct zero-alpha holdout"
+    },
+    {
+      "path": "experiments/ShaderGraphLab/holdout_bsdf_mix_candidate.json",
+      "sha256": "F9812EFBD8D08013333752546A997EE7438DBD379664E79267253FCAC6F6BAB2",
+      "case": "Principled A mixed with Holdout B at Fac 0.35"
+    }
+  ],
+  "imageConditions": {
+    "status": "planned-not-captured",
+    "dimensions": [256, 256],
+    "sourceFormat": "linear RGBA32F",
+    "reviewFormat": "PNG with full-frame plus named silhouette and edge crops",
+    "geometry": "sphere radius 0.44 at (0,0,0.5)",
+    "camera": {
+      "origin": [0, 0, -1.5],
+      "target": [0, 0, 0.5],
+      "verticalFovDegrees": 48
+    },
+    "lighting": "fixed scene lights and environment; capture an opaque Principled baseline with identical geometry, camera, and lighting",
+    "baseMaterialModes": ["Opaque", "Blended"],
+    "backgroundsLinear": [
+      [0.0, 0.0, 0.0, 1.0],
+      [1.0, 1.0, 1.0, 1.0]
+    ],
+    "sweeps": {
+      "holdoutMixFactorB": [0.0, 0.25, 0.35, 0.5, 0.75, 1.0]
+    },
+    "reference": {
+      "directHoldout": "For covered pixels, source-over output equals the selected background; outside the sphere the unchanged background remains.",
+      "mixedHoldout": "Given opaque Principled baseline P and Holdout factor f on Mix Shader B, expected linear composite is (1-f)*P + f*background.",
+      "alpha": "On a transparent destination before final background composite, direct Holdout alpha is 0 and the mixed case alpha is 1-f. Verify with RGBA32F readback when the canonical capture route exposes the transparent intermediate; otherwise record alpha as unavailable and use paired background composites."
+    },
+    "regionsOfInterest": [
+      "full-frame sphere silhouette",
+      "sphere interior",
+      "antialiased silhouette edge",
+      "outside-object background"
+    ]
+  },
+  "measurements": {
+    "planned": [
+      "RGB and alpha distributions, percentiles, maximum, and non-finite count in each region",
+      "source-over formula residual against the paired opaque Principled baseline",
+      "edge-band composite residual over black and white backgrounds",
+      "five repeated baseline captures before fixing tolerances",
+      "CPU update time, GPU time, memory, transparent/opaque PSO switches, and shader/PSO rebuild count"
+    ],
+    "tolerance": "not-set; determine from repeated baseline capture noise and RGBA32F precision before reviewing candidate output",
+    "performanceBudget": "record paired baseline and candidate under identical backend, scene, resolution, and warm-cache state; no regression budget is claimed until measured"
+  },
+  "knownLimitations": [
+    "Holdout is a zero-input alpha cutout; colored transparent transmission is outside this feature.",
+    "Masked alpha mode and per-material-range alpha thresholds are not covered; a reachable Holdout forces the transparent PSO even when the caller otherwise selects a masked or opaque path.",
+    "The canonical capture route may not expose the pre-composite transparent intermediate; this must be confirmed before alpha claims.",
+    "The app does not currently expose a Blender-style Film Transparent switch; behavior is evaluated against Artifact's transparent render target and source-over pipeline.",
+    "No shader compile, GPU capture, image analysis, visual review, backend parity, or performance measurement has been run."
+  ],
+  "captureEvidenceRecords": []
+}

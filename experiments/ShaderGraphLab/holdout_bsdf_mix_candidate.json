@@ -1,0 +1,30 @@
+{
+  "version": 3,
+  "kind": "artifact-material-graph",
+  "nodes": [
+    {
+      "id": "principled",
+      "type": "PrincipledBSDF",
+      "params": {
+        "socketDefaults": {
+          "BaseColor": [0.65, 0.18, 0.05, 1.0],
+          "Metallic": [0.0],
+          "Roughness": [0.55],
+          "Alpha": [1.0]
+        }
+      }
+    },
+    {"id": "holdout", "type": "Holdout", "params": {}},
+    {
+      "id": "mix",
+      "type": "MixShader",
+      "params": {"socketDefaults": {"Fac": [0.35]}}
+    },
+    {"id": "output", "type": "MaterialOutput", "params": {}}
+  ],
+  "links": [
+    {"from": "principled", "out": "BSDF", "to": "mix", "in": "A"},
+    {"from": "holdout", "out": "Holdout", "to": "mix", "in": "B"},
+    {"from": "mix", "out": "Shader", "to": "output", "in": "Surface"}
+  ]
+}
