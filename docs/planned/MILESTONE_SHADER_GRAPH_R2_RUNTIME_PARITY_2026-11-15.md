@@ -1,6 +1,6 @@
 # Shader Graph R2 — Runtime / Backend / Performance Parity
 
-**最終更新:** 2026-12-03
+**最終更新:** 2026-12-04
 **ステータス:** 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、Separate/Combine XYZ、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse/Glossy BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行
 
 ## 目的
@@ -189,6 +189,10 @@ This remains source-only. AssetDatabase now serializes registry reads/writes and
 ## Normal Map coordinate spaces (2026-12-03)
 
 The `NormalMap` node now supports Tangent, Object, and World input spaces plus OpenGL/DirectX green-channel convention. Tangent-space Color uses the UV-derived world tangent frame; Object-space Color is transformed by the instance inverse-transpose normal matrix; World-space Color is decoded directly. Tangent strength scales encoded XY, while Object/World strength blends the decoded direction with the geometric normal. A private tangent-encoded local remains for the direct tangent BSDF adapter so a BSDF `Normal UV` can override the node UV. All node outputs are world-space, so downstream `Separate XYZ`, `Combine XYZ`, and `Bump.Normal` consumers keep their coordinate-space meaning. The graph editor exposes the mode controls and preserves Tangent/OpenGL defaults for older graph JSON. This is source-only; no compile, contract suite, save/reload, or D3D12/Vulkan image capture was run.
+
+## Typed spatial meaning schema (2026-12-04, source only)
+
+The typed material program advances to schema 2 and records semantic kind, coordinate space, and normalization policy on value sockets. Geometry outputs identify World Position, World Normal, and World Direction; Texture Coordinate UV/UV1 identify their UV spaces; Normal Map and Bump outputs identify World Normal. Fresnel, Bump, and BSDF Normal inputs require World Normal and declare normalization at the consumer. Generic Vector3 inputs remain usable under an explicit interpret-in-target-space policy; known conflicting meanings are rejected during graph compilation and typed-program decoding. Schema-1 payloads remain decodable as unqualified legacy data. The production raster adapter still derives tangent-space overrides from the legacy NodeGraph and its paired Normal UV input; typed IR is not yet its source of truth. This metadata change does not alter generated HLSL for accepted links, but it changes compile diagnostics for known semantic conflicts. The planned normal-image matrix remains the acceptance route for Geometry, Normal Map, Bump, UV selection, mapped UV, and tilted geometry; no image or performance evidence is claimed.
 
 ## 関連
 
