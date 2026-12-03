@@ -194,6 +194,10 @@ The `NormalMap` node now supports Tangent, Object, and World input spaces plus O
 
 The typed material program advances to schema 2 and records semantic kind, coordinate space, and normalization policy on value sockets. Geometry outputs identify World Position, World Normal, and World Direction; Texture Coordinate UV/UV1 identify their UV spaces; Normal Map and Bump outputs identify World Normal. Fresnel, Bump, and BSDF Normal inputs require World Normal and declare normalization at the consumer. Generic Vector3 inputs remain usable under an explicit interpret-in-target-space policy; known conflicting meanings are rejected during graph compilation and typed-program decoding. Schema-1 payloads remain decodable as unqualified legacy data. The production raster adapter still derives tangent-space overrides from the legacy NodeGraph and its paired Normal UV input; typed IR is not yet its source of truth. This metadata change does not alter generated HLSL for accepted links, but it changes compile diagnostics for known semantic conflicts. The planned normal-image matrix remains the acceptance route for Geometry, Normal Map, Bump, UV selection, mapped UV, and tilted geometry; no image or performance evidence is claimed.
 
+## Versioned value-operation registry (2026-12-04, source only)
+
+Typed material payload schema 3 records a backend-neutral semantic ID and independent schema version for each value operation. The Core decoder verifies both against a static operation registry, then continues validating the node's parameter and socket contract against its Core node definition. Schema-1 and schema-2 payloads remain accepted as operation version 1 where the operation is known. The registry is not a dynamic extension mechanism, and the typed program still has no evaluator or renderer consumer. This source-only change does not alter the production HLSL path; no build, contract test, shader compile, save/reload, or GPU capture was run.
+
 ## 関連
 
 - `docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md`
