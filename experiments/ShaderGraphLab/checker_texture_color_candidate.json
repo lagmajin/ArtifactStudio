@@ -1,0 +1,15 @@
+{
+  "version": 3,
+  "kind": "artifact-material-graph",
+  "nodes": [
+    {"id": "texcoord", "type": "TexCoord", "params": {}},
+    {"id": "checker", "type": "Checker", "params": {}},
+    {"id": "emission", "type": "Emission", "params": {}},
+    {"id": "output", "type": "MaterialOutput", "params": {}}
+  ],
+  "links": [
+    {"from": "texcoord", "out": "UV3", "to": "checker", "in": "Vector"},
+    {"from": "checker", "out": "Color", "to": "emission", "in": "Color"},
+    {"from": "emission", "out": "BSDF", "to": "output", "in": "Surface"}
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "manifestVersion": 1,
+  "evaluation": "shader-graph-checker-texture",
+  "updatedOn": "2026-12-03",
+  "status": "source-implemented-not-evaluated",
+  "sourcePlan": "docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md",
+  "application": {
+    "graphFormat": "artifact-material-graph",
+    "graphFormatVersion": 3,
+    "nodeType": "Checker",
+    "renderScope": "3D Raster MeshRenderer",
+    "backendsPlanned": ["Vulkan"],
+    "backendsDeferredToR2": ["D3D12"]
+  },
+  "sourceImplementation": {
+    "core": "ArtifactCore/src/ShaderNode/ArtifactShaderNode.cpp",
+    "editor": "Artifact/src/Widgets/ArtifactShaderGraphWidget.cpp",
+    "coordinateAdapter": "TexCoord.UV3 maps UV0 to float3(UV0, 0)",
+    "verification": "static source/diff inspection only; no build, shader compile, save/reload, or runtime capture"
+  },
+  "inputFixtures": [
+    {
+      "path": "experiments/ShaderGraphLab/checker_texture_color_candidate.json",
+      "sha256": "0005D65542E907209A5926BB3336E16053B386FCB02A625F575C274069EF6BDE",
+      "purpose": "Checker Color output routed to Emission Color"
+    },
+    {
+      "path": "experiments/ShaderGraphLab/checker_texture_factor_candidate.json",
+      "sha256": "562C646653E3B97939F2320A48D0FF94939CB2DC913995E86C3D978CFA995C2D",
+      "purpose": "Checker Fac output expanded to grayscale through RGB Combine Color and routed to Emission"
+    }
+  ],
+  "reference": {
+    "manual": "https://docs.blender.org/manual/en/5.3/render/shader_nodes/textures/checker.html",
+    "implementation": "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/shader/nodes/node_shader_tex_checker.cc"
+  },
+  "coordinateContract": {
+    "vectorPinType": "Vector3",
+    "unconnectedVector": "float3(In.UV, 0.0f)",
+    "explicitTextureCoordinateOutput": "TexCoord.UV3 = float3(In.UV, 0.0f)",
+    "uvDomain": "[0,1] x [0,1]",
+    "hostDefaultDifference": "Blender defaults Vector to Generated coordinates; Artifact uses its existing UV0 graph convention."
+  },
+  "formula": {
+    "adjustedPoint": "(Vector * Scale + 0.000001) * 0.999999",
+    "cell": "abs(floor(adjustedPoint))",
+    "factor": "1 when (cellX parity == cellY parity) == cellZ parity, otherwise 0",
+    "parityEquivalent": "1 when (cellX parity + cellY parity + cellZ parity) % 2 == 1",
+    "color": "Color1 when Factor is 1, otherwise Color2",
+    "defaultColor1": [0.8, 0.8, 0.8, 1.0],
+    "defaultColor2": [0.2, 0.2, 0.2, 1.0],
+    "defaultScale": 5.0
+  },
+  "imageConditions": {
+    "status": "planned-not-captured",
+    "dimensions": [256, 256],
+    "format": "linear RGBA32F",
+    "geometry": "unit UV plane with UV0 spanning [0,1] x [0,1]",
+    "uvAdapter": "float3(UV0.x, UV0.y, 0)",
+    "scaleSweep": [0.0, 0.5, 1.0, 2.0, 5.0, -2.0],
+    "colorCases": ["Blender defaults", "primary-color pair", "HDR colors above 1.0"],
+    "regionsOfInterest": ["full plane", "cell boundaries", "corners"]
+  },
+  "numericOracle": {
+    "status": "planned-not-generated",
+    "coordinates": [
+      [-0.25, 0.25, 0.0],
+      [0.0, 0.0, 0.0],
+      [0.25, 0.25, 0.0],
+      [0.499999, 0.5, 0.0],
+      [0.5, 0.5, 0.5],
+      [1.0, 1.0, 1.0],
+      [1.25, -1.25, 2.0]
+    ],
+    "tolerance": "Exact Fac at named samples away from cell-boundary ambiguity; establish image tolerances from five repeated baseline captures before candidate review."
+  },
+  "measurements": {
+    "planned": [
+      "Fac and RGBA value distribution, percentiles, non-finite values",
+      "CPU formula versus selected HLSL output samples",
+      "full-frame and boundary-crop visual review",
+      "backend image differences and GPU/CPU compile cost"
+    ],
+    "captureEvidenceRecords": []
+  },
+  "knownLimitations": [
+    "The unconnected Vector fallback uses UV0 rather than Blender Generated coordinates.",
+    "Checker Texture antialiasing and high-frequency pattern stability have not been evaluated.",
+    "Large-coordinate precision remains to be measured.",
+    "No build, shader compile, save/reload, GPU capture, image analysis, Blender comparison, or performance measurement has run."
+  ]
+}
