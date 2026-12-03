@@ -962,3 +962,7 @@ The Normal Map node now exposes a world-space vector result while retaining a pr
 ### Stored material graph Undo/Redo (2026-12-03)
 
 Apply and Clear Selected Layer Graph now push a dedicated command to the application `UndoManager`. The command retains a weak reference to the original 3D layer and before/after graph JSON, so changing selection does not redirect Undo or Redo to another layer. It checks the expected current JSON before mutation, reports stale/deleted-layer failures, and emits the existing `LayerChangedEvent` so the composition renderer and save path observe both forward and inverse edits. Applying an unchanged graph creates no history entry. The editor's bounded draft-graph history remains separate from the application history for layer changes. This command is local and in-memory; collaboration serialization/action recording is not implemented. Source diff checks passed, but no build, test, or UI execution was run; Undo routing and render refresh remain runtime-unverified.
+
+### Searchable node insertion (2026-12-03)
+
+The graph view now handles `Shift+A` with an editable node picker whose completer matches node names and categories. Selecting a node adds it at the visible graph center through the same draft-edit scope used by the existing Add Node menu, so local graph Undo/Redo includes the insertion. The right-click menu remains available. This is source-only; shortcut routing, completer behavior, and dialog accessibility have not been exercised in the UI.
