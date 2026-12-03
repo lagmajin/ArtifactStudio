@@ -21,7 +21,7 @@
     "coreNode": "ArtifactCore::ShaderNode::HoldoutNode",
     "loweringResult": "MaterialGraphResult.requiresTransparentPass",
     "rendererBehavior": "Reachable Holdout requires the existing transparent source-over PSO; the caller's material pass request remains independent.",
-    "typedSurfaceProgram": "MaterialGraphResult.surfaceProgramJson schema v1 preserves Holdout and Mix topology; MaterialGraphResult.valueProgramJson schema v1 projects typed reachable value operations, sockets, defaults, dependency indices, and operation parameters as typed JSON-pointer leaves. The compatibility HLSL adapter derives its leaf list and weights from the typed surface topology but still lowers value operations from NodeGraph."
+    "typedSurfaceProgram": "MaterialGraphResult.surfaceProgramJson schema v1 preserves Holdout and Mix topology; MaterialGraphResult.typedProgramJson schema v1 combines the standalone typed Value and Surface programs, including sockets, defaults, dependency indices, and operation parameters as typed JSON-pointer leaves. typedProgramHashHex fingerprints the compact typed payload with FNV-1a. The compatibility HLSL adapter derives its leaf list and weights from the typed surface topology but still lowers value operations from NodeGraph."
   },
   "captureRoutes": {
     "linearFloatImageEvaluation": {
