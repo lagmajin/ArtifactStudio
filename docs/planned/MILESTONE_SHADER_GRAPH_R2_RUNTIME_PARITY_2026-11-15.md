@@ -71,7 +71,7 @@
 | 17 | `LinkRejectsIncompatiblePinTypes` | **source 修正済み・再実行待ち** | `link()` と `fromJson()` は型の異なる pin 接続を拒否。値変換は対応する graph lowering 上の明示的変換経路に限定 | source修正（2026-12-03） |
 | 18 | `LinkRejectsMultipleWritersForOneInput` | **source 修正済み・再実行待ち** | input は single-writer。UI の再配線は既存どおり disconnect 後に接続し、Core API の重複／二重接続は既存 link を保持して拒否 | source修正（2026-12-03） |
 | 19 | `SanitizedNodeIdentifiersDoNotCollide` | **実際のバグ → 修正済み** | `sanitizeShaderId` で非識別子文字（`-` 等）を `_XX` にエスケープし、`base-color` と `base_color` が衝突しないように修正 | 修正済み |
-| 20 | `GraphTraversalHandlesDeepChainsWithoutStackFailure` | 既知ギャップ | 深さ上限・診断が未定義（2048 chain をそのまま `ok=true` で compile）。`evaluation_manifest.json` の `supportedLimits` も全て `null` | EF 登録 |
+| 20 | `GraphTraversalHandlesDeepChainsWithoutStackFailure` | source traversal fix 実装・再実行待ち | material lowering の再帰DFSを明示スタックへ変更し、node/input-link索引を一度構築する。これでC++ call-stack依存とリンクの繰り返し全走査は避けるが、対応可能なnode数／link数／shader compile費用は未測定。`evaluation_manifest.json` の `supportedLimits` も全て `null` | 2026-12-03 source修正 |
 
 2026-11-16実行時の集計: テスト側の誤り 3 件（#2 / #5 / #12、修正済み）、実際のバグ 4 件（#3 / #4 / #7 / #19、全て修正済み）、既知ギャップ 12 件（EF 登録）。契約テスト結果は37件中PASS 25 / FAIL 12。#3 / #4 はテスト期待の `1.0f` が正しく、実装が不正HLSLを出すためテストを変えずEFとした。
 
@@ -81,7 +81,13 @@
 
 `NodeGraph::link()` は source が当該graphに属する実output pin、targetが当該graphに属する実input pinであること、型が一致すること、target inputに既存linkがないことを確かめてから接続する。異なるgraphのpin、input/outputの向き違い、異なる型、複数writer、同じlinkの二重追加は何も変更せず拒否する。公開linkとJSON接続は同じ `PinType` のみに限定する。既存 `matConvert()` は lowering 内で明示的に呼ばれる変換経路に残り、型の違うpin接続を許可するものではない。Shader Graph UI は再配線前に既存input linkを外すため、UIの置換操作は維持される。
 
-`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。link guard、canonical ordering、曖昧な複数Outputの拒否、float／enum／ColorRamp値域検査はsource実装済みだが再確認待ち。明示的な複数Output選択とdeep graph limitは未解決のまま。
+`fromJson()` は `link()` が拒否した link を数え、いずれかが拒否された場合は staged graph を適用せず既存 graph を保つ。source diff の確認のみで、既存契約テスト・コンパイルは実行していない。link guard、canonical ordering、曖昧な複数Outputの拒否、float／enum／ColorRamp値域検査、active Output選択はsource実装済みだが再確認待ち。loweringの再帰DFSは除去したが、deep graphの対応上限とresource budgetは未解決。
+
+## Iterative graph traversal and input index（2026-12-03、sourceのみ）
+
+`compileMaterialGraph()` はMaterial Outputからの再帰DFSを、node状態表と明示的な `NamedVector` traversal stackによる反復DFSへ置き換えた。compile開始時にCore独自 `ArtifactHashMap` でnode所有権とinput→source pinを索引化し、リンクendpoint・方向・型・foreign pin・複数writerをlowering前に拒否する。resolverも同じinput indexを使うため、nodeごとに全linkを再走査しない。出力到達可能な依存だけをtopological orderへ追加する既存動作は維持し、未到達branchのcycleは引き続きlowering対象外。
+
+これは構造上のstack safetyとlookup経路の変更であり、許容node/link数を決めたものではない。HLSL生成量、Diligent shader compile時間、driver stack、GPU費用、巨大documentのメモリ上限は未測定。`GraphTraversalHandlesDeepChainsWithoutStackFailure`、契約suite、コンパイル、save/reload、D3D12/Vulkan captureは未実行のため、source-only修正として扱う。
 
 ## Canonical JSON ordering（2026-12-03、sourceのみ）
 
@@ -169,7 +175,7 @@ Selected BaseColor Vector4 and Roughness Float adapters now map unclamped Add/Su
 
 1. SeparateColorのsource change後、`planned/separate_color_packed_mr.json`を含む既存契約/C++ compilation pathを許可後に確認し、RGB component loweringとsave/reloadを記録。
 2. 追加した Vulkan capture source を許可後にビルド・実行し、Coreとtyped projectionの5 sample値およびraw capture reportを確認。
-3. 2026-12-03のcanonical serialization、NodeGraph link guard、multiple-output rejection、loader値域検査を、明示許可後に既存契約suiteで再確認する。active output selectionとdeep graph limitの採否・順序を決める。
+3. 2026-12-03のcanonical serialization、NodeGraph link guard、multiple-output rejection、loader値域検査、iterative deep traversalを、明示許可後に既存契約suiteで再確認する。deep graphのnode/link/byte/compile-time上限は測定して `supportedLimits` へ記録する。
 4. production layer smokeを経て、D3D12/Vulkan paired runとsave/reload評価へ進む。
 5. hot-path allocation の steady-state 計測。
 6. graph version 3 の個別画像アセットを、二画像・sRGB/Linear・missing asset・8-resource limitでVulkan/D3D12 captureし、save/reloadと色・alpha応答を評価。
