@@ -1,0 +1,21 @@
+{
+  "version": 3,
+  "kind": "artifact-material-graph",
+  "nodes": [
+    {"id": "texcoord", "type": "TexCoord", "params": {}},
+    {"id": "mapping", "type": "Mapping3D", "params": {"mappingType": 0, "locationDefault": [0.25, -0.5, 0.75], "socketDefaults": {"Location": [0.25, -0.5, 0.75], "Rotation": [0.3, -0.45, 0.6], "Scale": [1.25, 0.5, 2.0]}}},
+    {"id": "separate", "type": "SeparateXYZ", "params": {}},
+    {"id": "combine", "type": "CombineColor", "params": {"mode": "RGB"}},
+    {"id": "emission", "type": "Emission", "params": {}},
+    {"id": "output", "type": "MaterialOutput", "params": {}}
+  ],
+  "links": [
+    {"from": "texcoord", "out": "UV3", "to": "mapping", "in": "Vector"},
+    {"from": "mapping", "out": "Vector", "to": "separate", "in": "Vector"},
+    {"from": "separate", "out": "X", "to": "combine", "in": "R"},
+    {"from": "separate", "out": "Y", "to": "combine", "in": "G"},
+    {"from": "separate", "out": "Z", "to": "combine", "in": "B"},
+    {"from": "combine", "out": "Color", "to": "emission", "in": "Color"},
+    {"from": "emission", "out": "Emission", "to": "output", "in": "Surface"}
+  ]
+}

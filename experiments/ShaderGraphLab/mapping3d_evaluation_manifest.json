@@ -1,0 +1,111 @@
+{
+  "manifestVersion": 1,
+  "evaluation": "shader-graph-mapping-3d",
+  "updatedOn": "2026-12-03",
+  "status": "source-implemented-not-evaluated",
+  "sourcePlan": "docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md",
+  "application": {
+    "graphFormat": "artifact-material-graph",
+    "graphFormatVersion": 3,
+    "nodeType": "Mapping3D",
+    "renderScope": "3D Raster MeshRenderer",
+    "backendsPlanned": ["Vulkan"],
+    "backendsDeferredToR2": ["D3D12"]
+  },
+  "sourceImplementation": {
+    "core": "ArtifactCore/src/ShaderNode/ArtifactShaderNode.cpp",
+    "editor": "Artifact/src/Widgets/ArtifactShaderGraphWidget.cpp",
+    "verification": "static source and diff inspection only; no build, shader compilation, save/reload, or runtime capture"
+  },
+  "reference": {
+    "manual": "https://docs.blender.org/manual/en/5.3/render/shader_nodes/vector/mapping.html",
+    "implementation": "https://projects.blender.org/blender/blender/src/branch/main/source/blender/nodes/shader/nodes/node_shader_mapping.cc"
+  },
+  "coordinateContract": {
+    "vectorPinType": "Vector3",
+    "unconnectedVector": "float3(In.UV, 0.0f)",
+    "explicitTextureCoordinateOutput": "TexCoord.UV3 = float3(In.UV, 0.0f)",
+    "imageFixtureDomain": "unit plane; UV0 spans [0,1] x [0,1] and UV3 is (u,v,0)",
+    "hostDefaultDifference": "Blender uses Generated coordinates by default; Artifact uses its established UV0 graph convention."
+  },
+  "modeSweep": [
+    {"mappingType": 0, "name": "Point", "formula": "Rxyz(Vector * Scale) + Location"},
+    {"mappingType": 1, "name": "Texture", "formula": "safeDivide(RxyzInverse(Vector - Location), Scale)"},
+    {"mappingType": 2, "name": "Vector", "formula": "Rxyz(Vector * Scale)"},
+    {"mappingType": 3, "name": "Normal", "formula": "normalize(Rxyz(safeDivide(Vector, Scale))); zero-length host result is zero"}
+  ],
+  "transformContract": {
+    "eulerOrder": "XYZ; apply X then Y then Z to a column vector",
+    "pointOrder": "component scale, rotation, translation",
+    "textureOrder": "subtract translation, inverse rotation, component safe-divide",
+    "vectorOrder": "component scale, rotation; no translation",
+    "normalOrder": "component safe-divide by scale, rotation, normalize",
+    "safeDivideZeroDenominator": "that output component is zero",
+    "normalZeroLength": "host returns (0,0,0) when squared length is at most 1e-20; compare with Blender/backend behavior and report separately"
+  },
+  "inputFixtures": [
+    {"path": "experiments/ShaderGraphLab/mapping3d_point_candidate.json", "sha256": "D76FA60879D602899F9DA941B3FBC9C08D2BAEAD6CF44046AD216770910B7E5E", "purpose": "Point output visualized as linear RGB through Separate XYZ and Combine Color"},
+    {"path": "experiments/ShaderGraphLab/mapping3d_texture_candidate.json", "sha256": "24715E8473C2ECAF030ADAB2F0E50FAF0B9BA57EAC136C9AED3658B85B379A18", "purpose": "Texture inverse output visualized as linear RGB"},
+    {"path": "experiments/ShaderGraphLab/mapping3d_vector_candidate.json", "sha256": "AF045C8A7A34733C229545DB410D92823646A64A63F398F41593A5C9ED68D16C", "purpose": "Vector output visualized as linear RGB; Location is hidden"},
+    {"path": "experiments/ShaderGraphLab/mapping3d_normal_candidate.json", "sha256": "7CC7438E218A852F5B14B3A247606DA419713D295FDAB523B629288D2605FE39", "purpose": "Normal output visualized as linear RGB; Location is hidden"}
+  ],
+  "fixtures": {
+    "sharedSocketDefaults": {
+      "location": [0.25, -0.5, 0.75],
+      "rotationRadiansXYZ": [0.3, -0.45, 0.6],
+      "scale": [1.25, 0.5, 2.0]
+    },
+    "locationPin": "present for Point and Texture; absent for Vector and Normal; locationDefault parameter preserves the hidden value",
+    "visualization": "Mapping3D.Vector -> Separate XYZ -> Combine Color RGB -> Emission -> Material Output"
+  },
+  "numericOracle": {
+    "status": "planned-not-generated",
+    "sampleCoordinates": [
+      [0.0, 0.0, 0.0],
+      [0.25, 0.5, 0.0],
+      [-0.5, 0.25, 1.5],
+      [1.0, -1.0, 0.5],
+      [0.25, -0.5, 0.75]
+    ],
+    "rotationCasesRadiansXYZ": [
+      [0.0, 0.0, 0.0],
+      [1.5707963267948966, 0.0, 0.0],
+      [0.0, 1.5707963267948966, 0.0],
+      [0.0, 0.0, 1.5707963267948966],
+      [0.3, -0.45, 0.6]
+    ],
+    "scaleCases": [[1.0, 1.0, 1.0], [1.25, 0.5, 2.0], [-1.0, 0.5, 2.0], [0.0, 1.0, 2.0]],
+    "specialCases": ["zero translation", "negative coordinates", "zero and negative scale", "zero-length Normal input", "mode switch with a connected Location socket"],
+    "tolerance": "Compare binary32 formula samples away from singularities; exact image tolerances are derived from five repeated baseline captures before candidate comparison."
+  },
+  "imageConditions": {
+    "status": "planned-not-captured",
+    "dimensions": [256, 256],
+    "format": "linear RGBA32F",
+    "geometry": "unit UV plane with UV0 in [0,1] x [0,1]",
+    "modes": [0, 1, 2, 3],
+    "regionsOfInterest": ["full plane", "origin", "axis-aligned crop", "negative-coordinate oracle crop"],
+    "colorExpectation": "RGB equals transformed Vector; alpha equals 1"
+  },
+  "measurements": {
+    "planned": [
+      "RGB and alpha distributions, percentiles, and non-finite counts",
+      "CPU formula oracle versus selected HLSL samples for all modes",
+      "full-frame and named-crop visual review",
+      "five repeated baseline captures followed by mode candidate capture",
+      "compile cost, steady-state render cost, and Vulkan/D3D12 differences"
+    ],
+    "captureEvidenceRecords": []
+  },
+  "comparison": {
+    "baseline": "five repeated captures of the current graph and render conditions before tolerance selection",
+    "candidate": "each Mapping3D mode with identical fixture geometry, camera, resolution, color space, exposure, and alpha handling",
+    "tolerancePolicy": "set from baseline repeatability before candidate comparison; no generic image threshold",
+    "visualReview": "full image and axis/corner crops; independently inspect RGB, alpha, seams, NaNs, and infinities"
+  },
+  "knownLimitations": [
+    "The unconnected Vector fallback uses UV0 rather than Blender Generated coordinates.",
+    "Zero-length Normal behavior is deliberately deterministic in the host and may differ from a backend normalize intrinsic.",
+    "No build, contract test, shader compilation, save/reload, GPU capture, image analysis, Blender comparison, or performance measurement has run."
+  ]
+}
