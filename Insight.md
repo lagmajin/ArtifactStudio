@@ -1266,3 +1266,38 @@
 - **確認できた事実:** GoogleTest のスキップは終了コード 0 のため、`SKIP_REGULAR_EXPRESSION` が無いと CTest は Passed と表示する。`gtest_discover_tests()` は同じ正規表現を自前で設定し、CTest 名を `<TEST_PREFIX><Suite>.<Case>` にする。`TEST_PREFIX` を渡さないとターゲット名が名前に含まれず衝突しうるため `<target>.` を前置した。`gtest_discover_tests` の `PROPERTIES` は「名前 値」のトークン列なので、`LABELS` / `ENVIRONMENT` のようなリスト値はセミコロンをエスケープしないと別プロパティとして解釈される。
 - **価値または懸念:** helper 既定（実行ファイル単位）はそのまま維持し、`DISCOVER_CASES` を付けたテストだけケース単位の CTest エントリにできる。既存 385 呼び出しの CTest 名（`<target>`）を変えないので、既存の `set_tests_properties(${target})` と `ctest -R "^<target>$"` は無傷。ケース単位に切り替えたテストは `set_tests_properties` が効かなくなるため、ラベル等は helper 引数で渡す規約が必要。
 - **未検証:** なし（2026-11-27 に実測）。測定結果: ①`void main` 相当の一時テスト2本（`DISCOVER_CASES` あり/なし）で、`ctest -N` が `ArtifactCoreDiscoverySmokeTest.DiscoverySmokeTest.{Passes,Skips,AlsoPasses}` を個別に列挙、`ctest -L harness` が両方式とも4件に一致、`GTEST_SKIP()` は両方式で `***Skipped`、JUnit は `skipped="2"` を出力。②`gtest_discover_tests` の `PROPERTIES` は CMake の文字列層を1段余分に通るため、`LABELS`/`ENVIRONMENT` のリスト値は**2段エスケープ**が必要。1段だと生成スクリプトに `LABELS harness smoke` と書かれ、ラベルが1個に潰れる。③同一出力ディレクトリへ offscreen プラグインを並列コピーすると `copy_if_different` が競合してビルドが落ちるため、コピーをやめて `QT_QPA_PLATFORM_PLUGIN_PATH` を設定する方式に変更（`IMPORTED_LOCATION_<CONFIG>` から実在パスを解決）。④CMake preset の `outputJUnitFile` は schema **version 6** 以上が必要で、v3 のままだと `File version must be 6 or higher for CTest JUnit output support` で configure が失敗する。⑤MSVC ビルドは `rc.exe` が PATH に無いと `LNK1158` で落ちる（VS 開発環境外から実行する場合の環境依存）。
+
+## 2026-12-02: $F<n> の「frame 供給元ゼロ」は誤り。Core の式評価は既に実 frame を渡している
+- **関連:** `HIGH_PRIORITY_NEW_DEV_CANDIDATES_2026-12-01.md:36`、`ArtifactCore/src/Property/AbstractProperty.cpp:577-582,598-601`、`ArtifactCore/include/EnvironmentVariable/TokenExpansion.ixx:18-24,131-153`、`Artifact/src/Layer/ArtifactImageLayer.cpp:1492-1497,1739-1749`、`tests/ArtifactCore/TokenExpansionTest.cpp:15-21,72-100`、`docs/planned/MILESTONE_VARIABLE_EXPANSION_2026-08-22.md:59`。
+- **確認できた事実:** 高優先候補 #2 の「frame を供給する呼び出し元が無い／AbstractProperty も既定 ctx」という根拠は現行コードと一致しない。`AbstractProperty.cpp:578` は `time.toDouble() * frameRate`、`:599` は `time.toDouble() * time.scale()` を `ExpansionContext.frame` へ入れている。未配線なのは **画像／音声／3D レイヤーの loadFromPath と、連番の毎フレーム経路** だけ（`ArtifactImageLayer.cpp:1496` は frame=0、`:1744-1748` は既展開の `sequencePaths_` を使い再展開しない）。Core の展開器・テスト・`ImageSequenceSource` は既に揃っている。
+- **価値または懸念:** 候補の「API は完成・土台あり」は正しいが、根拠文をそのまま設計資料へコピーすると「式評価側まで直す」という過剰範囲を招く。差分は app 側の 1 注入点に留められる可能性が高い。
+- **次に確認すべきこと:** `refreshSequenceFrameForCurrentTime()` で `layerFrame` を `expansionContext.frame` として 1 箇所だけ渡す設計で、load 時のテンプレート保持と後方互換が保てるかを確認する。ビルド・テスト未実施。
+- **未検証:** ホットパスでの再展開コスト、保存 JSON のテンプレート維持、GPU parity は未確認。
+
+## 2026-12-02: AGENTS.md の独自コンテナ例示に、既に削除された ArtifactQueue が残っている
+- **関連:** `AGENTS.md:172`、`docs/planned/MILESTONE_CUSTOM_COLLECTIONS_DESIGN_2026-07-04.md:19,36`、`insights/2026/ISO-W40.md:781`。
+- **確認できた事実:** `ArtifactQueue` は 2026-09-30 に `QQueue<T>` ラッパ（std/Qt 非依存方針違反・実使用 0）として削除済みで、設計ドキュメントも「保留（削除済み・必要時に再実装）」と更新済み。一方 AGENTS.md:172 の独自コンテナ優先ルールには「`ArtifactQueue` など既存の自作独自コンテナ」と残っている。リポジトリ全体 grep で `ArtifactQueue` の定義は 0 件（参照は AGENTS.md と過去の設計／洞察文のみ）。
+- **価値または懸念:** 新規コードで存在しないコンテナを探して時間を浪費する。ルール自体（std コンテナ新規採用を避ける）は有効なので、例示だけを現行の `ArtifactArray` / `ArtifactSet` / `ArtifactHashMap` 等に合わせるのが安全。
+- **次に確認すべきこと:** AGENTS.md を編集してよいかユーザーに確認してから、例示行だけ更新する。今回の調査では変更していない。
+- **未検証:** なし（設計ドキュメントと全リポジトリ grep で確認）。
+
+## 2026-12-02: OpenMP はフラグだけ有効で未使用。並列化は TBB ラッパへ一本化すべき
+- **関連:** `CMakeLists.txt:562-563,578,581,1182-1228`（`/openmp`・`-fopenmp`）、`Artifact/CMakeLists.txt:651,720,980,2793,3111-3118`、`ArtifactCore/include/Common/Parallel.ixx`（`For`/`ForSize`/`ForPixels`/`ForTiles`）、`ArtifactCore/src/Core/Parallel.cpp:17-141`（共有 `tbb::task_arena`）、`ArtifactCore/include/Common/Parallel.ixx:191-197,244-253`（`workItems < 4096` でシリアル）。
+- **確認できた事実:** プロジェクト本体のソースに `#pragma omp` は 0 件。`Parallel::For*` は 517 箇所 / 233 ファイルで使われ、データ並列は既に oneTBB に一本化されている。`find_package(OpenMP)` と `OpenMP::OpenMP_CXX` のリンクは存在せず、ランタイムは MSVC の `/openmp` 暗黙リンク頼み。
+- **価値または懸念:** ここに OpenMP を追加すると TBB とでスレッドプールが二重化し、過サブスクリプションで逆に遅くなる。並列化の追加は必ず `Parallel::For*` 経由にする。また `cv::GaussianBlur` / `cv::dft` / `cv::warpAffine` は OpenCV 側も TBB で並列化されるため、外側を `Parallel::For` で包むと二重並列になりうる（`Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cpp:138` は 3ch を TBB で回しつつ各 ch で `cv::dft` を呼ぶ）。
+- **次に確認すべきこと:** 未使用の `/openmp` フラグを残すか削除するか。`ArtifactCore/src/Particle/ParticleSystem.cpp:425-525` の `for` は 1 ループ内に sub-emitter spawn / `pool_.kill` / force / 積分 / collider が混在しており、並列化には「serial な age・spawn・kill」と「並列な force・積分・noise・collider」の 2 パス分割が前提。ただし `PhysicsColliderField::apply` は共有 `Physics2D` を触るため、そのまま並列化すると危険。
+- **未検証:** particle 2 パス分割の実測効果、force field / collider 実装のスレッド安全性（`FluidField::apply` と `PhysicsColliderField::apply` は未読）。ビルド・テストは未実施。
+
+## 2026-12-02: ImageProcessing のキーヤーは「毎フレーム全画面 vector」を共通パターンで持っている
+- **関連:** `ArtifactCore/src/ImageProcessing/ChromaKey.cpp:239-263,396-397`、`LumaKey.cpp:54-114`、`DifferenceKey.cpp:58-115`、`FilmRepair.cpp:76-81`、`WireRemove.cpp:104-111`、`Keying/IBKKeyer.cpp:38-39,92-93,159-163`、`Artifact/src/Effects/DirectionalGlowEffect.cpp:170-181`、`ArtifactCore/include/ImageProcessing/VolumetricShine.ixx:39-84`。
+- **確認できた事実:** キーヤー各実装が `std::vector<float> matte(pixelCount)` と（choke / blur 用の）`result` を apply ごとに確保し、ChromaKey の in-place 経路はさらに 4 float/px の snapshot を確保していた。1920×1080 で matte 8.29MB、snapshot 33.2MB。`VolumetricShine::process` は入力コピーを内部で作っており、呼び出し側も同内容をコピーしていた。
+- **価値または懸念:** バッファは同一スレッド内で逐次再利用できるため、`thread_local` のスクラッチへ移すだけで挙動を変えずに割り当てを除去できる。ただしゼロ初期化に依存するもの（FilmRepair / WireRemove / IBKKeyer の matte、snapshot）は `assign(n, v)` で初期化を保つ必要があり、`resize` に置き換えると未定義値が混入する。同じ形が 6 ファイルに重複しているので、将来 `ArtifactCore` に「キーヤー用スクラッチ」を 1 つ置く余地がある（今回は重複 3 行を優先し、共通型は作っていない）。
+- **次に確認すべきこと:** 同じ「全画面 vector を関数ローカルで確保」パターンが `ImageProcessing/OpenCV` 側（`Noise.cpp:142` の `randomValues`、`ChromaSpread.cpp` の mapX/mapY）にも残っている。ChromaSpread の remap マップはパラメータのみの関数なので、値が変わらない限りキャッシュできる可能性がある。
+- **未検証:** thread_local 化の実測効果、ピーク常駐メモリ（スレッド数 × 数 MB）の増加、`processChromaKey` の再入有無。ビルド・テストは未実施。
+
+## 2026-12-04: VP の「実装済みなのに到達不能」は入力経路の一本化で解けた。2026-11-22 項の記述は既に古かった
+- **関連:** `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` の `CompositionViewport`（`nativeEvent` / `mousePressEvent` / `mouseDoubleClickEvent`）、`ArtifactCompositionRenderControllerMouseMove.cpp:378-399`、`...MouseRelease.cpp:418-453`。
+- **確認できた事実:** 2026-11-22 項が挙げていた `WM_LBUTTONDOWN` の無条件 `return true` は既に修正済みで、未処理時は `QWidget::nativeEvent` へフォールスルーしていた。しかし真因は別に残っており、`WA_NativeWindow + WA_PaintOnScreen` の Windows では Qt の `mousePressEvent` / `mouseDoubleClickEvent` が発火しないため、そこにしか無い Box zoom 開始・IRR ハンドルヒット・Alt+ダブルクリックが到達不能だった。`handleMouseMove` / `handleMouseRelease` は元から box zoom と IRR を消費しており、欠けていたのは開始処理だけだった。`drawViewportGuideOverlay` は FrameExecution から呼ばれて生存していたが、`ArtifactProject::guideSet()` を読む経路は無く、プロジェクトガイドは描画されていなかった。
+- **価値または懸念:** 「マイルストーンが実装済みと書いている」と「出荷プラットフォームで到達できる」は別、という 11/22 の結論は正しいが、対象は `return true` ではなく「Qt 専用に書かれた開始処理」だった。VP のポインタ操作を追加するときは、必ず両経路から呼べるヘルパーに置き、Alt 系の分岐順も両方で一致させる必要がある（既定 Box zoom は `Ctrl+Alt+B` で `Ctrl+Alt+LMB` の作業カーソルと衝突する）。
+- **次に確認すべきこと:** 実機で Box zoom 確定・Esc 取消、IRR の 8 方向ハンドル、Alt+ダブルクリックのカメラフォーカスを確認する。ガイドは右クリックメニューからのみ作成でき、ルーラーからのドラッグ作成と Undo は未実装のまま。
+- **未検証:** 実機動作、D3D12/Vulkan parity、高 DPI 座標一致、ガイドのスナップ対象化（描画のみで TransformGizmo の `CustomGuide` には未接続）。ビルド・テストは未実施。

@@ -1,0 +1,123 @@
+{
+  "version": "1.1",
+  "minVersion": "1.0",
+  "name": "Planet and Moon in 3D",
+  "compositions": [
+    {
+      "id": "97b53a17-ea07-4fca-ab32-948cba10f501",
+      "name": "Planet and Moon in 3D",
+      "width": 1280,
+      "height": 720,
+      "frameRate": 30,
+      "frameRange": {
+        "start": 0,
+        "end": 359
+      },
+      "backgroundColor": {
+        "r": 0.018,
+        "g": 0.027,
+        "b": 0.055,
+        "a": 1
+      },
+      "layers": [
+        {
+          "id": "97b53a17-ea07-4fca-ab32-948cba10f504",
+          "name": "Orbital Focus",
+          "layerType": "Model3D",
+          "isVisible": true,
+          "is3D": true,
+          "inPoint": 0,
+          "outPoint": 360,
+          "fixedGeometry": 3,
+          "geometry.width": 28,
+          "geometry.height": 28,
+          "geometry.depth": 28,
+          "geometry.segments": 24,
+          "geometry.rings": 16,
+          "transform": {
+            "px": 640,
+            "py": 360
+          },
+          "material.base.color": {
+            "r": 0.88,
+            "g": 0.54,
+            "b": 0.21,
+            "a": 1
+          }
+        },
+        {
+          "id": "97b53a17-ea07-4fca-ab32-948cba10f502",
+          "name": "Planet",
+          "layerType": "Model3D",
+          "isVisible": true,
+          "is3D": true,
+          "inPoint": 0,
+          "outPoint": 360,
+          "transform": {
+            "px": 640,
+            "py": 360
+          },
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 240,
+            "eccentricity": 0.6,
+            "inclination": 59,
+            "period": 12,
+            "ascendingNode": 16,
+            "argumentOfPeriapsis": 24,
+            "spin": 18
+          },
+          "fixedGeometry": 3,
+          "geometry.width": 88,
+          "geometry.height": 88,
+          "geometry.depth": 88,
+          "geometry.segments": 48,
+          "geometry.rings": 24,
+          "material.base.color": {
+            "r": 0.09,
+            "g": 0.48,
+            "b": 0.82,
+            "a": 1
+          },
+          "material.roughness": 0.68
+        },
+        {
+          "id": "97b53a17-ea07-4fca-ab32-948cba10f503",
+          "parentId": "97b53a17-ea07-4fca-ab32-948cba10f502",
+          "name": "Moon",
+          "layerType": "Model3D",
+          "isVisible": true,
+          "is3D": true,
+          "inPoint": 0,
+          "outPoint": 360,
+          "transform": {},
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 83,
+            "eccentricity": 0.12,
+            "inclination": -38,
+            "period": 3,
+            "phase": 45,
+            "ascendingNode": -24,
+            "argumentOfPeriapsis": 15
+          },
+          "fixedGeometry": 3,
+          "geometry.width": 32,
+          "geometry.height": 32,
+          "geometry.depth": 32,
+          "geometry.segments": 48,
+          "geometry.rings": 24,
+          "material.base.color": {
+            "r": 0.94,
+            "g": 0.77,
+            "b": 0.46,
+            "a": 1
+          },
+          "material.roughness": 0.68
+        }
+      ],
+      "compositionNote": "Two built-in spheres follow inclined 3D orbits. Switch between Front and a spatial view to inspect depth."
+    }
+  ],
+  "currentCompositionId": "97b53a17-ea07-4fca-ab32-948cba10f501"
+}

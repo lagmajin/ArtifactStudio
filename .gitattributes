@@ -30,6 +30,9 @@ tests/shape_visual/*.md text eol=lf
 *.ps1     text eol=lf
 *.sh      text eol=lf
 *.md      text eol=lf
+*.pfm     binary
+*.pgm     binary
+*.ppm     binary
 experiments/OutlineLab/.gitignore text eol=lf
 experiments/OutlineLab/requirements.txt text eol=lf
 .gitignore text eol=lf

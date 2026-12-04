@@ -1,0 +1,32 @@
+{
+  "sdk_version_expected": 621,
+  "device_creation": "diligent_d3d12",
+  "adapter": {
+    "description": "NVIDIA GeForce RTX 4070 Ti",
+    "vendor_id": 4318,
+    "device_id": 10114
+  },
+  "driver": {
+    "name": "NVIDIA",
+    "version": "610.88",
+    "query_hr": "0x00000000",
+    "raw_version_hex": "0x20000000100440"
+  },
+  "agility_runtime": {
+    "version": "1.621.0.0",
+    "path_relative_to_workspace": "out/build/x64-Debug-Agent/experiments/NeuralIrradianceLab/bin/Debug/D3D12Core.dll"
+  },
+  "shader_model_6_10": {
+    "query_hr": "0x00000000",
+    "highest_shader_model_hex": "0x69",
+    "supported": false
+  },
+  "linear_algebra": {
+    "tier_query_hr": "0x00000000",
+    "tier": 0,
+    "fp32_thread_vector_multiply_query_hr": "0x00000000",
+    "fp32_support_flags": 0,
+    "fp32_supported": false
+  },
+  "decision": "hardware_candidate_unsupported"
+}

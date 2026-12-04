@@ -2140,6 +2140,7 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
     # production layers, then inspect the PNGs written by the queue worker.
     add_executable(ArtifactRenderQueueLayerImageIntegrationTest
         RenderQueueLayerImageIntegrationTest.cpp
+        "${CMAKE_SOURCE_DIR}/experiments/CelestialOrbitViewerLab/AsterViewerImageTest.cpp"
     )
     target_link_libraries(ArtifactRenderQueueLayerImageIntegrationTest
         PRIVATE GTest::gtest GTest::gtest_main Qt6::Core Qt6::Widgets

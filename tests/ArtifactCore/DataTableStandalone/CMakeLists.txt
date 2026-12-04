@@ -21,6 +21,7 @@ artifact_add_standalone_module_interface(DataTableModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Data/DataTable.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
 )
+target_sources(DataTableModuleInterfaces PRIVATE "${ARTIFACT_CORE_ROOT}/src/Data/CsvParser.cpp")
 
 artifact_add_standalone_gtest(ArtifactCoreDataTableStandaloneTest
     SOURCES "${CMAKE_CURRENT_LIST_DIR}/../DataTableStandaloneTest.cpp"

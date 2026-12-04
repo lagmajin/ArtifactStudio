@@ -1,0 +1,65 @@
+{
+  "captured_on": "2026-12-04",
+  "purpose": "Selected R1 visual diagnostics for two rejected NIV prototypes",
+  "review_status": "Automated/agent inspection completed; human review pending. Numeric no-go is already established.",
+  "fixture": {
+    "description": "Generated 36-triangle Cornell-room-style diffuse scene",
+    "seed": 20261214,
+    "working_space": "scene-linear RGB, display-mapped only for PNG review",
+    "image_resolution": "128x128",
+    "image_reference_spp": 2048,
+    "held_out_query_count": 128,
+    "held_out_reference_spp": 32768
+  },
+  "reference_and_control": {
+    "path_tracer": "experiments/NeuralIrradianceLab/reference.py; five-bounce cosine-sampled CPU Monte Carlo indirect irradiance",
+    "sh_control": "uniform 8x8x8 grid, second-order real SH, 492 valid probes, 53136 FP32 coefficient bytes"
+  },
+  "source_manifests": {
+    "fourier": "fourier_manifest.json",
+    "hash": "hash_manifest.json",
+    "frozen_gates": "../rd0/gates.json",
+    "hash_candidate_registration": "hash_candidate_registration.json"
+  },
+  "selected_evidence": [
+    {
+      "file": "path_traced_reference.png",
+      "source": "temp/NeuralIrradianceLab/rd1/indirect_reference.png",
+      "sha256": "6291c4fdd502ac0cc94e79406bc65b371a9919e184b02fabbf09702fd5d8b059"
+    },
+    {
+      "file": "sh_control.png",
+      "source": "temp/NeuralIrradianceLab/rd1/indirect_sh_control.png",
+      "sha256": "8e29056e1cc95c51f5bc317e6eaf290ede626f56ce8546a95857410d53189884"
+    },
+    {
+      "file": "fourier_mlp_candidate.png",
+      "source": "temp/NeuralIrradianceLab/rd1/indirect_neural.png",
+      "sha256": "b750f8122d65954c2d325e7270a0eca1872c2e6bc50505dd2aaf48680685477f"
+    },
+    {
+      "file": "fourier_mlp_error.png",
+      "source": "temp/NeuralIrradianceLab/rd1/candidate_reference_error.png",
+      "sha256": "5b58629dd067eb3c5e639c516326938a5c63b9a88b24269f3bff5a792ac90f65"
+    },
+    {
+      "file": "hash_grid_candidate.png",
+      "source": "temp/NeuralIrradianceLab/rd1_hash/indirect_neural.png",
+      "sha256": "0446f3a9fc6f04b452b35ef44d73571e7e9aa8e540abffe9d23e813096c82fde"
+    },
+    {
+      "file": "hash_grid_error.png",
+      "source": "temp/NeuralIrradianceLab/rd1_hash/candidate_reference_error.png",
+      "sha256": "19b0b8558e730769476354ac8a9b248f1b89bd4b0209afcaf5c21dd069fbf074"
+    },
+    {
+      "file": "fourier_metrics.json",
+      "sha256": "47d01e48f96eb7004e4565f897133f1569b069eb9e0c95ea4dcd96b7c2189ff3"
+    },
+    {
+      "file": "hash_metrics.json",
+      "sha256": "ad1c1efb6cf0f539f4860e9fefdea36106f4a6fa9942111b43785e5766e70edd"
+    }
+  ],
+  "numeric_decision": "Both variants failed the pre-frozen paired-quality, tail-error, and 16.67 ms latency gates. Both passed identical-input determinism and the 1 GiB additional-memory gate."
+}

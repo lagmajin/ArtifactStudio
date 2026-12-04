@@ -47,7 +47,9 @@
 #include <vector>
 
 import Artifact.Composition.InitParams;
+import Application.AppSettings;
 import Artifact.Composition.Abstract;
+import Artifact.Composition.Manager;
 import Artifact.Composition.Result;
 import Artifact.Application.Manager;
 import Artifact.Layer.Abstract;
@@ -276,7 +278,8 @@ bool addAndRender(Artifact::ArtifactRenderQueueService* queue,
                   QString* failure,
                   int frameEnd = 2,
                   const QString& renderBackend = QStringLiteral("gpu"),
-                  int frameStart = 1)
+                  int frameStart = 1,
+                  double outputFps = 30.0)
 {
     const QFileInfo requestedOutput(outputBasePath);
     if (!QDir().mkpath(requestedOutput.absolutePath())) {
@@ -294,7 +297,7 @@ bool addAndRender(Artifact::ArtifactRenderQueueService* queue,
     queue->setJobOutputPathAt(jobIndex, outputBasePath);
     queue->setJobOutputSettingsAt(jobIndex, QStringLiteral("PNG"),
                                   QStringLiteral("png"), expectedWidth,
-                                  expectedHeight, 30.0, 8000);
+                                  expectedHeight, outputFps, 8000);
     queue->setJobFramePaddingAt(jobIndex, 4);
     queue->setJobRenderBackendAt(jobIndex, renderBackend);
     queue->setJobFrameRangeAt(jobIndex, frameStart, frameEnd);
@@ -306,10 +309,18 @@ bool addAndRender(Artifact::ArtifactRenderQueueService* queue,
         *failure = QStringLiteral("Could not select the explicit frame range");
         return false;
     }
-    queue->startRenderQueueAt(jobIndex);
-
     QElapsedTimer timeout;
     timeout.start();
+    // A job can report Completed before the worker releases the queue.
+    while (queue->startRenderQueuesAt({jobIndex}) == 0) {
+        if (timeout.elapsed() >= 5000) {
+            *failure = QStringLiteral("Render Queue did not accept the start request");
+            return false;
+        }
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+        QThread::msleep(10);
+    }
+    timeout.restart();
     QString status;
     while (timeout.elapsed() < 60000) {
         QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
@@ -5898,4 +5909,117 @@ TEST(ExrWriterOutputContractTest,
     EXPECT_EQ(readExistingOutput(), preservedBytes);
     EXPECT_FALSE(exr.writeDeepRGBA32F(path, 0, 1, unsorted));
     EXPECT_EQ(readExistingOutput(), preservedBytes);
+}
+
+TEST(CelestialOrbitViewerLab, AsterSystemSoftwareExportTiming)
+{
+    ASSERT_EQ(QGuiApplication::platformName(), QStringLiteral("offscreen"));
+    const QString projectPath = qEnvironmentVariable("ARTIFACT_ASTER_VIEWER_PROJECT");
+    if (projectPath.isEmpty()) GTEST_SKIP() << "Set ARTIFACT_ASTER_VIEWER_PROJECT";
+    QFile source(projectPath);
+    ASSERT_TRUE(source.open(QIODevice::ReadOnly));
+    const QJsonObject base = QJsonDocument::fromJson(source.readAll()).object();
+    ASSERT_FALSE(base.isEmpty());
+
+    QTemporaryDir temporary;
+    ASSERT_TRUE(temporary.isValid());
+    qputenv("ARTIFACT_UI_TEST_PROJECT_ROOT", temporary.path().toUtf8());
+    auto& projects = Artifact::ArtifactProjectManager::getInstance();
+    auto* queue = Artifact::ArtifactRenderQueueService::instance();
+    ASSERT_NE(queue, nullptr);
+    const auto cleanup = qScopeGuard([&] {
+        queue->removeAllRenderQueues();
+        projects.closeCurrentProject();
+    });
+
+    const QString parityOutput = qEnvironmentVariable("ARTIFACT_ASTER_EXPORT_PARITY_DIR");
+    if (!parityOutput.isEmpty()) ASSERT_TRUE(QDir().mkpath(parityOutput));
+    const bool previousTestMode = QStandardPaths::isTestModeEnabled();
+    QStandardPaths::setTestModeEnabled(true);
+    const auto restoreTestMode = qScopeGuard([previousTestMode] {
+        QStandardPaths::setTestModeEnabled(previousTestMode);
+    });
+    auto* settings = parityOutput.isEmpty() ? nullptr : ArtifactCore::ArtifactAppSettings::instance();
+    const int previousAntiAliasing = settings ? settings->compositionAntiAliasingMode() : 0;
+    const auto restoreAntiAliasing = qScopeGuard([settings, previousAntiAliasing] {
+        if (settings) settings->setCompositionAntiAliasingMode(previousAntiAliasing);
+    });
+    if (settings) settings->setCompositionAntiAliasingMode(
+        qEnvironmentVariableIntValue("ARTIFACT_ASTER_EXPORT_FXAA") == 1 ? 1 : 0);
+    QImage reference;
+    // Complete the CPU runs before the GPU starts deferred queue work.
+    for (const int fps : {60, 30}) {
+        SCOPED_TRACE(fps);
+        projects.closeCurrentProject();
+        QJsonObject root = base;
+        QJsonArray compositions = root.value(QStringLiteral("compositions")).toArray();
+        ASSERT_EQ(compositions.size(), 1);
+        QJsonObject scene = compositions[0].toObject();
+        scene[QStringLiteral("frameRate")] = fps;
+        compositions[0] = scene;
+        root[QStringLiteral("compositions")] = compositions;
+        QFile fixture(temporary.filePath(QStringLiteral("aster-%1.artifact.json").arg(fps)));
+        ASSERT_TRUE(fixture.open(QIODevice::WriteOnly));
+        const auto payload = QJsonDocument(root).toJson();
+        ASSERT_EQ(fixture.write(payload), payload.size());
+        fixture.close();
+
+        ASSERT_TRUE(projects.loadFromFile(fixture.fileName()));
+        const auto composition = projects.currentComposition();
+        ASSERT_NE(composition.get(), nullptr);
+        Artifact::ArtifactLayerInitParams cameraParams(
+            QStringLiteral("Aster Camera"), Artifact::LayerType::Camera);
+        const auto added = projects.addLayerToComposition(composition->id(), cameraParams);
+        ASSERT_TRUE(added.success);
+        auto* camera = dynamic_cast<Artifact::ArtifactCameraLayer*>(added.layer.get());
+        ASSERT_NE(camera, nullptr);
+        camera->setActiveCamera(true);
+        camera->setPosition3D({640.0f, 360.0f, 1500.0f});
+
+        QImage atStart;
+        QImage atThreeSeconds;
+        QString failure;
+        for (const int frame : {0, fps * 3}) {
+            auto& capture = frame == 0 ? atStart : atThreeSeconds;
+            ASSERT_TRUE(addAndRender(
+                queue, composition->id(), QStringLiteral("Aster CPU"),
+                temporary.filePath(QStringLiteral("aster-%1-%2.png").arg(fps).arg(frame)),
+                1280, 720,
+                [&](const QImage& image) {
+                    capture = image;
+                    const auto background = image.pixel(0, 0);
+                    return countPixelsMatching(image, [background](QRgb pixel) {
+                        return std::abs(qRed(pixel) - qRed(background)) > 20 ||
+                               std::abs(qGreen(pixel) - qGreen(background)) > 20 ||
+                               std::abs(qBlue(pixel) - qBlue(background)) > 20;
+                    }) > 100;
+                }, &failure, frame + 1, QStringLiteral("cpu"), frame, fps))
+                << failure.toStdString();
+        }
+        EXPECT_NE(atStart, atThreeSeconds);
+        if (reference.isNull()) reference = atThreeSeconds;
+        else EXPECT_EQ(reference, atThreeSeconds);
+
+        if (fps == 30 && !parityOutput.isEmpty()) {
+            const QDir output(parityOutput);
+            ASSERT_TRUE(atStart.save(output.filePath(QStringLiteral("cpu-000.png"))));
+            ASSERT_TRUE(atThreeSeconds.save(output.filePath(QStringLiteral("cpu-090.png"))));
+            bool validFrame = false;
+            const int frame = qEnvironmentVariableIntValue("ARTIFACT_ASTER_EXPORT_GPU_FRAME", &validFrame);
+            ASSERT_TRUE(validFrame && (frame == 0 || frame == 90));
+            {
+                const QString name = QStringLiteral("gpu-%1.png").arg(frame, 3, 10, QLatin1Char('0'));
+                ASSERT_TRUE(addAndRender(
+                    queue, composition->id(), QStringLiteral("Aster GPU"),
+                    temporary.filePath(name), 1280, 720,
+                    [&](const QImage& image) {
+                        EXPECT_GT(qRed(image.pixel(640, 360)), qBlue(image.pixel(640, 360)))
+                            << "The orange star must retain its red-dominant color";
+                        return image.save(output.filePath(name));
+                    },
+                    &failure, frame + 1, QStringLiteral("gpu"), frame, fps))
+                    << failure.toStdString();
+            }
+        }
+    }
 }

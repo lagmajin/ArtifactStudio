@@ -25,6 +25,7 @@ artifact_add_standalone_module_interface(DataCacheModuleInterfaces
         "${artifact_core_include}/Data/CsvDataSource.ixx"
         "${artifact_core_include}/Data/DataCache.ixx"
 )
+target_sources(DataCacheModuleInterfaces PRIVATE "${artifact_core_root}/src/Data/CsvParser.cpp")
 
 artifact_add_standalone_gtest(ArtifactCoreDataCacheStandaloneTest
     SOURCES ../DataCacheStandaloneTest.cpp

@@ -1,7 +1,7 @@
 # Celestial Orbit Motion（天体軌道モーション）
 
 **最終更新:** 2026-12-02
-ステータス: 基盤実装＋ビルド／契約テスト成功（runtime 受入・翻訳は未実施）
+ステータス: ビルド、軌道計算、キーフレーム補間、Undo/Redo、保存・再読込の回帰テスト成功。Inspector 見出し・ラベルの4言語翻訳を追加。実機描画の受け入れは保留。
 
 ## 1. 目的
 
@@ -83,7 +83,11 @@
   - `getLocalTransform4x4()`（`ArtifactAbstractLayerTransform.cpp`）:
     GPU 描画の主経路。3D 分岐は現在時刻を渡して `getLocalTransform4x4At()` と同じ実装を使う。
 
-2026-12-02 の軌道計算と 3D 変換の修正は静的確認段階。下記のビルドと契約テスト結果は修正前の記録。
+2026-12-02 に修正後の Debug ビルドを行い、`ArtifactCoreTransformHelperContractTest` は16件すべて合格、`ArtifactLayerPersistenceRoundTripTest` も合格した。後者は軌道半径のキーフレーム補間、軌道有効化の Undo/Redo、保存・再読込後のアンカー位置と向きを確認した。
+
+3D サンプルは `examples/celestial-orbit/planet-and-moon-3d.artifact.json`。組み込み球体のメッシュ描画と選択枠に親を含む共通3D変換を使い、サイズの保存値が初期値と異なる場合は固定形状を読み込み時に再構築する。
+
+実機キャプチャは Debug 版の非同期プロジェクト読み込み中に Qt のスレッド所有権アサーションで停止した。ワーカースレッドから GUI スレッド所有の `QAction` にイベントが送られたことを確認した。ビューアとソフトウェア書き出しの比較、および Inspector のロケール別キャプチャは未実施。
 - **Inspector 露出** — `Artifact/src/Widgets/ArtifactPropertyPresentation.cpp` の
   `presentationAllowsGroup()` で `Celestial Orbit` を全プロファイルに対して許可。
   allow-list はレイヤー種別ごとの許可リストなので、ここに追記しないと
@@ -122,8 +126,7 @@
   タイムライン左ペインには `Transform` のみを出す既存ルール（`AGENTS.md`）に従い、
   `Celestial Orbit` は Inspector のみに表示される（Motion と同扱い）。
   Inspector への露出は `presentationAllowsGroup()` の共通許可で実現している。
-- **翻訳** — プロパティ表示ラベルは Motion グループと同じく平文。ja/en の
-  キー追加は未実施。
+- **翻訳** — Inspector の見出しと14項目の表示ラベルを ja / en / zh / zh-TW に追加した。ツールチップと補助説明は既存の英語表記。
 - **runtime 受入** — 実機での軌道動作確認（3D Viewport での見え方、親レイヤーとの
   合成、Software render 経路との一致）は未実施。
 - **Motion Path オーバーレイとの整合** — `getGlobalTransformAt()` は Motion Path
@@ -146,6 +149,6 @@
 - [ ] `orbit.enabled` を有効化し、3D Viewport でレイヤー公転する（runtime 未確認）
 - [x] 離心率 0.6 で楕円になり、近日点で速い（契約テストで確認）
 - [x] 傾斜 45 度で軌道面が傾く（契約テストで確認）
-- [ ] Orbit パラメータにキーフレームを打つと軌道形状が補間される（実装済み・実機未確認）
-- [ ] 保存／再読み込みで Orbit 設定とカーブが復元される（実装済み・実機未確認）
-- [ ] Undo/Redo で Orbit 設定が戻る（`syncRoutedPropertyCache` 実装済み・実機未確認）
+- [x] 軌道半径のキーフレーム補間をレイヤーの変換結果で確認（保存・再読込テスト）
+- [x] 保存／再読込で軌道設定と半径カーブが復元されることを確認（保存・再読込テスト）
+- [x] Undo/Redo で軌道の有効状態が戻ることを確認（保存・再読込テスト）

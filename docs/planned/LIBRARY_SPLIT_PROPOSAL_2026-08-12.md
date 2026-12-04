@@ -1,8 +1,26 @@
 # ライブラリ分割提案（第2段階）
 
-**最終更新:** 2026-08-13
+**最終更新:** 2026-12-01
 **ステータス:** In Progress（P1/P2/P3/P4/P5/P6/P7/P8/P9/P10/P11/P12/P13/P14/P15/P16/P17/P18/P19/P20/P21/P22/P23/P24/P25/P26/P27/P28/P29/P30/P31/P32/P33/P34/P35/P36/P37/P38/P39/P40/P41/P42/P43/P44/P45/P46/P47/P48/P49/P50/P51/P52/P53/P54/P55/P56/P57/P58/P59/P60/P61/P62/P63/P64/P65/P66/P67/P68/P69/P70/P71/P72/P73/P74/P75/P76/P77/P78/P79/P80/P81/P82/P83/P84/P85/P86/P87/P88/P89/P90/P91/P92/P93/P94/P95/P96/P97/P98/P99/P100/P101/P102/P103/P104/P105 CMake分割実装済み・ビルド未検証）
 **対象:** `Artifact/CMakeLists.txt`、`Artifact/src/Effects/`、`Artifact/src/Render/`、`ArtifactCore/CMakeLists.txt`
+
+## 増分ビルドの検証結果
+
+MSVC 19.52 と Ninja の `x64-Debug-Agent` で、`Artifact` ターゲットのリンクと配置まで確認した。
+
+| 計測条件 | コンパイル件数 | 所要時間 |
+|---|---:|---:|
+| 変更なし | 0 | 約3.2秒 |
+| `ArtifactString.cpp` の更新 | 1 | 49.2秒 → 26.8秒 |
+| `FrameRate.cpp` の更新 | 1 | 48.8秒 → 20.4秒 |
+| `Size.ixx` の更新 | 543 | 約6分26秒 |
+
+- 実装ファイルの２件は、内容を維持したまま、個別に更新時刻を変えて計測した。公開 IFC の更新時刻と SHA-256 は維持された。時間の差は `ARTIFACT_ENABLE_APP_DEBUG_INCREMENTAL_LINKING` を無効・有効にした製品ビルドの実行結果で、再リンクと配置を含む。
+- `ARTIFACT_ENABLE_APP_DEBUG_INCREMENTAL_LINKING` の既定値は `OFF`。有効時の生成ルールを確認し、`Artifact.exe` だけが増分リンク対象だった。`Artifact.ilk` は検証環境で約1.26 GB。
+- Ninja のモジュール依存グラフに除去済みの辺を戻した推計では、`Size` の波及は961件から547件、`Color.TransferFunction` は1,077件から970件に減少した。`Size.ixx` の更新を模した製品ビルドでは、画像型と画像ジェネレーターの公開モジュールの再コンパイルは発生しなかった。
+- vcpkg DLL 配置は、DLL 180個がすでにそろっている場合、個別の `copy_if_different` が14.27秒、一括での呼び出しが0.55秒だった。製品の配置スクリプトにも一括化を適用した。同じ配置先での単体再計測では、従来版は5.16〜13.38秒、一括版は0.59〜0.60秒。ロックされた DLL がある場合は個別処理に戻り、該当ファイルを警告して残りを配置する。同じ製品 Debug ビルドツリーで `FrameRate.cpp` の更新時刻だけを変え、旧版と新版を順に１回ずつ比較した。どちらも再コンパイルは１件で、リンクと配置を含む時間は40.69秒から34.29秒に短縮した（`batch-deployment-controlled-before.log`、`batch-deployment-controlled-after.log`）。
+
+ログはローカルの `out/build/x64-Debug-Agent/` にある。`app-incremental-ArtifactString.log`、`app-incremental-FrameRate.log`、`size-public-interface-probe.log`、`foundation-header-product.log` を参照する。
 
 ## 1. 結論
 

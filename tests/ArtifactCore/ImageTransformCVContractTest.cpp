@@ -6,7 +6,7 @@
 #include <cstdint>
 #include <stdexcept>
 
-import Image:ImageTransform;
+import Image.TransformCV;
 
 using ArtifactCore::convertToFloat32RGBA;
 

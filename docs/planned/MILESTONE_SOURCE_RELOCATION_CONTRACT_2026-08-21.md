@@ -1,6 +1,6 @@
 # マイルストーン: Source Relocation Contract（Image / Image Sequence）
 
-**最終更新:** 2026-10-02
+**最終更新:** 2026-12-03
 **ステータス:** In Progress
 **優先度:** High
 **識別子:** M-SRC-RELOC-1
@@ -46,11 +46,14 @@
 |---|---|---|
 | `assets.sourceRegistry.sources[].pathRelative` | source registry | 候補が存在、または元 `path` が空 |
 | `<key>.sourcePath` + `<key>.sourcePathRelative` | layer単一source | 候補が存在、または元が空 |
+| `image.depthMapPath` + `image.depthMapPathRelative` | Image Layer の外部 Depth Map | Asset ID が既存ファイルへ解決できる場合はその path を優先し、そうでなければ project-relative 候補が存在する場合に採用 |
 | `<key>.sequencePaths` + `<key>.sequencePathsRelative` | layer連番 | 要素毎に候補が存在する場合のみ差し替え |
 | footage `filePath` + `filePathRelative` | Project Item footage | 候補が存在、または元が空 |
 | footage `sequencePaths` + `sequencePathsRelative` | Project Item footage連番 | 要素毎に候補が存在する場合のみ差し替え |
 
 既存JSON（`*Relative` を持たない旧形式）はabsolute pathのみで復元され、挙動は変更されない。`Asset.Manager` のregistry復元（schemaVersion 2）は従来どおり厳格validationを維持する。
+
+Image Layer の外部 Depth Map は `image.depthMapSourceAssetId` を AssetManager registry に保存し、relative path と absolute fallback で復旧する。保存済み map が見つからない場合は参照を保持し、誤って source luminance へ置換せず displacement を無効にする。
 
 ## 残課題
 

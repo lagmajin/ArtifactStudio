@@ -31,6 +31,7 @@ artifact_add_standalone_module_interface(AssetSequenceModuleInterfaces
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS ArtifactCoreStandaloneFoundationModules
 )
+target_sources(AssetSequenceModuleInterfaces PRIVATE "${ARTIFACT_CORE_ROOT}/src/Asset/AssetSequence.cpp")
 
 artifact_add_standalone_gtest(ArtifactCoreAssetSequenceStandaloneTest
     SOURCES "${CMAKE_CURRENT_LIST_DIR}/../AssetSequenceStandaloneTest.cpp"

@@ -8,6 +8,7 @@
 
 #include <cmath>
 #include <iostream>
+#include <memory>
 
 import Artifact.Composition.InitParams;
 import Artifact.Composition.Result;
@@ -17,7 +18,9 @@ import Artifact.Layer.Result;
 import Artifact.Project.Manager;
 import Animation.Transform3D;
 import Memory.SharedPtr;
+import Property.Abstract;
 import Time.Rational;
+import Undo.UndoManager;
 import Utils.String.UniString;
 
 namespace {
@@ -70,7 +73,8 @@ int main(int argc, char** argv)
 
     constexpr float expectedOpacity = 0.375f;
     layerResult.layer->setOpacity(expectedOpacity);
-    layerResult.layer->setIs3D(true);
+    if (!layerResult.layer->setLayerPropertyValue(QStringLiteral("layer.is3D"), QVariant(true)))
+        return fail("could not enable 3D on the solid layer") ? 0 : 1;
     layerResult.layer->transform3D().setCurrentPosition(90.0f, 60.0f);
     layerResult.layer->transform3D().setCurrentAnchor(8.0f, 12.0f);
     constexpr double spin = 35.0;
@@ -81,11 +85,54 @@ int main(int argc, char** argv)
         !layerResult.layer->setLayerPropertyValue(QStringLiteral("orbit.spin"), QVariant(spin)))
         return fail("could not configure orbital layer properties") ? 0 : 1;
     const ArtifactCore::RationalTime orbitTime(1, 1);
+    layerResult.layer->getLayerPropertyGroups();
+    Artifact::UndoManager parameterUndo;
+    const auto initialOrbit = layerResult.layer->celestialOrbitSettings();
+    if (!parameterUndo.push(std::make_unique<Artifact::SetLayerPropertyValueCommand>(
+            layerResult.layer, QStringLiteral("orbit.semiMajorAxis"), QVariant(20.0), QVariant(32.0))) ||
+        !parameterUndo.push(std::make_unique<Artifact::SetLayerPropertyValueCommand>(
+            layerResult.layer, QStringLiteral("orbit.inclination"),
+            QVariant(initialOrbit.inclination), QVariant(27.0))))
+        return fail("could not apply orbit parameter commands") ? 0 : 1;
+    const auto editedOrbit = layerResult.layer->celestialOrbitSettings();
+    if (editedOrbit.semiMajorAxis != 32.0 || editedOrbit.inclination != 27.0)
+        return fail("orbit parameter commands did not apply") ? 0 : 1;
+    parameterUndo.undo();
+    if (layerResult.layer->celestialOrbitSettings().inclination != initialOrbit.inclination ||
+        layerResult.layer->celestialOrbitSettings().semiMajorAxis != 32.0)
+        return fail("undo did not restore only the inclination") ? 0 : 1;
+    parameterUndo.undo();
+    if (layerResult.layer->celestialOrbitSettings().semiMajorAxis != 20.0)
+        return fail("undo did not restore the semi-major axis") ? 0 : 1;
+    parameterUndo.redo();
+    parameterUndo.redo();
+    const auto redoneOrbit = layerResult.layer->celestialOrbitSettings();
+    if (redoneOrbit.semiMajorAxis != 32.0 || redoneOrbit.inclination != 27.0)
+        return fail("redo did not restore both orbit parameter edits") ? 0 : 1;
+    parameterUndo.undo();
+    parameterUndo.undo();
+    const auto orbitalRadius = layerResult.layer->getProperty(QStringLiteral("orbit.semiMajorAxis"));
+    if (!orbitalRadius)
+        return fail("orbital radius channel is unavailable") ? 0 : 1;
+    orbitalRadius->addKeyFrame(ArtifactCore::RationalTime(0, 1), QVariant(20.0));
+    orbitalRadius->addKeyFrame(ArtifactCore::RationalTime(2, 1), QVariant(40.0));
     const QVector3D anchor(8.0f, 12.0f, 0.0f);
-    const QVector3D expectedAnchorPosition(90.0f, 80.0f, 0.0f);
+    const QVector3D expectedAnchorPosition(90.0f, 90.0f, 0.0f);
     const auto orbitTransform = layerResult.layer->getLocalTransform4x4At(orbitTime);
     if ((orbitTransform.map(anchor) - expectedAnchorPosition).length() > 1.0e-3f)
         return fail("orbit orientation or spin displaced the anchor") ? 0 : 1;
+    Artifact::UndoManager undo;
+    if (!undo.push(std::make_unique<Artifact::SetLayerPropertyValueCommand>(
+            layerResult.layer, QStringLiteral("orbit.enabled"), QVariant(true), QVariant(false))) ||
+        layerResult.layer->celestialOrbitSettings().enabled)
+        return fail("orbital edit did not disable the orbit") ? 0 : 1;
+    undo.undo();
+    if (!layerResult.layer->celestialOrbitSettings().enabled)
+        return fail("undo did not restore the orbit") ? 0 : 1;
+    undo.redo();
+    if (layerResult.layer->celestialOrbitSettings().enabled)
+        return fail("redo did not disable the orbit") ? 0 : 1;
+    undo.undo();
     const QString projectPath = tempDir.filePath(QStringLiteral("layer-roundtrip.artifact"));
     const auto saveResult = projects.saveToFile(projectPath);
     if (!saveResult.success || !QFileInfo(projectPath).isFile())

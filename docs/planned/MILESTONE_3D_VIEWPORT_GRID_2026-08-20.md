@@ -1,7 +1,7 @@
 # M-GRID-3D-1 DCC風3D Viewport Grid
 
 **最終更新:** 2026-11-30
-ステータス: In Progress（3DギズモのControl移動スナップを既存XZ ground-gridの細分間隔へ接続。Viewport設定UIとruntime受入確認が未完了）
+ステータス: In Progress（共通Grid and Snap設定と3D数値ラベルを実装。作業面選択とruntime受入確認が未完了）
 
 ## 1. 目的
 
@@ -17,15 +17,18 @@ ArtifactStudioの3D Viewportに、Blender／Maya系DCCで一般的な作業用�
 - `PrimitiveRenderer3D::drawGroundGrid()`
 - `ArtifactAppSettings::compositionGridSettings()`
 - 既存View MenuのMajor／Minor／Axis／Numbers設定
+- View > Overlay > Grid and Snap の共通表示／スナップ切替、間隔・分割数・Major／Minor／Axis／Numbers設定
 
-### 現行コード確認（2026-08-20）
+### 現行コード確認（2026-11-30）
 
 - `CompositionRenderController`は`showGrid_`、3D Viewport判定、ギズモ用カメラ行列が有効な場合に`GroundGridSettings`を生成し、`GridSystem::computeGroundGridLines()`からXZ平面の線を描画している。
-- 3DグリッドはPerspectiveの投影スケールからMajor間隔を自動計算し、カメラ距離に応じて範囲とフェードを調整している。
-- 3D軸線は`GridSettings::axisColor`を参照し、汎用グリッド設定と色設定を共有するようにした。
+- 3DグリッドはPerspectiveのX/Z軸投影スケールからMajor間隔を自動計算し、カメラ距離に応じて範囲とフェードを調整している。
+- 3D軸線はXZ作業面に沿うX軸／Z軸を描き、`GridSettings::axisColor`と線幅を共有する。
 - 3DギズモのControl移動スナップは、現在の投影で計算したground-gridの細分間隔を使う。グリッドスナップを無効にすると従来の1ワールド単位へ戻る。間隔はドラッグ開始時に取得する。
 - Composition Viewのピクセル／百分率グリッド設定は3D ground-gridへ持ち込まず、ワールド単位の間隔を維持する。
-- 残りは3D Viewportでの表示導線、平面切替、ラベル／軸色の統一、グリッドスナップの実機受入である。
+- 共通設定メニューと保存経路は既存実装を利用し、既存`showNumbers`を3D ground-gridにも適用する。ラベルはXZ平面上の主間隔に置き、固定上限の文字列キャッシュを主間隔変更時だけ更新する。背景合成後の既存overlay passから描き、1軸あたり最大24個に制限する。
+- 3D専用の作業面選択UIはまだない。グリッドラベルとControl移動スナップを含むruntime受入も未実施である。
+- 残りはP2の作業面切替とPerspective／Orthographicでの実機受入である。
 
 新しいグリッド設定体系や別レンダーパスは作らず、既存の汎用設定を3D Viewportへ接続する。
 

@@ -1,0 +1,55 @@
+{
+  "experiment": "Neural Irradiance Lab / Agility SDK 1.621 capability gate",
+  "date": "2026-12-04",
+  "decision": "hardware_candidate_unsupported",
+  "run_scope": "isolated Diligent D3D12 capability probe and DXC compile smoke only; no NIV dispatch, image generation, timing, or product integration",
+  "environment": {
+    "adapter": "NVIDIA GeForce RTX 4070 Ti",
+    "driver_version": "610.88",
+    "sdk": "Agility SDK 1.621.0",
+    "sdk_version_export": 621,
+    "dxc": "1.10.2611.19",
+    "build_configuration": "Debug",
+    "existing_build_tree": "out/build/x64-Debug-Agent",
+    "d3d12_supported_at_configure": true,
+    "production_agility_sdk_dir_cache": "empty"
+  },
+  "capability": {
+    "device_creation": "Diligent D3D12 succeeded",
+    "shader_model_highest_hex": "0x69",
+    "shader_model_6_10_supported": false,
+    "linear_algebra_tier": 0,
+    "fp32_thread_vector_multiply_flags": 0,
+    "fp32_thread_vector_multiply_supported": false,
+    "stop_rule_triggered": true
+  },
+  "compile_smoke": {
+    "shader": "experiments/NeuralIrradianceLab/niv_linalg_smoke.hlsl",
+    "description": "4x4 FP32 thread-scope LinAlg Matrix API compile check; not dispatched",
+    "output_temp_path": "temp/NeuralIrradianceLab/rd2/niv_linalg_smoke.dxil",
+    "output_sha256": "aa8082e85ce9a6d7a977412b1b372dbab8d0cadfd4f4693c5cf1e681e3dbc8db"
+  },
+  "prior_method_quality_context": {
+    "checkpoint_temp_path": "temp/NeuralIrradianceLab/rd1/niv_fourier_mlp.pt",
+    "checkpoint_sha256": "5c7af1a53b1d89532587e49f5b35ae48ffa20457f8aa0a095c2509f32b07fc20",
+    "checkpoint_exporter": "experiments/NeuralIrradianceLab/run_experiment.py",
+    "checkpoint_exporter_sha256_from_r1_manifest": "343ad0fe1fcc8b034ff624502375d7e6c6541a92f73dea1d1daf1c3a9169bdd1",
+    "frozen_control_arrays_temp_path": "temp/NeuralIrradianceLab/rd0/control_arrays.npz",
+    "frozen_control_arrays_sha256": "a373ba5b25d128ace87b7f919782a81c4c88bb08e4f61907cdab1a551203b50c",
+    "prior_r1_quality_latency_gate": "failed; see captures/rd1/RESULTS.md"
+  },
+  "package_provenance": {
+    "agility_nuget_archive_temp_path": "temp/agilitysdk-1.621.0.nupkg",
+    "agility_nuget_archive_sha256": "560fb6b1904812529fb505a71840674ec1f34bbe48fba47729170370cdaff0141",
+    "loaded_d3d12core_temp_build_copy_sha256": "156098a8827828f378fc62d1a148b44cd062429e7dec14f109540f7b5b2048df",
+    "dxc_nuget_archive_temp_path": "temp/dxc-1.10.2611.19.nupkg",
+    "dxc_nuget_archive_sha256": "df55c8830e00dbda9b43331bc9fded0c48f9429f5ca1a5349d8b5aac4bb22a9d"
+  },
+  "source_sha256": {
+    "experiments/NeuralIrradianceLab/CMakeLists.txt": "d360f581f1c1c5d14fb1a8f61ed5742f3c3ea1b8dda1d3ffaf7a8a920a27842f",
+    "experiments/NeuralIrradianceLab/d3d12_agility_probe.cpp": "e3884cba81de3f1b83b7cf9451716cd1b1e3f3a4d277bce5f3ea3ef8a1905581",
+    "experiments/NeuralIrradianceLab/niv_linalg_smoke.hlsl": "5c3f72b4115c3ccef63082da77389cc32851e4e886ff404fe7e48f981fc238b3",
+    "experiments/NeuralIrradianceLab/EVALUATION_PLAN_AGILITY_621.md": "d803a23177d6f93a8f02dad528390579af434326de2c6e49c3f90c29604c801b"
+  },
+  "curated_capability_file": "capability.json"
+}

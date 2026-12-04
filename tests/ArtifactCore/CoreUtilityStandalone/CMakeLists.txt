@@ -72,6 +72,7 @@ artifact_add_standalone_module_interface(CoreUtilityFeatureModules
     INCLUDE_DIRS "${ARTIFACT_CORE_INCLUDE}"
     LINK_LIBS ArtifactCoreStandaloneFoundationModules
 )
+target_sources(CoreUtilityFeatureModules PRIVATE "${ARTIFACT_CORE_ROOT}/src/Asset/AssetSequence.cpp")
 
 artifact_add_standalone_module_interface(CoreQtUtilityFeatureModules
     BASE_DIRS "${ARTIFACT_CORE_ROOT}"

@@ -1,0 +1,309 @@
+{
+  "version": "1.1",
+  "minVersion": "1.0",
+  "name": "Aster System",
+  "currentCompositionId": "8c0b8ab6-6dce-5d1e-953b-e13682726d0b",
+  "compositions": [
+    {
+      "id": "8c0b8ab6-6dce-5d1e-953b-e13682726d0b",
+      "name": "Aster System | 3D",
+      "width": 1280,
+      "height": 720,
+      "frameRate": 30,
+      "frameRange": {
+        "start": 0,
+        "end": 719
+      },
+      "workAreaRange": {
+        "start": 0,
+        "end": 719
+      },
+      "compositionNote": "Three planets, three moons and one submoon. Nix orbits retrograde. All periods divide 24 seconds.",
+      "backgroundColor": {
+        "r": 0.009,
+        "g": 0.015,
+        "b": 0.036,
+        "a": 1
+      },
+      "layers": [
+        {
+          "id": "3f894448-8172-5828-b910-6d041a0c4101",
+          "name": "Aster",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 58,
+          "geometry.height": 58,
+          "geometry.depth": 58,
+          "geometry.segments": 40,
+          "geometry.rings": 24,
+          "material.base.color": {
+            "r": 1.0,
+            "g": 0.66667,
+            "b": 0.2902,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {
+            "px": 640,
+            "py": 360
+          }
+        },
+        {
+          "id": "e3ee9fb4-17f1-547c-b7f9-a811c1eb5401",
+          "name": "Cinder",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 24,
+          "geometry.height": 24,
+          "geometry.depth": 24,
+          "geometry.segments": 40,
+          "geometry.rings": 24,
+          "material.base.color": {
+            "r": 0.97255,
+            "g": 0.43529,
+            "b": 0.4,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {
+            "px": 640,
+            "py": 360
+          },
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 115,
+            "eccentricity": 0.13,
+            "inclination": 15,
+            "ascendingNode": -14,
+            "argumentOfPeriapsis": 24,
+            "period": 8,
+            "phase": 110,
+            "direction": 1
+          }
+        },
+        {
+          "id": "0fe1f5b4-ac16-55d1-83fe-4f8c2dd61d29",
+          "name": "Pelagos",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 47,
+          "geometry.height": 47,
+          "geometry.depth": 47,
+          "geometry.segments": 40,
+          "geometry.rings": 24,
+          "material.base.color": {
+            "r": 0.40392,
+            "g": 0.70588,
+            "b": 1.0,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {
+            "px": 640,
+            "py": 360
+          },
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 235,
+            "eccentricity": 0.11,
+            "inclination": 35,
+            "ascendingNode": 17,
+            "argumentOfPeriapsis": 18,
+            "period": 12,
+            "phase": 12,
+            "direction": 1
+          }
+        },
+        {
+          "id": "2b6010cb-33ae-507d-8b66-7f8f5514f185",
+          "name": "Tethys",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 17,
+          "geometry.height": 17,
+          "geometry.depth": 17,
+          "geometry.segments": 24,
+          "geometry.rings": 16,
+          "material.base.color": {
+            "r": 0.9451,
+            "g": 0.83529,
+            "b": 0.61961,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {},
+          "parentId": "0fe1f5b4-ac16-55d1-83fe-4f8c2dd61d29",
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 53,
+            "eccentricity": 0.12,
+            "inclination": -36,
+            "ascendingNode": 34,
+            "argumentOfPeriapsis": 14,
+            "period": 4,
+            "phase": 135,
+            "direction": 1
+          }
+        },
+        {
+          "id": "36357515-f77d-5286-932c-48b033a6ce68",
+          "name": "Skiff",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 9,
+          "geometry.height": 9,
+          "geometry.depth": 9,
+          "geometry.segments": 24,
+          "geometry.rings": 16,
+          "material.base.color": {
+            "r": 1.0,
+            "g": 0.97255,
+            "b": 0.83529,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {},
+          "parentId": "2b6010cb-33ae-507d-8b66-7f8f5514f185",
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 17,
+            "eccentricity": 0.08,
+            "inclination": 44,
+            "ascendingNode": -14,
+            "argumentOfPeriapsis": 22,
+            "period": 2,
+            "phase": 250,
+            "direction": 1
+          }
+        },
+        {
+          "id": "15c0105f-9d47-53d2-953f-255cf345d93e",
+          "name": "Nix",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 13,
+          "geometry.height": 13,
+          "geometry.depth": 13,
+          "geometry.segments": 24,
+          "geometry.rings": 16,
+          "material.base.color": {
+            "r": 0.78431,
+            "g": 0.57647,
+            "b": 1.0,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {},
+          "parentId": "0fe1f5b4-ac16-55d1-83fe-4f8c2dd61d29",
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 84,
+            "eccentricity": 0.18,
+            "inclination": 64,
+            "ascendingNode": -47,
+            "argumentOfPeriapsis": 12,
+            "period": 6,
+            "phase": 275,
+            "direction": -1
+          }
+        },
+        {
+          "id": "fc54c8b5-eaf5-567b-b47f-f5b1812a73c4",
+          "name": "Viridian",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 53,
+          "geometry.height": 53,
+          "geometry.depth": 53,
+          "geometry.segments": 40,
+          "geometry.rings": 24,
+          "material.base.color": {
+            "r": 0.42745,
+            "g": 0.87059,
+            "b": 0.68235,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {
+            "px": 640,
+            "py": 360
+          },
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 385,
+            "eccentricity": 0.15,
+            "inclination": -31,
+            "ascendingNode": 25,
+            "argumentOfPeriapsis": 25,
+            "period": 24,
+            "phase": 46,
+            "direction": 1
+          }
+        },
+        {
+          "id": "910af21a-64ba-54ff-9bbd-6d4dd8484fe2",
+          "name": "Mica",
+          "layerType": "Model3D",
+          "fixedGeometry": 3,
+          "is3D": true,
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 720,
+          "geometry.width": 16,
+          "geometry.height": 16,
+          "geometry.depth": 16,
+          "geometry.segments": 24,
+          "geometry.rings": 16,
+          "material.base.color": {
+            "r": 0.62745,
+            "g": 0.87843,
+            "b": 0.91765,
+            "a": 1
+          },
+          "material.roughness": 0.61,
+          "transform": {},
+          "parentId": "fc54c8b5-eaf5-567b-b47f-f5b1812a73c4",
+          "orbit": {
+            "enabled": true,
+            "semiMajorAxis": 70,
+            "eccentricity": 0.16,
+            "inclination": 55,
+            "ascendingNode": 28,
+            "argumentOfPeriapsis": 44,
+            "period": 3,
+            "phase": 174,
+            "direction": 1
+          }
+        }
+      ]
+    }
+  ]
+}

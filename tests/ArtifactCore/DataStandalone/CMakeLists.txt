@@ -39,6 +39,7 @@ artifact_add_standalone_module_interface(DataCsvParserModuleInterfaces
     INCLUDE_DIRS "${ARTIFACT_CORE_INCLUDE}"
     LINK_LIBS ArtifactCoreStandaloneFoundationModules
 )
+target_sources(DataCsvParserModuleInterfaces PRIVATE "${ARTIFACT_CORE_ROOT}/src/Data/CsvParser.cpp")
 
 artifact_add_standalone_module_interface(DataTableModuleInterfaces
     BASE_DIRS "${ARTIFACT_CORE_ROOT}"
@@ -52,6 +53,10 @@ artifact_add_standalone_module_interface(DataTypeInferenceModuleInterfaces
     MODULES "${ARTIFACT_CORE_ROOT}/include/Data/TypeInference.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_INCLUDE}"
     LINK_LIBS DataColumnTypeModuleInterfaces ArtifactCoreStandaloneFoundationModules
+)
+
+target_sources(DataTypeInferenceModuleInterfaces PRIVATE
+    "${ARTIFACT_CORE_ROOT}/src/Data/TypeInference.cpp"
 )
 
 artifact_add_standalone_module_interface(DataTypedColumnModuleInterfaces

@@ -20,6 +20,7 @@ artifact_add_standalone_module_interface(CsvParserModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Data/CsvParser.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
 )
+target_sources(CsvParserModuleInterfaces PRIVATE "${ARTIFACT_CORE_ROOT}/src/Data/CsvParser.cpp")
 
 artifact_add_standalone_gtest(ArtifactCoreCsvParserStandaloneTest
     SOURCES "${CMAKE_CURRENT_LIST_DIR}/../CsvParserStandaloneTest.cpp"

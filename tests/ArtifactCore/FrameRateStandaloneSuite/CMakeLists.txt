@@ -35,7 +35,12 @@ artifact_add_standalone_module_implementation(ArtifactCoreFrameRateImplementatio
     INCLUDE_DIRS "${ARTIFACT_CORE_INCLUDE}"
 )
 
-if(MSVC)
+if(MSVC AND CMAKE_GENERATOR MATCHES "^Ninja")
+    set_source_files_properties(
+        "${ARTIFACT_CORE_ROOT}/src/Frame/FrameRate.cpp"
+        "${ARTIFACT_CORE_ROOT}/src/Core/AspectRatio.cpp"
+        PROPERTIES CXX_SCAN_FOR_MODULES ON)
+elseif(MSVC)
     add_dependencies(ArtifactCoreFrameRateImplementations ArtifactCoreFrameRateFeatureModules)
     get_target_property(_shared_string_ifc_dir ArtifactCoreSharedStringModules ARTIFACT_STANDALONE_IFC_DIR)
     set(_frame_rate_ifc_dir "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/ArtifactCoreFrameRateFeatureModules.dir")

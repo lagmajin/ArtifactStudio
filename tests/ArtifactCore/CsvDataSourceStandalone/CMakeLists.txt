@@ -24,6 +24,7 @@ artifact_add_standalone_module_interface(CsvDataSourceModuleInterfaces
         "${artifact_core_include}/Data/DataSource.ixx"
         "${artifact_core_include}/Data/CsvDataSource.ixx"
 )
+target_sources(CsvDataSourceModuleInterfaces PRIVATE "${artifact_core_root}/src/Data/CsvParser.cpp")
 
 artifact_add_standalone_gtest(ArtifactCoreCsvDataSourceStandaloneTest
     SOURCES ../CsvDataSourceStandaloneTest.cpp

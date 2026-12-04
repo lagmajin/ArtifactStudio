@@ -15,6 +15,15 @@ function(artifact_add_standalone_module_interface target_name)
             BASE_DIRS ${ASMI_BASE_DIRS}
             FILES ${ASMI_MODULES}
     )
+    # The standalone targets compile their own copy of the String module.
+    # Keep its implementation with the interface that owns it.
+    foreach(module_source IN LISTS ASMI_MODULES)
+        if(module_source MATCHES "/include/Core/ArtifactString[.]ixx$")
+            get_filename_component(core_root "${module_source}/../../.." ABSOLUTE)
+            set(string_implementation "${core_root}/src/Core/ArtifactString.cpp")
+            target_sources(${target_name} PRIVATE "${string_implementation}")
+        endif()
+    endforeach()
     if(ASMI_INCLUDE_DIRS)
         target_include_directories(${target_name} PRIVATE ${ASMI_INCLUDE_DIRS})
     endif()
@@ -157,6 +166,7 @@ function(artifact_ensure_shared_string_modules)
     find_package(Qt6 CONFIG REQUIRED COMPONENTS Core)
     set(artifact_core_root "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../../ArtifactCore")
     set(artifact_core_include "${artifact_core_root}/include")
+    set(verdigris_include "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/../../third_party/verdigris/src")
 
     artifact_add_standalone_module_interface(ArtifactCoreSharedStringModules
         BASE_DIRS "${artifact_core_include}"
@@ -164,7 +174,7 @@ function(artifact_ensure_shared_string_modules)
             "${artifact_core_include}/Utils/StringConvertor.ixx"
             "${artifact_core_include}/Utils/UniString.ixx"
             "${artifact_core_include}/Utils/StringLike.ixx"
-        INCLUDE_DIRS "${artifact_core_include}"
+        INCLUDE_DIRS "${artifact_core_include}" "${verdigris_include}"
         LINK_LIBS Qt6::Core
     )
     set_property(TARGET ArtifactCoreSharedStringModules PROPERTY
@@ -174,10 +184,14 @@ function(artifact_ensure_shared_string_modules)
     artifact_add_standalone_module_implementation(ArtifactCoreSharedStringImplementations
         SOURCES "${artifact_core_root}/src/Utils/UniString.cpp"
         LINK_LIBS ArtifactCoreSharedStringModules Qt6::Core
-        INCLUDE_DIRS "${artifact_core_include}"
+        INCLUDE_DIRS "${artifact_core_include}" "${verdigris_include}"
     )
 
-    if(MSVC)
+    if(MSVC AND CMAKE_GENERATOR MATCHES "^Ninja")
+        # Let dyndep track the imported IFCs for this .cpp implementation.
+        set_source_files_properties("${artifact_core_root}/src/Utils/UniString.cpp"
+            PROPERTIES CXX_SCAN_FOR_MODULES ON)
+    elseif(MSVC)
         add_dependencies(ArtifactCoreSharedStringImplementations ArtifactCoreSharedStringModules)
         set(_artifact_core_shared_string_ifc_dir
             "${CMAKE_CURRENT_BINARY_DIR}/CMakeFiles/ArtifactCoreSharedStringModules.dir")

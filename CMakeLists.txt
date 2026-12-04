@@ -167,6 +167,12 @@ option(ARTIFACT_BUILD_CRYPTOMATTE_LAB "Build the standalone Cryptomatte research
 # shipping target, so it stays opt-in.
 option(ARTIFACT_BUILD_BURN_AWAY_LAB "Build the standalone Burn Away effect lab" OFF)
 option(ARTIFACT_BUILD_FOG_HDR_LAB "Build the offscreen Fog HDR capture lab" OFF)
+option(ARTIFACT_BUILD_NIV_AGILITY_LAB
+    "Build the isolated Agility SDK 1.621 neural irradiance capability lab" OFF)
+set(ARTIFACT_NIV_AGILITY_SDK_DIR "" CACHE PATH
+    "Unpacked Agility SDK 1.621 package for the neural irradiance lab")
+set(ARTIFACT_NIV_DXC_DIR "" CACHE PATH
+    "Unpacked DXC 1.10.2611.19 package for the neural irradiance lab")
 
 if(ARTIFACT_USE_LLD)
     if(NOT WIN32 OR NOT MSVC)
@@ -539,8 +545,15 @@ if(ARTIFACT_FRONTEND_MSVC)
     # Developers can opt back in when faster relinks matter more than disk use.
     option(ARTIFACT_ENABLE_DEBUG_INCREMENTAL_LINKING
         "Enable MSVC incremental linking for Debug targets (uses large .ilk files)" OFF)
+    option(ARTIFACT_ENABLE_APP_DEBUG_INCREMENTAL_LINKING
+        "Enable MSVC incremental linking for the Artifact executable only" OFF)
     if(NOT ARTIFACT_ENABLE_DEBUG_INCREMENTAL_LINKING)
-        add_link_options("$<$<CONFIG:Debug>:/INCREMENTAL:NO>")
+        if(ARTIFACT_ENABLE_APP_DEBUG_INCREMENTAL_LINKING)
+            add_link_options(
+                "$<$<AND:$<CONFIG:Debug>,$<NOT:$<STREQUAL:$<TARGET_PROPERTY:NAME>,Artifact>>>:/INCREMENTAL:NO>")
+        else()
+            add_link_options("$<$<CONFIG:Debug>:/INCREMENTAL:NO>")
+        endif()
     endif()
 endif()
 
@@ -910,7 +923,34 @@ block()
             message(STATUS "sccache enabled for DiligentEngine with clang-cl")
         endif()
     endif()
+    get_directory_property(_artifact_diligent_parent_includes INCLUDE_DIRECTORIES)
+    if(ARTIFACT_BUILD_NIV_AGILITY_LAB)
+        # Diligent's configure-time try_compile checks do not inherit the
+        # experiment target's include directories. Keep these temporary
+        # headers local to Diligent's subdirectory so D3D12 is detected and
+        # built against Agility 1.621 without changing Artifact's runtime SDK.
+        set(_artifact_diligent_original_cxx_flags "${CMAKE_CXX_FLAGS}")
+        set(_artifact_diligent_test_cxx_flags
+            "${_artifact_diligent_original_cxx_flags} /I\"${ARTIFACT_NIV_AGILITY_SDK_DIR}/build/native/include\" /I\"${_ATL_INCLUDE_DIR}\" /I\"${_artifact_windows_sdk_include_version_dir}/ucrt\" /I\"${_artifact_windows_sdk_include_version_dir}/shared\" /I\"${_artifact_windows_sdk_include_version_dir}/um\" /I\"${_artifact_windows_sdk_include_version_dir}/winrt\"")
+        set(CMAKE_CXX_FLAGS "${_artifact_diligent_test_cxx_flags}")
+        set(CMAKE_CXX_FLAGS "${_artifact_diligent_test_cxx_flags}" CACHE STRING
+            "Temporary Diligent SDK detection includes" FORCE)
+        include_directories(BEFORE SYSTEM
+            "${ARTIFACT_NIV_AGILITY_SDK_DIR}/build/native/include"
+            "${_ATL_INCLUDE_DIR}"
+            "${_artifact_windows_sdk_include_version_dir}/ucrt"
+            "${_artifact_windows_sdk_include_version_dir}/shared"
+            "${_artifact_windows_sdk_include_version_dir}/um"
+            "${_artifact_windows_sdk_include_version_dir}/winrt")
+    endif()
     add_subdirectory(libs/DiligentEngine EXCLUDE_FROM_ALL)
+    if(ARTIFACT_BUILD_NIV_AGILITY_LAB)
+        set(CMAKE_CXX_FLAGS "${_artifact_diligent_original_cxx_flags}" CACHE STRING
+            "Restored compiler flags after Diligent SDK detection" FORCE)
+        set(CMAKE_CXX_FLAGS "${_artifact_diligent_original_cxx_flags}")
+        set_directory_properties(PROPERTIES INCLUDE_DIRECTORIES
+            "${_artifact_diligent_parent_includes}")
+    endif()
 endblock()
 set(CMAKE_CXX_MODULE_STD ${_artifact_cxx_module_std_for_local_targets} CACHE BOOL "Generate the C++ standard library module" FORCE)
 # Diligent's nested configure may leave the cache with its older import-std
@@ -1260,6 +1300,9 @@ if(ARTIFACT_BUILD_BURN_AWAY_LAB)
 endif()
 if(ARTIFACT_BUILD_FOG_HDR_LAB)
     add_subdirectory(experiments/FogHdrLab)
+endif()
+if(ARTIFACT_BUILD_NIV_AGILITY_LAB)
+    add_subdirectory(experiments/NeuralIrradianceLab)
 endif()
 add_subdirectory(ArtifactRenderer)
 add_subdirectory(artifacts-plugin-runner)

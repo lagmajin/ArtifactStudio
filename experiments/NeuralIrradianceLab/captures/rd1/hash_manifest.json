@@ -1,0 +1,33 @@
+{
+  "fixture": "generated Cornell-room-style diffuse scene",
+  "fixture_triangles": 36,
+  "seed": 20261214,
+  "candidate": "hash",
+  "training_queries": 4096,
+  "training_spp": 512,
+  "held_out_queries": 128,
+  "held_out_reference_spp": 32768,
+  "reference_max_bounces": 5,
+  "training_steps": 12000,
+  "image_resolution": [
+    128,
+    128
+  ],
+  "image_reference_spp": 2048,
+  "source_hashes": {
+    "run_experiment.py": "3d2aa1aa637c8f9f273139efdc460564f0d51c56f6e3b5c19a3a2c631e2e1da6",
+    "reference.py": "3ec23266401def63fbdeb38e541549eed7192769285831de10f23774636d9626",
+    "measure_controls.py": "8e48b48cac190f80f81161e2bf00a9cdc9465b93708687c794cca9fa8e2ba429",
+    "r0_control_arrays.npz": "a373ba5b25d128ace87b7f919782a81c4c88bb08e4f61907cdab1a551203b50c"
+  },
+  "outputs": [
+    "indirect_reference.png",
+    "indirect_neural.png",
+    "indirect_sh_control.png",
+    "candidate_reference_error.png",
+    "sh_reference_error.png",
+    "niv_hash_mlp.pt",
+    "comparison_arrays.npz",
+    "metrics.json"
+  ]
+}

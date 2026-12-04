@@ -1,0 +1,140 @@
+{
+  "status": "R1 candidate comparison; human visual review pending; no product-path claim",
+  "method": "four-layer width-64 MLP, eight-band Fourier position encoding, raw normal input, relative L2 training loss",
+  "training": {
+    "steps": 12000,
+    "batch_size": 1024,
+    "final_relative_loss": 0.004449897911399603,
+    "training_seconds": 15.63531620008871
+  },
+  "training_data": {
+    "query_count": 4096,
+    "samples_per_query": 512,
+    "position_normal_distribution": "seeded mixed surface and free-volume samples",
+    "seed": 20261215
+  },
+  "held_out_query_validation": {
+    "candidate": {
+      "mae": 0.11616100041779258,
+      "rmse": 0.1551583277911822,
+      "p95_absolute_error": 0.3004426203668116,
+      "p99_absolute_error": 0.45874822899699297,
+      "max_absolute_error": 0.5863031446933746,
+      "psnr_db_supporting_only": 15.457759356357645,
+      "target_mean": 0.30290523171424866,
+      "target_p99": 0.7207767367362976,
+      "luminance_mae": 0.11693628354307078,
+      "luminance_rmse": 0.1540034317016828,
+      "luminance_p95_absolute_error": 0.2962114475674181
+    },
+    "matched_memory_sh_control": {
+      "mae": 0.04975703536183573,
+      "rmse": 0.091664559652844,
+      "p95_absolute_error": 0.12430711165070522,
+      "p99_absolute_error": 0.4939235602319242,
+      "max_absolute_error": 0.6469993889331818,
+      "psnr_db_supporting_only": 20.02923203432386,
+      "target_mean": 0.30290523171424866,
+      "target_p99": 0.7207767367362976,
+      "luminance_mae": 0.05197295495882281,
+      "luminance_rmse": 0.09518137004742383,
+      "luminance_p95_absolute_error": 0.1201927580213546
+    },
+    "candidate_p95_gate_limit": 0.1669153131544589,
+    "paired_bootstrap_mse_improvement": {
+      "resamples": 10000,
+      "seed": 20261244,
+      "mean_sh_squared_error_minus_candidate_squared_error": -0.015671715186606143,
+      "confidence_95_lower": -0.024712724327603585,
+      "confidence_95_upper": -0.005994870146539277,
+      "gate_pass": false
+    }
+  },
+  "indirect_image": {
+    "resolution": "128x128",
+    "samples_per_pixel_query": 2048,
+    "visible_surface_queries": 16384,
+    "candidate_vs_path_traced_reference": {
+      "linear_rgb_mae": 0.025248727136030286,
+      "linear_rgb_rmse": 0.032475714937905166,
+      "linear_rgb_p95_absolute_error": 0.06476414497010409,
+      "linear_rgb_p99_absolute_error": 0.09013124698773015,
+      "linear_rgb_max_absolute_error": 0.23606982082128525,
+      "luminance_mae": 0.025233424891611917,
+      "luminance_rmse": 0.031444190495250844,
+      "luminance_p95_absolute_error": 0.06107602146911434
+    },
+    "matched_memory_sh_vs_path_traced_reference": {
+      "linear_rgb_mae": 0.012757199644340744,
+      "linear_rgb_rmse": 0.016495158187667953,
+      "linear_rgb_p95_absolute_error": 0.03311445154249668,
+      "linear_rgb_p99_absolute_error": 0.04649872496724127,
+      "linear_rgb_max_absolute_error": 0.09407535195350647,
+      "luminance_mae": 0.012707433984216844,
+      "luminance_rmse": 0.015926537122825386,
+      "luminance_p95_absolute_error": 0.031089126214440908
+    },
+    "alpha_max_absolute_difference": 0.0,
+    "reference_is_mc_noisy": true
+  },
+  "temporal_and_moving_query_checks": {
+    "identical_query_three_inference_max_difference": 0.0,
+    "determinism_gate_pass": true,
+    "moving_object_world_path_query_count": 32,
+    "moving_object_candidate_vs_path_traced_reference": {
+      "mae": 0.0822210997575894,
+      "rmse": 0.10897878997923988,
+      "p95_absolute_error": 0.20897275023162365,
+      "p99_absolute_error": 0.30750248543918113,
+      "max_absolute_error": 0.3752230107784271,
+      "psnr_db_supporting_only": 15.539993314179501,
+      "target_mean": 0.3389836251735687,
+      "target_p99": 0.6467394232749939,
+      "luminance_mae": 0.07624329519101883,
+      "luminance_rmse": 0.11004553841523243,
+      "luminance_p95_absolute_error": 0.2256548382797837
+    }
+  },
+  "inference_1080p": {
+    "resolution": "1920x1080",
+    "warmup_runs": 10,
+    "repeats": 50,
+    "median_ms": 25.141039848327637,
+    "p95_ms": 26.079846477508543,
+    "min_ms": 24.11315155029297,
+    "peak_additional_allocated_vram_bytes": 159383552,
+    "measurement": "CUDA events; warmed up; chunked PyTorch inference; excludes G-buffer generation and presentation"
+  },
+  "model": {
+    "parameter_count": 12035,
+    "fp32_parameter_bytes": 48140,
+    "checkpoint": "temp\\NeuralIrradianceLab\\rd1\\niv_fourier_mlp.pt",
+    "checkpoint_sha256": "5c7af1a53b1d89532587e49f5b35ae48ffa20457f8aa0a095c2509f32b07fc20"
+  },
+  "gate_results": {
+    "paired_quality_pass": false,
+    "tail_error_pass": false,
+    "determinism_pass": true,
+    "latency_pass": false,
+    "latency_gate_ms": 16.67,
+    "additional_memory_pass": true,
+    "additional_memory_gate_bytes": 1073741824,
+    "visual_review": "pending human review"
+  },
+  "environment": {
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "gpu": "NVIDIA GeForce RTX 4070 Ti",
+    "mitsuba": "3.9.1",
+    "mitsuba_variant": null,
+    "seed": 20261214,
+    "quick_mode": false
+  },
+  "limitations": [
+    "Reference labels use the lab's own cosine-sampled CPU Monte Carlo tracer for a synthetic diffuse room.",
+    "This is a small MLP NIV variant, not the paper's hash-grid capacity sweep.",
+    "The 128x128 image is a bounded quality-review fixture; the 1080p benchmark uses synthetic random position/normal queries and is model-only.",
+    "1080p timing is PyTorch CUDA inference only; it excludes rasterization, G-buffer generation, direct light, and presentation.",
+    "No Artifact C++/Diligent integration, D3D12/Vulkan parity, or product image quality is evaluated."
+  ]
+}

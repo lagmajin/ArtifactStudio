@@ -501,7 +501,7 @@ TEST(ArtifactStringContractTest, MovedFromStringsRemainReusableAcrossStorageMode
     String smallDestination(std::move(smallSource));
     EXPECT_TRUE(smallSource.isEmpty());
     EXPECT_EQ(smallSource.data()[0], '\0');
-    smallSource.append("again");
+    smallSource.append(StringView("again"));
     EXPECT_EQ(smallSource, "again");
     EXPECT_EQ(smallSource.data()[smallSource.length()], '\0');
 
@@ -511,7 +511,7 @@ TEST(ArtifactStringContractTest, MovedFromStringsRemainReusableAcrossStorageMode
     EXPECT_TRUE(largeSource.isEmpty());
     EXPECT_EQ(largeSource.capacity(), String::kSmallCapacity);
     EXPECT_EQ(largeSource.data()[0], '\0');
-    largeSource.append("reused");
+    largeSource.append(StringView("reused"));
     EXPECT_EQ(largeSource, "reused");
     EXPECT_EQ(largeSource.data()[largeSource.length()], '\0');
 }
@@ -586,7 +586,7 @@ TEST(ArtifactStringContractTest, CopiesAreIndependentAcrossInlineAndHeapStorage)
 {
     String smallOriginal("small");
     String smallCopy(smallOriginal);
-    smallCopy.append(" copy");
+    smallCopy.append(StringView(" copy"));
     EXPECT_EQ(smallCopy, "small copy");
     EXPECT_EQ(smallOriginal, "small");
 

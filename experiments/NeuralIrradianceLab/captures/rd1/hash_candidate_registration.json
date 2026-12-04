@@ -1,0 +1,38 @@
+{
+  "registered_on": "2026-12-04",
+  "status": "Registered before hash-candidate training",
+  "reason": "The registered Fourier candidate failed both held-out numeric quality gates; test a compact multilevel hash encoding while preserving the frozen R0 acceptance thresholds.",
+  "candidate": {
+    "encoding": "3D multilevel hash grid with trilinear interpolation",
+    "resolutions": [8, 16, 32, 64, 128],
+    "table_entries_per_level": [256, 512, 1024, 2048, 2048],
+    "features_per_level": 2,
+    "mlp_hidden_layers": 3,
+    "mlp_width": 28,
+    "output": "scene-linear diffuse indirect irradiance RGB",
+    "input": "normalized world position and raw unit normal",
+    "training_queries": 4096,
+    "training_spp_per_query": 512,
+    "training_steps": 12000,
+    "batch_size": 1024,
+    "optimizer": "Adam, learning rate 0.01",
+    "seed": 20261214
+  },
+  "storage": {
+    "predicted_fp32_model_tensor_bytes": 55516,
+    "sh_control_coefficient_bytes": 53136,
+    "relative_difference": 0.0448,
+    "acceptance_gates": "Reuse captures/rd0/gates.json without changes"
+  },
+  "evaluation": {
+    "held_out_queries": 128,
+    "held_out_reference_spp": 32768,
+    "paired_bootstrap_resamples": 10000,
+    "image_resolution": [128, 128],
+    "image_reference_spp": 2048,
+    "inference_resolution": [1920, 1080],
+    "inference_warmups": 10,
+    "inference_runs": 50
+  },
+  "outputs_root": "temp/NeuralIrradianceLab/rd1_hash"
+}

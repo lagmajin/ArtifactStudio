@@ -1,0 +1,66 @@
+{
+  "registered_on": "2026-12-04",
+  "status": "Frozen before the R1 candidate comparison",
+  "pilot_policy": "The preliminary 64x64 run recorded in EVALUATION_PLAN.md is excluded from acceptance, gate selection, and candidate comparisons.",
+  "fixture": {
+    "description": "Generated Cornell-room-style diffuse scene with a ceiling emitter and two boxes",
+    "triangle_count": 36,
+    "seed": 20261214,
+    "reference_max_bounces": 5,
+    "working_space": "scene-linear float32 RGB",
+    "alpha": "opaque; output alpha must remain 1"
+  },
+  "reference": {
+    "path_tracer": "experiments/NeuralIrradianceLab/reference.py cosine-sampled Monte Carlo indirect irradiance",
+    "held_out_query_count": 128,
+    "reference_samples_per_query": 32768,
+    "convergence_repeat_samples_per_query": 32768,
+    "convergence_queries": 32,
+    "measured_repeat_rmse": 0.020352547993578805,
+    "measured_reference_mean": 0.28094223141670227,
+    "measured_relative_repeat_rmse": 0.072446,
+    "measured_repeat_p95_absolute_error": 0.04260820150375366,
+    "gate": "Independent-repeat RMSE must remain <= 10% of reference mean; otherwise increase spp before evaluating candidates."
+  },
+  "quality": {
+    "control": {
+      "method": "Uniform 8x8x8 grid with second-order real spherical harmonics",
+      "valid_probes": 492,
+      "fp32_coefficient_bytes": 53136,
+      "normal_directions_per_probe": 24,
+      "training_samples_per_direction": 512,
+      "held_out_mae": 0.04975703536183573,
+      "held_out_rmse": 0.091664559652844,
+      "held_out_p95_absolute_error": 0.12430711165070522,
+      "held_out_p99_absolute_error": 0.4939235602319242,
+      "held_out_max_absolute_error": 0.6469993889331818,
+      "held_out_target_mean": 0.30290523171424866
+    },
+    "candidate_storage_target_bytes": 53136,
+    "primary_gate": "On the same 128 held-out queries and 32768-spp labels, the 95% bootstrap confidence interval for (SH per-query squared error - candidate per-query squared error) must have a lower bound > 0. Use 10000 query-row bootstrap resamples and a fixed recorded seed.",
+    "tail_gate": "Candidate p95 absolute irradiance error must be <= SH p95 absolute error + 0.04260820150375366, the measured 32768-spp repeat p95 tolerance.",
+    "report": "Also report RGB/luminance MAE, RMSE, p95, p99, maximum, error maps, and the full per-query error distribution. PSNR/SSIM are supporting measures only."
+  },
+  "visual_review": {
+    "required": true,
+    "views": ["full 128x128 indirect-only image", "wall corners", "contact regions", "box self-occlusion", "volume boundary"],
+    "pass": "A human reviewer confirms no visible light leaks, seams, major contact-detail loss, or unexplained dark/bright patches against the SH control and path-traced reference.",
+    "reviewer_and_date": "Must be recorded with the R1 evidence; not yet reviewed."
+  },
+  "temporal_stability": {
+    "static_query_gate": "For identical world-position/normal inputs across three repeated inferences and camera frames, maximum irradiance difference <= 1e-6 in FP32.",
+    "moving_object": "Evaluate a deterministic path through the static room against the same path-traced query references; distinguish expected spatial lighting change from flicker."
+  },
+  "performance_and_memory": {
+    "hardware": "NVIDIA GeForce RTX 4070 Ti 12 GB, driver 610.88",
+    "resolution": "1920x1080",
+    "latency_gate": "PyTorch CUDA inference p95 <= 16.67 ms after 10 warm-up runs and 50 measured runs. This is an isolated model-only real-time ceiling, not an Artifact frame-time claim.",
+    "additional_vram_gate_bytes": 1073741824,
+    "measurement": "Report peak allocated VRAM and model bytes; inference excludes G-buffer generation, direct light, and presentation."
+  },
+  "scope_limits": [
+    "This gate applies only to the isolated synthetic-scene CUDA lab.",
+    "No Diligent, Artifact viewport, Render Queue, D3D12/Vulkan parity, transparent materials, glossy response, or production frame-time claim is covered.",
+    "A lab pass does not authorize product integration."
+  ]
+}
