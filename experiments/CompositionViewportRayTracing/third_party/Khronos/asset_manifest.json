@@ -1,0 +1,107 @@
+{
+  "generated": "2026-12-06",
+  "converter": "convert_glb_to_obj.py",
+  "conversion": "Active-scene transforms are applied and embedded images are extracted. Metal-Rough Spheres is simplified with meshoptimizer, locking borders, to the configured index-count ratio and 0.01 target error.",
+  "assets": {
+    "Avocado": {
+      "source": "Avocado.glb",
+      "sourceSha256": "CCC9C3CE56423720B09399C2351537207CD5A65F859F9E6E2F30922762F3ABD4",
+      "license": "CC0-1.0",
+      "triangles": 682,
+      "simplification": {
+        "sourceTriangles": 682,
+        "outputTriangles": 682,
+        "maximumError": 0.0
+      },
+      "images": [
+        {
+          "file": "Avocado_image_0.png",
+          "bytes": 3158729,
+          "sha256": "385DCE948C3B9E8BC93E1C930D796E72B02CBD474B121A160D577DE95EBBB48F"
+        },
+        {
+          "file": "Avocado_image_1.png",
+          "bytes": 1655059,
+          "sha256": "33EE80F7CCFD36825ACFBD5EF0A51326BEA49E33EFED852DCA44798798BD6901"
+        },
+        {
+          "file": "Avocado_image_2.png",
+          "bytes": 3271114,
+          "sha256": "25783C211761B7E32497FDD3E2490F3BAC05B738E5E2BC62FC5B78A270BB4E50"
+        }
+      ],
+      "files": [
+        {
+          "file": "Avocado.mtl",
+          "bytes": 124,
+          "sha256": "914428D3EBB5619BCDDEB7ABF31375EAD6F4B932617DA2C1BE9F537DA7C88F0A"
+        },
+        {
+          "file": "Avocado.obj",
+          "bytes": 62907,
+          "sha256": "54CEFC5AC74C8D15EBA4DB4303828DE551EAE6AE2112E9F14988C0488FF4388E"
+        },
+        {
+          "file": "Avocado_image_0.png",
+          "bytes": 3158729,
+          "sha256": "385DCE948C3B9E8BC93E1C930D796E72B02CBD474B121A160D577DE95EBBB48F"
+        },
+        {
+          "file": "Avocado_image_1.png",
+          "bytes": 1655059,
+          "sha256": "33EE80F7CCFD36825ACFBD5EF0A51326BEA49E33EFED852DCA44798798BD6901"
+        },
+        {
+          "file": "Avocado_image_2.png",
+          "bytes": 3271114,
+          "sha256": "25783C211761B7E32497FDD3E2490F3BAC05B738E5E2BC62FC5B78A270BB4E50"
+        }
+      ]
+    },
+    "MetalRoughSpheres": {
+      "source": "MetalRoughSpheres.glb",
+      "sourceSha256": "450C05557B0823A10835E32C05CAF77A7B175EBA94516555C1C9BB084F563F01",
+      "license": "CC-BY-4.0",
+      "triangles": 25088,
+      "simplification": {
+        "sourceTriangles": 501776,
+        "outputTriangles": 25088,
+        "maximumError": 0.0019223442068323493
+      },
+      "images": [
+        {
+          "file": "MetalRoughSpheres_image_0.png",
+          "bytes": 8500,
+          "sha256": "7327B8DE2CE91D0CA4FDEFCF28FDC58CB555E885A8E5F3B3CFAB867C3F349EFC"
+        },
+        {
+          "file": "MetalRoughSpheres_image_1.png",
+          "bytes": 8220,
+          "sha256": "7B352787106705789DF0E025A8EA2209074569CD87029369BC66080DFCA78E5A"
+        }
+      ],
+      "files": [
+        {
+          "file": "MetalRoughSpheres.mtl",
+          "bytes": 114,
+          "sha256": "694995256E40F2A6D641E5DEA3BBCEA8980BFF0D050624830AF337385D152D4F"
+        },
+        {
+          "file": "MetalRoughSpheres.obj",
+          "bytes": 2467554,
+          "sha256": "8F9BB4E99C6F4A47F8A190AD33D55670332213F354D2310B27D751D274213030"
+        },
+        {
+          "file": "MetalRoughSpheres_image_0.png",
+          "bytes": 8500,
+          "sha256": "7327B8DE2CE91D0CA4FDEFCF28FDC58CB555E885A8E5F3B3CFAB867C3F349EFC"
+        },
+        {
+          "file": "MetalRoughSpheres_image_1.png",
+          "bytes": 8220,
+          "sha256": "7B352787106705789DF0E025A8EA2209074569CD87029369BC66080DFCA78E5A"
+        }
+      ]
+    }
+  }
+}

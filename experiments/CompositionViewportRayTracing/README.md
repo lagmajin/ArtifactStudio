@@ -12,8 +12,8 @@ Composition VPの最終表示へ渡す。専用受入れtargetは既存のproduc
 
 ## 固定条件
 
-- 入力モデル: 9,216-triangle smooth trefoil knot, icosphere comparison sample, and a procedural torus.
-- PBR materials: copper trefoil with base-color, metallic-roughness, and tangent-normal maps; metallic / roughness / clearcoat / anisotropy factors; ceramic clearcoat sphere; brushed anisotropic gold torus.
+- 入力モデル: 9,216-triangle smooth trefoil knot, icosphere comparison sample, a procedural torus, the Khronos Avocado, and the Khronos Metal-Roughness Spheres sample.
+- PBR materials: copper trefoil with base-color, metallic-roughness, and tangent-normal maps; metallic / roughness / clearcoat / anisotropy factors; ceramic clearcoat sphere; brushed anisotropic gold torus; Avocado with three embedded PBR maps; and the Khronos metal/roughness sample (501,776 source triangles, reduced to 25,088 for this viewport fixture).
 - Lighting: deterministic Radiance HDR studio softboxes as IBL, plus a warm rectangular area key, cool spot rim, and blue point fill. The environment panorama is lighting-only; the viewport background remains independent.
 - Composition / hidden host size: 640 × 480 logical pixels。画像はGPU描画結果のreadbackで取得し、desktop captureは行わない。
 - カメラ: 同じシーンをPerspectiveとFront Orthographicで評価
@@ -23,7 +23,7 @@ Composition VPの最終表示へ渡す。専用受入れtargetは既存のproduc
 ## 受入れ条件
 
 1. Composition controllerのRay Traced modeが1 frameにつきフルviewport dispatchを行う。
-2. TLASのactive instance数が可視・対応モデル数と一致する。
+2. TLASのactive instance数が可視・対応モデル数と一致する（このシーンでは5）。
 3. PerspectiveとOrthographicの双方で有限値を含むシーン画像を出す。
 4. Composition VPのcompleted-frame readbackがRT output textureのreadbackと一致する。
 5. HDRI／Area／Spot／Point lightsを有効にした画像と全照明0の画像で十分な画素差を確認する。
@@ -44,3 +44,22 @@ Composition VPの最終表示へ渡す。専用受入れtargetは既存のproduc
 Trefoil OBJは192×24頂点リング（4,608 vertices / 9,216 triangles）、Radiance HDRIは256×128。
 Base color、metallic-roughness、normal mapは各256×256で、再生成後のSHA-256は
 `fixtures/fixture_manifest.json` に記録する。
+
+## Third-party PBR models
+
+`third_party/Khronos/` contains the original, unmodified GLB files used by the hidden
+production-viewport acceptance fixtures. The test imports generated OBJ/MTL derivatives
+from `third_party/Khronos/importable/`, because the current `MeshImporter` does not parse
+glTF/GLB. The converter extracts embedded maps, applies GLB scene transforms, and reduces
+only Metal-Rough Spheres to 5% of its source indices with meshoptimizer border locking and
+0.01 target error. The source, license, credit, source hashes, and generated-file hashes are recorded in
+[`ATTRIBUTION.md`](third_party/Khronos/ATTRIBUTION.md) and
+[`asset_manifest.json`](third_party/Khronos/asset_manifest.json).
+
+The converter uses only the Python standard library plus the `meshoptimizer` DLL from a
+configured Artifact build. Regenerate the importable files with:
+
+```powershell
+python experiments/CompositionViewportRayTracing/third_party/Khronos/convert_glb_to_obj.py `
+  --meshoptimizer-dll <path-to-meshoptimizer.dll> --target-index-ratio 0.05
+```

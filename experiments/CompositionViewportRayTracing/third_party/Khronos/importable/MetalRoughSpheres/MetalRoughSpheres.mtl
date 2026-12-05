@@ -1,0 +1,7 @@
+newmtl Material0
+Kd 1 1 1
+d 1
+Pm 1
+Pr 1
+map_Kd MetalRoughSpheres_image_0.png
+map_Pr MetalRoughSpheres_image_1.png

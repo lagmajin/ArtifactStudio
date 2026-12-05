@@ -1,0 +1,8 @@
+newmtl 2256_Avocado_d
+Kd 1 1 1
+d 1
+Pm 1
+Pr 1
+map_Kd Avocado_image_0.png
+map_Pr Avocado_image_1.png
+norm Avocado_image_2.png

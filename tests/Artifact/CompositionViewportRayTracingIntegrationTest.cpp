@@ -59,13 +59,25 @@ QString experimentFixturePath(const QString& fixtureName)
         fixtureName);
 }
 
+QString experimentKhronosModelPath(const QString& modelName)
+{
+    QDir sourceRoot(QFileInfo(QString::fromUtf8(
+        ARTIFACT_TEST_MODEL_OBJ_PATH)).absolutePath());
+    if (!sourceRoot.cdUp() || !sourceRoot.cdUp()) {
+        return {};
+    }
+    return sourceRoot.filePath(
+        QStringLiteral("experiments/CompositionViewportRayTracing/third_party/Khronos/") +
+        modelName);
+}
+
 bool waitForDispatch(Artifact::CompositionRenderController& controller,
                      std::uint32_t dispatchCount)
 {
     auto& app = application();
     QElapsedTimer elapsed;
     elapsed.start();
-    while (elapsed.elapsed() < 20000) {
+    while (elapsed.elapsed() < 60000) {
         controller.renderOneFrame();
         app.processEvents(QEventLoop::AllEvents, 20);
         auto* renderer = controller.renderer();
@@ -229,6 +241,54 @@ TEST(CompositionViewportRayTracingIntegrationTest,
         QStringLiteral("material.sheen"), 0.38f));
     ASSERT_TRUE(composition->appendLayerTop(sphere).success);
 
+    auto avocado = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    const QString avocadoPath = experimentKhronosModelPath(
+        QStringLiteral("importable/Avocado/Avocado.obj"));
+    ASSERT_TRUE(QFileInfo::exists(avocadoPath)) << avocadoPath.toStdString();
+    avocado->loadFromFile(avocadoPath);
+    ASSERT_GT(avocado->mesh().vertexCount(), 400u);
+    ASSERT_FALSE(avocado->sourcePath().isEmpty());
+    const QString avocadoBaseColorPath =
+        avocado->material().baseColorTexture().toQString();
+    ASSERT_TRUE(QFileInfo(avocadoBaseColorPath).isFile())
+        << "Resolved Avocado base-color texture path: "
+        << avocadoBaseColorPath.toStdString();
+    ASSERT_TRUE(QFileInfo::exists(
+        avocado->material().metallicRoughnessTexture().toQString()));
+    ASSERT_TRUE(QFileInfo::exists(
+        avocado->material().normalTexture().toQString()));
+    avocado->setLayerName(QStringLiteral("Khronos Avocado / Textured PBR"));
+    avocado->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
+                                   800.0f, 800.0f, 800.0f);
+    avocado->transform3D().setCurrentPosition(190.0f, 110.0f);
+    avocado->transform3D().setCurrentPositionZ(-35.0f);
+    ASSERT_TRUE(composition->appendLayerTop(avocado).success);
+
+    auto metalRoughSpheres =
+        ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    const QString metalRoughSpheresPath = experimentKhronosModelPath(
+        QStringLiteral("importable/MetalRoughSpheres/MetalRoughSpheres.obj"));
+    ASSERT_TRUE(QFileInfo::exists(metalRoughSpheresPath))
+        << metalRoughSpheresPath.toStdString();
+    metalRoughSpheres->loadFromFile(metalRoughSpheresPath);
+    ASSERT_GT(metalRoughSpheres->mesh().vertexCount(), 70000u);
+    const auto metalRoughRenderData =
+        metalRoughSpheres->mesh().generateRenderData();
+    ASSERT_GT(metalRoughRenderData.positions.size(), 70000);
+    ASSERT_GT(metalRoughRenderData.indices.size(), 70000);
+    ASSERT_FALSE(metalRoughSpheres->sourcePath().isEmpty());
+    ASSERT_TRUE(QFileInfo::exists(
+        metalRoughSpheres->material().baseColorTexture().toQString()));
+    ASSERT_TRUE(QFileInfo::exists(
+        metalRoughSpheres->material().metallicRoughnessTexture().toQString()));
+    metalRoughSpheres->setLayerName(
+        QStringLiteral("Khronos Metal-Roughness Sphere Set"));
+    metalRoughSpheres->transform3D().setScale(
+        ArtifactCore::RationalTime(0, 24), 5.5f, 5.5f, 5.5f);
+    metalRoughSpheres->transform3D().setCurrentPosition(220.0f, 350.0f);
+    metalRoughSpheres->transform3D().setCurrentPositionZ(0.0f);
+    ASSERT_TRUE(composition->appendLayerTop(metalRoughSpheres).success);
+
     auto torus = ArtifactCore::makeShared<Artifact::Artifact3DLayer>(
         Artifact::FixedGeometry3D::Torus);
     torus->setLayerName(QStringLiteral("Brushed Gold Torus"));
@@ -305,6 +365,22 @@ TEST(CompositionViewportRayTracingIntegrationTest,
         ArtifactCore::ViewOrientationHotspot::Front);
     controller.setViewportShadingMode(
         Artifact::CompositionViewportShadingMode::RayTraced);
+    const auto rayTracingCacheKey = [](const Artifact::Artifact3DLayer& layer) {
+        QString key = QStringLiteral("%1|layer=%2")
+            .arg(layer.sourcePath().isEmpty() ? layer.id().toString()
+                                             : layer.sourcePath(),
+                 layer.id().toString());
+        if (layer.fixedGeometry() != Artifact::FixedGeometry3D::Auto) {
+            key += QStringLiteral("|fixed=%1|w=%2|h=%3|d=%4|seg=%5|ring=%6")
+                .arg(static_cast<int>(layer.fixedGeometry()))
+                .arg(200.0f, 0, 'g', 9)
+                .arg(200.0f, 0, 'g', 9)
+                .arg(200.0f, 0, 'g', 9)
+                .arg(20)
+                .arg(12);
+        }
+        return ArtifactCore::UniString(key);
+    };
     const auto initialDispatchCount = manager->capabilities().traceDispatchCount;
     controller.start();
     ASSERT_TRUE(waitForDispatch(controller, initialDispatchCount + 1))
@@ -315,6 +391,41 @@ TEST(CompositionViewportRayTracingIntegrationTest,
         << ", dispatchCount=" << manager->capabilities().traceDispatchCount
         << ", activeInstances="
         << manager->capabilities().activeInstanceCount
+        << ", registeredBLAS="
+        << manager->capabilities().registeredBLASCount
+        << ", maxPrimitivesPerBLAS="
+        << manager->capabilities().maxPrimitivesPerBLAS
+        << ", transparentModels={trefoil:"
+        << model->hasTransparentMaterial() << ", sphere:"
+        << sphere->hasTransparentMaterial() << ", avocado:"
+        << avocado->hasTransparentMaterial() << ", metalRoughSpheres:"
+        << metalRoughSpheres->hasTransparentMaterial() << ", torus:"
+        << torus->hasTransparentMaterial() << '}'
+        << ", multiMeshCounts={trefoil:"
+        << model->meshMaterials().size() << '/'
+        << model->meshLocalTransforms().size() << ", sphere:"
+        << sphere->meshMaterials().size() << '/'
+        << sphere->meshLocalTransforms().size() << ", avocado:"
+        << avocado->meshMaterials().size() << '/'
+        << avocado->meshLocalTransforms().size() << ", metalRoughSpheres:"
+        << metalRoughSpheres->meshMaterials().size() << '/'
+        << metalRoughSpheres->meshLocalTransforms().size() << ", torus:"
+        << torus->meshMaterials().size() << '/'
+        << torus->meshLocalTransforms().size() << '}'
+        << ", materialAlphaModes={trefoil:"
+        << static_cast<int>(model->material().alphaMode()) << ", sphere:"
+        << static_cast<int>(sphere->material().alphaMode()) << ", avocado:"
+        << static_cast<int>(avocado->material().alphaMode())
+        << ", metalRoughSpheres:"
+        << static_cast<int>(metalRoughSpheres->material().alphaMode())
+        << ", torus:" << static_cast<int>(torus->material().alphaMode()) << '}'
+        << ", modelBLAS={trefoil:"
+        << manager->hasBLAS(rayTracingCacheKey(*model)) << ", sphere:"
+        << manager->hasBLAS(rayTracingCacheKey(*sphere)) << ", avocado:"
+        << manager->hasBLAS(rayTracingCacheKey(*avocado))
+        << ", metalRoughSpheres:"
+        << manager->hasBLAS(rayTracingCacheKey(*metalRoughSpheres))
+        << ", torus:" << manager->hasBLAS(rayTracingCacheKey(*torus)) << '}'
         << ", tlasBuilt=" << manager->capabilities().tlasBuilt
         << ", lastBuildSucceeded="
         << manager->capabilities().lastBuildSucceeded
@@ -327,7 +438,9 @@ TEST(CompositionViewportRayTracingIntegrationTest,
         << manager->capabilities().lastTraceHeight;
 
     auto capabilities = manager->capabilities();
-    EXPECT_EQ(capabilities.activeInstanceCount, 3u);
+    EXPECT_EQ(capabilities.activeInstanceCount, 5u);
+    EXPECT_TRUE(manager->hasBLAS(rayTracingCacheKey(*avocado)));
+    EXPECT_TRUE(manager->hasBLAS(rayTracingCacheKey(*metalRoughSpheres)));
     ASSERT_NE(controller.renderer()->environmentMapView(), nullptr)
         << "The studio HDRI did not produce a renderer environment cubemap";
     ASSERT_EQ(controller.renderer()->getSceneLights().size(), 3u);
