@@ -1,6 +1,6 @@
 # Widget Map
 
-**最終更新:** 2026-10-09
+**最終更新:** 2026-12-05
 
 このファイルは、Artifact の主要ウィジェットの表示名、コード上の名前、役割を AI と人間の両方がすぐ確認できるようにするための一覧です。
 
@@ -182,6 +182,8 @@
   Render Queue を独立ウィンドウとして扱うトップレベル画面。現状は `RenderQueueManagerWidget` を内包するシェル。
 - `ArtifactRenderOutputSettingDialog`
   コーデック、解像度、fps、ビットレートなどの詳細出力設定ダイアログ。
+- `ArtifactDeliveryReadinessWidget`
+  レンダーキューの出力設定とコンポジション別プロジェクト診断をまとめ、納品前の blocked / review / ready 状態を確認するドック。明示更新または表示時に既存のキュー・診断 API を読み、レンダー実行や診断編集は行わない。
 
 ## Debug / Diagnostics
 
