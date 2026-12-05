@@ -1301,3 +1301,11 @@
 - **価値または懸念:** 「マイルストーンが実装済みと書いている」と「出荷プラットフォームで到達できる」は別、という 11/22 の結論は正しいが、対象は `return true` ではなく「Qt 専用に書かれた開始処理」だった。VP のポインタ操作を追加するときは、必ず両経路から呼べるヘルパーに置き、Alt 系の分岐順も両方で一致させる必要がある（既定 Box zoom は `Ctrl+Alt+B` で `Ctrl+Alt+LMB` の作業カーソルと衝突する）。
 - **次に確認すべきこと:** 実機で Box zoom 確定・Esc 取消、IRR の 8 方向ハンドル、Alt+ダブルクリックのカメラフォーカスを確認する。ガイドは右クリックメニューからのみ作成でき、ルーラーからのドラッグ作成と Undo は未実装のまま。
 - **未検証:** 実機動作、D3D12/Vulkan parity、高 DPI 座標一致、ガイドのスナップ対象化（描画のみで TransformGizmo の `CustomGuide` には未接続）。ビルド・テストは未実施。
+
+## 2026-12-05: VP のパス overlay 可視性は二重系統（LineDebugKind と個別 bool）で、MotionPath だけ後者に残っている
+
+- **関連:** `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx:225-238`（`LineDebugKind`）、`ArtifactCompositionRenderControllerImpl.cpp:1962`（`lineDebugVisibility_` 既定値、MotionPath=false）、`ArtifactCompositionRenderControllerOverlays.cpp:4379` 付近と `FrameExecution.cpp:6827`（`showMotionPathOverlay_` ゲート）、`Editor.cpp:12694`（設定永続化）。
+- **確認できた事実:** MaskPath/MaskHandle/Bounds/SelectionRect/DebugProbe は `LineDebugKind` でゲートされ `LayeredConfigStore` に永続化されるが、MotionPath の描画は別の `showMotionPathOverlay_` bool（既定 true、プロジェクト設定 `compositionShowMotionPathOverlay` で永続化）でゲートされており、`LineDebugKind::MotionPath`（既定 false）は描画経路から参照されていない。つまり「VP でモーションパスが見えない」場合、原因が bool 側か kind 側かで切り分けが割れる。P1-7 実装（2026-12-05）では Shape 輪郭モードを新規 enum `CompositionShapeContourVisibilityMode` とし、Motion Path は既存 bool のまま据え置いたため、二重系統は残存する。
+- **価値または懸念:** 次にパス overlay 系を触る場合は、`showMotionPathOverlay_` を `LineDebugKind::MotionPath` へ一本化する移行（既定値の読み替えと設定キー移行を伴う）を先に設計すべき。安易に kind 側だけ既定 true へ変えると、bool 側を OFF にしているユーザー設定を壊す。
+- **次に確認すべきこと:** `compositionShowMotionPathOverlay` 設定の保存範囲（プロジェクト単位かアプリ単位か）と、kind 既定 false のまま実害が出た報告の有無。あわせて DCC パリティ文書（`MILESTONE_VIEWPORT_DCC_PARITY_2026-09-22.md:364`）の「永続ガイド未実装」表記は実態（`addProjectGuideAtViewportPos`＋Undo 実装済み）と食い違うため、文書側の追随も要る。
+- **未検証:** ビルド・実機未実施（AGENTS.md のビルド禁止に従い、許可後に確認）。
