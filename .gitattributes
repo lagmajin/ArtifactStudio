@@ -26,6 +26,7 @@ tests/shape_visual/*.md text eol=lf
 *.html    text eol=lf
 *.txt     text eol=lf
 *.sha256  text eol=lf
+experiments/CompositionViewportRayTracing/fixtures/*.obj text eol=lf
 *.py      text eol=lf
 *.ps1     text eol=lf
 *.sh      text eol=lf

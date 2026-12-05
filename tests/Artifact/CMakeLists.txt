@@ -69,6 +69,71 @@ if(ARTIFACT_ENABLE_SCRIPT_LAYER_INTEGRATION_TEST)
     )
 endif()
 
+# Dedicated non-interactive acceptance target for the Composition viewport RT
+# path. It links the production app runtime and never launches the editor or
+# captures the desktop. Windows uses a hidden native Qt host for the swapchain;
+# other platforms use Qt's offscreen platform.
+if(ARTIFACT_ENABLE_RAY_TRACING_TEST AND VULKAN_SUPPORTED)
+    if(WIN32)
+        set(_artifact_vp_rt_qpa_platform "windows")
+    else()
+        set(_artifact_vp_rt_qpa_platform "offscreen")
+    endif()
+    artifact_add_test(ArtifactCompositionViewportRayTracingIntegrationTest
+        SOURCES
+            CompositionViewportRayTracingIntegrationTest.cpp
+        LIBS
+            ArtifactAppRuntime
+        LABELS
+            "composition;viewport;ray-tracing;pbr;lighting;gpu;headless;integration;acceptance"
+        TIMEOUT 180
+        ENVIRONMENT
+            "QT_QPA_PLATFORM=${_artifact_vp_rt_qpa_platform};ARTIFACT_RENDER_BACKEND=vulkan;ARTIFACT_ENABLE_RAY_TRACING=1"
+        RUN_SERIAL
+    )
+    target_compile_definitions(ArtifactCompositionViewportRayTracingIntegrationTest
+        PRIVATE
+            ARTIFACT_TEST_MODEL_OBJ_PATH="${CMAKE_SOURCE_DIR}/tests/models/light_composition_icosphere.obj"
+    )
+    set_target_properties(ArtifactCompositionViewportRayTracingIntegrationTest
+        PROPERTIES
+            RUNTIME_OUTPUT_DIRECTORY
+                "${CMAKE_BINARY_DIR}/bin/LayerTests/$<CONFIG>"
+    )
+    if(PLATFORM_WIN32)
+        copy_shader_compiler_dlls(
+            ArtifactCompositionViewportRayTracingIntegrationTest
+            DXCOMPILER_FOR_SPIRV YES
+        )
+        set(_artifact_vp_rt_vcpkg_installed "${VCPKG_INSTALLED}")
+        if(NOT EXISTS "${_artifact_vp_rt_vcpkg_installed}/debug/bin"
+           AND DEFINED VCPKG_INSTALLED_DIR
+           AND EXISTS "${VCPKG_INSTALLED_DIR}/x64-windows")
+            set(_artifact_vp_rt_vcpkg_installed
+                "${VCPKG_INSTALLED_DIR}/x64-windows")
+        endif()
+        if(EXISTS "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows")
+            set(_artifact_vp_rt_vcpkg_installed
+                "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows")
+        endif()
+        add_custom_command(
+            TARGET ArtifactCompositionViewportRayTracingIntegrationTest
+            POST_BUILD
+            COMMAND "${CMAKE_COMMAND}"
+                "-DTARGET_FILE_DIR=$<TARGET_FILE_DIR:ArtifactCompositionViewportRayTracingIntegrationTest>"
+                "-DVCPKG_INSTALLED=${_artifact_vp_rt_vcpkg_installed}"
+                "-DCONFIG=$<CONFIG>"
+                -P "${CMAKE_CURRENT_SOURCE_DIR}/../../Artifact/cmake/CopyQtPlatformPlugin.cmake"
+            VERBATIM
+        )
+        set_tests_properties(
+            ArtifactCompositionViewportRayTracingIntegrationTest PROPERTIES
+            ENVIRONMENT_MODIFICATION
+                "PATH=path_list_prepend:$<TARGET_FILE_DIR:ArtifactCompositionViewportRayTracingIntegrationTest>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:ArtifactCompositionViewportRayTracingIntegrationTest>/platforms"
+        )
+    endif()
+endif()
+
 if(ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_IMAGE_EFFECT_TESTS)
     artifact_add_test(ArtifactVirtualTransitionStackContractTest
         SOURCES

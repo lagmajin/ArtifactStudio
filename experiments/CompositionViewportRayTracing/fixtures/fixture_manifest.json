@@ -1,0 +1,32 @@
+{
+  "generated_on": "2026-12-05",
+  "generator": "experiments/CompositionViewportRayTracing/generate_fixtures.py",
+  "provenance": "Synthetic deterministic test assets; no external models or images.",
+  "assets": [
+    {
+      "path": "studio_softboxes.hdr",
+      "bytes": 17439,
+      "sha256": "06fa4f2b0b6d6b8bcb761c46a0fbc96ee7785c754261c2423d3c81cd9f34a332"
+    },
+    {
+      "path": "studio_trefoil.obj",
+      "bytes": 691808,
+      "sha256": "ec4084921710bd55501d68a453b8b792b02c62272166dd77fb580de5ad13a9ad"
+    },
+    {
+      "path": "trefoil_albedo.png",
+      "bytes": 76291,
+      "sha256": "932c7d704b027f14e72762ada24fc57de40d0c57662b5d4d965cf43c8d5322d5"
+    },
+    {
+      "path": "trefoil_metallic_roughness.png",
+      "bytes": 17517,
+      "sha256": "bac3c5f8f6fedd78c553d3176fdf301ac1f10f98ed0d6ed115e33529a8dc4963"
+    },
+    {
+      "path": "trefoil_normal.png",
+      "bytes": 42600,
+      "sha256": "908c5fed4c1326671eba32bb2af04e2d7f4b886883feef4a83a6606392c23817"
+    }
+  ]
+}

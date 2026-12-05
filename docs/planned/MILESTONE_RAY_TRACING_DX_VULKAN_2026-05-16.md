@@ -1,7 +1,7 @@
 # Milestone: DX12/Vulkan Ray Tracing Integration
 
 Date: 2026-05-16
-**最終更新:** 2026-10-14
+**最終更新:** 2026-12-06
 
 ## Goal
 
@@ -152,3 +152,13 @@ Vulkan acceptance fixtureは前後2面を配置し、Opacity map黒部を通るr
 ## 2026-10-14 追加: Masked alpha shadow ray
 
 独立Vulkan fixtureで、camera rayから外れたOpacity Texture付きMasked quadをreceiverとpoint lightの間へ配置した。mapをwhiteにするとquadがshadow rayを遮り、同じreceiver pixelが暗くなる。mapをblackへ差し替えるとIgnoreHit()後にrayが継続し、receiverへのpoint light寄与が戻ることをpixel値とcapture 30-pbr-masked-shadow-ray.pngで確認。単独fixtureと、Masked opacity/factor、既存RT suiteを含む全14 acceptance tests成功。したがってalpha cutoffはprimary visibilityとdirect-light shadow visibilityの両方に適用される。複数material slotのshadow-map差、soft-shadow penumbra品質、DX12 parity、Blended transmissionは引き続き未確認。
+
+## 2026-12-06 追加: Composition VP RT preview と複雑なPBR fixture
+
+- `CompositionViewportShadingMode::RayTraced` を追加し、既存 shading menu の hide handler から切り替える。新しい signal/slot 接続は追加していない。
+- viewportの現在の view/projection matrix から ray camera を作り、Perspective／Orthographic を Core RT shaderへ渡す。対象を不透明・エフェクトなしの3Dモデルsceneに絞り、Compositionの描画経路で登録されたgeometry、PBR material、scene lights、environmentを使う。
+- frame内のscene collectionで表示対象instanceを確定してTLAS更新をまとめ、render-size dispatch後にRT output SRVをfinal viewport presentationへ渡す。sceneが対象外、RT非対応、AS準備失敗の場合はraster結果を維持する。
+- `tests/Artifact/CompositionViewportRayTracingIntegrationTest.cpp` と専用CTest targetを追加。production `ArtifactAppRuntime` をリンクし、Windowsでは非表示のnative Qt host、他platformではQt offscreen environmentでPerspective／Orthographic dispatchとpresentation readbackを検査する。評価条件は `experiments/CompositionViewportRayTracing/README.md` に固定した。
+- 専用fixture generatorとmanifestを追加した。合成trefoil knot（4,608頂点／9,216三角形）、icosphere、torus、base color／metallic-roughness／normal maps、Radiance HDRI、area／spot／point lightsを使用する。各入力の再生成方法とSHA-256は `experiments/CompositionViewportRayTracing/` に記録した。
+- `x64-Debug-Agent` の既存build treeで専用targetをbuildし、CTest `ArtifactCompositionViewportRayTracingIntegrationTest` が1/1成功した。NVIDIA GeForce RTX 4070 TiのVulkan RT経路で、Front Orthographic／Perspectiveのview切替、RT outputとComposition VP presented frameのreadback一致、3モデルのTLAS登録、全ライト＋HDRI有効時と無効時の出力差を確認した。hostは`WA_DontShowOnScreen`を指定したhidden native Qt hostで、Windows UI操作・desktop captureは行っていない。
+- 実行環境ではD3D12 backendを利用できずVulkanのみを検証した。透明／Maskedの合成、layer effect・2Dとの混在、motion blur／DOF／SSGI、DX12 parity、GPU costは今後の受入れ項目。

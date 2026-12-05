@@ -1,6 +1,6 @@
 # Artifact Suite テストガイド
 
-**最終更新:** 2026-11-27
+**最終更新:** 2026-12-06
 
 ## テストの実行方法
 
@@ -103,6 +103,26 @@ ctest --test-dir out/build/x64-Debug-Agent -C Debug -R "^ArtifactCoreRayTracingA
 ```
 
 その build tree で初めてこの suite を有効にする場合だけ、同じ build directory を再configureし、既存の generator・toolchain・vcpkg 設定を維持したまま `-DARTIFACT_ENABLE_RAY_TRACING_TEST=ON` を追加します。新しい build tree を作ると既存ライブラリの再利用ができない場合があるため、まず `CMakeCache.txt` がある既存 tree を確認してください。configure後も上記の個別 target と CTest filter を使えば、他の suite やアプリ全体のビルド・実行を避けられます。
+
+`ArtifactCompositionViewportRayTracingIntegrationTest` はproduction
+`ArtifactAppRuntime` とComposition controllerを使い、Ray Traced shading modeから
+Perspective / Orthographic viewportへ出力が届くことを確認します。Core受入れテストと同じ
+`ARTIFACT_ENABLE_RAY_TRACING_TEST=ON` configureでtargetが追加され、Windowsでは非表示のnative Qt host、
+他platformではQt offscreen platformとVulkan backendをCTest環境に設定します。既存の共有build tree上で対象だけを実行します。
+
+```powershell
+cmake --build --preset x64-Debug-Agent --target ArtifactCompositionViewportRayTracingIntegrationTest
+ctest --test-dir out/build/x64-Debug-Agent -C Debug -R "^ArtifactCompositionViewportRayTracingIntegrationTest$" --output-on-failure
+```
+
+このsuiteはeditorを起動せず、desktop captureも行いません。WindowsではDiligentのswapchainが
+必要とするnative surfaceのためWindows QPAを使い、`WA_DontShowOnScreen` でhostを画面へ表示しません。
+他platformではQt offscreen QPAを使います。テスト/build/CMakeの実行許可は、このsuiteの追加とは
+別に必要です。
+
+受入れfixtureには合成trefoil knotのUV/normal付き高密度OBJ、テクスチャ3枚、synthetic Radiance HDRI、
+clearcoat／anisotropic／sheen material、およびarea／spot／point lightを含みます。入力の再生成と
+hashは `experiments/CompositionViewportRayTracing/` のgeneratorとfixture manifestを参照してください。
 
 ## 現在のテスト
 

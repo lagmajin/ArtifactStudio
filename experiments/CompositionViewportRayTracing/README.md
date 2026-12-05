@@ -1,0 +1,46 @@
+# Composition Viewport Ray Tracing
+
+**最終更新:** 2026-12-06
+
+## 目的
+
+Production `CompositionRenderController` の Shading mode から、既存の
+`ArtifactCore::IRayTracingManager` を使ってPBRモデルをレイトレースし、出力を
+Composition VPの最終表示へ渡す。専用受入れtargetは既存のproduction runtimeを
+リンクし、Windowsでは非表示のnative Qt host、他platformではQt offscreen platformで実行する。独立した複製CMake projectや
+アプリのデスクトップ起動は使わない。
+
+## 固定条件
+
+- 入力モデル: 9,216-triangle smooth trefoil knot, icosphere comparison sample, and a procedural torus.
+- PBR materials: copper trefoil with base-color, metallic-roughness, and tangent-normal maps; metallic / roughness / clearcoat / anisotropy factors; ceramic clearcoat sphere; brushed anisotropic gold torus.
+- Lighting: deterministic Radiance HDR studio softboxes as IBL, plus a warm rectangular area key, cool spot rim, and blue point fill. The environment panorama is lighting-only; the viewport background remains independent.
+- Composition / hidden host size: 640 × 480 logical pixels。画像はGPU描画結果のreadbackで取得し、desktop captureは行わない。
+- カメラ: 同じシーンをPerspectiveとFront Orthographicで評価
+- 実行環境: Vulkan RT対応GPU。Windowsはnative Diligent surfaceを作るためWindows QPAを使い、
+  `WA_DontShowOnScreen` でhostを画面へ表示しない。他platformはQt offscreen QPAを使う。
+
+## 受入れ条件
+
+1. Composition controllerのRay Traced modeが1 frameにつきフルviewport dispatchを行う。
+2. TLASのactive instance数が可視・対応モデル数と一致する。
+3. PerspectiveとOrthographicの双方で有限値を含むシーン画像を出す。
+4. Composition VPのcompleted-frame readbackがRT output textureのreadbackと一致する。
+5. HDRI／Area／Spot／Point lightsを有効にした画像と全照明0の画像で十分な画素差を確認する。
+6. 2D、透明、マスク、modifier、layer effectを含む構成ではraster previewへfallbackする。
+7. editor UI操作、desktop capture、フレーム中GPU readbackを評価経路に含めない。
+
+## Capture / profiling
+
+受入れtargetは比較画像をbuild tree内の`rt-captures/CompositionViewportRayTracing/`へ保存し、repoのcaptureへ保存しない。
+手動で採用する最終証跡が必要になった段階でのみ、対象、GPU/backend、解像度、取得日、
+出所、hashをmanifestへ記録し、`captures/` 内の選んだファイルだけを個別追跡する。
+性能評価はRT mode有効時のGPU frame timeとTLAS build回数を記録し、raster baselineと
+比較する。テストまたはcaptureの実行は別途明示許可後に行う。
+
+## Fixture provenance
+
+`fixtures/` は `generate_fixtures.py` で生成したライセンス制約のない合成入力だけを含む。
+Trefoil OBJは192×24頂点リング（4,608 vertices / 9,216 triangles）、Radiance HDRIは256×128。
+Base color、metallic-roughness、normal mapは各256×256で、再生成後のSHA-256は
+`fixtures/fixture_manifest.json` に記録する。

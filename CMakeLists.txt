@@ -1409,7 +1409,7 @@ option(ARTIFACT_ENABLE_IMAGE_EFFECT_TESTS
     "Build only the standalone CPU image effect contract tests"
     OFF)
 option(ARTIFACT_ENABLE_RAY_TRACING_TEST
-    "Build the standalone ArtifactCore Diligent ray tracing acceptance test"
+    "Build ArtifactCore and Composition viewport ray tracing acceptance tests"
     OFF)
 option(ARTIFACT_ENABLE_MESH_SHADER_LOD_TEST
     "Build the standalone GPU-driven mesh shader LOD contract test"
