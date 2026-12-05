@@ -1,6 +1,6 @@
 # Pre-compose dialog design reference
 
-**最終更新:** 2026-09-21
+**最終更新:** 2026-12-05
 
 Version 2 は実装参照として採用し、Version 1 は比較用に残す。
 
@@ -18,3 +18,9 @@ Version 2 のサムネイルは実画像を生成せず、選択レイヤー名�
 - 全子ウィジェットのパレットとローカルFusionスタイルを統一し、コンテナ由来の背景色の不一致を解消する構成へ変更。背景は均一なチャコール、入力面のみ暗いインセット色。
 - 選択ラジオ／チェックとOKをアンバーに統一。一覧の絵文字をファイルアイコンへ置換し、プレビューは選択名を持つ斜めのレイヤー図形へ変更。
 - 実画像や架空の解像度・時間を追加していない。ビルド、DPI／画面サイズ、キーボード操作、実画面と採用画像の比較は未実施。
+
+## Legacy reference
+
+![Legacy pre-compose dialog reference](precompose-dialog-legacy-reference.jpeg)
+
+Historical reference from the former `docs/image/` collection; the Version 2 design above remains the implementation reference.

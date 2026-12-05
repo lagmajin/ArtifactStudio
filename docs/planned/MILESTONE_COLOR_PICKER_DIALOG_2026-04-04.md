@@ -2,10 +2,12 @@
 
 # カラーピッカーダイアログ リデザイン マイルストーン
 
+**最終更新:** 2026-12-05
+
 ## 概要
 
 `FloatColorPicker` ダイアログ（`ArtifactWidgets/src/Dialog/FloatColorPicker.cppm`）を
-デザイン仕様画像（`docs/image/ColorPickerDialog.jpeg`）に近づける。
+デザイン仕様画像（`../design/color-picker/color-picker-dialog-legacy-reference.jpeg`）に近づける。
 
 ## 現状
 
@@ -53,5 +55,5 @@
 
 ## 参照
 
-- デザイン画像: `docs/image/ColorPickerDialog.jpeg`
+- デザイン画像: `../design/color-picker/color-picker-dialog-legacy-reference.jpeg`
 - ヘッダー: `ArtifactWidgets/include/Dialog/FloatColorPicker.ixx`（API 変更なし）

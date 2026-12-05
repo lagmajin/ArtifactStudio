@@ -1,6 +1,6 @@
 # Color picker reference
 
-**最終更新:** 2026-09-07
+**最終更新:** 2026-12-05
 
 承認済み参考画像: [approved-color-picker-2026-09-07.png](approved-color-picker-2026-09-07.png)
 
@@ -46,3 +46,9 @@ QtCSS・新規シグナル接続・Core / ArtifactWidgets変更なし。ビル�
 - HSV / Lab / XYZ と 0–1 float 入力は既存要件のため維持。モックの 8-bit 切替、スポイト、Project palette、Live preview は引き続き未実装。
 
 QtCSS、新規シグナル接続、QColorDialog は追加していない。ユーザー指示によりビルド・テストは未実行。
+
+## Legacy reference
+
+![Legacy color picker dialog reference](color-picker-dialog-legacy-reference.jpeg)
+
+Historical reference from the former `docs/image/` collection. The approved reference image listed above remains the adopted direction.

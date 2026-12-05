@@ -1,6 +1,6 @@
 # 保存・終了確認ダイアログ 採用リファレンス
 
-**最終更新:** 2026-09-07
+**最終更新:** 2026-12-05
 
 ![保存・終了確認ダイアログのモック](save-exit-confirmation-2026-09-07.png)
 
@@ -14,3 +14,10 @@
 - 大きな警告・疑問符を控えめな文書／ウィンドウアイコンに置き換える。
 
 画像のプロジェクト名・ロゴは例示。実装では既存の承認済みアイコン体系に合わせる。「すべての変更は保存されています」は実際の保存状態を確認できる場合にのみ表示する。保存失敗・保存先選択のキャンセル時は終了せず編集画面へ戻すことを受入れ条件とする。
+
+## Earlier comparison concepts
+
+- ![Unsaved changes redesign, version 1](unsaved-changes-dialog-redesign-v1-2026-09-13.png)
+- ![Unsaved changes redesign](unsaved-changes-dialog-redesign-2026-09-13.png)
+
+These later comparison concepts are catalogued for design history. The adopted reference and implementation status above remain unchanged.

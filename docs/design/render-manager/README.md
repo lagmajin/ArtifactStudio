@@ -1,6 +1,6 @@
 # Render Manager redesign
 
-**最終更新:** 2026-09-07
+**最終更新:** 2026-12-05
 
 ## 採用リファレンス（2026-09-07）
 
@@ -64,3 +64,10 @@
 ## 参照モック
 
 [render-manager-redesign-2026-07-11.png](render-manager-redesign-2026-07-11.png)
+
+## Early queue references
+
+- ![Early Render Queue concept](render-queue-early-concept.jpeg)
+- ![Early Render Queue concept, version 2](render-queue-v2-early-concept.jpeg)
+
+These are historical UI references from the former `docs/image/` collection. They are kept for comparison and do not replace the 2026-09-07 adopted reference above.

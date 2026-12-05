@@ -1,11 +1,11 @@
 # 平面レイヤー設定ダイアログ リデザイン マイルストーン
 
-**最終更新:** 2026-08-15
+**最終更新:** 2026-12-05
 
 ## 概要
 
 `CreateSolidLayerSettingDialog` / `EditPlaneLayerSettingDialog` を
-デザイン仕様画像（`docs/image/PlaneLayerSettingDialog.jpeg`）に近づける。
+デザイン仕様画像（`../design/plane-layer-dialog/plane-layer-dialog-reference.jpeg`）に近づける。
 
 ## 現状
 
@@ -61,7 +61,7 @@
 
 ## 参照
 
-- デザイン画像: `docs/image/PlaneLayerSettingDialog.jpeg`
+- デザイン画像: `../design/plane-layer-dialog/plane-layer-dialog-reference.jpeg`
 
 ## 2026-07-25 実装監査
 

@@ -2,10 +2,12 @@
 
 # カラースウォッチダイアログ 新規作成マイルストーン
 
+**最終更新:** 2026-12-05
+
 ## 概要
 
 `ColorSwatchDialog` を新規作成する。
-デザイン仕様画像（`docs/image/colowswatch.jpeg`）に基づくカテゴリー別スウォッチ管理ダイアログ。
+デザイン仕様画像（`../design/color-swatch-widget/color-swatch-dialog-legacy-reference.jpeg`）に基づくカテゴリー別スウォッチ管理ダイアログ。
 
 既存の `ArtifactColorSwatchWidget`（埋め込みウィジェット）は別用途として存続させ、
 本ダイアログはスタンドアロン QDialog として実装する。
@@ -56,5 +58,5 @@
 
 ## 参照
 
-- デザイン画像: `docs/image/colowswatch.jpeg`
+- デザイン画像: `../design/color-swatch-widget/color-swatch-dialog-legacy-reference.jpeg`
 - 既存ウィジェット: `Artifact/src/Widgets/Color/ArtifactColorSwatchWidget.cppm`

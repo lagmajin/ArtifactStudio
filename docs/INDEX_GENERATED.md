@@ -1,7 +1,7 @@
 # Document Inventory (Auto-Generated)
 
-> Generated: 2026-12-05 15:37
-> Total documents: 1642
+> Generated: 2026-12-05 16:53
+> Total documents: 1652
 
 ---
 
@@ -406,7 +406,7 @@
 |---|------|-------|------|--------|----------|------|----------|
 | 1 | `docs/codereviews/ARTIFACT_COMPOSITION_RENDER_CONTROLLER_2026-05-11.md` | Code Review: ArtifactCompositionRenderController | 2026-09-07 | --- | 2026-09-08 | 4.4 KB | ARTIFACT, COMPOSITION, RENDER, CONTROLLER |
 
-## design (69 files)
+## design (79 files)
 
 | # | File | Title | Date | Status | Modified | Size | Keywords |
 |---|------|-------|------|--------|----------|------|----------|
@@ -419,66 +419,76 @@
 | 7 | `docs/design/audio-mixer/README.md` | Audio Mixer concept | 2026-11-23 | --- | 2026-11-29 | 12.7 KB | README |
 | 8 | `docs/design/button-states/dcc-comparison-2026-09-12.md` | DCC button color comparison | 2026-09-20 | --- | 2026-09-21 | 10.5 KB | dcc, comparison, 2026 |
 | 9 | `docs/design/button-states/README.md` | Button state proposal | 2026-09-12 | --- | 2026-09-14 | 2.0 KB | README |
-| 10 | `docs/design/camera-layer-dialog/README.md` | Camera Layer dialog design reference | 2026-09-09 | --- | 2026-09-09 | 0.8 KB | README |
+| 10 | `docs/design/camera-layer-dialog/README.md` | Camera Layer dialog design reference | 2026-12-05 | --- | 2026-09-09 | 1.0 KB | README |
 | 11 | `docs/design/collab-presence-widget/README.md` | Collaboration Presence Widget concept | 2026-09-10 | --- | 2026-09-10 | 0.7 KB | README |
 | 12 | `docs/design/color-grading/README.md` | Color Grading UI Concept | 2026-09-09 | --- | 2026-09-10 | 1.2 KB | README |
-| 13 | `docs/design/color-picker/README.md` | Color picker reference | 2026-09-07 | --- | 2026-09-08 | 3.9 KB | README |
-| 14 | `docs/design/component-inspector/README.md` | Component / Effect Inspector Flat UI Reference | 2026-07-11 | --- | 2026-07-12 | 1.5 KB | README |
-| 15 | `docs/design/composition-create-dialog/README.md` | Composition creation dialog | 2026-09-07 | --- | 2026-09-07 | 0.8 KB | README |
-| 16 | `docs/design/composition-empty-state/README.md` | Composition Empty State | 2026-09-22 | --- | 2026-09-22 | 0.7 KB | README |
-| 17 | `docs/design/composition-graph-widget/README.md` | Composition Graph Widget concept | 2026-09-10 | --- | 2026-09-10 | 0.6 KB | README |
-| 18 | `docs/design/composition-viewport/README.md` | Composition Viewport concept | 2026-11-27 | --- | 2026-11-29 | 15.8 KB | README |
-| 19 | `docs/design/content_viewer_mockups_2026-07-12/README.md` | Content Viewer Design Mockups | 2026-09-08 | --- | 2026-09-08 | 2.2 KB | README |
-| 20 | `docs/design/dialog-guidelines/README.md` | Dialog design and implementation rules | 2026-10-03 | --- | 2026-10-03 | 6.7 KB | README |
-| 21 | `docs/design/dope-sheet/README.md` | dope-sheet image mockup | 2026-09-08 | ** 初期実装へ反映済み。ランタイム確認は未実施。 | 2026-09-08 | 1.9 KB | README |
-| 22 | `docs/design/effect-picker/README.md` | Add Effect Dialog Concept | 2026-09-25 | --- | 2026-09-26 | 3.5 KB | README |
-| 23 | `docs/design/effect-rack/README.md` | エフェクトラック採用デザイン | 2026-09-07 | --- | 2026-09-08 | 4.4 KB | README |
-| 24 | `docs/design/environment-variable-editor/README.md` | Environment Variable Editor | 2026-09-22 | --- | 2026-09-22 | 0.5 KB | README |
-| 25 | `docs/design/exit-confirmation/README.md` | 保存・終了確認ダイアログ 採用リファレンス | 2026-09-07 | --- | 2026-09-08 | 1.3 KB | README |
-| 26 | `docs/design/export-destination-picker/README.md` | Export Destination Picker 採用モック | 2026-09-12 | --- | 2026-09-14 | 1.5 KB | README |
-| 27 | `docs/design/font-picker/README.md` | font-picker image mockup | 2026-09-08 | ** 初期実装へ反映済み。ランタイム確認は未実施。 | 2026-09-08 | 2.0 KB | README |
-| 28 | `docs/design/import-assets-dialog/README.md` | Import Assets dialog design reference | 2026-09-09 | --- | 2026-09-10 | 1.4 KB | README |
-| 29 | `docs/design/interface-tone-review-2026-10-16/README.md` | Interface tone review | 2026-10-16 | ** 検討用モック。未採用・未実装。 | 2026-10-16 | 2.3 KB | README |
-| 30 | `docs/design/interface-tone-review-2026-10-16/themes/README.md` | Theme candidates | 2026-10-16 | ** 03 Modo Graphite の配色方向をユーザー依頼により既存 ModoStyle へ反映。実行時確認待ち。他4案は未採用・未実装。 | 2026-10-16 | 4.0 KB | README |
-| 31 | `docs/design/key-pattern-dialog/README.md` | Key Pattern Dialog concept | 2026-09-10 | --- | 2026-09-10 | 0.5 KB | README |
-| 32 | `docs/design/light-layer-dialog/README.md` | Light Layer Dialog design | 2026-09-09 | --- | 2026-09-10 | 2.2 KB | README |
-| 33 | `docs/design/lut-color-reference-picker/README.md` | LUT & Color Reference Picker 採用モック | 2026-09-12 | --- | 2026-09-14 | 2.0 KB | README |
-| 34 | `docs/design/media-import-picker/README.md` | Media Import Picker 採用モック | 2026-09-12 | --- | 2026-09-14 | 2.9 KB | README |
-| 35 | `docs/design/motion-path/README.md` | モーションパス直接編集モックアップ | 2026-09-07 | --- | 2026-09-08 | 1.1 KB | README |
-| 36 | `docs/design/noise-layer-dialog/README.md` | Noise Layer Dialog design | 2026-09-09 | --- | 2026-09-09 | 0.9 KB | README |
-| 37 | `docs/design/object-picker-dialog/README.md` | Object Picker dialog design reference | 2026-09-09 | --- | 2026-09-10 | 1.0 KB | README |
-| 38 | `docs/design/playback-controls/README.md` | プレイバックコントロール採用デザイン | 2026-09-07 | --- | 2026-09-07 | 3.0 KB | README |
-| 39 | `docs/design/precompose-dialog/README.md` | Pre-compose dialog design reference | 2026-09-21 | --- | 2026-09-21 | 1.8 KB | README |
-| 40 | `docs/design/project-open-picker/README.md` | Project Open Picker 採用モック | 2026-09-26 | --- | 2026-09-26 | 3.3 KB | README |
-| 41 | `docs/design/project-view-improvement-2026-09-26/README.md` | Project View 改善Ver（2026-09-26） | 2026-09-26 | --- | 2026-09-26 | 2.7 KB | README |
-| 42 | `docs/design/project_asset_view_mockups_2026-07-12/README.md` | Project View / Asset Browser Design References | --- | --- | 2026-07-12 | 0.7 KB | README |
-| 43 | `docs/design/project_view_redesign_2026-09-08/README.md` | Project View Redesign Concepts | 2026-09-21 | --- | 2026-09-21 | 3.9 KB | README |
-| 44 | `docs/design/project_view_redesign_2026-09-08/TREE_RUNTIME_REVIEW_2026-09-21.md` | Project View Tree runtime review | 2026-09-21 | --- | 2026-09-21 | 3.2 KB | TREE, RUNTIME, REVIEW |
-| 45 | `docs/design/quick-layer-creation-dialog/README.md` | Quick Layer Creation Dialog design | 2026-09-09 | --- | 2026-09-10 | 1.1 KB | README |
-| 46 | `docs/design/README.md` | UI Design Mockup Catalog | 2026-12-05 | --- | --- | 8.2 KB | README |
-| 47 | `docs/design/rename-dialog/README.md` | Rename dialog design reference | 2026-09-21 | --- | 2026-09-21 | 3.7 KB | README |
-| 48 | `docs/design/render-manager/README.md` | Render Manager redesign | 2026-09-07 | In Progress | 2026-09-09 | 3.6 KB | README |
-| 49 | `docs/design/resolution-remap-dialog/README.md` | Resolution Remap dialog design reference | 2026-09-09 | --- | 2026-09-10 | 0.9 KB | README |
-| 50 | `docs/design/screenshot-export-dialog/README.md` | Screenshot Export Dialog design | 2026-09-09 | --- | 2026-09-09 | 0.9 KB | README |
-| 51 | `docs/design/shortcuts/keyboard-overlay-concept-2026-10-08.md` | Keyboard Overlay モックアップ | 2026-10-08 | --- | 2026-10-09 | 2.9 KB | keyboard, overlay, concept, 2026 |
-| 52 | `docs/design/solid-create-dialog/README.md` | Solid creation dialog | 2026-09-07 | --- | 2026-09-07 | 1.0 KB | README |
-| 53 | `docs/design/status-bar/README.md` | Status Bar design reference | 2026-09-09 | --- | 2026-09-09 | 2.1 KB | README |
-| 54 | `docs/design/STUDIO_WORKSPACE_DESIGN_REVIEW_2026-11-20.md` | ArtifactStudio ワークスペース再設計案 | 2026-11-20 | --- | 2026-11-23 | 4.9 KB | STUDIO, WORKSPACE, DESIGN, REVIEW |
-| 55 | `docs/design/timeline/README.md` | 通常タイムライン採用デザイン | 2026-09-26 | ** デザイン採用・画像保存済み。Diligent表示面を既定表示へ切り替え、実装を開始した。今回の保存は実装完了を意味しない。 | 2026-09-26 | 10.1 KB | README |
-| 56 | `docs/design/timeline-curve-editor/README.md` | Timeline curve editor reference | 2026-10-09 | --- | 2026-10-09 | 1.9 KB | README |
-| 57 | `docs/design/timeline-layer-panel/README.md` | タイムライン左ペイン採用デザイン | 2026-09-25 | --- | 2026-09-26 | 4.0 KB | README |
-| 58 | `docs/design/timeline-range-controls/README.md` | Timeline Range Controls | 2026-09-07 | --- | 2026-09-08 | 0.7 KB | README |
-| 59 | `docs/design/tool-menu/README.md` | Unified toolbar | 2026-09-07 | --- | 2026-09-07 | 2.0 KB | README |
-| 60 | `docs/design/tracking/README.md` | Tracker panel design | 2026-09-21 | --- | 2026-09-21 | 1.3 KB | README |
-| 61 | `docs/design/undo-history/README.md` | undo-history image mockup | 2026-09-08 | ** 初期実装へ反映済み。ランタイム確認は未実施。 | 2026-09-08 | 1.9 KB | README |
-| 62 | `docs/design/viewport-2d-rotation-gizmo/README.md` | 2D rotation gizmo proposal | 2026-09-12 | --- | 2026-09-14 | 2.9 KB | README |
-| 63 | `docs/design/viewport-full-gizmo/README.md` | Compact Full Gizmo | 2026-09-07 | --- | 2026-09-07 | 1.6 KB | README |
-| 64 | `docs/design/viewport-rotation-gizmo/README.md` | Viewport rotation gizmo | 2026-09-07 | --- | 2026-09-07 | 0.9 KB | README |
-| 65 | `docs/design/viewport-scale-gizmo/README.md` | Viewport scale gizmo | 2026-09-07 | --- | 2026-09-07 | 0.9 KB | README |
-| 66 | `docs/design/viewport-volume-gizmo/README.md` | 立体モデル用バウンディングボックス・ギズモ | 2026-09-07 | --- | 2026-09-08 | 1.6 KB | README |
-| 67 | `docs/design/virtual-transition-stack/README.md` | Virtual Transition / Transition Stack — Project | 2026-11-23 | In Progress | 2026-11-23 | 3.6 KB | README |
-| 68 | `docs/design/virtual-transition-stack/RENDER_INTEGRATION_DESIGN_2026-11-20.md` | Virtual Transition — 描画統合設計（提案） | 2026-11-23 | P1/P2実装済み、P3画素合成統合は未完了（model API・3描画経路のdraw plan接続を追加。2026-11-22に対象target buildとtransition契約CTest 10/10 Passを確認） | 2026-11-23 | 23.1 KB | RENDER, INTEGRATION, DESIGN |
-| 69 | `docs/design/welcome-widget/README.md` | Welcome Widget concept | 2026-09-10 | --- | 2026-09-10 | 0.4 KB | README |
+| 13 | `docs/design/color-picker/README.md` | Color picker reference | 2026-12-05 | --- | 2026-09-08 | 4.2 KB | README |
+| 14 | `docs/design/color-swatch-widget/README.md` | Color Swatch design references | 2026-12-05 | --- | --- | 0.5 KB | README |
+| 15 | `docs/design/component-inspector/README.md` | Component / Effect Inspector Flat UI Reference | 2026-07-11 | --- | 2026-07-12 | 1.5 KB | README |
+| 16 | `docs/design/composition-create-dialog/README.md` | Composition creation dialog | 2026-09-07 | --- | 2026-09-07 | 0.8 KB | README |
+| 17 | `docs/design/composition-empty-state/README.md` | Composition Empty State | 2026-09-22 | --- | 2026-09-22 | 0.7 KB | README |
+| 18 | `docs/design/composition-graph-widget/README.md` | Composition Graph Widget concept | 2026-09-10 | --- | 2026-09-10 | 0.6 KB | README |
+| 19 | `docs/design/composition-settings/README.md` | Composition Settings dialog reference | 2026-12-05 | --- | --- | 0.3 KB | README |
+| 20 | `docs/design/composition-viewport/README.md` | Composition Viewport concept | 2026-11-27 | --- | 2026-11-29 | 15.8 KB | README |
+| 21 | `docs/design/content_viewer_mockups_2026-07-12/README.md` | Content Viewer Design Mockups | 2026-09-08 | --- | 2026-09-08 | 2.2 KB | README |
+| 22 | `docs/design/dev-console-widget/README.md` | Dev Console widget reference | 2026-12-05 | --- | --- | 0.3 KB | README |
+| 23 | `docs/design/dialog-guidelines/README.md` | Dialog design and implementation rules | 2026-10-03 | --- | 2026-10-03 | 6.7 KB | README |
+| 24 | `docs/design/dope-sheet/README.md` | dope-sheet image mockup | 2026-09-08 | ** 初期実装へ反映済み。ランタイム確認は未実施。 | 2026-09-08 | 1.9 KB | README |
+| 25 | `docs/design/effect-picker/README.md` | Add Effect Dialog Concept | 2026-09-25 | --- | 2026-09-26 | 3.5 KB | README |
+| 26 | `docs/design/effect-rack/README.md` | エフェクトラック採用デザイン | 2026-09-07 | --- | 2026-09-08 | 4.4 KB | README |
+| 27 | `docs/design/environment-variable-editor/README.md` | Environment Variable Editor | 2026-09-22 | --- | 2026-09-22 | 0.5 KB | README |
+| 28 | `docs/design/event-view-preview/README.md` | Event View Preview concept | 2026-12-05 | --- | --- | 0.3 KB | README |
+| 29 | `docs/design/exit-confirmation/README.md` | 保存・終了確認ダイアログ 採用リファレンス | 2026-12-05 | --- | 2026-09-08 | 1.6 KB | README |
+| 30 | `docs/design/export-destination-picker/README.md` | Export Destination Picker 採用モック | 2026-12-05 | --- | 2026-12-05 | 2.0 KB | README |
+| 31 | `docs/design/file-menu-icon/README.md` | File Menu icon reference | 2026-12-05 | --- | --- | 0.3 KB | README |
+| 32 | `docs/design/font-picker/README.md` | font-picker image mockup | 2026-09-08 | ** 初期実装へ反映済み。ランタイム確認は未実施。 | 2026-09-08 | 2.0 KB | README |
+| 33 | `docs/design/import-assets-dialog/README.md` | Import Assets dialog design reference | 2026-09-09 | --- | 2026-09-10 | 1.4 KB | README |
+| 34 | `docs/design/interface-tone-review-2026-10-16/README.md` | Interface tone review | 2026-10-16 | ** 検討用モック。未採用・未実装。 | 2026-10-16 | 2.3 KB | README |
+| 35 | `docs/design/interface-tone-review-2026-10-16/themes/README.md` | Theme candidates | 2026-10-16 | ** 03 Modo Graphite の配色方向をユーザー依頼により既存 ModoStyle へ反映。実行時確認待ち。他4案は未採用・未実装。 | 2026-10-16 | 4.0 KB | README |
+| 36 | `docs/design/key-pattern-dialog/README.md` | Key Pattern Dialog concept | 2026-09-10 | --- | 2026-09-10 | 0.5 KB | README |
+| 37 | `docs/design/light-layer-dialog/README.md` | Light Layer Dialog design | 2026-09-09 | --- | 2026-09-10 | 2.2 KB | README |
+| 38 | `docs/design/lut-color-reference-picker/README.md` | LUT & Color Reference Picker 採用モック | 2026-09-12 | --- | 2026-09-14 | 2.0 KB | README |
+| 39 | `docs/design/media-import-picker/README.md` | Media Import Picker 採用モック | 2026-09-12 | --- | 2026-09-14 | 2.9 KB | README |
+| 40 | `docs/design/motion-path/README.md` | モーションパス直接編集モックアップ | 2026-09-07 | --- | 2026-09-08 | 1.1 KB | README |
+| 41 | `docs/design/noise-layer-dialog/README.md` | Noise Layer Dialog design | 2026-09-09 | --- | 2026-09-09 | 0.9 KB | README |
+| 42 | `docs/design/object-picker-dialog/README.md` | Object Picker dialog design reference | 2026-09-09 | --- | 2026-09-10 | 1.0 KB | README |
+| 43 | `docs/design/plane-layer-dialog/README.md` | Plane Layer dialog reference | 2026-12-05 | --- | --- | 0.4 KB | README |
+| 44 | `docs/design/playback-controls/README.md` | プレイバックコントロール採用デザイン | 2026-09-07 | --- | 2026-09-07 | 3.0 KB | README |
+| 45 | `docs/design/precompose-dialog/README.md` | Pre-compose dialog design reference | 2026-12-05 | --- | 2026-09-21 | 2.1 KB | README |
+| 46 | `docs/design/project-open-picker/README.md` | Project Open Picker 採用モック | 2026-09-26 | --- | 2026-09-26 | 3.3 KB | README |
+| 47 | `docs/design/project-view-improvement-2026-09-26/README.md` | Project View 改善Ver（2026-09-26） | 2026-09-26 | --- | 2026-09-26 | 2.7 KB | README |
+| 48 | `docs/design/project_asset_view_mockups_2026-07-12/README.md` | Project View / Asset Browser Design References | --- | --- | 2026-07-12 | 0.7 KB | README |
+| 49 | `docs/design/project_view_redesign_2026-09-08/README.md` | Project View Redesign Concepts | 2026-09-21 | --- | 2026-09-21 | 3.9 KB | README |
+| 50 | `docs/design/project_view_redesign_2026-09-08/TREE_RUNTIME_REVIEW_2026-09-21.md` | Project View Tree runtime review | 2026-09-21 | --- | 2026-09-21 | 3.2 KB | TREE, RUNTIME, REVIEW |
+| 51 | `docs/design/quick-layer-creation-dialog/README.md` | Quick Layer Creation Dialog design | 2026-09-09 | --- | 2026-09-10 | 1.1 KB | README |
+| 52 | `docs/design/quick-looks-preset-browser/README.md` | Quick Looks Preset Browser concept | 2026-12-05 | --- | --- | 0.3 KB | README |
+| 53 | `docs/design/README.md` | UI Design Mockup Catalog | 2026-12-05 | --- | 2026-12-05 | 9.0 KB | README |
+| 54 | `docs/design/rename-dialog/README.md` | Rename dialog design reference | 2026-09-21 | --- | 2026-09-21 | 3.7 KB | README |
+| 55 | `docs/design/render-cache-memory-map/README.md` | Render Cache Memory Map mockup | 2026-12-05 | --- | --- | 0.3 KB | README |
+| 56 | `docs/design/render-manager/README.md` | Render Manager redesign | 2026-12-05 | In Progress | 2026-09-09 | 4.0 KB | README |
+| 57 | `docs/design/render-matrix/README.md` | Render Matrix dialog mockups | 2026-12-05 | --- | --- | 0.7 KB | README |
+| 58 | `docs/design/render-output-beginner/README.md` | Beginner Render Output dialog mockups | 2026-12-05 | --- | --- | 0.8 KB | README |
+| 59 | `docs/design/resolution-remap-dialog/README.md` | Resolution Remap dialog design reference | 2026-09-09 | --- | 2026-09-10 | 0.9 KB | README |
+| 60 | `docs/design/screenshot-export-dialog/README.md` | Screenshot Export Dialog design | 2026-09-09 | --- | 2026-09-09 | 0.9 KB | README |
+| 61 | `docs/design/shortcuts/keyboard-overlay-concept-2026-10-08.md` | Keyboard Overlay モックアップ | 2026-10-08 | --- | 2026-10-09 | 2.9 KB | keyboard, overlay, concept, 2026 |
+| 62 | `docs/design/solid-create-dialog/README.md` | Solid creation dialog | 2026-09-07 | --- | 2026-09-07 | 1.0 KB | README |
+| 63 | `docs/design/status-bar/README.md` | Status Bar design reference | 2026-09-09 | --- | 2026-09-09 | 2.1 KB | README |
+| 64 | `docs/design/STUDIO_WORKSPACE_DESIGN_REVIEW_2026-11-20.md` | ArtifactStudio ワークスペース再設計案 | 2026-11-20 | --- | 2026-11-23 | 4.9 KB | STUDIO, WORKSPACE, DESIGN, REVIEW |
+| 65 | `docs/design/timeline/README.md` | 通常タイムライン採用デザイン | 2026-09-26 | ** デザイン採用・画像保存済み。Diligent表示面を既定表示へ切り替え、実装を開始した。今回の保存は実装完了を意味しない。 | 2026-09-26 | 10.1 KB | README |
+| 66 | `docs/design/timeline-curve-editor/README.md` | Timeline curve editor reference | 2026-10-09 | --- | 2026-10-09 | 1.9 KB | README |
+| 67 | `docs/design/timeline-layer-panel/README.md` | タイムライン左ペイン採用デザイン | 2026-09-25 | --- | 2026-09-26 | 4.0 KB | README |
+| 68 | `docs/design/timeline-range-controls/README.md` | Timeline Range Controls | 2026-09-07 | --- | 2026-09-08 | 0.7 KB | README |
+| 69 | `docs/design/tool-menu/README.md` | Unified toolbar | 2026-09-07 | --- | 2026-09-07 | 2.0 KB | README |
+| 70 | `docs/design/tracking/README.md` | Tracker panel design | 2026-09-21 | --- | 2026-09-21 | 1.3 KB | README |
+| 71 | `docs/design/undo-history/README.md` | undo-history image mockup | 2026-09-08 | ** 初期実装へ反映済み。ランタイム確認は未実施。 | 2026-09-08 | 1.9 KB | README |
+| 72 | `docs/design/viewport-2d-rotation-gizmo/README.md` | 2D rotation gizmo proposal | 2026-09-12 | --- | 2026-09-14 | 2.9 KB | README |
+| 73 | `docs/design/viewport-full-gizmo/README.md` | Compact Full Gizmo | 2026-09-07 | --- | 2026-09-07 | 1.6 KB | README |
+| 74 | `docs/design/viewport-rotation-gizmo/README.md` | Viewport rotation gizmo | 2026-09-07 | --- | 2026-09-07 | 0.9 KB | README |
+| 75 | `docs/design/viewport-scale-gizmo/README.md` | Viewport scale gizmo | 2026-09-07 | --- | 2026-09-07 | 0.9 KB | README |
+| 76 | `docs/design/viewport-volume-gizmo/README.md` | 立体モデル用バウンディングボックス・ギズモ | 2026-09-07 | --- | 2026-09-08 | 1.6 KB | README |
+| 77 | `docs/design/virtual-transition-stack/README.md` | Virtual Transition / Transition Stack — Project | 2026-11-23 | In Progress | 2026-11-23 | 3.6 KB | README |
+| 78 | `docs/design/virtual-transition-stack/RENDER_INTEGRATION_DESIGN_2026-11-20.md` | Virtual Transition — 描画統合設計（提案） | 2026-11-23 | P1/P2実装済み、P3画素合成統合は未完了（model API・3描画経路のdraw plan接続を追加。2026-11-22に対象target buildとtransition契約CTest 10/10 Passを確認） | 2026-11-23 | 23.1 KB | RENDER, INTEGRATION, DESIGN |
+| 79 | `docs/design/welcome-widget/README.md` | Welcome Widget concept | 2026-09-10 | --- | 2026-09-10 | 0.4 KB | README |
 
 ## done (100 files)
 
@@ -852,10 +862,10 @@
 | 220 | `docs/planned/MILESTONE_COLOR_GRADING_WORKSPACE_2026-03-30.md` | Milestone: Color Grading Workspace (M-SC-3) | 2026-08-04 | --- | 2026-11-10 | 3.2 KB | COLOR, GRADING, WORKSPACE |
 | 221 | `docs/planned/MILESTONE_COLOR_MANAGEMENT_QUICK_2026-04-10.md` | 簡易カラーマネジメント設定の実装 | 2026-04-10 | --- | 2026-11-10 | 3.6 KB | COLOR, MANAGEMENT, QUICK |
 | 222 | `docs/planned/MILESTONE_COLOR_MATCH_SKIN_WHITE_RND_2026-11-16.md` | Image-to-Image Color Matching R&D: Skin and White Preservation | 2026-11-17 | In Progress | 2026-11-23 | 85.2 KB | COLOR, MATCH, SKIN, WHITE, RND |
-| 223 | `docs/planned/MILESTONE_COLOR_PICKER_DIALOG_2026-04-04.md` | カラーピッカーダイアログ リデザイン マイルストーン | 2026-08-04 | --- | 2026-11-10 | 2.2 KB | COLOR, PICKER, DIALOG |
+| 223 | `docs/planned/MILESTONE_COLOR_PICKER_DIALOG_2026-04-04.md` | カラーピッカーダイアログ リデザイン マイルストーン | 2026-08-04 | --- | 2026-11-10 | 2.3 KB | COLOR, PICKER, DIALOG |
 | 224 | `docs/planned/MILESTONE_COLOR_PICKER_ENHANCED_2026-04-10.md` | カラーピッカーの拡張機能 | 2026-04-10 | --- | 2026-11-10 | 3.4 KB | COLOR, PICKER, ENHANCED |
 | 225 | `docs/planned/MILESTONE_COLOR_PIPELINE_PARITY_HARDENING_2026-08-21.md` | マイルストーン: Color Pipeline Parity Hardening | 2026-09-26 | In Progress（Phase 1の明示的な単色変換APIと主要GPU描画境界を接続。残る生成色経路と実機検証は未完了） | 2026-09-26 | 10.1 KB | COLOR, PIPELINE, PARITY, HARDENING |
-| 226 | `docs/planned/MILESTONE_COLOR_SWATCH_DIALOG_2026-04-04.md` | カラースウォッチダイアログ 新規作成マイルストーン | 2026-08-04 | --- | 2026-11-10 | 2.6 KB | COLOR, SWATCH, DIALOG |
+| 226 | `docs/planned/MILESTONE_COLOR_SWATCH_DIALOG_2026-04-04.md` | カラースウォッチダイアログ 新規作成マイルストーン | 2026-08-04 | --- | 2026-11-10 | 2.7 KB | COLOR, SWATCH, DIALOG |
 | 227 | `docs/planned/MILESTONE_COMMAND_IR_AUTOMATION_FOUNDATION_2026-06-28.md` | M-CMD-1 Command IR / Automation Foundation | 2026-08-30 | --- | 2026-08-31 | 24.0 KB | COMMAND, AUTOMATION, FOUNDATION |
 | 228 | `docs/planned/MILESTONE_COMPONENT_EXPANSION_2026-08-31.md` | MILESTONE: レイヤーコンポーネント到達性・Runtime Parity | 2026-08-31 | Planned — `MILESTONE_LAYER_COMPONENT_SYSTEM_2026-04-18.md` の follow-up | 2026-08-31 | 9.9 KB | COMPONENT, EXPANSION |
 | 229 | `docs/planned/MILESTONE_COMPOSITION_100_LAYER_PLAYBACK_STRESS_TEST_2026-10-15.md` | Composition 100-Layer Playback Stress Test | 2026-10-15 | In Progress（実装済み。複雑なTransform負荷を追加し、ビルド・実行確認中） | 2026-10-16 | 11.0 KB | COMPOSITION, 100, LAYER, PLAYBACK, STRESS |
@@ -1237,7 +1247,7 @@
 | 605 | `docs/planned/MILESTONE_PHYSICS_TESTBENCH_SOFT_BODY_2026-10-08.md` | Physics Testbench: Soft Body First | 2026-10-08 | Not Started | 2026-10-08 | 5.4 KB | PHYSICS, TESTBENCH, SOFT, BODY |
 | 606 | `docs/planned/MILESTONE_PICK_WHIP_UI_2026-06-02.md` | M-MOTION-4 Pick-Whip UI for Property Linking (2026-06-02) | 2026-06-02 | --- | 2026-11-10 | 4.5 KB | PICK, WHIP |
 | 607 | `docs/planned/MILESTONE_PLANAR_TRACKER_2026-08-01.md` | プレーナートラッカー 実装マイルストーン | 2026-09-09 | --- | 2026-09-10 | 10.1 KB | PLANAR, TRACKER |
-| 608 | `docs/planned/MILESTONE_PLANE_LAYER_DIALOG_2026-04-04.md` | 平面レイヤー設定ダイアログ リデザイン マイルストーン | 2026-08-15 | --- | 2026-11-10 | 4.1 KB | PLANE, LAYER, DIALOG |
+| 608 | `docs/planned/MILESTONE_PLANE_LAYER_DIALOG_2026-04-04.md` | 平面レイヤー設定ダイアログ リデザイン マイルストーン | 2026-12-05 | --- | 2026-11-10 | 4.2 KB | PLANE, LAYER, DIALOG |
 | 609 | `docs/planned/MILESTONE_PLAYBACK_CONTROL_DESIGN_AUDIT_2026-07-04.md` | MILESTONE_PLAYBACK_CONTROL_DESIGN_AUDIT_2026-07-04 | 2026-07-04 | --- | 2026-07-25 | 9.6 KB | PLAYBACK, CONTROL, DESIGN, AUDIT |
 | 610 | `docs/planned/MILESTONE_PLAYBACK_DIAGNOSTIC_LOGGING_2026-08-08.md` | プレビュー再生診断ログ自動出力 & デバッグ基盤整備 (2026-08-08) | 2026-08-08 | ** Phase 1〜4 とレンダー／エンコード診断の静的実装済み（実動作確認待ち）。再生要求から Paused / Stopped / 開始拒否まで、およびレンダーキュー開始からエンコーダ終了までを常時保存し、終了理由と自動診断を付与する。 | 2026-08-16 | 16.8 KB | PLAYBACK, DIAGNOSTIC, LOGGING |
 | 611 | `docs/planned/MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md` | Milestone: Playback State Contract and Transport Cohesion | 2026-05-31 | --- | 2026-08-16 | 5.6 KB | PLAYBACK, STATE, CONTRACT, AND, TRANSPORT |
@@ -1586,7 +1596,7 @@
 | 24 | `docs/IMPL_DOF.md` | DOF (被写界深度) 実装詳細参照書 | --- | --- | 2026-07-19 | 5.3 KB | IMPL, DOF |
 | 25 | `docs/IMPL_SSAO.md` | SSAO 実装詳細参照書 | --- | --- | 2026-07-19 | 3.8 KB | IMPL, SSAO |
 | 26 | `docs/IMPL_TONE_MAPPING.md` | トーンマッピング 実装詳細参照書 | --- | --- | 2026-07-19 | 2.6 KB | IMPL, TONE, MAPPING |
-| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-03 | --- | 2026-12-05 | 359.3 KB | INDEX, GENERATED |
+| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-05 | --- | 2026-12-05 | 360.9 KB | INDEX, GENERATED |
 | 28 | `docs/LAYER_COMPOSITE_TEST_WIDGET.md` | レイヤーコンポジットテストウィジェット | --- | --- | 2026-03-16 | 5.4 KB | LAYER, COMPOSITE, TEST, WIDGET |
 | 29 | `docs/M-CP-1_CAMERA_PROJECTION_LOG.md` | M-CP-1: Camera Projection Integration - 実装ログ | 2026-03-31 | --- | 2026-04-01 | 12.0 KB | CAMERA, PROJECTION |
 | 30 | `docs/MILESTONE_ANALYSIS_FINAL_2026-04-27.md` | Milestone Implementation Analysis - 2026-04-27 (Final) | 2026-04-27 | --- | 2026-04-27 | 2.7 KB | ANALYSIS, FINAL |
@@ -1620,7 +1630,7 @@
 | 58 | `docs/TIMELINE_KEYBOARD_SHORTCUTS.md` | タイムライン キーボードショートカット | --- | --- | 2026-06-04 | 4.7 KB | TIMELINE, KEYBOARD, SHORTCUTS |
 | 59 | `docs/TIMELINE_LAYER_TEST_WIDGET.md` | タイムラインレイヤーテストウィジェット | --- | --- | 2026-03-16 | 7.6 KB | TIMELINE, LAYER, TEST, WIDGET |
 | 60 | `docs/VIEWPORT_INTERACTION_PERF.md` | パン・ズーム診断ログ | 2026-09-05 | --- | 2026-09-05 | 3.8 KB | VIEWPORT, INTERACTION, PERF |
-| 61 | `docs/WIDGET_MAP.md` | Widget Map | 2026-12-05 | --- | 2026-12-05 | 22.9 KB | WIDGET, MAP |
+| 61 | `docs/WIDGET_MAP.md` | Widget Map | 2026-12-05 | --- | 2026-12-05 | 22.5 KB | WIDGET, MAP |
 
 ## shared (24 files)
 
@@ -1812,7 +1822,7 @@
 | archived | 1 |
 | bugs | 91 |
 | codereviews | 1 |
-| design | 69 |
+| design | 79 |
 | done | 100 |
 | drafts | 2 |
 | experiments | 5 |
@@ -1831,4 +1841,4 @@
 | trash | 1 |
 | verification | 1 |
 | worklog | 29 |
-| **Total** | **1642** |
+| **Total** | **1652** |
