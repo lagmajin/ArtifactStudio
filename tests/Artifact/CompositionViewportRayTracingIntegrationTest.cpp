@@ -243,10 +243,11 @@ TEST(CompositionViewportRayTracingIntegrationTest,
 
     auto avocado = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
     const QString avocadoPath = experimentKhronosModelPath(
-        QStringLiteral("importable/Avocado/Avocado.obj"));
+        QStringLiteral("Avocado.glb"));
     ASSERT_TRUE(QFileInfo::exists(avocadoPath)) << avocadoPath.toStdString();
     avocado->loadFromFile(avocadoPath);
     ASSERT_GT(avocado->mesh().vertexCount(), 400u);
+    ASSERT_GT(avocado->mesh().materialSlotCount(), 0);
     ASSERT_FALSE(avocado->sourcePath().isEmpty());
     const QString avocadoBaseColorPath =
         avocado->material().baseColorTexture().toQString();

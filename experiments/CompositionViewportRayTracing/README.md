@@ -48,11 +48,12 @@ Base color、metallic-roughness、normal mapは各256×256で、再生成後のS
 ## Third-party PBR models
 
 `third_party/Khronos/` contains the original, unmodified GLB files used by the hidden
-production-viewport acceptance fixtures. The test imports generated OBJ/MTL derivatives
-from `third_party/Khronos/importable/`, because the current `MeshImporter` does not parse
-glTF/GLB. The converter extracts embedded maps, applies GLB scene transforms, and reduces
-only Metal-Rough Spheres to 5% of its source indices with meshoptimizer border locking and
-0.01 target error. The source, license, credit, source hashes, and generated-file hashes are recorded in
+production-viewport acceptance fixtures. The Avocado fixture loads the GLB directly through
+`MeshImporter`; its embedded PBR images are extracted to an importer-lifetime temporary
+directory. Metal-Rough Spheres remains a generated OBJ/MTL fixture to keep its 501,776
+source triangles bounded to 25,088 triangles in the viewport test. The converter applies
+GLB scene transforms and uses meshoptimizer with border locking and 0.01 target error. The
+source, license, credit, source hashes, and generated-file hashes are recorded in
 [`ATTRIBUTION.md`](third_party/Khronos/ATTRIBUTION.md) and
 [`asset_manifest.json`](third_party/Khronos/asset_manifest.json).
 
