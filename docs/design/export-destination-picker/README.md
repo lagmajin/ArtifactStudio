@@ -1,6 +1,6 @@
 # Export Destination Picker 採用モック
 
-**最終更新:** 2026-09-12
+**最終更新:** 2026-12-05
 
 ## 採用画像
 
@@ -25,7 +25,10 @@
 - Render Output Settings の Browse 操作を `RenderDestinationPickerDialog` に置き換えた。
 - folder、base name、version、image-sequence token、extensionと最終pathを一画面で確認できる。
 - 既存ファイルがある場合は、確定pathを次の空きversionへ進める。暗黙の上書きは行わない。
-- format、codec、frame range、容量見積り、render queue mutationは既存の Render Output Settings／Render Queue の責務として残す。
+- 保存先ボリュームの空き容量を表示し、空き容量が足りない場合は警告する。
+- H.264/H.265 のビットレート指定対応バックエンドでは、目標ビットレート、音声設定、フレーム数から動画の予想サイズを表示する。20%の計画余裕を含む概算であり、実サイズは変動する。
+- 画像連番は内容と圧縮方式でサイズが変わるため、事前の確定的なサイズ見積りを表示しない。
+- format、codec、frame rangeの編集とrender queue mutationは既存の Render Output Settings／Render Queue の責務として残す。
 
 ## 生成プロンプト要約
 
