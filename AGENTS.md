@@ -247,6 +247,7 @@ C++20 modules の再発防止ルール:
 
 - ArtifactStudio の Windows 標準コンパイラは Clang 系とし、通常の configure / build / test / capture では `clang-cl`（MSVC ABI）を使う。標準プリセットは `x64-Debug`、`x64-Debug-Agent`、`x64-Debug-Tests`、`x64-Release` とする。
 - `x64-Debug-MSVC`、`x64-Debug-Agent-MSVC`、`x64-Debug-Tests-MSVC`、`x64-Release-MSVC` は既存環境との互換・原因調査用に限る。ユーザーが MSVC を明示した場合を除き、標準作業で選ばない。
+- `ARTIFACT_FRONTEND_MSVC` は clang-cl でも ON になる。`/Zf` や `/MP` のような cl.exe 専用オプションは `ARTIFACT_COMPILER_MSVC_CL` で条件化し、フロントエンド判定だけで有効にしない。
 - upstream `clang++` の `x64-Debug-ClangXX-MsvcAbi` は別フロントエンドの互換性検証用であり、Windows 標準の代替として自動選択しない。Clang 系の preset が失敗しても MSVC へ黙って切り替えない。
 - configure 前に binary directory の `CMakeCache.txt` を確認し、source directory、generator、compiler path / compiler ID、toolchain file、build configuration、target ABI が選択した preset と一致することを確かめる。不一致の cache や `.obj` / `.ifc` / `.pch` / `.pdb` を別ツールチェーンで再利用しない。
 - Clang の標準テスト tree は `x64-Debug-Tests` を使い、ray tracing acceptance fixture は同 preset の `ARTIFACT_ENABLE_RAY_TRACING_TEST` で有効化する。capture は headless の既存テスト経路を使い、Windows デスクトップの表示・入力操作を行わない。

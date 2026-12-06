@@ -1,12 +1,22 @@
 # Export Matrix And Alpha Clarity Milestone
 
-**最終更新:** 2026-11-19
+**最終更新:** 2026-12-07
 
 > 2026-06-07 作成
 
 > 2026-07-25 実装監査: `ExportMatrix`／variant／preset／cell rule の JSON schema、cell 解決、WorkspaceAutomation の resolve／job生成／現行 composition への queue 入口は実装を確認した。一方、本書の alpha clarity 要件（用途プリセットのUI、straight／premultiplied の比較、alpha edge check、export 前の警告集約）は別の出力基盤と部分的な警告に留まり、専用の一貫した preview／preflight workflow は未確認である。Matrix のデータ／automation 基盤は実装済み、UI と alpha 契約・検査は継続とする。
 
-**ステータス:** Export Matrix／preset／automation と出力設定ガイドは実装済み。AlphaState 契約（Phase 2/4 の配線）と alpha edge／fringe 検査（Phase 3 の检测方法）は実装済み。straight／premultiplied の比較 UI と runtime 検証は未完了
+**ステータス:** In Progress。グラファイトとブルーの画面を作業ツリーに実装中。実機表示および書き出しは未確認。
+
+## 2026-12-05 画面実装と受入条件
+
+デザイン参照は [Render Matrix](../design/render-matrix/README.md) と
+[初心者向けレンダー出力](../design/render-output-beginner/README.md)。
+
+- 初心者向け出力は用途・透過・アルファ方式を各ステップで操作する。「おすすめを適用」は透過ありの場合に ProRes 4444 / Straight を設定する。透過非対応の組み合わせでは確定を止める。輪郭の図は説明用の見本。
+- マトリックスは左で対象出力をチェックし、右で形式・透過・出力寸法を確認する。縦横比の枠は寸法比較用。フィット、クロップ、自動リフレームの結果は表示しない。キュー追加と、追加したジョブの選択レンダーを使い分ける。共通の出力先フォルダを指定できる。容量は、選択中の H.264 出力のうちビットレートを指定した件数について、音声を除く映像分を算出する。
+- 未確認の受入条件: 日本語・英語・簡体字・繁体字・韓国語で表示し、文字の折り返しとボタン操作を確認する。キュー側はリポジトリの対象ロケールも確認する。16:9 と 9:16 の H.264 を同時追加し、保存先が分かれ、動画の実寸が入力値と一致することを確認する。既存の待機ジョブが選択レンダーで開始されないことも確認する。
+- 半透明の縁を含む同一素材を ProRes 4444 と WebM / VP9 へ出力し、受け渡し先でアルファを読み込んだ結果を確認する。Premultiplied の指定は読み込み側の解釈を揃えて評価する。容量見積もりは既知のフレーム範囲とビットレート指定で確認する。Windows GUI 操作とビルド・テストはリポジトリの明示指示を受けて実施する。
 
 ## Update 2026-11-19 (AlphaState contract wiring)
 

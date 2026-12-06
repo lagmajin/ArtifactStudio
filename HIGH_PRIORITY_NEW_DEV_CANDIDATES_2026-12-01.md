@@ -1,6 +1,6 @@
 # 高優先度 新開発候補 6 件（未提案・コード根拠付き）
 
-**最終更新:** 2026-12-01
+**最終更新:** 2026-12-05
 **ステータス:** Not Started（調査のみ・設計／ビルド／実装は未着手）
 **対象:** `Artifact/` / `ArtifactCore/` / `ArtifactWidgets/`
 **位置づけ:** 既存 3 提案系列（NFP 33 件・DAW 30 件・VPO 17 件、2026-11-29 生成）と `docs/planned`（約 700 件）の**重複を除外した**新規候補。ここに無いものは既存 mile／提案索引側を参照すること。
@@ -80,6 +80,57 @@
 - **信頼度:** 高
 - **リスク／依存:** 見出しの表現ゆれで誤検知が出るため、検出は「候補列挙」までとし合否判定にはしない（既存 `tools/audit_alignment_references.py` と同じ運用方針）
 - **次の確認:** 80 件の見出しと「効果／コスト」列の実データ形式を確認し、正規化ルールを決める
+
+---
+
+## 附録: 2.5D モーショングラフィックス向け候補 5 件（2026-12-05 追加）
+
+既存基盤 4 件（Collapse Transformations / Camera Focus Rig / 2.5D Scene Builder / Depth-Linked Effects、`docs/planned/MILESTONES_BACKLOG.md:28-33`）とは重複しない隣接候補。カメラシェイク（3D 側実装済み、`docs/planned/MILESTONE_CAMERA_SHAKE_2026-07-09.md:5-10`）、文字の 3D 厚み（`docs/planned/MILESTONE_ADVANCED_TYPOGRAPHY_ENGINE_2026-03-29.md:34-39` の Phase 2）、Shadow Catcher（`docs/planned/MILESTONE_MOTION_EXTENDED_2026-06-02.md:166-169` の F-3）は既存計画があるため本附録から除外した。
+
+### A. Overscan Guard（カメラ移動時の端補償）
+
+- **種別:** 新規機能（品質）
+- **根拠:** Scene Builder はカメラドリーを主用途とし（`docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md:9-10`）、カメラ移動時の「穴・伸び」を評価課題とする（`:127`）。既存の Edge overlap は帯境界の継ぎ目対策のみ（`:47`, `:63`）で、カードの端を補償する項目は計画文書検索では見つからなかった（コード側の端サンプリング仕様は未確認）。
+- **価値:** 背景カードの端切れ・不足を防ぎ、パララックス演出の破綻を減らす。
+- **スコープ:** M
+- **信頼度:** 中
+- **リスク／次の確認:** 3D カードの UV・境界サンプリング仕様（clamp / mirror / 拡張）を確認し、文字カードでのミラー補償の見えを 1 シーンで検証する。Framing Guard（E）と組み合わせると「検出＋補償」になる。
+
+### B. Depth Prepare（深度の境界クリーンアップ）
+
+- **種別:** 品質（前段処理）
+- **根拠:** 深度推定は rd0–rd2 完了・製品統合未承認（`docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md:22`）。平滑化オプションはあるが（`:76`）、深度境界のにじみが「そのままカードの穴・伸びになる」と明記されている（`:187`）。
+- **価値:** Scene Builder Phase B の前段品質が上がり、輪郭の穴・背景漏れを減らせる。
+- **スコープ:** M
+- **信頼度:** 高
+- **リスク／次の確認:** 画像評価計画の事前固定が必須（`docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md:123`）。`hard_occlusion` / `text_card` fixture（`:139-140`）で境界保持平滑＋前景膨張のゲート案を先に固める。
+
+### C. Cinematic Move Presets（カメラ＋ピント＋深度演出の複合プリセット）
+
+- **種別:** 新規機能（UX）
+- **根拠:** Scene Builder Phase 3 のプリセットはドリー／トラック／オービットの最小 2 キーまで（`docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md:117-119`）。Focus Rig にレンズプリセットとラックフォーカス（`docs/planned/MILESTONE_CAMERA_FOCUS_RIG_2026-11-28.md:55-66`, `:116`）、Depth-Linked に Fog / Matte / Tint（`docs/planned/MILESTONE_DEPTH_LINKED_EFFECTS_2026-11-28.md:53-68`）がある。
+- **価値:** Product Reveal / Parallax Title / Map Zoom のような定番動きを、編集可能なキー列として一括適用できる。
+- **スコープ:** M
+- **信頼度:** 中
+- **リスク／次の確認:** Focus Rig / Depth-Linked の着順依存。生成キーは編集可能なキーとして残し、プリセットは事後編集を前提にする。3 プリセット分のキー表（カメラ／POI／フォーカス／深度値）を仕様に落とす。
+
+### D. Screen-Locked Overlay（画面固定レイヤー）
+
+- **種別:** 新規機能
+- **根拠:** Scene Builder のカードモードは Locked / Billboard のみ（`docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md:46`）。Collapse 時は親カメラを共有する（`docs/planned/MILESTONE_COLLAPSE_TRANSFORMATIONS_2026-11-28.md:26-30`）。画面固定カードの計画は文書検索では見つからなかった（未確認）。
+- **価値:** 2.5D 背景が動いてもロゴ・スーパー・HUD がブレない。部分視差（0–1）を付けると演出の自由度も上がる。
+- **スコープ:** S〜M
+- **信頼度:** 低〜中
+- **リスク／次の確認:** カードのワールド変換が確定する箇所への post-view 変換の可否、DOF / Fog との順序。変換確定位置とフックの有無を確認する。
+
+### E. Framing Guard（時間方向の見切れ事前チェック）
+
+- **種別:** UX（編集支援・品質）
+- **根拠:** Scene Builder のプレビューは生成時・カメラ移動の簡易確認まで（`docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md:49`, `:119`）。カメラフラスタムのオーバーレイ自体は既存基盤として記録されている（`docs/planned/MILESTONES_BACKLOG.md:1154`）。
+- **価値:** カメラアニメーション全体で「被写体がセーフ域を出る」「背景の端が露出する」フレーム範囲を一覧できる。
+- **スコープ:** M
+- **信頼度:** 中
+- **リスク／次の確認:** エディタ専用描画に留め、ホットパス（フレーム毎の文字列生成・大容量確保）を避ける。既存オーバーレイ経路で時間掃引表示が低コストか確認する。A（Overscan Guard）と対になる。
 
 ---
 

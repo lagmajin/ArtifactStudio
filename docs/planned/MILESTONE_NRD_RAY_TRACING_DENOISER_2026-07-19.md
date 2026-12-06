@@ -2,6 +2,8 @@
 
 # Milestone: NRD Ray-Tracing Denoiser Integration
 
+**最終更新:** 2026-12-07
+
 **Status:** Dependency staged; render-pass integration pending
 
 ## Scope
@@ -50,3 +52,9 @@ The first implementation target is `REBLUR_DIFFUSE_SPECULAR` in a temporal path.
 - NRD 専用の `IRayTracingDenoiser` contract、normal／view-Z／motion-vector／denoised output texture、DX12／Vulkan resource adapter、REBLUR dispatch は現行コードで確認できない。
 - `TemporalDenoiseEffect` は既存 2D rasterizer effect であり、NRD の RT path の実装証拠には含めない。
 - したがって本マイルストーンは `Dependency staged; render-pass integration pending` のままとする。NRD output、history reset、backend parity は未実装・未検証である。
+
+## 2026-12-06 実装追記（contract slice）
+
+- `Graphics.RayTracingManager` に `IRayTracingDenoiser` 契約（`RTDenoiserSettings` / `RTDenoiserFrameInputs` / `RTDenoiserResult`）とファクトリを追加した。
+- 現行実装はフォールバック専用の Null denoiser で、入力検証後に `FallbackRawOutput` を返す（呼び出し側は生RT出力をそのまま使用する）。`isAvailable()` は false のままである。
+- 残課題は補助テクスチャ（normal / view-Z / motion-vector）のRTシェーダ生成、D3D12/Vulkan のNRDリソース・状態アダプタ、NRD HLSL のDiligent経由コンパイルと実dispatch、履歴リセットの実接続である。ビルド・実機未確認。

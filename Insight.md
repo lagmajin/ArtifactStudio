@@ -1302,6 +1302,20 @@
 - **次に確認すべきこと:** 実機で Box zoom 確定・Esc 取消、IRR の 8 方向ハンドル、Alt+ダブルクリックのカメラフォーカスを確認する。ガイドは右クリックメニューからのみ作成でき、ルーラーからのドラッグ作成と Undo は未実装のまま。
 - **未検証:** 実機動作、D3D12/Vulkan parity、高 DPI 座標一致、ガイドのスナップ対象化（描画のみで TransformGizmo の `CustomGuide` には未接続）。ビルド・テストは未実施。
 
+## 2026-12-05: エンコーダーのビットレート欄は h264/h265/vp9 で死んでいた（三経路すべて CRF 固定）
+- **関連:** `ArtifactCore/src/Image/FFmpegEncoder.cpp:313-327`（native）、`Artifact/src/Render/ArtifactRenderQueueEncoder.cpp:740`（pipe 品質引数）、`Artifact/src/Render/ArtifactRenderQueueService.cpp:4096`（PNG連番→動画フォールバック）、`ArtifactRenderOutputSettingDialog.cpp:354`（サイズ見積り）。
+- **確認できた事実:** `FFmpegEncoderSettings::bitrateKbps` は h264/hevc/vp9 では読まれず `global_quality = crf * FF_QP2LAMBDA` 固定だった。pipe 経路も `-crf 18` 固定、フォールバックは無条件 `-b:v`。UI の Bitrate スピンボックスは 3 経路いずれでも効かず、サイズ見積りだけがそれを前提にしていた。さらに見積りは pipe-hw / pipe-vulkan でしか有効にならず、既定の Auto(GPU) では常に「見積れません」だった。
+- **価値または懸念:** 「UI に出ている設定が効かない」型の欠陥は機能不足より優先度が高い。`RateControlMode{Crf,Bitrate}` を job→settings→pipe 引数→ジョブJSON→完了履歴まで通し、既定は CRF のまま（保存済みジョブと基準画像を変えない）。libvpx は `-b:v 0` を付けないと CRF にならない点、HW 経路は元からビットレートベースなので SW 側だけ分岐する点に注意。
+- **次に確認すべきこと:** 同梱 ffmpeg.exe の libx265 が 10bit 対応か、NVENC で `-b:v` が実際に効くか（実測）。`ArtifactCore/src/Codec/EncoderSetting.cpp`（500行, `EncoderSettings`）が未配線のまま `FFmpegEncoderSettings` と二重化しており、`validateCodecContainerCombination` は常に true を返して呼び出し元ゼロ。
+- **未検証:** 実機エンコードでのサイズ/品質差、NVENC の CBR 挙動、AVIF/JPEG-XL がこの vcpkg の OIIO で書けるか。ビルド・テストは未実施（ユーザー指示によりビルドしない）。
+
+## 2026-12-05: 16/32-bit 連番は「書き出し側」では直せない。律速は MainRTVFormat が RGBA8
+- **関連:** `Artifact/include/Render/RenderConfig.ixx:38`（`MainRTVFormat = TEX_FORMAT_RGBA8_UNORM_SRGB`）、`Artifact/src/Render/ArtifactIRenderer.cpp:4443-4477`（`readbackTextureViewToFloatBuffer` は RGBA8 も受け入れて float へ拡張するだけ）、`ArtifactRenderQueueService.cpp:2917`（`FrameRenderOutput` は `QImage beauty` のみ）、`ImageExporter.cpp:232-311`（`write_image` に UINT8 を渡す）。
+- **確認できた事実:** `docs/analysis/MINOR_FORMAT_IMPORT_EXPORT_AUDIT_2026-11-20.md` ★9 は「QImage 経由で 8-bit 化」と書いているが、実際の律速はさらに上流で、**レンダーターゲット自体が `RGBA8_UNORM_SRGB`**。`readbackToImageF32()` は float を返すが、8-bit UNORM テクスチャから読めば 8-bit 量子化値を float に広げただけ。したがって 16-bit PNG / 32-bit EXR を `ImageExporter::write(ImageBuf)` に流しても精度は 8-bit のまま。Deep EXR と multi-channel AOV だけは別 readback 経路なので影響外。
+- **価値または懸念:** 「書き出し層を直せば 16/32-bit になる」という読みは誤り。RT を float（`RGBA16_FLOAT`/`RGBA32_FLOAT`）へ切り替える設計判断と、シェーダ・スワップチェーン・メモリ帯域への影響評価が必要。この修正は数行では終わらないので、UI で 16/32-bit を選べるのに 8-bit で出る現状は、少なくとも preflight で警告すべき欠陥。
+- **次に確認すべきこと:** `MainRTVFormat` を実行時可変にした場合の影響範囲（`shaderManager_.initialize` / `createBuffers` が constexpr 前提になっている箇所が 10+）、`RGBA16_FLOAT` RT での sRGB 書き込みの扱い、オフスクリーン経路（`ArtifactOffscreenCompositionRenderer`）が別 RT を使っているか。
+- **未検証:** float RT 化の実測コスト、D3D12/Vulkan parity、既存の基準画像との差分。ビルド・テストは未実施。
+
 ## 2026-12-05: VP のパス overlay 可視性は二重系統（LineDebugKind と個別 bool）で、MotionPath だけ後者に残っている
 
 - **関連:** `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx:225-238`（`LineDebugKind`）、`ArtifactCompositionRenderControllerImpl.cpp:1962`（`lineDebugVisibility_` 既定値、MotionPath=false）、`ArtifactCompositionRenderControllerOverlays.cpp:4379` 付近と `FrameExecution.cpp:6827`（`showMotionPathOverlay_` ゲート）、`Editor.cpp:12694`（設定永続化）。
@@ -1309,3 +1323,11 @@
 - **価値または懸念:** 次にパス overlay 系を触る場合は、`showMotionPathOverlay_` を `LineDebugKind::MotionPath` へ一本化する移行（既定値の読み替えと設定キー移行を伴う）を先に設計すべき。安易に kind 側だけ既定 true へ変えると、bool 側を OFF にしているユーザー設定を壊す。
 - **次に確認すべきこと:** `compositionShowMotionPathOverlay` 設定の保存範囲（プロジェクト単位かアプリ単位か）と、kind 既定 false のまま実害が出た報告の有無。あわせて DCC パリティ文書（`MILESTONE_VIEWPORT_DCC_PARITY_2026-09-22.md:364`）の「永続ガイド未実装」表記は実態（`addProjectGuideAtViewportPos`＋Undo 実装済み）と食い違うため、文書側の追随も要る。
 - **未検証:** ビルド・実機未実施（AGENTS.md のビルド禁止に従い、許可後に確認）。
+
+## 2026-12-06: Solid2DLayer は製品から生成されない死にクラスだった（テストのみ使用）。二重castの欠落が3箇所のバグになっていた
+
+- **関連:** `Artifact/src/Layer/ArtifactLayerFactory.cpp:94`（Solid は SolidImageLayer のみ生成）、削除した `ArtifactSolid2DLayer`（593行）、`ArtifactTimelineWidget.cpp:393`、`ArtifactLayerPanelWidget.cpp:1089`、`ArtifactCompositionRenderControllerGpuPasses.cpp:2555`（`classifyLayerCategory`）。
+- **確認できた事実:** 旧 `ArtifactSolid2DLayer` と新 `ArtifactSolidImageLayer` は公開API・JSON形式（`type=LayerType::Solid`、solidColor/solidGradient* キー）が同一で、新側はそのスーパーセット（source override/toQImage/thumbnail/solidColorKeyframes）。製品コードはファクトリ経由でのみ新側を生成し、旧側を生成する経路はテスト3ファイルのみだった。ところが表示側の複数箇所が旧側しかcastしておらず、新側レイヤーが取りこぼされていた：タイムライン色（旧側castのみ→新側はフォールバック色）、レイヤーパネルのアイコン種別（フォールバックSolidで偶然一致）、`classifyLayerCategory` の名前マッチ（新側クラス名が無く Image カテゴリに落ちるため、P0-4種別フィルタのSolidビットが実レイヤーに効かなかった）。2026-12-06に旧クラスと全分岐を削除し新側へ一本化（製品約25ファイル＋テスト3ファイル）。
+- **価値または懸念:** 「旧クラスは互換用に残す」判断は、生成経路が消えた時点で陳腐化する。残置する間もcast側の更新漏れが静かにバグ化するため、クラスを残すなら「誰が生成するか」を文書化するか、生成経路ごと凍結宣言が必要だった。今後の類似整理（旧2D系など）では、削除前に「生成経路ゼロ＋JSON同一＋APIスーパーセット」の3点を確認すると安全に消せる。
+- **次に確認すべきこと:** ビルドと関連テスト（CompositionLayerMask / MotionBlurLayerPersistence / Model3DLightCompositionIntegration）の実行。カテゴリ名 `CompositionViewportLayerCategory::Solid2D` は名称のみ残存（ビット値不変で互換維持、全箇所の改名は別途判断）。
+- **未検証:** ビルド・テスト・実機未実施（AGENTS.md のビルド禁止に従い、許可後に確認）。
