@@ -17,9 +17,11 @@
             }
         },
         {
-            "name": "x64-Debug",
-            "displayName": "x64 Debug (MSVC v143)",
+            "name": "x64-Debug-MSVC",
+            "displayName": "x64 Debug (MSVC compatibility lane)",
             "inherits": "default",
+            "binaryDir": "${sourceDir}/out/build/x64-Debug",
+            "installDir": "${sourceDir}/out/install/x64-Debug",
             "toolchainFile": "${sourceDir}/cmake/toolchain-msvc-v143.cmake",
             "architecture": {
                 "value": "x64",
@@ -35,25 +37,27 @@
             }
         },
         {
-            "name": "x64-Debug-Agent",
-            "displayName": "x64 Debug (isolated agent build)",
-            "inherits": "x64-Debug",
+            "name": "x64-Debug-Agent-MSVC",
+            "displayName": "x64 Debug (MSVC compatibility agent build)",
+            "inherits": "x64-Debug-MSVC",
             "binaryDir": "${sourceDir}/out/build/x64-Debug-Agent",
             "installDir": "${sourceDir}/out/install/x64-Debug-Agent"
         },
         {
-            "name": "x64-Debug-Tests",
-            "displayName": "x64 Debug + CTest suites (shared agent build tree)",
-            "description": "Configures the x64-Debug-Agent build tree with ARTIFACT_BUILD_TESTS=ON. Same generator, toolchain, compiler and configuration as the shared agent tree, so existing library/module artifacts are reused.",
-            "inherits": "x64-Debug-Agent",
+            "name": "x64-Debug-Tests-MSVC",
+            "displayName": "CTest (x64 Debug, MSVC compatibility lane)",
+            "description": "Configures the MSVC compatibility agent build tree with ARTIFACT_BUILD_TESTS=ON.",
+            "inherits": "x64-Debug-Agent-MSVC",
             "cacheVariables": {
                 "ARTIFACT_BUILD_TESTS": "ON"
             }
         },
         {
-            "name": "x64-Release",
-            "displayName": "x64 Release (MSVC v143)",
-            "inherits": "x64-Debug",
+            "name": "x64-Release-MSVC",
+            "displayName": "x64 Release (MSVC compatibility lane)",
+            "inherits": "x64-Debug-MSVC",
+            "binaryDir": "${sourceDir}/out/build/x64-Release",
+            "installDir": "${sourceDir}/out/install/x64-Release",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
@@ -81,6 +85,40 @@
             },
             "environment": {
                 "PATH": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin;$penv{PATH}"
+            }
+        },
+        {
+            "name": "x64-Debug",
+            "displayName": "x64 Debug (clang-cl, MSVC ABI)",
+            "inherits": "x64-Debug-ClangCL",
+            "binaryDir": "${sourceDir}/out/build/x64-Debug-ClangCL",
+            "installDir": "${sourceDir}/out/install/x64-Debug-ClangCL"
+        },
+        {
+            "name": "x64-Debug-Agent",
+            "displayName": "x64 Debug (shared clang-cl agent build)",
+            "inherits": "x64-Debug",
+            "binaryDir": "${sourceDir}/out/build/x64-Debug-ClangCL",
+            "installDir": "${sourceDir}/out/install/x64-Debug-ClangCL"
+        },
+        {
+            "name": "x64-Debug-Tests",
+            "displayName": "x64 Debug + CTest (clang-cl shared build tree)",
+            "description": "Enables project tests and the ray tracing acceptance fixture in the existing clang-cl build tree.",
+            "inherits": "x64-Debug-Agent",
+            "cacheVariables": {
+                "ARTIFACT_BUILD_TESTS": "ON",
+                "ARTIFACT_ENABLE_RAY_TRACING_TEST": "ON"
+            }
+        },
+        {
+            "name": "x64-Release",
+            "displayName": "x64 Release (clang-cl, MSVC ABI)",
+            "inherits": "x64-Debug",
+            "binaryDir": "${sourceDir}/out/build/x64-Release-ClangCL",
+            "installDir": "${sourceDir}/out/install/x64-Release-ClangCL",
+            "cacheVariables": {
+                "CMAKE_BUILD_TYPE": "Release"
             }
         },
         {
@@ -147,27 +185,37 @@
     ],
     "buildPresets": [
         {
-            "name": "x64-Debug-Agent",
-            "configurePreset": "x64-Debug-Agent",
+            "name": "x64-Debug-Agent-MSVC",
+            "configurePreset": "x64-Debug-Agent-MSVC",
             "jobs": 1,
             "environment": {
                 "VSLANG": "1033"
             }
         },
         {
-            "name": "x64-Debug-Tests",
-            "configurePreset": "x64-Debug-Tests",
+            "name": "x64-Debug-Tests-MSVC",
+            "configurePreset": "x64-Debug-Tests-MSVC",
             "jobs": 4,
             "environment": {
                 "VSLANG": "1033"
             }
+        },
+        {
+            "name": "x64-Debug-Agent",
+            "configurePreset": "x64-Debug-Agent",
+            "jobs": 1
+        },
+        {
+            "name": "x64-Debug-Tests",
+            "configurePreset": "x64-Debug-Tests",
+            "jobs": 4
         }
     ],
     "testPresets": [
         {
-            "name": "x64-Debug-Tests",
-            "displayName": "CTest (x64 Debug, shared agent build tree)",
-            "configurePreset": "x64-Debug-Tests",
+            "name": "x64-Debug-Tests-MSVC",
+            "displayName": "CTest (x64 Debug, MSVC compatibility lane)",
+            "configurePreset": "x64-Debug-Tests-MSVC",
             "configuration": "Debug",
             "output": {
                 "outputOnFailure": true,
@@ -181,6 +229,22 @@
             },
             "environment": {
                 "VSLANG": "1033"
+            }
+        },
+        {
+            "name": "x64-Debug-Tests",
+            "displayName": "CTest (x64 Debug, clang-cl)",
+            "configurePreset": "x64-Debug-Tests",
+            "configuration": "Debug",
+            "output": {
+                "outputOnFailure": true,
+                "outputJUnitFile": "${sourceDir}/out/test-results/${presetName}/results.xml"
+            },
+            "execution": {
+                "noTestsAction": "error",
+                "stopOnFailure": false,
+                "jobs": 4,
+                "timeout": 300
             }
         }
     ]

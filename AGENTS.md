@@ -1,6 +1,6 @@
 # AGENTS
 
-**最終更新:** 2026-11-30
+**最終更新:** 2026-12-06
 
 ### Windows UI 操作の既定禁止
 
@@ -242,6 +242,14 @@ C++20 modules の再発防止ルール:
 - ロケールは `ArtifactUiTest --lang <code>`（`tools/capture_ui_test.py --language <code>`）で明示し、保存済み設定や OS の言語に依存させない。
 - ピクセル比較には同じロケールの基準画像を使う。基準画像がない言語は英語画像との厳密差分を合否に使わず、文字欠け、クリッピング、折り返し、RTL レイアウト、フォールバック表示を確認してキャプチャを記録する。
 - 変更対象の UI が未翻訳／フォールバック文字列を含む場合も、その状態を言語別に確認し、翻訳漏れやレイアウト崩れを報告する。
+
+### Windows の標準 C++ ツールチェーン
+
+- ArtifactStudio の Windows 標準コンパイラは Clang 系とし、通常の configure / build / test / capture では `clang-cl`（MSVC ABI）を使う。標準プリセットは `x64-Debug`、`x64-Debug-Agent`、`x64-Debug-Tests`、`x64-Release` とする。
+- `x64-Debug-MSVC`、`x64-Debug-Agent-MSVC`、`x64-Debug-Tests-MSVC`、`x64-Release-MSVC` は既存環境との互換・原因調査用に限る。ユーザーが MSVC を明示した場合を除き、標準作業で選ばない。
+- upstream `clang++` の `x64-Debug-ClangXX-MsvcAbi` は別フロントエンドの互換性検証用であり、Windows 標準の代替として自動選択しない。Clang 系の preset が失敗しても MSVC へ黙って切り替えない。
+- configure 前に binary directory の `CMakeCache.txt` を確認し、source directory、generator、compiler path / compiler ID、toolchain file、build configuration、target ABI が選択した preset と一致することを確かめる。不一致の cache や `.obj` / `.ifc` / `.pch` / `.pdb` を別ツールチェーンで再利用しない。
+- Clang の標準テスト tree は `x64-Debug-Tests` を使い、ray tracing acceptance fixture は同 preset の `ARTIFACT_ENABLE_RAY_TRACING_TEST` で有効化する。capture は headless の既存テスト経路を使い、Windows デスクトップの表示・入力操作を行わない。
 
 ### CMake モジュール登録ルール
 
