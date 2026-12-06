@@ -11,6 +11,7 @@ import Artifact.Layer.Light;
 import Artifact.Layers.Model3D;
 import Color.Float;
 import Math.Vec;
+import Core.Light;
 
 namespace {
 
@@ -110,6 +111,7 @@ TEST(LightLayerTest, ClampsAndRoundTripsSpotAndLinkSettings)
     source.setGoboIntensity(1.5f);
     source.setGoboRotation(ArtifactCore::Units::Degrees{725.0f});
     source.setGoboInvert(true);
+    source.setIesProfilePath(QStringLiteral("profiles/spot.ies"));
     source.setLightLinkMode(Artifact::LightLinkMode::IncludeOnly);
     source.setLinkedLayerIdsText(QStringLiteral("layer-a,layer-b"));
 
@@ -132,9 +134,44 @@ TEST(LightLayerTest, ClampsAndRoundTripsSpotAndLinkSettings)
     EXPECT_FLOAT_EQ(restored.goboIntensity(), 1.0f);
     EXPECT_FLOAT_EQ(restored.goboRotation().value, 5.0f);
     EXPECT_TRUE(restored.goboInvert());
+    EXPECT_FALSE(restored.iesProfilePath().isEmpty());
+    EXPECT_TRUE(restored.iesProfilePath().endsWith(QStringLiteral("spot.ies")));
     EXPECT_EQ(restored.lightLinkMode(), Artifact::LightLinkMode::IncludeOnly);
     EXPECT_EQ(restored.linkedLayerIdsText(),
               QStringLiteral("layer-a,layer-b"));
+}
+
+TEST(LightLayerTest, SceneLightSnapshotAndLinkFilterAreShared)
+{
+    Artifact::ArtifactLightLayer light;
+    light.setLightType(Artifact::LightType::Spot);
+    light.setIntensity(ArtifactCore::Units::Percent{200.0f});
+    light.setConeAngle(ArtifactCore::Units::Degrees{60.0f});
+    light.setConeFeather(ArtifactCore::Units::Degrees{20.0f});
+    light.setConeLength(ArtifactCore::Units::Pixels{300.0f});
+    light.setShadowRadius(ArtifactCore::Units::Pixels{20.0f});
+
+    const auto scene = light.toSceneLight();
+    EXPECT_EQ(scene.type(), ArtifactCore::LightType::Spot);
+    // Intensity percent -> radiance multiplier.
+    EXPECT_FLOAT_EQ(scene.intensity(), 2.0f);
+    // Feather narrows the inner cutoff: (60 - 20) / 2 = 20 deg.
+    EXPECT_FLOAT_EQ(scene.spotInnerCutoff().value, 20.0f);
+    EXPECT_FLOAT_EQ(scene.spotOuterCutoff().value, 30.0f);
+    // UI radius 20 -> Core softness 2 (MeshRenderer clamps 0..2).
+    EXPECT_FLOAT_EQ(scene.shadowSoftness(), 2.0f);
+
+    Artifact::ArtifactLightLayer target;
+    light.setLightLinkMode(Artifact::LightLinkMode::All);
+    EXPECT_TRUE(light.affectsLayer(&target));
+    light.setLightLinkMode(Artifact::LightLinkMode::ExcludeList);
+    light.setExcludedLayerIdsText(target.id().toString());
+    EXPECT_FALSE(light.affectsLayer(&target));
+    light.setLightLinkMode(Artifact::LightLinkMode::IncludeOnly);
+    light.setLinkedLayerIdsText(target.id().toString());
+    EXPECT_TRUE(light.affectsLayer(&target));
+    light.setLinkedLayerIdsText(QStringLiteral("some-other-layer"));
+    EXPECT_FALSE(light.affectsLayer(&target));
 }
 
 TEST(LightLayerTest, PropertyEditsUpdateLayerAndSerializedState)

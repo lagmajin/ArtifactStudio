@@ -34,7 +34,12 @@ function(artifact_add_test target_name)
     )
 
     if(ARTIFACT_FRONTEND_MSVC)
-        target_compile_options(${target_name} PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP)
+        target_compile_options(${target_name} PRIVATE
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+        )
     endif()
 
     # Qt and other shared dependencies are not in the test's output directory,
@@ -350,7 +355,12 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_LAYER_MASK_TEST)
         CXX_STANDARD_REQUIRED ON
     )
     if(ARTIFACT_FRONTEND_MSVC)
-        target_compile_options(ArtifactMaskVisualTest PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP)
+        target_compile_options(ArtifactMaskVisualTest PRIVATE
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+        )
     endif()
     add_test(NAME ArtifactMaskVisualTest
         COMMAND ArtifactMaskVisualTest "${CMAKE_BINARY_DIR}/mask-visual-output/$<CONFIG>"

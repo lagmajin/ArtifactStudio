@@ -81,7 +81,7 @@ import Artifact.Layer.AdjustableLayer;
 import Artifact.Layers.Model3D;
 import Artifact.Layer.Particle;
 import Artifact.Layer.Image;
-import Artifact.Layer.Solid2D;
+import Artifact.Layers.SolidImage;
 import Artifact.Layer.Shape;
 import Artifact.Layer.Text;
 import Layer.Blend;
@@ -556,7 +556,7 @@ void exerciseCompositionLight(Artifact::LightType type,
         light->transform3D().setCurrentPositionZ(350.0f);
         light->transform3D().setCurrentRotationY(180.0f);
     }
-    std::array<decltype(ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>()),
+    std::array<decltype(ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>()),
                16> deferredPacketLayers{};
     const int deferredPacketLayerCount = 16;
     if (verifyAsyncWorkerRecording || verifyDeferredShadowOverlap) {
@@ -567,7 +567,7 @@ void exerciseCompositionLight(Artifact::LightType type,
         // materially changing the captured lighting image.
         for (int index = 0; index < deferredPacketLayerCount; ++index) {
             auto packetLayer =
-                ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+                ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
             ASSERT_TRUE(packetLayer);
             deferredPacketLayers[static_cast<std::size_t>(index)] = packetLayer;
             packetLayer->setLayerName(
@@ -2060,7 +2060,7 @@ TEST(Model3DLightCompositionIntegrationTest,
         params);
     ASSERT_TRUE(composition);
 
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     layer->setLayerName(QStringLiteral("Masked solid"));
     layer->setSize(320, 240);
@@ -2846,7 +2846,7 @@ TEST(Model3DLightCompositionIntegrationTest,
         ArtifactCore::CompositionID(QStringLiteral("present-readback-contract")),
         params);
 
-    auto redLayer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto redLayer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(redLayer);
     redLayer->setLayerName(QStringLiteral("Red probe"));
     redLayer->setSize(kViewportSize.width(), kViewportSize.height());
@@ -2949,14 +2949,14 @@ TEST(Model3DLightCompositionIntegrationTest,
         ArtifactCore::CompositionID(QStringLiteral("zoom-lod-visibility")),
         params);
 
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     layer->setLayerName(QStringLiteral("LOD threshold probe"));
     layer->setSize(12, 12);
     layer->setColor(ArtifactCore::FloatColor(1.0f, 0.1f, 0.1f, 1.0f));
     ASSERT_TRUE(composition->appendLayerTop(layer).success);
 
-    auto subpixelLayer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto subpixelLayer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(subpixelLayer);
     subpixelLayer->setLayerName(QStringLiteral("Subpixel LOD probe"));
     subpixelLayer->setSize(2, 2);
@@ -2964,7 +2964,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     ASSERT_TRUE(composition->appendLayerTop(subpixelLayer).success);
 
     auto mediumBoundaryLayer =
-        ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+        ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(mediumBoundaryLayer);
     mediumBoundaryLayer->setLayerName(QStringLiteral("Medium boundary LOD probe"));
     mediumBoundaryLayer->setSize(4, 4);
@@ -2973,7 +2973,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     ASSERT_TRUE(composition->appendLayerTop(mediumBoundaryLayer).success);
 
     auto lowBoundaryLayer =
-        ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+        ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(lowBoundaryLayer);
     lowBoundaryLayer->setLayerName(QStringLiteral("Low boundary LOD probe"));
     lowBoundaryLayer->setSize(32, 32);
@@ -2981,7 +2981,7 @@ TEST(Model3DLightCompositionIntegrationTest,
         ArtifactCore::FloatColor(0.9f, 0.7f, 0.1f, 1.0f));
     ASSERT_TRUE(composition->appendLayerTop(lowBoundaryLayer).success);
 
-    auto thinLayer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto thinLayer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(thinLayer);
     thinLayer->setLayerName(QStringLiteral("Single-axis LOD probe"));
     thinLayer->setSize(64, 1);
@@ -2989,7 +2989,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     ASSERT_TRUE(composition->appendLayerTop(thinLayer).success);
 
     auto tallThinLayer =
-        ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+        ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(tallThinLayer);
     tallThinLayer->setLayerName(QStringLiteral("Vertical single-axis LOD probe"));
     tallThinLayer->setSize(1, 64);
@@ -3179,7 +3179,7 @@ TEST(Model3DLightCompositionIntegrationTest,
         params);
     ASSERT_TRUE(composition);
 
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     layer->setLayerName(QStringLiteral("Tiny Gaussian overscan LOD probe"));
     layer->setSize(1, 1);
@@ -3194,7 +3194,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     ASSERT_TRUE(composition->appendLayerTop(layer).success);
 
     auto unexpandedLayer =
-        ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+        ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(unexpandedLayer);
     unexpandedLayer->setLayerName(QStringLiteral("Unexpanded tiny LOD control"));
     unexpandedLayer->setSize(1, 1);
@@ -3308,7 +3308,7 @@ TEST(Model3DLightCompositionIntegrationTest,
         params);
     ASSERT_TRUE(composition);
 
-    auto staticSolid = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto staticSolid = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(staticSolid);
     staticSolid->setLayerName(QStringLiteral("Static green solid"));
     staticSolid->setSize(54, 38);
@@ -3317,7 +3317,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     ASSERT_TRUE(composition->appendLayerBottom(staticSolid).success);
 
     auto twoPointFiveDLayer =
-        ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+        ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(twoPointFiveDLayer);
     twoPointFiveDLayer->setLayerName(QStringLiteral("Animated 2.5D solid"));
     twoPointFiveDLayer->setSize(42, 32);
@@ -3953,7 +3953,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     auto composition = ArtifactCore::makeShared<Artifact::ArtifactComposition3D>(
         ArtifactCore::CompositionID(QStringLiteral("interactive-region-snapshot")),
         params);
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     layer->setSize(80, 60);
     layer->setColor(ArtifactCore::FloatColor(0.9f, 0.2f, 0.1f, 1.0f));
@@ -4051,7 +4051,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     ASSERT_TRUE(created.success);
     auto composition = projects.currentComposition();
     ASSERT_TRUE(composition);
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     layer->setSize(80, 60);
     layer->setColor(ArtifactCore::FloatColor(0.9f, 0.2f, 0.1f, 1.0f));
@@ -4150,7 +4150,7 @@ TEST(Model3DLightCompositionIntegrationTest,
     auto composition = ArtifactCore::makeShared<Artifact::ArtifactComposition3D>(
         ArtifactCore::CompositionID(QStringLiteral("gpu-blur-lod")), params);
 
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     layer->setSize(100, 100);
     layer->setColor(ArtifactCore::FloatColor(1.0f, 0.8f, 0.2f, 1.0f));

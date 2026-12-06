@@ -43,7 +43,7 @@
 import Artifact.Application.Manager;
 import Artifact.Composition.Abstract;
 import Artifact.Composition.InitParams;
-import Artifact.Layer.Solid2D;
+import Artifact.Layers.SolidImage;
 import Artifact.Mask.LayerMask;
 import Artifact.Mask.Path;
 import Artifact.Widgets.CompositionRenderController;
@@ -308,7 +308,7 @@ private:
             return;
         }
 
-        layer_ = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+        layer_ = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
         if (!layer_) {
             fail(QStringLiteral("Solid layer fixture creation failed"));
             return;
@@ -414,7 +414,7 @@ private:
     QWidget* viewportHost_ = nullptr;
     Artifact::CompositionRenderController* controller_ = nullptr;
     Artifact::ArtifactCompositionPtr composition_;
-    decltype(ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>()) layer_;
+    decltype(ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>()) layer_;
     QImage presentedFrame_;
 };
 

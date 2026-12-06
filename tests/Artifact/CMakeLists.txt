@@ -188,6 +188,42 @@ set_tests_properties(ArtifactMotionBlurLayerPersistenceContractTest PROPERTIES
     RUN_SERIAL TRUE
 )
 
+artifact_add_test(ArtifactCompositionRefiningTrackerTest
+    SOURCES
+        CompositionRefiningTrackerTest.cpp
+    LIBS
+        ArtifactAppRuntime
+)
+set_target_properties(ArtifactCompositionRefiningTrackerTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+)
+set_tests_properties(ArtifactCompositionRefiningTrackerTest PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+    ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:$<TARGET_FILE_DIR:ArtifactCompositionRefiningTrackerTest>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:ArtifactCompositionRefiningTrackerTest>/platforms"
+    LABELS "viewport;refining;contract"
+    TIMEOUT 60
+    RUN_SERIAL TRUE
+)
+
+artifact_add_test(ArtifactGaussianSplatLayerTest
+    SOURCES
+        GaussianSplatLayerTest.cpp
+    LIBS
+        ArtifactAppRuntime
+)
+set_target_properties(ArtifactGaussianSplatLayerTest PROPERTIES
+    RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+)
+set_tests_properties(ArtifactGaussianSplatLayerTest PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+    ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:$<TARGET_FILE_DIR:ArtifactGaussianSplatLayerTest>;QT_QPA_PLATFORM_PLUGIN_PATH=set:$<TARGET_FILE_DIR:ArtifactGaussianSplatLayerTest>/platforms"
+    LABELS "gaussian-splat;layer;serialization;offscreen;contract"
+    TIMEOUT 60
+    RUN_SERIAL TRUE
+)
+
 set_target_properties(ArtifactTextAnimatorLayerContractTest PROPERTIES
     RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
 )
@@ -528,7 +564,13 @@ function(artifact_fx_studio_sources target)
         CXX_STANDARD_REQUIRED ON
     )
     if(ARTIFACT_FRONTEND_MSVC)
-        target_compile_options(${target} PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP /WX-)
+        target_compile_options(${target} PRIVATE
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX-
+        )
     endif()
 endfunction()
 
@@ -632,7 +674,13 @@ function(artifact_curve_editor_sources target)
         CXX_STANDARD_REQUIRED ON
     )
     if(ARTIFACT_FRONTEND_MSVC)
-        target_compile_options(${target} PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP /WX-)
+        target_compile_options(${target} PRIVATE
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX-
+        )
     endif()
 endfunction()
 
@@ -2217,7 +2265,11 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
     )
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactRenderQueueLayerImageIntegrationTest
-            PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP
+            PRIVATE
+                $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+                /Zc:__cplusplus
+                /utf-8
+                $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
         )
     endif()
     set_target_properties(ArtifactRenderQueueLayerImageIntegrationTest PROPERTIES
@@ -2562,7 +2614,11 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
     )
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactPipelineIntegrationTest PRIVATE
-            /Zf /Zc:__cplusplus /utf-8 /MP /WX-
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX-
         )
     endif()
     add_test(NAME ArtifactPipelineIntegrationTest
@@ -3410,7 +3466,10 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_LAYER_TEST
     endif()
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactModel3DLightCompositionIntegrationTest PRIVATE
-            /Zf /Zc:__cplusplus /utf-8 /MP
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
         )
     endif()
     set_target_properties(ArtifactModel3DLightCompositionIntegrationTest PROPERTIES

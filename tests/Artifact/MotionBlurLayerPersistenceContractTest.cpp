@@ -8,7 +8,7 @@
 #include <memory>
 
 import Artifact.Layer.Camera;
-import Artifact.Layer.Solid2D;
+import Artifact.Layers.SolidImage;
 import Math.Vec;
 import Memory.SharedPtr;
 import Property.Abstract;
@@ -24,7 +24,7 @@ const QString kMotionBlurSamples = QStringLiteral("layer.2_5d.motionBlurSamples"
 
 TEST(MotionBlurLayerPersistenceContractTest, TwoPointFiveDSettingsSurviveProjectJson)
 {
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     ASSERT_TRUE(layer->setLayerPropertyValue(
         QStringLiteral("layer.2_5d.enabled"), true));
@@ -40,7 +40,7 @@ TEST(MotionBlurLayerPersistenceContractTest, TwoPointFiveDSettingsSurviveProject
                 270.0, 1e-4);
     EXPECT_EQ(twoPointFiveD.value(QStringLiteral("motionBlurSamples")).toInt(), 6);
 
-    auto restored = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto restored = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(restored);
     restored->fromJsonProperties(json);
     // The 2.5D setters write layer state directly, so the property cache is
@@ -62,7 +62,7 @@ TEST(MotionBlurLayerPersistenceContractTest, TwoPointFiveDSettingsSurviveProject
 
 TEST(MotionBlurLayerPersistenceContractTest, MotionBlurToggleIsUndoable)
 {
-    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolid2DLayer>();
+    auto layer = ArtifactCore::makeShared<Artifact::ArtifactSolidImageLayer>();
     ASSERT_TRUE(layer);
     ASSERT_TRUE(layer->setLayerPropertyValue(
         QStringLiteral("layer.2_5d.enabled"), true));

@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <limits>
+#include <string>
 
 import Core.Light;
 import Float3;
@@ -16,6 +17,16 @@ using ArtifactCore::Units::Degrees;
 using ArtifactCore::Units::Pixels;
 
 } // namespace
+
+TEST(LightContractTest, IesProfilePathRoundTripsThroughTheLightContract)
+{
+    Light light;
+    EXPECT_TRUE(light.iesProfilePath().empty());
+    light.setIesProfilePath("profiles/spot.ies");
+    EXPECT_EQ(light.iesProfilePath(), std::string("profiles/spot.ies"));
+    light.setIesProfilePath(std::string{});
+    EXPECT_TRUE(light.iesProfilePath().empty());
+}
 
 TEST(LightContractTest, DirectionNormalizesAndZeroInputKeepsLastValidDirection)
 {

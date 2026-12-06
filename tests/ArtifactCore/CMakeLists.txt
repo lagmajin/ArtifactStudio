@@ -23,6 +23,28 @@ if(ARTIFACT_BUILD_TESTS)
         TIMEOUT 30
     )
 
+    artifact_add_test(ArtifactCoreGaussianSplatLoaderTest
+        SOURCES
+            GaussianSplatLoaderTest.cpp
+        LIBS
+            ArtifactCore
+    )
+    set_tests_properties(ArtifactCoreGaussianSplatLoaderTest PROPERTIES
+        LABELS "core;gaussian-splat;ply;cpu;contract;standalone"
+        TIMEOUT 30
+    )
+
+    artifact_add_test(ArtifactCoreRayTracingDenoiserContractTest
+        SOURCES
+            RayTracingDenoiserContractTest.cpp
+        LIBS
+            ArtifactCore
+    )
+    set_tests_properties(ArtifactCoreRayTracingDenoiserContractTest PROPERTIES
+        LABELS "core;ray-tracing;denoiser;cpu;contract;standalone"
+        TIMEOUT 30
+    )
+
     artifact_add_test(ArtifactCoreMeshShaderLodStandaloneTest
         SOURCES MeshShaderLodStandaloneTest.cpp
         LIBS ArtifactCore
@@ -641,6 +663,9 @@ artifact_add_test(ArtifactCoreIESProfileContractTest
     SOURCES
         IESProfileContractTest.cpp
     LIBS
+        # Light.IESProfile lives in the split ArtifactCoreLight target, so the
+        # provider has to be listed explicitly (same as ArtifactCoreEnvironment).
+        ArtifactCoreLight
         ArtifactCore
 )
 set_tests_properties(ArtifactCoreIESProfileContractTest PROPERTIES
@@ -2341,7 +2366,11 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_BUILD_TRANSITION_TEST)
     )
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactTransitionTestModules PRIVATE
-            /Zf /Zc:__cplusplus /utf-8 /MP /WX-
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX-
         )
     endif()
 
@@ -2365,7 +2394,11 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_BUILD_TRANSITION_TEST)
         )
         if(ARTIFACT_FRONTEND_MSVC)
             target_compile_options(${target} PRIVATE
-                /Zf /Zc:__cplusplus /utf-8 /MP /WX-
+                $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+                /Zc:__cplusplus
+                /utf-8
+                $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+                /WX-
             )
         endif()
     endfunction()
@@ -2412,7 +2445,11 @@ if(ARTIFACT_BUILD_TRANSITION_TEST)
     )
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactTransitionMcpTest PRIVATE
-            /Zf /Zc:__cplusplus /utf-8 /MP /WX-
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX-
         )
     endif()
     if(WIN32)
