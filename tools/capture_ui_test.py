@@ -22,7 +22,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--output", required=True, type=Path, help="PNG output path")
     parser.add_argument(
         "--language",
-        choices=("ja", "en", "zh", "zh-TW", "ko", "fr", "de", "es", "pt", "ru", "ar"),
+        choices=("ja", "en", "zh", "zh-TW", "ko", "fr", "de", "es", "pt", "ru", "ar", "it", "nl", "pl", "tr"),
         default="en",
         help="UI language passed to ArtifactUiTest.exe via --lang (default: en)",
     )

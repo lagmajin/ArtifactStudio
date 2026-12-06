@@ -20,7 +20,7 @@ def leaves(value, prefix=""):
 
 base = Path("Artifact/translations")
 sets = {n: set(leaves(json.loads((base / f"{n}.json").read_text(encoding="utf-8"))))
-        for n in ("en", "ja", "zh", "zh-TW", "ko", "fr", "de", "es", "pt", "ru", "ar")}
+        for n in ("en", "ja", "zh", "zh-TW", "ko", "fr", "de", "es", "pt", "ru", "ar", "it", "nl", "pl", "tr")}
 for n, s in sets.items():
     print(f"{n}: {len(s)}")
 print()
@@ -31,7 +31,7 @@ print()
 # Report keys defined in English but absent from each locale. Previously only
 # zh <-> zh-TW and zh-TW - ja were printed, so the largest parity gap
 # (en - zh / zh-TW) was invisible as a list. Useful as the audit next step.
-for n in ("ja", "zh", "zh-TW", "ko", "fr", "de", "es", "pt", "ru", "ar"):
+for n in ("ja", "zh", "zh-TW", "ko", "fr", "de", "es", "pt", "ru", "ar", "it", "nl", "pl", "tr"):
     missing = sorted(sets["en"] - sets[n])
     if not missing:
         continue
