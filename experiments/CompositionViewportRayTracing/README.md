@@ -12,8 +12,9 @@ Composition VPの最終表示へ渡す。専用受入れtargetは既存のproduc
 
 ## 固定条件
 
-- 入力モデル: 9,216-triangle smooth trefoil knot, icosphere comparison sample, a procedural torus, the Khronos Avocado, and the Khronos Metal-Roughness Spheres sample.
-- PBR materials: copper trefoil with base-color, metallic-roughness, and tangent-normal maps; metallic / roughness / clearcoat / anisotropy factors; ceramic clearcoat sphere; brushed anisotropic gold torus; Avocado with three embedded PBR maps; and the Khronos metal/roughness sample (501,776 source triangles, reduced to 25,088 for this viewport fixture).
+- Input models: 9,216-triangle smooth trefoil knot, icosphere comparison sample, a procedural torus, the Khronos Avocado, the Khronos Metal-Roughness Spheres sample, Poly Haven's Mid Century Lounge Chair (about 6K triangles), and Portable Generator (about 26K triangles).
+- PBR materials: copper trefoil with base-color, metallic-roughness, and tangent-normal maps; metallic / roughness / clearcoat / anisotropy factors; ceramic clearcoat sphere; brushed anisotropic gold torus; Avocado with three embedded PBR maps; Khronos metal/roughness spheres (501,776 source triangles, reduced to 25,088 for this viewport fixture); and two Poly Haven glTF assets with base-color, ARM, and normal maps.
+- The seven model centers are spread across three rows around the composition center. Chair and generator occupy opposite sides of the middle row; their depth offsets also keep them separated in the Right perspective view. A fixed 0.62 viewport zoom keeps the complete sample arrangement in view.
 - Lighting: deterministic Radiance HDR studio softboxes as IBL, plus a warm rectangular area key, cool spot rim, and blue point fill. The environment panorama is lighting-only; the viewport background remains independent.
 - Composition / hidden host size: 640 × 480 logical pixels。画像はGPU描画結果のreadbackで取得し、desktop captureは行わない。
 - カメラ: 同じシーンをPerspectiveとFront Orthographicで評価
@@ -23,7 +24,7 @@ Composition VPの最終表示へ渡す。専用受入れtargetは既存のproduc
 ## 受入れ条件
 
 1. Composition controllerのRay Traced modeが1 frameにつきフルviewport dispatchを行う。
-2. TLASのactive instance数が可視・対応モデル数と一致する（このシーンでは5）。
+2. TLASのactive instance数が可視・対応モデル数と一致する（このシーンでは7）。
 3. PerspectiveとOrthographicの双方で有限値を含むシーン画像を出す。
 4. Composition VPのcompleted-frame readbackがRT output textureのreadbackと一致する。
 5. HDRI／Area／Spot／Point lightsを有効にした画像と全照明0の画像で十分な画素差を確認する。
@@ -56,6 +57,15 @@ GLB scene transforms and uses meshoptimizer with border locking and 0.01 target 
 source, license, credit, source hashes, and generated-file hashes are recorded in
 [`ATTRIBUTION.md`](third_party/Khronos/ATTRIBUTION.md) and
 [`asset_manifest.json`](third_party/Khronos/asset_manifest.json).
+
+`third_party/PolyHaven/` contains the 1K glTF packages for the Mid Century Lounge Chair
+and Portable Generator. The checked-in `download_assets.py` fetches each model and its
+referenced files from Poly Haven, validates the API MD5 values, and records SHA-256 hashes
+in `asset_manifest.json`. Poly Haven publishes both models as CC0; author and source links
+are recorded in [`ATTRIBUTION.md`](third_party/PolyHaven/ATTRIBUTION.md). The acceptance
+test verifies the models' core base-color, metallic-roughness, and normal texture inputs.
+Portable Generator also declares glTF transmission and specular extensions; this fixture
+does not claim those extensions are evaluated by the current renderer.
 
 The converter uses only the Python standard library plus the `meshoptimizer` DLL from a
 configured Artifact build. Regenerate the importable files with:

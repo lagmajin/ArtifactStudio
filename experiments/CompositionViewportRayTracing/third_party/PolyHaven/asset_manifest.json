@@ -1,0 +1,106 @@
+{
+  "generated_on": "2026-12-06",
+  "generator": "experiments/CompositionViewportRayTracing/third_party/PolyHaven/download_assets.py",
+  "provenance": "Original 1K glTF files and referenced textures downloaded from Poly Haven's files API.",
+  "assets": [
+    {
+      "id": "mid_century_lounge_chair",
+      "page": "https://polyhaven.com/a/mid_century_lounge_chair",
+      "author": "Kuutti Siitonen",
+      "license": "CC0-1.0",
+      "format": "glTF",
+      "resolution": "1k",
+      "model": "mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf",
+      "files": [
+        {
+          "path": "mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf",
+          "bytes": 2884,
+          "md5": "474bed17d25e794f39e60d1748dafcc6",
+          "sha256": "47c5769ee4dfa350e2506a6a76d8ef58a1e1060344acda35c503ddff46645d26"
+        },
+        {
+          "path": "mid_century_lounge_chair/textures/mid_century_lounge_chair_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_nor_gl_1k.jpg",
+          "bytes": 648960,
+          "md5": "2caa258ba4e50a6be6533ac9ff96587e",
+          "sha256": "4bb4b325e4478f5d9063e4e061cf34bc6ccc3067abda608c1548c4a367f50397"
+        },
+        {
+          "path": "mid_century_lounge_chair/textures/mid_century_lounge_chair_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_diff_1k.jpg",
+          "bytes": 627298,
+          "md5": "7ab2bc1b5ac85a7664a82eedf6c85dde",
+          "sha256": "ae1f80e964426b49f70b402403c444a655bdaa363d8d43fee5b57fcb3b492c54"
+        },
+        {
+          "path": "mid_century_lounge_chair/textures/mid_century_lounge_chair_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/mid_century_lounge_chair/mid_century_lounge_chair_arm_1k.jpg",
+          "bytes": 636493,
+          "md5": "a0a839c4ae18eb06a5ececc72c0e066f",
+          "sha256": "9fa5fa4af5306576a3a27886767feec5431f41d94df9119f2ccced8f0b024f1a"
+        },
+        {
+          "path": "mid_century_lounge_chair/mid_century_lounge_chair.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/mid_century_lounge_chair/mid_century_lounge_chair.bin",
+          "bytes": 171384,
+          "md5": "bded2f717792aefe222dca07633b94ce",
+          "sha256": "26346cdc548ad74b1b6db5734c8c231c3c740656b012de2cc3bbc2b3b975200c"
+        }
+      ]
+    },
+    {
+      "id": "portable_generator",
+      "page": "https://polyhaven.com/a/portable_generator",
+      "author": "James Ray Cock",
+      "license": "CC0-1.0",
+      "format": "glTF",
+      "resolution": "1k",
+      "model": "portable_generator/portable_generator_1k.gltf",
+      "files": [
+        {
+          "path": "portable_generator/portable_generator_1k.gltf",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/portable_generator/portable_generator_1k.gltf",
+          "bytes": 10130,
+          "md5": "13c2380487daae6726443b9f38dd7e53",
+          "sha256": "d5afe27834f824dfe753391713c45be03479e8100831f320796030531f61b848"
+        },
+        {
+          "path": "portable_generator/textures/portable_generator_spec_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_spec_1k.jpg",
+          "bytes": 23119,
+          "md5": "b3044dbc984897ed902bd47a450f742f",
+          "sha256": "acf30e81c367898eb846f353d77e404f6831ac23bf071e0e718fddb8881b86cb"
+        },
+        {
+          "path": "portable_generator/textures/portable_generator_nor_gl_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_nor_gl_1k.jpg",
+          "bytes": 818829,
+          "md5": "89a51a982488c21eddec2c6e02249591",
+          "sha256": "8a868edab1a2f5ffa50b2b1680c2c342491b3eeeac443734178c445c7286c25d"
+        },
+        {
+          "path": "portable_generator/textures/portable_generator_diff_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_diff_1k.jpg",
+          "bytes": 755079,
+          "md5": "3d572e1716148ca5d641d8a199fe9192",
+          "sha256": "32acc300105a2df2290d872889b24e1b29ff1ca2c56c0a0cf8fbba0c5966a063"
+        },
+        {
+          "path": "portable_generator/textures/portable_generator_arm_1k.jpg",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/jpg/1k/portable_generator/portable_generator_arm_1k.jpg",
+          "bytes": 887711,
+          "md5": "7dbb8b9f0aa4e9d3ce6ad37e0326299f",
+          "sha256": "10236e967baddd90ec7d4ab68969b06fb419f98782a2796db94edc0249b0dad2"
+        },
+        {
+          "path": "portable_generator/portable_generator.bin",
+          "url": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/8k/portable_generator/portable_generator.bin",
+          "bytes": 939572,
+          "md5": "81b2f4c4c6d0b0d7388ae9aa1123563a",
+          "sha256": "fb7dcfedec1331ad541569e4ca8d4157284b2164084b7fe5a97928d4abc0ea2d"
+        }
+      ]
+    }
+  ]
+}

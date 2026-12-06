@@ -71,6 +71,18 @@ QString experimentKhronosModelPath(const QString& modelName)
         modelName);
 }
 
+QString experimentPolyHavenModelPath(const QString& relativePath)
+{
+    QDir sourceRoot(QFileInfo(QString::fromUtf8(
+        ARTIFACT_TEST_MODEL_OBJ_PATH)).absolutePath());
+    if (!sourceRoot.cdUp() || !sourceRoot.cdUp()) {
+        return {};
+    }
+    return sourceRoot.filePath(
+        QStringLiteral("experiments/CompositionViewportRayTracing/third_party/PolyHaven/") +
+        relativePath);
+}
+
 bool waitForDispatch(Artifact::CompositionRenderController& controller,
                      std::uint32_t dispatchCount)
 {
@@ -194,8 +206,8 @@ TEST(CompositionViewportRayTracingIntegrationTest,
     model->setLayerName(QStringLiteral("Copper Trefoil / Textured Clearcoat"));
     model->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
                                   38.0f, 38.0f, 38.0f);
-    model->transform3D().setCurrentPosition(0.0f, -50.0f);
-    model->transform3D().setCurrentPositionZ(-90.0f);
+    model->transform3D().setCurrentPosition(-360.0f, -150.0f);
+    model->transform3D().setCurrentPositionZ(-180.0f);
     ASSERT_TRUE(model->setLayerPropertyValue(
         QStringLiteral("material.base.color"), QColor(214, 112, 61)));
     ASSERT_TRUE(model->setLayerPropertyValue(
@@ -225,7 +237,7 @@ TEST(CompositionViewportRayTracingIntegrationTest,
     sphere->setLayerName(QStringLiteral("Warm Ceramic"));
     sphere->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
                                    25.0f, 25.0f, 25.0f);
-    sphere->transform3D().setCurrentPosition(180.0f, -50.0f);
+    sphere->transform3D().setCurrentPosition(-80.0f, -150.0f);
     sphere->transform3D().setCurrentPositionZ(0.0f);
     ASSERT_TRUE(sphere->setLayerPropertyValue(
         QStringLiteral("material.base.color"), QColor(48, 157, 190)));
@@ -261,8 +273,8 @@ TEST(CompositionViewportRayTracingIntegrationTest,
     avocado->setLayerName(QStringLiteral("Khronos Avocado / Textured PBR"));
     avocado->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
                                    800.0f, 800.0f, 800.0f);
-    avocado->transform3D().setCurrentPosition(190.0f, 110.0f);
-    avocado->transform3D().setCurrentPositionZ(-35.0f);
+    avocado->transform3D().setCurrentPosition(260.0f, -150.0f);
+    avocado->transform3D().setCurrentPositionZ(180.0f);
     ASSERT_TRUE(composition->appendLayerTop(avocado).success);
 
     auto metalRoughSpheres =
@@ -286,8 +298,8 @@ TEST(CompositionViewportRayTracingIntegrationTest,
         QStringLiteral("Khronos Metal-Roughness Sphere Set"));
     metalRoughSpheres->transform3D().setScale(
         ArtifactCore::RationalTime(0, 24), 5.5f, 5.5f, 5.5f);
-    metalRoughSpheres->transform3D().setCurrentPosition(220.0f, 350.0f);
-    metalRoughSpheres->transform3D().setCurrentPositionZ(0.0f);
+    metalRoughSpheres->transform3D().setCurrentPosition(-190.0f, 180.0f);
+    metalRoughSpheres->transform3D().setCurrentPositionZ(180.0f);
     ASSERT_TRUE(composition->appendLayerTop(metalRoughSpheres).success);
 
     auto torus = ArtifactCore::makeShared<Artifact::Artifact3DLayer>(
@@ -295,8 +307,8 @@ TEST(CompositionViewportRayTracingIntegrationTest,
     torus->setLayerName(QStringLiteral("Brushed Gold Torus"));
     torus->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
                                   0.42f, 0.42f, 0.42f);
-    torus->transform3D().setCurrentPosition(100.0f, 40.0f);
-    torus->transform3D().setCurrentPositionZ(90.0f);
+    torus->transform3D().setCurrentPosition(190.0f, 180.0f);
+    torus->transform3D().setCurrentPositionZ(-180.0f);
     torus->transform3D().setCurrentRotationX(32.0f);
     torus->transform3D().setCurrentRotationY(-24.0f);
     ASSERT_TRUE(torus->setLayerPropertyValue(
@@ -308,6 +320,52 @@ TEST(CompositionViewportRayTracingIntegrationTest,
     ASSERT_TRUE(torus->setLayerPropertyValue(
         QStringLiteral("material.anisotropy"), 0.72f));
     ASSERT_TRUE(composition->appendLayerTop(torus).success);
+
+    auto loungeChair = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    const QString loungeChairPath = experimentPolyHavenModelPath(
+        QStringLiteral("mid_century_lounge_chair/mid_century_lounge_chair_1k.gltf"));
+    ASSERT_TRUE(QFileInfo::exists(loungeChairPath)) << loungeChairPath.toStdString();
+    loungeChair->loadFromFile(loungeChairPath);
+    ASSERT_GT(loungeChair->mesh().vertexCount(), 1000u);
+    ASSERT_GT(loungeChair->mesh().materialSlotCount(), 0);
+    ASSERT_FALSE(loungeChair->sourcePath().isEmpty());
+    ASSERT_TRUE(QFileInfo::exists(
+        loungeChair->material().baseColorTexture().toQString()));
+    ASSERT_TRUE(QFileInfo::exists(
+        loungeChair->material().metallicRoughnessTexture().toQString()));
+    ASSERT_TRUE(QFileInfo::exists(
+        loungeChair->material().normalTexture().toQString()));
+    loungeChair->setLayerName(QStringLiteral("Poly Haven / Mid-Century Lounge Chair"));
+    loungeChair->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
+                                        150.0f, 150.0f, 150.0f);
+    loungeChair->transform3D().setCurrentPosition(-170.0f, 0.0f);
+    loungeChair->transform3D().setCurrentPositionZ(-120.0f);
+    loungeChair->transform3D().setCurrentRotationY(-18.0f);
+    ASSERT_TRUE(composition->appendLayerTop(loungeChair).success);
+
+    auto portableGenerator =
+        ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    const QString portableGeneratorPath = experimentPolyHavenModelPath(
+        QStringLiteral("portable_generator/portable_generator_1k.gltf"));
+    ASSERT_TRUE(QFileInfo::exists(portableGeneratorPath))
+        << portableGeneratorPath.toStdString();
+    portableGenerator->loadFromFile(portableGeneratorPath);
+    ASSERT_GT(portableGenerator->mesh().vertexCount(), 1000u);
+    ASSERT_GT(portableGenerator->mesh().materialSlotCount(), 1);
+    ASSERT_FALSE(portableGenerator->sourcePath().isEmpty());
+    ASSERT_TRUE(QFileInfo::exists(
+        portableGenerator->material().baseColorTexture().toQString()));
+    ASSERT_TRUE(QFileInfo::exists(
+        portableGenerator->material().metallicRoughnessTexture().toQString()));
+    ASSERT_TRUE(QFileInfo::exists(
+        portableGenerator->material().normalTexture().toQString()));
+    portableGenerator->setLayerName(QStringLiteral("Poly Haven / Portable Generator"));
+    portableGenerator->transform3D().setScale(ArtifactCore::RationalTime(0, 24),
+                                              190.0f, 190.0f, 190.0f);
+    portableGenerator->transform3D().setCurrentPosition(170.0f, 0.0f);
+    portableGenerator->transform3D().setCurrentPositionZ(120.0f);
+    portableGenerator->transform3D().setCurrentRotationY(18.0f);
+    ASSERT_TRUE(composition->appendLayerTop(portableGenerator).success);
 
     auto environment = ArtifactCore::makeShared<
         Artifact::ArtifactEnvironmentMapLayer>();
@@ -366,6 +424,11 @@ TEST(CompositionViewportRayTracingIntegrationTest,
         ArtifactCore::ViewOrientationHotspot::Front);
     controller.setViewportShadingMode(
         Artifact::CompositionViewportShadingMode::RayTraced);
+    constexpr float sceneZoom = 0.62f;
+    controller.renderer()->setZoom(sceneZoom);
+    controller.renderer()->setPan(
+        static_cast<float>(host.width()) * 0.5f * (1.0f - sceneZoom),
+        static_cast<float>(host.height()) * 0.5f * (1.0f - sceneZoom));
     const auto rayTracingCacheKey = [](const Artifact::Artifact3DLayer& layer) {
         QString key = QStringLiteral("%1|layer=%2")
             .arg(layer.sourcePath().isEmpty() ? layer.id().toString()
@@ -439,9 +502,11 @@ TEST(CompositionViewportRayTracingIntegrationTest,
         << manager->capabilities().lastTraceHeight;
 
     auto capabilities = manager->capabilities();
-    EXPECT_EQ(capabilities.activeInstanceCount, 5u);
+    EXPECT_EQ(capabilities.activeInstanceCount, 7u);
     EXPECT_TRUE(manager->hasBLAS(rayTracingCacheKey(*avocado)));
     EXPECT_TRUE(manager->hasBLAS(rayTracingCacheKey(*metalRoughSpheres)));
+    EXPECT_TRUE(manager->hasBLAS(rayTracingCacheKey(*loungeChair)));
+    EXPECT_TRUE(manager->hasBLAS(rayTracingCacheKey(*portableGenerator)));
     ASSERT_NE(controller.renderer()->environmentMapView(), nullptr)
         << "The studio HDRI did not produce a renderer environment cubemap";
     ASSERT_EQ(controller.renderer()->getSceneLights().size(), 3u);
