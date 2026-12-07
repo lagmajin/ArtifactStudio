@@ -1,7 +1,7 @@
 # MILESTONE: 全開始経路で統一した非上書きポリシー（VPO11）
 
-**最終更新:** 2026-11-29
-**ステータス:** Not Started（設計のみ・未ビルド）
+**最終更新:** 2026-12-07
+**ステータス:** In Progress（実装済み・ビルド／実動確認待ち）
 **元分析:** `docs/analysis/VP_OFFLINE_RENDER_NEW_IDEAS_2026-11-29.md` §2.3
 **優先度:** 効果 高 / コスト S
 
@@ -9,19 +9,20 @@
 
 同じジョブを「すべて描画」と「選択ジョブを描画」で始めたとき、片方だけ上書き／`_vNNN` が変わる挙動をなくす。
 
-## 2. 現状（静的事実）
+## 2. 現状（2026-12-07 静的確認）
 
-- `Artifact/include/Render/ArtifactRenderQueueJob.ixx:117-119`: `autoVersionOutput` を宣言し、「ジョブがこれに従う必要がある」とコメント。
-- `Artifact/src/Render/ArtifactRenderQueueService.cpp:1515-1534`: `versionedOutputPath()` の呼び出しは外部レンダラ経路（`:4220-4221`）の 1 か所だけ。
-- 同 `:1718-1757`: `ArtifactRenderQueueManager::startAllJobs()` が別の version walk を持つ（Render-All 専用）。
-- 同 `:6021-6038`: 選択ジョブ開始は `Rendering` へ遷移させたうえで `selectiveRun_ = true` で `startAllJobs()` を呼び、version walk を通らない。
-- 同 `:11305-11388` / `:11503-11658`: `autoVersionOutput` が JSON に保存／復元されていない。
+- `autoVersionOutput` は通常ジョブ JSON と完了履歴で既に保存／復元されていた。欠損時の既定値は現行モデルに合わせて `true` とする。
+- Render-All と選択ジョブ開始は共通の `resolveOutputPath()` で衝突を解決し、同じジョブの実行パスを保持する。
+- Retry／再実行は要求パスを維持して Pending に戻り、実際の開始時に同じ resolver を通る。`autoVersionOutput = false` の再実行も、設定どおり同じパスを使う。
+- 画像連番は既存の `name_0001.png` 形式と出力先 UI の `[####]` トークンを照合し、トークンは実際のフレーム番号へ置換する。
+- 出力先ピッカーも連番フレームを検出してプレビューを次の空き版へ進める。表示中は同じディレクトリの一覧を再利用し、開始時に最新状態を再確認する。
+- 外部レンダラ後の動画エンコードは、開始時に確定した `job.outputPath` を使い、完了時の二重採番を行わない。
 
 ## 3. スコープ
 
 ### 対象
 
-- 全 start 経路で 1 つの `resolveOutputPath()` を呼ぶ
+- Render-All／選択開始／Retry の start 経路で 1 つの `resolveOutputPath()` を呼ぶ
 - `autoVersionOutput` の保存／復元
 - 外部レンダラ経路の重複 version walk を共通関数へ統合
 
@@ -34,13 +35,13 @@
 
 ### Phase 1: 共通化
 
-1. `versionedOutputPath()` を 1 か所の解決関数へ集約
-2. startAll / selective / external の 3 経路から呼ぶ
+1. `versionedOutputPath()` と Retry の個別採番を 1 か所の解決関数へ集約
+2. Render-All / selective start / Retry で同じ解決関数を呼び、external encode は確定済みの job path を使う
 3. 既存の `autoVersionOutput = false` は従来どおり上書き
 
 ### Phase 2: 保存
 
-1. ジョブ JSON に flag を追加（欠損時は false）
+1. 既存のジョブ JSON と履歴保存／復元で flag が残ることを維持する（欠損時は現行既定 `true`）
 2. 再キュー／復元で値が残ること
 3. 既存プロジェクトの履歴が開ける
 
@@ -68,5 +69,6 @@ Phase 1: 3h / Phase 2: 3h / Phase 3: 2h → 合計 8h
 
 ## 8. 未検証・要確認
 
-- `selectiveRun_` が version 判定に使われていた意図があるか
-- `docs/design/export-destination-picker/README.md` の衝突ポリシーとの整合
+- ビルド／実動で All・選択開始・外部レンダラ後の出力先を確認する
+- 既存出力と既存連番の両方で上書きが起きないことを確認する
+- `docs/design/export-destination-picker/README.md` の衝突ポリシーと実機動作を照合する

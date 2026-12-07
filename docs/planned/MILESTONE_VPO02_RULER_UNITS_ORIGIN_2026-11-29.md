@@ -1,21 +1,20 @@
 # MILESTONE: 定規単位と原点モードの描画反映（VPO02）
 
-**最終更新:** 2026-11-29
-**ステータス:** Not Started（設計のみ・未ビルド）
+**最終更新:** 2026-12-07
+**ステータス:** In Progress（描画実装済み・ビルド／実動確認待ち）
 **元分析:** `docs/analysis/VP_OFFLINE_RENDER_NEW_IDEAS_2026-11-29.md` §2.1
 **優先度:** 効果 中 / コスト S
 
 ## 1. 目的
 
-既に型と setter がある「パーセント単位」「原点モード」を、実際の定規描画と UI へ反映する。現在は状態だけが更新され、表示は `px` 固定。
+既存の UI／設定にある「パーセント単位」「原点モード」を、定規の目盛り起点・符号・ラベルへ正しく反映する。
 
-## 2. 現状（静的事実）
+## 2. 現状（2026-12-07 静的確認）
 
-- `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx:283-284,345-348`: `ViewportRulerUnit { Pixels, Percent }` と `ViewportOriginMode { TopLeft, Center, BottomLeft }`、setter/getter を宣言。
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderControllerViewportSettings.cpp:89-113`: setter は状態更新とキャッシュ無効化のみ。
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderControllerOverlays.cpp:3112-3117`: 描画は `QStringLiteral("px")` と VP 由来の原点をハードコード。
-- `ArtifactViewMenu.cpp:1181,2233-2234`: 定規の表示／非表示だけを切り替え、単位・原点の呼び出し箇所ゼロ。
-- `SPEC_VIEWPORT_RULER_SCALE_OVERLAY_2026-07-31.md` は将来の拡張可能な定規マネージャを提案するが、既存 2 enum の配線は未計画。
+- Pixels / Percent と TopLeft / Center / BottomLeft の UI、controller setter、QSettings 保存／復元は既存実装にある。
+- Composition overlay は単位に応じたラベルとスケールを使い、Center / BottomLeft の原点を軸ごとに計算する。
+- `ViewportRulerData::generateTicks()` は原点からメジャー／サブ目盛りを整列し、BottomLeft の Y ラベルが上向きに増える符号を使う。
+- setter は目盛りキャッシュを無効化し、パン／ズーム／設定変更時に tick とラベルを再計算する。
 
 ## 3. スコープ
 
@@ -40,14 +39,14 @@
 
 ### Phase 2: UI と保存
 
-1. 既存メニューに 2 つの列挙選択を追加（新規 signals 禁止）
-2. 既存設定へ保存／再読込
+1. 既存メニューの列挙選択を再利用し、新規 signals を追加しない
+2. 既存 QSettings の保存／再読込を維持
 3. 既定は Pixels / TopLeft で従来表示を維持
 
 ### Phase 3: 検証
 
-1. Percent で 50% が中心に出る
-2. Center 原点で中央から +/- が出る
+1. Percent + TopLeft で中心が 50% になる
+2. Center 原点で中央が 0%、左右／上下の端が +/- になる
 3. 既定値で画像が変わらない
 
 ## 5. 受入条件
@@ -68,5 +67,6 @@ Phase 1: 3h / Phase 2: 3h / Phase 3: 2h → 合計 8h
 
 ## 8. 未検証・要確認
 
-- 現在のマウス座標表示がどの原点を前提にしているか
-- 既存の定規オーバーレイが renderer DTO 経由かどうか
+- 実表示で Percent の中心が 0%、両端が ±50% になることを確認する
+- Center と BottomLeft で軸・目盛り・ラベルの位置が一致することを確認する
+- 既定 Pixels / TopLeft の表示と設定再読込を実動で確認する

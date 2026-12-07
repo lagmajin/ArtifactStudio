@@ -1,21 +1,20 @@
 # MILESTONE: 外部レンダラ後のエンコード設定忠実性（VPO12）
 
-**最終更新:** 2026-11-29
-**ステータス:** Not Started（設計のみ・未ビルド）
+**最終更新:** 2026-12-07
+**ステータス:** In Progress（実装済み・ビルド／実動確認待ち）
 **元分析:** `docs/analysis/VP_OFFLINE_RENDER_NEW_IDEAS_2026-11-29.md` §2.3
 **優先度:** 効果 高 / コスト S
 
 ## 1. 目的
 
-外部レンダラ経路で書き出したシーケンスを動画にまとめるとき、ジョブで選んだ codec／profile／bitrate を尊重する。現在は h264 固定になる。
+外部レンダラ経路で書き出したシーケンスを動画にまとめるとき、ジョブで選んだ codec／profile／bitrate／preset／GOP を反映し、失敗時に不完全な最終動画を残さない。
 
-## 2. 現状（静的事実）
+## 2. 現状（2026-12-07 静的確認）
 
-- `Artifact/src/Render/ArtifactRenderQueueService.cpp:4014-4068`: `encodeSequenceToVideo()` が mp4/mov/mkv と default で `encodeJob.codec = "h264"`、`-c:v libx264` をハードコード。
-- 同 `:4042,4045,4065`: `-b:v` / `-crf` / `-profile` / `-preset` / GOP が job から渡されない。
-- 同 `:4220-4223`: 外部レンダジョブ完了後に使われる唯一のエンコーダ。
-- `Artifact/src/Render/ArtifactRenderQueueEncoder.cpp:740-785,834-913`: 通常経路は codec / profile / bitrate / timecode を完全に扱う。
-- `MILESTONE_EXTERNAL_RENDERER_DESIGN_2026-04-22.md` は snapshot / CLI / diagnostics で、エンコード忠実性は扱わない。
+- `encodeSequenceToVideo()` はジョブの codec、profile、bitrate、preset、GOP、pixel format を FFmpeg 引数へ変換する Encoder モジュールの helper を使う。
+- 未対応 codec／profile は理由付きで失敗し、既定 H.264 へ黙って置き換えない。
+- エンコード先は拡張子を保った UUID 付き partial file とし、成功時だけ最終パスへ移す。明示 overwrite 時は既存出力を一時退避してから置換する。
+- helper は通常の codec 既定値を使い、software FFmpeg では無効な NVENC 向け XPU preset override を適用しない。
 
 ## 3. スコープ
 
@@ -35,13 +34,13 @@
 ### Phase 1: 設定 bridge
 
 1. ジョブのエンコード設定を 1 つの値型へ変換する関数を共有化
-2. 外部経路のエンコーダへ渡す
+2. 外部経路のエンコーダ引数へ変換する
 3. 未対応値は理由付きで失敗させる
 
 ### Phase 2: 接続
 
 1. `encodeSequenceToVideo()` からハードコードを削除
-2. 通常経路と同じ引数建てにする
+2. 通常経路の codec mapping と job 由来の既定値を使う
 3. 引数文字列をフレーム中に生成しない（ジョブ境界のみ）
 
 ### Phase 3: 検証
@@ -68,5 +67,6 @@ Phase 1: 3h / Phase 2: 3h / Phase 3: 2h → 合計 8h
 
 ## 8. 未検証・要確認
 
-- `ArtifactRenderQueueEncoder` の設定型が外部経路から参照可能か
-- 未対応 codec の判定表
+- ProRes profile、bitrate、H.264/H.265 の preset／GOP が実際の FFmpeg 出力へ反映されるか確認する
+- 未対応 codec／profile のエラーと partial file の後始末を実動で確認する
+- 通常の Render Queue encoder に回帰がないことを確認する
