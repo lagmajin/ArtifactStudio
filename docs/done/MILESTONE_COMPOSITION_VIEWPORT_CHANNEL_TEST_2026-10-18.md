@@ -1,6 +1,6 @@
 # Composition Viewport Channel Test
 
-**最終更新:** 2026-10-18
+**最終更新:** 2026-12-07
 **ステータス:** ✅ Complete
 
 ## 目的
@@ -38,3 +38,13 @@ cmake --build out/build/x64-Debug --target ArtifactCompositionViewportChannelTes
 | その他 24 モード | MCP の切替と同期 frame 描画は成功。個別の目視確認は未実施 |
 
 このテストプログラムと MCP 経由の切替・capture 経路は完成した。Alpha と auxiliary AOV の表示結果は別の製品 renderer 調査で追う。Velocity の再生中表示は今回未確認。
+
+## 自動判定の追加（2026-12-07）
+
+目視確認を機械判定に発展させた `tools/test_viewport_channel_display.py` を追加した。
+全31モードについて `inspectPixels` の presented／channelDisplay／sourceAov を判定し、
+GPU 経路と CPU フォールバック経路の契約、fixture 構造上の一様性要求、
+beauty 不変性（表示モード変更で presented が変わらないこと）を検査する。
+詳細は [`docs/technical/VIEWPORT_CHANNEL_DISPLAY_TEST_2026-12-07.md`](../technical/VIEWPORT_CHANNEL_DISPLAY_TEST_2026-12-07.md)。
+ハーネス側の `inspectPixels` も全モードの sourceAov を返すよう拡張した。
+実機での自動判定の実行とベースライン記録は、ビルド／テスト実行の許可後に行う。

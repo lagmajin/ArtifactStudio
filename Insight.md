@@ -1301,3 +1301,16 @@
 - **価値または懸念:** 「マイルストーンが実装済みと書いている」と「出荷プラットフォームで到達できる」は別、という 11/22 の結論は正しいが、対象は `return true` ではなく「Qt 専用に書かれた開始処理」だった。VP のポインタ操作を追加するときは、必ず両経路から呼べるヘルパーに置き、Alt 系の分岐順も両方で一致させる必要がある（既定 Box zoom は `Ctrl+Alt+B` で `Ctrl+Alt+LMB` の作業カーソルと衝突する）。
 - **次に確認すべきこと:** 実機で Box zoom 確定・Esc 取消、IRR の 8 方向ハンドル、Alt+ダブルクリックのカメラフォーカスを確認する。ガイドは右クリックメニューからのみ作成でき、ルーラーからのドラッグ作成と Undo は未実装のまま。
 - **未検証:** 実機動作、D3D12/Vulkan parity、高 DPI 座標一致、ガイドのスナップ対象化（描画のみで TransformGizmo の `CustomGuide` には未接続）。ビルド・テストは未実施。
+
+## 2026-12-07: このマシンでのビルド前提不足と、分割ターゲット依存の不整合（Ninja/VS両方で停止）
+
+- **関連:** `ArtifactCore/CMakeLists.txt`（所有者解決 `:3986-3996` 付近、MeshImporter 分離 `:4438-4442`）、`cmake/toolchain-msvc-v143.cmake`（SDK bin/lib 解決）、`docs/technical/VIEWPORT_CHANNEL_DISPLAY_TEST_2026-12-07.md`
+- **確認できた事実:**
+  - `glslc.exe` は vcpkg installed ツリーに無く、`C:/vcpkg/packages/shaderc_x64-windows/tools/shaderc/glslc.exe`（shaderc パッケージ側）に実在する。`-DVulkan_GLSLC_EXECUTABLE=<実パス>` で構成が通る。
+  - `rc.exe`/`mt.exe` と SDK ライブラリは PATH/LIB 環境変数に無いと試行コンパイルが落ちる（toolchain の SDK root 導出では bin/lib に届かない）。Windows Kits の `bin\10.0.26100.0\x64` と `Lib\10.0.26100.0\{ucrt,um}\x64` を環境変数へ足すと通る。
+  - Ninja は PATH に無い（`C:/vcpkg/downloads/tools/ninja-1.13.2-windows/ninja.exe` を使用）。VS ジェネレータは vswhere が空のため `-DCMAKE_GENERATOR_INSTANCE=C:/Program Files/Microsoft Visual Studio/18/Community,version=18.0.0.0` 指定で初めて受理される。
+  - Ninja 新規ツリーでは各ターゲットの `CXX.dd` を個別生成するまでグラフ読み込みで止まる（`.ifc` missing）。生成ループで452件中440件は生成可能だった。
+  - `ArtifactCore/CMakeLists.txt` の所有者解決は MeshImporter 分離後も `ArtifactCore.dir` を指していたため子の修正を適用（MeshImporter → `ArtifactCoreMeshImport.dir`、および複数エントリで `OBJECT_DEPENDS` を上書きせず蓄積）。それでも `Event.Bus` は供給側が `ArtifactCore.dir` なのに依存側が `ArtifactCoreEvent.dir/Event.Bus.ifc` を要求し、Ninja では停止。VS ジェネレータでは `MeshRenderer.cpp` が `import Asset.Database` 済みなのに `AssetDatabase`/`AssetType` が未宣言で停止（供給は ArtifactCoreAsset ターゲット）。
+- **価値または懸念:** HEAD（ArtifactCore `e28a1110`、分割リファクタ `c899f397`）はこのマシンでは Ninja/VS ともにクリーンビルドできない。チャンネル表示テスト以前の問題であり、ドメイン名からの所有者推定ではなく実ターゲット所属から依存を導く形への中央修正が要る（個別パッチの積み上げでは追いつかない）。
+- **確度:** 上記は実施ログで確認した事実。作者環境でどのジェネレータ/CMake バージョンが使われているかは未検証。
+- **次に確認すべきこと:** 作者環境のビルド手順（ジェネレータ・CMake バージョン・環境変数）を公式化し、`docs/technical/` のビルド手順書へ固定する。中央修正の前に `c899f397` 以降でビルド確認が取れた構成を作者に確認する。
