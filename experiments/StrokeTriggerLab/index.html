@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ストロークで登場順を付ける</title>
+<style>
+  :root { color-scheme: dark; font: 16px system-ui, sans-serif; background: #111722; color: #edf0f5; }
+  body { max-width: 64rem; margin: 2rem auto; padding: 0 1rem; }
+  h1 { font-size: clamp(1.35rem, 4vw, 2rem); }
+  p { color: #b9c7da; }
+  canvas { display: block; width: 100%; height: auto; border: 1px solid #536582; touch-action: none; cursor: crosshair; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; margin-block: .8rem; }
+  button { font: inherit; padding: .5rem .75rem; }
+  input { flex: 1; min-width: 10rem; }
+  output { min-width: 6rem; font-variant-numeric: tabular-nums; }
+</style>
+<main>
+  <h1>ストロークで登場順を付ける</h1>
+  <p id="instructions">キャンバスに一筆描くと、通過した図形に描画の間隔で登場アニメーションが付きます。</p>
+  <canvas id="stage" width="960" height="540" aria-describedby="instructions"></canvas>
+  <div class="controls">
+    <button id="sample">サンプルの一筆</button>
+    <button id="play" disabled>先頭から再生</button>
+    <button id="download" disabled>ArtifactStudio JSON を保存</button>
+    <button id="clear">クリア</button>
+  </div>
+  <div class="controls">
+    <label for="frame">フレーム</label>
+    <input id="frame" type="range" min="0" max="0" value="0" disabled>
+    <output id="position" for="frame">0f</output>
+  </div>
+  <p id="status" role="status"></p>
+  <ol id="order"></ol>
+</main>
+<script src="stroke-trigger.js"></script>
+</html>
