@@ -1,6 +1,6 @@
 # Blender-style Shader Graph R&D
 
-**最終更新:** 2026-12-04
+**最終更新:** 2026-12-07
 **ステータス:** In Progress
 
 ## 目的
@@ -1045,3 +1045,29 @@ The material-program envelope advances to schema 4. Its value subprogram remains
 The production HLSL bridge now also consumes typed operation identity, parameters, and input operands for Value, RGB, TexCoord, Separate XYZ, Combine XYZ, Vector Math, the six dedicated Vector3 operations (Scale, Dot, Cross, Distance, Length, Normalize), and scalar Math. Vector Math selects one of its 30 operations through the typed `/operation` field; Math selects one of its 17 operations through `/op` and reads `/clamp` as a typed boolean. Numeric constants and RGB channels come from typed parameters. Linked operands are resolved by typed source-node index and output socket ID, while unlinked values use typed socket defaults or the node's semantic fallback. Operation IDs, semantic IDs, schema version, parameter kind/range, and input references are checked before HLSL is emitted; malformed typed inputs fail closed. Existing formulas and output naming are retained.
 
 This expands the per-operation lowering bridge, not the full shader evaluator: texture/color/lighting operations outside this list and the surface closure evaluator still include legacy `NodeGraph` lowering. No build, contract test, shader compilation, save/reload, runtime capture, Blender numeric/image comparison, or performance measurement was run.
+
+### Clipboard shortcut ownership and interrupted pan (2026-12-03)
+
+The graph view now accepts ShortcutOverride for Ctrl+C when nodes are selected and Ctrl+V when its dedicated selection clipboard format is available, using the same conditions as its existing key handlers. This prevents application shortcuts from taking those operations before the graph receives the key press. Focus loss resets Space/pan state and the temporary pan cursor, so a release delivered to another widget does not leave navigation latched. No signal/slot connections or rendering changes were added.
+
+Source diff checks passed; build, tests, and GUI execution were not run. Pending runtime checks: with application Copy/Paste shortcuts enabled, verify node copy/paste remains local to the focused graph; verify unavailable graph operations retain application fallback; move focus while holding Space or panning, release outside the graph, then verify ordinary left-drag moves nodes instead of panning. Existing clipboard-format inspection is reused; no graph serialization or new collection allocation was added to continuous pan handling.
+
+### Reject cyclic editor connections before rewiring (2026-12-03)
+
+The editor now checks whether the proposed destination can already reach the source through existing directed links before disconnecting the destination input. A rejected cycle leaves the old connection intact. The traversal is iterative, tracks visited nodes, and covers disconnected graph components as well as the active output's dependencies. Reconnecting an identical source/input pair leaves its existing edge and selection intact. Compiler-side cycle checks remain unchanged; imported graph validation is outside this editor-only change.
+
+The work list uses the existing NamedVector and reserves graph-node capacity once per explicit connection edit. Each node is enqueued at most once; no traversal or allocation was added to continuous mouse movement. This edit-boundary workspace avoids recursive stack growth and repeated container expansion; performance has not been measured. Source diff checks passed. No build, tests, or GUI execution were run. Pending runtime checks: reject A→B→C→A with the previous input connection preserved; allow a valid rewire and converging DAG; verify rejected/identical connections create no Undo entry; verify valid connection Undo/Redo restores wiring and selection.
+
+### Pointer-edit history boundaries (2026-12-03)
+
+An unfinished pointer edit is now committed before the next pointer edit, scoped graph command, Undo, or Redo. This separates an interrupted drag from a later delete/parameter/paste operation and prevents a later mouse release from recording an inverse edit after Undo restored the graph. Double-click socket editing retains its own before/after snapshot; focus loss does not finalize a pointer edit because a modal socket editor can temporarily take focus before changing its value.
+
+Pointer snapshots above the 16 MiB history eligibility limit now survive until the edit boundary. A changed oversized graph therefore reaches the existing history-reset path instead of silently leaving older history usable. An unchanged click still preserves history. The oversized JSON is transient working state, not a retained Undo entry; its memory is released when the pointer edit completes. This reuses the existing full-graph serialization at press/release boundaries; it adds no serialization to mouse-move updates, but large-graph boundary latency and peak memory remain unmeasured. Build, tests, and GUI execution remain pending. Required runtime cases: drag→delete→Undo twice; drag→Undo before release→release→Redo; interrupted drag followed by a new press; accepted/cancelled socket double-click; oversized changed drag resets history while oversized unchanged click does not.
+
+### Imported layout finite-coordinate guard (2026-12-03)
+
+Static inspection confirms NodeGraph::fromJson stages nodes/links and returns before replacing the current graph when validation fails. Its layout path checks finite double coordinates before converting them to float, which can still overflow. The editor now checks both float coordinates before setPos and falls back to the existing per-node cascade position if either is non-finite. This applies to graph paste, selected-layer loading, selection paste, and snapshot restoration through their shared rebuild path. It adds no container or event wiring. Runtime checks remain pending: import coordinates beyond float range with ordinary graph values and verify finite scene bounds, fallback placement, subsequent frame-all behavior, and save/reload; valid coordinates must retain their positions. No build, tests, or GUI execution were run.
+
+### Editor change validation boundary (2026-12-03)
+
+The existing `tests/ArtifactCore/ShaderGraphContractTest.cpp` imports the Core graph module and links ArtifactCore; it does not instantiate ArtifactShaderGraphWidget. Its JSON/compiler results cannot establish editor shortcut ownership, interrupted input behavior, cycle rejection before rewiring, or draft-history correctness. Static review of the combined editor diff found no new public module dependency or signal/slot connection; the QFocusEvent include is in the global module fragment, and all project modules remain on `codex/2026-12-03-dev`. Diff checks pass. Build/test execution authorization is pending; GUI execution is separately restricted. The behavior checks listed above remain unexecuted, and this work is not runtime-validated.

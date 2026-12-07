@@ -1,0 +1,241 @@
+{
+  "version": "1.1",
+  "minVersion": "1.0",
+  "name": "Stroke Trigger",
+  "compositions": [
+    {
+      "id": "550a0622-2a63-4be8-bdc1-0700c07b1c00",
+      "name": "Stroke Trigger",
+      "width": 960,
+      "height": 540,
+      "frameRate": 30,
+      "frameRange": {
+        "start": 0,
+        "end": 89
+      },
+      "backgroundColor": {
+        "r": 0.06666666666666667,
+        "g": 0.09411764705882353,
+        "b": 0.15294117647058825,
+        "a": 1
+      },
+      "layers": [
+        {
+          "id": "550a0622-2a63-4be8-bdc1-0700c07b1c01",
+          "name": "図形 1",
+          "layerType": "Shape",
+          "isVisible": true,
+          "inPoint": 4,
+          "outPoint": 90,
+          "shapeType": 1,
+          "shapeWidth": 72,
+          "shapeHeight": 72,
+          "fillR": 0.3254901960784314,
+          "fillG": 0.8588235294117647,
+          "fillB": 0.7647058823529411,
+          "transform": {
+            "channelSchema": 1,
+            "channels": {
+              "transform.position.x": {
+                "value": 135
+              },
+              "transform.position.y": {
+                "value": 350,
+                "keyframes": [
+                  {
+                    "timeValue": 4,
+                    "timeScale": 30,
+                    "value": 378
+                  },
+                  {
+                    "timeValue": 13,
+                    "timeScale": 30,
+                    "value": 350
+                  }
+                ]
+              },
+              "transform.anchor.x": {
+                "value": 36
+              },
+              "transform.anchor.y": {
+                "value": 36
+              }
+            }
+          }
+        },
+        {
+          "id": "550a0622-2a63-4be8-bdc1-0700c07b1c02",
+          "name": "図形 2",
+          "layerType": "Shape",
+          "isVisible": true,
+          "inPoint": 20,
+          "outPoint": 90,
+          "shapeType": 1,
+          "shapeWidth": 72,
+          "shapeHeight": 72,
+          "fillR": 0.9568627450980393,
+          "fillG": 0.6745098039215687,
+          "fillB": 0.396078431372549,
+          "transform": {
+            "channelSchema": 1,
+            "channels": {
+              "transform.position.x": {
+                "value": 302
+              },
+              "transform.position.y": {
+                "value": 175,
+                "keyframes": [
+                  {
+                    "timeValue": 20,
+                    "timeScale": 30,
+                    "value": 203
+                  },
+                  {
+                    "timeValue": 29,
+                    "timeScale": 30,
+                    "value": 175
+                  }
+                ]
+              },
+              "transform.anchor.x": {
+                "value": 36
+              },
+              "transform.anchor.y": {
+                "value": 36
+              }
+            }
+          }
+        },
+        {
+          "id": "550a0622-2a63-4be8-bdc1-0700c07b1c03",
+          "name": "図形 3",
+          "layerType": "Shape",
+          "isVisible": true,
+          "inPoint": 28,
+          "outPoint": 90,
+          "shapeType": 1,
+          "shapeWidth": 72,
+          "shapeHeight": 72,
+          "fillR": 0.596078431372549,
+          "fillG": 0.7098039215686275,
+          "fillB": 1,
+          "transform": {
+            "channelSchema": 1,
+            "channels": {
+              "transform.position.x": {
+                "value": 465
+              },
+              "transform.position.y": {
+                "value": 320,
+                "keyframes": [
+                  {
+                    "timeValue": 28,
+                    "timeScale": 30,
+                    "value": 348
+                  },
+                  {
+                    "timeValue": 37,
+                    "timeScale": 30,
+                    "value": 320
+                  }
+                ]
+              },
+              "transform.anchor.x": {
+                "value": 36
+              },
+              "transform.anchor.y": {
+                "value": 36
+              }
+            }
+          }
+        },
+        {
+          "id": "550a0622-2a63-4be8-bdc1-0700c07b1c04",
+          "name": "図形 4",
+          "layerType": "Shape",
+          "isVisible": true,
+          "inPoint": 44,
+          "outPoint": 90,
+          "shapeType": 1,
+          "shapeWidth": 72,
+          "shapeHeight": 72,
+          "fillR": 0.9098039215686274,
+          "fillG": 0.6,
+          "fillB": 0.8666666666666667,
+          "transform": {
+            "channelSchema": 1,
+            "channels": {
+              "transform.position.x": {
+                "value": 647
+              },
+              "transform.position.y": {
+                "value": 181,
+                "keyframes": [
+                  {
+                    "timeValue": 44,
+                    "timeScale": 30,
+                    "value": 209
+                  },
+                  {
+                    "timeValue": 53,
+                    "timeScale": 30,
+                    "value": 181
+                  }
+                ]
+              },
+              "transform.anchor.x": {
+                "value": 36
+              },
+              "transform.anchor.y": {
+                "value": 36
+              }
+            }
+          }
+        },
+        {
+          "id": "550a0622-2a63-4be8-bdc1-0700c07b1c05",
+          "name": "図形 5",
+          "layerType": "Shape",
+          "isVisible": true,
+          "inPoint": 51,
+          "outPoint": 90,
+          "shapeType": 1,
+          "shapeWidth": 72,
+          "shapeHeight": 72,
+          "fillR": 0.8823529411764706,
+          "fillG": 0.9254901960784314,
+          "fillB": 0.5450980392156862,
+          "transform": {
+            "channelSchema": 1,
+            "channels": {
+              "transform.position.x": {
+                "value": 820
+              },
+              "transform.position.y": {
+                "value": 343,
+                "keyframes": [
+                  {
+                    "timeValue": 51,
+                    "timeScale": 30,
+                    "value": 371
+                  },
+                  {
+                    "timeValue": 60,
+                    "timeScale": 30,
+                    "value": 343
+                  }
+                ]
+              },
+              "transform.anchor.x": {
+                "value": 36
+              },
+              "transform.anchor.y": {
+                "value": 36
+              }
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

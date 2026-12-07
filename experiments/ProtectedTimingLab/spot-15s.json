@@ -1,0 +1,70 @@
+{
+  "version": "1.1",
+  "minVersion": "1.0",
+  "name": "Protected Timing — 15s",
+  "compositions": [
+    {
+      "id": "837202c6-0cb4-465d-a15c-846b37da7210",
+      "name": "Orbit 01",
+      "width": 1280,
+      "height": 720,
+      "frameRate": 30,
+      "frameRange": {"start": 0, "end": 449},
+      "backgroundColor": {"r": 0.018, "g": 0.027, "b": 0.055, "a": 1},
+      "layers": [
+        {
+          "id": "837202c6-0cb4-465d-a15c-846b37da7211",
+          "name": "Logo landing",
+          "layerType": "Shape",
+          "isVisible": true,
+          "inPoint": 60,
+          "outPoint": 72,
+          "shapeType": 1,
+          "shapeWidth": 120,
+          "shapeHeight": 120,
+          "fillR": 0.12,
+          "fillG": 0.67,
+          "fillB": 0.95,
+          "transform": {
+            "channelSchema": 1,
+            "channels": {
+              "transform.position.x": {"value": 640},
+              "transform.position.y": {
+                "value": 360,
+                "keyframes": [
+                  {"timeValue": 60, "timeScale": 30, "value": 175},
+                  {"timeValue": 68, "timeScale": 30, "value": 378},
+                  {"timeValue": 71, "timeScale": 30, "value": 360}
+                ]
+              },
+              "transform.anchor.x": {"value": 60},
+              "transform.anchor.y": {"value": 60}
+            }
+          }
+        },
+        {
+          "id": "837202c6-0cb4-465d-a15c-846b37da7212",
+          "name": "Product title",
+          "layerType": "Text",
+          "isVisible": true,
+          "inPoint": 72,
+          "outPoint": 192,
+          "text.value": "ORBIT 01",
+          "text.fontSize": 96,
+          "transform": {"px": 400, "py": 345}
+        },
+        {
+          "id": "837202c6-0cb4-465d-a15c-846b37da7213",
+          "name": "CTA",
+          "layerType": "Text",
+          "isVisible": true,
+          "inPoint": 390,
+          "outPoint": 450,
+          "text.value": "EXPLORE ORBIT",
+          "text.fontSize": 72,
+          "transform": {"px": 360, "py": 345}
+        }
+      ]
+    }
+  ]
+}

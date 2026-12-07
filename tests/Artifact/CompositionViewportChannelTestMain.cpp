@@ -240,6 +240,9 @@ public:
                 const QString& name, Artifact::ArtifactIRenderer::ChannelType channel) {
                 sourceAov.insert(name, summarize(renderer->readbackChannelToImage(channel)));
             };
+            // Object/Material ID の通常読戻しは [0,1] クランプで uint32
+            // payload を失う（製品CPU経路は MultiChannel の raw float を使う）。
+            // ここでの要約は available と概形のみに使い、一様性は判定に使わない。
             switch (static_cast<ChannelMode>(channelPicker_->currentData().toInt())) {
             case ChannelMode::Depth:
                 readChannel(QStringLiteral("depth"), Artifact::ArtifactIRenderer::ChannelType::Depth);
@@ -249,16 +252,71 @@ public:
                 readChannel(QStringLiteral("normalY"), Artifact::ArtifactIRenderer::ChannelType::NormalY);
                 readChannel(QStringLiteral("normalZ"), Artifact::ArtifactIRenderer::ChannelType::NormalZ);
                 break;
+            case ChannelMode::NormalX:
+                readChannel(QStringLiteral("normalX"), Artifact::ArtifactIRenderer::ChannelType::NormalX);
+                break;
+            case ChannelMode::NormalY:
+                readChannel(QStringLiteral("normalY"), Artifact::ArtifactIRenderer::ChannelType::NormalY);
+                break;
+            case ChannelMode::NormalZ:
+                readChannel(QStringLiteral("normalZ"), Artifact::ArtifactIRenderer::ChannelType::NormalZ);
+                break;
             case ChannelMode::Albedo:
                 readChannel(QStringLiteral("albedoR"), Artifact::ArtifactIRenderer::ChannelType::AlbedoR);
                 readChannel(QStringLiteral("albedoG"), Artifact::ArtifactIRenderer::ChannelType::AlbedoG);
                 readChannel(QStringLiteral("albedoB"), Artifact::ArtifactIRenderer::ChannelType::AlbedoB);
                 break;
+            case ChannelMode::AlbedoR:
+                readChannel(QStringLiteral("albedoR"), Artifact::ArtifactIRenderer::ChannelType::AlbedoR);
+                break;
+            case ChannelMode::AlbedoG:
+                readChannel(QStringLiteral("albedoG"), Artifact::ArtifactIRenderer::ChannelType::AlbedoG);
+                break;
+            case ChannelMode::AlbedoB:
+                readChannel(QStringLiteral("albedoB"), Artifact::ArtifactIRenderer::ChannelType::AlbedoB);
+                break;
             case ChannelMode::ObjectId:
                 readChannel(QStringLiteral("objectId"), Artifact::ArtifactIRenderer::ChannelType::ObjectId);
                 break;
+            case ChannelMode::MaterialId:
+                readChannel(QStringLiteral("materialId"), Artifact::ArtifactIRenderer::ChannelType::MaterialId);
+                break;
             case ChannelMode::Emission:
                 readChannel(QStringLiteral("emission"), Artifact::ArtifactIRenderer::ChannelType::Emission);
+                break;
+            case ChannelMode::Velocity:
+                readChannel(QStringLiteral("velocityX"), Artifact::ArtifactIRenderer::ChannelType::VelocityX);
+                readChannel(QStringLiteral("velocityY"), Artifact::ArtifactIRenderer::ChannelType::VelocityY);
+                break;
+            case ChannelMode::VelocityX:
+                readChannel(QStringLiteral("velocityX"), Artifact::ArtifactIRenderer::ChannelType::VelocityX);
+                break;
+            case ChannelMode::VelocityY:
+                readChannel(QStringLiteral("velocityY"), Artifact::ArtifactIRenderer::ChannelType::VelocityY);
+                break;
+            case ChannelMode::Position:
+                readChannel(QStringLiteral("positionX"), Artifact::ArtifactIRenderer::ChannelType::PositionX);
+                readChannel(QStringLiteral("positionY"), Artifact::ArtifactIRenderer::ChannelType::PositionY);
+                readChannel(QStringLiteral("positionZ"), Artifact::ArtifactIRenderer::ChannelType::PositionZ);
+                break;
+            case ChannelMode::PositionX:
+                readChannel(QStringLiteral("positionX"), Artifact::ArtifactIRenderer::ChannelType::PositionX);
+                break;
+            case ChannelMode::PositionY:
+                readChannel(QStringLiteral("positionY"), Artifact::ArtifactIRenderer::ChannelType::PositionY);
+                break;
+            case ChannelMode::PositionZ:
+                readChannel(QStringLiteral("positionZ"), Artifact::ArtifactIRenderer::ChannelType::PositionZ);
+                break;
+            case ChannelMode::UV:
+                readChannel(QStringLiteral("u"), Artifact::ArtifactIRenderer::ChannelType::U);
+                readChannel(QStringLiteral("v"), Artifact::ArtifactIRenderer::ChannelType::V);
+                break;
+            case ChannelMode::U:
+                readChannel(QStringLiteral("u"), Artifact::ArtifactIRenderer::ChannelType::U);
+                break;
+            case ChannelMode::V:
+                readChannel(QStringLiteral("v"), Artifact::ArtifactIRenderer::ChannelType::V);
                 break;
             default:
                 break;

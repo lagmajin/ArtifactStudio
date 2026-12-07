@@ -1,0 +1,11 @@
+{
+  "compositionId": "837202c6-0cb4-465d-a15c-846b37da7210",
+  "preflightTitleLayerId": "837202c6-0cb4-465d-a15c-846b37da7212",
+  "segments": [
+    {"label": "導入", "frames": 60, "minimum": 12, "priority": 0},
+    {"label": "ロゴ着地", "frames": 12, "minimum": 12},
+    {"label": "商品名", "frames": 120, "minimum": 45, "priority": 1},
+    {"label": "余韻", "frames": 198, "minimum": 6, "priority": 0},
+    {"label": "CTA", "frames": 60, "minimum": 60}
+  ]
+}
