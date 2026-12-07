@@ -1,12 +1,12 @@
 # VP とオフラインレンダリング 新機能案 索引（17 件） (2026-11-29)
 
 **最終更新:** 2026-12-07
-**ステータス:** In Progress（VPO02／VPO11／VPO12 実装中、ビルド／実動確認待ち）
+**ステータス:** In Progress（VPO02／VPO10／VPO11／VPO12 実装済み、ビルド／実動確認待ち）
 **元分析:** `docs/analysis/VP_OFFLINE_RENDER_NEW_IDEAS_2026-11-29.md`
 
 ## 目的
 
-Composition Viewport とオフラインレンダリング／書き出しのコードを横断調査し、既存の実装を両経路へ接続する設計案を 1 機能 1 ファイルでまとめた。VPO02／VPO11／VPO12 は 2026-12-07 に Artifact のコード編集を開始し、ビルド・テスト・実動確認は未実施。
+Composition Viewport とオフラインレンダリング／書き出しのコードを横断調査し、既存の実装を両経路へ接続する設計案を 1 機能 1 ファイルでまとめた。VPO02／VPO10／VPO11／VPO12 は Artifact に実装済み。ビルドは CMake/Ninja の再構成後、`ArtifactCoreAI` の未生成 `.ifc` 依存で停止し、runtime 検証は未実施。
 
 ## 一覧
 
@@ -38,8 +38,8 @@ Composition Viewport とオフラインレンダリング／書き出しのコ�
 
 ## 共通の注意
 
-- このセッションではユーザーの選択を受けて VPO02／VPO11／VPO12 を実装中。他の VPO 案は未着手。
-- ビルド・テスト・CMake・GUI 操作は未承認のため未実施。
+- VPO02／VPO10／VPO11／VPO12 はコード実装済みで、ビルドと runtime 受入を待つ。他の VPO 案は未着手。
+- 既存ビルドツリーのテスト option は OFF。テストは未実行。Windows GUI 操作は未実施。
 - 新規シグナル／スロット、`QImage`/`QPainter` の本流採用、QtCSS は禁止。
 - ホットパスで文字列・コンテナ・テクスチャを再確保しない（`docs/technical/HOT_PATH_RULES.md`）。
 - 既存の関連マイルストーンとの重複は元分析 §3 を参照。

@@ -1,6 +1,6 @@
 # Document Inventory (Auto-Generated)
 
-> Generated: 2026-12-07 12:58
+> Generated: 2026-12-07 13:50
 > Total documents: 1654
 
 ---
@@ -439,7 +439,7 @@
 | 27 | `docs/design/environment-variable-editor/README.md` | Environment Variable Editor | 2026-09-22 | --- | 2026-09-22 | 0.5 KB | README |
 | 28 | `docs/design/event-view-preview/README.md` | Event View Preview concept | 2026-12-05 | --- | 2026-12-05 | 0.3 KB | README |
 | 29 | `docs/design/exit-confirmation/README.md` | 保存・終了確認ダイアログ 採用リファレンス | 2026-12-05 | --- | 2026-12-05 | 1.6 KB | README |
-| 30 | `docs/design/export-destination-picker/README.md` | Export Destination Picker 採用モック | 2026-12-07 | --- | 2026-12-05 | 2.4 KB | README |
+| 30 | `docs/design/export-destination-picker/README.md` | Export Destination Picker 採用モック | 2026-12-07 | --- | 2026-12-07 | 2.4 KB | README |
 | 31 | `docs/design/file-menu-icon/README.md` | File Menu icon reference | 2026-12-05 | --- | 2026-12-05 | 0.3 KB | README |
 | 32 | `docs/design/font-picker/README.md` | font-picker image mockup | 2026-09-08 | ** 初期実装へ反映済み。ランタイム確認は未実施。 | 2026-09-08 | 2.0 KB | README |
 | 33 | `docs/design/import-assets-dialog/README.md` | Import Assets dialog design reference | 2026-09-09 | --- | 2026-09-10 | 1.4 KB | README |
@@ -1490,12 +1490,12 @@
 | 848 | `docs/planned/MILESTONE_VIRTUAL_TRANSITION_STACK_2026-11-20.md` | Virtual Transition / Transition Stack | 2026-11-23 | In Progress | 2026-11-29 | 29.8 KB | VIRTUAL, TRANSITION, STACK |
 | 849 | `docs/planned/MILESTONE_VISUAL_EFFECT_BUS_2026-06-02.md` | MILESTONE: Visual Effect Bus | 2026-06-02 | --- | 2026-08-16 | 6.1 KB | VISUAL, EFFECT, BUS |
 | 850 | `docs/planned/MILESTONE_VP_MOTIONPATH_OVERLAY_FIXES_2026-08-30.md` | マイルストーン: VP Motion Path Overlay Fixes (2026-08-30) | 2026-08-30 | --- | 2026-08-31 | 18.1 KB | MOTIONPATH, OVERLAY, FIXES |
-| 851 | `docs/planned/MILESTONE_VP_OFFLINE_RENDER_INDEX_2026-11-29.md` | VP とオフラインレンダリング 新機能案 索引（17 件） (2026-11-29) | 2026-11-29 | In Progress（VPO02／VPO11／VPO12 実装中、ビルド／実動確認待ち） | 2026-11-30 | 4.5 KB | OFFLINE, RENDER, INDEX |
+| 851 | `docs/planned/MILESTONE_VP_OFFLINE_RENDER_INDEX_2026-11-29.md` | VP とオフラインレンダリング 新機能案 索引（17 件） (2026-11-29) | 2026-11-29 | In Progress（VPO02／VPO10／VPO11／VPO12 実装済み、ビルド／実動確認待ち） | 2026-12-07 | 4.6 KB | OFFLINE, RENDER, INDEX |
 | 852 | `docs/planned/MILESTONE_VP_PLANE_IMAGE_DIRECT_EDIT_TODO_2026-09-04.md` | MILESTONE: VP Plane/Image Layer Direct Edit TODO (2026-09-04) | 2026-09-04 | Draft (未着手) | 2026-09-18 | 9.9 KB | PLANE, IMAGE, DIRECT, EDIT |
 | 853 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-29.md` | マイルストーン: VP + Timeline Hot-Path Stability (2026-08-29) | 2026-08-29 | --- | 2026-08-30 | 14.1 KB | TIMELINE, HOTPATH, STABILITY |
 | 854 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30.md` | MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30 | 2026-08-29 | In Progress — static triage complete for Phase 1 | 2026-08-31 | 15.8 KB | TIMELINE, HOTPATH, STABILITY |
 | 855 | `docs/planned/MILESTONE_VPO01_GIZMO_DISPLAY_SCALE_2026-11-29.md` | MILESTONE: Gizmo 表示スケールの実装（VPO01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.6 KB | VPO01, GIZMO, DISPLAY, SCALE |
-| 856 | `docs/planned/MILESTONE_VPO02_RULER_UNITS_ORIGIN_2026-11-29.md` | MILESTONE: 定規単位と原点モードの描画反映（VPO02） | 2026-12-07 | In Progress（描画実装済み・ビルド／実動確認待ち） | 2026-11-30 | 2.7 KB | VPO02, RULER, UNITS, ORIGIN |
+| 856 | `docs/planned/MILESTONE_VPO02_RULER_UNITS_ORIGIN_2026-11-29.md` | MILESTONE: 定規単位と原点モードの描画反映（VPO02） | 2026-12-07 | In Progress（描画実装済み・ビルド／実動確認待ち） | 2026-12-07 | 2.7 KB | VPO02, RULER, UNITS, ORIGIN |
 | 857 | `docs/planned/MILESTONE_VPO03_CULLING_STATS_OVERLAY_2026-11-29.md` | MILESTONE: Frustum culling 統計オーバーレイ（VPO03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO03, CULLING, STATS, OVERLAY |
 | 858 | `docs/planned/MILESTONE_VPO04_ZOOM_LIMITS_CONFIG_2026-11-29.md` | MILESTONE: ズーム上限とフィット余白の設定化（VPO04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.5 KB | VPO04, ZOOM, LIMITS, CONFIG |
 | 859 | `docs/planned/MILESTONE_VPO05_SSGI_HISTORY_RESET_2026-11-29.md` | MILESTONE: SSGI 履歴のカット／シーク時リセット（VPO05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO05, SSGI, HISTORY, RESET |
@@ -1503,9 +1503,9 @@
 | 861 | `docs/planned/MILESTONE_VPO07_ENV_MAP_OFFLINE_2026-11-29.md` | MILESTONE: HDRI／skybox のオフライン伝播（VPO07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO07, ENV, MAP, OFFLINE |
 | 862 | `docs/planned/MILESTONE_VPO08_SCENE_LIGHTS_OFFLINE_2026-11-29.md` | MILESTONE: シーンライトのオフライン伝播（VPO08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO08, SCENE, LIGHTS, OFFLINE |
 | 863 | `docs/planned/MILESTONE_VPO09_INPLACE_FAILED_FRAME_REPAIR_2026-11-29.md` | MILESTONE: 失敗フレームの元シーケンスへの再描画（VPO09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | VPO09, INPLACE, FAILED, FRAME, REPAIR |
-| 864 | `docs/planned/MILESTONE_VPO10_REQUEUE_FIDELITY_2026-11-29.md` | MILESTONE: 完了履歴からの再キュー設定忠実性（VPO10） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO10, REQUEUE, FIDELITY |
-| 865 | `docs/planned/MILESTONE_VPO11_VERSIONING_POLICY_2026-11-29.md` | MILESTONE: 全開始経路で統一した非上書きポリシー（VPO11） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-11-30 | 3.3 KB | VPO11, VERSIONING, POLICY |
-| 866 | `docs/planned/MILESTONE_VPO12_EXTERNAL_ENCODE_FIDELITY_2026-11-29.md` | MILESTONE: 外部レンダラ後のエンコード設定忠実性（VPO12） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-11-30 | 2.9 KB | VPO12, EXTERNAL, ENCODE, FIDELITY |
+| 864 | `docs/planned/MILESTONE_VPO10_REQUEUE_FIDELITY_2026-11-29.md` | MILESTONE: 完了履歴からの再キュー設定忠実性（VPO10） | 2026-12-07 | In Progress（実装済み・ビルド／runtime 検証 pending） | 2026-11-30 | 3.6 KB | VPO10, REQUEUE, FIDELITY |
+| 865 | `docs/planned/MILESTONE_VPO11_VERSIONING_POLICY_2026-11-29.md` | MILESTONE: 全開始経路で統一した非上書きポリシー（VPO11） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-12-07 | 3.3 KB | VPO11, VERSIONING, POLICY |
+| 866 | `docs/planned/MILESTONE_VPO12_EXTERNAL_ENCODE_FIDELITY_2026-11-29.md` | MILESTONE: 外部レンダラ後のエンコード設定忠実性（VPO12） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-12-07 | 2.9 KB | VPO12, EXTERNAL, ENCODE, FIDELITY |
 | 867 | `docs/planned/MILESTONE_VPO13_EFFECTIVE_SIZE_PROPAGATION_2026-11-29.md` | MILESTONE: 実解像度のエンコーダ／HTML への伝播（VPO13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO13, EFFECTIVE, SIZE, PROPAGATION |
 | 868 | `docs/planned/MILESTONE_VPO14_OFFLINE_CACHE_AGE_2026-11-29.md` | MILESTONE: オフライン GPU キャッシュの経年退休（VPO14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO14, OFFLINE, CACHE, AGE |
 | 869 | `docs/planned/MILESTONE_VPO15_SURFACE_CACHE_KEY_UNITY_2026-11-29.md` | MILESTONE: レイヤーサーフェス key の共通化（VPO15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO15, SURFACE, CACHE, KEY, UNITY |
@@ -1517,7 +1517,7 @@
 | 875 | `docs/planned/MILESTONE_WORKSPACE_MANAGER_2026-03-29.md` | Milestone: Workspace Manager (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 3.8 KB | WORKSPACE, MANAGER |
 | 876 | `docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md` | ワークスペースプリセット管理の実装 | 2026-08-04 | --- | 2026-11-10 | 5.3 KB | WORKSPACE, PRESETS |
 | 877 | `docs/planned/MILESTONE_ZOOM_TO_FIT_2026-04-10.md` | ズームtoフィット機能の拡張 | 2026-08-15 | 実装完了（runtime検証待ち） | 2026-11-10 | 5.8 KB | ZOOM, FIT |
-| 878 | `docs/planned/MILESTONES_BACKLOG.md` | Milestones Backlog | 2026-12-07 | --- | 2026-11-30 | 317.7 KB | BACKLOG |
+| 878 | `docs/planned/MILESTONES_BACKLOG.md` | Milestones Backlog | 2026-12-07 | --- | 2026-12-07 | 317.7 KB | BACKLOG |
 | 879 | `docs/planned/NEXT_PHASE_ROADMAP.md` | プロジェクトビュー → タイムライン統合の次フェーズ提案 | 2026-06-07 | --- | 2026-11-10 | 8.9 KB | NEXT, PHASE, ROADMAP |
 | 880 | `docs/planned/P0_DESIGN_NOTES_2026-09-22.md` | P0 設計メモ — VIEWPORT_DCC_PARITY_C4D_HOUDINI_MAYA_2026-09-22 着手前調査 | 2026-09-22 | 着手前調査のみ。コード変更なし。 | 2026-09-22 | 22.2 KB | DESIGN, NOTES |
 | 881 | `docs/planned/PHYSICAL_LENS_FLARE_IMPLEMENTATION_2026-08-13.md` | 物理ベース・レンズフレア実装 手順書 | 2026-08-13 | --- | 2026-08-16 | 17.8 KB | PHYSICAL, LENS, FLARE, IMPLEMENTATION |
@@ -1597,7 +1597,7 @@
 | 24 | `docs/IMPL_DOF.md` | DOF (被写界深度) 実装詳細参照書 | --- | --- | 2026-07-19 | 5.3 KB | IMPL, DOF |
 | 25 | `docs/IMPL_SSAO.md` | SSAO 実装詳細参照書 | --- | --- | 2026-07-19 | 3.8 KB | IMPL, SSAO |
 | 26 | `docs/IMPL_TONE_MAPPING.md` | トーンマッピング 実装詳細参照書 | --- | --- | 2026-07-19 | 2.6 KB | IMPL, TONE, MAPPING |
-| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-07 | --- | 2026-12-05 | 361.5 KB | INDEX, GENERATED |
+| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-07 | --- | 2026-12-07 | 361.5 KB | INDEX, GENERATED |
 | 28 | `docs/LAYER_COMPOSITE_TEST_WIDGET.md` | レイヤーコンポジットテストウィジェット | --- | --- | 2026-03-16 | 5.4 KB | LAYER, COMPOSITE, TEST, WIDGET |
 | 29 | `docs/M-CP-1_CAMERA_PROJECTION_LOG.md` | M-CP-1: Camera Projection Integration - 実装ログ | 2026-03-31 | --- | 2026-04-01 | 12.0 KB | CAMERA, PROJECTION |
 | 30 | `docs/MILESTONE_ANALYSIS_FINAL_2026-04-27.md` | Milestone Implementation Analysis - 2026-04-27 (Final) | 2026-04-27 | --- | 2026-04-27 | 2.7 KB | ANALYSIS, FINAL |
