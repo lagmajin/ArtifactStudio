@@ -1,8 +1,8 @@
 # 動画・モーション ソフトとしての仕様ギャップ監査
 
-更新内容: 2026-10-04 初版。実コード監査のみ。ビルドと実機は未実施。S 級 6 項目（S-1〜S-6）と、結線・UI 追加だけで済む A/B 級 14 項目を修正済み。
+更新内容: 2026-10-04 初版。2026-12-09 に S-2 の動画出力経路を再監査し、同階層 staging と昇格処理を記録。S-3 の Pipe timecode を MOV/MP4/AVI の各動画コーデックへ拡張し、通常の Render Queue に HEVC Main10 のソフトウェア出力設定を追加。DPX image-sequence の書き出し経路と 10/12/16-bit 整数・32-bit float の型指定を追加。ビルドと実機は未実施。
 
-**最終更新:** 2026-10-04
+**最終更新:** 2026-12-09
 **ステータス:** 実コード監査（ビルド・実機未実施）
 **対象:** Artifact / ArtifactCore（`main` ブランチ）
 **監査軸:** 軸1 再生の信頼性、軸2 レンダー出力、軸3 タイムライン編集、軸4 カラー管理
@@ -27,12 +27,12 @@
 | # | 項目 | 軸 | 状態 | 根拠 |
 |---|---|---|---|---|
 | S-1 | ProRes の profile 番号が backend 間で不整合。Native は hq→4、4444→5。Pipe は hq→3、4444→4。backend は auto なので同じ設定で tier が変わりうる | 2 | 修正済み | `FFmpegEncoder.cppm:292-303` |
-| S-2 | 動画出力に atomic write がない。最終パスへ直接 avio_open し、途中まで書いた不完全ファイルが残る。掃除は 0 バイト限定 | 2 | 未着手 | `FFmpegEncoder.cppm:357` / `ArtifactRenderQueueService.cppm:8525-8535` |
-| S-3 | Timecode track をレンダー経路が供給しない。startTimeCodeFrame と dropFrame が RenderQueue から設定されず、pipe backend では timecode 引数が無い | 2 | 修正済み | `ArtifactRenderQueueJob.ixx:86-91` / `ArtifactRenderQueueEncoder.cppm:571-574,746-761` / `FFmpegEncoder.cppm:368-381` |
+| S-2 | 動画出力を UUID 付き同階層 staging file に書き、close 成功後に最終パスへ昇格。上書きは既存出力を退避してから置換するが、クラッシュ時まで含む atomic write ではない | 2 | 一部対応（現ワークツリー・静的確認。実機未検証） | `Artifact/src/Render/ArtifactRenderQueueService.cpp:307-400,12061-12065,12295-12334` |
+| S-3 | Composition の start timecode / drop-frame を Render Queue job と Native encoder へ渡し、Pipe はMOV/MP4/AVIでコーデックによらず出力timecodeを渡す。その他のmuxerはtimecode格納形式が未統一 | 2 | 一部対応（現ワークツリー・静的確認。実機未検証） | `Artifact/src/Render/ArtifactRenderQueueService.cpp:6692-6695,6763-6766` / `Artifact/src/Render/ArtifactRenderQueueEncoder.cpp:925-929,1284-1301` / `ArtifactCore/src/Image/FFmpegEncoder.cpp:434-446` |
 | S-4 | drop-frame の入力手段が存在しない。job にフィールドが無く UI にトグルが無く、native 的 DF ブロックは常に false | 2 | 修正済み | `ArtifactRenderQueueJob.ixx:90-91` / `ArtifactRenderOutputSettingDialog.cppm:1738-1746` |
 | S-5 | VideoLayer に OCIO 経路が 1 行も無い。Rec.709 的映像が clip 済みの sRGB としてそのまま入る | 4 | 修正済み | `ArtifactVideoLayer.cppm:487-522,819-840,1089-2192,2387-2417,3011-3030,3220-3229` |
-| S-6 | 出力 bit depth 的選択が存在しない。job にフィールドが無く UI に無い。writer は HALF を FLOAT に上げるため 16bit EXR は書けない | 4 | 修正済み | `ArtifactRenderQueueJob.ixx:92-94` / `ImageExporter.cppm:100-117` / `ArtifactRenderQueueService.cppm:1445-1458,7876,6031-6046` |
-| S-7 | 8bit への clip が無言で起きる。readbackToImage が必ず clamp(0,1)、AOV 以外は必ず toQImage を通る | 4 | 未着手 | `ArtifactIRenderer.cppm:2251-2297` / `ImageF32x4_RGBA.cppm:383-397` |
+| S-6 | Render Queue に 8/10/12/16/32-bit 選択を追加。DPX は 10/12/16-bit を UINT16 と `oiio:BitsPerSample` で指定し、32-bit float を選ぶ。EXR/TIFF の HALF/FLOAT 経路は維持。通常の単一チャンネル出力は RGBA8 のため、保存容器の bit depth より入力精度が低い | 4 | 一部対応（現ワークツリー・静的確認） | `Artifact/include/Render/ArtifactRenderQueueJob.ixx:120-122` / `Artifact/src/Render/ArtifactRenderQueueService.cpp:1645-1670,8042-8075,11465-11474` / `Artifact/src/Widgets/Dialog/ArtifactRenderOutputSettingDialog.cpp:2591-2602` |
+| S-7 | Render Queue の GPU 動画経路は sRGB の RGBA8 frame を作り、encoder interface も QImage のみ。解決済み pixel format が YUV のときだけ encoder handoff 前に SDR を BT.709 OETF へ変換し、Native/Pipe の matrix と range を揃える。RGB/palette 出力は sRGB code value を保ち、対応する signaling を要求する。通常の Render Queue に HEVC Main10 profile と yuv420p10le を渡す software 経路を追加。入力は RGBA8 SDR のままなので、10-bit 出力は upconversion であり、追加のソース精度や HDR を意味しない | 4 | 一部対応（SDR BT.709 YUV / SDR sRGB RGB の pixel / matrix / metadata、Main10 software encode 設定。現ワークツリー・静的確認） | `Artifact/src/Render/ArtifactRenderQueueService.cpp:177-221,11324-11331` / `Artifact/include/Render/ArtifactRenderQueueEncoder.ixx:52-55` / `Artifact/src/Render/ArtifactRenderQueueEncoder.cpp:655-667,810-865,916-1007,1307-1340,1642-1770` / `Artifact/src/Widgets/Dialog/ArtifactRenderOutputSettingDialog.cpp:1042-1044,1576-1712,2339-2358` / `ArtifactCore/include/Video/FFMpegEncoder.ixx:18-23` / `ArtifactCore/src/Image/FFmpegEncoder.cpp:210-211,383-410,642-644,1160-1197` |
 
 ### 深刻度 A
 
@@ -46,7 +46,6 @@
 | A-6 | リタイム（両端同時）が不可。DragMode に両端同時モードが無い | 3 | 未着手 | `ArtifactTimelineTrackPainterView.cppm:614` |
 | A-7 | Jeep が無い。スナップは常時 on でトグルも無い | 3 | 未着手（設定基盤が必要） | `ArtifactTimelineTrackPainterView.cppm:3471-3538` |
 | A-8 | 名前付きガイドが存在しない。データモデル・描画・編集 UI が全て無い | 3 | 未着手（設計が要る） | `ArtifactTimelineTrackPainterView.cppm` に guide 的永続モデル ゼロ |
-| A-9 | DPX 書き出しが無い。読み込みのみ実装。writer・UI・プリセット全て不在 | 2 | 未着手（writer 追加が要る） | `ArtifactCore/src/Asset/AssetImporter.cppm:119` に dpx が無い |
 | A-10 | 自動採番が実装済みだがレンダー経路に未配線だった | 2 | 修正済み | `ArtifactRenderQueueService.cppm:1460-1482,3740-3746` / `ArtifactRenderQueueJob.ixx:98-100` |
 | A-11 | useFarm が false ハードコード。Farm 的バックエンドはほぼ全機能だが 1 行でレンダーから切断 | 2 | 未着手（UI 追加が要る） | `ArtifactRenderQueueService.cppm:7269` |
 | A-12 | GPU デフォルト経路で並列レンダー無効。useMfr が not useGpuBackend 条件付き | 2 | 未着手（設計が要る） | `ArtifactRenderQueueService.cppm:6987` |
@@ -110,13 +109,13 @@ loop 境界与音声 transport 的一元管理は良好。しかし合成結果�
 | フォーマット | 判定 | 備考 |
 |---|---|---|
 | ProRes 422 / 422 HQ / 4444 | OK | 修正済み。番号を FFmpeg 正解に統一 |
-| EXR 32bit float | OK | zip 固定で UI に選択が無い（B-1） |
-| EXR half | MISS | resolveWriteType が HALF を FLOAT に上げる（`ImageExporter.cppm:111-113`） |
-| DPX | MISS | 出力側の実装がゼロ |
+| EXR 32bit float | OK | 32-bit float 選択と EXR 圧縮選択あり |
+| EXR half | OK | HALF を保持。単一チャンネル経路の RGBA8 精度制限はプリフライトで警告 |
+| DPX | PARTIAL | OIIO writer 経路に接続。10/12/16-bit 整数と 32-bit float を指定。プラグイン可用性、メタデータ、実出力は未検証 |
 | H.264 / H.265 / VP9 / MJPEG | OK | 3 層とも揃う |
 | DNxHD | OK | 修正済み。pipe backend で dnxhd encoder に写像 |
 | WMV | OK | 修正済み。native 与 pipe 的両方で wmv2 に写像 |
-| bit depth 選択 | MISS | S-6 |
+| bit depth 選択 | PARTIAL | UI と形式別 writer 型指定あり。通常の単一チャンネル経路のソースは RGBA8 |
 
 ### 最重量の問題
 
@@ -171,7 +170,7 @@ ProRes 422 HQ 的指定が backend 選択次第で別の tier になり得る（
 
 **S-5 は本稿的 grep で確認した**。`ArtifactVideoLayer.cppm` に OCIOManager、applyInputTransform、setColorDescriptor、colorDescriptor、inputColorSpace 的識別子が 1 件も無い。ImageLayer のみに OCIO 実装があり（`ArtifactImageLayer.cppm:1035-1036,2141-2160`）、Video は完全に無変換。
 
-**S-7（clip による HDR 無効化）**。readbackToImage は Format_RGBA8888 で作成し、sanitize で clamp(0,1) する（`ArtifactIRenderer.cppm:2251-2297`）。RenderQueue 的通常出力は readbackToImageF32 から toQImage 的経路を通るため、AOV 以外で HDR が clip される。
+**S-7（Render Queue の SDR 出力色契約）**。GPU の main render target は `TEX_FORMAT_RGBA8_UNORM_SRGB` であり、動画用 frame は float readback 後に `ImageF32x4_RGBA::toQImage()` で sRGB RGBA8 へ戻る。effect のない経路と fallback は直接 `readbackToImage()` を使う（`Artifact/src/Render/ArtifactRenderQueueService.cpp:6155-6174` / `Artifact/src/Render/ArtifactIRenderer.cpp:5182-5187,4481-4510`）。encoder interface は `QImage` のみで、Native backend は Core の `addImage(ImageF32x4_RGBA)` 経路へ到達しない（`Artifact/include/Render/ArtifactRenderQueueEncoder.ixx:19` / `Artifact/src/Render/ArtifactRenderQueueEncoder.cpp:1568-1584`）。今回、解決済み pixel format が YUV の job に限り、preview を発行した後 encoder handoff の直前に frame の RGB byte を sRGB EOTF → BT.709 OETF の 256-entry LUT で置き換えるようにした。RGBA8888 を直接変更し、その他の QImage format は既存 encoder と同じ RGBA8888 へ正規化する。RGB/palette 出力では変換せず、Native / Pipe に SDR sRGB signaling を要求する（`Artifact/src/Render/ArtifactRenderQueueService.cpp:177-221,11324-11331` / `Artifact/src/Render/ArtifactRenderQueueEncoder.cpp:803-808,1000-1003` / `ArtifactCore/src/Image/FFmpegEncoder.cpp:396-402`）。Core `FFmpegEncoder` は YUV 出力の RGB→YUV matrix と range を設定する。Pipe はYUV出力に `scale` filter でBT.709 matrixと full/limited rangeを指定し、同じ内容をmetadataへ記録する。MJPEGはfull range、通常のYUV動画はlimited range（`ArtifactCore/src/Image/FFmpegEncoder.cpp:383-410,1160-1197` / `Artifact/src/Render/ArtifactRenderQueueEncoder.cpp:1305-1340`）。通常 Render Queue に HEVC profile 選択を追加し、Main10 は software encoder 経路へ渡して `main10` / `yuv420p10le` を要求する。現在の入力は RGBA8 SDR のため、出力ビット深度は 8-bit 値の upconversion であり、ソース精度を増やさず HDR にもしない。alpha 付き Main10 は拒否する。Vulkan Pipe は既存の `format=rgba,hwupload` 経路を維持し、scale filterによるmatrix指定は未適用。Render Queue job に HDR output setting はなく、float/HDR の PQ/HLG transfer、gamut mapping、HDR metadata の配線、納品ファイルでのpixel/backend parityは未完了。
 
 **A-14（preset で matrix に落ちる）**。setActivePreset が ocioConfig を reset してから preset を選ぶ（`ArtifactOCIOManager.cppm:148-194`、特に `:150`）。その後の config は createACESConfig というハードコード文字列リストで、実 OCIO オブジェクトではない。実 processor は ocio ファイルを読込んだプロジェクトでのみ動く。
 
@@ -199,10 +198,10 @@ Rec.709 的映像を VideoLayer で読むと彩度がそのまま飛ばして納
 | B-5 | `normalizeCodecName` に dnxhd、wmv2、rawvideo を追加。`ffmpegPipeEncoderName` に各 encoder 名を追加。`codecNameToId` に AV_CODEC_ID_DNXHD と AV_CODEC_ID_WMV2 を追加 | 2ファイル |
 | A-3 | `keyframeInterpolationColor` を InterpolationType 的 switch に変更。gold 輝度差で補間種別を識別可能に | 1ファイル |
 | A-17 | `ImageSequenceSource::Impl` に requestedFrameRate を追加。openFramePaths 的 3 箇所の frameRate 再代入を、明示指定値を保持する形に修正 | 1ファイル |
-| S-3 | `RenderQueueJob` に `startTimeCodeFrame`（long long、-1 で無効）と `dropFrame` を追加。`buildNativeVideoSettings` から encoder settings へ供給。native backend の既存 timecode 埋込が有効化。pipe backend に `-timecode` を追加（ProRes のみ）。Composition から job を作る2経路で `startTimeCode()` と `hasDropframe()` を引き継ぎ。JSON 保存・復元に追加 | 4ファイル |
+| S-3 | `RenderQueueJob` に `startTimeCodeFrame`（long long、-1 で無効）と `dropFrame` を追加。`buildNativeVideoSettings` から encoder settings へ供給。Composition から job を作る2経路で `startTimeCode()` と `hasDropframe()` を引き継ぎ、JSON 保存・復元に追加。Pipe は MOV/MP4/AVI で codec を問わず `-timecode` を渡し、MOV/MP4 の既定tmcd muxと揃える。drop-frame表記は `TimeCode` が有効と判定した場合だけセミコロンになる | 4ファイル |
 | S-4 | UI の「タイムコード: ソース準拠」表示の下に `QTimeEdit`（HH:mm:ss.ff）と drop-frame チェックボックスを追加。`TimeCode::toHMSF` を使い 29.97 / 59.94 の nominal rate を正しく扱う。service に getter/setter（`jobStartTimeCodeFrameAt` / `jobDropFrameAt` / `setJobTimeCodeAt`）を追加し、ManagerWidget から接続 | 4ファイル |
 | S-5 | `ArtifactVideoLayer` に OCIO 入力変換を実装。unpremultiply → `applyInputTransformToWorkingImage` → premultiply の順（ImageLayer と同一）。`currentFrameBuffer_` への代入6経路すべてに適用し、キャッシュはソース値のまま保持。`video.inputColorSpace` / `video.inputTransferFunction` を Property と JSON に追加し、`setInputColorSpace` でキャッシュを無効化 | 2ファイル |
-| S-6 | `resolveWriteType` の HALF→FLOAT 無条件昇格を削除し HALF をそのまま尊重。`RenderQueueJob` に `bitDepth`（8/16/32）を追加し `bitDepthToTypeDesc` で OIIO 型に写像。UI に選択 combo を追加。EXR/TIFF 以外で 16/32bit を要求した場合は preflight で警告 | 4ファイル |
+| S-6 | `resolveWriteType` の HALF→FLOAT 無条件昇格を削除し HALF をそのまま尊重。`RenderQueueJob` の bit depth に 10/12-bit DPX を追加し、UINT16 と `oiio:BitsPerSample` で指定。EXR/TIFF の 16-bit HALF / 32-bit FLOAT と DPX の 32-bit FLOAT も形式別に指定。RGBA8 入力精度の警告は継続 | 4ファイル |
 
 ### 未着手（設計変更が必要）
 
@@ -210,15 +209,14 @@ Rec.709 的映像を VideoLayer で読むと彩度がそのまま飛ばして納
 |---|---|---|
 | A-7 | スナップ on/off トグル | 設定基盤（LayeredConfigStore）への永続化が要る |
 | A-8 | 名前付きガイド | データモデル・描画・編集 UI 的新規設計が要る |
-| A-9 | DPX writer | 新規フォーマット実装が要る |
 | A-10 | 自動採番の配線 | job 解決経路の変更が要る |
 | A-11 | useFarm 的 runtime 化 | Farm 起動 UI 的新規追加が要る |
 | A-12 | GPU 並列レンダー | レンダーアーキテクチャ的変更が要る |
 | A-16 | FootageInterpretService の配線 | 既存レイヤーへの push 経路の追加が要る |
 | A-18 | 複数レイヤー合計メモリ予算 | 動的予算機構の新設が要る |
 
-### S 級（すべて本パスで修正済み）
-S-1 から S-6 まで、S 級 6 項目すべてを本パスで修正済み。
+### S 級（状態は上表を参照）
+S-1、S-3〜S-5 はコード修正済み。S-2 は staging と昇格まで一部対応。S-6 は DPX を含む形式別 sample type 指定まで静的実装済みだが、RGBA8 入力精度の制限が残る。S-7 は SDR BT.709 の pixel conversion / matrix / signaling と Main10 software encode 設定まで一部対応。実機での納品確認は残る。
 ---
 
 ## 7. 未確認事項（ビルド・実機未実施）
@@ -228,10 +226,12 @@ S-1 から S-6 まで、S 級 6 項目すべてを本パスで修正済み。
 - B-5 的修正は、pipe backend が実際に正しい encoder を起動するか実機未確認。
 - A-3 の修正は、色の視認性が実際に改善するか実機未確認。
 - A-17 の修正は、setFrameRate の呼び出し側が意図した fps で動作するか実機未確認。
-- S-3 / S-4 の修正は、Timecode が実際にコンテナに焼き込まれるか実機未確認。pipe backend は ProRes のみ `-timecode` を渡しており、他のコンテナ（MXF、MP4）は未対応。
+- S-3 / S-4 の修正は、Timecode が実際にコンテナへ保存されるか実機未確認。Pipe は MOV/MP4/AVI を対象に `-timecode` を渡す。MOV/MP4 のtmcd、AVI metadata、drop-frame start値、Native/Pipe parityはまだ出力ファイルで検証していない。MXFは現行Render Queueのvideo container判定対象外。
 - QTimeEdit はフレーム単位を持たないため HH:mm:ss.ff 形式で ff/100 ミリ秒として表現している。29.97 / 59.94 では 1 フレームがミリ秒に正確に変換できないため、往復時に丸め誤差が出る可能性。実機確認が必要。
 - S-5 の修正は、VideoLayer に inputColorSpace_ が未設定（既定空）の間は完全に no-op なので既存プロジェクトの見た目は変わらない。ただし Rec.709 の映像に Rec.709 を指定した場合に彩度が正しく解釈されるかは実機未確認。applyInputColorTransform は毎フレーム 6 経路で走るため、ホットパス上のコストは未計測。
-- S-6 の修正は、`bitDepth` が 8 のときは従来通り。EXR/TIFF 以外（PNG、BMP、JPEG）で 16/32bit を要求すると preflight 警告を出して 8bit で書く。警告が実際に表示されるか実機未確認。16bit EXR が 16bit で書かれるかは OIIO plugin の挙動次第。
+- S-6 の修正は、DPX 10/12/16-bit を UINT16 + `oiio:BitsPerSample`、DPX 32-bit を FLOAT に写像し、EXR/TIFF は従来の HALF/FLOAT を使う。通常の単一チャンネル出力は RGBA8 のため、DPX/EXR/TIFF の高 bit-depth container に保存しても元の描画精度は 8-bit。OIIO の導入版で DPX output plugin が有効か、実ファイルの bit depth / transfer / colorimetric metadata が期待通りかは未確認。
+- S-7 の SDR conversion は current Render Queue の sRGB main target と解決済み encoder pixel format を前提にする。Main10 は software encoder に `main10` / `yuv420p10le` を要求する静的経路まで追加したが、8-bit SDR input の upconversionであり、出力ファイルの profile・pixel format・color tags と再生結果は未確認。hardware Main10 と alpha はサポート対象外。Vulkan color matrix と SDR/HDR の実機 parity も未確認。HDR output はこの変換経路の対象外。
+- S-2 は動画 encoder の出力先を最終パスと同じディレクトリの UUID 付き staging file にし、encoder close と mux（設定時）の成功後に昇格する。失敗時は staging file を削除し、削除できない場合はパスをログに出す。overwrite では既存ファイルを `.backup-<UUID>` へ rename してから staging file を配置し、配置失敗時は復元を試みる。復元できない場合も backup path をエラーに残す。ただし rename 2回の間のプロセスクラッシュ／電源断に対する完全な atomicity や durable flush は保証しない。実機での encoder close、mux、同名出力競合、ディスク枯渇、復元失敗、ネットワーク／FAT 上の挙動は未検証。
 - B-3 / B-4 の atomic write は、Windows の rename が同一ボリューム内で atomic であることを前提とした「退避してから置き換える」方式。ネットワークドライブやFATでは rename 自体が非 atomic であり、実機確認が必要。
 - B-6 の grid snap はルールの 1/2/5 の major step に合わせた。明示的なスナップ先（playhead、work area、他 clip の in/out、キー）があるときはgrid より優先されるため、grid に乗らないケースがある。的操作感は未確認。
 - B-11 の gif frame delay は QImageReader の imageDuration を使う。gif plugin によっては delay が 0 を返す場合があり、その場合は 100ms にフォールバックする。実 gif での検証は未実施。
