@@ -1,6 +1,20 @@
 # Milestones Backlog
 
-**最終更新:** 2026-12-07
+**最終更新:** 2026-12-08
+
+### 2026-12-08: DX12/Vulkan 多層合成 Phase 1（層境界 flush のバッチ化・オプトイン）
+
+- 設計: `docs/analysis/DX12_VULKAN_PERFORMANCE_DESIGN_2026-12-07.md` の Phase 1 を実装。`ArtifactCompositionRenderControllerGpuPasses.cpp` の背景 seed と層描画完了の `renderer_->flush()` を、ゲート有効時のみ省く。
+- 新 API は追加せず、後続の `popRenderTarget()` / MSAA resolve / convert・blend が既に行う `submitQueuedDraws` に記録順を委ねる。調整レイヤー系 flush は readback を伴うため未変更。
+- ゲートは既定オフ。`ARTIFACT_BATCH_LAYER_BOUNDARY_FLUSH=1` / `ArtifactStartup.json` の `Render/BatchLayerBoundaryFlush: true`（JSON 優先）。
+- 検証: `x64-Debug-Agent` で対象 TU のコンパイル成功のみ。リンク、D3D12/Vulkan 実機、画像一致、flush 回数の実測は未実施。
+
+### 2026-12-08: 診断面のドック公開（NFP15）／NFP01 は実装済みと確認
+
+- `NFP15`: `ArtifactProjectHealthDashboard` と `ArtifactProblemViewWidget` を `AppMain.cpp` のドック登録へ追加（遅延生成・既定非表示）。両ウィジェットは既存 EventBus 購読で自己更新するため配線追加なし。詳細は `docs/planned/MILESTONE_NFP15_HEALTH_PROBLEM_VIEW_DOCK_2026-11-29.md`。
+- 検証: `ArtifactAppRuntime` の `AppMain.cpp.obj` コンパイル成功。画面での開閉・問題クリックのナビゲーションは未確認（Windows GUI 操作は行わない）。
+- `NFP01`（最終レンダー FXAA）は `ArtifactRenderQueueService.cpp:8744,9621` に実装済み。文書を更新済み。
+- `NFP27`（ステータスバー Console 項目）も `AppMain.cpp` の `queueStatusConsoleUpdate` で配線済みと確認。
 
 ### 2026-11-29: VP とオフラインレンダリングの新機能案
 

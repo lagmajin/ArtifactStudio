@@ -1,7 +1,7 @@
 # MILESTONE: 最終レンダーへの FXAA 配線（#01）
 
-**最終更新:** 2026-11-29
-**ステータス:** Not Started（設計のみ・未ビルド）
+**最終更新:** 2026-12-08
+**ステータス:** 実装済み（2026-12-08 に実コードで確認。実装日は不明）
 **元提案:** `docs/analysis/NEW_FEATURE_PROPOSALS_2026-11-29.md` §3-1
 **優先度:** 効果 高 / コスト S
 
@@ -10,6 +10,8 @@
 プレビューで選択したアンチエイリアス設定（FXAA）を、最終書き出し（Render Queue）でも同じく適用する。現状は設定が書き出しで無視され、出力がプレビューよりジャギーになる。
 
 ## 2. 現状（静的事実）
+
+> 2026-12-08 追記: 本項目は既に実装されている。`Artifact/src/Render/ArtifactRenderQueueService.cpp:8744` の `applyExportFxaa`（`compositionAntiAliasingMode() == 1` かつ可視 3D レイヤーあり、マルチチャンネル／Deep 出力時は除外）と、同 `:9621` の FXAA パスが `mainRenderTarget` へ戻す処理が存在する。以下は提案当時の記述として残す。
 
 - `Artifact/src/Widgets/Render/ArtifactCompositionRenderControllerFrameExecution.cpp:4805-4847`: `postPassMask.antiAliasingMode == 1` のとき `prepareFastApproximateAntiAliasing()` / `applyFastApproximateAntiAliasing()` を実行（deferred / immediate 両対応）。
 - `Artifact/src/Render/ArtifactRenderQueueService.cpp:8506-8511`: `revealPipeline.tempSRV()` をそのまま `mainRenderTarget` へ描画し、同ファイル内に FXAA 呼び出しが存在しない。

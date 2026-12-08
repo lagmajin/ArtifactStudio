@@ -1,7 +1,7 @@
 # MILESTONE: Health Dashboard / Problem View のドック公開（#15）
 
-**最終更新:** 2026-11-29
-**ステータス:** Not Started（設計のみ・未ビルド）
+**最終更新:** 2026-12-08
+**ステータス:** Phase 1–2 実装済み（2026-12-08）。対象 TU のコンパイル確認までで、画面での開閉・ナビゲーションは未確認。
 **元提案:** `docs/analysis/NEW_FEATURE_PROPOSALS_2026-11-29.md` §3-15
 **優先度:** 効果 高 / コスト S
 
@@ -16,6 +16,13 @@
 - `Artifact/` 全体で `new ArtifactProjectHealthDashboard` / `new ArtifactProblemViewWidget` が存在しない。
 - `Artifact/src/AppMain.cpp:7755-7821,8199-8250` のドック登録に両ウィジェットが無い。
 - `MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12.md` は接続済み前提で記述されている。
+
+## 2.1 実装メモ（2026-12-08）
+
+- `Artifact/src/AppMain.cpp` のドック登録列（`Cache / Memory Map` の直後）に 2 件を追加。`addLazyDockedWidgetTabbedWithId` で遅延生成し、`setDockVisible(..., false)` で既定非表示にしたため既存レイアウトは変わらない。
+- データ接続は追加不要だった。両ウィジェットとも既存 `EventBus`（`ProjectChangedEvent` / `CurrentCompositionChangedEvent` / `LayerChangedEvent`）を購読して自分で更新し、`ArtifactProblemViewWidget` は `showEvent` で再読込する。
+- 生成時に `ArtifactProjectService::instance()->getCurrentProjectSharedPtr()` から現在プロジェクトを渡す（`ArtifactProblemViewWidget::setProject` / `ArtifactProjectHealthDashboard` の ctor）。新規シグナル／スロットは追加していない。
+- 診断結果は既存の `currentProjectDiagnostics()` 経由で読む。
 
 ## 3. スコープ
 
