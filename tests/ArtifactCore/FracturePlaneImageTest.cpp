@@ -4,7 +4,9 @@
 #include <cstdio>
 #include <cstdlib>
 #include <filesystem>
+#include <fstream>
 #include <limits>
+#include <string>
 
 #include <QByteArray>
 #include <QGuiApplication>
@@ -299,6 +301,25 @@ QImage renderRbdShards(const QImage& source, const std::vector<RbdShardView>& vi
     return out;
 }
 
+bool savePpmRgb(const QImage& image, const std::filesystem::path& path)
+{
+    if (image.isNull() || image.format() != QImage::Format_RGBA8888) {
+        return false;
+    }
+    std::ofstream output(path, std::ios::binary);
+    if (!output) {
+        return false;
+    }
+    output << "P6\n" << image.width() << " " << image.height() << "\n255\n";
+    for (int y = 0; y < image.height(); ++y) {
+        const auto* row = image.constScanLine(y);
+        for (int x = 0; x < image.width(); ++x) {
+            output.write(reinterpret_cast<const char*>(row + x * 4), 3);
+        }
+    }
+    return output.good();
+}
+
 } // namespace
 
 void runRbdCollapsePattern(const FractureSettings& settings, const char* prefix)
@@ -371,7 +392,12 @@ void runRbdCollapsePattern(const FractureSettings& settings, const char* prefix)
         const QImage frame = renderRbdShards(source, views, kSimScale);
         const std::filesystem::path p = dir / (std::string(prefix) + name);
         EXPECT_TRUE(frame.save(QString::fromStdString(p.string()), "PNG"));
+        std::filesystem::path ppmPath = p;
+        ppmPath.replace_extension(".ppm");
+        EXPECT_TRUE(savePpmRgb(frame, ppmPath)) << ppmPath.string();
         std::printf("ARTIFACT_FRACTURE_%s%s=%s\n", prefix, name, p.string().c_str());
+        std::printf("ARTIFACT_FRACTURE_VISUAL_%s%s=%s\n", prefix, name,
+                    ppmPath.string().c_str());
     };
 
     saveFrame("_frame00_burst.png");
