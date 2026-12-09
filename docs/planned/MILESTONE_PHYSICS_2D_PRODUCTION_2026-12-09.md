@@ -1,14 +1,18 @@
 # コンポジションの2D剛体物理
 
-**最終更新:** 2026-12-09
+**最終更新:** 2026-12-10
 **ステータス:** In Progress
 
 ## 進捗
 
+- 2026-12-10: 剛体Windを同じレイヤーが所有する全Dynamic bodyへ1フレーム一度ずつ適用するよう修正した。従来は風を適用した最初のbodyを見つけるとtransformを返していたため、同一レイヤーの追加body・cloneへ風が届かなかった。剛体transformは従来どおり先頭bodyから取得し、Wind適用中もbody配列を追加取得しない。Live Fieldのweightは有限値を0〜1に制限する。Artifactは既存の`x64-Debug-Agent` build treeでビルド成功。風を使う複数body fixtureでの実行確認は未実施。
+- 2026-12-10: Composition Settingsにコンポジション単位の2D重力X/Y（px/s²）を追加し、既定値`(0, 980)`、Composition JSONへの保存、Bake sidecarとの設定一致検証を実装した。重力変更時は開始フレームから再生ヘッドまで剛体履歴を再計算する。Artifactを既存のNinja/MSVC Debug build treeでビルドし、hidden VPでfixtureを開いて設定欄`(0, 490)`とPhysics Worldの重力`(0, 490)`を確認した。重力490のHinged Doorをframe 0〜120で逐次評価・キャプチャし、frame 30のドア角0.633 rad、frame 60で1.938 rad、frame 120で2.907 rad、落下箱Y=468.55を記録した。121 PNGから60 fps・121 frame・2.0167秒のH.264 Constrained Baseline/`yuv420p` MP4とアニメーションGIFを生成した。証跡はGit対象外の`captures/physics2d-vp-20261210/gravity-clean-vp-frames/`と同階層の`physics2d-gravity-490-hinged-vp.mp4`、`physics2d-gravity-490-hinged-preview.gif`にある。あわせて、GUI起動引数から`.artifact`/`.artifact.json`を収集する既存処理が未使用でプロジェクト未読込になる問題を修正し、`--lang`の後に指定したfixtureもhidden起動で開くようにした。保存後の再読込とBake sidecarの設定一致・不一致は未確認。
+- 2026-12-09: Windows `x64-Debug-Agent` の Artifact をビルドし、UIを表示しないVP実行で剛体落下・床衝突・ヒンジ回転を確認した。Drop and Stack は静的3・動的6 body、重力Y=980で、frame 0〜120の逐次評価後に全6 bodyが床上に残り、代表bodyはframe 40〜120でY≈463に安定した。Hinged Door はframe 0〜120でドア角度が最大約3.04 radまで変化し、落下箱も床上で停止した。動画と状態記録はローカルの `captures/physics2d-vp-20261210/` に保存（Git対象外）。この実行で元のDrop and Stack fixtureの床がX=480から始まり左側bodyを受け止めない配置も判明したため、fixtureの床をX=60へ修正した。逆向きseek、プロパティ変更、保存再読込、Bake/Undoを含む受入は未確認。
 - 前向きシークは中間フレームを省略せず、合成・書き出し共通の `goToFrame()` / `setFramePosition()` 経路で順に評価する。後ろ向きのシークで対象フレームの剛体キャッシュがない場合は、コンポジション開始フレームで剛体ワールドを再構築してから対象まで再生する。キャッシュ復元では剛体姿勢とジョイント署名・アンカー・破断状態をまとめて戻す。
 - この変更のビルド、実行時シーク比較、長距離シークの所要時間は未確認。シミュレーション開始点の編集UIは追加済みだが、保存再読込と開始点をまたぐplayback/seekの受入は未完了。Bake後のキー編集・Undo受入も未完了。
 - Composition側の剛体sidecarは `maxCachedFrames` 容量の `ArtifactArray` min-heapへ変更し、フレームごとの木node確保と満杯時の全件最小値走査をなくした。frame順が疎なsidecarも最小frame追い出しを維持する。Joint署名・破断・anchorを各entry内の `ArtifactArray` へ移し、layer数に応じた容量をキャッシュ準備時に確保してentry更新で再利用する。Core `Physics2D::snapshot()` のbody配列作成とsnapshot時のlayer全体走査は残る。割当て数・frame time・長尺キャッシュ量は未計測であり、制作向け性能の受入前に残る確保の再利用可否を検討し、最大layer/body数で計測する。
 - `component.collision.bodyType` をComponentsに整数・段階キーとして公開し、キー／expressionの保存と復元、固定ステップでのモード切替を追加した。Static/KinematicからDynamicへ移る際は直前の編集姿勢差分を初速・角速度へ引き継ぎ、Kinematicは次フレームへの編集姿勢差分を速度としてBox2Dへ渡す。負の開始フレームでも前フレームが存在すれば速度を引き継ぐ。body一覧のコピーはmode評価passで一度にまとめた。ビルド、実行時の連続再生・直接seek・保存再読込での挙動は未検証。
+- Componentsに剛体の質量・回転慣性スケール・表面摩擦・回転固定を追加した。形状由来の慣性を維持しながらBox2Dの質量データへ質量と慣性スケールを設定し、円・矩形・凸ポリゴンへ摩擦と反発を渡す。値はコンポーネント設定とレイヤーJSONへ保存される。ビルドと既定値での剛体シミュレーションは確認したが、各パラメータの変更、Components UI表示、保存再読込は未確認。
 - Composition Settingsにコンポジション範囲・ワークエリアとは独立した2D Physics Simulation Start Frameを追加し、Composition JSONへ保存する。開始前は2D剛体bodyを作成・積分せず編集姿勢を返す。開始前へ戻った際に空のworld objectが残る場合は再利用し、前向き再生は開始境界で剛体を初期化・キャッシュしてから積分する。設定した開始点が現在の再生ヘッドより前なら、再生ヘッドを開始点へ戻して履歴を再計算する。未キャッシュの後ろ向きseekはコンポジション範囲開始から他の剛体ソルバーも含めて再評価し、指定開始フレームより前の2D物理を停止する。永続Bake sidecarにも開始フレームを記録し、一致しない場合は剛体履歴だけでなく、接触・破壊・粒子状態を含むsidecar全体を拒否して再評価する。保存再読込、開始点前後のseek/playback、他ソルバーとの共存は未検証。
 - Animationメニューに2D剛体Bakeを追加し、連続したキャッシュ範囲からPosition X/Yと2D Rotationのキーを作る。レイヤー選択がある場合は選択中の非Static bodyに限定し、未選択ならコンポジション内の非Static bodyを一括Bakeする。部分選択では他の相互作用bodyがライブのまま残り動きが変わる可能性をプレビューへ表示する。範囲内の既存キー数と解除される接続ジョイント数を確認するプレビューを挟み、区間外キーを維持し、キー置換とBake対象へ接続するjoint ownerを含む衝突／ジョイントの無効化を1つのMacro Undoへまとめた。確認ダイアログ中にComposition authoring revisionが変わった場合は適用を拒否する。クローン剛体、空間ベジェPositionトラック、物理・オーバーレイ・Variant制御のある親、非可逆な親変換、非一様またはBake範囲中に変化する親scale、せん断・perspective、modifier、layout、式、envelope、override、animation layer、Bake対象または親に作用するComposition Transform Fieldは現在拒否する。親変換を逆変換してレイヤー空間へ戻す計算は実装したが、既存transform channelへ適用した後の姿勢一致、Undo／Redo、保存再読込は未検証。ビルド・テストは未実施。
 

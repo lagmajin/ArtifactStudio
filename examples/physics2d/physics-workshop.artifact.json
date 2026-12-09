@@ -1,0 +1,699 @@
+{
+  "version": "1.1",
+  "minVersion": "1.0",
+  "name": "2D Physics Workshop",
+  "compositions": [
+    {
+      "id": "f1a88eb1-9338-58b0-85bd-d0a8a6663dbe",
+      "name": "Drop and Stack",
+      "width": 960,
+      "height": 540,
+      "frameRate": 60,
+      "frameRange": {
+        "start": 0,
+        "end": 239
+      },
+      "backgroundColor": {
+        "r": 0.025,
+        "g": 0.04,
+        "b": 0.07,
+        "a": 1
+      },
+      "physics2DSimulationStartFrame": 0,
+      "layers": [
+        {
+          "name": "Left Wall",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 24,
+          "solidHeight": 190,
+          "solidColor": {
+            "r": 0.31,
+            "g": 0.38,
+            "b": 0.5,
+            "a": 1
+          },
+          "transform": {
+            "px": 300,
+            "py": 385
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 1,
+            "collisionShape": 1,
+            "collisionWidth": 24,
+            "collisionHeight": 190
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "62a0d133-fc33-5e53-b652-d137ab94e2a5"
+        },
+        {
+          "name": "Right Wall",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 24,
+          "solidHeight": 190,
+          "solidColor": {
+            "r": 0.31,
+            "g": 0.38,
+            "b": 0.5,
+            "a": 1
+          },
+          "transform": {
+            "px": 660,
+            "py": 385
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 1,
+            "collisionShape": 1,
+            "collisionWidth": 24,
+            "collisionHeight": 190
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "01096da4-7a26-544b-b179-27c62be0949e"
+        },
+        {
+          "name": "Block 1",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 70,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 363,
+            "py": 375
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 70
+          },
+          "physics": {
+            "restitution": 0.08,
+            "linearDamping": 0.08
+          },
+          "id": "be88609f-34eb-5542-b4a8-a5cd7d01e0ca"
+        },
+        {
+          "name": "Block 2",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 70,
+          "solidColor": {
+            "r": 0.96,
+            "g": 0.51,
+            "b": 0.19,
+            "a": 1
+          },
+          "transform": {
+            "px": 576,
+            "py": 367
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 70
+          },
+          "physics": {
+            "restitution": 0.75,
+            "linearDamping": 0.08
+          },
+          "id": "c29e181d-7f80-5566-961c-bad55baeffdc"
+        },
+        {
+          "name": "Block 3",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 70,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 450,
+            "py": 296
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 70
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "77f417dc-36e7-50b2-8538-f573df70eba7"
+        },
+        {
+          "name": "Block 4",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 70,
+          "solidColor": {
+            "r": 0.96,
+            "g": 0.51,
+            "b": 0.19,
+            "a": 1
+          },
+          "transform": {
+            "px": 538,
+            "py": 235
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 70
+          },
+          "physics": {
+            "restitution": 0.35,
+            "linearDamping": 0.08
+          },
+          "id": "5f73321d-1452-58ae-88b2-f3c1b99ec290"
+        },
+        {
+          "name": "Block 5",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 70,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 400,
+            "py": 174
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 70
+          },
+          "physics": {
+            "restitution": 0.2,
+            "linearDamping": 0.08
+          },
+          "id": "9870a283-813f-5e24-a3a1-bf009b9fd3d1"
+        },
+        {
+          "name": "Block 6",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 70,
+          "solidColor": {
+            "r": 0.96,
+            "g": 0.51,
+            "b": 0.19,
+            "a": 1
+          },
+          "transform": {
+            "px": 490,
+            "py": 100
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 70
+          },
+          "physics": {
+            "restitution": 0.4,
+            "linearDamping": 0.08
+          },
+          "id": "bcbd43d6-3e07-5ce5-a500-a5ae79775db8"
+        },
+        {
+          "name": "Floor",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 840,
+          "solidHeight": 34,
+          "solidColor": {
+            "r": 0.31,
+            "g": 0.38,
+            "b": 0.5,
+            "a": 1
+          },
+          "transform": {
+            "px": 60,
+            "py": 498
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 1,
+            "collisionShape": 1,
+            "collisionWidth": 840,
+            "collisionHeight": 34
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "9920d0e9-b825-5e8b-b27c-7f719c09f491"
+        }
+      ]
+    },
+    {
+      "id": "9457d3e0-d70d-5f2d-946b-1241622cf107",
+      "name": "Chain and Lantern",
+      "width": 960,
+      "height": 540,
+      "frameRate": 60,
+      "frameRange": {
+        "start": 0,
+        "end": 239
+      },
+      "backgroundColor": {
+        "r": 0.025,
+        "g": 0.04,
+        "b": 0.07,
+        "a": 1
+      },
+      "physics2DSimulationStartFrame": 0,
+      "layers": [
+        {
+          "name": "Anchor",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 34,
+          "solidHeight": 34,
+          "solidColor": {
+            "r": 0.31,
+            "g": 0.38,
+            "b": 0.5,
+            "a": 1
+          },
+          "transform": {
+            "px": 245,
+            "py": 130
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 1,
+            "collisionShape": 1,
+            "collisionWidth": 34,
+            "collisionHeight": 34
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "ce5531f0-f461-537b-8287-ff0734e4b1d3"
+        },
+        {
+          "name": "Link 1",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 17,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 280,
+            "py": 130
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 17,
+            "jointEnabled": true,
+            "jointType": 2,
+            "jointTargetLayer": "Anchor",
+            "jointOwnerAnchorX": -35,
+            "jointOwnerAnchorY": 0,
+            "jointTargetAnchorX": 0,
+            "jointTargetAnchorY": 0
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "a76c0be1-79c3-5606-98ba-5ad3ec97dc8c"
+        },
+        {
+          "name": "Link 2",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 17,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 350,
+            "py": 130
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 17,
+            "jointEnabled": true,
+            "jointType": 2,
+            "jointTargetLayer": "Link 1",
+            "jointOwnerAnchorX": -35,
+            "jointOwnerAnchorY": 0,
+            "jointTargetAnchorX": 35,
+            "jointTargetAnchorY": 0
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "dac9dcdb-c3a6-5464-ac3a-ee372adfcba4"
+        },
+        {
+          "name": "Link 3",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 17,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 420,
+            "py": 130
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 17,
+            "jointEnabled": true,
+            "jointType": 2,
+            "jointTargetLayer": "Link 2",
+            "jointOwnerAnchorX": -35,
+            "jointOwnerAnchorY": 0,
+            "jointTargetAnchorX": 35,
+            "jointTargetAnchorY": 0
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "e86ad556-c7dd-5c80-99e2-f31699dfa835"
+        },
+        {
+          "name": "Link 4",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 70,
+          "solidHeight": 17,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 490,
+            "py": 130
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 70,
+            "collisionHeight": 17,
+            "jointEnabled": true,
+            "jointType": 2,
+            "jointTargetLayer": "Link 3",
+            "jointOwnerAnchorX": -35,
+            "jointOwnerAnchorY": 0,
+            "jointTargetAnchorX": 35,
+            "jointTargetAnchorY": 0
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "29ff1d4a-76cb-5ecf-9d72-3b3ebf8f630c"
+        },
+        {
+          "name": "Lantern",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 56,
+          "solidHeight": 66,
+          "solidColor": {
+            "r": 0.96,
+            "g": 0.51,
+            "b": 0.19,
+            "a": 1
+          },
+          "transform": {
+            "px": 553,
+            "py": 130
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 56,
+            "collisionHeight": 66,
+            "jointEnabled": true,
+            "jointType": 2,
+            "jointTargetLayer": "Link 4",
+            "jointOwnerAnchorX": -28,
+            "jointOwnerAnchorY": 0,
+            "jointTargetAnchorX": 35,
+            "jointTargetAnchorY": 0
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "de2c39fc-eba2-5977-b1f3-dcf24f62f3ce"
+        }
+      ]
+    },
+    {
+      "id": "2d628611-0649-52c5-9e7f-ffd4d23f5ea9",
+      "name": "Hinged Door",
+      "width": 960,
+      "height": 540,
+      "frameRate": 60,
+      "frameRange": {
+        "start": 0,
+        "end": 239
+      },
+      "backgroundColor": {
+        "r": 0.025,
+        "g": 0.04,
+        "b": 0.07,
+        "a": 1
+      },
+      "physics2DSimulationStartFrame": 0,
+      "layers": [
+        {
+          "name": "Door Frame",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 30,
+          "solidHeight": 30,
+          "solidColor": {
+            "r": 0.31,
+            "g": 0.38,
+            "b": 0.5,
+            "a": 1
+          },
+          "transform": {
+            "px": 530,
+            "py": 155
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 1,
+            "collisionShape": 1,
+            "collisionWidth": 30,
+            "collisionHeight": 30
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "f46b2824-4995-5362-a13d-74ddf85fc1a3"
+        },
+        {
+          "name": "Door",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 180,
+          "solidHeight": 32,
+          "solidColor": {
+            "r": 0.16,
+            "g": 0.46,
+            "b": 0.85,
+            "a": 1
+          },
+          "transform": {
+            "px": 620,
+            "py": 155
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 180,
+            "collisionHeight": 32,
+            "jointEnabled": true,
+            "jointType": 2,
+            "jointTargetLayer": "Door Frame",
+            "jointOwnerAnchorX": -90,
+            "jointOwnerAnchorY": 0,
+            "jointTargetAnchorX": 0,
+            "jointTargetAnchorY": 0
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "b0fcd182-7aeb-5132-a268-f9a59c1346d0"
+        },
+        {
+          "name": "Falling Box",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 58,
+          "solidHeight": 58,
+          "solidColor": {
+            "r": 0.96,
+            "g": 0.51,
+            "b": 0.19,
+            "a": 1
+          },
+          "transform": {
+            "px": 675,
+            "py": 70
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 0,
+            "collisionShape": 1,
+            "collisionWidth": 58,
+            "collisionHeight": 58
+          },
+          "physics": {
+            "restitution": 0.35,
+            "linearDamping": 0.08
+          },
+          "id": "21da60c9-cc78-521f-9fb2-bdf854a95ce2"
+        },
+        {
+          "name": "Floor",
+          "layerType": "Solid",
+          "isVisible": true,
+          "inPoint": 0,
+          "outPoint": 240,
+          "solidWidth": 840,
+          "solidHeight": 34,
+          "solidColor": {
+            "r": 0.31,
+            "g": 0.38,
+            "b": 0.5,
+            "a": 1
+          },
+          "transform": {
+            "px": 480,
+            "py": 498
+          },
+          "components": {
+            "collisionEnabled": true,
+            "collisionBodyType": 1,
+            "collisionShape": 1,
+            "collisionWidth": 840,
+            "collisionHeight": 34
+          },
+          "physics": {
+            "restitution": 0.25,
+            "linearDamping": 0.08
+          },
+          "id": "92ef248f-1ddb-52b9-8331-d829d9cb98f3"
+        }
+      ]
+    }
+  ],
+  "currentCompositionId": "f1a88eb1-9338-58b0-85bd-d0a8a6663dbe"
+}
