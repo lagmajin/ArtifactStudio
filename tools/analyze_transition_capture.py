@@ -17,10 +17,14 @@ import os
 import re
 import statistics
 import shutil
-import subprocess
 import sys
 from pathlib import Path
 from typing import Any
+
+if __package__:
+    from .encode_test_video import encode_png_sequence
+else:
+    from encode_test_video import encode_png_sequence
 
 try:
     from PIL import Image, ImageChops, __version__ as PILLOW_VERSION
@@ -934,18 +938,23 @@ def encode_temporal_videos(directory: Path, result: dict[str, Any]) -> None:
             target.parent.mkdir(parents=True, exist_ok=True)
             first = Path(sequence["frames"][0]["path"])
             pattern = first.parent / stem
-            command = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y",
-                       "-framerate", str(sequence["fps"]), "-start_number", "0",
-                       "-i", str(directory / pattern), "-an", "-c:v", "ffv1",
-                       "-level", "3", "-pix_fmt", "bgra", str(target)]
-            completed = subprocess.run(command, capture_output=True, text=True, check=False)
-            if completed.returncode:
-                result["warnings"].append(f"{kind['name']} {lane} FFV1 encoding failed: {completed.stderr.strip()}")
+            encoded_video = encode_png_sequence(
+                directory / pattern, target, fps=sequence["fps"],
+                frame_count=sequence["frame_count"], start_number=0,
+                ffmpeg_path=ffmpeg, overwrite=True)
+            if not encoded_video.get("encoded"):
+                result["warnings"].append(
+                    f"{kind['name']} {lane} FFV1 encoding failed: "
+                    f"{encoded_video.get('reason', 'unknown error')} "
+                    f"{encoded_video.get('stderr', '')}".strip())
                 continue
             kind[video_key] = relative
-            encoded.append({"path": relative, "sha256": sha256(target),
-                            "codec": "FFV1", "container": "Matroska", "pixel_format": "bgra",
-                            "fps": sequence["fps"], "frame_count": sequence["frame_count"],
+            encoded.append({"path": relative, "sha256": encoded_video["sha256"],
+                            "codec": encoded_video["codec"],
+                            "container": encoded_video["container"],
+                            "pixel_format": encoded_video["pixel_format"],
+                            "fps": encoded_video["fps"],
+                            "frame_count": encoded_video["frame_count"],
                             "lane": lane})
     for fixture in result.get("review_fixtures", []):
         for transition in fixture.get("transitions", []):
@@ -960,18 +969,27 @@ def encode_temporal_videos(directory: Path, result: dict[str, Any]) -> None:
                 target = directory / relative
                 first = Path(sequence["frames"][0]["path"])
                 pattern = first.parent / ("alpha_frame_%04d.png" if lane_name == "alpha" else "frame_%04d.png")
-                command = [ffmpeg, "-hide_banner", "-loglevel", "error", "-y", "-framerate",
-                           str(sequence["fps"]), "-start_number", "0", "-i", str(directory / pattern),
-                           "-an", "-c:v", "ffv1", "-level", "3", "-pix_fmt", "bgra", str(target)]
-                completed = subprocess.run(command, capture_output=True, text=True, check=False)
-                if completed.returncode:
-                    result["warnings"].append(f"review fixture {name} {kind_name} {lane_name} FFV1 encoding failed: {completed.stderr.strip()}")
+                encoded_video = encode_png_sequence(
+                    directory / pattern, target, fps=sequence["fps"],
+                    frame_count=len(sequence["frames"]), start_number=0,
+                    ffmpeg_path=ffmpeg, overwrite=True)
+                if not encoded_video.get("encoded"):
+                    result["warnings"].append(
+                        f"review fixture {name} {kind_name} {lane_name} "
+                        f"FFV1 encoding failed: "
+                        f"{encoded_video.get('reason', 'unknown error')} "
+                        f"{encoded_video.get('stderr', '')}".strip())
                     continue
                 transition[lane_name + "_video"] = relative
-                encoded.append({"path": relative, "sha256": sha256(target), "codec": "FFV1",
-                                "container": "Matroska", "pixel_format": "bgra", "fps": sequence["fps"],
-                                "frame_count": len(sequence["frames"]), "lane": lane_name,
-                                "fixture": name, "transition": kind_name})
+                encoded.append({"path": relative,
+                                "sha256": encoded_video["sha256"],
+                                "codec": encoded_video["codec"],
+                                "container": encoded_video["container"],
+                                "pixel_format": encoded_video["pixel_format"],
+                                "fps": encoded_video["fps"],
+                                "frame_count": encoded_video["frame_count"],
+                                "lane": lane_name, "fixture": name,
+                                "transition": kind_name})
     result["temporal_videos"] = encoded
     result["video_encoding"] = {
         "available": True, "encoder_path": str(Path(ffmpeg).resolve()),
