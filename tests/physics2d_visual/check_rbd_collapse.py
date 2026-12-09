@@ -77,6 +77,26 @@ def image_metrics(mask: bytes, width: int) -> dict[str, float | int]:
     }
 
 
+def color_metrics(
+    pixels: bytes, width: int, color: tuple[int, int, int]
+) -> dict[str, float | int]:
+    xs: list[int] = []
+    ys: list[int] = []
+    for offset in range(0, len(pixels), 3):
+        if (pixels[offset], pixels[offset + 1], pixels[offset + 2]) != color:
+            continue
+        pixel_index = offset // 3
+        xs.append(pixel_index % width)
+        ys.append(pixel_index // width)
+    if not ys:
+        return {"pixels": 0, "centroid_x": 0.0, "centroid_y": 0.0}
+    return {
+        "pixels": len(ys),
+        "centroid_x": sum(xs) / len(xs),
+        "centroid_y": sum(ys) / len(ys),
+    }
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--test-exe", required=True, type=Path)
@@ -109,6 +129,16 @@ def main() -> int:
     if run.returncode:
         return run.returncode
 
+    joint_run = subprocess.run(
+        [str(executable),
+         "--gtest_filter=Physics2DJointMotionTest.WheelHingeAndWeldProduceRecognizableMotion"],
+        cwd=repo_root,
+        env=environment,
+        check=False,
+    )
+    if joint_run.returncode:
+        return joint_run.returncode
+
     frame_names = {
         "burst": "rbd_frame00_burst.ppm",
         "falling": "rbd_frame01_falling.ppm",
@@ -132,6 +162,30 @@ def main() -> int:
         masks[name] = foreground_mask(pixels)
         metrics[name] = image_metrics(masks[name], width)
 
+    joint_frame_names = {
+        "initial": "joint_frame00_initial.ppm",
+        "spring": "joint_frame01_spring.ppm",
+        "oscillation": "joint_frame02_oscillation.ppm",
+        "motor": "joint_frame03_motor.ppm",
+    }
+    joint_colors = {
+        "hinge": (235, 80, 120),
+        "wheel": (60, 190, 240),
+        "weld": (245, 180, 60),
+    }
+    joint_metrics: dict[str, dict[str, dict[str, float | int]]] = {}
+    for frame_name, filename in joint_frame_names.items():
+        path = output_dir / filename
+        if not path.is_file():
+            raise RuntimeError(f"The joint test exited without writing {path}")
+        width, height, pixels = read_ppm(path)
+        if dimensions != (width, height):
+            raise ValueError(f"Unexpected joint capture dimensions in {path}")
+        joint_metrics[frame_name] = {
+            body: color_metrics(pixels, width, color)
+            for body, color in joint_colors.items()
+        }
+
     burst_y = float(metrics["burst"]["centroid_y"])
     falling_y = float(metrics["falling"]["centroid_y"])
     impact_y = float(metrics["impact"]["centroid_y"])
@@ -147,6 +201,33 @@ def main() -> int:
         "motion changes the recognized silhouette": sum(
             first != last for first, last in zip(masks["burst"], masks["piled"])
         ) > 1000,
+        "all joint frames show hinge, wheel, and weld bodies": all(
+            all(int(body["pixels"]) > 20 for body in frame.values())
+            for frame in joint_metrics.values()
+        ),
+        "hinge motor moves its recognized body": (
+            (float(joint_metrics["motor"]["hinge"]["centroid_x"])
+             - float(joint_metrics["initial"]["hinge"]["centroid_x"])) ** 2
+            + (float(joint_metrics["motor"]["hinge"]["centroid_y"])
+               - float(joint_metrics["initial"]["hinge"]["centroid_y"])) ** 2
+        ) ** 0.5 > 5.0,
+        "wheel spring moves its recognized body": max(
+            ((float(frame["wheel"]["centroid_x"])
+              - float(joint_metrics["initial"]["wheel"]["centroid_x"])) ** 2
+             + (float(frame["wheel"]["centroid_y"])
+                - float(joint_metrics["initial"]["wheel"]["centroid_y"])) ** 2
+            ) ** 0.5
+            for name, frame in joint_metrics.items()
+            if name != "initial"
+        ) > 2.0,
+        "welded body remains near its authored pose": max(
+            ((float(frame["weld"]["centroid_x"])
+              - float(joint_metrics["initial"]["weld"]["centroid_x"])) ** 2
+             + (float(frame["weld"]["centroid_y"])
+                - float(joint_metrics["initial"]["weld"]["centroid_y"])) ** 2
+            ) ** 0.5
+            for frame in joint_metrics.values()
+        ) < 2.0,
     }
 
     report = {
@@ -156,6 +237,7 @@ def main() -> int:
             name: {"path": frame_names[name], **frame_metrics}
             for name, frame_metrics in metrics.items()
         },
+        "jointFrames": joint_metrics,
         "checks": checks,
         "passed": all(checks.values()),
     }
@@ -167,6 +249,13 @@ def main() -> int:
     for name, frame_metrics in metrics.items():
         print(f"{name}: centroid_y={frame_metrics['centroid_y']:.2f}, "
               f"foreground={frame_metrics['foreground_pixels']}")
+    for name, frame_metrics in joint_metrics.items():
+        print(f"joints/{name}: hinge=({frame_metrics['hinge']['centroid_x']:.2f},"
+              f"{frame_metrics['hinge']['centroid_y']:.2f}) "
+              f"wheel=({frame_metrics['wheel']['centroid_x']:.2f},"
+              f"{frame_metrics['wheel']['centroid_y']:.2f}) "
+              f"weld=({frame_metrics['weld']['centroid_x']:.2f},"
+              f"{frame_metrics['weld']['centroid_y']:.2f})")
     print(f"Capture directory: {output_dir}")
     print(f"Vision report: {report_path}")
     return 0 if report["passed"] else 1

@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
 
+#include <array>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -444,6 +445,144 @@ FractureSettings makeRbdPatternSettings(FracturePattern pattern, quint32 seed)
     settings.seed = seed;
     settings.protectedCenterRadius = 0.0f;
     return settings;
+}
+
+namespace {
+
+struct JointMotionBodyView {
+    SharedPtr<RigidBody2D> body;
+    QVector2D halfSize;
+    QColor color;
+};
+
+bool saveJointMotionFrame(const std::array<JointMotionBodyView, 3>& views,
+                          const char* name)
+{
+    constexpr float kPixelsPerUnit = 10.0f;
+    QImage image(kWidth, kHeight, QImage::Format_RGBA8888);
+    image.fill(QColor(18, 20, 26, 255));
+    for (const auto& view : views) {
+        if (!view.body) return false;
+        const QVector2D position = view.body->position() * kPixelsPerUnit;
+        const float angle = view.body->angle();
+        const double c = std::cos(angle);
+        const double s = std::sin(angle);
+        const std::array<QPointF, 4> corners = {{
+            {-view.halfSize.x(), -view.halfSize.y()},
+            { view.halfSize.x(), -view.halfSize.y()},
+            { view.halfSize.x(),  view.halfSize.y()},
+            {-view.halfSize.x(),  view.halfSize.y()},
+        }};
+        QPolygonF polygon;
+        for (const QPointF& corner : corners) {
+            const double lx = corner.x() * kPixelsPerUnit;
+            const double ly = corner.y() * kPixelsPerUnit;
+            polygon << QPointF(position.x() + lx * c - ly * s,
+                               position.y() + lx * s + ly * c);
+        }
+        const QRectF bounds = polygon.boundingRect();
+        const int x0 = std::max(0, static_cast<int>(std::floor(bounds.left())));
+        const int x1 = std::min(kWidth - 1,
+                                static_cast<int>(std::ceil(bounds.right())));
+        const int y0 = std::max(0, static_cast<int>(std::floor(bounds.top())));
+        const int y1 = std::min(kHeight - 1,
+                                static_cast<int>(std::ceil(bounds.bottom())));
+        for (int y = y0; y <= y1; ++y) {
+            for (int x = x0; x <= x1; ++x) {
+                if (pointInPolygon(x + 0.5, y + 0.5, polygon)) {
+                    image.setPixelColor(x, y, view.color);
+                }
+            }
+        }
+    }
+
+    const std::filesystem::path directory = previewDir();
+    std::error_code error;
+    std::filesystem::create_directories(directory, error);
+    if (error) return false;
+    const std::filesystem::path pngPath = directory / name;
+    std::filesystem::path ppmPath = pngPath;
+    ppmPath.replace_extension(".ppm");
+    const bool savedPng = image.save(QString::fromStdString(pngPath.string()), "PNG");
+    const bool savedPpm = savePpmRgb(image, ppmPath);
+    std::printf("ARTIFACT_JOINT_FRAME=%s\n", ppmPath.string().c_str());
+    return savedPng && savedPpm;
+}
+
+} // namespace
+
+TEST(Physics2DJointMotionTest, WheelHingeAndWeldProduceRecognizableMotion)
+{
+    Physics2D world;
+    world.setGravity(0.0f, 0.0f);
+
+    auto hingeAnchor = world.addStaticAnchor(5.2f, 4.6f, 0.1f);
+    auto hingeBody = world.addDynamicBox(5.2f, 6.2f, 0.55f, 2.8f,
+                                         1.0f, 0.2f, 0.0f);
+    ASSERT_TRUE(hingeAnchor);
+    ASSERT_TRUE(hingeBody);
+    world.addRevoluteJointWithLocalAnchors(
+        hingeAnchor, hingeBody, {0.0f, 0.0f}, {0.0f, -1.6f},
+        false, 0.0f, 0.0f, true, 90.0f, 100.0f);
+    ASSERT_EQ(world.getJoints().size(), 1u);
+
+    auto wheelAnchor = world.addStaticAnchor(12.6f, 4.6f, 0.1f);
+    auto wheelBody = world.addDynamicBox(12.6f, 5.8f, 1.6f, 1.2f,
+                                         1.0f, 0.2f, 0.0f);
+    ASSERT_TRUE(wheelAnchor);
+    ASSERT_TRUE(wheelBody);
+    world.addWheelJointWithLocalAnchors(
+        wheelAnchor, wheelBody, {0.0f, 0.0f}, {0.0f, 0.0f},
+        {0.0f, 1.0f}, true, 3.0f, 0.35f, false,
+        -2.0f, 2.0f, true, 120.0f, 50.0f);
+    ASSERT_EQ(world.getJoints().size(), 2u);
+
+    auto weldAnchor = world.addStaticAnchor(21.4f, 14.4f, 0.1f);
+    auto weldBody = world.addDynamicBox(23.0f, 14.4f, 1.4f, 1.0f,
+                                        1.0f, 0.2f, 0.0f);
+    ASSERT_TRUE(weldAnchor);
+    ASSERT_TRUE(weldBody);
+    world.addWeldJointWithLocalAnchors(
+        weldAnchor, weldBody, {0.8f, 0.0f}, {-0.8f, 0.0f},
+        0.0f, 0.0f, 0.7f);
+    ASSERT_EQ(world.getJoints().size(), 3u);
+    weldBody->setLinearVelocity({0.0f, 1.0f});
+    const std::array<JointMotionBodyView, 3> views = {{
+        {hingeBody, {0.275f, 1.4f}, QColor(235, 80, 120, 255)},
+        {wheelBody, {0.8f, 0.6f}, QColor(60, 190, 240, 255)},
+        {weldBody, {0.7f, 0.5f}, QColor(245, 180, 60, 255)},
+    }};
+    const QVector2D wheelStart = wheelBody->position();
+    ASSERT_TRUE(saveJointMotionFrame(views, "joint_frame00_initial.png"));
+
+    float maximumWheelOffset = 0.0f;
+    constexpr float kDt = 1.0f / 60.0f;
+    for (int step = 1; step <= 60; ++step) {
+        world.step(kDt, 4);
+        const float wheelOffset =
+            (wheelBody->position() - wheelStart).length();
+        maximumWheelOffset = std::max(maximumWheelOffset, wheelOffset);
+        if (step == 6) {
+            EXPECT_TRUE(saveJointMotionFrame(views,
+                                             "joint_frame01_spring.png"));
+        } else if (step == 18) {
+            EXPECT_TRUE(saveJointMotionFrame(views,
+                                             "joint_frame02_oscillation.png"));
+        } else if (step == 60) {
+            EXPECT_TRUE(saveJointMotionFrame(views,
+                                             "joint_frame03_motor.png"));
+        }
+    }
+
+    EXPECT_GT(std::abs(hingeBody->angle()), 0.5f);
+    EXPECT_GT(maximumWheelOffset, 0.1f);
+    EXPECT_NEAR(weldBody->position().x(), 23.0f, 0.2f);
+    EXPECT_NEAR(weldBody->position().y(), 14.4f, 0.2f);
+    for (const auto& view : views) {
+        EXPECT_TRUE(std::isfinite(view.body->position().x()));
+        EXPECT_TRUE(std::isfinite(view.body->position().y()));
+        EXPECT_TRUE(std::isfinite(view.body->angle()));
+    }
 }
 
 TEST(FractureRbdCollapseTest, VoronoiShardsPileOnFloor)

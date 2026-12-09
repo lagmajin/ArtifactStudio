@@ -1,8 +1,8 @@
 # 実装案: M-LYR-PHYS Layer Physics Component
 
-**最終更新:** 2026-10-20
+**最終更新:** 2026-12-09
 
-**ステータス:** 部分完了（Collision 設定の Inspector/JSON、RigidBody/SoftBody bounds 同期、Circle collider 再構築、Polygon collider の Core〜UI 導線、component.joint レイヤー間ジョイント（Distance/Pin）、Fluid/Liquid の Components 専用編集項目を実装。Fluid/Liquid の Core・D3D12描画契約テストとD3D12/Vulkan headless parityを確認。通常アプリ画面でのruntime確認、ジョイントのアンカー編集・revolute角制限、Fracture/Fluid の共通 component 評価統合、複数レイヤー接触のruntime parityは未完了）
+**ステータス:** 部分完了（既存の Distance/Pin/Hinge/Spring/Rope/Slider に Wheel/Weld を追加し、Hinge/Wheel motor、個別 body-local anchor、Components面のJoint編集行を実装。joint motionのheadless visual fixtureを追加。今回のbuild/test/runtime確認、rigid seek時のsolver内部状態、複数レイヤー接触parityは未確認）
 
 ### 現行コード監査 (2026-08-15)
 
@@ -378,3 +378,11 @@ Impulse Force: [1000]
 - 反射中心の候補選択を、矩形容器では `1-liquidFillAmount` から得る変換済み公称面の近傍へ変更。液体全体のboundsに注ぎ流れが含まれても、低いpool surfaceが候補帯から外れにくくした。GPUテストに低充填泡なし時の液面直下中央 vs 側方の輝度差8以上を追加しD3D12/Vulkanでpass。通常 / no-foam / lower-fill画像のbackend間ハッシュはそれぞれ `42153CA0E765CBB7F6829FDDA5115AC768B54B90DEFC11C146C2C3DBF8CBC3DE`, `C47EF2FD257542B0F22548C6A6373FB8146FE933B5AF6897A21433B7F921A9D5`, `711559CA4523724FCC994C009E83A86D06FA14CA7B5AC5580DE578C41383F798` で一致。回転・polygon容器と通常viewportは未確認。
 - 反射中心と頂点シェーディングの横／縦座標を、描画matrixから得るlayer X/Y軸への投影値へ統一。25度回転した低充填画像でコーヒー色画素数・明暗幅を確認するcapture assertionを追加。D3D12/Vulkanの回転画像hash `9AA5018F58128BD2F318439241640947763FEA5A81950661C972021E9CCF7CA1` が一致し、描画契約テストは両backendでpass。回転時の液面傾斜角・通常UI viewportは未検証。
 - Coreの `LiquidSolver2D::buildSurfaceSnapshot()` 内で三角形clipごとに構築していた3つの一時`std::vector`を、上限4出力頂点・2交点のstack `std::array`へ置換。Core PhysicsDeterminism 31/31 pass。Artifact描画契約もD3D12/Vulkanでpassし、通常 / no-foam / lower-fill / rotatedの4 PNGはbackend間で一致、かつ変更前の保存済み画像と同一で幾何・描画結果を維持。density map・surface cell set等の他のsnapshot確保と性能profileは未検証。
+
+## 2026-12-09 進捗（Motion Graphics Joint Expansion）
+
+- Box2D 3.1.1 の既存 `Wheel` / `Weld` joint API を `Physics2D` wrapper と layer component の `Type=6/7` に接続。既存Type 0〜5と保存値を維持し、UI range・setter・JSON復元を0〜7へ拡張。
+- Revolute / Prismatic / Wheel / Weld が owner と target の独立したbody-local anchorを受け取るAPIを追加。既存のworld-anchor overloadは互換維持。Revolute / Prismatic / Weldは作成時の相対角をreferenceへ保存し、既存姿勢を基準に制約を解く。
+- HingeとWheelのモーター速度はComponent上の度/秒からBox2Dのrad/秒へ変換。Wheelはlinear spring hertz・damping・translation limit・rotational motor、Weldはlinear/angular hertzとdampingを使用する。
+- `Physics2DJointMotionTest.WheelHingeAndWeldProduceRecognizableMotion` と `check_rbd_collapse.py` に4-frame joint capture／色領域認識を追加。ヒンジ回転、wheel spring移動、weld姿勢保持を測る。変更後のビルド・テストは未実行。
+- APIの根拠: [Box2D 3.1.1 types.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/types.h#L782-L888)、[Box2D 3.1.1 box2d.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/box2d.h#L1028-L1076)。
