@@ -384,5 +384,7 @@ Impulse Force: [1000]
 - Box2D 3.1.1 の既存 `Wheel` / `Weld` joint API を `Physics2D` wrapper と layer component の `Type=6/7` に接続。既存Type 0〜5と保存値を維持し、UI range・setter・JSON復元を0〜7へ拡張。
 - Revolute / Prismatic / Wheel / Weld が owner と target の独立したbody-local anchorを受け取るAPIを追加。既存のworld-anchor overloadは互換維持。Revolute / Prismatic / Weldは作成時の相対角をreferenceへ保存し、既存姿勢を基準に制約を解く。
 - HingeとWheelのモーター速度はComponent上の度/秒からBox2Dのrad/秒へ変換。Wheelはlinear spring hertz・damping・translation limit・rotational motor、Weldはlinear/angular hertzとdampingを使用する。
+- Composition viewportでPin/Hingeのowner anchor handleも描画・hit test対象へ変更し、評価時の個別anchorと編集UIを一致させた。
+- Jointのlength、spring enable/target angle、hertz/damping、角度・移動limit、motor、break forceをanimatableにした。Composition frameの値を既存jointへ適用し、設定変更時だけ該当するBox2D setterを呼んで接続bodyをwakeする。joint topology比較は型付き値で行い、永続sidecar用signature文字列はjoint作成時だけ生成する。
 - `Physics2DJointMotionTest.WheelHingeAndWeldProduceRecognizableMotion` と `check_rbd_collapse.py` に4-frame joint capture／色領域認識を追加。ヒンジ回転、wheel spring移動、weld姿勢保持を測る。変更後のビルド・テストは未実行。
 - APIの根拠: [Box2D 3.1.1 types.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/types.h#L782-L888)、[Box2D 3.1.1 box2d.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/box2d.h#L1028-L1076)。
