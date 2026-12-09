@@ -387,5 +387,6 @@ Impulse Force: [1000]
 - Composition viewportでPin/Hingeのowner anchor handleも描画・hit test対象へ変更し、評価時の個別anchorと編集UIを一致させた。
 - Jointのlength、spring enable/target angle、hertz/damping、角度・移動limit、motor、break forceをanimatableにした。Composition frameの値を既存jointへ適用し、設定変更時だけ該当するBox2D setterを呼んで接続bodyをwakeする。joint topology比較は型付き値で行い、永続sidecar用signature文字列はjoint作成時だけ生成する。
 - Break Torqueを追加。0で無効、正の値でjoint torqueの絶対値を比較し、Break Forceと独立して破断判定する。設定は保存・アニメーションに対応する。
+- Collide Connected を追加し、ジョイントでつながる2レイヤーの衝突を許可できるようにした。設定変更は既存jointへ適用し、両bodyをwakeする。
 - `Physics2DJointMotionTest.WheelHingeAndWeldProduceRecognizableMotion` と `check_rbd_collapse.py` に4-frame joint capture／色領域認識を追加。ヒンジ回転、wheel spring移動、weld姿勢保持を測る。変更後のビルド・テストは未実行。
 - APIの根拠: [Box2D 3.1.1 types.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/types.h#L782-L888)、[Box2D 3.1.1 box2d.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/box2d.h#L1028-L1076)。
