@@ -69,7 +69,7 @@
         },
         {
             "name": "x64-Debug-ClangCL",
-            "displayName": "x64 Debug (clang-cl)",
+            "displayName": "x64 Debug (Visual Studio clang-cl compatibility)",
             "inherits": "default",
             "toolchainFile": "C:/vcpkg/scripts/buildsystems/vcpkg.cmake",
             "architecture": {
@@ -93,23 +93,37 @@
             }
         },
         {
-            "name": "x64-Debug",
-            "displayName": "x64 Debug (clang-cl, MSVC ABI)",
+            "name": "x64-Debug-Clang24SLOC",
+            "displayName": "x64 Debug (modified Clang 24 SLoc, MSVC ABI)",
+            "description": "First-choice Windows compiler: the local dedup-sloc Clang 24 fork.",
             "inherits": "x64-Debug-ClangCL",
-            "binaryDir": "${sourceDir}/out/build/x64-Debug-ClangCL",
-            "installDir": "${sourceDir}/out/install/x64-Debug-ClangCL"
+            "binaryDir": "${sourceDir}/out/build/x64-Debug-Clang24SLOC",
+            "installDir": "${sourceDir}/out/install/x64-Debug-Clang24SLOC",
+            "cacheVariables": {
+                "CMAKE_C_COMPILER": "V:/clang-sloc/build/bin/clang-cl.exe",
+                "CMAKE_CXX_COMPILER": "V:/clang-sloc/build/bin/clang-cl.exe",
+                "CMAKE_CXX_COMPILER_CLANG_SCAN_DEPS": "V:/clang-sloc/build/bin/clang-scan-deps.exe"
+            },
+            "environment": {
+                "PATH": "V:/clang-sloc/build/bin;C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin;$penv{PATH}"
+            }
+        },
+        {
+            "name": "x64-Debug",
+            "displayName": "x64 Debug (modified Clang 24 SLoc, MSVC ABI)",
+            "inherits": "x64-Debug-Clang24SLOC"
         },
         {
             "name": "x64-Debug-Agent",
-            "displayName": "x64 Debug (shared clang-cl agent build)",
+            "displayName": "x64 Debug (shared modified Clang 24 agent build)",
             "inherits": "x64-Debug",
-            "binaryDir": "${sourceDir}/out/build/x64-Debug-ClangCL",
-            "installDir": "${sourceDir}/out/install/x64-Debug-ClangCL"
+            "binaryDir": "${sourceDir}/out/build/x64-Debug-Agent-Clang24SLOC",
+            "installDir": "${sourceDir}/out/install/x64-Debug-Agent-Clang24SLOC"
         },
         {
             "name": "x64-Debug-Tests",
-            "displayName": "x64 Debug + CTest (clang-cl shared build tree)",
-            "description": "Enables project tests and the ray tracing acceptance fixture in the existing clang-cl build tree.",
+            "displayName": "x64 Debug + CTest (modified Clang 24 shared build tree)",
+            "description": "Enables project tests and the ray tracing acceptance fixture in the modified Clang 24 agent build tree.",
             "inherits": "x64-Debug-Agent",
             "cacheVariables": {
                 "ARTIFACT_BUILD_TESTS": "ON",
@@ -118,10 +132,10 @@
         },
         {
             "name": "x64-Release",
-            "displayName": "x64 Release (clang-cl, MSVC ABI)",
+            "displayName": "x64 Release (modified Clang 24 SLoc, MSVC ABI)",
             "inherits": "x64-Debug",
-            "binaryDir": "${sourceDir}/out/build/x64-Release-ClangCL",
-            "installDir": "${sourceDir}/out/install/x64-Release-ClangCL",
+            "binaryDir": "${sourceDir}/out/build/x64-Release-Clang24SLOC",
+            "installDir": "${sourceDir}/out/install/x64-Release-Clang24SLOC",
             "cacheVariables": {
                 "CMAKE_BUILD_TYPE": "Release"
             }
@@ -175,7 +189,7 @@
         },
         {
             "name": "x64-Debug-ClangCL-LLD",
-            "displayName": "x64 Debug (clang-cl + lld-link)",
+            "displayName": "x64 Debug (Visual Studio clang-cl + lld-link)",
             "inherits": "x64-Debug-ClangCL",
             "binaryDir": "${sourceDir}/out/build/${presetName}",
             "installDir": "${sourceDir}/out/install/${presetName}",

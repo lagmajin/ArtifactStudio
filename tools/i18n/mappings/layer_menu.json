@@ -45,6 +45,76 @@
     "en": "Create a 2D plane with an initial bone."
   },
   {
+    "jp": "MPM砂シミュレーション (2D)",
+    "key": "menu.layer.new_mpm_sand",
+    "en": "MPM Sand Simulation (2D)"
+  },
+  {
+    "jp": "Material Point Methodによる2D粒状体シミュレーションを追加します",
+    "key": "menu.layer.new_mpm_sand_tooltip",
+    "en": "Add a 2D granular material simulation using the Material Point Method."
+  },
+  {
+    "jp": "MPM砂",
+    "key": "menu.layer.mpm_sand.group",
+    "en": "MPM Sand"
+  },
+  {
+    "jp": "ヤング率",
+    "key": "menu.layer.mpm_sand.young_modulus",
+    "en": "Young's Modulus"
+  },
+  {
+    "jp": "初期内部摩擦角",
+    "key": "menu.layer.mpm_sand.friction_angle",
+    "en": "Initial Friction Angle"
+  },
+  {
+    "jp": "ポアソン比",
+    "key": "menu.layer.mpm_sand.poisson_ratio",
+    "en": "Poisson Ratio"
+  },
+  {
+    "jp": "密度",
+    "key": "menu.layer.mpm_sand.density",
+    "en": "Density"
+  },
+  {
+    "jp": "減衰",
+    "key": "menu.layer.mpm_sand.damping",
+    "en": "Damping"
+  },
+  {
+    "jp": "Y方向の重力",
+    "key": "menu.layer.mpm_sand.gravity_y",
+    "en": "Gravity Y"
+  },
+  {
+    "jp": "重力加速度。コンポジション座標のピクセル毎秒の二乗で指定します。",
+    "key": "menu.layer.mpm_sand.gravity_tooltip",
+    "en": "Gravity acceleration in composition pixels per second squared."
+  },
+  {
+    "jp": "粒子列数",
+    "key": "menu.layer.mpm_sand.columns",
+    "en": "Columns"
+  },
+  {
+    "jp": "粒子行数",
+    "key": "menu.layer.mpm_sand.rows",
+    "en": "Rows"
+  },
+  {
+    "jp": "砂の計算領域が上限に達しました。粒子の移動範囲が制限されています。",
+    "key": "menu.layer.mpm_sand.grid_limit_warning",
+    "en": "The sand simulation reached its grid limit. Particle motion is being constrained."
+  },
+  {
+    "jp": "砂シミュレーションの計算が遅れています。遅れが上限に達すると、一部の時間が省略される場合があります。",
+    "key": "menu.layer.mpm_sand.backlog_warning",
+    "en": "The sand simulation is falling behind. Time may be skipped if the backlog reaches its limit."
+  },
+  {
     "jp": "3D Boxレイヤー(&B)",
     "key": "menu.layer.new_3d_box",
     "en": "3D Box Layer(&B)"
@@ -118,6 +188,11 @@
     "jp": "3D平面レイヤー(&P)",
     "key": "menu.layer.new_3d_plane",
     "en": "3D Plane Layer(&P)"
+  },
+  {
+    "jp": "USDを書き出し(&U)...",
+    "key": "menu.layer.export_3d_model_usd",
+    "en": "Export USD(&U)..."
   },
   {
     "jp": "Bindless sprite batch の検証用にテクスチャ平面だけを追加します",
@@ -783,6 +858,21 @@
     "jp": "マスクプリセットを保存できませんでした。",
     "key": "dialog.layer.mask_preset_save_failed",
     "en": "Could not save the mask preset."
+  },
+  {
+    "jp": "USDを書き出し",
+    "key": "dialog.layer.usd_export_title",
+    "en": "Export USD"
+  },
+  {
+    "jp": "選択中のレイヤーは USD ファイル由来ではありません。",
+    "key": "dialog.layer.usd_export_requires_usd_layer",
+    "en": "The selected layer does not come from a USD file."
+  },
+  {
+    "jp": "USD を書き出せませんでした。",
+    "key": "dialog.layer.usd_export_failed",
+    "en": "Could not export the USD file."
   },
   {
     "jp": "マスクプリセットを読み込めませんでした。",

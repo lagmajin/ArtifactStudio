@@ -6,7 +6,9 @@
 #include <Jolt/Core/TempAllocator.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
+#include <Jolt/Physics/Collision/Shape/ConvexShape.h>
 #include <Jolt/Physics/Collision/Shape/SphereShape.h>
+#include <Jolt/Physics/Collision/ContactListener.h>
 #include <Jolt/Physics/PhysicsSystem.h>
 
 #include <algorithm>
@@ -134,7 +136,9 @@ void resetPeakToCurrent() {
 namespace Layers {
 constexpr JPH::ObjectLayer Static = 0;
 constexpr JPH::ObjectLayer Moving = 1;
-constexpr JPH::uint Count = 2;
+constexpr JPH::ObjectLayer Filtered = 2;
+constexpr JPH::ObjectLayer Sensor = 3;
+constexpr JPH::uint Count = 4;
 }
 
 namespace BroadPhaseLayers {
@@ -166,17 +170,75 @@ class ObjectVsBroadPhaseFilter final
 public:
   bool ShouldCollide(JPH::ObjectLayer objectLayer,
                      JPH::BroadPhaseLayer broadPhaseLayer) const override {
-    return objectLayer == Layers::Moving ||
+    return objectLayer != Layers::Static ||
            broadPhaseLayer == BroadPhaseLayers::Moving;
   }
 };
 
 class ObjectPairFilter final : public JPH::ObjectLayerPairFilter {
 public:
+  explicit ObjectPairFilter(bool allowFilteredPair)
+      : allowFilteredPair_(allowFilteredPair) {}
+
   bool ShouldCollide(JPH::ObjectLayer first,
                      JPH::ObjectLayer second) const override {
+    if (first == Layers::Static || second == Layers::Static) {
+      return first != Layers::Static || second != Layers::Static;
+    }
+    if (first == Layers::Sensor || second == Layers::Sensor) {
+      return first != Layers::Sensor || second != Layers::Sensor;
+    }
+    if ((first == Layers::Moving && second == Layers::Filtered) ||
+        (first == Layers::Filtered && second == Layers::Moving)) {
+      return allowFilteredPair_;
+    }
     return first == Layers::Moving || second == Layers::Moving;
   }
+
+private:
+  bool allowFilteredPair_ = false;
+};
+
+class ContactCounter final : public JPH::ContactListener {
+public:
+  void OnContactAdded(const JPH::Body& first, const JPH::Body& second,
+                      const JPH::ContactManifold&,
+                      JPH::ContactSettings&) override {
+    contactAdded_.fetch_add(1, std::memory_order_relaxed);
+    if (first.IsSensor() || second.IsSensor()) {
+      sensorContactAdded_.fetch_add(1, std::memory_order_relaxed);
+    }
+  }
+
+  void OnContactPersisted(const JPH::Body& first, const JPH::Body& second,
+                          const JPH::ContactManifold&,
+                          JPH::ContactSettings&) override {
+    contactPersisted_.fetch_add(1, std::memory_order_relaxed);
+    if (first.IsSensor() || second.IsSensor()) {
+      sensorContactPersisted_.fetch_add(1, std::memory_order_relaxed);
+    }
+  }
+
+  void OnContactRemoved(const JPH::SubShapeIDPair&) override {
+    contactRemoved_.fetch_add(1, std::memory_order_relaxed);
+  }
+
+  std::uint64_t contactAdded() const { return contactAdded_.load(); }
+  std::uint64_t contactPersisted() const { return contactPersisted_.load(); }
+  std::uint64_t sensorContactAdded() const {
+    return sensorContactAdded_.load();
+  }
+  std::uint64_t sensorContactPersisted() const {
+    return sensorContactPersisted_.load();
+  }
+  std::uint64_t contactRemoved() const { return contactRemoved_.load(); }
+
+private:
+  std::atomic_uint64_t contactAdded_{0};
+  std::atomic_uint64_t contactPersisted_{0};
+  std::atomic_uint64_t sensorContactAdded_{0};
+  std::atomic_uint64_t sensorContactPersisted_{0};
+  std::atomic_uint64_t contactRemoved_{0};
 };
 
 struct Options {
@@ -188,6 +250,15 @@ struct Options {
   int bodyCount = 12;
   int steps = 240;
   int recreateCount = 1;
+  float friction = 0.7f;
+  float restitution = 0.0f;
+  float density = 1000.0f;
+  float linearDamping = 0.0f;
+  float angularDamping = 0.0f;
+  float gravityFactor = 1.0f;
+  bool ccd = false;
+  bool expectTunnel = false;
+  bool filterPair = false;
   std::filesystem::path output;
 };
 
@@ -195,6 +266,7 @@ struct Sample {
   JPH::BodyID id;
   const char* shape = "box";
   float radius = 0.5f;
+  const char* motionType = "dynamic";
 };
 
 int parseInt(std::string_view value, const char* name) {
@@ -211,14 +283,33 @@ int parseInt(std::string_view value, const char* name) {
   }
 }
 
+float parseFloat(std::string_view value, const char* name) {
+  try {
+    std::size_t consumed = 0;
+    const float result = std::stof(std::string(value), &consumed);
+    if (consumed != value.size() || !std::isfinite(result)) {
+      throw std::invalid_argument("invalid float");
+    }
+    return result;
+  } catch (const std::exception&) {
+    throw std::runtime_error(std::string("invalid ") + name + ": " +
+                             std::string(value));
+  }
+}
+
 Options parseOptions(int argc, char** argv) {
   Options options;
   for (int index = 1; index < argc; ++index) {
     const std::string_view key(argv[index]);
     if (key == "--help") {
-      std::cout << "Physics3DLabRunner --scenario freefall|drop|stack|ccd|stress "
+      std::cout << "Physics3DLabRunner --scenario freefall|drop|stack|ccd|stress|body_modes|material_slide|material_bounce|collision_filter|sensor_trigger "
                    "--hz N --collision-steps N --velocity-steps N "
                    "--position-steps N --bodies N --steps N "
+                   "--friction 0..1 --restitution 0..1 "
+                   "--density 0.01..100000 --linear-damping 0..10 "
+                   "--angular-damping 0..10 --gravity-factor 0..10 --ccd on|off "
+                   "--expect-tunnel on|off "
+                   "--filter-pair on|off "
                    "--recreate-count N "
                    "--output path.csv\n";
       std::exit(0);
@@ -243,6 +334,44 @@ Options parseOptions(int argc, char** argv) {
       options.steps = parseInt(value, "steps");
     } else if (key == "--recreate-count") {
       options.recreateCount = parseInt(value, "recreate count");
+    } else if (key == "--friction") {
+      options.friction = parseFloat(value, "friction");
+    } else if (key == "--restitution") {
+      options.restitution = parseFloat(value, "restitution");
+    } else if (key == "--density") {
+      options.density = parseFloat(value, "density");
+    } else if (key == "--linear-damping") {
+      options.linearDamping = parseFloat(value, "linear damping");
+    } else if (key == "--angular-damping") {
+      options.angularDamping = parseFloat(value, "angular damping");
+    } else if (key == "--gravity-factor") {
+      options.gravityFactor = parseFloat(value, "gravity factor");
+    } else if (key == "--ccd") {
+      if (value == "on") {
+        options.ccd = true;
+      } else if (value == "off") {
+        options.ccd = false;
+      } else {
+        throw std::runtime_error("invalid ccd mode: " + std::string(value));
+      }
+    } else if (key == "--expect-tunnel") {
+      if (value == "on") {
+        options.expectTunnel = true;
+      } else if (value == "off") {
+        options.expectTunnel = false;
+      } else {
+        throw std::runtime_error("invalid tunnel expectation: " +
+                                 std::string(value));
+      }
+    } else if (key == "--filter-pair") {
+      if (value == "on") {
+        options.filterPair = true;
+      } else if (value == "off") {
+        options.filterPair = false;
+      } else {
+        throw std::runtime_error("invalid filter pair mode: " +
+                                 std::string(value));
+      }
     } else if (key == "--output") {
       options.output = value;
     } else {
@@ -251,7 +380,14 @@ Options parseOptions(int argc, char** argv) {
   }
   if (options.scenario != "freefall" && options.scenario != "drop" &&
       options.scenario != "stack" &&
-      options.scenario != "ccd" && options.scenario != "stress") {
+      options.scenario != "ccd" && options.scenario != "stress" &&
+      options.scenario != "body_modes" &&
+      options.scenario != "material_slide" &&
+      options.scenario != "material_bounce" &&
+      options.scenario != "collision_filter" &&
+      options.scenario != "sensor_trigger" &&
+      options.scenario != "damping" &&
+      options.scenario != "density_impact") {
     throw std::runtime_error("unknown scenario: " + options.scenario);
   }
   if (options.hz < 15 || options.hz > 240 || options.collisionSteps < 1 ||
@@ -259,7 +395,13 @@ Options parseOptions(int argc, char** argv) {
       options.velocitySteps > 30 || options.positionSteps < 1 ||
       options.positionSteps > 8 || options.bodyCount < 1 ||
       options.bodyCount > 512 || options.steps < 1 || options.steps > 2400 ||
-      options.recreateCount < 1 || options.recreateCount > 20) {
+      options.recreateCount < 1 || options.recreateCount > 20 ||
+      options.friction < 0.0f || options.friction > 1.0f ||
+      options.restitution < 0.0f || options.restitution > 1.0f ||
+      options.density < 0.01f || options.density > 100000.0f ||
+      options.linearDamping < 0.0f || options.linearDamping > 10.0f ||
+      options.angularDamping < 0.0f || options.angularDamping > 10.0f ||
+      options.gravityFactor < 0.0f || options.gravityFactor > 10.0f) {
     throw std::runtime_error("trial parameters are outside the bounded range");
   }
   if (options.output.empty()) {
@@ -308,11 +450,13 @@ private:
 
 class TrialWorld final {
 public:
-  TrialWorld()
-      : tempAllocator_(16 * 1024 * 1024),
+  explicit TrialWorld(bool allowFilteredPair)
+      : objectPairFilter_(allowFilteredPair),
+        tempAllocator_(16 * 1024 * 1024),
         jobSystem_(JPH::cMaxPhysicsJobs, JPH::cMaxPhysicsBarriers, 2) {
     physics_.Init(1024, 0, 32768, 8192, broadPhaseMap_,
                   objectVsBroadPhaseFilter_, objectPairFilter_);
+    physics_.SetContactListener(&contactCounter_);
     physics_.SetGravity(JPH::Vec3(0.0f, -9.81f, 0.0f));
   }
 
@@ -336,18 +480,66 @@ public:
   TrialWorld& operator=(const TrialWorld&) = delete;
 
   void build(const Options& options) {
+    friction_ = options.friction;
+    restitution_ = options.restitution;
+    density_ = options.density;
+    linearDamping_ = options.linearDamping;
+    angularDamping_ = options.angularDamping;
+    gravityFactor_ = options.gravityFactor;
+    useCcd_ = options.ccd;
     auto solverSettings = physics_.GetPhysicsSettings();
     solverSettings.mNumVelocitySteps =
         static_cast<JPH::uint>(options.velocitySteps);
     solverSettings.mNumPositionSteps =
         static_cast<JPH::uint>(options.positionSteps);
     physics_.SetPhysicsSettings(solverSettings);
-    if (options.scenario != "freefall") {
+    if (options.scenario != "freefall" && options.scenario != "damping" &&
+        options.scenario != "density_impact" &&
+        options.scenario != "sensor_trigger") {
       makeFloor();
     }
     if (options.scenario == "freefall") {
       addBody(new JPH::SphereShape(0.5f), JPH::RVec3(0.0f, 10.0f, 0.0f),
               "sphere", 0.5f);
+    } else if (options.scenario == "damping") {
+      addBody(new JPH::SphereShape(0.5f), JPH::RVec3(0.0f, 10.0f, 0.0f),
+              "sphere", 0.5f, false, JPH::Vec3(10.0f, 0.0f, 0.0f),
+              density_, JPH::Vec3(0.0f, 5.0f, 0.0f));
+    } else if (options.scenario == "density_impact") {
+      friction_ = 0.0f;
+      restitution_ = 1.0f;
+      gravityFactor_ = 0.0f;
+      useCcd_ = true;
+      addBody(new JPH::SphereShape(0.5f), JPH::RVec3(-2.0f, 10.0f, 0.0f),
+              "sphere", 0.5f, true, JPH::Vec3(100.0f, 0.0f, 0.0f), density_);
+      addBody(new JPH::SphereShape(0.5f), JPH::RVec3(2.0f, 10.0f, 0.0f),
+              "sphere", 0.5f, false, JPH::Vec3::sZero(), 1000.0f);
+    } else if (options.scenario == "collision_filter") {
+      gravityFactor_ = 0.0f;
+      friction_ = 0.0f;
+      restitution_ = 1.0f;
+      useCcd_ = false;
+      addBody(new JPH::SphereShape(0.5f), JPH::RVec3(-2.0f, 2.0f, 0.0f),
+              "sphere", 0.5f, false, JPH::Vec3(3.0f, 0.0f, 0.0f),
+              density_, JPH::Vec3::sZero(), Layers::Moving);
+      addBody(new JPH::SphereShape(0.5f), JPH::RVec3(2.0f, 2.0f, 0.0f),
+              "sphere", 0.5f, false, JPH::Vec3(-3.0f, 0.0f, 0.0f),
+              density_, JPH::Vec3::sZero(), Layers::Filtered);
+    } else if (options.scenario == "sensor_trigger") {
+      gravityFactor_ = 0.0f;
+      friction_ = 0.0f;
+      restitution_ = 0.0f;
+      auto sensorShape =
+          JPH::ShapeRefC(new JPH::BoxShape(JPH::Vec3(0.75f, 0.75f, 0.75f)));
+      JPH::BodyCreationSettings sensorSettings(
+          sensorShape.GetPtr(), JPH::RVec3(0.0f, 0.5f, 0.0f),
+          JPH::Quat::sIdentity(), JPH::EMotionType::Static, Layers::Sensor);
+      sensorSettings.mIsSensor = true;
+      const JPH::BodyID sensor = createBody(sensorSettings);
+      addBody(new JPH::SphereShape(0.25f), JPH::RVec3(-4.0f, 0.5f, 0.0f),
+              "sphere", 0.25f, false, JPH::Vec3(8.0f, 0.0f, 0.0f),
+              density_, JPH::Vec3::sZero(), Layers::Moving);
+      samples_.push_back({sensor, "box", 0.75f, "sensor"});
     } else if (options.scenario == "drop") {
       addBody(new JPH::SphereShape(0.5f), JPH::RVec3(0.0f, 4.0f, 0.0f),
               "sphere", 0.5f);
@@ -358,6 +550,7 @@ public:
                 0.5f);
       }
     } else if (options.scenario == "ccd") {
+      gravityFactor_ = 0.0f;
       auto wallShape = JPH::ShapeRefC(
           new JPH::BoxShape(JPH::Vec3(0.05f, 2.0f, 2.0f)));
       JPH::BodyCreationSettings wallSettings(
@@ -365,7 +558,32 @@ public:
           JPH::Quat::sIdentity(), JPH::EMotionType::Static, Layers::Static);
       extraStatics_.push_back(createBody(wallSettings));
       addBody(new JPH::SphereShape(0.25f), JPH::RVec3(-3.0f, 0.5f, 0.0f),
-              "sphere", 0.25f, true, JPH::Vec3(180.0f, 0.0f, 0.0f));
+              "sphere", 0.25f, options.ccd, JPH::Vec3(180.0f, 0.0f, 0.0f));
+    } else if (options.scenario == "body_modes") {
+      auto wallShape = JPH::ShapeRefC(
+          new JPH::BoxShape(JPH::Vec3(0.1f, 1.5f, 1.5f)));
+      JPH::BodyCreationSettings wallSettings(
+          wallShape.GetPtr(), JPH::RVec3(4.0f, 1.5f, 0.0f),
+          JPH::Quat::sIdentity(), JPH::EMotionType::Static, Layers::Static);
+      const JPH::BodyID wall = createBody(wallSettings);
+
+      addBody(new JPH::SphereShape(0.5f), JPH::RVec3(0.0f, 0.5f, 0.0f),
+              "sphere", 0.5f);
+      auto kinematicShape = JPH::ShapeRefC(
+          new JPH::BoxShape(JPH::Vec3(0.25f, 0.25f, 0.25f)));
+      JPH::BodyCreationSettings kinematicSettings(
+          kinematicShape.GetPtr(), JPH::RVec3(-4.0f, 0.5f, 0.0f),
+          JPH::Quat::sIdentity(), JPH::EMotionType::Kinematic, Layers::Moving);
+      kinematicBody_ = createBody(kinematicSettings);
+      samples_.push_back({kinematicBody_, "box", 0.25f, "kinematic"});
+      samples_.push_back({wall, "box", 0.1f, "static"});
+    } else if (options.scenario == "material_slide") {
+      addBody(new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)),
+              JPH::RVec3(0.0f, 0.5f, 0.0f), "box", 0.5f, false,
+              JPH::Vec3(8.0f, 0.0f, 0.0f));
+    } else if (options.scenario == "material_bounce") {
+      addBody(new JPH::SphereShape(0.5f), JPH::RVec3(0.0f, 3.0f, 0.0f),
+              "sphere", 0.5f);
     } else {
       const int side = static_cast<int>(std::ceil(std::cbrt(
           static_cast<double>(options.bodyCount))));
@@ -387,7 +605,15 @@ public:
 
   void run(const Options& options) {
     const float deltaSeconds = 1.0f / static_cast<float>(options.hz);
-    const int sampleInterval = std::max(1, options.steps / 48);
+    const int sampleInterval =
+        options.scenario == "material_slide" ||
+                options.scenario == "material_bounce" ||
+                options.scenario == "damping" ||
+        options.scenario == "density_impact" ||
+                options.scenario == "collision_filter" ||
+                options.scenario == "sensor_trigger"
+            ? 1
+            : std::max(1, options.steps / 48);
     openCapture(options);
     writeSample(0);
     const std::uint64_t allocationsBefore =
@@ -398,6 +624,12 @@ public:
         joltAllocatedBytes.load(std::memory_order_relaxed);
     const auto started = std::chrono::steady_clock::now();
     for (int step = 1; step <= options.steps; ++step) {
+      if (options.scenario == "body_modes") {
+        const float targetX = std::min(-4.0f + 0.05f * step, 2.0f);
+        physics_.GetBodyInterface().MoveKinematic(
+            kinematicBody_, JPH::RVec3(targetX, 0.5f, 0.0f),
+            JPH::Quat::sIdentity(), deltaSeconds);
+      }
       physics_.Update(deltaSeconds, options.collisionSteps, &tempAllocator_,
                       &jobSystem_);
       if (step % sampleInterval == 0 || step == options.steps) {
@@ -435,6 +667,24 @@ public:
               << ",\"collision_steps\":" << options.collisionSteps
               << ",\"velocity_steps\":" << options.velocitySteps
               << ",\"position_steps\":" << options.positionSteps
+              << ",\"friction\":" << friction_
+              << ",\"restitution\":" << restitution_
+              << ",\"density\":" << density_
+              << ",\"linear_damping\":" << linearDamping_
+              << ",\"angular_damping\":" << angularDamping_
+              << ",\"gravity_factor\":" << gravityFactor_
+              << ",\"ccd\":" << (useCcd_ ? "true" : "false")
+              << ",\"filter_pair\":"
+              << (options.filterPair ? "true" : "false")
+              << ",\"contact_added\":" << contactCounter_.contactAdded()
+              << ",\"contact_persisted\":"
+              << contactCounter_.contactPersisted()
+              << ",\"sensor_contact_added\":"
+              << contactCounter_.sensorContactAdded()
+              << ",\"sensor_contact_persisted\":"
+              << contactCounter_.sensorContactPersisted()
+              << ",\"contact_removed\":"
+              << contactCounter_.contactRemoved()
               << ",\"steps\":" << options.steps
               << ",\"bodies\":" << samples_.size()
               << ",\"elapsed_ms\":" << elapsedMilliseconds_
@@ -448,17 +698,33 @@ public:
               << ",\"primary_z\":" << firstPosition.GetZ()
               << ",\"primary_vx\":" << firstVelocity.GetX()
               << ",\"primary_vy\":" << firstVelocity.GetY()
-              << ",\"primary_vz\":" << firstVelocity.GetZ() << "}\n";
+              << ",\"primary_vz\":" << firstVelocity.GetZ()
+              << ",\"primary_omega_y\":"
+              << bodies.GetAngularVelocity(samples_.front().id).GetY()
+              << ",\"secondary_x\":"
+              << (samples_.size() > 1
+                      ? bodies.GetCenterOfMassPosition(samples_[1].id).GetX()
+                      : 0.0)
+              << ",\"secondary_vx\":"
+              << (samples_.size() > 1
+                      ? bodies.GetLinearVelocity(samples_[1].id).GetX()
+                      : 0.0f)
+              << "}\n";
   }
 
   bool passesInvariant(const Options& options) const {
     const auto& bodies = physics_.GetBodyInterface();
     const auto firstPosition = bodies.GetCenterOfMassPosition(samples_.front().id);
     const auto firstVelocity = bodies.GetLinearVelocity(samples_.front().id);
+    const bool hasFloor = options.scenario != "freefall" &&
+                          options.scenario != "damping" &&
+                          options.scenario != "density_impact" &&
+                          options.scenario != "sensor_trigger";
     for (const auto& sample : samples_) {
       const auto position = bodies.GetCenterOfMassPosition(sample.id);
       if (!std::isfinite(position.GetX()) || !std::isfinite(position.GetY()) ||
-          !std::isfinite(position.GetZ()) || position.GetY() < -0.1) {
+          !std::isfinite(position.GetZ()) ||
+          (hasFloor && position.GetY() < -0.1)) {
         return false;
       }
     }
@@ -470,9 +736,11 @@ public:
           1.0f / static_cast<float>(options.hz * options.collisionSteps);
       // Semi-implicit Euler advances velocity before position, so its
       // analytical position includes one extra half-step of acceleration.
-      const float expectedY = 10.0f - 0.5f * gravity * elapsed * elapsed -
-                              0.5f * gravity * elapsed * deltaSeconds;
-      const float expectedVelocityY = -gravity * elapsed;
+      const float scaledGravity = gravity * options.gravityFactor;
+      const float expectedY = 10.0f -
+                              0.5f * scaledGravity * elapsed * elapsed -
+                              0.5f * scaledGravity * elapsed * deltaSeconds;
+      const float expectedVelocityY = -scaledGravity * elapsed;
       return std::abs(firstPosition.GetY() - expectedY) < 0.03f &&
              std::abs(firstVelocity.GetY() - expectedVelocityY) < 0.05f;
     }
@@ -481,7 +749,66 @@ public:
              std::abs(firstVelocity.GetY()) < 0.25f;
     }
     if (options.scenario == "ccd") {
-      return firstPosition.GetX() < -0.20f;
+      return options.ccd ? firstPosition.GetX() < -0.20f
+                         : (!options.expectTunnel ||
+                            firstPosition.GetX() > 1.0f);
+    }
+    if (options.scenario == "body_modes") {
+      const JPH::BodyInterface& bodyInterface = physics_.GetBodyInterface();
+      const JPH::RVec3 kinematicPosition =
+          bodyInterface.GetPosition(samples_[1].id);
+      const JPH::RVec3 staticPosition =
+          bodyInterface.GetPosition(samples_[2].id);
+      return std::abs(kinematicPosition.GetX() - 2.0f) < 0.05f &&
+             std::abs(staticPosition.GetX() - 4.0f) < 1.0e-5f &&
+             firstPosition.GetX() > 1.0f && firstPosition.GetX() < 3.6f;
+    }
+    if (options.scenario == "material_slide") {
+      return firstPosition.GetY() > 0.35f &&
+             std::abs(firstVelocity.GetX()) < 8.1f;
+    }
+    if (options.scenario == "material_bounce") {
+      return firstPosition.GetY() > 0.4f && firstPosition.GetY() < 100.0f;
+    }
+    if (options.scenario == "damping") {
+      const float angularVelocityY =
+          bodies.GetAngularVelocity(samples_.front().id).GetY();
+      return firstVelocity.GetX() > 0.0f && firstVelocity.GetX() <= 10.0f &&
+             angularVelocityY > 0.0f && angularVelocityY <= 5.0f;
+    }
+    if (options.scenario == "density_impact") {
+      const JPH::Vec3 secondaryVelocity =
+          bodies.GetLinearVelocity(samples_[1].id);
+      const float initialMomentum = options.density * 100.0f;
+      const float finalMomentum = options.density * firstVelocity.GetX() +
+                                  1000.0f * secondaryVelocity.GetX();
+      const float initialEnergy = 0.5f * options.density * 10000.0f;
+      const float finalEnergy =
+          0.5f * options.density * firstVelocity.GetX() * firstVelocity.GetX() +
+          500.0f * secondaryVelocity.GetX() * secondaryVelocity.GetX();
+      return std::abs(firstVelocity.GetX() - 100.0f) > 0.01f &&
+             std::abs(finalMomentum - initialMomentum) <=
+                 std::max(1.0f, initialMomentum * 0.01f) &&
+             finalEnergy <= initialEnergy * 1.01f;
+    }
+    if (options.scenario == "collision_filter") {
+      const JPH::RVec3 secondPosition =
+          bodies.GetCenterOfMassPosition(samples_[1].id);
+      const JPH::Vec3 secondVelocity =
+          bodies.GetLinearVelocity(samples_[1].id);
+      if (options.filterPair) {
+        return firstPosition.GetX() < secondPosition.GetX() &&
+               firstVelocity.GetX() < -2.5f && secondVelocity.GetX() > 2.5f &&
+               contactCounter_.contactAdded() > 0;
+      }
+      return firstPosition.GetX() > secondPosition.GetX() &&
+             firstVelocity.GetX() > 2.5f && secondVelocity.GetX() < -2.5f &&
+             contactCounter_.contactAdded() == 0;
+    }
+    if (options.scenario == "sensor_trigger") {
+      return firstPosition.GetX() > 3.5f && firstVelocity.GetX() > 7.5f &&
+             contactCounter_.sensorContactAdded() > 0 &&
+             contactCounter_.contactRemoved() > 0;
     }
     return true;
   }
@@ -511,20 +838,28 @@ private:
 
   void addBody(JPH::Shape* rawShape, const JPH::RVec3& position,
                const char* shapeName, float radius, bool linearCast = false,
-               JPH::Vec3 initialVelocity = JPH::Vec3::sZero()) {
+               JPH::Vec3 initialVelocity = JPH::Vec3::sZero(),
+               float density = -1.0f,
+               JPH::Vec3 initialAngularVelocity = JPH::Vec3::sZero(),
+               JPH::ObjectLayer objectLayer = Layers::Moving) {
+    if (auto* convexShape = dynamic_cast<JPH::ConvexShape*>(rawShape)) {
+      convexShape->SetDensity(density < 0.0f ? density_ : density);
+    }
     JPH::ShapeRefC shape(rawShape);
     JPH::BodyCreationSettings settings(
         shape.GetPtr(), position, JPH::Quat::sIdentity(), JPH::EMotionType::Dynamic,
-        Layers::Moving);
-    settings.mFriction = 0.7f;
-    settings.mRestitution = 0.0f;
-    settings.mLinearDamping = 0.0f;
-    settings.mAngularDamping = 0.0f;
+        objectLayer);
+    settings.mFriction = friction_;
+    settings.mRestitution = restitution_;
+    settings.mLinearDamping = linearDamping_;
+    settings.mAngularDamping = angularDamping_;
+    settings.mGravityFactor = gravityFactor_;
     if (linearCast) {
       settings.mMotionQuality = JPH::EMotionQuality::LinearCast;
     }
     const JPH::BodyID id = createBody(settings);
     physics_.GetBodyInterface().SetLinearVelocity(id, initialVelocity);
+    physics_.GetBodyInterface().SetAngularVelocity(id, initialAngularVelocity);
     samples_.push_back({id, shapeName, radius});
   }
 
@@ -536,7 +871,7 @@ private:
     if (!capture_) {
       throw std::runtime_error("cannot create capture: " + options.output.string());
     }
-    capture_ << "step,id,x,y,z,vx,vy,vz,shape,radius\n";
+    capture_ << "step,id,x,y,z,vx,vy,vz,wx,wy,wz,shape,radius,motion_type\n";
   }
 
   void writeSample(int step) {
@@ -545,21 +880,34 @@ private:
       const auto& sample = samples_[index];
       const auto position = bodies.GetCenterOfMassPosition(sample.id);
       const auto velocity = bodies.GetLinearVelocity(sample.id);
+      const auto angularVelocity = bodies.GetAngularVelocity(sample.id);
       capture_ << step << ',' << index << ',' << std::setprecision(9)
                << position.GetX() << ',' << position.GetY() << ','
                << position.GetZ() << ',' << velocity.GetX() << ','
                << velocity.GetY() << ',' << velocity.GetZ() << ','
-               << sample.shape << ',' << sample.radius << '\n';
+               << angularVelocity.GetX() << ',' << angularVelocity.GetY() << ','
+               << angularVelocity.GetZ() << ','
+                << sample.shape << ',' << sample.radius << ','
+                << sample.motionType << '\n';
     }
   }
 
   BroadPhaseLayerMap broadPhaseMap_;
   ObjectVsBroadPhaseFilter objectVsBroadPhaseFilter_;
   ObjectPairFilter objectPairFilter_;
+  ContactCounter contactCounter_;
   JPH::PhysicsSystem physics_;
   JPH::TempAllocatorImpl tempAllocator_;
   JPH::JobSystemThreadPool jobSystem_;
   JPH::BodyID floor_;
+  JPH::BodyID kinematicBody_;
+  float friction_ = 0.7f;
+  float restitution_ = 0.0f;
+  float density_ = 1000.0f;
+  float linearDamping_ = 0.0f;
+  float angularDamping_ = 0.0f;
+  float gravityFactor_ = 1.0f;
+  bool useCcd_ = false;
   std::vector<Sample> samples_;
   std::vector<JPH::BodyID> extraStatics_;
   std::ofstream capture_;
@@ -582,10 +930,14 @@ int main(int argc, char** argv) {
     for (int cycle = 0; cycle < options.recreateCount; ++cycle) {
       resetPeakToCurrent();
       {
-        TrialWorld world;
+        TrialWorld world(options.filterPair);
         world.build(options);
         world.run(options);
-        if (!world.passesInvariant(options)) {
+        const bool passed = world.passesInvariant(options);
+        if (cycle + 1 == options.recreateCount) {
+          world.report(options);
+        }
+        if (!passed) {
           std::cerr << "scenario invariant failed: " << options.scenario
                     << '\n';
           return 1;
@@ -593,9 +945,6 @@ int main(int argc, char** argv) {
         maximumWorldBytes = std::max(
             maximumWorldBytes,
             peakJoltBytes.load(std::memory_order_relaxed) - allocatorBaseline);
-        if (cycle + 1 == options.recreateCount) {
-          world.report(options);
-        }
       }
       if (liveJoltBytes.load(std::memory_order_relaxed) != allocatorBaseline) {
         leakFree = false;

@@ -6,8 +6,11 @@
 ## 進捗
 
 - 前向きシークは中間フレームを省略せず、合成・書き出し共通の `goToFrame()` / `setFramePosition()` 経路で順に評価する。後ろ向きのシークで対象フレームの剛体キャッシュがない場合は、コンポジション開始フレームで剛体ワールドを再構築してから対象まで再生する。キャッシュ復元では剛体姿勢とジョイント署名・アンカー・破断状態をまとめて戻す。
-- この変更のビルド、実行時シーク比較、長距離シークの所要時間は未確認。シミュレーション開始点を指定する編集UI、Bake後のキー編集・Undo受入も未完了。
-- `component.collision.bodyType` をComponentsに整数・段階キーとして公開し、キー／expressionの保存と復元、固定ステップでのモード切替を追加した。Static/KinematicからDynamicへ移る際は直前の編集姿勢差分を初速・角速度へ引き継ぎ、Kinematicは次フレームへの編集姿勢差分を速度としてBox2Dへ渡す。body一覧のコピーはmode評価passで一度にまとめた。ビルド、実行時の連続再生・直接seek・保存再読込での挙動は未検証。
+- この変更のビルド、実行時シーク比較、長距離シークの所要時間は未確認。シミュレーション開始点の編集UIは追加済みだが、保存再読込と開始点をまたぐplayback/seekの受入は未完了。Bake後のキー編集・Undo受入も未完了。
+- Composition側の剛体sidecarは `maxCachedFrames` 容量の `ArtifactArray` min-heapへ変更し、フレームごとの木node確保と満杯時の全件最小値走査をなくした。frame順が疎なsidecarも最小frame追い出しを維持する。Joint署名・破断・anchorを各entry内の `ArtifactArray` へ移し、layer数に応じた容量をキャッシュ準備時に確保してentry更新で再利用する。Core `Physics2D::snapshot()` のbody配列作成とsnapshot時のlayer全体走査は残る。割当て数・frame time・長尺キャッシュ量は未計測であり、制作向け性能の受入前に残る確保の再利用可否を検討し、最大layer/body数で計測する。
+- `component.collision.bodyType` をComponentsに整数・段階キーとして公開し、キー／expressionの保存と復元、固定ステップでのモード切替を追加した。Static/KinematicからDynamicへ移る際は直前の編集姿勢差分を初速・角速度へ引き継ぎ、Kinematicは次フレームへの編集姿勢差分を速度としてBox2Dへ渡す。負の開始フレームでも前フレームが存在すれば速度を引き継ぐ。body一覧のコピーはmode評価passで一度にまとめた。ビルド、実行時の連続再生・直接seek・保存再読込での挙動は未検証。
+- Composition Settingsにコンポジション範囲・ワークエリアとは独立した2D Physics Simulation Start Frameを追加し、Composition JSONへ保存する。開始前は2D剛体bodyを作成・積分せず編集姿勢を返す。開始前へ戻った際に空のworld objectが残る場合は再利用し、前向き再生は開始境界で剛体を初期化・キャッシュしてから積分する。設定した開始点が現在の再生ヘッドより前なら、再生ヘッドを開始点へ戻して履歴を再計算する。未キャッシュの後ろ向きseekはコンポジション範囲開始から他の剛体ソルバーも含めて再評価し、指定開始フレームより前の2D物理を停止する。永続Bake sidecarにも開始フレームを記録し、一致しない場合は剛体履歴だけでなく、接触・破壊・粒子状態を含むsidecar全体を拒否して再評価する。保存再読込、開始点前後のseek/playback、他ソルバーとの共存は未検証。
+- Animationメニューに2D剛体Bakeを追加し、連続したキャッシュ範囲からPosition X/Yと2D Rotationのキーを作る。レイヤー選択がある場合は選択中の非Static bodyに限定し、未選択ならコンポジション内の非Static bodyを一括Bakeする。部分選択では他の相互作用bodyがライブのまま残り動きが変わる可能性をプレビューへ表示する。範囲内の既存キー数と解除される接続ジョイント数を確認するプレビューを挟み、区間外キーを維持し、キー置換とBake対象へ接続するjoint ownerを含む衝突／ジョイントの無効化を1つのMacro Undoへまとめた。確認ダイアログ中にComposition authoring revisionが変わった場合は適用を拒否する。クローン剛体、空間ベジェPositionトラック、物理・オーバーレイ・Variant制御のある親、非可逆な親変換、非一様またはBake範囲中に変化する親scale、せん断・perspective、modifier、layout、式、envelope、override、animation layer、Bake対象または親に作用するComposition Transform Fieldは現在拒否する。親変換を逆変換してレイヤー空間へ戻す計算は実装したが、既存transform channelへ適用した後の姿勢一致、Undo／Redo、保存再読込は未検証。ビルド・テストは未実施。
 
 ## 制作シナリオ
 
@@ -35,12 +38,12 @@
 - 相互作用する剛体群をまとめて選び、指定区間の評価結果をPosition・RotationへBakeする。区間外のキーを維持し、区間内のライブ物理を解除する。既存キーの置換を確定前に表示し、一回のUndoでキーと物理設定を復元する。
 - Bakeは編集できるコンポジションフレーム単位の結果。ステップ間の衝突を含むレンダー結果を確定する用途には、別途サブフレーム評価を保持する。
 - Bakeの入力は、現在のauthoring revisionと一致する連続した2D rigid frame snapshot。snapshotは各bodyのcomposition-space位置・角度を持つ。layer collision local bounds centerをbody poseへ写し、現在のglobal transformが同じcenterを写す点を基準に目標global transformを構成する。
-- 2D階層は `local * parentGlobal` の順で合成する。目標local transformは `desiredGlobal * inverse(parentGlobal)` から求める。親変換が非可逆、または結果を既存のPosition/Rotation channelで再現できないmodifier・layout・式がある場合は、キーを書き始める前にBakeを拒否する。親なしlayerはidentityを使う。
+- 2D階層は `local * parentGlobal` の順で合成する。目標local transformは `desiredGlobal * inverse(parentGlobal)` から求める。親変換が非可逆、非一様scale・せん断・perspectiveを持つ、またはBake範囲中にscaleが変化する場合は、Position/Rotation channelだけでは形状を保てないためBakeを拒否する。modifier・layout・式など結果を既存channelで再現できない場合も同様とする。親なしlayerはidentityを使う。
 - Bakeは選択対象すべての既存Position/Rotation keyframe配列と物理設定を先に保存し、区間内の整数コンポジションframeにlinear keyを作る。区間外keyは保持し、区間内に既存keyがあれば置換内容をpreviewへ提示する。適用と物理解除は一つのUndo transactionにまとめ、失敗・cancelでは変更前の配列と設定を保つ。
-- 相互作用したdynamic bodyを一部だけBakeすると、残したlive bodyとの接触関係が変わる。Bake UIは同一シミュレーションへ参加したbody群を初期選択し、対象を外した場合は結果が変わることを適用前に明示する。
+- 相互作用したdynamic bodyを一部だけBakeすると、残したlive bodyとの接触関係が変わる。現実装はレイヤー選択があれば選択中のbodyだけを対象にし、未選択なら全bodyを対象にする。部分選択時は、残ったlive bodyとの相互作用が変わる可能性を適用前に明示する。
 
 ## 受入順序
 
-1. 床・三つ以上の剛体・駆動ジョイントを含むシーンで、連続再生、逆向きスクラブ、キャッシュ消去後の直接シーク、書き出し相当の順序を比較する。同一ビルドと入力で姿勢、接触イベント、破断状態が一致することを確認する。異なるCPUやビルド間のビット一致は別契約とする。
-2. 23.976/29.97/60 fpsと途中開始の書き出しで時刻のずれがないこと、駆動カーブを編集した後に旧結果を表示しないこと、物理への切り替えで位置や角度が飛ばないことを確認する。
-3. Bake前後のフレーム姿勢、区間外のキー、Undo、保存と再読込を確認する。[既存のヘッドレス検証](../../tests/physics2d_visual/README.md)を起点とし、数値を合否判定、[PNG連番からのレビュー動画](../../tools/TEST_VIDEO_CAPTURE.md)を目視確認に使う。
+1. 開始フレームより前に、Viewport描画・任意フレームのtransform評価・Collision/Joint設定変更を行ってもComposition剛体bodyが生成・積分されず、編集姿勢が維持されることを確認する。床・三つ以上の剛体・駆動ジョイントを含むシーンでは、連続再生、逆向きスクラブ、キャッシュ消去後の直接シーク、書き出し相当の順序を比較する。同一ビルドと入力で姿勢、接触イベント、破断状態が一致することを確認する。異なるCPUやビルド間のビット一致は別契約とする。
+2. 23.976/29.97/60 fpsと途中開始の書き出しで時刻のずれがないこと、負のコンポジション開始フレームを含む範囲でDynamicへの切替速度が正しいこと、駆動カーブを編集した後に旧結果を表示しないこと、物理への切り替えで位置や角度が飛ばないことを確認する。
+3. Bake前後のフレーム姿勢、区間外のキー、Undo、保存と再読込を確認する。[既存のヘッドレス2D物理確認](../../tests/physics2d_visual/README.md)はCoreの剛体崩壊・ジョイント動作を画像から検査する。Composition向け[`CompositionPhysics2DContractTest`](../../tests/Artifact/CompositionPhysics2DContractTest.cpp)には、開始前のCollision/Joint設定とtransform参照でbodyを作らず開始フレームで生成する状態契約、負の構図フレームでStaticからDynamicへ移る際の線速度・最短角度差による角速度handoff契約、Dynamic bodyの逐次評価とcached rewind/replayで剛体snapshot列が一致する契約、連続rigid snapshot範囲だけをBake適格とし開始前と欠落frameを拒否して範囲内キャッシュを復元できる契約、負のフレーム範囲におけるSimulation Start FrameのComposition JSON往復契約、sidecarの有効import後に開始点を変えると旧sidecarを拒否する契約を追加した。未開始frameを含むsidecarは拒否され、拒否時に既存キャッシュを維持する契約も加えた。Undo公開コマンドの契約では、合成keyframeとCollision/Joint解除を一つのmacroで適用し、区間外key維持・Undo・Redoを確認する。全項目は未ビルド・未実行で合否未確認。複数body・接触イベントを含むseek順序、実rigid snapshotからのBake数値一致、不正anchor sidecarの拒否契約は未実装であり、追加後に[PNG連番からのレビュー動画](../../tools/TEST_VIDEO_CAPTURE.md)も目視確認に使う。

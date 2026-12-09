@@ -1,6 +1,6 @@
 # AGENTS
 
-**最終更新:** 2026-12-08
+**最終更新:** 2026-12-09
 
 ### Windows UI 操作の既定禁止
 
@@ -58,7 +58,7 @@ When working on a date-stamped development branch (for example, `codex/YYYY-MM-D
    ```
 
 5. **Never edit child repos unless explicitly requested by user**
-6. **Physics 3D R&D exception:** When a user explicitly requests a 3D physics R&D effort, the R&D gate in [`docs/technical/PHYSICS_3D_RND_ADOPTION_GATE.md`](docs/technical/PHYSICS_3D_RND_ADOPTION_GATE.md) grants scoped permission to edit `ArtifactCore` and `Artifact` after all gate criteria pass, without asking again for permission to edit those two child repositories. Before the gate passes, keep implementation trials in `experiments/Physics3DLab/`. This exception does not authorize edits to `ArtifactWidgets`, `libs/*`, `third_party/*`, or other child repositories, and does not authorize commit/push.
+6. **Physics 3D R&D exception:** When a user explicitly requests a 3D physics R&D effort, completing adoption-gate criteria 1–6 for a precisely documented slice grants scoped permission to implement that slice in `ArtifactCore` and `Artifact`, without asking again for permission to edit those two child repositories. Keep trial-only implementation in `experiments/Physics3DLab/` until that gate passes. Complete criterion 7, including any required headless Artifact runtime/capture check, before marking the slice adopted or production-verified. This exception does not authorize edits to `ArtifactWidgets`, `libs/*`, `third_party/*`, or other child repositories, and does not authorize commit/push.
 
 ### GitHub 主運用と GitLab バックアップ
 
@@ -246,10 +246,10 @@ C++20 modules の再発防止ルール:
 
 ### Windows の標準 C++ ツールチェーン
 
-- ArtifactStudio の Windows 標準コンパイラは Clang 系とし、通常の configure / build / test / capture では `clang-cl`（MSVC ABI）を使う。標準プリセットは `x64-Debug`、`x64-Debug-Agent`、`x64-Debug-Tests`、`x64-Release` とする。
+- ArtifactStudio の Windows 標準コンパイラは、改造 Clang 24 SLoc fork (`V:/clang-sloc/build/bin/clang-cl.exe`, revision `b4e6c400`) とする。通常の configure / build / test / capture ではこの `clang-cl`（MSVC ABI）を第一候補として使う。標準プリセットは `x64-Debug`、`x64-Debug-Agent`、`x64-Debug-Tests`、`x64-Release` とし、専用 binary directory `out/build/*-Clang24SLOC` を使う。
 - `x64-Debug-MSVC`、`x64-Debug-Agent-MSVC`、`x64-Debug-Tests-MSVC`、`x64-Release-MSVC` は既存環境との互換・原因調査用に限る。ユーザーが MSVC を明示した場合を除き、標準作業で選ばない。
 - `ARTIFACT_FRONTEND_MSVC` は clang-cl でも ON になる。`/Zf` や `/MP` のような cl.exe 専用オプションは `ARTIFACT_COMPILER_MSVC_CL` で条件化し、フロントエンド判定だけで有効にしない。
-- upstream `clang++` の `x64-Debug-ClangXX-MsvcAbi` は別フロントエンドの互換性検証用であり、Windows 標準の代替として自動選択しない。Clang 系の preset が失敗しても MSVC へ黙って切り替えない。
+- Visual Studio 付属 `clang-cl` の `x64-Debug-ClangCL` と upstream `clang++` の `x64-Debug-ClangXX-MsvcAbi` は明示選択する互換性検証用とし、改造 Clang 標準 preset の代わりに自動選択しない。Clang 系 preset が失敗しても別 compiler や MSVC へ黙って切り替えない。改造 Clang のパスが見つからない場合はそのまま停止して報告する。
 - configure 前に binary directory の `CMakeCache.txt` を確認し、source directory、generator、compiler path / compiler ID、toolchain file、build configuration、target ABI が選択した preset と一致することを確かめる。不一致の cache や `.obj` / `.ifc` / `.pch` / `.pdb` を別ツールチェーンで再利用しない。
 - Clang の標準テスト tree は `x64-Debug-Tests` を使い、ray tracing acceptance fixture は同 preset の `ARTIFACT_ENABLE_RAY_TRACING_TEST` で有効化する。capture は headless の既存テスト経路を使い、Windows デスクトップの表示・入力操作を行わない。
 

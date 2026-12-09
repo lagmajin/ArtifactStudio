@@ -1,6 +1,6 @@
 # M-COLLIDER-VP-1: 2D Collider Viewport Edit
 
-**最終更新:** 2026-11-26
+**最終更新:** 2026-12-08
 
 **状態:** Phase 0 / Phase 1 / Phase 2 のコード実装完了（ビルド・実機未検証）。Core の値DTOと幾何基盤、明示的な Collider Edit モード、Box/Circle ハンドル描画、ドラッグ、Esc 取消、1ドラッグ1 Undo まで接続した。Polygon 頂点編集（Phase 3）と実機受入は未着手。
 
@@ -106,3 +106,8 @@ ArtifactCoreターゲットのビルドは完了。Artifact全体ビルドは、
 - ビルド未実行（AGENTS.md のビルド禁止に従う）。型・モジュール import の整合は静的確認のみ。
 - 実機で「ハンドルが gizmo と重ならない」「ドラッグ 1 回 = Undo 1 回」「Esc で戻る」を未確認。
 - Polygon 頂点編集（Phase 3）、寸法 HUD、元形状ゴーストは未実装。
+
+## 2026-12-08 再監査（重要）
+
+- 上記「2026-11-26 Phase 1 / Phase 2 実装」節が挙げる `CompositionRenderController::setColliderEditMode()`、`ColliderEditOverlayState` / `drawColliderEditOverlay()`、`beginColliderEditDrag`、`Collider2DEditUndoCommand` は、現行tree（`Artifact/`）の全ファイル検索で**存在しない**ことを再確認した（`git log -S` でも履歴なし）。実在するのは Core DTO（`Physics.Collider2DEdit` の hit test / drag 幾何）と Layer Editor の読み取り専用輪郭表示、layer側の一括適用入口（`setCollision2DEditState()`）のみである。上記節を完了根拠として使ってはならない。
+- 2026-12-08 の Joint anchor viewport編集は、存在しないColliderモードではなく実在する Camera POI drag / Shape param drag の型（overlay DTO・press/move/release/cancel・専用Undo command）で実装した。Collider直接編集自体は従来どおり未実装であり、本監査で完了扱いにはしない。

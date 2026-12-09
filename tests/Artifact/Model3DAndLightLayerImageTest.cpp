@@ -72,6 +72,7 @@ import Artifact.Widgets.CompositionRenderOverlay;
 import Composition3D;
 import Color.Float;
 import Core.Light;
+import Artifact.Layer.Physics;
 import Frame.Position;
 import Physics.RigidBody3D;
 import Physics.System;
@@ -3554,4 +3555,327 @@ TEST(Model3DLayerImageTest,
         QStringLiteral("physics3d_composition_replay_frame_8"), replayCapture);
     EXPECT_EQ(changedPixelCount(afterStep, replayCapture), 0)
         << "seeking back and replaying should reproduce the same rendered pose";
+}
+
+TEST(Model3DLayerImageTest,
+     RigidBody3DModesPersistAndDriveStaticAndKinematicLayers)
+{
+    if (rendererUnavailable()) {
+        GTEST_SKIP() << "No supported headless Diligent device is available";
+    }
+
+    Artifact::ArtifactCompositionInitParams params(
+        ArtifactCore::UniString(QStringLiteral("Rigid Body 3D Modes")),
+        ArtifactCore::FloatColor(0.015f, 0.020f, 0.030f, 1.0f));
+    params.setResolution(kWidth, kHeight);
+    params.setDurationFrames(12);
+    auto composition = ArtifactCore::makeShared<Artifact::ArtifactComposition3D>(
+        ArtifactCore::CompositionID(QStringLiteral("rigid-body-3d-modes")),
+        params);
+    ASSERT_TRUE(composition);
+
+    auto staticLayer = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    auto kinematicLayer = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    ASSERT_TRUE(staticLayer);
+    ASSERT_TRUE(kinematicLayer);
+    staticLayer->transform3D().setCurrentPosition(150.0f, 100.0f);
+    kinematicLayer->transform3D().setCurrentPosition(-100.0f, 100.0f);
+
+    ASSERT_TRUE(staticLayer->setLayerPropertyValue(
+        QStringLiteral("component.rigidBody3D.motionType"), 1));
+    ASSERT_TRUE(staticLayer->setLayerPropertyValue(
+        QStringLiteral("component.rigidBody3D.enabled"), true));
+    ASSERT_TRUE(kinematicLayer->setLayerPropertyValue(
+        QStringLiteral("component.rigidBody3D.motionType"), 2));
+    ASSERT_TRUE(kinematicLayer->setLayerPropertyValue(
+        QStringLiteral("component.rigidBody3D.enabled"), true));
+    ASSERT_TRUE(staticLayer->hasRigidBody3DPhysics());
+    ASSERT_TRUE(kinematicLayer->hasRigidBody3DPhysics());
+    EXPECT_EQ(staticLayer->rigidBody3DMode(),
+              Artifact::Physics3DBodyMode::Static);
+    EXPECT_EQ(kinematicLayer->rigidBody3DMode(),
+              Artifact::Physics3DBodyMode::Kinematic);
+
+    auto componentGroups = kinematicLayer->getComponentPropertyGroups();
+    ASSERT_FALSE(componentGroups.empty());
+    EXPECT_NE(kinematicLayer->getProperty(
+                  QStringLiteral("component.rigidBody3D.enabled")), nullptr);
+    EXPECT_NE(kinematicLayer->getProperty(
+                  QStringLiteral("component.rigidBody3D.motionType")), nullptr);
+
+    ASSERT_TRUE(composition->appendLayerBottom(staticLayer).success);
+    ASSERT_TRUE(composition->appendLayerBottom(kinematicLayer).success);
+    const auto compositionId = composition->id();
+    auto& physics = ArtifactCore::PhysicsSystem::instance();
+    ASSERT_TRUE(physics.compositionHasRigidBody3D(
+        compositionId, staticLayer->id()));
+    ASSERT_TRUE(physics.compositionHasRigidBody3D(
+        compositionId, kinematicLayer->id()));
+
+    const QImage before = imageEnvironment->render(kinematicLayer.get());
+    ASSERT_FALSE(before.isNull());
+    imageEnvironment->saveCapture(QStringLiteral("physics3d_modes_before"),
+                                  before);
+
+    for (std::int64_t frame = 1; frame <= 8; ++frame) {
+        staticLayer->transform3D().setCurrentPosition(
+            150.0f + 5.0f * static_cast<float>(frame), 100.0f);
+        kinematicLayer->transform3D().setCurrentPosition(
+            -100.0f + 25.0f * static_cast<float>(frame), 100.0f);
+        composition->goToFrame(frame);
+    }
+
+    ArtifactCore::Physics3DBodyPose staticPose;
+    ArtifactCore::Physics3DBodyPose kinematicPose;
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, staticLayer->id(), staticPose));
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, kinematicLayer->id(), kinematicPose));
+    EXPECT_NEAR(staticPose.positionMeters.x(), 1.9f, 1.0e-4f);
+    EXPECT_NEAR(staticLayer->transform3D().positionX(), 190.0f, 1.0e-4f);
+    EXPECT_NEAR(kinematicPose.positionMeters.x(), 1.0f, 1.0e-4f);
+    EXPECT_NEAR(kinematicLayer->transform3D().positionX(), 100.0f, 1.0e-4f);
+
+    const QImage after = imageEnvironment->renderCurrentLayer(kinematicLayer.get());
+    ASSERT_FALSE(after.isNull());
+    imageEnvironment->saveCapture(QStringLiteral("physics3d_modes_after"),
+                                  after);
+    EXPECT_GT(changedPixelCount(before, after), 40)
+        << "the Artifact offscreen renderer should capture the authored "
+           "kinematic transform change";
+
+    Artifact::Artifact3DLayer restored;
+    restored.fromJsonProperties(kinematicLayer->toJson());
+    EXPECT_TRUE(restored.hasRigidBody3DPhysics());
+    EXPECT_EQ(restored.rigidBody3DMode(),
+              Artifact::Physics3DBodyMode::Kinematic);
+}
+
+TEST(Model3DLayerImageTest,
+     RigidBody3DMaterialSettingsPersistAndUpdateLiveBodies)
+{
+    if (rendererUnavailable()) {
+        GTEST_SKIP() << "No supported headless Diligent device is available";
+    }
+
+    Artifact::ArtifactCompositionInitParams params(
+        ArtifactCore::UniString(QStringLiteral("Rigid Body 3D Materials")),
+        ArtifactCore::FloatColor(0.015f, 0.020f, 0.030f, 1.0f));
+    params.setResolution(kWidth, kHeight);
+    params.setFrameRate(60.0);
+    params.setDurationFrames(90);
+    auto composition = ArtifactCore::makeShared<Artifact::ArtifactComposition3D>(
+        ArtifactCore::CompositionID(QStringLiteral("rigid-body-3d-materials")),
+        params);
+    ASSERT_TRUE(composition);
+
+    auto lowBounce = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    auto highBounce = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    ASSERT_TRUE(lowBounce);
+    ASSERT_TRUE(highBounce);
+    lowBounce->setLayerName(QStringLiteral("Low restitution"));
+    highBounce->setLayerName(QStringLiteral("High restitution"));
+    lowBounce->transform3D().setCurrentPosition(-100.0f, 300.0f);
+    highBounce->transform3D().setCurrentPosition(100.0f, 300.0f);
+
+    const QString frictionPath =
+        QStringLiteral("component.rigidBody3D.friction");
+    const QString restitutionPath =
+        QStringLiteral("component.rigidBody3D.restitution");
+    ASSERT_TRUE(lowBounce->setLayerPropertyValue(frictionPath, 0.25));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(frictionPath, 0.25));
+    ASSERT_TRUE(lowBounce->setLayerPropertyValue(restitutionPath, 0.0));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(restitutionPath, 0.0));
+    lowBounce->enableRigidBody3DPhysics();
+    highBounce->enableRigidBody3DPhysics();
+    ASSERT_TRUE(composition->appendLayerBottom(lowBounce).success);
+    ASSERT_TRUE(composition->appendLayerBottom(highBounce).success);
+
+    auto& physics = ArtifactCore::PhysicsSystem::instance();
+    const auto compositionId = composition->id();
+    ASSERT_TRUE(physics.compositionHasRigidBody3D(
+        compositionId, lowBounce->id()));
+    ASSERT_TRUE(physics.compositionHasRigidBody3D(
+        compositionId, highBounce->id()));
+
+    composition->goToFrame(1);
+    ArtifactCore::Physics3DBodyPose highPoseBeforeEdit;
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, highBounce->id(), highPoseBeforeEdit));
+    ASSERT_TRUE(lowBounce->setLayerPropertyValue(frictionPath, -0.5));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(frictionPath, 1.5));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(restitutionPath, 1.0));
+    EXPECT_FALSE(highBounce->setLayerPropertyValue(
+        restitutionPath, std::numeric_limits<double>::quiet_NaN()));
+
+    const auto lowFrictionProperty = lowBounce->getProperty(frictionPath);
+    const auto highFrictionProperty = highBounce->getProperty(frictionPath);
+    const auto highRestitutionProperty =
+        highBounce->getProperty(restitutionPath);
+    ASSERT_NE(lowFrictionProperty, nullptr);
+    ASSERT_NE(highFrictionProperty, nullptr);
+    ASSERT_NE(highRestitutionProperty, nullptr);
+    EXPECT_DOUBLE_EQ(lowFrictionProperty->getValue().toDouble(), 0.0);
+    EXPECT_DOUBLE_EQ(highFrictionProperty->getValue().toDouble(), 1.0);
+    EXPECT_DOUBLE_EQ(highRestitutionProperty->getValue().toDouble(), 1.0);
+    EXPECT_FALSE(physics.restoreCompositionRigidSnapshot(compositionId, 1))
+        << "a material edit must invalidate cached future simulation state";
+
+    composition->goToFrame(2);
+    ArtifactCore::Physics3DBodyPose highPoseAfterEdit;
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, highBounce->id(), highPoseAfterEdit));
+    EXPECT_LT(highPoseAfterEdit.positionMeters.y(),
+              highPoseBeforeEdit.positionMeters.y())
+        << "a live material edit must preserve the body's current motion";
+
+    for (std::int64_t frame = 3; frame <= 72; ++frame) {
+        composition->goToFrame(frame);
+    }
+
+    ArtifactCore::Physics3DBodyPose lowPose;
+    ArtifactCore::Physics3DBodyPose highPose;
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, lowBounce->id(), lowPose));
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, highBounce->id(), highPose));
+    EXPECT_NEAR(lowPose.positionMeters.y(), -0.5f, 0.08f);
+    EXPECT_GT(highPose.positionMeters.y(), lowPose.positionMeters.y() + 1.0f)
+        << "the live restitution value should change the subsequent rebound";
+
+    const QImage lowCapture =
+        imageEnvironment->renderCurrentLayer(lowBounce.get());
+    const QImage highCapture =
+        imageEnvironment->renderCurrentLayer(highBounce.get());
+    ASSERT_FALSE(lowCapture.isNull());
+    ASSERT_FALSE(highCapture.isNull());
+    ASSERT_GT(visibleGeometryPixelCount(lowCapture), 250);
+    ASSERT_GT(visibleGeometryPixelCount(highCapture), 250);
+    imageEnvironment->saveCapture(
+        QStringLiteral("physics3d_material_low_restitution"), lowCapture);
+    imageEnvironment->saveCapture(
+        QStringLiteral("physics3d_material_high_restitution"), highCapture);
+
+    const QString densityPath =
+        QStringLiteral("component.rigidBody3D.density");
+    const QString linearDampingPath =
+        QStringLiteral("component.rigidBody3D.linearDamping");
+    const QString angularDampingPath =
+        QStringLiteral("component.rigidBody3D.angularDamping");
+    const QString gravityFactorPath =
+        QStringLiteral("component.rigidBody3D.gravityFactor");
+    const QString ccdPath = QStringLiteral("component.rigidBody3D.ccd");
+    const QString collisionLayerPath =
+        QStringLiteral("component.rigidBody3D.collisionLayer");
+    const QString collisionMaskPath =
+        QStringLiteral("component.rigidBody3D.collisionMask");
+    const QString sensorPath = QStringLiteral("component.rigidBody3D.sensor");
+    ASSERT_TRUE(physics.captureCompositionRigidSnapshot(compositionId, 73));
+    ArtifactCore::Physics3DBodyPose highPoseBeforeDynamicsEdit;
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, highBounce->id(), highPoseBeforeDynamicsEdit));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(densityPath, 10000.0));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(linearDampingPath, 0.2));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(angularDampingPath, 0.4));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(gravityFactorPath, 0.5));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(ccdPath, true));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(collisionLayerPath, 5));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(collisionMaskPath, 0xA55A));
+    ASSERT_TRUE(highBounce->setLayerPropertyValue(sensorPath, true));
+    EXPECT_FALSE(highBounce->setLayerPropertyValue(
+        linearDampingPath, std::numeric_limits<double>::quiet_NaN()));
+    EXPECT_FALSE(physics.restoreCompositionRigidSnapshot(compositionId, 73))
+        << "live body-control edits must invalidate cached future state";
+    ArtifactCore::Physics3DBodyPose highPoseAfterDynamicsEdit;
+    ASSERT_TRUE(physics.compositionRigidBody3DState(
+        compositionId, highBounce->id(), highPoseAfterDynamicsEdit));
+    EXPECT_NEAR(highPoseAfterDynamicsEdit.positionMeters.x(),
+                highPoseBeforeDynamicsEdit.positionMeters.x(), 1.0e-5f);
+    EXPECT_NEAR(highPoseAfterDynamicsEdit.positionMeters.y(),
+                highPoseBeforeDynamicsEdit.positionMeters.y(), 1.0e-5f);
+
+    Artifact::Artifact3DLayer restored;
+    restored.fromJsonProperties(highBounce->toJson());
+    const auto restoredFrictionProperty = restored.getProperty(frictionPath);
+    const auto restoredRestitutionProperty =
+        restored.getProperty(restitutionPath);
+    const auto restoredDensityProperty = restored.getProperty(densityPath);
+    const auto restoredLinearDampingProperty =
+        restored.getProperty(linearDampingPath);
+    const auto restoredAngularDampingProperty =
+        restored.getProperty(angularDampingPath);
+    const auto restoredGravityFactorProperty =
+        restored.getProperty(gravityFactorPath);
+    const auto restoredCcdProperty = restored.getProperty(ccdPath);
+    const auto restoredCollisionLayerProperty =
+        restored.getProperty(collisionLayerPath);
+    const auto restoredCollisionMaskProperty =
+        restored.getProperty(collisionMaskPath);
+    const auto restoredSensorProperty = restored.getProperty(sensorPath);
+    ASSERT_NE(restoredFrictionProperty, nullptr);
+    ASSERT_NE(restoredRestitutionProperty, nullptr);
+    ASSERT_NE(restoredDensityProperty, nullptr);
+    ASSERT_NE(restoredLinearDampingProperty, nullptr);
+    ASSERT_NE(restoredAngularDampingProperty, nullptr);
+    ASSERT_NE(restoredGravityFactorProperty, nullptr);
+    ASSERT_NE(restoredCcdProperty, nullptr);
+    ASSERT_NE(restoredCollisionLayerProperty, nullptr);
+    ASSERT_NE(restoredCollisionMaskProperty, nullptr);
+    ASSERT_NE(restoredSensorProperty, nullptr);
+    EXPECT_DOUBLE_EQ(restoredFrictionProperty->getValue().toDouble(), 1.0);
+    EXPECT_DOUBLE_EQ(restoredRestitutionProperty->getValue().toDouble(), 1.0);
+    EXPECT_DOUBLE_EQ(restoredDensityProperty->getValue().toDouble(), 10000.0);
+    EXPECT_DOUBLE_EQ(
+        restoredLinearDampingProperty->getValue().toDouble(), 0.2);
+    EXPECT_DOUBLE_EQ(
+        restoredAngularDampingProperty->getValue().toDouble(), 0.4);
+    EXPECT_DOUBLE_EQ(
+        restoredGravityFactorProperty->getValue().toDouble(), 0.5);
+    EXPECT_TRUE(restoredCcdProperty->getValue().toBool());
+    EXPECT_EQ(restoredCollisionLayerProperty->getValue().toInt(), 5);
+    EXPECT_EQ(restoredCollisionMaskProperty->getValue().toInt(), 0xA55A);
+    EXPECT_TRUE(restoredSensorProperty->getValue().toBool());
+
+    Artifact::Artifact3DLayer undoRestored;
+    ASSERT_TRUE(undoRestored.restoreComponentDescriptorSnapshot(
+        highBounce->componentDescriptorSnapshot()));
+    const auto undoFrictionProperty = undoRestored.getProperty(frictionPath);
+    const auto undoRestitutionProperty =
+        undoRestored.getProperty(restitutionPath);
+    const auto undoDensityProperty = undoRestored.getProperty(densityPath);
+    const auto undoLinearDampingProperty =
+        undoRestored.getProperty(linearDampingPath);
+    const auto undoAngularDampingProperty =
+        undoRestored.getProperty(angularDampingPath);
+    const auto undoGravityFactorProperty =
+        undoRestored.getProperty(gravityFactorPath);
+    const auto undoCcdProperty = undoRestored.getProperty(ccdPath);
+    const auto undoCollisionLayerProperty =
+        undoRestored.getProperty(collisionLayerPath);
+    const auto undoCollisionMaskProperty =
+        undoRestored.getProperty(collisionMaskPath);
+    const auto undoSensorProperty = undoRestored.getProperty(sensorPath);
+    ASSERT_NE(undoFrictionProperty, nullptr);
+    ASSERT_NE(undoRestitutionProperty, nullptr);
+    ASSERT_NE(undoDensityProperty, nullptr);
+    ASSERT_NE(undoLinearDampingProperty, nullptr);
+    ASSERT_NE(undoAngularDampingProperty, nullptr);
+    ASSERT_NE(undoGravityFactorProperty, nullptr);
+    ASSERT_NE(undoCcdProperty, nullptr);
+    ASSERT_NE(undoCollisionLayerProperty, nullptr);
+    ASSERT_NE(undoCollisionMaskProperty, nullptr);
+    ASSERT_NE(undoSensorProperty, nullptr);
+    EXPECT_DOUBLE_EQ(undoFrictionProperty->getValue().toDouble(), 1.0);
+    EXPECT_DOUBLE_EQ(undoRestitutionProperty->getValue().toDouble(), 1.0);
+    EXPECT_DOUBLE_EQ(undoDensityProperty->getValue().toDouble(), 10000.0);
+    EXPECT_DOUBLE_EQ(
+        undoLinearDampingProperty->getValue().toDouble(), 0.2);
+    EXPECT_DOUBLE_EQ(
+        undoAngularDampingProperty->getValue().toDouble(), 0.4);
+    EXPECT_DOUBLE_EQ(
+        undoGravityFactorProperty->getValue().toDouble(), 0.5);
+    EXPECT_TRUE(undoCcdProperty->getValue().toBool());
+    EXPECT_EQ(undoCollisionLayerProperty->getValue().toInt(), 5);
+    EXPECT_EQ(undoCollisionMaskProperty->getValue().toInt(), 0xA55A);
+    EXPECT_TRUE(undoSensorProperty->getValue().toBool());
 }

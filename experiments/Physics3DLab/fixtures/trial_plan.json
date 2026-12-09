@@ -20,7 +20,14 @@
     {"id": "drop", "purpose": "floor contact and rest", "duration_seconds": 4.0},
     {"id": "stack", "purpose": "multi-body contact stability and drift", "duration_seconds": 4.0},
     {"id": "ccd", "purpose": "high-speed sphere against a thin static wall", "duration_seconds": 1.0},
-    {"id": "stress", "purpose": "bounded scene-size scaling and clean teardown", "duration_seconds": 4.0}
+    {"id": "stress", "purpose": "bounded scene-size scaling and clean teardown", "duration_seconds": 4.0},
+    {"id": "body_modes", "purpose": "static immobility, kinematic target motion, and dynamic impulse transfer under contact", "duration_seconds": 4.0},
+    {"id": "material_slide", "purpose": "horizontal box slide compares friction while holding the floor and all other conditions fixed", "duration_seconds": 4.0},
+    {"id": "material_bounce", "purpose": "sphere drop compares rebound under three restitution coefficients", "duration_seconds": 4.0},
+    {"id": "damping", "purpose": "isolated linear and angular velocity decay with gravity and contacts disabled", "duration_seconds": 2.0},
+    {"id": "density_impact", "purpose": "100 m/s CCD head-on sphere collision compares primary-body density against a fixed 1000 kg/m^3 reference while checking momentum and energy response", "duration_seconds": 1.0},
+    {"id": "collision_filter", "purpose": "two dynamic spheres with distinct object layers compare allowed and blocked collision pairs while retaining static ground compatibility", "duration_seconds": 1.0},
+    {"id": "sensor_trigger", "purpose": "a fast dynamic sphere passes through a static sensor volume; contact listener reports overlap without changing velocity", "duration_seconds": 1.0}
   ],
   "matrix": {
     "fixed_hz": [30, 60, 120],
@@ -32,7 +39,31 @@
     ],
     "stress_body_counts": [8, 64, 256],
     "repeat_count": 5,
-    "capture_scenarios": ["freefall", "drop", "stack", "ccd", "stress"]
+    "capture_scenarios": ["freefall", "drop", "stack", "ccd", "stress", "body_modes", "material_slide", "material_bounce", "damping", "density_impact", "collision_filter", "sensor_trigger"]
+  },
+  "material_trial_matrix": {
+    "fixed_hz": [30, 60, 120],
+    "collision_steps": [1, 2, 4],
+    "repeat_count": 5,
+    "friction": [0.0, 0.5, 1.0],
+    "restitution": [0.0, 0.5, 1.0]
+  },
+  "body_control_trial_matrix": {
+    "fixed_hz": [30, 60, 120],
+    "collision_steps": [1, 2, 4],
+    "repeat_count": 5,
+    "density_kg_m3": [1.0, 100.0, 1000.0, 10000.0],
+    "linear_damping": [0.0, 0.1, 1.0],
+    "angular_damping": [0.0, 0.02, 0.1, 1.0],
+    "gravity_factor": [0.0, 0.5, 1.0, 2.0],
+    "ccd": [false, true]
+  },
+  "collision_relationship_trial_matrix": {
+    "fixed_hz": [30, 60, 120],
+    "collision_steps": [1, 2, 4],
+    "repeat_count": 5,
+    "filter_pair": [false, true],
+    "sensor_scenario": "sensor_trigger"
   },
   "capture": {
     "renderer": "headless Python standard-library debug projection of sampled physics state",

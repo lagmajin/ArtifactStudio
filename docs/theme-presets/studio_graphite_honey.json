@@ -1,0 +1,22 @@
+{
+  "base": "Modo",
+  "backgroundColor": "#242628",
+  "secondaryBackgroundColor": "#303336",
+  "trackBackgroundColor": "#1E2022",
+  "placeholderBackgroundColor": "#191B1D",
+  "inputBackgroundColor": "#17191B",
+  "borderColor": "#515558",
+  "borderSubtleColor": "#393D40",
+  "textColor": "#ECEDEB",
+  "textSecondaryColor": "#C1C5C7",
+  "textMutedColor": "#A5ABAF",
+  "disabledTextColor": "#858B90",
+  "selectionColor": "#504332",
+  "accentColor": "#EDB86D",
+  "buttonColor": "#373B3E",
+  "buttonHoverColor": "#464B4F",
+  "buttonPressedColor": "#282B2D",
+  "sliderHandleColor": "#E5B676",
+  "focusRingColor": "#FFD18C",
+  "dockFocusFrameColor": "#DCAC69"
+}

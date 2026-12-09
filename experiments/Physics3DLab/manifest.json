@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "status": "promoted-integration-verified",
+  "status": "trials-passed",
   "last_updated": "2026-12-09",
-  "source_revision": "a76ad347d59005fceb2844ff2a8089a6f76feaae",
+  "source_revision": "6ae78e31f7713eeec028f95e81aa781295301598",
   "donor_revision": "v5.7.0 / cf16769",
   "license": "MIT",
   "machine": "Windows 11 Home build 26300; Intel 13th Gen Core i7-13700KF; 16 physical cores, 24 logical processors; 31.9 GiB RAM",
@@ -11,18 +11,18 @@
     "compiler": "clang-cl (MSVC ABI)",
     "generator": "Ninja",
     "configuration": "Debug",
-    "binary_directory": "out/standalone-build/x64-Debug-Agent/Physics3DLab",
-    "cmake_cache_sha256": "a4f09f53a7786afa85a440e9597163127fe8cf45ec4a4658e5e8a0e69be7015b"
+    "binary_directory": "out/standalone-build/x64-Debug-Agent-Clang24SLOC/Physics3DLab",
+    "cmake_cache_sha256": "97f4eed46356cf2ef55978ad21a4b2c25c7dfa435c9371fcc12179338c404772"
   },
   "backend": "CPU physics; headless state capture; no Artifact render backend",
   "fixture": "fixtures/trial_plan.json",
-  "fixture_sha256": "7d4af32af5f07d60fffdde3a3a03c5dde605be57b2587c7e9b31a83e8a8bc1f8",
+  "fixture_sha256": "4c3bfac149d4015969b2018d93e581a898e14d566cabac181f51006765ae0647",
   "trials": [],
   "selected_captures": [
     {
-      "file": "captures/rd_20261208_gate5/baseline_freefall.png",
-      "source_csv": "captures/rd_20261208_gate5/baseline_freefall.csv",
-      "source_sha256": "3cc005030d12c44e5b939f7ba867a185379a4af69ca2c13b1ea74a2b5f6d0a3d",
+      "file": "captures/rd_20261209_body_modes/baseline_freefall.png",
+      "source_csv": "captures/rd_20261209_body_modes/baseline_freefall.csv",
+      "source_sha256": "0305c2bfeef4c5e2c82f8c61c17eae8093f3cf85a82c458afa42f9c17164ed98",
       "sha256": "e3a6241857d7d6e7890a3e45842375109a7512f477bd6f6c4d869a5619762d45",
       "scenario": "freefall",
       "fixed_hz": 60,
@@ -30,9 +30,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/baseline_drop.png",
-      "source_csv": "captures/rd_20261208_gate5/baseline_drop.csv",
-      "source_sha256": "3eb2017992576d0dec7fafb67bd45c0542f14a0c715c5e90712ca1ec43562f9e",
+      "file": "captures/rd_20261209_body_modes/baseline_drop.png",
+      "source_csv": "captures/rd_20261209_body_modes/baseline_drop.csv",
+      "source_sha256": "8bd4eaa175564c54edb02d2b62362523f2cb7523595b7dc91c9c1b1e17cf5b4c",
       "sha256": "a5f19a6d48d64e9ad0a11267672e60b94e62e9f32e6cc59f2c9e8417ba0ebc70",
       "scenario": "drop",
       "fixed_hz": 60,
@@ -40,9 +40,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/baseline_stack.png",
-      "source_csv": "captures/rd_20261208_gate5/baseline_stack.csv",
-      "source_sha256": "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+      "file": "captures/rd_20261209_body_modes/baseline_stack.png",
+      "source_csv": "captures/rd_20261209_body_modes/baseline_stack.csv",
+      "source_sha256": "cbb6531e99ae8f4adb585f5ffaed808f320a6016c573d174bc2e597321a85657",
       "sha256": "7c4644eefe389cd6ed8f147cad58b39d1e9a766a35ce8e583fdfead1e126dcc8",
       "scenario": "stack",
       "fixed_hz": 60,
@@ -50,9 +50,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/baseline_ccd.png",
-      "source_csv": "captures/rd_20261208_gate5/baseline_ccd.csv",
-      "source_sha256": "ca63c4cb7ea0c370a9c3ce2a8d0b9179f651182770b1ffdf9312b4a54353b4c8",
+      "file": "captures/rd_20261209_body_modes/baseline_ccd.png",
+      "source_csv": "captures/rd_20261209_body_modes/baseline_ccd.csv",
+      "source_sha256": "46072c9336e35bbffe19c83514720073605cb0ca4cf54cbd37df2cfaf0b120da",
       "sha256": "47629e902f2f5ffec451815a4b70c61025bccf4e703b7e23a984ff93786534af",
       "scenario": "ccd",
       "fixed_hz": 30,
@@ -60,9 +60,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/baseline_stress.png",
-      "source_csv": "captures/rd_20261208_gate5/baseline_stress.csv",
-      "source_sha256": "d4eff82f26877cd355672a544c9723d78b4317796e4ca6ef5c83fe8d1a5806c6",
+      "file": "captures/rd_20261209_body_modes/baseline_stress.png",
+      "source_csv": "captures/rd_20261209_body_modes/baseline_stress.csv",
+      "source_sha256": "724bfc7dee43a972491af503b6dde6d2d1c5fa6cd1eb8476e30ea7b2ec7afad1",
       "sha256": "c6edf0d5e7191f7245aab3615787d40d9b8de330c31e116612f2dbc87b9a706a",
       "scenario": "stress",
       "fixed_hz": 60,
@@ -70,9 +70,19 @@
       "requested_bodies": 64
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_freefall_30hz_cs1.png",
-      "source_csv": "captures/rd_20261208_gate5/freefall_30hz_cs1.csv",
-      "source_sha256": "1a3f73b4d05eb6827e610753b415e71003ec80c3bb73953b897e126e83d4ea16",
+      "file": "captures/rd_20261209_body_modes/baseline_body_modes.png",
+      "source_csv": "captures/rd_20261209_body_modes/baseline_body_modes.csv",
+      "source_sha256": "6b8bd42801bf3557d9a5f681b55ee06301c3ac5924a7391e80d68094b82c6bc2",
+      "sha256": "0121df620ae42b6d4264a4faac9ab3e8e62cc290b48bb3d0fbd37230288875fa",
+      "scenario": "body_modes",
+      "fixed_hz": 60,
+      "collision_steps": 1,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261209_body_modes/comparison_freefall_30hz_cs1.png",
+      "source_csv": "captures/rd_20261209_body_modes/freefall_30hz_cs1.csv",
+      "source_sha256": "37645f4416fade8e574d4ed204ddea83c824698a78b25f535abbb91c7b51af59",
       "sha256": "34abf0b806ce333354ebd7fe3b69541d03579f214b7af436bf86ea05e9dee69e",
       "scenario": "freefall",
       "fixed_hz": 30,
@@ -80,9 +90,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_freefall_60hz_cs2.png",
-      "source_csv": "captures/rd_20261208_gate5/freefall_60hz_cs2.csv",
-      "source_sha256": "0a0ad8548cef8482d61a91aac0e323f3312cb3e7de639a2d9c3d27fb873c4e72",
+      "file": "captures/rd_20261209_body_modes/comparison_freefall_60hz_cs2.png",
+      "source_csv": "captures/rd_20261209_body_modes/freefall_60hz_cs2.csv",
+      "source_sha256": "81981804ff7eaa1beb0ca9ae0c7a8b026aaab9b0a675894e21f251543b50551e",
       "sha256": "3b5cc27292f38267d7d0e73739868c8d515e8c9f9c81e8f07c18a6fff81503ec",
       "scenario": "freefall",
       "fixed_hz": 60,
@@ -90,9 +100,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_freefall_120hz_cs4.png",
-      "source_csv": "captures/rd_20261208_gate5/freefall_120hz_cs4.csv",
-      "source_sha256": "8c69a7e20f17692aa599ecd7c63c64d6e1ac331861fbf2e8e7b39f5f1fdd229e",
+      "file": "captures/rd_20261209_body_modes/comparison_freefall_120hz_cs4.png",
+      "source_csv": "captures/rd_20261209_body_modes/freefall_120hz_cs4.csv",
+      "source_sha256": "7042dd64ee1c4dca7a4bba572df1fd434597d52ba48c47fa245f892b3b0af61f",
       "sha256": "e3ac85a7ae19b5672af2c268f69be189beca93b65d20ea7cfdccd4b47035d4c2",
       "scenario": "freefall",
       "fixed_hz": 120,
@@ -100,9 +110,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_stress_8.png",
-      "source_csv": "captures/rd_20261208_gate5/stress_8.csv",
-      "source_sha256": "508a1a729c62f4a8cf44f39446a71b08a762d9d30bd7cf46f5fe49e990e23be1",
+      "file": "captures/rd_20261209_body_modes/comparison_stress_8.png",
+      "source_csv": "captures/rd_20261209_body_modes/stress_8.csv",
+      "source_sha256": "df01b096ad4d9a7d7c60ea03340b27efe7f20c47bf95c2d9808c9de3976f92bf",
       "sha256": "eb356b606804cb32c4326d02bf185e85efe38d26c113a584da14b096f678cc5e",
       "scenario": "stress",
       "fixed_hz": 60,
@@ -110,9 +120,9 @@
       "requested_bodies": 8
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_stress_64.png",
-      "source_csv": "captures/rd_20261208_gate5/stress_64.csv",
-      "source_sha256": "d4eff82f26877cd355672a544c9723d78b4317796e4ca6ef5c83fe8d1a5806c6",
+      "file": "captures/rd_20261209_body_modes/comparison_stress_64.png",
+      "source_csv": "captures/rd_20261209_body_modes/stress_64.csv",
+      "source_sha256": "724bfc7dee43a972491af503b6dde6d2d1c5fa6cd1eb8476e30ea7b2ec7afad1",
       "sha256": "c6edf0d5e7191f7245aab3615787d40d9b8de330c31e116612f2dbc87b9a706a",
       "scenario": "stress",
       "fixed_hz": 60,
@@ -120,9 +130,9 @@
       "requested_bodies": 64
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_stress_256.png",
-      "source_csv": "captures/rd_20261208_gate5/stress_256.csv",
-      "source_sha256": "80f18cc53239619ab29636d719906523e2b559b79f6f184aed5d835987242965",
+      "file": "captures/rd_20261209_body_modes/comparison_stress_256.png",
+      "source_csv": "captures/rd_20261209_body_modes/stress_256.csv",
+      "source_sha256": "3b137534a0f070979558210024f7e451c90093622e1ddbdf016cbea3545ce7d5",
       "sha256": "6ac03f6e96ea26e39229d9e3d5567b553bd8fe33b8fa38454040c2caeaa7a4d5",
       "scenario": "stress",
       "fixed_hz": 60,
@@ -130,9 +140,9 @@
       "requested_bodies": 256
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_quality_low.png",
-      "source_csv": "captures/rd_20261208_gate5/quality_low_rep1.csv",
-      "source_sha256": "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
+      "file": "captures/rd_20261209_body_modes/comparison_quality_low.png",
+      "source_csv": "captures/rd_20261209_body_modes/quality_low_rep1.csv",
+      "source_sha256": "33bbd419ac32c86e7559a65642a1429a2611fef3647690df2cde6dd9331f10a8",
       "sha256": "03aae745409a0d65ef24fabeac239ed4fcb57d5e3dfe11459a1e4e4290b46952",
       "scenario": "stack",
       "fixed_hz": 60,
@@ -140,9 +150,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_quality_default.png",
-      "source_csv": "captures/rd_20261208_gate5/baseline_stack.csv",
-      "source_sha256": "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+      "file": "captures/rd_20261209_body_modes/comparison_quality_default.png",
+      "source_csv": "captures/rd_20261209_body_modes/baseline_stack.csv",
+      "source_sha256": "cbb6531e99ae8f4adb585f5ffaed808f320a6016c573d174bc2e597321a85657",
       "sha256": "7c4644eefe389cd6ed8f147cad58b39d1e9a766a35ce8e583fdfead1e126dcc8",
       "scenario": "stack",
       "fixed_hz": 60,
@@ -150,9 +160,9 @@
       "requested_bodies": 12
     },
     {
-      "file": "captures/rd_20261208_gate5/comparison_quality_high.png",
-      "source_csv": "captures/rd_20261208_gate5/quality_high_rep1.csv",
-      "source_sha256": "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
+      "file": "captures/rd_20261209_body_modes/comparison_quality_high.png",
+      "source_csv": "captures/rd_20261209_body_modes/quality_high_rep1.csv",
+      "source_sha256": "83f597ed3a3671daffacf0c7c2536238b46dd0e5f3fa398d1fdce2f8e9d53488",
       "sha256": "7c4644eefe389cd6ed8f147cad58b39d1e9a766a35ce8e583fdfead1e126dcc8",
       "scenario": "stack",
       "fixed_hz": 60,
@@ -163,24 +173,28 @@
   "findings": [
     "Six headless CTest cases passed, including five same-process world recreations.",
     "All five behavior fixtures and all three solver-quality profiles produced identical state CSV hashes across five runs.",
-    "The 3x3 fixed-rate/collision-step sweep matched the discrete semi-implicit freefall reference with maximum position error below 0.000014 m and velocity error below 0.000017 m/s.",
-    "Jolt velocity/position solver profiles (5/1, 10/2, 20/4) had maximum final stack position errors of low=0.008636 m, default=0 m, high=0.004063 m against the default profile.",
-    "The five-cycle 64-body lifecycle returned Jolt-managed live bytes to the 5550-byte baseline; per-world peak was 22890792 bytes including the fixed 16 MiB temporary allocator.",
-    "No Jolt reallocation occurred during updates; the largest measured update-loop allocation was 419840 bytes over 240 steps (256-body stress), which remains an explicit bounded performance limitation.",
-    "Inspected captures show floor settling, a stack without visible drift, the CCD sphere stopping before the wall, and finite bounded stress scenes. They are debug projections, not Artifact render captures."
+    "Discrete freefall maximum position error was 1.391e-05 m; maximum velocity error was 1.663e-05 m/s.",
+    "Jolt velocity/position solver profiles (5/1, 10/2, 20/4) had maximum final stack position error of low=0.00863558 m, default=0 m, high=0.00406296 m.",
+    "The five-cycle 64-body lifecycle returned Jolt-managed live bytes to its 5550 byte baseline; per-world peak was 22890792 bytes.",
+    "The largest measured Jolt hot-step allocation was 419840 bytes over one trial; maximum allocation-call count was 344. See the allocation limitation in the milestone.",
+    "Captures show floor settling, a stack without visible drift, the CCD sphere stopping before the wall, and bounded stress scenes. They are debug projections, not Artifact render captures."
   ],
-  "adoption_gate": "passed; Core contract and headless Artifact renderer integration verified",
+  "adoption_gate": "Dynamic body and body-mode slices have scoped Core/Artifact integration evidence; the 270-run friction/restitution Lab subgate now passes and authorizes only those two live component controls. Density, damping, gravity factor, CCD, collider shape authoring, body-mode lifecycle checks, and custom-Clang Artifact verification remain open.",
   "lab_source_sha256": {
-    "CMakeLists.txt": "c9c077c36f0624e669de5c030d0eee04d103095bd02bfd0d7bae2d5d0aee86b2",
-    "src/Physics3DLab.cpp": "6138494246f6975a2d494a1daed470182b6f79de013e7ed775d01356378be4e7",
-    "run_trials.py": "aae9944c776b67639e1d74c3bbc80927a5fc765f76d565c9c2b3c99567a4d52e",
-    "capture_png.py": "a731d9e683d1b461944cd269dcc938242274bea13f5a738b9d6e7616f098d1bb",
-    "fixtures/trial_plan.json": "7d4af32af5f07d60fffdde3a3a03c5dde605be57b2587c7e9b31a83e8a8bc1f8"
+    "CMakeLists.txt": "37bd116f01c74bc4d9704109b7b5f7ff4a35b118c0e886e5b69122c92d05de66",
+    "src/Physics3DLab.cpp": "a834f9db2bfe11f9dbb2e715bfa6c6b0305c2945ebaa8bb5c5ab1d3ee5fcdfc9",
+    "run_trials.py": "0ba3dcf8485d87093e3a99e6bbebd2cd1e054f73dc700275b53a68af235acda7",
+    "capture_png.py": "f96732676c43e56c929cc98cc9680974825aeb018b4ce2ae9b44fcb400f2b83c",
+    "fixtures/trial_plan.json": "4c3bfac149d4015969b2018d93e581a898e14d566cabac181f51006765ae0647",
+    "README.md": "19d3767dfcf38d32d8860c2f10f3ebe3e57b3592dee0315a697448f81eb90a73",
+    "run_material_trials.py": "2f9537081067c83c9cadc6d9d9221254c0acc2b92e3b301d9d45f0c581c13b23",
+    "run_body_control_trials.py": "3eff6c24a9b2232fabe428926218815eca7877462885685ca0c1ca01f56fba96",
+    "run_collision_relationship_trials.py": "9221de8fc8ce717504091601f06e31604bceaef6032ddffbf5291223dc4e3522"
   },
   "trial_results": {
-    "file": "captures/rd_20261208_gate5/trial_results.json",
-    "sha256": "527e6a5b3cada0ce89508790d7f2393c967071d618a3265af01fb9bddc83c7cc",
-    "trial_count": 48,
+    "file": "captures/rd_20261209_body_modes/trial_results.json",
+    "sha256": "2edf537fd720c5b6ab62fdbc81d943c3396678140cc7826e661829a0a425436d",
+    "trial_count": 53,
     "repeat_count_per_scenario": 5,
     "repeatable": true,
     "quality_sweep": [
@@ -191,15 +205,15 @@
         "repeat_count": 5,
         "repeatable": true,
         "state_hashes": [
-          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
-          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
-          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
-          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
-          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec"
+          "33bbd419ac32c86e7559a65642a1429a2611fef3647690df2cde6dd9331f10a8",
+          "33bbd419ac32c86e7559a65642a1429a2611fef3647690df2cde6dd9331f10a8",
+          "33bbd419ac32c86e7559a65642a1429a2611fef3647690df2cde6dd9331f10a8",
+          "33bbd419ac32c86e7559a65642a1429a2611fef3647690df2cde6dd9331f10a8",
+          "33bbd419ac32c86e7559a65642a1429a2611fef3647690df2cde6dd9331f10a8"
         ],
         "max_position_error_m": 0.008635579396205594,
         "rms_position_error_m": 0.006350638338126623,
-        "runtime_ms_average": 46.037580000000005
+        "runtime_ms_average": 43.16316
       },
       {
         "id": "default",
@@ -208,15 +222,15 @@
         "repeat_count": 5,
         "repeatable": true,
         "state_hashes": [
-          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
-          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
-          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
-          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
-          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786"
+          "cbb6531e99ae8f4adb585f5ffaed808f320a6016c573d174bc2e597321a85657",
+          "cbb6531e99ae8f4adb585f5ffaed808f320a6016c573d174bc2e597321a85657",
+          "cbb6531e99ae8f4adb585f5ffaed808f320a6016c573d174bc2e597321a85657",
+          "cbb6531e99ae8f4adb585f5ffaed808f320a6016c573d174bc2e597321a85657",
+          "cbb6531e99ae8f4adb585f5ffaed808f320a6016c573d174bc2e597321a85657"
         ],
         "max_position_error_m": 0.0,
         "rms_position_error_m": 0.0,
-        "runtime_ms_average": 30.453300000000002
+        "runtime_ms_average": 30.380599999999998
       },
       {
         "id": "high",
@@ -225,39 +239,32 @@
         "repeat_count": 5,
         "repeatable": true,
         "state_hashes": [
-          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
-          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
-          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
-          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
-          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590"
+          "83f597ed3a3671daffacf0c7c2536238b46dd0e5f3fa398d1fdce2f8e9d53488",
+          "83f597ed3a3671daffacf0c7c2536238b46dd0e5f3fa398d1fdce2f8e9d53488",
+          "83f597ed3a3671daffacf0c7c2536238b46dd0e5f3fa398d1fdce2f8e9d53488",
+          "83f597ed3a3671daffacf0c7c2536238b46dd0e5f3fa398d1fdce2f8e9d53488",
+          "83f597ed3a3671daffacf0c7c2536238b46dd0e5f3fa398d1fdce2f8e9d53488"
         ],
         "max_position_error_m": 0.004062960132152958,
         "rms_position_error_m": 0.0028456414373784823,
-        "runtime_ms_average": 36.632799999999996
+        "runtime_ms_average": 36.58558
       }
     ],
     "lifecycle_leak_free": true,
     "maximum_world_jolt_bytes": 22971432,
     "step_allocation_evidence": {
-      "max_calls_in_trial": 302,
+      "max_calls_in_trial": 344,
       "max_allocated_bytes_in_trial": 419840,
       "all_trials_used_fixed_step_allocator": true
     },
-    "runtime_ms_min": 1.6466,
-    "runtime_ms_max": 347.8503,
-    "ctest": {
-      "passed": 6,
-      "failed": 0,
-      "build_type": "Debug",
-      "generator": "Ninja",
-      "compiler": "clang-cl (MSVC ABI)"
-    }
+    "runtime_ms_min": 1.6397,
+    "runtime_ms_max": 357.8619
   },
   "capture_review": {
     "reviewed_utc_date": "2026-12-09",
-    "capture_count": 14,
+    "capture_count": 15,
     "reviewed": true,
-    "notes": "Inspected all 14 baseline behaviors, timestep comparisons, stress counts 8/64/256, and solver-quality comparisons on 2026-12-08. Re-inspected baseline_stack.png and baseline_ccd.png on 2026-12-09; contact remains settled and the CCD sphere remains stopped before the wall."
+    "notes": "The 14 unchanged captures match previously reviewed PNG hashes. The added body_modes capture was inspected and showed the kinematic pusher reaching and pushing the dynamic sphere into the fixed wall while the static wall position stayed fixed."
   },
   "application_capture": {
     "reviewed_date": "2026-12-09",
@@ -394,5 +401,963 @@
         "sha256": "18b693b55bb0ac0f8bd68a68d443603e956f43862cc12ccaaba2efa3bce4cd59"
       }
     ]
+  },
+  "core_custom_clang_validation": {
+    "reviewed_date": "2026-12-09",
+    "test_target": "ArtifactCorePhysics3DContractTest",
+    "gtest_case_count": 5,
+    "ctest_repetitions": 10,
+    "passed_repetitions": 10,
+    "all_cases_passed": true,
+    "toolchain": {
+      "cmake": "4.4.4",
+      "generator": "Ninja",
+      "configuration": "Debug",
+      "compiler": "custom clang-cl 24.0.0 SLOC",
+      "build_tree": "out/build/x64-Debug-Agent-Clang24SLOC"
+    },
+    "cases": [
+      "CompositionWorldStepsAndRestoresSnapshot",
+      "WorldRejectsInvalidAndDuplicateBodies",
+      "SnapshotRestoreRejectsMalformedStateWithoutPartialMutation",
+      "CompositionWorldResolvesBoxStackAndSphereFloorContacts",
+      "WorldEnforcesCapacityAndBodyLifecycle"
+    ],
+    "source_files": [
+      {
+        "file": "tests/ArtifactCore/Physics3DContractTest.cpp",
+        "sha256": "328228fe124bfd73d24039c0b6f07a3e1d5e6387bd62508cbe024df6e7f1ad9c"
+      }
+    ]
+  },
+  "application_body_mode_capture": {
+    "reviewed_date": "2026-12-09",
+    "test_target": "ArtifactModel3DAndLightLayerImageTest",
+    "test_case": "Model3DLayerImageTest.RigidBody3DModesPersistAndDriveStaticAndKinematicLayers",
+    "execution_filter": "GTEST_FILTER=Model3DLayerImageTest.RigidBody3DModesPersistAndDriveStaticAndKinematicLayers",
+    "ctest_repetitions": 3,
+    "passed_repetitions": 3,
+    "repeatable": true,
+    "toolchain": {
+      "cmake": "4.4.4",
+      "generator": "Ninja",
+      "configuration": "Debug",
+      "compiler": "Visual Studio 18 Insider MSVC 19.52 preview (authorized compatibility lane)",
+      "build_tree": "out/build/x64-Debug-Agent"
+    },
+    "render_backend": "Diligent Vulkan headless offscreen renderer",
+    "fixture": {
+      "static_body_authored_x_artifact_units": [
+        150,
+        190
+      ],
+      "static_body_x_meters": [
+        1.5,
+        1.9
+      ],
+      "kinematic_body_authored_x_artifact_units": [
+        -100,
+        100
+      ],
+      "kinematic_body_x_meters": [
+        -1.0,
+        1.0
+      ],
+      "artifact_units_per_meter": 100,
+      "composition_frames_advanced": 8,
+      "capture_size": [
+        320,
+        240
+      ],
+      "settings_round_trip": "Kinematic body mode survives toJson/fromJson"
+    },
+    "comparison": {
+      "changed_pixels": 22459,
+      "channel_threshold": 3,
+      "repeat_capture_hashes_identical": true,
+      "reviewed": true
+    },
+    "captures": [
+      {
+        "file": "captures/app_renderer_20261209_body_modes/run_01/physics3d_modes_before.png",
+        "sha256": "70b9f3c5a686cf3fa84bc6cc1c442f536bdad820d5ded4d35601de4a66f4db3b",
+        "frame": 0
+      },
+      {
+        "file": "captures/app_renderer_20261209_body_modes/run_01/physics3d_modes_after.png",
+        "sha256": "a50e8f68013144b706904e91b159ef5e04e44e2903fb951dc74685ccd3a2f43c",
+        "frame": 8
+      }
+    ],
+    "source_files": [
+      {
+        "file": "tests/Artifact/Model3DAndLightLayerImageTest.cpp",
+        "sha256": "eed8abea2aaefb3e6be754cbb4f2f97745f5b8574621fc8bbfe0e142e987e8b1"
+      },
+      {
+        "file": "Artifact/src/Composition/ArtifactAbstractComposition.cpp",
+        "sha256": "787a702c716c558d9abe6f2b97e19edfec7dda614d1bb1068b8bfc8d75b3c3e7"
+      },
+      {
+        "file": "ArtifactCore/src/Physics/RigidBody3D.cpp",
+        "sha256": "e0e8121a6011f0cf16e65d0e7596bb21c28d71aada17b1bf334881d170c9683f"
+      }
+    ],
+    "notes": "The focused Artifact body-mode case passed three CTest repetitions and captured identically hashed before/after frames. The source update now moves the Static author transform from 150 to 190 Artifact units and verifies the live Static body pose follows it; the Kinematic layer moves from -100 to 100 units across eight frames. This headless app capture used the user-authorized MSVC compatibility tree after the custom-Clang cold app target scan was too large to finish in practical time. Custom-Clang app integration and mode-specific seek/lifecycle/backend-parity checks remain open."
+  },
+  "material_trial": {
+    "status": "passed",
+    "reviewed_date": "2026-12-09",
+    "previous_fixture_sha256": "70425c86cf00ba47e25bdf3bc22115c1108ae778f41080f1e9eaa98578fdffb5",
+    "fixture": "fixtures/trial_plan.json",
+    "fixture_sha256": "14a674e953d3c31c1ef46f78d2f94a83b6c48c57719774c9e3f9e48e0c0245ed",
+    "run_id": "material_20261209_surface_v3",
+    "results_file": "captures/material_20261209_surface_v3/material_trial_results.json",
+    "results_sha256": "075807ca2f4bfefc47e5e5c7c35e99cd85486af59cdcd90da9c6a09eb84c96f3",
+    "trial_count": 270,
+    "repeat_count_per_setting": 5,
+    "repeatable": true,
+    "invalid_values_rejected": [
+      {
+        "option": "--friction",
+        "value": "-0.01",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: trial parameters are outside the bounded range"
+      },
+      {
+        "option": "--friction",
+        "value": "nan",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: invalid friction: nan"
+      },
+      {
+        "option": "--restitution",
+        "value": "1.01",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: trial parameters are outside the bounded range"
+      }
+    ],
+    "all_allocators_leak_free": true,
+    "monotonic_response": {
+      "material_slide": "higher friction produces shorter final slide distance",
+      "material_bounce": "higher restitution produces a higher sampled rebound peak under this drop fixture"
+    },
+    "response_summary": {
+      "material_slide": {
+        "0.0": {
+          "low": {
+            "30hz_cs1": {
+              "mean_response": 31.9999657,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 8.54504
+            },
+            "60hz_cs2": {
+              "mean_response": 32.0001984,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 25.88694
+            },
+            "120hz_cs4": {
+              "mean_response": 31.9996834,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 75.9259
+            }
+          },
+          "default": {
+            "30hz_cs1": {
+              "mean_response": 31.9999657,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 8.5428
+            },
+            "60hz_cs2": {
+              "mean_response": 32.0001984,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 23.99298
+            },
+            "120hz_cs4": {
+              "mean_response": 31.9996834,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 75.69112
+            }
+          },
+          "high": {
+            "30hz_cs1": {
+              "mean_response": 31.9999657,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 8.4937
+            },
+            "60hz_cs2": {
+              "mean_response": 32.0001984,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 24.34514
+            },
+            "120hz_cs4": {
+              "mean_response": 31.9996834,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 74.54746
+            }
+          }
+        },
+        "0.5": {
+          "low": {
+            "30hz_cs1": {
+              "mean_response": 10.1948004,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 7.316800000000001
+            },
+            "60hz_cs2": {
+              "mean_response": 10.2936583,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 24.556
+            },
+            "120hz_cs4": {
+              "mean_response": 10.3141136,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 72.20444
+            }
+          },
+          "default": {
+            "30hz_cs1": {
+              "mean_response": 10.1822958,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 7.348940000000001
+            },
+            "60hz_cs2": {
+              "mean_response": 10.2819757,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 21.53728
+            },
+            "120hz_cs4": {
+              "mean_response": 10.3067913,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 71.8433
+            }
+          },
+          "high": {
+            "30hz_cs1": {
+              "mean_response": 10.1823168,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 7.5343
+            },
+            "60hz_cs2": {
+              "mean_response": 10.2819748,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 22.6519
+            },
+            "120hz_cs4": {
+              "mean_response": 10.3067913,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 76.45671999999999
+            }
+          }
+        },
+        "1.0": {
+          "low": {
+            "30hz_cs1": {
+              "mean_response": 7.17726994,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 6.83846
+            },
+            "60hz_cs2": {
+              "mean_response": 7.276306629999999,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 18.03018
+            },
+            "120hz_cs4": {
+              "mean_response": 7.29555416,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 64.32025999999999
+            }
+          },
+          "default": {
+            "30hz_cs1": {
+              "mean_response": 7.161121370000001,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 6.426399999999999
+            },
+            "60hz_cs2": {
+              "mean_response": 7.2606988,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 17.78086
+            },
+            "120hz_cs4": {
+              "mean_response": 7.285542959999999,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 66.89692
+            }
+          },
+          "high": {
+            "30hz_cs1": {
+              "mean_response": 7.16114712,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 6.158060000000001
+            },
+            "60hz_cs2": {
+              "mean_response": 7.260694979999999,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 18.2167
+            },
+            "120hz_cs4": {
+              "mean_response": 7.285542959999999,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 66.47504
+            }
+          }
+        }
+      },
+      "material_bounce": {
+        "0.0": {
+          "low": {
+            "30hz_cs1": {
+              "mean_response": 0.482099295,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 4.1146
+            },
+            "60hz_cs2": {
+              "mean_response": 0.50000006,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 10.46394
+            },
+            "120hz_cs4": {
+              "mean_response": 0.531742334,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 42.98461999999999
+            }
+          },
+          "default": {
+            "30hz_cs1": {
+              "mean_response": 0.482099295,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 4.106260000000001
+            },
+            "60hz_cs2": {
+              "mean_response": 0.50000006,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 11.47148
+            },
+            "120hz_cs4": {
+              "mean_response": 0.531742334,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 41.25866
+            }
+          },
+          "high": {
+            "30hz_cs1": {
+              "mean_response": 0.482099295,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 3.96628
+            },
+            "60hz_cs2": {
+              "mean_response": 0.50000006,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 10.64774
+            },
+            "120hz_cs4": {
+              "mean_response": 0.531742334,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 39.8366
+            }
+          }
+        },
+        "0.5": {
+          "low": {
+            "30hz_cs1": {
+              "mean_response": 1.14154959,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 5.319640000000001
+            },
+            "60hz_cs2": {
+              "mean_response": 1.1398474,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 13.76694
+            },
+            "120hz_cs4": {
+              "mean_response": 1.12877834,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 54.65002
+            }
+          },
+          "default": {
+            "30hz_cs1": {
+              "mean_response": 1.14154959,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 5.39874
+            },
+            "60hz_cs2": {
+              "mean_response": 1.1398474,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 13.98364
+            },
+            "120hz_cs4": {
+              "mean_response": 1.12877834,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 51.11516
+            }
+          },
+          "high": {
+            "30hz_cs1": {
+              "mean_response": 1.14154959,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 5.3623199999999995
+            },
+            "60hz_cs2": {
+              "mean_response": 1.1398474,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 14.031020000000002
+            },
+            "120hz_cs4": {
+              "mean_response": 1.12877834,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 51.396640000000005
+            }
+          }
+        },
+        "1.0": {
+          "low": {
+            "30hz_cs1": {
+              "mean_response": 2.99999952,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 6.5351
+            },
+            "60hz_cs2": {
+              "mean_response": 3.00000024,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 17.793219999999998
+            },
+            "120hz_cs4": {
+              "mean_response": 2.99999928,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 49.11928
+            }
+          },
+          "default": {
+            "30hz_cs1": {
+              "mean_response": 3.0,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 6.5896
+            },
+            "60hz_cs2": {
+              "mean_response": 3.00000024,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 16.41682
+            },
+            "120hz_cs4": {
+              "mean_response": 2.99999928,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 47.39056
+            }
+          },
+          "high": {
+            "30hz_cs1": {
+              "mean_response": 3.0,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 6.6223600000000005
+            },
+            "60hz_cs2": {
+              "mean_response": 3.00000024,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 16.27962
+            },
+            "120hz_cs4": {
+              "mean_response": 2.99999928,
+              "repeat_range": 0.0,
+              "runtime_ms_average": 47.23602
+            }
+          }
+        }
+      }
+    },
+    "captures": [
+      {
+        "file": "captures/material_20261209_surface_v3/material_slide_friction_0_default_60hz_cs2_rep1.png",
+        "source_csv": "captures/material_20261209_surface_v3/material_slide_friction_0_default_60hz_cs2_rep1.csv",
+        "source_sha256": "18f335a0fe128febe2ba81cde8dbd640c522c2068761d26a3922a8d57df32e0c",
+        "sha256": "7deb0c95b7f22567e22d3fc5974dcda138a88c2e3e23f5a14a98a2986acba32e",
+        "scenario": "material_slide",
+        "parameter": "friction",
+        "parameter_value": 0.0,
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "reviewed": true
+      },
+      {
+        "file": "captures/material_20261209_surface_v3/material_slide_friction_1_default_60hz_cs2_rep1.png",
+        "source_csv": "captures/material_20261209_surface_v3/material_slide_friction_1_default_60hz_cs2_rep1.csv",
+        "source_sha256": "b48154f8f771348d0cd005cf3f72c7eda5502b95d107f1b1fb370970c4e8b970",
+        "sha256": "8724c131cb604d6805fd554f5b754d0fd04b9eb4f6fc58a1eeab9ae201215f6e",
+        "scenario": "material_slide",
+        "parameter": "friction",
+        "parameter_value": 1.0,
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "reviewed": true
+      },
+      {
+        "file": "captures/material_20261209_surface_v3/material_bounce_restitution_0_default_60hz_cs2_rep1.png",
+        "source_csv": "captures/material_20261209_surface_v3/material_bounce_restitution_0_default_60hz_cs2_rep1.csv",
+        "source_sha256": "641272212d951e3563a0823d154722c1dbe7c9a79079f813ba0f314f1ed53228",
+        "sha256": "9e62414f67a83da23360b0df8c82d42a1ef0829a6dcf8a9cf7bca095fbd23b84",
+        "scenario": "material_bounce",
+        "parameter": "restitution",
+        "parameter_value": 0.0,
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "reviewed": true
+      },
+      {
+        "file": "captures/material_20261209_surface_v3/material_bounce_restitution_1_default_60hz_cs2_rep1.png",
+        "source_csv": "captures/material_20261209_surface_v3/material_bounce_restitution_1_default_60hz_cs2_rep1.csv",
+        "source_sha256": "724f881b0b10fea29f90a43bd74c51ce536481dfa30cbbafa87b65f77b3e9f8d",
+        "sha256": "d05bb4937e58112586175a59cb50eb1aa2221330781a99d094f80e5e4de33efb",
+        "scenario": "material_bounce",
+        "parameter": "restitution",
+        "parameter_value": 1.0,
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "reviewed": true
+      }
+    ],
+    "source_sha256": {
+      "CMakeLists.txt": "0a95e43b9855be16a2ba8e11031b26bf4d94c4b8b510cf3b9d4b1e6e6cdfa857",
+      "README.md": "d4ad612c8f930cdd7d461b1e0746f2f4bfcf5357c255cc74a02ebce50b235baf",
+      "src/Physics3DLab.cpp": "3c2044d3601dbff8d1de5052ed8b8d1b432f6d229e22c4f249c9edd35c62fd8a",
+      "run_material_trials.py": "2f9537081067c83c9cadc6d9d9221254c0acc2b92e3b301d9d45f0c581c13b23",
+      "fixtures/trial_plan.json": "14a674e953d3c31c1ef46f78d2f94a83b6c48c57719774c9e3f9e48e0c0245ed"
+    },
+    "notes": "The 270-run trial covers friction and restitution only. Values remain bounded to [0, 1]; legacy defaults remain 0.7 and 0.0. Density, damping, gravity factor, CCD authoring, collider shapes, dimension/offset editing, and rebuild behavior remain outside this trial.",
+    "solver_quality_comparison": {
+      "material_slide": {
+        "0.0": {
+          "low": {
+            "mean_response": 32.0001984,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 25.88694
+          },
+          "default": {
+            "mean_response": 32.0001984,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 23.99298
+          },
+          "high": {
+            "mean_response": 32.0001984,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 24.34514
+          }
+        },
+        "0.5": {
+          "low": {
+            "mean_response": 10.2936583,
+            "absolute_response_error_vs_default": 0.01168260000000032,
+            "runtime_ms_average": 24.556
+          },
+          "default": {
+            "mean_response": 10.2819757,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 21.53728
+          },
+          "high": {
+            "mean_response": 10.2819748,
+            "absolute_response_error_vs_default": 8.999999998593466e-07,
+            "runtime_ms_average": 22.6519
+          }
+        },
+        "1.0": {
+          "low": {
+            "mean_response": 7.276306629999999,
+            "absolute_response_error_vs_default": 0.015607829999998657,
+            "runtime_ms_average": 18.03018
+          },
+          "default": {
+            "mean_response": 7.2606988,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 17.78086
+          },
+          "high": {
+            "mean_response": 7.260694979999999,
+            "absolute_response_error_vs_default": 3.820000000764878e-06,
+            "runtime_ms_average": 18.2167
+          }
+        }
+      },
+      "material_bounce": {
+        "0.0": {
+          "low": {
+            "mean_response": 0.50000006,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 10.46394
+          },
+          "default": {
+            "mean_response": 0.50000006,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 11.47148
+          },
+          "high": {
+            "mean_response": 0.50000006,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 10.64774
+          }
+        },
+        "0.5": {
+          "low": {
+            "mean_response": 1.1398474,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 13.76694
+          },
+          "default": {
+            "mean_response": 1.1398474,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 13.98364
+          },
+          "high": {
+            "mean_response": 1.1398474,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 14.031020000000002
+          }
+        },
+        "1.0": {
+          "low": {
+            "mean_response": 3.00000024,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 17.793219999999998
+          },
+          "default": {
+            "mean_response": 3.00000024,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 16.41682
+          },
+          "high": {
+            "mean_response": 3.00000024,
+            "absolute_response_error_vs_default": 0.0,
+            "runtime_ms_average": 16.27962
+          }
+        }
+      }
+    },
+    "capture_review": {
+      "reviewed": true,
+      "reviewed_date": "2026-12-09",
+      "notes": "All four selected low/high friction and restitution 960x540 debug projections were visually inspected. The friction endpoints show the expected shorter travel at coefficient 1; restitution 1 visibly returns the sphere to its 3 m starting height. These are Lab state projections, not Artifact renderer captures."
+    },
+    "application_integration": {
+      "status": "implemented_unverified",
+      "settings": {
+        "friction_range": [
+          0.0,
+          1.0
+        ],
+        "restitution_range": [
+          0.0,
+          1.0
+        ],
+        "friction_default": 0.7,
+        "restitution_default": 0.0
+      },
+      "core_test": {
+        "name": "Physics3DContractTest.MaterialUpdatesRejectInvalidValuesAndPreserveBodyMotion",
+        "toolchain": "modified Clang 24 SLOC",
+        "repetitions_passed": 3
+      },
+      "artifact_test": {
+        "name": "Model3DLayerImageTest.RigidBody3DMaterialSettingsPersistAndUpdateLiveBodies",
+        "status": "added_not_built",
+        "captures": []
+      },
+      "blocker": "Modified-Clang Artifact target is a 5811-step cold build. The authorized MSVC compatibility tree stops first at the unrelated ArtifactEffectImplBase.ixx:51 C2664 while compiling NoiseEffect.cpp."
+    }
+  },
+  "body_control_trial": {
+    "status": "passed",
+    "reviewed_date": "2026-12-09",
+    "previous_fixture_sha256": "60daadb593968dfed9b1c9b1c6499340c097d72bb2b2e2fbff9343d9bfa4ca38",
+    "fixture": "fixtures/trial_plan.json",
+    "fixture_sha256": "d27640b11c3e07445ec19933919f3d1b3a98f73f098aff7f0f6f172046eb4087",
+    "run_id": "body_controls_20261209T_final02",
+    "results_file": "captures/body_controls_20261209T_final02/body_control_trial_results.json",
+    "results_sha256": "a1d4688622a3b6f1ddbd36eb7955795c453fdc1a10a84ca27f47daab3e368034",
+    "trial_count": 2295,
+    "repeat_count_per_setting": 5,
+    "repeatable": true,
+    "invalid_values_rejected": [
+      {
+        "option": "--density",
+        "value": "0",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: trial parameters are outside the bounded range"
+      },
+      {
+        "option": "--density",
+        "value": "100001",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: trial parameters are outside the bounded range"
+      },
+      {
+        "option": "--linear-damping",
+        "value": "-0.01",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: trial parameters are outside the bounded range"
+      },
+      {
+        "option": "--angular-damping",
+        "value": "nan",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: invalid angular damping: nan"
+      },
+      {
+        "option": "--gravity-factor",
+        "value": "10.1",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: trial parameters are outside the bounded range"
+      },
+      {
+        "option": "--ccd",
+        "value": "sometimes",
+        "exit_code": 2,
+        "message": "Physics3DLabRunner: invalid ccd mode: sometimes"
+      }
+    ],
+    "all_allocators_leak_free": true,
+    "maximum_step_allocation_calls": 240,
+    "maximum_step_allocated_bytes": 4800,
+    "response_summary": {
+      "density": {
+        "metric": "primary_vx",
+        "mean_at_60hz_cs2_default": {
+          "1.0": -99.8002014,
+          "100.0": -81.8181763,
+          "1000.0": 0.0,
+          "10000.0": 81.8181763
+        }
+      },
+      "linear_damping": {
+        "metric": "primary_vx",
+        "mean_at_60hz_cs2_default": {
+          "0.0": 10.0,
+          "0.1": 9.04800034,
+          "1.0": 3.6634142400000003
+        }
+      },
+      "angular_damping": {
+        "metric": "primary_abs_omega_y",
+        "mean_at_60hz_cs2_default": {
+          "0.0": 5.0,
+          "0.02": 4.90099287,
+          "0.1": 4.52400017,
+          "1.0": 1.8317071200000001
+        }
+      },
+      "gravity_factor": {
+        "metric": "primary_abs_vy",
+        "mean_at_60hz_cs2_default": {
+          "0.0": 0.0,
+          "0.5": 4.9049964,
+          "1.0": 9.80999279,
+          "2.0": 19.6199856
+        }
+      },
+      "ccd": {
+        "metric": "primary_x",
+        "mean_at_60hz_cs2_default": {
+          "False": 177.000015,
+          "True": -177.280014
+        }
+      }
+    },
+    "ccd_tunneling_control": {
+      "ccd_on_all_trials_stopped_before_wall": true,
+      "ccd_off_30hz_cs1_tunneled": true,
+      "off_outcome_by_step_pair": {
+        "30hz_cs1": 15,
+        "30hz_cs2": 15,
+        "30hz_cs4": 15,
+        "60hz_cs1": 15,
+        "60hz_cs2": 15,
+        "60hz_cs4": 15,
+        "120hz_cs1": 15,
+        "120hz_cs2": 15,
+        "120hz_cs4": 15
+      }
+    },
+    "captures": [
+      {
+        "file": "captures/body_controls_20261209T_final02/density_1p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/density_1p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "436fce7f4c57899a999997a3e124f119c0776e55dfd9f82b5c64437be8fe3993",
+        "sha256": "8cc0d57f00b921dc6389fcfe4fecd83a247388fcf0b2b0def556836551bc2814",
+        "scenario": "density_impact",
+        "control": "density",
+        "parameter_value": 1.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/density_10000p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/density_10000p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "eeee85b01891b16e094ca66c6e4858042bac1a0fce82e747d746c98959c4d412",
+        "sha256": "0ccf9305a93f1c2ee5845ad6d2946910914438eb91486352b221c290a26f019a",
+        "scenario": "density_impact",
+        "control": "density",
+        "parameter_value": 10000.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/linear_damping_0p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/linear_damping_0p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "ed6eaa8535c67d12c990f77bddf5368ae0c860403095e10f1df876fa65e73131",
+        "sha256": "739c9afc1c995d41075bae3457ca9480a4d09f07a543e42a6d2be8eb52aa87c8",
+        "scenario": "damping",
+        "control": "linear_damping",
+        "parameter_value": 0.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/linear_damping_1p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/linear_damping_1p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "708e9b858b2d27d348eaa786de32f1b2fc5bd6dc3ae83c362106f9b79933bb51",
+        "sha256": "ea34624596c366b0958fb29b2fdf40755e475801d0a04145a19383a7b2aa263b",
+        "scenario": "damping",
+        "control": "linear_damping",
+        "parameter_value": 1.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/angular_damping_0p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/angular_damping_0p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "ed6eaa8535c67d12c990f77bddf5368ae0c860403095e10f1df876fa65e73131",
+        "sha256": "739c9afc1c995d41075bae3457ca9480a4d09f07a543e42a6d2be8eb52aa87c8",
+        "scenario": "damping",
+        "control": "angular_damping",
+        "parameter_value": 0.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/angular_damping_1p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/angular_damping_1p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "c9b8a731de68f0f09c9d100569b87dc5427d9be56640cccac9c0ce2adc8a403c",
+        "sha256": "bf6b4b45dc6df9f0aac925b6d8ea32933420a8c54f4fb1bbe1de8b42db9e3231",
+        "scenario": "damping",
+        "control": "angular_damping",
+        "parameter_value": 1.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/gravity_factor_0p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/gravity_factor_0p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "1ba49673a093c9ae332f602630989d745d74d13751246bda6cda355f8c04d7c6",
+        "sha256": "b38ab3b204578c952b1b6d5c4193e8f3f862012aca9a0aff7c343b86325f21a8",
+        "scenario": "freefall",
+        "control": "gravity_factor",
+        "parameter_value": 0.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/gravity_factor_2p0_60hz_cs2_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/gravity_factor_2p0_60hz_cs2_default_r1.csv",
+        "source_sha256": "e0a12ddd7bb405468d8f01a25704dd190dcee5b4d13550ae7dea43e04f1dfbe3",
+        "sha256": "8f953a5549cf5ea2077cb7b71c0183e052ef11876d206c91018108659ec4b5f1",
+        "scenario": "freefall",
+        "control": "gravity_factor",
+        "parameter_value": 2.0,
+        "fixed_hz": 60,
+        "collision_steps": 2
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/ccd_True_30hz_cs1_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/ccd_True_30hz_cs1_default_r1.csv",
+        "source_sha256": "8fd1431f3cf98a08f24c4994e21d09b9edddd873195df5feb05e72ffb8253aa4",
+        "sha256": "5de36ea108621bc8a2881943cfa528241cc24dbaecf8ba6aca8e0de7d5d6abcd",
+        "scenario": "ccd",
+        "control": "ccd",
+        "parameter_value": true,
+        "fixed_hz": 30,
+        "collision_steps": 1
+      },
+      {
+        "file": "captures/body_controls_20261209T_final02/ccd_False_30hz_cs1_default_r1.png",
+        "source_csv": "captures/body_controls_20261209T_final02/ccd_False_30hz_cs1_default_r1.csv",
+        "source_sha256": "d81e2020535bfaebbbb12dd134c8a6c6056c168246aecfb07fae8c2c621a9a91",
+        "sha256": "127a02bab40a41a4caf6a9e388ed3bf178292ea5ff75003e835d5bcc3da57c84",
+        "scenario": "ccd",
+        "control": "ccd",
+        "parameter_value": false,
+        "fixed_hz": 30,
+        "collision_steps": 1
+      }
+    ],
+    "source_sha256": {
+      "CMakeLists.txt": "bc366efe9b9f2c7117eeb4837d5c700895cde1e5cbb1f41ec81055b9f8e4147f",
+      "README.md": "06e43382a683269f74b7ce54c22e663dc31d80859ef92542333993c21b991da8",
+      "capture_png.py": "dc7ed89f86fae2ef392bf364bbcd295f9c5b59800a7710d6ffb1c5f6242e65a3",
+      "src/Physics3DLab.cpp": "c7af7eff5a3441dee0c424af4d6480e8d77f2063da55a7c0a63c6ddce0f14408",
+      "run_body_control_trials.py": "3eff6c24a9b2232fabe428926218815eca7877462885685ca0c1ca01f56fba96",
+      "fixtures/trial_plan.json": "d27640b11c3e07445ec19933919f3d1b3a98f73f098aff7f0f6f172046eb4087"
+    },
+    "notes": "Isolated Jolt CPU trials cover uniform convex-shape density, linear and angular damping, per-body gravity factor, and linear-cast CCD. Density is tested as kg/m^3 against a fixed-density impact partner; this does not yet authorize editor exposure or shape rebuild rules."
+  },
+  "collision_relationship_trial": {
+    "status": "passed",
+    "reviewed_date": "2026-12-09",
+    "fixture": "fixtures/trial_plan.json",
+    "fixture_sha256": "4c3bfac149d4015969b2018d93e581a898e14d566cabac181f51006765ae0647",
+    "run_id": "collision_relationships_20261209T_final05",
+    "results_file": "captures/collision_relationships_20261209T_final05/collision_relationship_trial_results.json",
+    "results_sha256": "9d8290d2cb07c6970d286e3f2a9874336bef909369cebcde007d958179a8f2c2",
+    "trial_count": 405,
+    "repeat_count_per_setting": 5,
+    "repeatable": true,
+    "event_counts_repeatable": true,
+    "all_allocators_leak_free": true,
+    "sensor_world_recreate_count": 5,
+    "sensor_lifecycle_leak_free": true,
+    "maximum_step_allocation_calls": 240,
+    "maximum_step_allocated_bytes": 4800,
+    "captures": [
+      {
+        "file": "captures/collision_relationships_20261209T_final05/collision_filter_false_60hz_cs2.png",
+        "source_csv": "captures/collision_relationships_20261209T_final05/collision_filter_pair_off_60hz_cs2_default_r1.csv",
+        "source_sha256": "198eeb29d7822c34cb0eb30aed4b888901e65dd55ba4e75f00d973c612ac11b9",
+        "sha256": "252e91eae87cf55f37296db3309dc2b23aabb6ab8795a2d5ca661e48dc324ed8",
+        "scenario": "collision_filter",
+        "filter_pair": false,
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "solver_quality": "default"
+      },
+      {
+        "file": "captures/collision_relationships_20261209T_final05/collision_filter_true_60hz_cs2.png",
+        "source_csv": "captures/collision_relationships_20261209T_final05/collision_filter_pair_on_60hz_cs2_default_r1.csv",
+        "source_sha256": "69a853d0f839c407a0af403392b801c01752c0a517ceac85571e1b2a66145061",
+        "sha256": "2b710f209abc635049d51c376ef9f861dc92d896e7c6a5c04f004c33577ba83a",
+        "scenario": "collision_filter",
+        "filter_pair": true,
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "solver_quality": "default"
+      },
+      {
+        "file": "captures/collision_relationships_20261209T_final05/sensor_trigger_sensor_60hz_cs2.png",
+        "source_csv": "captures/collision_relationships_20261209T_final05/sensor_trigger_60hz_cs2_default_r1.csv",
+        "source_sha256": "72a06b6eca814ca94940e118649387e39e3c1ab14ee8d2b7312a94534b24a79b",
+        "sha256": "d4e73060ff05938347fb866812f24074399fae67dfe716f35e90703611ceee53",
+        "scenario": "sensor_trigger",
+        "filter_pair": null,
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "solver_quality": "default"
+      }
+    ],
+    "source_sha256": {
+      "CMakeLists.txt": "37bd116f01c74bc4d9704109b7b5f7ff4a35b118c0e886e5b69122c92d05de66",
+      "README.md": "19d3767dfcf38d32d8860c2f10f3ebe3e57b3592dee0315a697448f81eb90a73",
+      "capture_png.py": "f96732676c43e56c929cc98cc9680974825aeb018b4ce2ae9b44fcb400f2b83c",
+      "src/Physics3DLab.cpp": "a834f9db2bfe11f9dbb2e715bfa6c6b0305c2945ebaa8bb5c5ab1d3ee5fcdfc9",
+      "run_collision_relationship_trials.py": "9221de8fc8ce717504091601f06e31604bceaef6032ddffbf5291223dc4e3522",
+      "fixtures/trial_plan.json": "4c3bfac149d4015969b2018d93e581a898e14d566cabac181f51006765ae0647"
+    },
+    "notes": "Jolt CPU trial of object-layer pair filtering and a static sensor. Sensor overlap callbacks must not change the passing body's path; filters must allow or suppress only the selected layer pair."
   }
 }

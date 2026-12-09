@@ -106,6 +106,9 @@ def render_capture(source: Path, output: Path, scenario: str) -> None:
     if scenario == "ccd":
         xs.extend((-3.3, 0.3))
         ys.extend((0.0, 2.2))
+    elif scenario == "body_modes":
+        xs.extend((-4.5, 4.5))
+        ys.extend((0.0, 3.2))
     margin = 56
     scale = min((WIDTH - margin * 2) / max(max(xs) - min(xs), 1.0),
                 (HEIGHT - margin * 2) / max(max(ys) - min(ys), 1.0))
@@ -133,6 +136,8 @@ def render_capture(source: Path, output: Path, scenario: str) -> None:
         raster.line(*wall_top, *wall_bottom, (235, 87, 88))
         raster.line(*screen(-0.05, 2.0), *screen(0.05, 2.0), (235, 87, 88))
         raster.line(*screen(-0.05, 0.0), *screen(0.05, 0.0), (235, 87, 88))
+    elif scenario == "body_modes":
+        raster.line(*screen(4.0, 0.0), *screen(4.0, 3.0), (235, 87, 88))
 
     by_body: dict[str, list[dict]] = {}
     for row in rows:
@@ -140,7 +145,8 @@ def render_capture(source: Path, output: Path, scenario: str) -> None:
     for key, body_rows in by_body.items():
         body_rows.sort(key=lambda row: int(row["step"]))
         index = int(key)
-        color = body_color(index)
+        is_sensor = body_rows[-1].get("motion_type") == "sensor"
+        color = (246, 208, 79) if is_sensor else body_color(index)
         points = [screen(row["project_x"], row["project_y"]) for row in body_rows]
         for previous, current in zip(points, points[1:]):
             raster.line(*previous, *current, tuple(channel // 2 for channel in color))
@@ -148,6 +154,13 @@ def render_capture(source: Path, output: Path, scenario: str) -> None:
         cx, cy = screen(final_row["project_x"], final_row["project_y"])
         radius = max(4, round(float(final_row["radius"]) * scale * 0.72))
         highlight = tuple(min(255, c + 30) for c in color)
+        angular_speed = float(final_row.get("wy", 0.0))
+        if abs(angular_speed) > 0.05:
+            marker_length = round(min(abs(angular_speed), 10.0) * 8.0)
+            direction = 1 if angular_speed > 0.0 else -1
+            marker_start = (cx, cy - radius - 6)
+            marker_end = (cx + direction * marker_length, cy - radius - 6)
+            raster.line(*marker_start, *marker_end, highlight)
         if final_row["shape"] == "box":
             raster.square(cx, cy, radius, color)
             raster.square(cx, cy, max(2, radius // 2), highlight)

@@ -487,6 +487,21 @@ set_tests_properties(ArtifactPhysicsLodBridgeContractTest PROPERTIES
     LABELS "physics;lod;fracture;cpu;contract"
 )
 
+artifact_add_test(ArtifactCompositionPhysics2DContractTest
+    SOURCES
+        CompositionPhysics2DContractTest.cpp
+    LIBS
+        ArtifactAppRuntime
+)
+set_tests_properties(ArtifactCompositionPhysics2DContractTest PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+    ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+    LABELS "physics;2d;composition;timeline;cpu;contract"
+    TIMEOUT 60
+    RUN_SERIAL TRUE
+)
+
 artifact_add_test(ArtifactMpmSandLodSurfaceContractTest
     SOURCES
         MpmSandLodSurfaceContractTest.cpp
@@ -1584,6 +1599,15 @@ artifact_add_test(ArtifactProceduralTextureGeneratorEffectContractTest
 )
 set_tests_properties(ArtifactProceduralTextureGeneratorEffectContractTest PROPERTIES
     LABELS "effect;procedural-texture;generator;cpu;contract"
+)
+artifact_add_test(ArtifactNoiseLayerContractTest
+    SOURCES
+        NoiseLayerContractTest.cpp
+    LIBS
+        ArtifactAppRuntime
+)
+set_tests_properties(ArtifactNoiseLayerContractTest PROPERTIES
+    LABELS "noise;layer;procedural-texture;cpu;contract"
 )
 artifact_add_test(ArtifactSimpleRainEffectContractTest
     SOURCES

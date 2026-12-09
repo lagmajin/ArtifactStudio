@@ -25,6 +25,7 @@ E = [
     ("粒子列数", "menu.layer.mpm_sand.columns", "Columns"),
     ("粒子行数", "menu.layer.mpm_sand.rows", "Rows"),
     ("砂の計算領域が上限に達しました。粒子の移動範囲が制限されています。", "menu.layer.mpm_sand.grid_limit_warning", "The sand simulation reached its grid limit. Particle motion is being constrained."),
+    ("砂シミュレーションの計算が遅れています。遅れが上限に達すると、一部の時間が省略される場合があります。", "menu.layer.mpm_sand.backlog_warning", "The sand simulation is falling behind. Time may be skipped if the backlog reaches its limit."),
     ("3D Boxレイヤー(&B)", "menu.layer.new_3d_box", "3D Box Layer(&B)"),
     ("3D Capsuleレイヤー(&A)", "menu.layer.new_3d_capsule", "3D Capsule Layer(&A)"),
     ("3D Coneレイヤー(&N)", "menu.layer.new_3d_cone", "3D Cone Layer(&N)"),
@@ -40,6 +41,7 @@ E = [
     ("3Dモデルレイヤー(&3)...", "menu.layer.new_3d_model", "3D Model Layer(&3)..."),
     ("3Dレイヤー(&3)", "menu.layer.new_3d", "3D Layer(&3)"),
     ("3D平面レイヤー(&P)", "menu.layer.new_3d_plane", "3D Plane Layer(&P)"),
+    ("USDを書き出し(&U)...", "menu.layer.export_3d_model_usd", "Export USD(&U)..."),
     ("Bindless sprite batch の検証用にテクスチャ平面だけを追加します", "menu.layer.bindless_test_tooltip", "Add only texture planes to verify bindless sprite batches."),
     ("Bindless テスト平面 A の追加に失敗しました。", "dialog.layer.bindless_test_a_failed", "Failed to add Bindless test plane A."),
     ("Bindless テスト平面 B の追加に失敗しました。", "dialog.layer.bindless_test_b_failed", "Failed to add Bindless test plane B."),
@@ -173,6 +175,9 @@ E = [
     ("マスクをプリセットとして保存...", "menu.layer.save_mask_preset", "Save Mask as Preset..."),
     ("マスクプリセットを保存", "dialog.layer.mask_preset_save", "Save Mask Preset"),
     ("マスクプリセットを保存できませんでした。", "dialog.layer.mask_preset_save_failed", "Could not save the mask preset."),
+    ("USDを書き出し", "dialog.layer.usd_export_title", "Export USD"),
+    ("選択中のレイヤーは USD ファイル由来ではありません。", "dialog.layer.usd_export_requires_usd_layer", "The selected layer does not come from a USD file."),
+    ("USD を書き出せませんでした。", "dialog.layer.usd_export_failed", "Could not export the USD file."),
     ("マスクプリセットを読み込めませんでした。", "dialog.layer.mask_preset_load_failed", "Could not load the mask preset."),
     ("マスクプリセットを適用", "dialog.layer.mask_preset_apply", "Apply Mask Preset"),
     ("マスクプリセットを適用...", "menu.layer.mask_preset_apply_dots", "Apply Mask Preset..."),
@@ -325,7 +330,10 @@ E = [
 
 mapping = [{"jp": jp, "key": key, "en": en} for jp, key, en in E]
 out = Path("tools/i18n/mappings/layer_menu.json")
-out.write_text(json.dumps(mapping, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+# Write with LF explicitly: the repo keeps sources LF and Path.write_text would
+# emit CRLF on Windows, turning a one-key edit into a whole-file diff.
+with out.open("w", encoding="utf-8", newline="\n") as handle:
+    handle.write(json.dumps(mapping, indent=2, ensure_ascii=False) + "\n")
 print(f"Wrote {len(mapping)} entries to {out}")
 
 keys = [e["key"] for e in mapping]

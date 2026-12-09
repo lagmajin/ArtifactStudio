@@ -2,7 +2,7 @@
 
 **最終更新:** 2026-12-09
 
-**ステータス:** 部分完了（既存の Distance/Pin/Hinge/Spring/Rope/Slider に Wheel/Weld を追加し、Hinge/Wheel motor、個別 body-local anchor、Components面のJoint編集行を実装。joint motionのheadless visual fixtureを追加。今回のbuild/test/runtime確認、rigid seek時のsolver内部状態、複数レイヤー接触parityは未確認）
+**ステータス:** 部分完了（Collision/Polygon collider と共有 rigid world、Distance/Pin/Hinge/Spring/Rope/Slider/Wheel/Weld、revolute・wheel motor、個別 local anchor、viewport anchor 編集を実装。剛体落下とjoint motionのheadless visual fixtureを追加。今回の変更に対するbuild/test/runtime確認、rigid seekのsolver内部状態、Fracture/Fluid共通component評価、複数レイヤー接触parityは未確認）
 
 ### 現行コード監査 (2026-08-15)
 
@@ -379,6 +379,16 @@ Impulse Force: [1000]
 - 反射中心と頂点シェーディングの横／縦座標を、描画matrixから得るlayer X/Y軸への投影値へ統一。25度回転した低充填画像でコーヒー色画素数・明暗幅を確認するcapture assertionを追加。D3D12/Vulkanの回転画像hash `9AA5018F58128BD2F318439241640947763FEA5A81950661C972021E9CCF7CA1` が一致し、描画契約テストは両backendでpass。回転時の液面傾斜角・通常UI viewportは未検証。
 - Coreの `LiquidSolver2D::buildSurfaceSnapshot()` 内で三角形clipごとに構築していた3つの一時`std::vector`を、上限4出力頂点・2交点のstack `std::array`へ置換。Core PhysicsDeterminism 31/31 pass。Artifact描画契約もD3D12/Vulkanでpassし、通常 / no-foam / lower-fill / rotatedの4 PNGはbackend間で一致、かつ変更前の保存済み画像と同一で幾何・描画結果を維持。density map・surface cell set等の他のsnapshot確保と性能profileは未検証。
 
+## 2026-12-08 進捗（Joint anchor viewport編集 / target pick-whip / BreakForce particle / rigid Bake）
+
+- **Joint行seed**: `getComponentPropertyGroups()` に Joint 詳細group（type/targetLayer/anchors/length/stiffness/damping/angle・linear limit・motor・breakForce）と Components groupへの `component.joint.enabled` を、`routedPropertyMetaTable()` に全joint pathのcache投影を追加。従来は routed setter・descriptor・明示persistance のみで `AbstractProperty` 行が無く、Components面のJoint数値編集とcache同期が未接続だった。保存形式は既存の明示キーと同一値で二重化する点はFluidと同型。
+- **Layer getter**: `jointComponentEnabled()` / `jointComponentType()` / `jointOwnerAnchorOffset()` / `jointTargetAnchorOffset()` / `jointTargetLayer()`（ID優先→一意名、重複名と3D targetはnull）を追加。書き込みは従来どおり routed setter 経由。
+- **Anchor viewport編集**: Composition viewportにowner/target handleを表示し drag（live反映はrouted setter、確定時に `JointAnchorUndoCommand` を1件、失敗時はbeforeへrollback、Esc/right-click cancel時はbefore復元）。Camera POI／Shape param dragと同型のpress/move/release/cancel配線で、新規signal/slot・キー固定なし。Pin/Hinge（type 1/2）は評価上owner anchorを使わないためtarget handleのみ表示・drag対象。Collider Editモードは現行treeに存在しないため流用していない（`MILESTONE_2D_COLLIDER_VIEWPORT_EDIT_2026-09-19.md` の2026-12-08再監査参照）。
+- **Target pick-whip**: Timeline親リンクdrag（`application/x-artifact-parent-link`、layer id文字列）をJoint target行のdropで受け、`SetLayerPropertyValueCommand` で確定する（self-dropは拒否、setter側でもID解決・自己参照拒否）。Rowへの登録は `ArtifactPropertyWidgetShared` の行構築直後（expression系とは別系統、String行はanimatableでないためexpression block外）。
+- **BreakForce particle**: `evaluateJointConstraints` が毎step `jointAnchorPoints_`（owner→{ownerPoint,targetPoint}）を更新し、`evaluateJointBreaks` の破断時に中点・方向・`component.particleEmitter.count/speed` から `PendingJointBreakSpawn` をqueue。`evaluateLayerComponentSimulation` のstate構築時に既存 `pendingParticleSpawns` へ変換してauthoritative consumerへ渡す（world→local変換・seed jitter・lifetimeは既存consumerが担当）。joint ownerがcrowd/collision無効でもqueueがある間はcomponent simulation gateを開ける。
+- **Rigid Bake**: `PhysicsSystem` にcomposition rigid専用の `captureCompositionRigidSnapshot` / `restoreCompositionRigidSnapshot` / `invalidateCompositionRigidSnapshots` を追加（全ソルバーall-or-nothing restoreとは別にrigidのみ往復可能）。Composition側 `rigidFrameCache_` に joint signature・broken latch・anchor points のsidecarを frame key で保持し、forward fixed step毎にcapture、seek時はexact frameのrestoreを試行して成功時のみresetをskip、miss時は従来のauthored pose再生成へfallback。`resetRigidBodySimulation()` で両cacheを無効化。480 frame上限でevict。
+- **未検証**: ビルド・テスト・実機すべて未実行（AGENTS.mdのビルド禁止に従う）。要確認: module import整合、anchor dragとgizmo/Shape handleのpress競合、pick-whip mime payload形式、複数レイヤー接触parity、seek restore時のBox2D joint内部状態（snapshotはjoint impulseを保持しない）を含む決定性、保存再読込、overlay passでの `jointTargetLayer()` の `allLayer()` コピーコスト。
+
 ## 2026-12-09 進捗（Motion Graphics Joint Expansion）
 
 - Box2D 3.1.1 の既存 `Wheel` / `Weld` joint API を `Physics2D` wrapper と layer component の `Type=6/7` に接続。既存Type 0〜5と保存値を維持し、UI range・setter・JSON復元を0〜7へ拡張。
@@ -387,6 +397,6 @@ Impulse Force: [1000]
 - Composition viewportでPin/Hingeのowner anchor handleも描画・hit test対象へ変更し、評価時の個別anchorと編集UIを一致させた。
 - Jointのlength、spring enable/target angle、hertz/damping、角度・移動limit、motor、break forceをanimatableにした。Composition frameの値を既存jointへ適用し、設定変更時だけ該当するBox2D setterを呼んで接続bodyをwakeする。joint topology比較は型付き値で行い、永続sidecar用signature文字列はjoint作成時だけ生成する。
 - Break Torqueを追加。0で無効、正の値でjoint torqueの絶対値を比較し、Break Forceと独立して破断判定する。設定は保存・アニメーションに対応する。
-- Collide Connected を追加し、ジョイントでつながる2レイヤーの衝突を許可できるようにした。設定変更は既存jointへ適用し、両bodyをwakeする。
+- `Collide Connected` を追加し、ジョイントでつながる2レイヤーの衝突を許可できるようにした。設定変更は既存jointへ適用し、両bodyをwakeする。
 - `Physics2DJointMotionTest.WheelHingeAndWeldProduceRecognizableMotion` と `check_rbd_collapse.py` に4-frame joint capture／色領域認識を追加。ヒンジ回転、wheel spring移動、weld姿勢保持を測る。変更後のビルド・テストは未実行。
 - APIの根拠: [Box2D 3.1.1 types.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/types.h#L782-L888)、[Box2D 3.1.1 box2d.h](https://github.com/erincatto/box2d/blob/v3.1.1/include/box2d/box2d.h#L1028-L1076)。

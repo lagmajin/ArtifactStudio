@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.30)
+cmake_minimum_required(VERSION 4.4.4)
 
 project(Physics3DLab LANGUAGES CXX)
 
@@ -34,6 +34,22 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(JoltPhysics)
 
+# Clang 24's lifetime analyzer reports several suggestions in established
+# Jolt v5.7.0 APIs and one possible pointer-lifetime issue in ConvexHullBuilder.
+# Keep those suggestion groups from blocking this pinned donor build, but
+# retain the pointer-lifetime diagnostic as a warning for review. Other
+# diagnostics remain errors as configured by Jolt.
+if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+    target_compile_options(Jolt PRIVATE
+        -Wno-lifetime-safety-intra-tu-suggestions
+        -Wno-lifetime-safety-cross-tu-constructor-suggestions
+        -Wno-lifetime-safety-cross-tu-suggestions
+        -Wno-lifetime-safety-invalidation
+        -Wno-experimental-lifetime-safety-field-origin-escape
+        -Wno-error=lifetime-safety-use-after-free
+    )
+endif()
+
 add_executable(Physics3DLabRunner src/Physics3DLab.cpp)
 target_link_libraries(Physics3DLabRunner PRIVATE Jolt)
 
@@ -50,13 +66,45 @@ add_test(NAME Physics3DLab.Stack
         --output "${CMAKE_CURRENT_BINARY_DIR}/captures/stack.csv")
 add_test(NAME Physics3DLab.CCD
     COMMAND Physics3DLabRunner --scenario ccd --hz 30 --collision-steps 2 --steps 30
+        --ccd on
         --output "${CMAKE_CURRENT_BINARY_DIR}/captures/ccd.csv")
+add_test(NAME Physics3DLab.CCDDiscreteControl
+    COMMAND Physics3DLabRunner --scenario ccd --hz 15 --collision-steps 1 --steps 15
+        --ccd off --expect-tunnel on
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/ccd_discrete.csv")
 add_test(NAME Physics3DLab.Stress
     COMMAND Physics3DLabRunner --scenario stress --hz 60 --collision-steps 2 --bodies 64 --steps 240
         --output "${CMAKE_CURRENT_BINARY_DIR}/captures/stress.csv")
 add_test(NAME Physics3DLab.Lifecycle
     COMMAND Physics3DLabRunner --scenario stress --hz 60 --collision-steps 2 --bodies 64 --steps 240
         --recreate-count 5 --output "${CMAKE_CURRENT_BINARY_DIR}/captures/lifecycle.csv")
+add_test(NAME Physics3DLab.BodyModes
+    COMMAND Physics3DLabRunner --scenario body_modes --hz 60 --collision-steps 2 --steps 240
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/body_modes.csv")
+add_test(NAME Physics3DLab.MaterialSlide
+    COMMAND Physics3DLabRunner --scenario material_slide --hz 60 --collision-steps 2 --steps 240
+        --friction 0.35 --restitution 0.0
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/material_slide.csv")
+add_test(NAME Physics3DLab.MaterialBounce
+    COMMAND Physics3DLabRunner --scenario material_bounce --hz 60 --collision-steps 2 --steps 240
+        --friction 0.7 --restitution 0.3
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/material_bounce.csv")
+add_test(NAME Physics3DLab.Damping
+    COMMAND Physics3DLabRunner --scenario damping --hz 60 --collision-steps 2 --steps 120
+        --gravity-factor 0 --linear-damping 0.1 --angular-damping 0.1
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/damping.csv")
+add_test(NAME Physics3DLab.DensityImpact
+    COMMAND Physics3DLabRunner --scenario density_impact --hz 60 --collision-steps 2 --steps 120
+        --density 1000 --gravity-factor 0 --output "${CMAKE_CURRENT_BINARY_DIR}/captures/density_impact.csv")
+add_test(NAME Physics3DLab.CollisionFilterAllowed
+    COMMAND Physics3DLabRunner --scenario collision_filter --hz 60 --collision-steps 2 --steps 60
+        --filter-pair on --output "${CMAKE_CURRENT_BINARY_DIR}/captures/collision_filter_allowed.csv")
+add_test(NAME Physics3DLab.CollisionFilterBlocked
+    COMMAND Physics3DLabRunner --scenario collision_filter --hz 60 --collision-steps 2 --steps 60
+        --filter-pair off --output "${CMAKE_CURRENT_BINARY_DIR}/captures/collision_filter_blocked.csv")
+add_test(NAME Physics3DLab.SensorTrigger
+    COMMAND Physics3DLabRunner --scenario sensor_trigger --hz 60 --collision-steps 2 --steps 60
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/sensor_trigger.csv")
 
 set_tests_properties(
     Physics3DLab.Drop
@@ -65,5 +113,14 @@ set_tests_properties(
     Physics3DLab.CCD
     Physics3DLab.Stress
     Physics3DLab.Lifecycle
+    Physics3DLab.BodyModes
+    Physics3DLab.MaterialSlide
+    Physics3DLab.MaterialBounce
+    Physics3DLab.CCDDiscreteControl
+    Physics3DLab.Damping
+    Physics3DLab.DensityImpact
+    Physics3DLab.CollisionFilterAllowed
+    Physics3DLab.CollisionFilterBlocked
+    Physics3DLab.SensorTrigger
     PROPERTIES LABELS "physics;3d;headless" TIMEOUT 120
 )

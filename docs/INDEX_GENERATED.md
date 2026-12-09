@@ -1,7 +1,7 @@
 # Document Inventory (Auto-Generated)
 
-> Generated: 2026-12-08 19:05
-> Total documents: 1656
+> Generated: 2026-12-09 21:28
+> Total documents: 1660
 
 ---
 
@@ -198,7 +198,7 @@
 | 21 | `docs/analysis/DCC_THIN_AREA_SURVEY_2026-11-18.md` | DCC ツールとして実装が薄い分野 継続サーベイ | 2026-11-19 | --- | 2026-11-23 | 14.9 KB | DCC, THIN, AREA, SURVEY |
 | 22 | `docs/analysis/DESIRED_IMPORT_FORMATS_2026-04-19.md` | モーショングラフィッカーが本当に欲しいファイルインポート一覧 | 2026-10-04 | --- | 2026-10-04 | 5.8 KB | DESIRED, IMPORT, FORMATS |
 | 23 | `docs/analysis/DILIGENT_PREVIEW_BOTTLENECK_MEMO_2026-08-27.md` | Diligent プレビュー ボトルネック メモ | 2026-11-18 | --- | 2026-11-23 | 5.3 KB | DILIGENT, PREVIEW, BOTTLENECK, MEMO |
-| 24 | `docs/analysis/DX12_VULKAN_PERFORMANCE_DESIGN_2026-12-07.md` | DX12 / Vulkan パフォーマンス改善 設計メモ（多レイヤー合成・再生） | 2026-12-08 | ** Phase 1（層境界 flush のバッチ化）のみ実装済み・オプトイン。対象 TU のコンパイル確認までで、リンク・実機計測・Phase 0 baseline は未実施。 | --- | 17.2 KB | DX12, VULKAN, PERFORMANCE, DESIGN |
+| 24 | `docs/analysis/DX12_VULKAN_PERFORMANCE_DESIGN_2026-12-07.md` | DX12 / Vulkan パフォーマンス改善 設計メモ（多レイヤー合成・再生） | 2026-12-08 | ** Phase 1（層境界 flush のバッチ化）のみ実装済み・オプトイン。対象 TU のコンパイル確認までで、リンク・実機計測・Phase 0 baseline は未実施。 | 2026-12-08 | 17.2 KB | DX12, VULKAN, PERFORMANCE, DESIGN |
 | 25 | `docs/analysis/EFFECT_MAP_2026-07-16.md` | ArtifactStudio Effect Map | 2026-11-25 | --- | 2026-11-25 | 24.4 KB | EFFECT, MAP |
 | 26 | `docs/analysis/ENVIRONMENTAL_AUDIO_PHYSICS_RESEARCH_2026-10-08.md` | Environmental Audio Physics Research | 2026-10-08 | --- | 2026-10-08 | 8.1 KB | ENVIRONMENTAL, AUDIO, PHYSICS, RESEARCH |
 | 27 | `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md` | Motion Design Feature Audit — 2026-06-02 | 2026-06-02 | --- | 2026-08-04 | 9.0 KB | FEATURE, AUDIT, MOTION, DESIGN |
@@ -236,7 +236,7 @@
 | 59 | `docs/analysis/PLAYHEAD_PREVIEW_JITTER_AUDIT_2026-09-08.md` | プレビュー再生時プレイヘッドのガタつき調査 | 2026-09-08 | --- | 2026-09-08 | 8.8 KB | PLAYHEAD, PREVIEW, JITTER, AUDIT |
 | 60 | `docs/analysis/PREVIEW_CACHE_SYSTEM_AUDIT_2026-08-08.md` | プレビューキャッシュシステム監査 (2026-08-08) | 2026-08-08 | ** アーキテクチャ監査完了。主要なスレッド境界とキャッシュ状態整合性の指摘を対応済み。性能上の遅延は継続監視。 | 2026-08-09 | 15.0 KB | PREVIEW, CACHE, SYSTEM, AUDIT |
 | 61 | `docs/analysis/PREVIEW_GPU_RESIDENCY_2026-09-08.md` | プレビューGPU常駐化：最初の実装範囲 | 2026-09-08 | --- | 2026-09-08 | 4.5 KB | PREVIEW, GPU, RESIDENCY |
-| 62 | `docs/analysis/PROFESSIONAL_VS_AUDIENCE_GAP_2026-10-04.md` | 動画・モーション ソフトとしての仕様ギャップ監査 | 2026-10-04 | 実コード監査（ビルド・実機未実施） | 2026-10-04 | 25.2 KB | PROFESSIONAL, AUDIENCE, GAP |
+| 62 | `docs/analysis/PROFESSIONAL_VS_AUDIENCE_GAP_2026-10-04.md` | 動画・モーション ソフトとしての仕様ギャップ監査 | 2026-10-04 | 実コード監査（ビルド・実機未実施） | 2026-12-09 | 31.1 KB | PROFESSIONAL, AUDIENCE, GAP |
 | 63 | `docs/analysis/REACTIVE_EVENTS_ENGINE_DESIGN_2026-07-25.md` | ReactiveEvents Engine Design | 2026-07-25 | --- | 2026-07-26 | 2.1 KB | REACTIVE, EVENTS, ENGINE, DESIGN |
 | 64 | `docs/analysis/REMOTE_BRANCH_INTEGRATION_REVIEW_2026-10-05.md` | 開発ブランチ取り込みレビュー | 2026-10-05 | --- | 2026-10-05 | 4.6 KB | REMOTE, BRANCH, INTEGRATION, REVIEW |
 | 65 | `docs/analysis/RENDER_OUTPUT_BEGINNER_GUIDE_2026-07-03.md` | Render Output Beginner Guide | 2026-07-03 | --- | 2026-07-09 | 8.4 KB | RENDER, OUTPUT, BEGINNER, GUIDE |
@@ -491,7 +491,7 @@
 | 78 | `docs/design/virtual-transition-stack/RENDER_INTEGRATION_DESIGN_2026-11-20.md` | Virtual Transition — 描画統合設計（提案） | 2026-11-23 | P1/P2実装済み、P3画素合成統合は未完了（model API・3描画経路のdraw plan接続を追加。2026-11-22に対象target buildとtransition契約CTest 10/10 Passを確認） | 2026-11-23 | 23.1 KB | RENDER, INTEGRATION, DESIGN |
 | 79 | `docs/design/welcome-widget/README.md` | Welcome Widget concept | 2026-09-10 | --- | 2026-09-10 | 0.4 KB | README |
 
-## done (100 files)
+## done (101 files)
 
 | # | File | Title | Date | Status | Modified | Size | Keywords |
 |---|------|-------|------|--------|----------|------|----------|
@@ -551,50 +551,51 @@
 | 54 | `docs/done/MILESTONE_NUMERIC_FIELD_QUICK_CALC_2026-06-07.md` | Numeric Field Quick Calc Milestone | 2026-08-15 | ✅ 完了 (2026-06-08 確認 / 2026-06-15 共有化・Dialog 波及) | 2026-08-16 | 4.9 KB | NUMERIC, FIELD, QUICK, CALC |
 | 55 | `docs/done/MILESTONE_ONBOARDING_EMPTY_STATES_2026-03-27.md` | Onboarding / Empty States (2026-03-27) | 2026-03-27 | --- | 2026-07-30 | 1.3 KB | ONBOARDING, EMPTY, STATES |
 | 56 | `docs/done/MILESTONE_PARENT_PICK_WHIP_2026-07-03.md` | M-LA-4 Parent Pick-Whip Milestone | 2026-07-03 | --- | 2026-07-29 | 5.9 KB | PARENT, PICK, WHIP |
-| 57 | `docs/done/MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md` | Playback State Contract and Transport Cohesion | 2026-05-31 | --- | 2026-07-07 | 0.8 KB | PLAYBACK, STATE, CONTRACT, AND, TRANSPORT |
-| 58 | `docs/done/MILESTONE_PLAYHEAD.md` | マイルストーン: プレイヘッド整備 | 2026-03-21 | Complete (static implementation verified; runtime interaction verification pending). | 2026-07-30 | 4.3 KB | PLAYHEAD |
-| 59 | `docs/done/MILESTONE_PRECOMPOSE_WORKFLOW_COMPLETION_2026-07-09.md` | M-PRECOMP-2: Precompose Workflow Completion (2026-07-09) | 2026-07-24 | ✅ Complete (source/static verified 2026-07-24; runtime verification intentionally skipped) | 2026-08-16 | 8.3 KB | PRECOMPOSE, WORKFLOW, COMPLETION |
-| 60 | `docs/done/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12.md` | Project Health / Problem View - Phase 1 Execution | 2026-05-12 | --- | 2026-06-20 | 2.8 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE1 |
-| 61 | `docs/done/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE2_2026-05-25.md` | マイルストーン: Project Health Problem View Phase 2 | 2026-05-25 | 完了 | 2026-06-20 | 2.4 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE2 |
-| 62 | `docs/done/MILESTONE_PROJECT_MEMO_PANEL_2026-06-25.md` | Project Memo Panel Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-06-25 | 0.7 KB | PROJECT, MEMO, PANEL |
-| 63 | `docs/done/MILESTONE_PROJECT_VIEW_ASSET_PRESENTATION_2026-04-14.md` | Project View Asset Presentation | 2026-04-14 | --- | 2026-07-07 | 0.6 KB | PROJECT, VIEW, ASSET, PRESENTATION |
-| 64 | `docs/done/MILESTONE_PROJECT_VIEW_BASIC_OPERATIONS_2026-04-14.md` | Project View Basic Operations | 2026-04-14 | --- | 2026-07-07 | 0.6 KB | PROJECT, VIEW, BASIC, OPERATIONS |
-| 65 | `docs/done/MILESTONE_PROJECT_VIEW_INTERACTION_POLISH_2026-03-28.md` | Project View Interaction Polish | 2026-03-28 | --- | 2026-07-29 | 3.3 KB | PROJECT, VIEW, INTERACTION, POLISH |
-| 66 | `docs/done/MILESTONE_PROJECT_VIEW_SCROLL_STABILITY_2026-06-07.md` | Project View Scroll Stability Milestone | 2026-06-07 | Completed | 2026-07-29 | 3.9 KB | PROJECT, VIEW, SCROLL, STABILITY |
-| 67 | `docs/done/MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md` | Project View Tile Mode | 2026-06-05 | --- | 2026-07-07 | 0.7 KB | PROJECT, VIEW, TILE, MODE |
-| 68 | `docs/done/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_INSPECTOR_LAYOUT_2026-04-03.md` | Property Widget Row Alignment / Inspector Layout | 2026-04-14 | --- | 2026-07-07 | 0.8 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, INSPECTOR |
-| 69 | `docs/done/MILESTONE_QUICK_LAYER_CREATION_DIALOG_2026-07-10.md` | Quick Layer Creation Dialog | 2026-07-10 | ✅ Complete（MVP source/static verified 2026-07-25; runtime/build verification pending） | 2026-07-25 | 5.0 KB | QUICK, LAYER, CREATION, DIALOG |
-| 70 | `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md` | Render Preflight / Output Safety Check | 2026-06-02 | --- | 2026-07-09 | 1.4 KB | RENDER, PREFLIGHT |
-| 71 | `docs/done/MILESTONE_RENDER_PREFLIGHT_PHASE1_EXECUTION_2026-06-02.md` | Render Preflight / Output Safety Check - Phase 1 Execution | 2026-06-02 | --- | 2026-07-09 | 2.9 KB | RENDER, PREFLIGHT, PHASE1, EXECUTION |
-| 72 | `docs/done/MILESTONE_RENDER_QUEUE_2026-03-22.md` | Render Queue | 2026-03-22 | --- | 2026-07-07 | 0.6 KB | RENDER, QUEUE |
-| 73 | `docs/done/MILESTONE_SCRUB_PREVIEW_TOOL_2026-06-18.md` | マイルストーン: Scrub Preview Tool | 2026-06-18 | --- | 2026-06-25 | 2.1 KB | SCRUB, PREVIEW, TOOL |
-| 74 | `docs/done/MILESTONE_SHAPE_LAYER_ENHANCEMENT_2026-04-28.md` | MILESTONE: Shape Layer Enhancement | 2026-04-28 | --- | 2026-06-25 | 2.0 KB | SHAPE, LAYER, ENHANCEMENT |
-| 75 | `docs/done/MILESTONE_SOLID_COLOR_EFFECTS_2026-06-27.md` | Solid Color Effects Completion Note (2026-06-27) | 2026-06-27 | --- | 2026-06-27 | 0.8 KB | SOLID, COLOR, EFFECTS |
-| 76 | `docs/done/MILESTONE_SOURCE_ABSTRACTION_CORE_2026-03-25_DONE.md` | Core Source Abstraction Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-07-09 | 0.8 KB | SOURCE, ABSTRACTION, CORE, DONE |
-| 77 | `docs/done/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` | MILESTONE: Text Animator (ArtifactCore) → Application Layer Integration | 2026-09-26 | --- | 2026-09-26 | 4.9 KB | TEXT, ANIMATOR, INTEGRATION |
-| 78 | `docs/done/MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md` | マイルストーン: Text / Effect Workflow Bridge | 2026-05-25 | 完了 | 2026-06-20 | 2.5 KB | TEXT, EFFECT, WORKFLOW, BRIDGE |
-| 79 | `docs/done/MILESTONE_TEXT_LAYER_INLINE_EDIT_PHASE1_2026-06-25.md` | Text Layer Inline Editing Phase 1 Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-06-25 | 0.8 KB | TEXT, LAYER, INLINE, EDIT, PHASE1 |
-| 80 | `docs/done/MILESTONE_TIMELINE_AUDIO_WAVEFORM_2026-06-01.md` | Timeline Audio Waveform Display | 2026-06-01 | --- | 2026-06-20 | 1.0 KB | TIMELINE, AUDIO, WAVEFORM |
-| 81 | `docs/done/MILESTONE_TIMELINE_INLINE_FCURVE_EDITING_2026-07-06.md` | Timeline Inline F-Curve Editing | 2026-07-06 | --- | 2026-07-07 | 0.9 KB | TIMELINE, INLINE, FCURVE, EDITING |
-| 82 | `docs/done/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md` | Timeline Keyframe Editing Milestone | 2026-04-03 | --- | 2026-06-20 | 12.7 KB | TIMELINE, KEYFRAME, EDITING |
-| 83 | `docs/done/MILESTONE_TIMELINE_KEYFRAME_EDITING_PHASE1_EXECUTION_2026-05-12.md` | Timeline Keyframe Editing - Phase 1 Execution | 2026-05-12 | --- | 2026-06-20 | 2.6 KB | TIMELINE, KEYFRAME, EDITING, PHASE1, EXECUTION |
-| 84 | `docs/done/MILESTONE_TIMELINE_OVERSCROLL_TOGGLE_WORKNOTE_2026-06-02.md` | Milestone: Timeline Overscroll Toggle Worknote | 2026-06-02 | --- | 2026-06-25 | 0.6 KB | TIMELINE, OVERSCROLL, TOGGLE, WORKNOTE |
-| 85 | `docs/done/MILESTONE_TIMELINE_PROPORTIONAL_KEYFRAME_EDITING_2026-07-06.md` | Timeline Proportional Keyframe Editing | 2026-07-06 | --- | 2026-07-07 | 0.7 KB | TIMELINE, PROPORTIONAL, KEYFRAME, EDITING |
-| 86 | `docs/done/MILESTONE_TIMELINE_RIGHT_PANE_KEYFRAME_EDIT_REFINEMENT_2026-05-23.md` | Timeline Right Pane Keyframe Edit Refinement | 2026-05-23 | --- | 2026-07-09 | 9.7 KB | TIMELINE, RIGHT, PANE, KEYFRAME, EDIT |
-| 87 | `docs/done/MILESTONE_TIMELINE_RIPPLE_EDIT_PHASE1_EXECUTION_2026-06-04.md` | Timeline Ripple Edit - Phase 1 Execution | 2026-06-04 | --- | 2026-06-25 | 5.5 KB | TIMELINE, RIPPLE, EDIT, PHASE1, EXECUTION |
-| 88 | `docs/done/MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md` | Timeline Search / Keyframe Integration Milestone | 2026-03-28 | --- | 2026-07-09 | 5.5 KB | TIMELINE, SEARCH, KEYFRAME, INTEGRATION |
-| 89 | `docs/done/MILESTONE_TIMELINE_SELECTION_SETS_2026-06-22.md` | MILESTONE: Timeline Selection Sets | 2026-06-22 | --- | 2026-07-10 | 0.8 KB | TIMELINE, SELECTION, SETS |
-| 90 | `docs/done/MILESTONE_UI_LAYOUT_UNDO_HISTORY_2026-06-07.md` | UI Layout Undo History | 2026-07-07 | --- | 2026-07-07 | 0.9 KB | LAYOUT, UNDO, HISTORY |
-| 91 | `docs/done/MILESTONE_UI_THEME_SYSTEM_2026-03-30.md` | UI Theme System / Studio Skin Milestone (2026-03-30) | 2026-03-30 | --- | 2026-06-27 | 4.4 KB | THEME, SYSTEM |
-| 92 | `docs/done/MILESTONE_VIDEO_LAYER_PLAYBACK_STABILITY_2026-06-25.md` | VideoLayer Playback Stability Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-06-25 | 0.9 KB | VIDEO, LAYER, PLAYBACK, STABILITY |
-| 93 | `docs/done/MILESTONE_VISUAL_DENSITY_MONITOR_2026-06-03.md` | MILESTONE: Visual Density Monitor | 2026-06-03 | --- | 2026-07-09 | 4.4 KB | VISUAL, DENSITY, MONITOR |
-| 94 | `docs/done/MILESTONE_VISUAL_DENSITY_MONITOR_PHASE1_EXECUTION_2026-06-03.md` | Visual Density Monitor - Phase 1 Execution | 2026-06-03 | --- | 2026-06-20 | 2.8 KB | VISUAL, DENSITY, MONITOR, PHASE1, EXECUTION |
-| 95 | `docs/done/MULTITHREADED_PLAYBACK_ENGINE.md` | マルチスレッド再生エンジン実装レポート | --- | --- | 2026-03-20 | 8.1 KB | MULTITHREADED, PLAYBACK, ENGINE |
-| 96 | `docs/done/PLAYBACK_CONTROL_WIDGET_REFACTOR.md` | 再生コントロールウィジェット リファクタリングレポート | --- | --- | 2026-03-20 | 9.2 KB | PLAYBACK, CONTROL, WIDGET, REFACTOR |
-| 97 | `docs/done/PLAYHEAD_INVESTIGATION_2026-03-20.md` | プレイヘッド実装調査レポート | 2026-03-20 | --- | 2026-03-20 | 16.9 KB | PLAYHEAD, INVESTIGATION |
-| 98 | `docs/done/REPO_WIDE_LAYER_LIFECYCLE_AUDIT_2026-06-11.md` | Repository Audit: Layer Lifecycle | 2026-07-12 | Complete (static verification) | 2026-07-12 | 2.1 KB | REPO, WIDE, LAYER, LIFECYCLE, AUDIT |
-| 99 | `docs/done/REPO_WIDE_SAVELOAD_AUDIT_2026-06-11.md` | Repository Audit: Save and Load | 2026-07-12 | Complete (static verification) | 2026-07-12 | 1.9 KB | REPO, WIDE, SAVELOAD, AUDIT |
-| 100 | `docs/done/SESSION_WORK_2026-03-21.md` | セッション作業レポート | 2026-09-07 | --- | 2026-09-08 | 8.1 KB | SESSION, WORK |
+| 57 | `docs/done/MILESTONE_PHYSICS_3D_RND_2026-12-08.md` | 3D Physics R&D and Adoption | 2026-12-09 | ✅ Complete | 2026-12-09 | 13.2 KB | PHYSICS, RND |
+| 58 | `docs/done/MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md` | Playback State Contract and Transport Cohesion | 2026-05-31 | --- | 2026-07-07 | 0.8 KB | PLAYBACK, STATE, CONTRACT, AND, TRANSPORT |
+| 59 | `docs/done/MILESTONE_PLAYHEAD.md` | マイルストーン: プレイヘッド整備 | 2026-03-21 | Complete (static implementation verified; runtime interaction verification pending). | 2026-07-30 | 4.3 KB | PLAYHEAD |
+| 60 | `docs/done/MILESTONE_PRECOMPOSE_WORKFLOW_COMPLETION_2026-07-09.md` | M-PRECOMP-2: Precompose Workflow Completion (2026-07-09) | 2026-07-24 | ✅ Complete (source/static verified 2026-07-24; runtime verification intentionally skipped) | 2026-08-16 | 8.3 KB | PRECOMPOSE, WORKFLOW, COMPLETION |
+| 61 | `docs/done/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12.md` | Project Health / Problem View - Phase 1 Execution | 2026-05-12 | --- | 2026-06-20 | 2.8 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE1 |
+| 62 | `docs/done/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE2_2026-05-25.md` | マイルストーン: Project Health Problem View Phase 2 | 2026-05-25 | 完了 | 2026-06-20 | 2.4 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE2 |
+| 63 | `docs/done/MILESTONE_PROJECT_MEMO_PANEL_2026-06-25.md` | Project Memo Panel Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-06-25 | 0.7 KB | PROJECT, MEMO, PANEL |
+| 64 | `docs/done/MILESTONE_PROJECT_VIEW_ASSET_PRESENTATION_2026-04-14.md` | Project View Asset Presentation | 2026-04-14 | --- | 2026-07-07 | 0.6 KB | PROJECT, VIEW, ASSET, PRESENTATION |
+| 65 | `docs/done/MILESTONE_PROJECT_VIEW_BASIC_OPERATIONS_2026-04-14.md` | Project View Basic Operations | 2026-04-14 | --- | 2026-07-07 | 0.6 KB | PROJECT, VIEW, BASIC, OPERATIONS |
+| 66 | `docs/done/MILESTONE_PROJECT_VIEW_INTERACTION_POLISH_2026-03-28.md` | Project View Interaction Polish | 2026-03-28 | --- | 2026-07-29 | 3.3 KB | PROJECT, VIEW, INTERACTION, POLISH |
+| 67 | `docs/done/MILESTONE_PROJECT_VIEW_SCROLL_STABILITY_2026-06-07.md` | Project View Scroll Stability Milestone | 2026-06-07 | Completed | 2026-07-29 | 3.9 KB | PROJECT, VIEW, SCROLL, STABILITY |
+| 68 | `docs/done/MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md` | Project View Tile Mode | 2026-06-05 | --- | 2026-07-07 | 0.7 KB | PROJECT, VIEW, TILE, MODE |
+| 69 | `docs/done/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_INSPECTOR_LAYOUT_2026-04-03.md` | Property Widget Row Alignment / Inspector Layout | 2026-04-14 | --- | 2026-07-07 | 0.8 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, INSPECTOR |
+| 70 | `docs/done/MILESTONE_QUICK_LAYER_CREATION_DIALOG_2026-07-10.md` | Quick Layer Creation Dialog | 2026-07-10 | ✅ Complete（MVP source/static verified 2026-07-25; runtime/build verification pending） | 2026-07-25 | 5.0 KB | QUICK, LAYER, CREATION, DIALOG |
+| 71 | `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md` | Render Preflight / Output Safety Check | 2026-06-02 | --- | 2026-07-09 | 1.4 KB | RENDER, PREFLIGHT |
+| 72 | `docs/done/MILESTONE_RENDER_PREFLIGHT_PHASE1_EXECUTION_2026-06-02.md` | Render Preflight / Output Safety Check - Phase 1 Execution | 2026-06-02 | --- | 2026-07-09 | 2.9 KB | RENDER, PREFLIGHT, PHASE1, EXECUTION |
+| 73 | `docs/done/MILESTONE_RENDER_QUEUE_2026-03-22.md` | Render Queue | 2026-03-22 | --- | 2026-07-07 | 0.6 KB | RENDER, QUEUE |
+| 74 | `docs/done/MILESTONE_SCRUB_PREVIEW_TOOL_2026-06-18.md` | マイルストーン: Scrub Preview Tool | 2026-06-18 | --- | 2026-06-25 | 2.1 KB | SCRUB, PREVIEW, TOOL |
+| 75 | `docs/done/MILESTONE_SHAPE_LAYER_ENHANCEMENT_2026-04-28.md` | MILESTONE: Shape Layer Enhancement | 2026-04-28 | --- | 2026-06-25 | 2.0 KB | SHAPE, LAYER, ENHANCEMENT |
+| 76 | `docs/done/MILESTONE_SOLID_COLOR_EFFECTS_2026-06-27.md` | Solid Color Effects Completion Note (2026-06-27) | 2026-06-27 | --- | 2026-06-27 | 0.8 KB | SOLID, COLOR, EFFECTS |
+| 77 | `docs/done/MILESTONE_SOURCE_ABSTRACTION_CORE_2026-03-25_DONE.md` | Core Source Abstraction Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-07-09 | 0.8 KB | SOURCE, ABSTRACTION, CORE, DONE |
+| 78 | `docs/done/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` | MILESTONE: Text Animator (ArtifactCore) → Application Layer Integration | 2026-09-26 | --- | 2026-09-26 | 4.9 KB | TEXT, ANIMATOR, INTEGRATION |
+| 79 | `docs/done/MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md` | マイルストーン: Text / Effect Workflow Bridge | 2026-05-25 | 完了 | 2026-06-20 | 2.5 KB | TEXT, EFFECT, WORKFLOW, BRIDGE |
+| 80 | `docs/done/MILESTONE_TEXT_LAYER_INLINE_EDIT_PHASE1_2026-06-25.md` | Text Layer Inline Editing Phase 1 Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-06-25 | 0.8 KB | TEXT, LAYER, INLINE, EDIT, PHASE1 |
+| 81 | `docs/done/MILESTONE_TIMELINE_AUDIO_WAVEFORM_2026-06-01.md` | Timeline Audio Waveform Display | 2026-06-01 | --- | 2026-06-20 | 1.0 KB | TIMELINE, AUDIO, WAVEFORM |
+| 82 | `docs/done/MILESTONE_TIMELINE_INLINE_FCURVE_EDITING_2026-07-06.md` | Timeline Inline F-Curve Editing | 2026-07-06 | --- | 2026-07-07 | 0.9 KB | TIMELINE, INLINE, FCURVE, EDITING |
+| 83 | `docs/done/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md` | Timeline Keyframe Editing Milestone | 2026-04-03 | --- | 2026-06-20 | 12.7 KB | TIMELINE, KEYFRAME, EDITING |
+| 84 | `docs/done/MILESTONE_TIMELINE_KEYFRAME_EDITING_PHASE1_EXECUTION_2026-05-12.md` | Timeline Keyframe Editing - Phase 1 Execution | 2026-05-12 | --- | 2026-06-20 | 2.6 KB | TIMELINE, KEYFRAME, EDITING, PHASE1, EXECUTION |
+| 85 | `docs/done/MILESTONE_TIMELINE_OVERSCROLL_TOGGLE_WORKNOTE_2026-06-02.md` | Milestone: Timeline Overscroll Toggle Worknote | 2026-06-02 | --- | 2026-06-25 | 0.6 KB | TIMELINE, OVERSCROLL, TOGGLE, WORKNOTE |
+| 86 | `docs/done/MILESTONE_TIMELINE_PROPORTIONAL_KEYFRAME_EDITING_2026-07-06.md` | Timeline Proportional Keyframe Editing | 2026-07-06 | --- | 2026-07-07 | 0.7 KB | TIMELINE, PROPORTIONAL, KEYFRAME, EDITING |
+| 87 | `docs/done/MILESTONE_TIMELINE_RIGHT_PANE_KEYFRAME_EDIT_REFINEMENT_2026-05-23.md` | Timeline Right Pane Keyframe Edit Refinement | 2026-05-23 | --- | 2026-07-09 | 9.7 KB | TIMELINE, RIGHT, PANE, KEYFRAME, EDIT |
+| 88 | `docs/done/MILESTONE_TIMELINE_RIPPLE_EDIT_PHASE1_EXECUTION_2026-06-04.md` | Timeline Ripple Edit - Phase 1 Execution | 2026-06-04 | --- | 2026-06-25 | 5.5 KB | TIMELINE, RIPPLE, EDIT, PHASE1, EXECUTION |
+| 89 | `docs/done/MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md` | Timeline Search / Keyframe Integration Milestone | 2026-03-28 | --- | 2026-07-09 | 5.5 KB | TIMELINE, SEARCH, KEYFRAME, INTEGRATION |
+| 90 | `docs/done/MILESTONE_TIMELINE_SELECTION_SETS_2026-06-22.md` | MILESTONE: Timeline Selection Sets | 2026-06-22 | --- | 2026-07-10 | 0.8 KB | TIMELINE, SELECTION, SETS |
+| 91 | `docs/done/MILESTONE_UI_LAYOUT_UNDO_HISTORY_2026-06-07.md` | UI Layout Undo History | 2026-07-07 | --- | 2026-07-07 | 0.9 KB | LAYOUT, UNDO, HISTORY |
+| 92 | `docs/done/MILESTONE_UI_THEME_SYSTEM_2026-03-30.md` | UI Theme System / Studio Skin Milestone (2026-03-30) | 2026-03-30 | --- | 2026-06-27 | 4.4 KB | THEME, SYSTEM |
+| 93 | `docs/done/MILESTONE_VIDEO_LAYER_PLAYBACK_STABILITY_2026-06-25.md` | VideoLayer Playback Stability Completion Note (2026-06-25) | 2026-06-25 | --- | 2026-06-25 | 0.9 KB | VIDEO, LAYER, PLAYBACK, STABILITY |
+| 94 | `docs/done/MILESTONE_VISUAL_DENSITY_MONITOR_2026-06-03.md` | MILESTONE: Visual Density Monitor | 2026-06-03 | --- | 2026-07-09 | 4.4 KB | VISUAL, DENSITY, MONITOR |
+| 95 | `docs/done/MILESTONE_VISUAL_DENSITY_MONITOR_PHASE1_EXECUTION_2026-06-03.md` | Visual Density Monitor - Phase 1 Execution | 2026-06-03 | --- | 2026-06-20 | 2.8 KB | VISUAL, DENSITY, MONITOR, PHASE1, EXECUTION |
+| 96 | `docs/done/MULTITHREADED_PLAYBACK_ENGINE.md` | マルチスレッド再生エンジン実装レポート | --- | --- | 2026-03-20 | 8.1 KB | MULTITHREADED, PLAYBACK, ENGINE |
+| 97 | `docs/done/PLAYBACK_CONTROL_WIDGET_REFACTOR.md` | 再生コントロールウィジェット リファクタリングレポート | --- | --- | 2026-03-20 | 9.2 KB | PLAYBACK, CONTROL, WIDGET, REFACTOR |
+| 98 | `docs/done/PLAYHEAD_INVESTIGATION_2026-03-20.md` | プレイヘッド実装調査レポート | 2026-03-20 | --- | 2026-03-20 | 16.9 KB | PLAYHEAD, INVESTIGATION |
+| 99 | `docs/done/REPO_WIDE_LAYER_LIFECYCLE_AUDIT_2026-06-11.md` | Repository Audit: Layer Lifecycle | 2026-07-12 | Complete (static verification) | 2026-07-12 | 2.1 KB | REPO, WIDE, LAYER, LIFECYCLE, AUDIT |
+| 100 | `docs/done/REPO_WIDE_SAVELOAD_AUDIT_2026-06-11.md` | Repository Audit: Save and Load | 2026-07-12 | Complete (static verification) | 2026-07-12 | 1.9 KB | REPO, WIDE, SAVELOAD, AUDIT |
+| 101 | `docs/done/SESSION_WORK_2026-03-21.md` | セッション作業レポート | 2026-09-07 | --- | 2026-09-08 | 8.1 KB | SESSION, WORK |
 
 ## drafts (2 files)
 
@@ -637,7 +638,7 @@
 |---|------|-------|------|--------|----------|------|----------|
 | 1 | `docs/personas/MULTITHREADING_PROGRAMMER_PERSONA.md` | Multithreading Programmer Persona | 2026-08-14 | --- | 2026-08-14 | 4.4 KB | MULTITHREADING, PROGRAMMER, PERSONA |
 
-## planned (903 files)
+## planned (905 files)
 
 | # | File | Title | Date | Status | Modified | Size | Keywords |
 |---|------|-------|------|--------|----------|------|----------|
@@ -671,7 +672,7 @@
 | 28 | `docs/planned/LAYER_SIMULATION_TRANSFER_ATTRIBUTES_DESIGN_2026-10-15.md` | レイヤー粒子化・シミュレーション間接続・属性設計メモ | 2026-10-15 | ** 独立コアの初期実装あり（実アプリ未接続・コンパイル／実行未検証） | 2026-10-15 | 11.1 KB | LAYER, SIMULATION, TRANSFER, ATTRIBUTES, DESIGN |
 | 29 | `docs/planned/LIBRARY_SPLIT_PROPOSAL_2026-08-12.md` | ライブラリ分割提案（第2段階） | 2026-12-01 | In Progress（P1/P2/P3/P4/P5/P6/P7/P8/P9/P10/P11/P12/P13/P14/P15/P16/P17/P18/P19/P20/P21/P22/P23/P24/P25/P26/P27/P28/P29/P30/P31/P32/P33/P34/P35/P36/P37/P38/P39/P40/P41/P42/P43/P44/P45/P46/P47/P48/P49/P50/P51/P52/P53/P54/P55/P56/P57/P58/P59/P60/P61/P62/P63/P64/P65/P66/P67/P68/P69/P70/P71/P72/P73/P74/P75/P76/P77/P78/P79/P80/P81/P82/P83/P84/P85/P86/P87/P88/P89/P90/P91/P92/P93/P94/P95/P96/P97/P98/P99/P100/P101/P102/P103/P104/P105 CMake分割実装済み・ビルド未検証） | 2026-12-05 | 55.3 KB | LIBRARY, SPLIT, PROPOSAL |
 | 30 | `docs/planned/MILESTONE_2_5D_SCENE_BUILDER_2026-11-28.md` | MILESTONE: 2.5D Scene Builder（カードスタック自動生成） (2026-11-28) | 2026-11-28 | Not Started（設計・評価計画のみ） | 2026-11-28 | 12.6 KB | SCENE, BUILDER |
-| 31 | `docs/planned/MILESTONE_2D_COLLIDER_VIEWPORT_EDIT_2026-09-19.md` | M-COLLIDER-VP-1: 2D Collider Viewport Edit | 2026-11-26 | ** Phase 0 / Phase 1 / Phase 2 のコード実装完了（ビルド・実機未検証）。Core の値DTOと幾何基盤、明示的な Collider Edit モード、Box/Circle ハンドル描画、ドラッグ、Esc 取消、1ドラッグ1 Undo まで接続した。Polygon 頂点編集（Phase 3）と実機受入は未着手。 | 2026-11-29 | 9.1 KB | COLLIDER, VIEWPORT, EDIT |
+| 31 | `docs/planned/MILESTONE_2D_COLLIDER_VIEWPORT_EDIT_2026-09-19.md` | M-COLLIDER-VP-1: 2D Collider Viewport Edit | 2026-12-08 | ** Phase 0 / Phase 1 / Phase 2 のコード実装完了（ビルド・実機未検証）。Core の値DTOと幾何基盤、明示的な Collider Edit モード、Box/Circle ハンドル描画、ドラッグ、Esc 取消、1ドラッグ1 Undo まで接続した。Polygon 頂点編集（Phase 3）と実機受入は未着手。 | 2026-11-29 | 10.1 KB | COLLIDER, VIEWPORT, EDIT |
 | 32 | `docs/planned/MILESTONE_2D_DEFORMER_2026-09-23.md` | 2D デフォーマ統合計画 | 2026-10-02 | In Progress | 2026-10-02 | 15.1 KB | DEFORMER |
 | 33 | `docs/planned/MILESTONE_2D_POINT_TRACKER_2026-06-02.md` | M-MOTION-1 2D Point Tracker (2026-06-02) | 2026-08-04 | --- | 2026-11-10 | 6.4 KB | POINT, TRACKER |
 | 34 | `docs/planned/MILESTONE_2D_POINT_TRACKER_2026-06-16.md` | M-2DTRACK-1 2D Point Tracker Milestone | 2026-06-16 | --- | 2026-08-16 | 18.9 KB | POINT, TRACKER |
@@ -806,7 +807,7 @@
 | 163 | `docs/planned/MILESTONE_ASYNC_ASSET_STREAMING_DILIGENT_2026-08-07.md` | Async Asset Streaming / Diligent Upload Milestone | 2026-08-15 | Static implementation substantial / runtime and performance acceptance pending | 2026-08-16 | 23.7 KB | ASYNC, ASSET, STREAMING, DILIGENT |
 | 164 | `docs/planned/MILESTONE_ATMOSPHERIC_GLOW_BLUR_RD_2026-11-12.md` | Atmospheric Glow Blur R&D | 2026-11-12 | In Progress | 2026-11-23 | 26.8 KB | ATMOSPHERIC, GLOW, BLUR |
 | 165 | `docs/planned/MILESTONE_AUDIO_BUS_INDEPENDENT_TEST_2026-10-15.md` | Artifact Audio Bus 独立テストビューア | 2026-10-15 | In Progress | 2026-10-16 | 4.1 KB | AUDIO, BUS, INDEPENDENT, TEST |
-| 166 | `docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md` | マイルストーン: オーディオレイヤー統合 | 2026-08-23 | --- | 2026-08-24 | 14.3 KB | AUDIO, LAYER, INTEGRATION |
+| 166 | `docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md` | マイルストーン: オーディオレイヤー統合 | 2026-12-09 | --- | 2026-08-24 | 15.8 KB | AUDIO, LAYER, INTEGRATION |
 | 167 | `docs/planned/MILESTONE_AUDIO_MIXER_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: オーディオミキサー 機能監査 (2026-07-04) | 2026-08-04 | --- | 2026-11-10 | 3.4 KB | AUDIO, MIXER, DESIGN, AUDIT |
 | 168 | `docs/planned/MILESTONE_AUDIO_MIXER_SURFACE_PHASE2_2026-05-25.md` | マイルストーン: Audio Mixer Surface Phase 2 | 2026-08-04 | Partial（Phase 1 mixer surface 基礎実装済み、routing／waveform／永続化と runtime 検証待ち、静的確認 2026-07-29） | 2026-11-10 | 3.3 KB | AUDIO, MIXER, SURFACE, PHASE2 |
 | 169 | `docs/planned/MILESTONE_AUDIO_PLAYBACK_STABILIZATION_2026-03-28.md` | マイルストーン: Audio Playback Stabilization | 2026-08-15 | --- | 2026-08-16 | 9.1 KB | AUDIO, PLAYBACK, STABILIZATION |
@@ -1039,7 +1040,7 @@
 | 396 | `docs/planned/MILESTONE_FRAME_BY_FRAME_ANIMATION_2026-07-03.md` | M-FBF-1 Frame-by-Frame Animation Milestone | 2026-07-03 | Paint Layer／Brush／Onion Skin 基盤は実装済み、専用 Timeline 編集と統合検証が未完了 | 2026-08-16 | 5.9 KB | FRAME, ANIMATION |
 | 397 | `docs/planned/MILESTONE_FRAME_DEBUG_GOAL_FIRST_SUMMARY_2026-05-12.md` | Frame Debug / Goal-First Summary | 2026-08-04 | --- | 2026-11-10 | 4.4 KB | FRAME, DEBUG, GOAL, FIRST, SUMMARY |
 | 398 | `docs/planned/MILESTONE_FSR1_SPATIAL_UPSCALE_RD_2026-11-17.md` | FSR1 空間アップスケール R&D — 画像評価計画 | 2026-11-17 | R&D 計画。製品 GPU render pass 接続・UI・既定値変更・書き出し自動適用は**承認しない**。既存のフレーム描画経路は変更しない。 | 2026-11-23 | 13.3 KB | FSR1, SPATIAL, UPSCALE |
-| 399 | `docs/planned/MILESTONE_GENERATOR_MODIFIER_FIELD_STACK_2026-07-01.md` | Generator / Modifier / Field Stack Migration (2026-07-01) | 2026-07-01 | --- | 2026-08-16 | 11.2 KB | GENERATOR, MODIFIER, FIELD, STACK |
+| 399 | `docs/planned/MILESTONE_GENERATOR_MODIFIER_FIELD_STACK_2026-07-01.md` | Generator / Modifier / Field Stack Migration (2026-07-01) | 2026-07-01 | --- | 2026-08-16 | 13.8 KB | GENERATOR, MODIFIER, FIELD, STACK |
 | 400 | `docs/planned/MILESTONE_GI_POINTWISE_FOUNDATION_2026-07-17.md` | GI / Pointwise Fusion Foundation | 2026-08-15 | In Progress | 2026-08-16 | 3.7 KB | POINTWISE, FOUNDATION |
 | 401 | `docs/planned/MILESTONE_GIZMO_INTERACTION_OWNERSHIP_2026-10-05.md` | ギズモ操作所有者の統一 | 2026-10-05 | In Progress | 2026-10-05 | 10.5 KB | GIZMO, INTERACTION, OWNERSHIP |
 | 402 | `docs/planned/MILESTONE_GLITCH_EFFECTS_PROPOSAL_2026-06-13.md` | グリッジ系動画像エフェクト提案 | 2026-06-13 | --- | 2026-08-16 | 5.7 KB | GLITCH, EFFECTS, PROPOSAL |
@@ -1106,7 +1107,7 @@
 | 463 | `docs/planned/MILESTONE_LAYER_MASK_STANDALONE_TEST_2026-10-16.md` | レイヤーマスク独立テスト | 2026-11-17 | In Progress（CPU契約・Project round-trip・GPU統合ケース・独立GUI/MCP executableをソース追加済み。ビルド／runtime受入は未確認） | 2026-11-23 | 7.9 KB | LAYER, MASK, STANDALONE, TEST |
 | 464 | `docs/planned/MILESTONE_LAYER_MODIFIER_SYSTEM_2026-06-13.md` | 実装案: M-LYR-MOD Layer Modifier System (Blender-style Deformers) | 2026-08-15 | 未実装 | 2026-08-16 | 7.1 KB | LAYER, MODIFIER, SYSTEM |
 | 465 | `docs/planned/MILESTONE_LAYER_PARENT_VISUAL_2026-04-10.md` | レイヤー親子関係の視覚化 | 2026-08-15 | --- | 2026-08-16 | 3.3 KB | LAYER, PARENT, VISUAL |
-| 466 | `docs/planned/MILESTONE_LAYER_PHYSICS_COMPONENT_2026-06-13.md` | 実装案: M-LYR-PHYS Layer Physics Component | 2026-10-20 | 部分完了（Collision 設定の Inspector/JSON、RigidBody/SoftBody bounds 同期、Circle collider 再構築、Polygon collider の Core〜UI 導線、component.joint レイヤー間ジョイント（Distance/Pin）、Fluid/Liquid の Components 専用編集項目を実装。Fluid/Liquid の Core・D3D12描画契約テストとD3D12/Vulkan headless parityを確認。通常アプリ画面でのruntime確認、ジョイントのアンカー編集・revolute角制限、Fracture/Fluid の共通 component 評価統合、複数レイヤー接触のruntime parityは未完了） | 2026-10-20 | 32.1 KB | LAYER, PHYSICS, COMPONENT |
+| 466 | `docs/planned/MILESTONE_LAYER_PHYSICS_COMPONENT_2026-06-13.md` | 実装案: M-LYR-PHYS Layer Physics Component | 2026-12-09 | 部分完了（Collision/Polygon collider と共有 rigid world、Distance/Pin/Hinge/Spring/Rope/Slider/Wheel/Weld、revolute・wheel motor、個別 local anchor、viewport anchor 編集を実装。剛体落下とjoint motionのheadless visual fixtureを追加。今回の変更に対するbuild/test/runtime確認、rigid seekのsolver内部状態、Fracture/Fluid共通component評価、複数レイヤー接触parityは未確認） | 2026-12-09 | 37.8 KB | LAYER, PHYSICS, COMPONENT |
 | 467 | `docs/planned/MILESTONE_LAYER_SOLO_VIEW_DILIGENT_2026-03-26.md` | Layer Solo View (Diligent) Milestone | 2026-08-15 | --- | 2026-11-10 | 15.1 KB | LAYER, SOLO, VIEW, DILIGENT |
 | 468 | `docs/planned/MILESTONE_LAYER_STYLE_PRESETS_2026-04-10.md` | レイヤースタイルプリセットの実装 | 2026-04-10 | --- | 2026-11-10 | 3.8 KB | LAYER, STYLE, PRESETS |
 | 469 | `docs/planned/MILESTONE_LAYER_THUMBNAIL_PREVIEW_2026-04-10.md` | レイヤーサムネイルプレビューの実装 | 2026-08-15 | --- | 2026-08-16 | 2.9 KB | LAYER, THUMBNAIL, PREVIEW |
@@ -1183,7 +1184,7 @@
 | 540 | `docs/planned/MILESTONE_NEURODIVERSITY_ACCESSIBILITY_2026-08-08.md` | Neurodiversity Accessibility (2026-08-08) | 2026-08-08 | ** 部分実装（N-1 Calm UIテーマのトークン適用済み。輝度上限・点滅検出は未完了） | 2026-08-16 | 17.3 KB | NEURODIVERSITY, ACCESSIBILITY |
 | 541 | `docs/planned/MILESTONE_NEW_FEATURE_IMPLEMENTATION_INDEX_2026-11-29.md` | 新機能実装案 索引（33 件・1 機能 1 ファイル） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 7.3 KB | NEW, FEATURE, IMPLEMENTATION, INDEX |
 | 542 | `docs/planned/MILESTONE_NEW_IMAGE_RND_IDEAS_2026-11-16.md` | 新規画像処理 R&D 候補メモ | 2026-11-16 | Not Started | 2026-11-23 | 7.2 KB | NEW, IMAGE, RND, IDEAS |
-| 543 | `docs/planned/MILESTONE_NFP01_OFFLINE_FXAA_2026-11-29.md` | MILESTONE: 最終レンダーへの FXAA 配線（#01） | 2026-12-08 | 実装済み（2026-12-08 に実コードで確認。実装日は不明） | 2026-11-30 | 3.5 KB | NFP01, OFFLINE, FXAA |
+| 543 | `docs/planned/MILESTONE_NFP01_OFFLINE_FXAA_2026-11-29.md` | MILESTONE: 最終レンダーへの FXAA 配線（#01） | 2026-12-08 | 実装済み（2026-12-08 に実コードで確認。実装日は不明） | 2026-12-08 | 3.5 KB | NFP01, OFFLINE, FXAA |
 | 544 | `docs/planned/MILESTONE_NFP02_OFFLINE_MSAA_2026-11-29.md` | MILESTONE: 最終レンダーへの MSAA 4x 配線（#02） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP02, OFFLINE, MSAA |
 | 545 | `docs/planned/MILESTONE_NFP03_LAYER_HISTORY_INVALIDATION_2026-11-29.md` | MILESTONE: 時間履歴スロットの明示的解放（#03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | NFP03, LAYER, HISTORY, INVALIDATION |
 | 546 | `docs/planned/MILESTONE_NFP04_ACCUMULATOR_PASS_TRAILS_2026-11-29.md` | MILESTONE: AccumulatorPass の実利用（トレイル／長時間露光）（#04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP04, ACCUMULATOR, PASS, TRAILS |
@@ -1197,7 +1198,7 @@
 | 554 | `docs/planned/MILESTONE_NFP12_TEMPO_GRID_SNAP_2026-11-29.md` | MILESTONE: 既存キーのテンポグリッド・スナップ（#12） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP12, TEMPO, GRID, SNAP |
 | 555 | `docs/planned/MILESTONE_NFP13_COMPOSITION_SEARCH_2026-11-29.md` | MILESTONE: 構造化されたコンポジション検索 UI（#13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP13, COMPOSITION, SEARCH |
 | 556 | `docs/planned/MILESTONE_NFP14_CUSTOM_EXPRESSION_BUILTINS_2026-11-29.md` | MILESTONE: カスタム式関数レジストリの公開（#14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP14, CUSTOM, EXPRESSION, BUILTINS |
-| 557 | `docs/planned/MILESTONE_NFP15_HEALTH_PROBLEM_VIEW_DOCK_2026-11-29.md` | MILESTONE: Health Dashboard / Problem View のドック公開（#15） | 2026-12-08 | Phase 1–2 実装済み（2026-12-08）。対象 TU のコンパイル確認までで、画面での開閉・ナビゲーションは未確認。 | 2026-11-30 | 4.0 KB | NFP15, HEALTH, PROBLEM, VIEW, DOCK |
+| 557 | `docs/planned/MILESTONE_NFP15_HEALTH_PROBLEM_VIEW_DOCK_2026-11-29.md` | MILESTONE: Health Dashboard / Problem View のドック公開（#15） | 2026-12-08 | Phase 1–2 実装済み（2026-12-08）。対象 TU のコンパイル確認までで、画面での開閉・ナビゲーションは未確認。 | 2026-12-08 | 4.0 KB | NFP15, HEALTH, PROBLEM, VIEW, DOCK |
 | 558 | `docs/planned/MILESTONE_NFP16_SNAPSHOT_COMPARE_DOCK_2026-11-29.md` | MILESTONE: Snapshot Compare のドック公開（#16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP16, SNAPSHOT, COMPARE, DOCK |
 | 559 | `docs/planned/MILESTONE_NFP17_TEMPLATE_PARAM_WRITE_BACK_2026-11-29.md` | MILESTONE: テンプレートパラメータの書き戻し（#17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | NFP17, TEMPLATE, PARAM, WRITE, BACK |
 | 560 | `docs/planned/MILESTONE_NFP18_DEPTH_FLASH_FILL_2026-11-29.md` | MILESTONE: 深度連動フラッシュ／ストロボフィル（#18） | 2026-11-29 | Not Started（設計・評価計画のみ・未ビルド） | 2026-11-30 | 3.9 KB | NFP18, DEPTH, FLASH, FILL |
@@ -1217,7 +1218,7 @@
 | 574 | `docs/planned/MILESTONE_NFP32_METADATA_VECTOR_CONSUMER_2026-11-29.md` | MILESTONE: コンポジション特徴ベクトルの実利用（#32） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP32, METADATA, VECTOR, CONSUMER |
 | 575 | `docs/planned/MILESTONE_NFP33_COLOR_CONSTRAINTS_ENFORCEMENT_2026-11-29.md` | MILESTONE: Color Constraints の評価・保存接続（#33） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP33, COLOR, CONSTRAINTS, ENFORCEMENT |
 | 576 | `docs/planned/MILESTONE_NLE_CORE_COMPLETION_2026-08-21.md` | マイルストーン: NLE Core 完成度向上(編集操作・OTIO・Undo) | 2026-08-21 | In Progress | 2026-08-22 | 7.2 KB | NLE, CORE, COMPLETION |
-| 577 | `docs/planned/MILESTONE_NOISE_LAYER_2026-08-24.md` | MILESTONE: 独立ノイズレイヤー（ArtifactNoiseLayer） | 2026-08-30 | In Progress（コア実装・詳細設定付き作成導線・プリセット選択 UI・Automation API・GPU compute 経路を実装済み。アニメーション、runtime parity は未完了） | 2026-08-31 | 5.5 KB | NOISE, LAYER |
+| 577 | `docs/planned/MILESTONE_NOISE_LAYER_2026-08-24.md` | MILESTONE: 独立ノイズレイヤー（ArtifactNoiseLayer） | 2026-12-09 | In Progress（コア実装・詳細設定付き作成導線・プリセット選択 UI・Automation API・GPU compute 経路を実装済み。アニメーション、runtime parity は未完了） | 2026-08-31 | 12.0 KB | NOISE, LAYER |
 | 578 | `docs/planned/MILESTONE_NRD_RAY_TRACING_DENOISER_2026-07-19.md` | Milestone: NRD Ray-Tracing Denoiser Integration | 2026-08-04 | --- | 2026-12-07 | 3.5 KB | NRD, RAY, TRACING, DENOISER |
 | 579 | `docs/planned/MILESTONE_NUMA_AWARE_RUNTIME_2026-08-14.md` | NUMA-Aware Runtime Foundation Milestone | 2026-08-15 | Not Started | 2026-08-16 | 5.7 KB | NUMA, AWARE, RUNTIME |
 | 580 | `docs/planned/MILESTONE_OBJECT_FRACTURE_EFFECT_2026-03-25.md` | マイルストーン: Object Fracture / Shatter Effect | 2026-08-31 | --- | 2026-11-10 | 12.9 KB | OBJECT, FRACTURE, EFFECT |
@@ -1244,306 +1245,308 @@
 | 601 | `docs/planned/MILESTONE_PERFORMANCE_STABILITY_PROGRAM_2026-04-28.md` | マイルストーン: Performance Stability Program | 2026-04-28 | --- | 2026-08-16 | 7.7 KB | PERFORMANCE, STABILITY, PROGRAM |
 | 602 | `docs/planned/MILESTONE_PHOTOSHOP_LIKE_IMAGE_EDITING_2026-04-11.md` | Milestone: Photoshop-like Image Editing in ArtifactCore (2026-04-11) | 2026-04-11 | --- | 2026-11-10 | 4.6 KB | PHOTOSHOP, LIKE, IMAGE, EDITING |
 | 603 | `docs/planned/MILESTONE_PHYSICAL_MOTION_BLUR_2026-06-07.md` | Physical Motion Blur Milestone | 2026-08-15 | --- | 2026-11-23 | 10.5 KB | PHYSICAL, MOTION, BLUR |
-| 604 | `docs/planned/MILESTONE_PHYSICS_LOD_2026-08-05.md` | 物理LOD導入マイルストーン | 2026-08-05 | --- | 2026-08-16 | 8.1 KB | PHYSICS, LOD |
-| 605 | `docs/planned/MILESTONE_PHYSICS_PRODUCTION_HARDENING.md` | MILESTONE: Physics/Simulation Production Hardening | 2026-08-04 | --- | 2026-08-16 | 13.1 KB | PHYSICS, PRODUCTION, HARDENING |
-| 606 | `docs/planned/MILESTONE_PHYSICS_TESTBENCH_SOFT_BODY_2026-10-08.md` | Physics Testbench: Soft Body First | 2026-10-08 | Not Started | 2026-10-08 | 5.4 KB | PHYSICS, TESTBENCH, SOFT, BODY |
-| 607 | `docs/planned/MILESTONE_PICK_WHIP_UI_2026-06-02.md` | M-MOTION-4 Pick-Whip UI for Property Linking (2026-06-02) | 2026-06-02 | --- | 2026-11-10 | 4.5 KB | PICK, WHIP |
-| 608 | `docs/planned/MILESTONE_PLANAR_TRACKER_2026-08-01.md` | プレーナートラッカー 実装マイルストーン | 2026-09-09 | --- | 2026-09-10 | 10.1 KB | PLANAR, TRACKER |
-| 609 | `docs/planned/MILESTONE_PLANE_LAYER_DIALOG_2026-04-04.md` | 平面レイヤー設定ダイアログ リデザイン マイルストーン | 2026-12-05 | --- | 2026-12-05 | 4.2 KB | PLANE, LAYER, DIALOG |
-| 610 | `docs/planned/MILESTONE_PLAYBACK_CONTROL_DESIGN_AUDIT_2026-07-04.md` | MILESTONE_PLAYBACK_CONTROL_DESIGN_AUDIT_2026-07-04 | 2026-07-04 | --- | 2026-07-25 | 9.6 KB | PLAYBACK, CONTROL, DESIGN, AUDIT |
-| 611 | `docs/planned/MILESTONE_PLAYBACK_DIAGNOSTIC_LOGGING_2026-08-08.md` | プレビュー再生診断ログ自動出力 & デバッグ基盤整備 (2026-08-08) | 2026-08-08 | ** Phase 1〜4 とレンダー／エンコード診断の静的実装済み（実動作確認待ち）。再生要求から Paused / Stopped / 開始拒否まで、およびレンダーキュー開始からエンコーダ終了までを常時保存し、終了理由と自動診断を付与する。 | 2026-08-16 | 16.8 KB | PLAYBACK, DIAGNOSTIC, LOGGING |
-| 612 | `docs/planned/MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md` | Milestone: Playback State Contract and Transport Cohesion | 2026-05-31 | --- | 2026-08-16 | 5.6 KB | PLAYBACK, STATE, CONTRACT, AND, TRANSPORT |
-| 613 | `docs/planned/MILESTONE_PLUGIN_PRODUCTION_HARDENING.md` | MILESTONE: Plugin System Production Hardening | 2026-08-04 | --- | 2026-08-16 | 18.3 KB | PLUGIN, PRODUCTION, HARDENING |
-| 614 | `docs/planned/MILESTONE_PLUGIN_SYSTEM_2026-03-28.md` | プラグインシステム Milestone | 2026-03-28 | 計画中 | 2026-08-16 | 8.7 KB | PLUGIN, SYSTEM |
-| 615 | `docs/planned/MILESTONE_PLUGIN_SYSTEM_COMPLETION_2026-07-25.md` | MILESTONE_PLUGIN_SYSTEM_COMPLETION_2026-07-25 | 2026-08-04 | Partial（DLL plugin loading、callback、layer factory scan、property groups を実装済み。subprocess runner、sample plugin、hot reload、runtime 検証は未完了） | 2026-11-10 | 5.5 KB | PLUGIN, SYSTEM, COMPLETION |
-| 616 | `docs/planned/MILESTONE_PMD_FILE_IMPORT_SUPPORT_2026-04-19.md` | マイルストーン: PMD ファイルインポート対応 | 2026-04-19 | Phase 1 の最小デコーダ・検出は実装済み相当、マテリアル／ボーン表示／モーフ／runtime 受入れ待ち | 2026-11-10 | 9.0 KB | PMD, FILE, IMPORT, SUPPORT |
-| 617 | `docs/planned/MILESTONE_PMD_VMD_LOTTIE_IMPORT_2026-04-19.md` | マイルストーン: PMD / PMX / VMD / Lottie インポート対応 | 2026-08-15 | --- | 2026-11-10 | 6.5 KB | PMD, VMD, LOTTIE, IMPORT |
-| 618 | `docs/planned/MILESTONE_PR_STYLE_REMEDIATION_2026-06-16.md` | Milestone M-PR-STYLE-1: ArtifactPr Style 違反修正 | 2026-06-16 | --- | 2026-07-25 | 17.1 KB | STYLE, REMEDIATION |
-| 619 | `docs/planned/MILESTONE_PRECOMPOSE_BREADCRUMB_DUPLICATE_2026-09-10.md` | Precompose 改善 B+F: パンくず移動と複製管理 | 2026-09-10 | Not Started | 2026-09-10 | 13.4 KB | PRECOMPOSE, BREADCRUMB, DUPLICATE |
-| 620 | `docs/planned/MILESTONE_PRECOMPOSE_VIEWER_TEST_2026-10-15.md` | プリコンポーズ独立GUI・MCPテスト | 2026-10-16 | 実装済み、ビルド・実行未確認（依頼により省略）。 | 2026-10-16 | 36.5 KB | PRECOMPOSE, VIEWER, TEST |
-| 621 | `docs/planned/MILESTONE_PREVIEW_PLAYBACK_PERFORMANCE_LOW_LEVEL_AI_2026-05-23.md` | Preview Playback Performance - Low Level AI Implementation Milestone | 2026-05-23 | --- | 2026-07-25 | 8.4 KB | PREVIEW, PLAYBACK, PERFORMANCE, LOW, LEVEL |
-| 622 | `docs/planned/MILESTONE_PRO_MONITORING_SCOPES_2026-08-08.md` | Professional Monitoring Scopes Expansion (2026-08-08) | 2026-08-08 | ** 一部実装（Phase 1a Histogram 統合済み、残作業あり） | 2026-08-16 | 11.9 KB | PRO, MONITORING, SCOPES |
-| 623 | `docs/planned/MILESTONE_PROCEDURAL_3D_GENERATORS_MIR_TAO_2026-06-26.md` | Procedural 3D Generators Milestone | 2026-06-26 | Implementation present through the authoring/render/input/preset slices; | 2026-08-16 | 15.0 KB | PROCEDURAL, GENERATORS, MIR, TAO |
-| 624 | `docs/planned/MILESTONE_PRODUCTION_EMISSIVE_BLOOM_2026-08-08.md` | Production Emissive + GPU Bloom Pipeline (2026-08-08) | 2026-08-08 | ** Emissive入力とCPU／参照Bloomあり / GPU final post-process未接続 | 2026-08-16 | 10.0 KB | PRODUCTION, EMISSIVE, BLOOM |
-| 625 | `docs/planned/MILESTONE_PRODUCTION_IMAGE_EFFECT_CONTROLS_2026-08-20.md` | Production Image Effect Controls | 2026-11-26 | In Progress | 2026-11-26 | 58.4 KB | PRODUCTION, IMAGE, EFFECT, CONTROLS |
-| 626 | `docs/planned/MILESTONE_PRODUCTION_VOLUME_VOXEL_PIPELINE_2026-08-08.md` | Production Volume / Voxel Pipeline (2026-08-08) | 2026-08-08 | ** Core 参照実装あり / Artifact 統合未着手 | 2026-08-16 | 14.6 KB | PRODUCTION, VOLUME, VOXEL, PIPELINE |
-| 627 | `docs/planned/MILESTONE_PROFESSIONAL_MEDIA_MATERIALS_2026-07-16.md` | Professional Media Materials Support (2026-07-16) | 2026-07-16 | --- | 2026-11-10 | 9.6 KB | PROFESSIONAL, MEDIA, MATERIALS |
-| 628 | `docs/planned/MILESTONE_PROFESSIONAL_SOFT_BODY_2026-07-11.md` | マイルストーン: Professional Soft Body / Cloth System | 2026-09-22 | In Progress | 2026-09-22 | 7.2 KB | PROFESSIONAL, SOFT, BODY |
-| 629 | `docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md` | マイルストーン: Project / Asset Workflow | 2026-03-27 | --- | 2026-08-16 | 10.6 KB | PROJECT, ASSET, WORKFLOW |
-| 630 | `docs/planned/MILESTONE_PROJECT_AUTO_SAVE_2026-04-10.md` | プロジェクト自動保存機能 | 2026-04-10 | --- | 2026-11-10 | 3.6 KB | PROJECT, AUTO, SAVE |
-| 631 | `docs/planned/MILESTONE_PROJECT_FILE_VALIDATION_SPELL_CHECK_2026-03-26.md` | Project File Validation / Spell Check Milestone | 2026-08-15 | --- | 2026-11-10 | 5.1 KB | PROJECT, FILE, VALIDATION, SPELL, CHECK |
-| 632 | `docs/planned/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12.md` | Project Health / Problem View - Phase 1 Execution | 2026-05-12 | --- | 2026-08-16 | 5.1 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE1 |
-| 633 | `docs/planned/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE2_2026-05-25.md` | マイルストーン: Project Health Problem View Phase 2 | 2026-08-04 | 計画中 | 2026-11-10 | 3.2 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE2 |
-| 634 | `docs/planned/MILESTONE_PROJECT_INTERPROCESS_COPY_2026-06-05.md` | マイルストーン: Project Interprocess Copy | 2026-06-05 | --- | 2026-08-16 | 10.0 KB | PROJECT, INTERPROCESS, COPY |
-| 635 | `docs/planned/MILESTONE_PROJECT_MANAGER_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: プロジェクトマネージャ 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 14.2 KB | PROJECT, MANAGER, DESIGN, AUDIT |
-| 636 | `docs/planned/MILESTONE_PROJECT_METADATA_COLLECTOR_2026-07-09.md` | MILESTONE: 汎用メタデータ収集基盤（Project Visitor / Collector） | 2026-08-15 | Phase 1A Completed (static verified 2026-07-22; runtime/build verification pending) | 2026-08-16 | 13.7 KB | PROJECT, METADATA, COLLECTOR |
-| 637 | `docs/planned/MILESTONE_PROJECT_TEMPLATE_GALLERY_2026-06-16.md` | M-TEMPLATE-1 Project Template Gallery Milestone | 2026-06-16 | --- | 2026-08-16 | 15.2 KB | PROJECT, TEMPLATE, GALLERY |
-| 638 | `docs/planned/MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03.md` | Project View Search / Filter / Presentation | 2026-08-15 | 実装完了（runtime検証待ち） | 2026-11-10 | 8.3 KB | PROJECT, VIEW, SEARCH, FILTER, PRESENTATION |
-| 639 | `docs/planned/MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03_EXECUTION.md` | Project View Search / Filter / Presentation Execution Memo | 2026-08-04 | --- | 2026-11-10 | 8.2 KB | PROJECT, VIEW, SEARCH, FILTER, PRESENTATION |
-| 640 | `docs/planned/MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md` | マイルストーン: Project View Tile Mode | 2026-08-15 | Phase 1〜5主要実装済み、Phase 3/6・runtime/性能/責務境界検証 pending | 2026-08-16 | 8.8 KB | PROJECT, VIEW, TILE, MODE |
-| 641 | `docs/planned/MILESTONE_PROJECTED_FRAME_GIZMO_2026-09-21.md` | M-VP-PFRAME-1: Projected Frame Gizmo 仕上げ（分離・残項目・runtime受入） | 2026-09-21 | In Progress（2026-09-21 にリサイズガイドを実装。クラス分離と runtime 受入は未着手） | 2026-09-22 | 7.5 KB | PROJECTED, FRAME, GIZMO |
-| 642 | `docs/planned/MILESTONE_PROPERTY_KEYFRAME_EXECUTION_PLAN_2026-03-25.md` | マイルストーン: Property / Keyframe 統合 実行計画 | 2026-08-15 | --- | 2026-11-10 | 7.6 KB | PROPERTY, KEYFRAME, EXECUTION, PLAN |
-| 643 | `docs/planned/MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md` | Property Keyframe Unification | 2026-08-15 | --- | 2026-11-10 | 8.1 KB | PROPERTY, KEYFRAME, UNIFICATION |
-| 644 | `docs/planned/MILESTONE_PROPERTY_MODULATION_2026-08-29.md` | マイルストーン: Property Modulation 基盤（Bitwig 着想） | 2026-08-29 | Phase 1 Core 実装済み・Effect と layer opacity の評価接続、effect property の最小編集導線まで実装。詳細管理 UI は未着手 | 2026-08-31 | 6.4 KB | PROPERTY, MODULATION |
-| 645 | `docs/planned/MILESTONE_PROPERTY_REFERENCE_LINKING_2026-05-11.md` | Milestone: Property Reference Linking / Pick Whip | 2026-08-15 | --- | 2026-08-16 | 5.3 KB | PROPERTY, REFERENCE, LINKING |
-| 646 | `docs/planned/MILESTONE_PROPERTY_RESET_BUTTONS_2026-04-10.md` | プロパティリセットボタンの追加 | 2026-08-15 | --- | 2026-11-10 | 4.4 KB | PROPERTY, RESET, BUTTONS |
-| 647 | `docs/planned/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_INSPECTOR_LAYOUT_2026-04-03.md` | Milestone: Property Widget Row Alignment / Inspector Layout (2026-04-03) | 2026-04-03 | --- | 2026-08-16 | 9.6 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, INSPECTOR |
-| 648 | `docs/planned/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_PHASE1_EXECUTION_2026-04-03.md` | Property Widget Row Alignment / Phase 1 Execution (2026-04-03) | 2026-04-03 | --- | 2026-08-16 | 2.8 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, PHASE1 |
-| 649 | `docs/planned/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_PHASE2_EXECUTION_2026-04-03.md` | Property Widget Row Alignment / Phase 2 Execution (2026-04-03) | 2026-04-03 | --- | 2026-08-16 | 2.9 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, PHASE2 |
-| 650 | `docs/planned/MILESTONE_PROPERTY_WIDGET_UPDATE_CLEANUP_THEME_2026-04-02.md` | Milestone: Property Widget Update / Cleanup / Theme Ownership (2026-04-02) | 2026-08-04 | --- | 2026-11-10 | 7.4 KB | PROPERTY, WIDGET, UPDATE, CLEANUP, THEME |
-| 651 | `docs/planned/MILESTONE_PROXY_QUALITY_TOGGLE_UI_2026-06-01.md` | Milestone: Proxy Quality Toggle in Preview UI | 2026-08-15 | --- | 2026-08-16 | 6.1 KB | PROXY, QUALITY, TOGGLE |
-| 652 | `docs/planned/MILESTONE_PROXY_WORKFLOW_2026-03-29.md` | Milestone: Proxy Workflow (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 5.0 KB | PROXY, WORKFLOW |
-| 653 | `docs/planned/MILESTONE_PUPPET_ENGINE_2026-03-29.md` | Milestone: OpenCV Puppet Engine (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 7.4 KB | PUPPET, ENGINE |
-| 654 | `docs/planned/MILESTONE_PYRO_DOMAIN_LAYER_INTEGRATION_2026-09-27.md` | M-PYRO-1: Pyro Domain のレイヤー統合（燃焼・火・煙の emitting 経路） | 2026-10-28 | In Progress（resolution-scaled effect profile、爆発向けradial velocity source、Diligent GPU volume raymarch、任意の時間変化ディテールと実験的な煙の自己遮蔽を追加。FireAndSmoke transferと5 profileをD3D12/Vulkanで検証。細部の品質、Composition描画への接続、preview/render queue parityは未完了） | 2026-10-29 | 108.7 KB | PYRO, DOMAIN, LAYER, INTEGRATION |
-| 655 | `docs/planned/MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md` | Milestone: Python API & Scripting Console (M-PY-1) | 2026-11-20 | --- | 2026-11-24 | 7.5 KB | PYTHON, API, SCRIPTING |
-| 656 | `docs/planned/MILESTONE_QADS_FLOATING_SURFACE_STABILIZATION_2026-05-16.md` | Milestone: QADS Floating Surface Stabilization | 2026-05-16 | --- | 2026-08-16 | 5.9 KB | QADS, FLOATING, SURFACE, STABILIZATION |
-| 657 | `docs/planned/MILESTONE_QSS_DECOMMISSION_COMMONSTYLE_2026-04-03.md` | Milestone: QSS Decommission / CommonStyle Path to QCommonStyle (2026-04-03) | 2026-08-04 | --- | 2026-11-10 | 6.1 KB | QSS, DECOMMISSION, COMMONSTYLE |
-| 658 | `docs/planned/MILESTONE_QSS_EXORCISM_PROPERTY_THEME_2026-04-02.md` | Milestone: QSS Exorcism / Property Theme Ownership (2026-04-02) | 2026-08-04 | --- | 2026-11-10 | 4.8 KB | QSS, EXORCISM, PROPERTY, THEME |
-| 659 | `docs/planned/MILESTONE_QSS_REDUCTION_2026-03-31.md` | QSS Reduction / Style Ownership Milestone (2026-03-31) | 2026-08-04 | --- | 2026-11-10 | 4.0 KB | QSS, REDUCTION |
-| 660 | `docs/planned/MILESTONE_QUANTUM_GLITCH_WAVEFUNCTION_COLLAPSE_2026-06-13.md` | Milestone: QuantumGlitch / WavefunctionCollapse | 2026-08-04 | --- | 2026-11-10 | 6.7 KB | QUANTUM, GLITCH, WAVEFUNCTION, COLLAPSE |
-| 661 | `docs/planned/MILESTONE_RAM_PREVIEW_CACHE_2026-03-26.md` | RAM Preview Cache Milestone | 2026-08-15 | In Progress（range／prewarm／priority／独自RAM cache 実装済み、playback統合／runtime検証待ち） | 2026-11-10 | 5.8 KB | RAM, PREVIEW, CACHE |
-| 662 | `docs/planned/MILESTONE_RAM_PREVIEW_RANGE_POLICY_AND_PRIORITY_2026-05-31.md` | Milestone: RAM Preview Range Policy and Priority | 2026-08-15 | --- | 2026-08-16 | 8.3 KB | RAM, PREVIEW, RANGE, POLICY, AND |
-| 663 | `docs/planned/MILESTONE_RAM_PREVIEW_RANGE_POLICY_AND_PRIORITY_PHASE1_EXECUTION_2026-05-31.md` | MILESTONE: RAM Preview Range Policy and Priority - Phase 1 Execution | 2026-08-04 | --- | 2026-11-10 | 6.8 KB | RAM, PREVIEW, RANGE, POLICY, AND |
-| 664 | `docs/planned/MILESTONE_RAM_PREVIEW_RANGE_POLICY_AND_PRIORITY_PHASE2_EXECUTION_2026-06-24.md` | MILESTONE: RAM Preview Range Policy and Priority - Phase 2 Execution | 2026-08-04 | --- | 2026-11-10 | 2.9 KB | RAM, PREVIEW, RANGE, POLICY, AND |
-| 665 | `docs/planned/MILESTONE_RAY_TRACING_DX_VULKAN_2026-05-16.md` | Milestone: DX12/Vulkan Ray Tracing Integration | 2026-05-16 | --- | 2026-12-06 | 21.0 KB | RAY, TRACING, VULKAN |
-| 666 | `docs/planned/MILESTONE_RAYTRACING_EFFECTS_2026-03-25.md` | Milestone: レイトレ系エフェクト段階導入 (2026-03-25) | 2026-08-04 | --- | 2026-11-10 | 14.6 KB | RAYTRACING, EFFECTS |
-| 667 | `docs/planned/MILESTONE_REACTION_DIFFUSION_BLUR_2026-06-13.md` | Milestone: ReactionDiffusionBlur (自己組織化・細胞分裂ブラー) | 2026-06-13 | --- | 2026-08-16 | 7.4 KB | REACTION, DIFFUSION, BLUR |
-| 668 | `docs/planned/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md` | Milestone: ReactionDiffusionStylizer (反応拡散スタイライザー / 自律絵画化) | 2026-08-04 | --- | 2026-11-10 | 7.5 KB | REACTION, DIFFUSION, STYLIZER |
-| 669 | `docs/planned/MILESTONE_REACTIVE_EVENT_EDITOR_WINDOW_2026-03-29.md` | Reactive Event Editor Window Milestone | 2026-07-25 | --- | 2026-07-25 | 5.6 KB | REACTIVE, EVENT, EDITOR, WINDOW |
-| 670 | `docs/planned/MILESTONE_REACTIVE_EVENT_SYSTEM_2026-03-28.md` | Milestone: リアクティブイベントシステム (2026-03-28) | 2026-03-28 | --- | 2026-07-25 | 18.8 KB | REACTIVE, EVENT, SYSTEM |
-| 671 | `docs/planned/MILESTONE_REACTIVE_EVENTS_ENGINE_2026-07-25.md` | MILESTONE_REACTIVE_EVENTS_ENGINE_2026-07-25 | 2026-07-25 | ✅ Complete (4/4) | 2026-07-26 | 4.7 KB | REACTIVE, EVENTS, ENGINE |
-| 672 | `docs/planned/MILESTONE_REACTIVE_STATE_FIELD_AUTHORING_2026-07-13.md` | Reactive State & Field Authoring Roadmap | 2026-07-13 | In Progress | 2026-07-25 | 12.2 KB | REACTIVE, STATE, FIELD, AUTHORING |
-| 673 | `docs/planned/MILESTONE_RENDER_BOUNDARY_SAFETY_GATE_2026-04-21.md` | M-IR-9 Render Boundary Safety Gate | 2026-08-15 | 観測・snapshot・fallback の安全基盤は整備済み、低レベル依存の縮小と runtime 受入れ待ち | 2026-08-16 | 5.1 KB | RENDER, BOUNDARY, SAFETY, GATE |
-| 674 | `docs/planned/MILESTONE_RENDER_FARM_DESIGN_2026-06-16.md` | M-RE-2 Render Farm Foundation Milestone | 2026-06-16 | --- | 2026-08-16 | 22.0 KB | RENDER, FARM, DESIGN |
-| 675 | `docs/planned/MILESTONE_RENDER_FORMAT_EXPANSION_2026-06-16.md` | M-EXPORT-1 Render Format Expansion Milestone | 2026-06-16 | --- | 2026-08-16 | 20.6 KB | RENDER, FORMAT, EXPANSION |
-| 676 | `docs/planned/MILESTONE_RENDER_INTELLIGENCE_TOOLKIT_2026-07-18.md` | Render Intelligence Toolkit | 2026-08-15 | Phase 1 partial / Phase 2-5 pending | 2026-08-16 | 17.3 KB | RENDER, INTELLIGENCE, TOOLKIT |
-| 677 | `docs/planned/MILESTONE_RENDER_OUTPUT_FEEL_REFINEMENT_2026-03-27.md` | Render / Output Feel Refinement Milestone | 2026-03-27 | 実装中（Phase 1 完了） | 2026-11-10 | 21.0 KB | RENDER, OUTPUT, FEEL, REFINEMENT |
-| 678 | `docs/planned/MILESTONE_RENDER_PATH_DECOMPOSITION_2026-03-31.md` | マイルストーン: Render Path Decomposition / Buffer Migration | 2026-08-15 | Typed buffer／cache／GPU upload 基盤は実装済み、QImage経路縮小・pass契約・runtime検証 pending | 2026-08-16 | 8.4 KB | RENDER, PATH, DECOMPOSITION |
-| 679 | `docs/planned/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md` | MILESTONE: Render Preflight / Output Safety Check | 2026-08-15 | --- | 2026-08-16 | 5.8 KB | RENDER, PREFLIGHT |
-| 680 | `docs/planned/MILESTONE_RENDER_QUEUE_2026-03-22.md` | MILESTONE_RENDER_QUEUE_2026-03-22 | 2026-03-22 | queue 基本操作・preflight・batch／farm の基盤は実装済み、長時間運用と復旧受入れ待ち | 2026-08-16 | 5.7 KB | RENDER, QUEUE |
-| 681 | `docs/planned/MILESTONE_RENDER_QUEUE_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: レンダーキュー 機能監査 (2026-07-04) | 2026-08-04 | --- | 2026-11-10 | 3.3 KB | RENDER, QUEUE, DESIGN, AUDIT |
-| 682 | `docs/planned/MILESTONE_RENDER_QUEUE_ENCODING_2026-04-01.md` | Milestone: Render Queue Hardware Encoding Support (M-RQ-ENC-1) | 2026-08-04 | --- | 2026-11-10 | 6.2 KB | RENDER, QUEUE, ENCODING |
-| 683 | `docs/planned/MILESTONE_RENDER_QUEUE_GPU_BACKEND_2026-04-03.md` | マイルストーン: Render Queue GPU Backend Selection / Fallback | 2026-08-04 | --- | 2026-11-10 | 3.5 KB | RENDER, QUEUE, GPU, BACKEND |
-| 684 | `docs/planned/MILESTONE_RENDER_QUEUE_PARTICLE_VISUAL_RND_2026-11-18.md` | RenderQueue パーティクル描画 視覚品質 R&D 評価計画 | 2026-11-19 | 評価計画策定済み / baseline 取得前 | 2026-11-23 | 10.0 KB | RENDER, QUEUE, PARTICLE, VISUAL, RND |
-| 685 | `docs/planned/MILESTONE_RENDER_THREAD_SEPARATION_FEASIBILITY_2026-10-16.md` | Render Thread Separation — Phase 4 Feasibility & Design | 2026-10-19 | In Progress — active packet-order paths, Particle / retained Billboard / transferred Gizmo / solid and textured 3D Card / bounded 3D shape triangle / warm-atlas ordinary and transformed GlyphText deferred parity with distinct-glyph and post-seed atlas-update image assertions, projector fallback, offscreen target continuity, the bounded asynchronous base-to-overlay recording window, Composition point-light and channel-inspection frame images, the Cloner async-dispatch → immediate-clear → CPU-fallback image contract, renderer-owned viewport color / channel-display passes, and production Composition FXAA command recording on a dedicated Deferred Context with shadow-map overlap. Production Composition controller frames are saved as PNGs. The current source Spot synchronous control and Deferred shadow-overlap test pass; each backend was exercised in separate processes. Point cases also pass on Vulkan and assert that deferred FXAA work completed. The Composition frame output and `present` still run on the caller thread, so GUI rendering is not yet generally non-blocking. The focused synthetic renderer-owned deferred-compute case passes on D3D12 and Vulkan and writes byte-identical PNGs; the full Cloner contract suite timed out when run without a filter. | 2026-10-19 | 213.0 KB | RENDER, THREAD, SEPARATION, FEASIBILITY |
-| 686 | `docs/planned/MILESTONE_RENDERING_PERFORMANCE_2026-03-28.md` | レンダリング性能改善 Milestone | 2026-03-28 | 性能基盤は大部分実装済み、数値目標と実機受入れは未完了 | 2026-08-16 | 12.1 KB | RENDERING, PERFORMANCE |
-| 687 | `docs/planned/MILESTONE_RESPONSIVE_LAYOUT_COMPOSITION_2026-06-05.md` | MILESTONE Responsive Layout Composition | 2026-06-29 | --- | 2026-08-16 | 4.5 KB | RESPONSIVE, LAYOUT, COMPOSITION |
-| 688 | `docs/planned/MILESTONE_REVEAL_COVERAGE.md` | 共通 Reveal / Coverage 実装計画 | 2026-10-01 | In Progress | 2026-10-01 | 11.1 KB | REVEAL, COVERAGE |
-| 689 | `docs/planned/MILESTONE_REVIEW_COMPARE_ANNOTATION_2026-03-28.md` | マイルストーン: Review / Compare / Annotation | 2026-08-15 | --- | 2026-08-16 | 6.9 KB | REVIEW, COMPARE, ANNOTATION |
-| 690 | `docs/planned/MILESTONE_REVIEW_WORKSPACE_2026-04-03.md` | Review Workspace: Frame-Accurate Compare & Annotation Milestone (2026-04-03) | 2026-04-03 | --- | 2026-11-10 | 11.3 KB | REVIEW, WORKSPACE |
-| 691 | `docs/planned/MILESTONE_RIG2D_BONE_KEYFRAME_ANIMATION_2026-07-25.md` | MILESTONE_RIG2D_BONE_KEYFRAME_ANIMATION_2026-07-25 | 2026-07-25 | Partial（時間評価・キーフレーム補間を実装済み。FPS 設定、独立補間、AnimationLayerStack、RigControl、編集 UI、runtime 検証は未完了） | 2026-09-08 | 5.8 KB | RIG2D, BONE, KEYFRAME, ANIMATION |
-| 692 | `docs/planned/MILESTONE_ROTOBRUSH_AI_MASK_2026-08-01.md` | Rotobrush級 AIマスク 実装マイルストーン | 2026-08-15 | --- | 2026-08-16 | 8.7 KB | ROTOBRUSH, MASK |
-| 693 | `docs/planned/MILESTONE_RPC_CLIENT_2026-07-02.md` | M-RE-2.A Network RPC Client Milestone | 2026-08-15 | --- | 2026-08-16 | 13.1 KB | RPC, CLIENT |
-| 694 | `docs/planned/MILESTONE_SANDBOX_EDITS_2026-06-07.md` | MILESTONE: Sandbox Edits | 2026-06-07 | --- | 2026-08-16 | 4.0 KB | SANDBOX, EDITS |
-| 695 | `docs/planned/MILESTONE_SCENE_NODE_EXPANSION_2026-04-20.md` | MILESTONE: SceneNode Feature Expansion | 2026-08-15 | --- | 2026-08-16 | 10.1 KB | SCENE, NODE, EXPANSION |
-| 696 | `docs/planned/MILESTONE_SCOPES_2026-06-16.md` | M-SCOPES-1 Scopes Milestone (Vector / Waveform / Parade) | 2026-06-16 | --- | 2026-09-08 | 16.5 KB | SCOPES |
-| 697 | `docs/planned/MILESTONE_SCRIPT_CONSOLE_2026-06-16.md` | M-SCRIPT-1 Script Console (REPL) Milestone | 2026-06-16 | --- | 2026-08-16 | 13.1 KB | SCRIPT, CONSOLE |
-| 698 | `docs/planned/MILESTONE_SCRIPT_MENU_MACRO_ENTRY_EXECUTION_2026-05-31.md` | M-FE-6a Script Menu / Macro Entry Execution | 2026-08-04 | --- | 2026-11-10 | 8.3 KB | SCRIPT, MENU, MACRO, ENTRY, EXECUTION |
-| 699 | `docs/planned/MILESTONE_SCRIPT_MENU_PY_LOADER_2026-04-02.md` | Milestone: Script Menu / menu.py Loader (M-PY-2) | 2026-08-15 | --- | 2026-11-10 | 4.3 KB | SCRIPT, MENU, LOADER |
-| 700 | `docs/planned/MILESTONE_SCRUB_EXPRESSION_CACHE_REUSE_2026-06-07.md` | MILESTONE: Scrub Accuracy / Expression Recursion / Cache Reuse - 2026-06-07 | 2026-06-07 | --- | 2026-08-16 | 10.8 KB | SCRUB, EXPRESSION, CACHE, REUSE |
-| 701 | `docs/planned/MILESTONE_SEARCH_COLLECTIONS_SMART_ORGANIZATION_2026-03-28.md` | マイルストーン: Search / Collections / Smart Organization | 2026-08-15 | --- | 2026-08-16 | 4.9 KB | SEARCH, COLLECTIONS, SMART, ORGANIZATION |
-| 702 | `docs/planned/MILESTONE_SECURITY_HARDENING_2026-03-28.md` | セキュリティ強化 Milestone | 2026-03-28 | 計画中 | 2026-08-16 | 9.9 KB | SECURITY, HARDENING |
-| 703 | `docs/planned/MILESTONE_SEMANTIC_DIFF_2026-11-29.md` | MILESTONE: Semantic Diff（2 つのコンポジションの構造・値の差分） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・2026-11-29 実コード照合済み） | 2026-11-29 | 14.6 KB | SEMANTIC, DIFF |
-| 704 | `docs/planned/MILESTONE_SEMANTIC_MOTION_AND_RELATIVE_ANIMATION_2026-10-13.md` | M-SMOTION-1: 意味ベースのモーションと相対アニメーション | 2026-10-13 | Not Started | 2026-11-24 | 8.5 KB | SEMANTIC, MOTION, AND, RELATIVE, ANIMATION |
-| 705 | `docs/planned/MILESTONE_SERIALIZATION_DIAGNOSTIC_BOUNDARY_2026-09-25.md` | マイルストーン: シリアライズ診断境界と軽量ワークスペーススナップショット | 2026-09-25 | In Progress | 2026-09-26 | 8.3 KB | SERIALIZATION, DIAGNOSTIC, BOUNDARY |
-| 706 | `docs/planned/MILESTONE_SERIALIZATION_FRAMEWORK.md` | MILESTONE: Unified Serialization Framework | 2026-08-04 | --- | 2026-08-16 | 24.7 KB | SERIALIZATION, FRAMEWORK |
-| 707 | `docs/planned/MILESTONE_SESSION_LEDGER_RECOVERY_WORKSPACE_2026-04-09.md` | マイルストーン: Session Ledger / Recovery Workspace | 2026-04-09 | --- | 2026-08-16 | 5.1 KB | SESSION, LEDGER, RECOVERY, WORKSPACE |
-| 708 | `docs/planned/MILESTONE_SETTINGS_SEARCH_FILTER_2026-04-02.md` | MILESTONE_SETTINGS_SEARCH_FILTER_2026-04-02 | 2026-04-02 | --- | 2026-08-16 | 8.0 KB | SETTINGS, SEARCH, FILTER |
-| 709 | `docs/planned/MILESTONE_SHADER_GRAPH_R2_RUNTIME_PARITY_2026-11-15.md` | Shader Graph R2 — Runtime / Backend / Performance Parity | 2026-12-04 | 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、Separate/Combine XYZ、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse/Glossy BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行 | 2026-12-04 | 29.3 KB | SHADER, GRAPH, RUNTIME, PARITY |
-| 710 | `docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md` | Blender-style Shader Graph R&D | 2026-12-07 | In Progress | 2026-12-07 | 300.3 KB | SHADER, GRAPH, RND |
-| 711 | `docs/planned/MILESTONE_SHAPE_CONTENTS_AND_PATH_MORPH_2026-11-17.md` | M-SHAPE-CM-1: シェイプ Contents グループとパスモーフィング UI | 2026-11-17 | In Progress（P1 は 2026-11-17 に実装・静的確認済み。ビルド／実機は未確認） | 2026-11-23 | 14.9 KB | SHAPE, CONTENTS, AND, PATH, MORPH |
-| 712 | `docs/planned/MILESTONE_SHAPE_DIFFERENTIATION_CONSIDERATIONS_2026-09-10.md` | Shape Differentiation: 検討案 (AE弱点の残り) | 2026-09-10 | --- | 2026-09-10 | 2.6 KB | SHAPE, DIFFERENTIATION, CONSIDERATIONS |
-| 713 | `docs/planned/MILESTONE_SHAPE_LAYER_COMPLEX_PRESETS_2026-06-28.md` | M-AB-7: Shape Layer 複雑プリセット形状拡張 | 2026-08-04 | In Progress（Core生成とArtifactの型・描画・JSON・作成ツール・汎用SVG経路を接続。専用パラメータの完全分離とruntime検証は未完了） | 2026-11-10 | 13.4 KB | SHAPE, LAYER, COMPLEX, PRESETS |
-| 714 | `docs/planned/MILESTONE_SHAPE_LAYERS_2026-03-29.md` | Milestone: Shape Layers (2026-03-29) | 2026-03-29 | In Progress | 2026-10-02 | 5.9 KB | SHAPE, LAYERS |
-| 715 | `docs/planned/MILESTONE_SHAPE_PATH_CORE_IMPLEMENTATION_2026-04-16.md` | MILESTONE: ShapePath コア実装 | 2026-08-15 | In Progress | 2026-08-16 | 16.2 KB | SHAPE, PATH, CORE, IMPLEMENTATION |
-| 716 | `docs/planned/MILESTONE_SHAPE_PATH_NATIVE_RENDER_PIPELINE_2026-07-27.md` | ShapePath 自作ジオメトリ／描画経路移行マイルストーン | 2026-08-04 | In Progress（native geometry の通常描画移行済み、gradient／stroke alignment等は明示fallback、runtime検証待ち） | 2026-11-10 | 14.0 KB | SHAPE, PATH, NATIVE, RENDER, PIPELINE |
-| 717 | `docs/planned/MILESTONE_SHAPE_SVG_EXPORT_AND_KEYFRAME_VERIFY_2026-08-22.md` | MILESTONE: シェイプ機能拡充（SVG品質・ブール演算・複数シェイプ・性能・頂点編集） | 2026-10-02 | In Progress | 2026-10-02 | 24.2 KB | SHAPE, SVG, EXPORT, AND, KEYFRAME |
-| 718 | `docs/planned/MILESTONE_SHARED_MEMORY_IPC.md` | MILESTONE: Shared Memory IPC Framework | 2026-08-05 | In Progress | 2026-08-16 | 27.0 KB | SHARED, MEMORY, IPC |
-| 719 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_2026-04-21.md` | M-SC-2 Shortcut Context Map / Blender-Like Keymap Routing | 2026-04-21 | --- | 2026-09-08 | 11.6 KB | SHORTCUT, CONTEXT, MAP |
-| 720 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE1_2026-04-21.md` | M-SC-2 Phase 1 Context Model Freeze | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | SHORTCUT, CONTEXT, MAP, PHASE1 |
-| 721 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE2_2026-04-21.md` | M-SC-2 Phase 2 Widget / Region Registration | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | SHORTCUT, CONTEXT, MAP, PHASE2 |
-| 722 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE3_2026-04-21.md` | M-SC-2 Phase 3 Preset / Editor Integration | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | SHORTCUT, CONTEXT, MAP, PHASE3 |
-| 723 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE4_2026-04-21.md` | M-SC-2 Phase 4 Shortcut Surface / UX Polish | 2026-08-04 | --- | 2026-11-10 | 0.6 KB | SHORTCUT, CONTEXT, MAP, PHASE4 |
-| 724 | `docs/planned/MILESTONE_SHORTCUT_CUSTOMIZATION_2026-04-10.md` | キーボードショートカットカスタマイズUIの実装 | 2026-09-07 | --- | 2026-09-08 | 4.2 KB | SHORTCUT, CUSTOMIZATION |
-| 725 | `docs/planned/MILESTONE_SHORTCUT_IMPROVEMENTS_2026-06-02.md` | ショートカット・操作感改善 マイルストーン | 2026-06-02 | --- | 2026-08-16 | 4.3 KB | SHORTCUT, IMPROVEMENTS |
-| 726 | `docs/planned/MILESTONE_SHOT_CONTINUITY_CHECKER_2026-11-28.md` | MILESTONE: Shot Continuity（作品横断のスタイル一貫性チェック） (2026-11-28) | 2026-11-28 | Not Started（設計のみ・2026-11-28 実コード照合済み） | 2026-11-28 | 18.7 KB | SHOT, CONTINUITY, CHECKER |
-| 727 | `docs/planned/MILESTONE_SIMPLE_PREFRACTURE_2026-07-22.md` | M-PREFRACTURE: シンプルな事前破砕（Pre-Fracture）導入 — 設計メモとギャップ修正 | 2026-07-22 | Implemented — runtime verification pending | 2026-08-16 | 7.7 KB | SIMPLE, PREFRACTURE |
-| 728 | `docs/planned/MILESTONE_SINGLE_IMAGE_LAYERIZATION_2026-08-17.md` | MILESTONE: 単一画像レイヤー化（Single Image Layerization） | 2026-08-17 | In Progress（standalone prototype implemented; app integration not started） | 2026-08-18 | 12.5 KB | SINGLE, IMAGE, LAYERIZATION |
-| 729 | `docs/planned/MILESTONE_SMART_FALLBACKS_2026-06-07.md` | MILESTONE: Smart Fallbacks | 2026-06-07 | --- | 2026-10-02 | 7.5 KB | SMART, FALLBACKS |
-| 730 | `docs/planned/MILESTONE_SMART_GUIDES_2026-04-10.md` | スマートガイドシステムの実装 | 2026-08-15 | --- | 2026-08-16 | 2.8 KB | SMART, GUIDES |
-| 731 | `docs/planned/MILESTONE_SMOKE_EMITTER_AND_VIEWPORT_INTERACTION_2026-09-27.md` | M-FLUID-SMOKE-1: Smoke / Ink の emitter 制御とビューポートかき混ぜ | 2026-10-31 | In Progress（煙エミッタのCore API・Inspector設定・永続化・Brushによるビューポートstirringを実装。エミッタ数1〜64を追加。独立Core/runtime、D3D12 production、CPU/GPU Render Queueとheadless Composition View描画wrapperの同一frame画像比較は通過。Composition View wrapperとGPU Render Queue frameは画素完全一致。本番2D runtimeに独立flame-lifetime fieldを追加し、source-stop tail・煙密度ゼロ描画・checkpoint逆再生を独立runtime testで検証。production `ArtifactIRenderer`へbounded 2.5D GPU volume pathを接続し、runtime統合テストはD3D12 / Vulkanで通過。192²初期格子案は過去のCPUコスト／形状測定を根拠に撤回し、128²へ戻した。煙のbillow品質と自動画面解像度は未達で、live viewport順序・実時間予算・高解像度負荷・実アプリUI操作は未完了） | 2026-11-01 | 331.4 KB | SMOKE, EMITTER, AND, VIEWPORT, INTERACTION |
-| 732 | `docs/planned/MILESTONE_SNAP_ADVANCED_2026-04-10.md` | 高度なスナップ機能の実装 | 2026-11-30 | In Progress | 2026-11-30 | 5.8 KB | SNAP, ADVANCED |
-| 733 | `docs/planned/MILESTONE_SOLID_LAYER_NOISE_FILL_2026-08-18.md` | MILESTONE: 平面レイヤー Noise Fill | 2026-12-07 | Superseded（2026-08-24: 独立ノイズレイヤー方式へ方針変更。平面 Fill 拡張は実装断念） | 2026-12-07 | 16.9 KB | SOLID, LAYER, NOISE, FILL |
-| 734 | `docs/planned/MILESTONE_SOURCE_CROP_NUMERIC_VALIDATION_2026-11-13.md` | Source Crop / Pan 数値検証計画 | 2026-11-13 | In Progress | 2026-11-23 | 8.7 KB | SOURCE, CROP, NUMERIC, VALIDATION |
-| 735 | `docs/planned/MILESTONE_SOURCE_RELOCATION_CONTRACT_2026-08-21.md` | マイルストーン: Source Relocation Contract（Image / Image Sequence） | 2026-12-03 | In Progress | 2026-12-05 | 12.0 KB | SOURCE, RELOCATION, CONTRACT |
-| 736 | `docs/planned/MILESTONE_SOURCE_TEXT_KEYFRAME_2026-06-16.md` | M-TXT-3 Source Text Keyframe Milestone | 2026-07-16 | --- | 2026-11-10 | 18.8 KB | SOURCE, TEXT, KEYFRAME |
-| 737 | `docs/planned/MILESTONE_SPATIAL_AUDIO_OBJECT_RENDERING_2026-09-04.md` | Spatial Audio Object Rendering Milestone | 2026-09-05 | 最小再生、speaker VBAP、解析的headphone、距離音色、明示LFE send、Property編集はコード接続済み・実行未検証。測定HRIR、room、routing／exportは未実装。 | 2026-09-05 | 25.5 KB | SPATIAL, AUDIO, OBJECT, RENDERING |
-| 738 | `docs/planned/MILESTONE_SPATIAL_DENOISE_RD_2026-11-15.md` | 空間デノイズ R&D（静止画・連番） | 2026-11-15 | In Progress（rd0 実行済み。古典 6 候補 × 3 ノイズモデルで 0/15 合格。ゲート 2 件の不備を検出し承認待ち） | 2026-11-23 | 8.2 KB | SPATIAL, DENOISE |
-| 739 | `docs/planned/MILESTONE_SPATIAL_ROOM_REFLECTION_REVERB_2026-10-08.md` | MILESTONE: Spatial Room / 初期反射 / 残響の物理化（M-AU-9.7 具体化） | 2026-10-08 | 設計確定・実装待ち | 2026-10-08 | 4.7 KB | SPATIAL, ROOM, REFLECTION, REVERB |
-| 740 | `docs/planned/MILESTONE_STARTUP_AND_COMPOSITION_OPEN_LATENCY_2026-04-28.md` | マイルストーン: Startup / Composition Open Latency Reduction | 2026-04-28 | In Progress | 2026-08-16 | 9.2 KB | STARTUP, AND, COMPOSITION, OPEN, LATENCY |
-| 741 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_2026-04-21.md` | M-DIAG-5 Startup Thread Churn / Worker Burst Trace | 2026-08-15 | --- | 2026-08-16 | 3.6 KB | STARTUP, THREAD, CHURN, TRACE |
-| 742 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE1_2026-04-21.md` | M-DIAG-5 Phase 1 | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | STARTUP, THREAD, CHURN, TRACE, PHASE1 |
-| 743 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE2_2026-04-21.md` | M-DIAG-5 Phase 2 | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | STARTUP, THREAD, CHURN, TRACE, PHASE2 |
-| 744 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE3_2026-04-21.md` | M-DIAG-5 Phase 3 | 2026-08-04 | --- | 2026-11-10 | 0.6 KB | STARTUP, THREAD, CHURN, TRACE, PHASE3 |
-| 745 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE4_2026-04-21.md` | M-DIAG-5 Phase 4 | 2026-08-04 | --- | 2026-11-10 | 0.5 KB | STARTUP, THREAD, CHURN, TRACE, PHASE4 |
-| 746 | `docs/planned/MILESTONE_STATE_LAYER_VISIBLE_CHILD_SELECTION_2026-06-11.md` | MILESTONE: State Layer / Visible Child Selection | 2026-08-15 | --- | 2026-08-16 | 2.6 KB | STATE, LAYER, VISIBLE, CHILD, SELECTION |
-| 747 | `docs/planned/MILESTONE_STATUSBAR_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: ステータスバー 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 1.9 KB | STATUSBAR, DESIGN, AUDIT |
-| 748 | `docs/planned/MILESTONE_STD_REPLACEMENT_LIBRARY_SCALEOUT_2026-06-19.md` | M-AR-4 Standard Library Replacement Scale-Out | 2026-06-19 | --- | 2026-08-16 | 13.4 KB | STD, REPLACEMENT, LIBRARY, SCALEOUT |
-| 749 | `docs/planned/MILESTONE_STD_TO_QT_MIGRATION_2026-07-04.md` | マイルストーン: std → Qt ライブラリ置換計画 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 6.0 KB | STD, MIGRATION |
-| 750 | `docs/planned/MILESTONE_STILL_IMAGE_2_5D_PARALLAX_RD_2026-11-17.md` | 静止画 2.5D パララックス制作 R&D | 2026-11-19 | In Progress（P1-P3、P4診断、P5aの限定実写motion proxyまで実施。採用候補なし。model-based実写受入れと製品経路は未完了） | 2026-12-08 | 19.2 KB | STILL, IMAGE, PARALLAX |
-| 751 | `docs/planned/MILESTONE_STILL_IMAGE_LAYER_PRODUCTION_READINESS_2026-08-08.md` | MILESTONE: 静止画レイヤー Production Readiness | 2026-09-19 | Static implementation partial / runtime acceptance pending | 2026-09-21 | 31.0 KB | STILL, IMAGE, LAYER, PRODUCTION, READINESS |
-| 752 | `docs/planned/MILESTONE_SURFACE_FX_SYSTEM_2026-07-22.md` | SurfaceFX System Design (2026-07-22) | 2026-07-22 | In Progress | 2026-08-26 | 17.0 KB | SURFACE, SYSTEM |
-| 753 | `docs/planned/MILESTONE_TAKES_SYSTEM_2026-07-08.md` | Milestone: Takes System（レンダーバリエーション / パラメータオーバーライド一括） (2026-07-08) | 2026-07-08 | DRAFT（新規・専用マイルストーン未作成を確認済み。CROSS_APP 文書で FOUNDATION 提案のみ） | 2026-08-16 | 4.9 KB | TAKES, SYSTEM |
-| 754 | `docs/planned/MILESTONE_TASK_WORKSPACES_2026-06-07.md` | MILESTONE: Task Workspaces | 2026-06-07 | Design Note | 2026-08-16 | 4.7 KB | TASK, WORKSPACES |
-| 755 | `docs/planned/MILESTONE_TEAM_PROJECT_REALTIME_SYNC_2026-04-12.md` | MILESTONE_TEAM_PROJECT_REALTIME_SYNC_2026-04-12 | 2026-08-04 | --- | 2026-11-10 | 13.6 KB | TEAM, PROJECT, REALTIME, SYNC |
-| 756 | `docs/planned/MILESTONE_TEMPLATE_LOCKING_2026-06-07.md` | MILESTONE: Template Locking | 2026-06-07 | --- | 2026-08-16 | 5.6 KB | TEMPLATE, LOCKING |
-| 757 | `docs/planned/MILESTONE_TEMPORAL_EFFECT_HOST_FOR_TIME_DISPLACEMENT_2026-07-01.md` | Temporal Effect Host for Time Displacement (2026-07-01) | 2026-07-01 | --- | 2026-07-01 | 12.9 KB | TEMPORAL, EFFECT, HOST, FOR, TIME |
-| 758 | `docs/planned/MILESTONE_TEMPORAL_EFFECTS_RD_2026-11-12.md` | Temporal Effects R&D — 前後フレーム参照エフェクト検証 | 2026-11-12 | In Progress | 2026-11-23 | 12.1 KB | TEMPORAL, EFFECTS |
-| 759 | `docs/planned/MILESTONE_TERMINAL_SHELL_2026-04-06.md` | Terminal Shell / Command Surface Milestone | 2026-08-15 | --- | 2026-11-10 | 5.1 KB | TERMINAL, SHELL |
-| 760 | `docs/planned/MILESTONE_TEST_QA_INFRASTRUCTURE_2026-03-28.md` | テスト・QA 基盤 Milestone | 2026-03-28 | Phase 1 実装済み | 2026-04-08 | 8.1 KB | TEST, INFRASTRUCTURE |
-| 761 | `docs/planned/MILESTONE_TEXT_ANIMATOR_ADD_WORKFLOW_2026-09-21.md` | M-TXT-ANIM-1: Text Animator の追加ワークフロー仕上げ（AE 風個別追加・Timeline 露出） | 2026-10-06 | In Progress（P1 の個別プロパティ追加と P2 の Timeline 左ペイン露出は 2026-09-26 に実装・静的確認済み。ビルド・実機は未確認） | 2026-11-23 | 12.5 KB | TEXT, ANIMATOR, ADD, WORKFLOW |
-| 762 | `docs/planned/MILESTONE_TEXT_ANIMATOR_COMPLETION.md` | MILESTONE: Text Animator Completion & Inline Editing | 2026-08-04 | ** 2026-08-08 ソース実装完了、runtime確認待ち。`RangeSelector::order` を正規状態として追加し、通常評価と source-aware 評価、selector preview、JSON 保存復元、Inspector の `Order` プロパティへ接続した。既存データは `Natural` を既定値として互換維持する。 | 2026-08-16 | 24.5 KB | TEXT, ANIMATOR, COMPLETION |
-| 763 | `docs/planned/MILESTONE_TEXT_ANIMATOR_COMPLEX_SCRIPT_VERTICAL_2026-06-12.md` | MILESTONE: Text Animator Complex Script And Vertical Writing | 2026-08-04 | --- | 2026-11-05 | 21.2 KB | TEXT, ANIMATOR, COMPLEX, SCRIPT, VERTICAL |
-| 764 | `docs/planned/MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md` | MILESTONE: 次世代テキストアニメーター | 2026-08-04 | --- | 2026-11-10 | 5.5 KB | TEXT, ANIMATOR, NEXT, GEN |
-| 765 | `docs/planned/MILESTONE_TEXT_ANIMATOR_SEMANTIC_PIPELINE_2026-07-04.md` | MILESTONE: Text Animator Semantic Pipeline | 2026-08-04 | In Progress | 2026-11-10 | 12.9 KB | TEXT, ANIMATOR, SEMANTIC, PIPELINE |
-| 766 | `docs/planned/MILESTONE_TEXT_ANIMATOR_SYSTEM_2026-03-25.md` | Milestone: AE風 Text Animator システム (2026-03-25) | 2026-03-25 | --- | 2026-09-08 | 17.4 KB | TEXT, ANIMATOR, SYSTEM |
-| 767 | `docs/planned/MILESTONE_TEXT_AUTO_SIZE_2026-04-10.md` | テキストレイヤーのオートサイズ調整の実装 | 2026-04-10 | --- | 2026-08-16 | 2.9 KB | TEXT, AUTO, SIZE |
-| 768 | `docs/planned/MILESTONE_TEXT_GLYPH_SUBMITTER_2026-08-14.md` | Text Glyph Submitter 分離マイルストーン | 2026-08-30 | 独立 Submitter 実装・GPU smoke path proven / 製品 renderer 移行 pending | 2026-08-31 | 9.7 KB | TEXT, GLYPH, SUBMITTER |
-| 769 | `docs/planned/MILESTONE_TEXT_GPU_RUNTIME_2026-08-14.md` | Text GPU Runtime 分離マイルストーン | 2026-10-02 | Existing glyph GPU path / standalone runtime split pending | 2026-10-02 | 3.5 KB | TEXT, GPU, RUNTIME |
-| 770 | `docs/planned/MILESTONE_TEXT_INLINE_EDIT_SHORTCUTS_2026-11-17.md` | M-TXT-INLINE-1: キャンバス直接テキスト編集とショートカットのローカルバインド化 | 2026-11-17 | Not Started | 2026-11-23 | 10.7 KB | TEXT, INLINE, EDIT, SHORTCUTS |
-| 771 | `docs/planned/MILESTONE_TEXT_LAYER_AE_GAP_DESIGN_MEMO_2026-11-27.md` | M-TXT-DESIGN: テキストレイヤー強化に向けた現状監査と AE ドナー比較メモ | 2026-11-27 | Not Started | 2026-11-29 | 17.7 KB | TEXT, LAYER, GAP, DESIGN |
-| 772 | `docs/planned/MILESTONE_TEXT_LAYER_GPU_EDIT_ANIMATION_2026-07-16.md` | M-TXT-FOUNDATION: Text Layer GPU / Edit / Animation Completion | 2026-07-16 | Partial（静的確認済み 2026-07-16、runtime/build 検証待ち） | 2026-11-10 | 22.9 KB | TEXT, LAYER, GPU, EDIT, ANIMATION |
-| 773 | `docs/planned/MILESTONE_TEXT_LAYER_INLINE_EDIT_2026-03-27.md` | マイルストーン: テキストレイヤー コンポジットエディタ内編集 | 2026-07-16 | --- | 2026-08-16 | 8.6 KB | TEXT, LAYER, INLINE, EDIT |
-| 774 | `docs/planned/MILESTONE_TEXT_VIEWPORT_EDIT_MODE_FEASIBILITY_2026-06-25.md` | Text Viewport Edit Mode Feasibility (2026-06-25) | 2026-08-04 | --- | 2026-11-10 | 14.4 KB | TEXT, VIEWPORT, EDIT, MODE, FEASIBILITY |
-| 775 | `docs/planned/MILESTONE_TEXT_WORKSTREAM_INDEX_2026-04-30.md` | Text Workstream Index | 2026-04-30 | --- | 2026-07-16 | 2.7 KB | TEXT, WORKSTREAM, INDEX |
-| 776 | `docs/planned/MILESTONE_TGFX_INSPIRED_RENDER_REUSE_2026-09-22.md` | TGFX-inspired Render Reuse / Damage Scheduling | 2026-09-26 | In Progress | 2026-09-26 | 81.9 KB | TGFX, INSPIRED, RENDER, REUSE |
-| 777 | `docs/planned/MILESTONE_TIME_REMAP_CURVE_UI_2026-06-02.md` | M-MOTION-7 Time Remap Curve UI (2026-06-02) | 2026-06-02 | --- | 2026-11-10 | 5.3 KB | TIME, REMAP, CURVE |
-| 778 | `docs/planned/MILESTONE_TIME_WARP_CURVE_2026-07-07.md` | M-TWC-1 Time Warp Curve on Clips Milestone | 2026-07-07 | --- | 2026-08-16 | 10.6 KB | TIME, WARP, CURVE |
-| 779 | `docs/planned/MILESTONE_TIMELINE_AUDIO_LAYER_SPECIALIZATION_2026-04-23.md` | Milestone: Timeline Audio Layer Specialization (2026-04-23) | 2026-08-04 | --- | 2026-11-10 | 3.6 KB | TIMELINE, AUDIO, LAYER, SPECIALIZATION |
-| 780 | `docs/planned/MILESTONE_TIMELINE_AUDIO_WAVEFORM_2026-06-01.md` | Milestone: Timeline Audio Waveform Display | 2026-08-15 | Archived reference | 2026-08-16 | 3.0 KB | TIMELINE, AUDIO, WAVEFORM |
-| 781 | `docs/planned/MILESTONE_TIMELINE_COLOR_KEYFRAMES_2026-06-05.md` | マイルストーン: Timeline Color Keyframes | 2026-08-04 | --- | 2026-11-10 | 9.0 KB | TIMELINE, COLOR, KEYFRAMES |
-| 782 | `docs/planned/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md` | Timeline Curve Editor Mode | 2026-08-04 | --- | 2026-11-10 | 2.8 KB | TIMELINE, CURVE, EDITOR, MODE |
-| 783 | `docs/planned/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_PHASE1_EXECUTION_2026-04-10.md` | Timeline Curve Editor Mode - Phase 1 Execution | 2026-08-04 | --- | 2026-11-10 | 2.8 KB | TIMELINE, CURVE, EDITOR, MODE, PHASE1 |
-| 784 | `docs/planned/MILESTONE_TIMELINE_DCC_FEEL_GAPS_2026-08-29.md` | マイルストーン: Timeline DCC-Feel Gaps (2026-08-29) | 2026-08-29 | --- | 2026-08-30 | 11.8 KB | TIMELINE, DCC, FEEL, GAPS |
-| 785 | `docs/planned/MILESTONE_TIMELINE_DCC_FEEL_GAPS_2026-08-30.md` | MILESTONE_TIMELINE_DCC_FEEL_GAPS_2026-08-30 | 2026-08-29 | In Progress | 2026-09-08 | 16.0 KB | TIMELINE, DCC, FEEL, GAPS |
-| 786 | `docs/planned/MILESTONE_TIMELINE_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: タイムラインエディタ 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-31 | 25.0 KB | TIMELINE, DESIGN, AUDIT |
-| 787 | `docs/planned/MILESTONE_TIMELINE_DILIGENT_GPU_SURFACE_2026-08-29.md` | Timeline Diligent GPU Surface | 2026-09-16 | Phase 1 実装済み・Phase 2 部分実装、runtime / backend 実機検証待ち | 2026-09-16 | 11.8 KB | TIMELINE, DILIGENT, GPU, SURFACE |
-| 788 | `docs/planned/MILESTONE_TIMELINE_FEATURE_IMPLEMENTATION_2026-04-03.md` | マイルストーン: Timeline Feature Implementation / Interaction Surface | 2026-04-03 | --- | 2026-08-16 | 10.2 KB | TIMELINE, FEATURE, IMPLEMENTATION |
-| 789 | `docs/planned/MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03.md` | Timeline Flat Keyframe View / U-Key Style Filter | 2026-05-11 | --- | 2026-08-16 | 9.7 KB | TIMELINE, FLAT, KEYFRAME, VIEW |
-| 790 | `docs/planned/MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03_EXECUTION.md` | Timeline Flat Keyframe View Execution Memo | 2026-08-04 | --- | 2026-11-10 | 4.1 KB | TIMELINE, FLAT, KEYFRAME, VIEW, EXECUTION |
-| 791 | `docs/planned/MILESTONE_TIMELINE_INDEX_2026-04-22.md` | Timeline Milestone Index | 2026-09-16 | --- | 2026-09-16 | 8.4 KB | TIMELINE, INDEX |
-| 792 | `docs/planned/MILESTONE_TIMELINE_INOUT_SLIDE_2026-06-16.md` | M-TL-16 In/Out Slide Milestone | 2026-06-16 | --- | 2026-08-16 | 16.1 KB | TIMELINE, INOUT, SLIDE |
-| 793 | `docs/planned/MILESTONE_TIMELINE_KEYFRAME_AREA_EDITING_2026-06-15.md` | Timeline Keyframe Area Editing (2026-06-15) | 2026-08-04 | --- | 2026-11-10 | 10.7 KB | TIMELINE, KEYFRAME, AREA, EDITING |
-| 794 | `docs/planned/MILESTONE_TIMELINE_KEYFRAME_CONNECTIONS_2026-06-05.md` | マイルストーン: Timeline Keyframe Connections | 2026-08-04 | --- | 2026-11-10 | 9.0 KB | TIMELINE, KEYFRAME, CONNECTIONS |
-| 795 | `docs/planned/MILESTONE_TIMELINE_LAYER_SEARCH_2026-03-28.md` | マイルストーン: Timeline Layer Search | 2026-08-15 | --- | 2026-08-16 | 8.9 KB | TIMELINE, LAYER, SEARCH |
-| 796 | `docs/planned/MILESTONE_TIMELINE_LAYER_SPECIALIZATION_2026-04-23.md` | Milestone: Timeline Layer Specialization (2026-04-23) | 2026-04-23 | In Progress | 2026-10-05 | 13.9 KB | TIMELINE, LAYER, SPECIALIZATION |
-| 797 | `docs/planned/MILESTONE_TIMELINE_LAYER_SPECIALIZATION_EXECUTION_2026-04-23.md` | Milestone: Timeline Layer Specialization Execution (2026-04-23) | 2026-08-04 | --- | 2026-11-10 | 3.5 KB | TIMELINE, LAYER, SPECIALIZATION, EXECUTION |
-| 798 | `docs/planned/MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03.md` | Timeline Operation Feel Refinement / AE-Style Editing Flow | 2026-07-25 | --- | 2026-07-25 | 9.2 KB | TIMELINE, OPERATION, FEEL, REFINEMENT |
-| 799 | `docs/planned/MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03_EXECUTION.md` | Timeline Operation Feel Refinement Execution Memo | 2026-08-04 | --- | 2026-11-10 | 4.4 KB | TIMELINE, OPERATION, FEEL, REFINEMENT, EXECUTION |
-| 800 | `docs/planned/MILESTONE_TIMELINE_PROPORTIONAL_KEYFRAME_EDITING_2026-07-06.md` | M-TL-17 Timeline Proportional Keyframe Editing (2026-07-06) | 2026-08-04 | --- | 2026-11-10 | 5.9 KB | TIMELINE, PROPORTIONAL, KEYFRAME, EDITING |
-| 801 | `docs/planned/MILESTONE_TIMELINE_QGRAPHICSSCENE_ELIMINATION_2026-03-31.md` | Timeline QGraphicsScene Elimination (2026-03-31) | 2026-03-31 | --- | 2026-08-16 | 5.2 KB | TIMELINE, QGRAPHICSSCENE, ELIMINATION |
-| 802 | `docs/planned/MILESTONE_TIMELINE_RIGHT_PANE_FULL_OWNER_DRAW_2026-04-08.md` | マイルストーン: Timeline Right Pane Full Owner-Draw | 2026-04-08 | --- | 2026-08-16 | 8.8 KB | TIMELINE, RIGHT, PANE, FULL, OWNER |
-| 803 | `docs/planned/MILESTONE_TIMELINE_SCRUBBAR_FRAME_CACHE_OVERLAY_2026-04-10.md` | Timeline Scrub Bar Frame Cache Overlay | 2026-08-15 | --- | 2026-08-16 | 8.4 KB | TIMELINE, SCRUBBAR, FRAME, CACHE, OVERLAY |
-| 804 | `docs/planned/MILESTONE_TIMELINE_STATUS_INDEX_2026-08-29.md` | Timeline Planned Milestone — Status Index (2026-08-29) | 2026-08-29 | --- | 2026-11-10 | 12.3 KB | TIMELINE, STATUS, INDEX |
-| 805 | `docs/planned/MILESTONE_TIMELINE_STATUS_INDEX_2026-08-30.md` | Timeline Planned Milestone — Status Index (2026-08-29) | 2026-08-29 | --- | 2026-08-31 | 14.9 KB | TIMELINE, STATUS, INDEX |
-| 806 | `docs/planned/MILESTONE_TIMELINE_TOOLTIPS_2026-04-10.md` | タイムラインツールチップ拡張の実装 | 2026-04-10 | --- | 2026-11-10 | 3.8 KB | TIMELINE, TOOLTIPS |
-| 807 | `docs/planned/MILESTONE_TIMELINE_TRACKVIEW_OWNER_DRAW_MIGRATION_2026-03-27.md` | Timeline TrackView Owner-Draw Migration (2026-03-27) | 2026-03-27 | --- | 2026-08-16 | 7.6 KB | TIMELINE, TRACKVIEW, OWNER, DRAW, MIGRATION |
-| 808 | `docs/planned/MILESTONE_TIMELINE_VISUAL_LANGUAGE_2026-03-31.md` | Timeline Visual Language (2026-03-31) | 2026-03-31 | --- | 2026-08-16 | 6.7 KB | TIMELINE, VISUAL, LANGUAGE |
-| 809 | `docs/planned/MILESTONE_TIMELINE_WAVEFORM_2026-04-10.md` | タイムラインオーディオ波形表示 | 2026-08-04 | --- | 2026-11-10 | 2.6 KB | TIMELINE, WAVEFORM |
-| 810 | `docs/planned/MILESTONE_TIMELINE_ZOOM_PAN_2026-04-10.md` | タイムラインズーム/パン操作の改善 | 2026-08-30 | --- | 2026-11-10 | 5.0 KB | TIMELINE, ZOOM, PAN |
-| 811 | `docs/planned/MILESTONE_TIMING_EVENT_VIEW_2026-04-10.md` | Timing Event View Milestone | 2026-08-15 | --- | 2026-08-16 | 2.5 KB | TIMING, EVENT, VIEW |
-| 812 | `docs/planned/MILESTONE_TOOLBAR_APP_INTEGRATION_2026-04-17.md` | マイルストーン: Toolbar / App Integration | 2026-04-17 | --- | 2026-07-09 | 7.2 KB | TOOLBAR, APP, INTEGRATION |
-| 813 | `docs/planned/MILESTONE_TOOLBAR_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: ツールバー 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 2.5 KB | TOOLBAR, DESIGN, AUDIT |
-| 814 | `docs/planned/MILESTONE_TOP_LEVEL_WIDGET_ARCHITECTURE_2026-07-13.md` | Top-Level Widget Architecture Migration | 2026-08-15 | `ArtifactMainWindow : QWidget` 化と DockManager／backend-neutral layout 基盤は実装済み。workspace facade への全面移行、floating lifecycle、backend switch、runtime 検証は未完了。 | 2026-08-16 | 13.6 KB | TOP, LEVEL, WIDGET, ARCHITECTURE |
-| 815 | `docs/planned/MILESTONE_TRACK_MATTE_DRAG_LINK_UX_2026-06-01.md` | Milestone: Track Matte Drag-Link UX | 2026-11-24 | --- | 2026-11-24 | 7.2 KB | TRACK, MATTE, DRAG, LINK |
-| 816 | `docs/planned/MILESTONE_TRACKING_REVIEW_BAKE_2026-09-22.md` | M-TRACK-REVIEW-1 Tracking Review / Bake Acceptance | 2026-10-11 | In Progress | 2026-10-12 | 4.3 KB | TRACKING, REVIEW, BAKE |
-| 817 | `docs/planned/MILESTONE_TRANSITION_EFFECTS_RD_2026-11-12.md` | Transition Effects R&D Suite | 2026-11-22 | In Progress | 2026-11-23 | 22.0 KB | TRANSITION, EFFECTS |
-| 818 | `docs/planned/MILESTONE_TYPED_COORDINATE_SPACES_2026-09-27.md` | 座標空間・単位の強型化マイルストーン | 2026-09-30 | In Progress | 2026-10-01 | 77.4 KB | TYPED, COORDINATE, SPACES |
-| 819 | `docs/planned/MILESTONE_TYPOGRAPHY_PRESET_UI_2026-03-30.md` | Milestone: Typography Preset & Motion Style UI (M-TY-2) | 2026-08-04 | --- | 2026-11-10 | 2.6 KB | TYPOGRAPHY, PRESET |
-| 820 | `docs/planned/MILESTONE_UI_EVENT_BUS_ADOPTION_2026-04-01.md` | UI EventBus Adoption Milestone | 2026-08-15 | --- | 2026-08-16 | 3.6 KB | EVENT, BUS, ADOPTION |
-| 821 | `docs/planned/MILESTONE_UI_LAYOUT_UNDO_HISTORY_2026-06-07.md` | UI Layout Undo History Milestone | 2026-06-07 | Phase 0〜2 と安全な default reset は実装済み。全操作の granular undo、menu 同期、recovery の runtime 受入れは未完了。 | 2026-08-16 | 5.9 KB | LAYOUT, UNDO, HISTORY |
-| 822 | `docs/planned/MILESTONE_UI_SCRIPTABILITY_AND_ADAPTIVE_SURFACE_2026-06-07.md` | UI Scriptability And Adaptive Surface Milestone | 2026-08-15 | --- | 2026-08-16 | 15.7 KB | SCRIPTABILITY, AND, ADAPTIVE, SURFACE |
-| 823 | `docs/planned/MILESTONE_UI_THEME_MIGRATION.md` | MILESTONE: UI Theme Migration — QSS → Theme Tokens + QCommonStyle | 2026-03-31 | --- | 2026-08-16 | 11.6 KB | THEME, MIGRATION |
-| 824 | `docs/planned/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md` | MILESTONE: UI Theme System Rollout | 2026-08-04 | --- | 2026-11-10 | 2.6 KB | THEME, SYSTEM, ROLLOUT |
-| 825 | `docs/planned/MILESTONE_UI_UX_UNIFICATION_2026-03-28.md` | UI/UX 統一改善 Milestone | 2026-03-28 | 計画中 | 2026-08-16 | 8.7 KB | UNIFICATION |
-| 826 | `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` | マイルストーン: Undo/Redo と Audio Pipeline の完成度向上 | 2026-08-04 | --- | 2026-11-10 | 6.2 KB | UNDO, AND, AUDIO, PIPELINE, COMPLETION |
-| 827 | `docs/planned/MILESTONE_UNDO_FRAMEWORK_HARDENING.md` | MILESTONE: Undo Framework Hardening | 2026-08-04 | --- | 2026-08-31 | 54.7 KB | UNDO, FRAMEWORK, HARDENING |
-| 828 | `docs/planned/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md` | マイルストーン: Unified Audio / Video Render Output | 2026-08-04 | --- | 2026-11-10 | 5.1 KB | UNIFIED, AUDIO, VIDEO, RENDER, OUTPUT |
-| 829 | `docs/planned/MILESTONE_UPSCALER_SUPER_RESOLUTION_RD_2026-11-15.md` | 静止画アップスケーラ（超解像）R&D | 2026-11-15 | In Progress（R0 / rd0 実行済み。学習モデル比較の rd1 は重み未入手で未着手） | 2026-11-23 | 7.2 KB | UPSCALER, SUPER, RESOLUTION |
-| 830 | `docs/planned/MILESTONE_UPSCALING_FSR_DLSS_2026-08-05.md` | マイルストーン: FSR / DLSS アップスケーリング基盤（2026-08-05） | 2026-08-05 | --- | 2026-08-16 | 8.2 KB | UPSCALING, FSR, DLSS |
-| 831 | `docs/planned/MILESTONE_USABILITY_GAP_CLOSURE_2026-07-10.md` | MILESTONE: AE ユーザビリティ・ギャップの実コード検証クロージャ | 2026-07-10 | --- | 2026-07-25 | 15.9 KB | USABILITY, GAP, CLOSURE |
-| 832 | `docs/planned/MILESTONE_VARIABLE_EXPANSION_2026-08-22.md` | MILESTONE: 変数展開エンジン（Houdini クラスへの引き上げ 第1段） | 2026-08-22 | --- | 2026-08-24 | 4.8 KB | VARIABLE, EXPANSION |
-| 833 | `docs/planned/MILESTONE_VECTOR_FLOW_GLITCH_2026-06-13.md` | Milestone: VectorFlowGlitch (ベクトル・フロー・グリッチ) | 2026-08-04 | --- | 2026-11-10 | 5.6 KB | VECTOR, FLOW, GLITCH |
-| 834 | `docs/planned/MILESTONE_VECTOR_LAYER_IMPORT_2026-03-25.md` | マイルストーン: Vector / SVG Layer Import | 2026-08-15 | --- | 2026-08-16 | 6.4 KB | VECTOR, LAYER, IMPORT |
-| 835 | `docs/planned/MILESTONE_VFX_PARTICLE_FLUID_2026-03-30.md` | Milestone: Real-time Particle & Fluid Simulation (M-VFX-1) | 2026-08-04 | SUPERSEDED — Surface FX System（2026-08-15 現行コード照合） | 2026-11-29 | 6.4 KB | VFX, PARTICLE, FLUID |
-| 836 | `docs/planned/MILESTONE_VIDEO_LAYER_PLAYBACK_STABILITY_2026-06-06.md` | マイルストーン: VideoLayer Playback Stability | 2026-06-06 | --- | 2026-07-09 | 5.6 KB | VIDEO, LAYER, PLAYBACK, STABILITY |
-| 837 | `docs/planned/MILESTONE_VIDEO_PREVIEW_LAYER_SCALING_HARNESS_2026-10-12.md` | 動画プレビュー レイヤー数スケーリング検証ハーネス | 2026-10-13 | In Progress — ハーネス実行済み、プレビュー性能条件は未達 | 2026-10-13 | 59.7 KB | VIDEO, PREVIEW, LAYER, SCALING, HARNESS |
-| 838 | `docs/planned/MILESTONE_VIDEO_PROXY_IMPROVEMENT_2026-03-28.md` | ビデオプロキシ機能改善 Milestone | 2026-03-28 | 生成・品質切替・Project View／Timeline 導線・batch API は実装済み。同期実行、cache policy、runtime 検証が残る。 | 2026-08-16 | 13.5 KB | VIDEO, PROXY, IMPROVEMENT |
-| 839 | `docs/planned/MILESTONE_VIDEO_QIMAGE_RETIREMENT_COMPLETION_2026-07-09.md` | M-VIDEO-QIR: Video QImage Retirement — Completion 設計マイルストーン | 2026-08-15 | Partial（正フレーム型・色メタ経路は実装済み。CPU fallback／互換API／runtime確認が残存） | 2026-08-16 | 9.1 KB | VIDEO, QIMAGE, RETIREMENT, COMPLETION |
-| 840 | `docs/planned/MILESTONE_VIEWPORT_BOOKMARKS_2026-06-27.md` | Milestone: Viewport Bookmarks System (M-VP-8) | 2026-06-27 | 名前付き viewport／camera bookmark、template、ズーム／パン／回転／orientation／preview quality の保存・復元、UI 導線は実装済み。shortcut／並べ替え／実機受入れは未完了。なお `Ctrl+Shift+1〜9` は Rig Pose Slot が使用しており、Bookmark の `Ctrl+1〜9` は未接続。 | 2026-11-10 | 35.9 KB | VIEWPORT, BOOKMARKS |
-| 841 | `docs/planned/MILESTONE_VIEWPORT_CANVAS_ROTATION_2026-06-27.md` | Milestone: Viewport Canvas Rotation System (M-VP-4) | 2026-08-04 | In Progress（基盤実装済み、runtime 検証待ち） | 2026-11-10 | 21.5 KB | VIEWPORT, CANVAS, ROTATION |
-| 842 | `docs/planned/MILESTONE_VIEWPORT_DCC_PARITY_2026-09-22.md` | M-VP-DCC-1: ビューポート DCC パリティ導入（C4D / Houdini / Maya） | 2026-11-25 | P0-1 / P0-2 / P0-3（a / b.0 / b.1 / b.2 / d）/ P0-4 / P1-5 / P1-6 / P1-10 は以前の記録どおり。P1-4 と P1-14 は renderer / controller backend と Shading メニュー操作を追加済み。メニュー状態は hide event で適用し、新しい signal/slot 接続は使わない。2026-11-21 の VP コードはビルド成功済み（2026-11-22 時点で「未ビルド」表記は古い）。実機未確認のため部分実装。P0-3d.1（ProgressiveRenderer 統合）/ P1-1〜P1-3 / P1-7〜P1-9 / P1-11 以降 / P2 は未着手または一部実装（分析完了）。P1-13 は 2026-11-22 に設計レビューへ差し戻し。 | 2026-11-29 | 35.1 KB | VIEWPORT, DCC, PARITY |
-| 843 | `docs/planned/MILESTONE_VIEWPORT_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: ビューポート（Composition Editor）デザイン監査 (2026-07-04) | 2026-07-04 | --- | 2026-09-22 | 55.5 KB | VIEWPORT, DESIGN, AUDIT |
-| 844 | `docs/planned/MILESTONE_VIEWPORT_DYNAMIC_RESOLUTION_2026-06-27.md` | Milestone: Viewport Dynamic Resolution Switching (M-VP-5) | 2026-08-04 | 部分実装（固定品質プリセットと操作中 downsample は実装済み。負荷連動の自動スケールは未完了） | 2026-11-10 | 25.4 KB | VIEWPORT, DYNAMIC, RESOLUTION |
-| 845 | `docs/planned/MILESTONE_VIEWPORT_ENHANCEMENT_PROPOSAL_2026-07-08.md` | ビューポート強化案 (Viewport Enhancement Proposal) | 2026-08-04 | --- | 2026-11-10 | 25.2 KB | VIEWPORT, ENHANCEMENT, PROPOSAL |
-| 846 | `docs/planned/MILESTONE_VIEWPORT_INTERACTION_NAVIGATION_CURSOR_2026-07-04.md` | MILESTONE: Viewport Interaction / Navigation / 3D Cursor - 2026-07-04 | 2026-08-04 | In Progress | 2026-11-10 | 14.2 KB | VIEWPORT, INTERACTION, NAVIGATION, CURSOR |
-| 847 | `docs/planned/MILESTONE_VIEWPORT_NAVIGATION_CONTRACT_TODO_2026-09-04.md` | MILESTONE: Viewport Navigation Contract TODO (2026-09-04) | 2026-09-04 | Draft (T2 実装済み。T1/T3/T4/T5 未着手) | 2026-09-22 | 5.7 KB | VIEWPORT, NAVIGATION, CONTRACT, TODO |
-| 848 | `docs/planned/MILESTONE_VIRTUAL_POINTER_CORE_2026-03-28.md` | Virtual Pointer Core Milestone | 2026-03-28 | --- | 2026-08-16 | 7.2 KB | VIRTUAL, POINTER, CORE |
-| 849 | `docs/planned/MILESTONE_VIRTUAL_TRANSITION_STACK_2026-11-20.md` | Virtual Transition / Transition Stack | 2026-11-23 | In Progress | 2026-11-29 | 29.8 KB | VIRTUAL, TRANSITION, STACK |
-| 850 | `docs/planned/MILESTONE_VISUAL_EFFECT_BUS_2026-06-02.md` | MILESTONE: Visual Effect Bus | 2026-06-02 | --- | 2026-08-16 | 6.1 KB | VISUAL, EFFECT, BUS |
-| 851 | `docs/planned/MILESTONE_VP_MOTIONPATH_OVERLAY_FIXES_2026-08-30.md` | マイルストーン: VP Motion Path Overlay Fixes (2026-08-30) | 2026-08-30 | --- | 2026-08-31 | 18.1 KB | MOTIONPATH, OVERLAY, FIXES |
-| 852 | `docs/planned/MILESTONE_VP_OFFLINE_RENDER_INDEX_2026-11-29.md` | VP とオフラインレンダリング 新機能案 索引（17 件） (2026-11-29) | 2026-11-29 | In Progress（VPO02／VPO10／VPO11／VPO12 実装済み、ビルド／実動確認待ち） | 2026-12-07 | 4.6 KB | OFFLINE, RENDER, INDEX |
-| 853 | `docs/planned/MILESTONE_VP_PLANE_IMAGE_DIRECT_EDIT_TODO_2026-09-04.md` | MILESTONE: VP Plane/Image Layer Direct Edit TODO (2026-09-04) | 2026-09-04 | Draft (未着手) | 2026-09-18 | 9.9 KB | PLANE, IMAGE, DIRECT, EDIT |
-| 854 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-29.md` | マイルストーン: VP + Timeline Hot-Path Stability (2026-08-29) | 2026-08-29 | --- | 2026-08-30 | 14.1 KB | TIMELINE, HOTPATH, STABILITY |
-| 855 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30.md` | MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30 | 2026-08-29 | In Progress — static triage complete for Phase 1 | 2026-08-31 | 15.8 KB | TIMELINE, HOTPATH, STABILITY |
-| 856 | `docs/planned/MILESTONE_VPO01_GIZMO_DISPLAY_SCALE_2026-11-29.md` | MILESTONE: Gizmo 表示スケールの実装（VPO01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.6 KB | VPO01, GIZMO, DISPLAY, SCALE |
-| 857 | `docs/planned/MILESTONE_VPO02_RULER_UNITS_ORIGIN_2026-11-29.md` | MILESTONE: 定規単位と原点モードの描画反映（VPO02） | 2026-12-07 | In Progress（描画実装済み・ビルド／実動確認待ち） | 2026-12-07 | 2.7 KB | VPO02, RULER, UNITS, ORIGIN |
-| 858 | `docs/planned/MILESTONE_VPO03_CULLING_STATS_OVERLAY_2026-11-29.md` | MILESTONE: Frustum culling 統計オーバーレイ（VPO03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO03, CULLING, STATS, OVERLAY |
-| 859 | `docs/planned/MILESTONE_VPO04_ZOOM_LIMITS_CONFIG_2026-11-29.md` | MILESTONE: ズーム上限とフィット余白の設定化（VPO04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.5 KB | VPO04, ZOOM, LIMITS, CONFIG |
-| 860 | `docs/planned/MILESTONE_VPO05_SSGI_HISTORY_RESET_2026-11-29.md` | MILESTONE: SSGI 履歴のカット／シーク時リセット（VPO05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO05, SSGI, HISTORY, RESET |
-| 861 | `docs/planned/MILESTONE_VPO06_MULTICHANNEL_FINAL_EFFECTS_2026-11-29.md` | MILESTONE: マルチチャンネル／Deep Beauty への最終効果（VPO06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO06, MULTICHANNEL, FINAL, EFFECTS |
-| 862 | `docs/planned/MILESTONE_VPO07_ENV_MAP_OFFLINE_2026-11-29.md` | MILESTONE: HDRI／skybox のオフライン伝播（VPO07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO07, ENV, MAP, OFFLINE |
-| 863 | `docs/planned/MILESTONE_VPO08_SCENE_LIGHTS_OFFLINE_2026-11-29.md` | MILESTONE: シーンライトのオフライン伝播（VPO08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO08, SCENE, LIGHTS, OFFLINE |
-| 864 | `docs/planned/MILESTONE_VPO09_INPLACE_FAILED_FRAME_REPAIR_2026-11-29.md` | MILESTONE: 失敗フレームの元シーケンスへの再描画（VPO09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | VPO09, INPLACE, FAILED, FRAME, REPAIR |
-| 865 | `docs/planned/MILESTONE_VPO10_REQUEUE_FIDELITY_2026-11-29.md` | MILESTONE: 完了履歴からの再キュー設定忠実性（VPO10） | 2026-12-07 | In Progress（実装済み・ビルド／runtime 検証 pending） | 2026-12-07 | 3.6 KB | VPO10, REQUEUE, FIDELITY |
-| 866 | `docs/planned/MILESTONE_VPO11_VERSIONING_POLICY_2026-11-29.md` | MILESTONE: 全開始経路で統一した非上書きポリシー（VPO11） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-12-07 | 3.3 KB | VPO11, VERSIONING, POLICY |
-| 867 | `docs/planned/MILESTONE_VPO12_EXTERNAL_ENCODE_FIDELITY_2026-11-29.md` | MILESTONE: 外部レンダラ後のエンコード設定忠実性（VPO12） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-12-07 | 2.9 KB | VPO12, EXTERNAL, ENCODE, FIDELITY |
-| 868 | `docs/planned/MILESTONE_VPO13_EFFECTIVE_SIZE_PROPAGATION_2026-11-29.md` | MILESTONE: 実解像度のエンコーダ／HTML への伝播（VPO13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO13, EFFECTIVE, SIZE, PROPAGATION |
-| 869 | `docs/planned/MILESTONE_VPO14_OFFLINE_CACHE_AGE_2026-11-29.md` | MILESTONE: オフライン GPU キャッシュの経年退休（VPO14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO14, OFFLINE, CACHE, AGE |
-| 870 | `docs/planned/MILESTONE_VPO15_SURFACE_CACHE_KEY_UNITY_2026-11-29.md` | MILESTONE: レイヤーサーフェス key の共通化（VPO15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO15, SURFACE, CACHE, KEY, UNITY |
-| 871 | `docs/planned/MILESTONE_VPO16_DETERMINISTIC_RNG_2026-11-29.md` | MILESTONE: フレーム／ジョブ key による RNG 決定性（VPO16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | VPO16, DETERMINISTIC, RNG |
-| 872 | `docs/planned/MILESTONE_VPO17_OFFLINE_PRECOMP_RESOLVER_2026-11-29.md` | MILESTONE: オフライン 3D プリコンポの GPU resolver（VPO17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | VPO17, OFFLINE, PRECOMP, RESOLVER |
-| 873 | `docs/planned/MILESTONE_VR_XR_SUPPORT_2026-06-16.md` | M-XR-1 VR / XR Support Milestone | 2026-06-16 | --- | 2026-08-16 | 12.0 KB | SUPPORT |
-| 874 | `docs/planned/MILESTONE_VST3_HOST_2026-07-03.md` | M-VST3-1 VST3 + CLAP Host Integration Milestone | 2026-07-03 | In Progress — VST3／CLAP host 経路、AudioBus連鎖を含むfixtureテスト基盤を実装。第三者プラグイン互換とruntime受入が未完了。 | 2026-10-23 | 13.2 KB | VST3, HOST |
-| 875 | `docs/planned/MILESTONE_WEB_EXPORT_SVG_CSS_2026-06-16.md` | Milestone M-WEBEXPORT-1: SVG + CSS Keyframes + HTML Player Export | 2026-06-16 | --- | 2026-08-16 | 16.7 KB | WEB, EXPORT, SVG, CSS |
-| 876 | `docs/planned/MILESTONE_WORKSPACE_MANAGER_2026-03-29.md` | Milestone: Workspace Manager (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 3.8 KB | WORKSPACE, MANAGER |
-| 877 | `docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md` | ワークスペースプリセット管理の実装 | 2026-08-04 | --- | 2026-11-10 | 5.3 KB | WORKSPACE, PRESETS |
-| 878 | `docs/planned/MILESTONE_ZOOM_TO_FIT_2026-04-10.md` | ズームtoフィット機能の拡張 | 2026-08-15 | 実装完了（runtime検証待ち） | 2026-11-10 | 5.9 KB | ZOOM, FIT |
-| 879 | `docs/planned/MILESTONES_BACKLOG.md` | Milestones Backlog | 2026-12-08 | --- | 2026-12-07 | 319.4 KB | BACKLOG |
-| 880 | `docs/planned/NEXT_PHASE_ROADMAP.md` | プロジェクトビュー → タイムライン統合の次フェーズ提案 | 2026-06-07 | --- | 2026-11-10 | 9.1 KB | NEXT, PHASE, ROADMAP |
-| 881 | `docs/planned/P0_DESIGN_NOTES_2026-09-22.md` | P0 設計メモ — VIEWPORT_DCC_PARITY_C4D_HOUDINI_MAYA_2026-09-22 着手前調査 | 2026-09-22 | 着手前調査のみ。コード変更なし。 | 2026-09-22 | 21.9 KB | DESIGN, NOTES |
-| 882 | `docs/planned/PHYSICAL_LENS_FLARE_IMPLEMENTATION_2026-08-13.md` | 物理ベース・レンズフレア実装 手順書 | 2026-08-13 | --- | 2026-08-16 | 17.8 KB | PHYSICAL, LENS, FLARE, IMPLEMENTATION |
-| 883 | `docs/planned/PIMPL_CUSTOM_ALLOCATOR_DESIGN_2026-08-23.md` | PImpl と専用メモリアロケータの設計プラン | 2026-08-23 | Not Started | 2026-08-24 | 13.9 KB | PIMPL, CUSTOM, ALLOCATOR, DESIGN |
-| 884 | `docs/planned/PRODUCTION_REVIEW_VIEWER_2026-12-04.md` | 制作レビュー用ビューア | 2026-12-04 | --- | 2026-12-04 | 5.8 KB | PRODUCTION, REVIEW, VIEWER |
-| 885 | `docs/planned/PROPOSAL_RENDER_EXPORT_EFFICIENCY_2026-07-28.md` | 提案メモ: ファイル書き出し（レンダーキュー）効率化 — 2026-07-28 | 2026-07-28 | 提案（未実装・未承認） | 2026-09-08 | 4.2 KB | PROPOSAL, RENDER, EXPORT, EFFICIENCY |
-| 886 | `docs/planned/RANDOM_HELPER_PROPOSAL_2026-06-16.md` | Random / Noise Helper Proposal (ArtifactCore) — 2026-06-16 | 2026-06-16 | --- | 2026-06-17 | 21.5 KB | RANDOM, HELPER, PROPOSAL |
-| 887 | `docs/planned/RENDER_BOUNDARY_CHANGE_SAFETY_CHECKLIST_2026-04-21.md` | Render Boundary Change Safety Checklist | 2026-04-21 | --- | 2026-05-16 | 2.6 KB | RENDER, BOUNDARY, CHANGE, SAFETY, CHECKLIST |
-| 888 | `docs/planned/RENDER_QUEUE_MANAGER_GAP_ANALYSIS_2026-04-13.md` | Render Queue Manager ギャップ分析 | 2026-04-13 | --- | 2026-11-10 | 3.3 KB | RENDER, QUEUE, MANAGER, GAP, ANALYSIS |
-| 889 | `docs/planned/REPO_WIDE_BACKLOG_TRIAGE_2026-06-11.md` | Repository Audit: Backlog Triage | 2026-06-11 | --- | 2026-06-11 | 0.5 KB | REPO, WIDE, BACKLOG, TRIAGE |
-| 890 | `docs/planned/REPO_WIDE_EDITOR_INTERACTION_AUDIT_2026-06-11.md` | Repository Audit: Editor Interaction | 2026-06-11 | --- | 2026-06-11 | 0.7 KB | REPO, WIDE, EDITOR, INTERACTION, AUDIT |
-| 891 | `docs/planned/REPO_WIDE_MODULE_HYGIENE_AUDIT_2026-06-11.md` | Repository Audit: Module Hygiene | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, MODULE, HYGIENE, AUDIT |
-| 892 | `docs/planned/REPO_WIDE_PERFORMANCE_HOTSPOT_AUDIT_2026-06-11.md` | Repository Audit: Performance Hotspots | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, PERFORMANCE, HOTSPOT, AUDIT |
-| 893 | `docs/planned/REPO_WIDE_PROPERTY_SYSTEM_AUDIT_2026-06-11.md` | Repository Audit: Property System | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, PROPERTY, SYSTEM, AUDIT |
-| 894 | `docs/planned/REPO_WIDE_RENDER_PATH_AUDIT_2026-06-11.md` | Repository Audit: Render Paths | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, RENDER, PATH, AUDIT |
-| 895 | `docs/planned/REPO_WIDE_SELECTION_AND_CONTEXT_AUDIT_2026-06-11.md` | Repository Audit: Selection and Context | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, SELECTION, AND, CONTEXT |
-| 896 | `docs/planned/REPO_WIDE_TEXT_SYSTEM_AUDIT_2026-06-11.md` | Repository Audit: Text System | 2026-06-11 | --- | 2026-06-11 | 0.8 KB | REPO, WIDE, TEXT, SYSTEM, AUDIT |
-| 897 | `docs/planned/REPO_WIDE_UI_CONSISTENCY_AUDIT_2026-06-11.md` | Repository Audit: UI Consistency | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, CONSISTENCY, AUDIT |
-| 898 | `docs/planned/SHAPE_LAYER_ANALYSIS_2026-04-17.md` | ShapeLayer クラス分析レポート | 2026-04-17 | --- | 2026-07-09 | 19.5 KB | SHAPE, LAYER, ANALYSIS |
-| 899 | `docs/planned/SHAPE_LAYER_FILE_RENDERING_ISSUE_2026-04-20.md` | ShapeLayer File Rendering Issue | 2026-04-20 | --- | 2026-04-20 | 1.7 KB | SHAPE, LAYER, FILE, RENDERING, ISSUE |
-| 900 | `docs/planned/STRING_HELPER_PROPOSAL_2026-06-16.md` | String Helper Proposal (ArtifactCore) — 2026-06-16 | 2026-06-16 | --- | 2026-06-17 | 17.7 KB | STRING, HELPER, PROPOSAL |
-| 901 | `docs/planned/TEAM_PROJECT_USAGE_EXAMPLE.md` | チームプロジェクト 使用例 | --- | --- | 2026-04-13 | 4.5 KB | TEAM, PROJECT, USAGE, EXAMPLE |
-| 902 | `docs/planned/TEXT_LAYER_ROUTE_2026-04-29.md` | Text Layer Route Note - 2026-04-29 | 2026-04-29 | --- | 2026-04-30 | 1.1 KB | TEXT, LAYER, ROUTE |
-| 903 | `docs/planned/ZONE_EFFECT_DESIGN_2026-08-23.md` | Zone Effect 設計案 | 2026-08-23 | --- | 2026-08-24 | 6.5 KB | ZONE, EFFECT, DESIGN |
+| 604 | `docs/planned/MILESTONE_PHYSICS_2D_PRODUCTION_2026-12-09.md` | コンポジションの2D剛体物理 | 2026-12-09 | In Progress | 2026-12-09 | 12.7 KB | PHYSICS, PRODUCTION |
+| 605 | `docs/planned/MILESTONE_PHYSICS_3D_PRODUCTION_2026-12-09.md` | 3D Rigid Body Production Milestone | 2026-12-09 | In Progress | --- | 13.1 KB | PHYSICS, PRODUCTION |
+| 606 | `docs/planned/MILESTONE_PHYSICS_LOD_2026-08-05.md` | 物理LOD導入マイルストーン | 2026-08-05 | --- | 2026-08-16 | 8.1 KB | PHYSICS, LOD |
+| 607 | `docs/planned/MILESTONE_PHYSICS_PRODUCTION_HARDENING.md` | MILESTONE: Physics/Simulation Production Hardening | 2026-08-04 | --- | 2026-08-16 | 13.1 KB | PHYSICS, PRODUCTION, HARDENING |
+| 608 | `docs/planned/MILESTONE_PHYSICS_TESTBENCH_SOFT_BODY_2026-10-08.md` | Physics Testbench: Soft Body First | 2026-10-08 | Not Started | 2026-10-08 | 5.4 KB | PHYSICS, TESTBENCH, SOFT, BODY |
+| 609 | `docs/planned/MILESTONE_PICK_WHIP_UI_2026-06-02.md` | M-MOTION-4 Pick-Whip UI for Property Linking (2026-06-02) | 2026-06-02 | --- | 2026-11-10 | 4.5 KB | PICK, WHIP |
+| 610 | `docs/planned/MILESTONE_PLANAR_TRACKER_2026-08-01.md` | プレーナートラッカー 実装マイルストーン | 2026-09-09 | --- | 2026-09-10 | 10.1 KB | PLANAR, TRACKER |
+| 611 | `docs/planned/MILESTONE_PLANE_LAYER_DIALOG_2026-04-04.md` | 平面レイヤー設定ダイアログ リデザイン マイルストーン | 2026-12-05 | --- | 2026-12-05 | 4.2 KB | PLANE, LAYER, DIALOG |
+| 612 | `docs/planned/MILESTONE_PLAYBACK_CONTROL_DESIGN_AUDIT_2026-07-04.md` | MILESTONE_PLAYBACK_CONTROL_DESIGN_AUDIT_2026-07-04 | 2026-07-04 | --- | 2026-07-25 | 9.6 KB | PLAYBACK, CONTROL, DESIGN, AUDIT |
+| 613 | `docs/planned/MILESTONE_PLAYBACK_DIAGNOSTIC_LOGGING_2026-08-08.md` | プレビュー再生診断ログ自動出力 & デバッグ基盤整備 (2026-08-08) | 2026-08-08 | ** Phase 1〜4 とレンダー／エンコード診断の静的実装済み（実動作確認待ち）。再生要求から Paused / Stopped / 開始拒否まで、およびレンダーキュー開始からエンコーダ終了までを常時保存し、終了理由と自動診断を付与する。 | 2026-08-16 | 16.8 KB | PLAYBACK, DIAGNOSTIC, LOGGING |
+| 614 | `docs/planned/MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md` | Milestone: Playback State Contract and Transport Cohesion | 2026-05-31 | --- | 2026-08-16 | 5.6 KB | PLAYBACK, STATE, CONTRACT, AND, TRANSPORT |
+| 615 | `docs/planned/MILESTONE_PLUGIN_PRODUCTION_HARDENING.md` | MILESTONE: Plugin System Production Hardening | 2026-08-04 | --- | 2026-08-16 | 18.3 KB | PLUGIN, PRODUCTION, HARDENING |
+| 616 | `docs/planned/MILESTONE_PLUGIN_SYSTEM_2026-03-28.md` | プラグインシステム Milestone | 2026-03-28 | 計画中 | 2026-08-16 | 8.7 KB | PLUGIN, SYSTEM |
+| 617 | `docs/planned/MILESTONE_PLUGIN_SYSTEM_COMPLETION_2026-07-25.md` | MILESTONE_PLUGIN_SYSTEM_COMPLETION_2026-07-25 | 2026-08-04 | Partial（DLL plugin loading、callback、layer factory scan、property groups を実装済み。subprocess runner、sample plugin、hot reload、runtime 検証は未完了） | 2026-11-10 | 5.5 KB | PLUGIN, SYSTEM, COMPLETION |
+| 618 | `docs/planned/MILESTONE_PMD_FILE_IMPORT_SUPPORT_2026-04-19.md` | マイルストーン: PMD ファイルインポート対応 | 2026-04-19 | Phase 1 の最小デコーダ・検出は実装済み相当、マテリアル／ボーン表示／モーフ／runtime 受入れ待ち | 2026-11-10 | 9.0 KB | PMD, FILE, IMPORT, SUPPORT |
+| 619 | `docs/planned/MILESTONE_PMD_VMD_LOTTIE_IMPORT_2026-04-19.md` | マイルストーン: PMD / PMX / VMD / Lottie インポート対応 | 2026-08-15 | --- | 2026-11-10 | 6.5 KB | PMD, VMD, LOTTIE, IMPORT |
+| 620 | `docs/planned/MILESTONE_PR_STYLE_REMEDIATION_2026-06-16.md` | Milestone M-PR-STYLE-1: ArtifactPr Style 違反修正 | 2026-06-16 | --- | 2026-07-25 | 17.1 KB | STYLE, REMEDIATION |
+| 621 | `docs/planned/MILESTONE_PRECOMPOSE_BREADCRUMB_DUPLICATE_2026-09-10.md` | Precompose 改善 B+F: パンくず移動と複製管理 | 2026-09-10 | Not Started | 2026-09-10 | 13.4 KB | PRECOMPOSE, BREADCRUMB, DUPLICATE |
+| 622 | `docs/planned/MILESTONE_PRECOMPOSE_VIEWER_TEST_2026-10-15.md` | プリコンポーズ独立GUI・MCPテスト | 2026-10-16 | 実装済み、ビルド・実行未確認（依頼により省略）。 | 2026-10-16 | 36.5 KB | PRECOMPOSE, VIEWER, TEST |
+| 623 | `docs/planned/MILESTONE_PREVIEW_PLAYBACK_PERFORMANCE_LOW_LEVEL_AI_2026-05-23.md` | Preview Playback Performance - Low Level AI Implementation Milestone | 2026-05-23 | --- | 2026-07-25 | 8.4 KB | PREVIEW, PLAYBACK, PERFORMANCE, LOW, LEVEL |
+| 624 | `docs/planned/MILESTONE_PRO_MONITORING_SCOPES_2026-08-08.md` | Professional Monitoring Scopes Expansion (2026-08-08) | 2026-08-08 | ** 一部実装（Phase 1a Histogram 統合済み、残作業あり） | 2026-08-16 | 11.9 KB | PRO, MONITORING, SCOPES |
+| 625 | `docs/planned/MILESTONE_PROCEDURAL_3D_GENERATORS_MIR_TAO_2026-06-26.md` | Procedural 3D Generators Milestone | 2026-06-26 | Implementation present through the authoring/render/input/preset slices; | 2026-08-16 | 15.0 KB | PROCEDURAL, GENERATORS, MIR, TAO |
+| 626 | `docs/planned/MILESTONE_PRODUCTION_EMISSIVE_BLOOM_2026-08-08.md` | Production Emissive + GPU Bloom Pipeline (2026-08-08) | 2026-08-08 | ** Emissive入力とCPU／参照Bloomあり / GPU final post-process未接続 | 2026-08-16 | 10.0 KB | PRODUCTION, EMISSIVE, BLOOM |
+| 627 | `docs/planned/MILESTONE_PRODUCTION_IMAGE_EFFECT_CONTROLS_2026-08-20.md` | Production Image Effect Controls | 2026-11-26 | In Progress | 2026-11-26 | 58.4 KB | PRODUCTION, IMAGE, EFFECT, CONTROLS |
+| 628 | `docs/planned/MILESTONE_PRODUCTION_VOLUME_VOXEL_PIPELINE_2026-08-08.md` | Production Volume / Voxel Pipeline (2026-08-08) | 2026-08-08 | ** Core 参照実装あり / Artifact 統合未着手 | 2026-08-16 | 14.6 KB | PRODUCTION, VOLUME, VOXEL, PIPELINE |
+| 629 | `docs/planned/MILESTONE_PROFESSIONAL_MEDIA_MATERIALS_2026-07-16.md` | Professional Media Materials Support (2026-07-16) | 2026-07-16 | --- | 2026-11-10 | 9.6 KB | PROFESSIONAL, MEDIA, MATERIALS |
+| 630 | `docs/planned/MILESTONE_PROFESSIONAL_SOFT_BODY_2026-07-11.md` | マイルストーン: Professional Soft Body / Cloth System | 2026-09-22 | In Progress | 2026-09-22 | 7.2 KB | PROFESSIONAL, SOFT, BODY |
+| 631 | `docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md` | マイルストーン: Project / Asset Workflow | 2026-03-27 | --- | 2026-08-16 | 10.6 KB | PROJECT, ASSET, WORKFLOW |
+| 632 | `docs/planned/MILESTONE_PROJECT_AUTO_SAVE_2026-04-10.md` | プロジェクト自動保存機能 | 2026-04-10 | --- | 2026-11-10 | 3.6 KB | PROJECT, AUTO, SAVE |
+| 633 | `docs/planned/MILESTONE_PROJECT_FILE_VALIDATION_SPELL_CHECK_2026-03-26.md` | Project File Validation / Spell Check Milestone | 2026-08-15 | --- | 2026-11-10 | 5.1 KB | PROJECT, FILE, VALIDATION, SPELL, CHECK |
+| 634 | `docs/planned/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12.md` | Project Health / Problem View - Phase 1 Execution | 2026-05-12 | --- | 2026-08-16 | 5.1 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE1 |
+| 635 | `docs/planned/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE2_2026-05-25.md` | マイルストーン: Project Health Problem View Phase 2 | 2026-08-04 | 計画中 | 2026-11-10 | 3.2 KB | PROJECT, HEALTH, PROBLEM, VIEW, PHASE2 |
+| 636 | `docs/planned/MILESTONE_PROJECT_INTERPROCESS_COPY_2026-06-05.md` | マイルストーン: Project Interprocess Copy | 2026-06-05 | --- | 2026-08-16 | 10.0 KB | PROJECT, INTERPROCESS, COPY |
+| 637 | `docs/planned/MILESTONE_PROJECT_MANAGER_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: プロジェクトマネージャ 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 14.2 KB | PROJECT, MANAGER, DESIGN, AUDIT |
+| 638 | `docs/planned/MILESTONE_PROJECT_METADATA_COLLECTOR_2026-07-09.md` | MILESTONE: 汎用メタデータ収集基盤（Project Visitor / Collector） | 2026-08-15 | Phase 1A Completed (static verified 2026-07-22; runtime/build verification pending) | 2026-08-16 | 13.7 KB | PROJECT, METADATA, COLLECTOR |
+| 639 | `docs/planned/MILESTONE_PROJECT_TEMPLATE_GALLERY_2026-06-16.md` | M-TEMPLATE-1 Project Template Gallery Milestone | 2026-06-16 | --- | 2026-08-16 | 15.2 KB | PROJECT, TEMPLATE, GALLERY |
+| 640 | `docs/planned/MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03.md` | Project View Search / Filter / Presentation | 2026-08-15 | 実装完了（runtime検証待ち） | 2026-11-10 | 8.3 KB | PROJECT, VIEW, SEARCH, FILTER, PRESENTATION |
+| 641 | `docs/planned/MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03_EXECUTION.md` | Project View Search / Filter / Presentation Execution Memo | 2026-08-04 | --- | 2026-11-10 | 8.2 KB | PROJECT, VIEW, SEARCH, FILTER, PRESENTATION |
+| 642 | `docs/planned/MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md` | マイルストーン: Project View Tile Mode | 2026-08-15 | Phase 1〜5主要実装済み、Phase 3/6・runtime/性能/責務境界検証 pending | 2026-08-16 | 8.8 KB | PROJECT, VIEW, TILE, MODE |
+| 643 | `docs/planned/MILESTONE_PROJECTED_FRAME_GIZMO_2026-09-21.md` | M-VP-PFRAME-1: Projected Frame Gizmo 仕上げ（分離・残項目・runtime受入） | 2026-09-21 | In Progress（2026-09-21 にリサイズガイドを実装。クラス分離と runtime 受入は未着手） | 2026-09-22 | 7.5 KB | PROJECTED, FRAME, GIZMO |
+| 644 | `docs/planned/MILESTONE_PROPERTY_KEYFRAME_EXECUTION_PLAN_2026-03-25.md` | マイルストーン: Property / Keyframe 統合 実行計画 | 2026-08-15 | --- | 2026-11-10 | 7.6 KB | PROPERTY, KEYFRAME, EXECUTION, PLAN |
+| 645 | `docs/planned/MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md` | Property Keyframe Unification | 2026-08-15 | --- | 2026-11-10 | 8.1 KB | PROPERTY, KEYFRAME, UNIFICATION |
+| 646 | `docs/planned/MILESTONE_PROPERTY_MODULATION_2026-08-29.md` | マイルストーン: Property Modulation 基盤（Bitwig 着想） | 2026-08-29 | Phase 1 Core 実装済み・Effect と layer opacity の評価接続、effect property の最小編集導線まで実装。詳細管理 UI は未着手 | 2026-08-31 | 6.4 KB | PROPERTY, MODULATION |
+| 647 | `docs/planned/MILESTONE_PROPERTY_REFERENCE_LINKING_2026-05-11.md` | Milestone: Property Reference Linking / Pick Whip | 2026-08-15 | --- | 2026-08-16 | 5.3 KB | PROPERTY, REFERENCE, LINKING |
+| 648 | `docs/planned/MILESTONE_PROPERTY_RESET_BUTTONS_2026-04-10.md` | プロパティリセットボタンの追加 | 2026-08-15 | --- | 2026-11-10 | 4.4 KB | PROPERTY, RESET, BUTTONS |
+| 649 | `docs/planned/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_INSPECTOR_LAYOUT_2026-04-03.md` | Milestone: Property Widget Row Alignment / Inspector Layout (2026-04-03) | 2026-04-03 | --- | 2026-08-16 | 9.6 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, INSPECTOR |
+| 650 | `docs/planned/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_PHASE1_EXECUTION_2026-04-03.md` | Property Widget Row Alignment / Phase 1 Execution (2026-04-03) | 2026-04-03 | --- | 2026-08-16 | 2.8 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, PHASE1 |
+| 651 | `docs/planned/MILESTONE_PROPERTY_WIDGET_ROW_ALIGNMENT_PHASE2_EXECUTION_2026-04-03.md` | Property Widget Row Alignment / Phase 2 Execution (2026-04-03) | 2026-04-03 | --- | 2026-08-16 | 2.9 KB | PROPERTY, WIDGET, ROW, ALIGNMENT, PHASE2 |
+| 652 | `docs/planned/MILESTONE_PROPERTY_WIDGET_UPDATE_CLEANUP_THEME_2026-04-02.md` | Milestone: Property Widget Update / Cleanup / Theme Ownership (2026-04-02) | 2026-08-04 | --- | 2026-11-10 | 7.4 KB | PROPERTY, WIDGET, UPDATE, CLEANUP, THEME |
+| 653 | `docs/planned/MILESTONE_PROXY_QUALITY_TOGGLE_UI_2026-06-01.md` | Milestone: Proxy Quality Toggle in Preview UI | 2026-08-15 | --- | 2026-08-16 | 6.1 KB | PROXY, QUALITY, TOGGLE |
+| 654 | `docs/planned/MILESTONE_PROXY_WORKFLOW_2026-03-29.md` | Milestone: Proxy Workflow (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 5.0 KB | PROXY, WORKFLOW |
+| 655 | `docs/planned/MILESTONE_PUPPET_ENGINE_2026-03-29.md` | Milestone: OpenCV Puppet Engine (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 7.4 KB | PUPPET, ENGINE |
+| 656 | `docs/planned/MILESTONE_PYRO_DOMAIN_LAYER_INTEGRATION_2026-09-27.md` | M-PYRO-1: Pyro Domain のレイヤー統合（燃焼・火・煙の emitting 経路） | 2026-10-28 | In Progress（resolution-scaled effect profile、爆発向けradial velocity source、Diligent GPU volume raymarch、任意の時間変化ディテールと実験的な煙の自己遮蔽を追加。FireAndSmoke transferと5 profileをD3D12/Vulkanで検証。細部の品質、Composition描画への接続、preview/render queue parityは未完了） | 2026-10-29 | 108.7 KB | PYRO, DOMAIN, LAYER, INTEGRATION |
+| 657 | `docs/planned/MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md` | Milestone: Python API & Scripting Console (M-PY-1) | 2026-11-20 | --- | 2026-11-24 | 7.5 KB | PYTHON, API, SCRIPTING |
+| 658 | `docs/planned/MILESTONE_QADS_FLOATING_SURFACE_STABILIZATION_2026-05-16.md` | Milestone: QADS Floating Surface Stabilization | 2026-05-16 | --- | 2026-08-16 | 5.9 KB | QADS, FLOATING, SURFACE, STABILIZATION |
+| 659 | `docs/planned/MILESTONE_QSS_DECOMMISSION_COMMONSTYLE_2026-04-03.md` | Milestone: QSS Decommission / CommonStyle Path to QCommonStyle (2026-04-03) | 2026-08-04 | --- | 2026-11-10 | 6.1 KB | QSS, DECOMMISSION, COMMONSTYLE |
+| 660 | `docs/planned/MILESTONE_QSS_EXORCISM_PROPERTY_THEME_2026-04-02.md` | Milestone: QSS Exorcism / Property Theme Ownership (2026-04-02) | 2026-08-04 | --- | 2026-11-10 | 4.8 KB | QSS, EXORCISM, PROPERTY, THEME |
+| 661 | `docs/planned/MILESTONE_QSS_REDUCTION_2026-03-31.md` | QSS Reduction / Style Ownership Milestone (2026-03-31) | 2026-08-04 | --- | 2026-11-10 | 4.0 KB | QSS, REDUCTION |
+| 662 | `docs/planned/MILESTONE_QUANTUM_GLITCH_WAVEFUNCTION_COLLAPSE_2026-06-13.md` | Milestone: QuantumGlitch / WavefunctionCollapse | 2026-08-04 | --- | 2026-11-10 | 6.7 KB | QUANTUM, GLITCH, WAVEFUNCTION, COLLAPSE |
+| 663 | `docs/planned/MILESTONE_RAM_PREVIEW_CACHE_2026-03-26.md` | RAM Preview Cache Milestone | 2026-08-15 | In Progress（range／prewarm／priority／独自RAM cache 実装済み、playback統合／runtime検証待ち） | 2026-11-10 | 5.8 KB | RAM, PREVIEW, CACHE |
+| 664 | `docs/planned/MILESTONE_RAM_PREVIEW_RANGE_POLICY_AND_PRIORITY_2026-05-31.md` | Milestone: RAM Preview Range Policy and Priority | 2026-08-15 | --- | 2026-08-16 | 8.3 KB | RAM, PREVIEW, RANGE, POLICY, AND |
+| 665 | `docs/planned/MILESTONE_RAM_PREVIEW_RANGE_POLICY_AND_PRIORITY_PHASE1_EXECUTION_2026-05-31.md` | MILESTONE: RAM Preview Range Policy and Priority - Phase 1 Execution | 2026-08-04 | --- | 2026-11-10 | 6.8 KB | RAM, PREVIEW, RANGE, POLICY, AND |
+| 666 | `docs/planned/MILESTONE_RAM_PREVIEW_RANGE_POLICY_AND_PRIORITY_PHASE2_EXECUTION_2026-06-24.md` | MILESTONE: RAM Preview Range Policy and Priority - Phase 2 Execution | 2026-08-04 | --- | 2026-11-10 | 2.9 KB | RAM, PREVIEW, RANGE, POLICY, AND |
+| 667 | `docs/planned/MILESTONE_RAY_TRACING_DX_VULKAN_2026-05-16.md` | Milestone: DX12/Vulkan Ray Tracing Integration | 2026-05-16 | --- | 2026-12-06 | 21.0 KB | RAY, TRACING, VULKAN |
+| 668 | `docs/planned/MILESTONE_RAYTRACING_EFFECTS_2026-03-25.md` | Milestone: レイトレ系エフェクト段階導入 (2026-03-25) | 2026-08-04 | --- | 2026-11-10 | 14.6 KB | RAYTRACING, EFFECTS |
+| 669 | `docs/planned/MILESTONE_REACTION_DIFFUSION_BLUR_2026-06-13.md` | Milestone: ReactionDiffusionBlur (自己組織化・細胞分裂ブラー) | 2026-06-13 | --- | 2026-08-16 | 7.4 KB | REACTION, DIFFUSION, BLUR |
+| 670 | `docs/planned/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md` | Milestone: ReactionDiffusionStylizer (反応拡散スタイライザー / 自律絵画化) | 2026-08-04 | --- | 2026-11-10 | 7.5 KB | REACTION, DIFFUSION, STYLIZER |
+| 671 | `docs/planned/MILESTONE_REACTIVE_EVENT_EDITOR_WINDOW_2026-03-29.md` | Reactive Event Editor Window Milestone | 2026-07-25 | --- | 2026-07-25 | 5.6 KB | REACTIVE, EVENT, EDITOR, WINDOW |
+| 672 | `docs/planned/MILESTONE_REACTIVE_EVENT_SYSTEM_2026-03-28.md` | Milestone: リアクティブイベントシステム (2026-03-28) | 2026-03-28 | --- | 2026-07-25 | 18.8 KB | REACTIVE, EVENT, SYSTEM |
+| 673 | `docs/planned/MILESTONE_REACTIVE_EVENTS_ENGINE_2026-07-25.md` | MILESTONE_REACTIVE_EVENTS_ENGINE_2026-07-25 | 2026-07-25 | ✅ Complete (4/4) | 2026-07-26 | 4.7 KB | REACTIVE, EVENTS, ENGINE |
+| 674 | `docs/planned/MILESTONE_REACTIVE_STATE_FIELD_AUTHORING_2026-07-13.md` | Reactive State & Field Authoring Roadmap | 2026-07-13 | In Progress | 2026-07-25 | 12.2 KB | REACTIVE, STATE, FIELD, AUTHORING |
+| 675 | `docs/planned/MILESTONE_RENDER_BOUNDARY_SAFETY_GATE_2026-04-21.md` | M-IR-9 Render Boundary Safety Gate | 2026-08-15 | 観測・snapshot・fallback の安全基盤は整備済み、低レベル依存の縮小と runtime 受入れ待ち | 2026-08-16 | 5.1 KB | RENDER, BOUNDARY, SAFETY, GATE |
+| 676 | `docs/planned/MILESTONE_RENDER_FARM_DESIGN_2026-06-16.md` | M-RE-2 Render Farm Foundation Milestone | 2026-06-16 | --- | 2026-08-16 | 22.0 KB | RENDER, FARM, DESIGN |
+| 677 | `docs/planned/MILESTONE_RENDER_FORMAT_EXPANSION_2026-06-16.md` | M-EXPORT-1 Render Format Expansion Milestone | 2026-06-16 | --- | 2026-08-16 | 20.6 KB | RENDER, FORMAT, EXPANSION |
+| 678 | `docs/planned/MILESTONE_RENDER_INTELLIGENCE_TOOLKIT_2026-07-18.md` | Render Intelligence Toolkit | 2026-08-15 | Phase 1 partial / Phase 2-5 pending | 2026-08-16 | 17.3 KB | RENDER, INTELLIGENCE, TOOLKIT |
+| 679 | `docs/planned/MILESTONE_RENDER_OUTPUT_FEEL_REFINEMENT_2026-03-27.md` | Render / Output Feel Refinement Milestone | 2026-03-27 | 実装中（Phase 1 完了） | 2026-11-10 | 21.0 KB | RENDER, OUTPUT, FEEL, REFINEMENT |
+| 680 | `docs/planned/MILESTONE_RENDER_PATH_DECOMPOSITION_2026-03-31.md` | マイルストーン: Render Path Decomposition / Buffer Migration | 2026-08-15 | Typed buffer／cache／GPU upload 基盤は実装済み、QImage経路縮小・pass契約・runtime検証 pending | 2026-08-16 | 8.4 KB | RENDER, PATH, DECOMPOSITION |
+| 681 | `docs/planned/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md` | MILESTONE: Render Preflight / Output Safety Check | 2026-08-15 | --- | 2026-08-16 | 5.8 KB | RENDER, PREFLIGHT |
+| 682 | `docs/planned/MILESTONE_RENDER_QUEUE_2026-03-22.md` | MILESTONE_RENDER_QUEUE_2026-03-22 | 2026-03-22 | queue 基本操作・preflight・batch／farm の基盤は実装済み、長時間運用と復旧受入れ待ち | 2026-08-16 | 5.7 KB | RENDER, QUEUE |
+| 683 | `docs/planned/MILESTONE_RENDER_QUEUE_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: レンダーキュー 機能監査 (2026-07-04) | 2026-08-04 | --- | 2026-11-10 | 3.3 KB | RENDER, QUEUE, DESIGN, AUDIT |
+| 684 | `docs/planned/MILESTONE_RENDER_QUEUE_ENCODING_2026-04-01.md` | Milestone: Render Queue Hardware Encoding Support (M-RQ-ENC-1) | 2026-08-04 | --- | 2026-11-10 | 6.2 KB | RENDER, QUEUE, ENCODING |
+| 685 | `docs/planned/MILESTONE_RENDER_QUEUE_GPU_BACKEND_2026-04-03.md` | マイルストーン: Render Queue GPU Backend Selection / Fallback | 2026-08-04 | --- | 2026-11-10 | 3.5 KB | RENDER, QUEUE, GPU, BACKEND |
+| 686 | `docs/planned/MILESTONE_RENDER_QUEUE_PARTICLE_VISUAL_RND_2026-11-18.md` | RenderQueue パーティクル描画 視覚品質 R&D 評価計画 | 2026-11-19 | 評価計画策定済み / baseline 取得前 | 2026-11-23 | 10.0 KB | RENDER, QUEUE, PARTICLE, VISUAL, RND |
+| 687 | `docs/planned/MILESTONE_RENDER_THREAD_SEPARATION_FEASIBILITY_2026-10-16.md` | Render Thread Separation — Phase 4 Feasibility & Design | 2026-10-19 | In Progress — active packet-order paths, Particle / retained Billboard / transferred Gizmo / solid and textured 3D Card / bounded 3D shape triangle / warm-atlas ordinary and transformed GlyphText deferred parity with distinct-glyph and post-seed atlas-update image assertions, projector fallback, offscreen target continuity, the bounded asynchronous base-to-overlay recording window, Composition point-light and channel-inspection frame images, the Cloner async-dispatch → immediate-clear → CPU-fallback image contract, renderer-owned viewport color / channel-display passes, and production Composition FXAA command recording on a dedicated Deferred Context with shadow-map overlap. Production Composition controller frames are saved as PNGs. The current source Spot synchronous control and Deferred shadow-overlap test pass; each backend was exercised in separate processes. Point cases also pass on Vulkan and assert that deferred FXAA work completed. The Composition frame output and `present` still run on the caller thread, so GUI rendering is not yet generally non-blocking. The focused synthetic renderer-owned deferred-compute case passes on D3D12 and Vulkan and writes byte-identical PNGs; the full Cloner contract suite timed out when run without a filter. | 2026-10-19 | 213.0 KB | RENDER, THREAD, SEPARATION, FEASIBILITY |
+| 688 | `docs/planned/MILESTONE_RENDERING_PERFORMANCE_2026-03-28.md` | レンダリング性能改善 Milestone | 2026-03-28 | 性能基盤は大部分実装済み、数値目標と実機受入れは未完了 | 2026-08-16 | 12.1 KB | RENDERING, PERFORMANCE |
+| 689 | `docs/planned/MILESTONE_RESPONSIVE_LAYOUT_COMPOSITION_2026-06-05.md` | MILESTONE Responsive Layout Composition | 2026-06-29 | --- | 2026-08-16 | 4.5 KB | RESPONSIVE, LAYOUT, COMPOSITION |
+| 690 | `docs/planned/MILESTONE_REVEAL_COVERAGE.md` | 共通 Reveal / Coverage 実装計画 | 2026-10-01 | In Progress | 2026-10-01 | 11.1 KB | REVEAL, COVERAGE |
+| 691 | `docs/planned/MILESTONE_REVIEW_COMPARE_ANNOTATION_2026-03-28.md` | マイルストーン: Review / Compare / Annotation | 2026-08-15 | --- | 2026-08-16 | 6.9 KB | REVIEW, COMPARE, ANNOTATION |
+| 692 | `docs/planned/MILESTONE_REVIEW_WORKSPACE_2026-04-03.md` | Review Workspace: Frame-Accurate Compare & Annotation Milestone (2026-04-03) | 2026-04-03 | --- | 2026-11-10 | 11.3 KB | REVIEW, WORKSPACE |
+| 693 | `docs/planned/MILESTONE_RIG2D_BONE_KEYFRAME_ANIMATION_2026-07-25.md` | MILESTONE_RIG2D_BONE_KEYFRAME_ANIMATION_2026-07-25 | 2026-07-25 | Partial（時間評価・キーフレーム補間を実装済み。FPS 設定、独立補間、AnimationLayerStack、RigControl、編集 UI、runtime 検証は未完了） | 2026-09-08 | 5.8 KB | RIG2D, BONE, KEYFRAME, ANIMATION |
+| 694 | `docs/planned/MILESTONE_ROTOBRUSH_AI_MASK_2026-08-01.md` | Rotobrush級 AIマスク 実装マイルストーン | 2026-08-15 | --- | 2026-08-16 | 8.7 KB | ROTOBRUSH, MASK |
+| 695 | `docs/planned/MILESTONE_RPC_CLIENT_2026-07-02.md` | M-RE-2.A Network RPC Client Milestone | 2026-08-15 | --- | 2026-08-16 | 13.1 KB | RPC, CLIENT |
+| 696 | `docs/planned/MILESTONE_SANDBOX_EDITS_2026-06-07.md` | MILESTONE: Sandbox Edits | 2026-06-07 | --- | 2026-08-16 | 4.0 KB | SANDBOX, EDITS |
+| 697 | `docs/planned/MILESTONE_SCENE_NODE_EXPANSION_2026-04-20.md` | MILESTONE: SceneNode Feature Expansion | 2026-08-15 | --- | 2026-08-16 | 10.1 KB | SCENE, NODE, EXPANSION |
+| 698 | `docs/planned/MILESTONE_SCOPES_2026-06-16.md` | M-SCOPES-1 Scopes Milestone (Vector / Waveform / Parade) | 2026-06-16 | --- | 2026-09-08 | 16.5 KB | SCOPES |
+| 699 | `docs/planned/MILESTONE_SCRIPT_CONSOLE_2026-06-16.md` | M-SCRIPT-1 Script Console (REPL) Milestone | 2026-06-16 | --- | 2026-08-16 | 13.1 KB | SCRIPT, CONSOLE |
+| 700 | `docs/planned/MILESTONE_SCRIPT_MENU_MACRO_ENTRY_EXECUTION_2026-05-31.md` | M-FE-6a Script Menu / Macro Entry Execution | 2026-08-04 | --- | 2026-11-10 | 8.3 KB | SCRIPT, MENU, MACRO, ENTRY, EXECUTION |
+| 701 | `docs/planned/MILESTONE_SCRIPT_MENU_PY_LOADER_2026-04-02.md` | Milestone: Script Menu / menu.py Loader (M-PY-2) | 2026-08-15 | --- | 2026-11-10 | 4.3 KB | SCRIPT, MENU, LOADER |
+| 702 | `docs/planned/MILESTONE_SCRUB_EXPRESSION_CACHE_REUSE_2026-06-07.md` | MILESTONE: Scrub Accuracy / Expression Recursion / Cache Reuse - 2026-06-07 | 2026-06-07 | --- | 2026-08-16 | 10.8 KB | SCRUB, EXPRESSION, CACHE, REUSE |
+| 703 | `docs/planned/MILESTONE_SEARCH_COLLECTIONS_SMART_ORGANIZATION_2026-03-28.md` | マイルストーン: Search / Collections / Smart Organization | 2026-08-15 | --- | 2026-08-16 | 4.9 KB | SEARCH, COLLECTIONS, SMART, ORGANIZATION |
+| 704 | `docs/planned/MILESTONE_SECURITY_HARDENING_2026-03-28.md` | セキュリティ強化 Milestone | 2026-03-28 | 計画中 | 2026-08-16 | 9.9 KB | SECURITY, HARDENING |
+| 705 | `docs/planned/MILESTONE_SEMANTIC_DIFF_2026-11-29.md` | MILESTONE: Semantic Diff（2 つのコンポジションの構造・値の差分） (2026-11-29) | 2026-11-29 | Not Started（設計のみ・2026-11-29 実コード照合済み） | 2026-11-29 | 14.6 KB | SEMANTIC, DIFF |
+| 706 | `docs/planned/MILESTONE_SEMANTIC_MOTION_AND_RELATIVE_ANIMATION_2026-10-13.md` | M-SMOTION-1: 意味ベースのモーションと相対アニメーション | 2026-10-13 | Not Started | 2026-11-24 | 8.5 KB | SEMANTIC, MOTION, AND, RELATIVE, ANIMATION |
+| 707 | `docs/planned/MILESTONE_SERIALIZATION_DIAGNOSTIC_BOUNDARY_2026-09-25.md` | マイルストーン: シリアライズ診断境界と軽量ワークスペーススナップショット | 2026-09-25 | In Progress | 2026-09-26 | 8.3 KB | SERIALIZATION, DIAGNOSTIC, BOUNDARY |
+| 708 | `docs/planned/MILESTONE_SERIALIZATION_FRAMEWORK.md` | MILESTONE: Unified Serialization Framework | 2026-08-04 | --- | 2026-08-16 | 24.7 KB | SERIALIZATION, FRAMEWORK |
+| 709 | `docs/planned/MILESTONE_SESSION_LEDGER_RECOVERY_WORKSPACE_2026-04-09.md` | マイルストーン: Session Ledger / Recovery Workspace | 2026-04-09 | --- | 2026-08-16 | 5.1 KB | SESSION, LEDGER, RECOVERY, WORKSPACE |
+| 710 | `docs/planned/MILESTONE_SETTINGS_SEARCH_FILTER_2026-04-02.md` | MILESTONE_SETTINGS_SEARCH_FILTER_2026-04-02 | 2026-04-02 | --- | 2026-08-16 | 8.0 KB | SETTINGS, SEARCH, FILTER |
+| 711 | `docs/planned/MILESTONE_SHADER_GRAPH_R2_RUNTIME_PARITY_2026-11-15.md` | Shader Graph R2 — Runtime / Backend / Performance Parity | 2026-12-04 | 契約テストの最新実行記録は2026-11-16時点の37件中25件成功・12件失敗。2026-12-03にSeparateColor RGB、Separate/Combine XYZ、2D Point Mapping、Emission mix、複数closureの枝別評価、Principledの追加factor入力、Diffuse/Glossy BSDF closure、active Material Output選択、数値socket default、ノード単位画像アセット参照、NodeGraph接続時の所有権／型／single-writer検査、JSON node/link canonical ordering、およびloader値域検査をsource実装したが、変更後のコンパイル・テスト・GPU captureは未実行 | 2026-12-04 | 29.3 KB | SHADER, GRAPH, RUNTIME, PARITY |
+| 712 | `docs/planned/MILESTONE_SHADER_GRAPH_RND_2026-11-13.md` | Blender-style Shader Graph R&D | 2026-12-07 | In Progress | 2026-12-07 | 300.3 KB | SHADER, GRAPH, RND |
+| 713 | `docs/planned/MILESTONE_SHAPE_CONTENTS_AND_PATH_MORPH_2026-11-17.md` | M-SHAPE-CM-1: シェイプ Contents グループとパスモーフィング UI | 2026-11-17 | In Progress（P1 は 2026-11-17 に実装・静的確認済み。ビルド／実機は未確認） | 2026-11-23 | 14.9 KB | SHAPE, CONTENTS, AND, PATH, MORPH |
+| 714 | `docs/planned/MILESTONE_SHAPE_DIFFERENTIATION_CONSIDERATIONS_2026-09-10.md` | Shape Differentiation: 検討案 (AE弱点の残り) | 2026-09-10 | --- | 2026-09-10 | 2.6 KB | SHAPE, DIFFERENTIATION, CONSIDERATIONS |
+| 715 | `docs/planned/MILESTONE_SHAPE_LAYER_COMPLEX_PRESETS_2026-06-28.md` | M-AB-7: Shape Layer 複雑プリセット形状拡張 | 2026-08-04 | In Progress（Core生成とArtifactの型・描画・JSON・作成ツール・汎用SVG経路を接続。専用パラメータの完全分離とruntime検証は未完了） | 2026-11-10 | 13.4 KB | SHAPE, LAYER, COMPLEX, PRESETS |
+| 716 | `docs/planned/MILESTONE_SHAPE_LAYERS_2026-03-29.md` | Milestone: Shape Layers (2026-03-29) | 2026-03-29 | In Progress | 2026-10-02 | 5.9 KB | SHAPE, LAYERS |
+| 717 | `docs/planned/MILESTONE_SHAPE_PATH_CORE_IMPLEMENTATION_2026-04-16.md` | MILESTONE: ShapePath コア実装 | 2026-08-15 | In Progress | 2026-08-16 | 16.2 KB | SHAPE, PATH, CORE, IMPLEMENTATION |
+| 718 | `docs/planned/MILESTONE_SHAPE_PATH_NATIVE_RENDER_PIPELINE_2026-07-27.md` | ShapePath 自作ジオメトリ／描画経路移行マイルストーン | 2026-08-04 | In Progress（native geometry の通常描画移行済み、gradient／stroke alignment等は明示fallback、runtime検証待ち） | 2026-11-10 | 14.0 KB | SHAPE, PATH, NATIVE, RENDER, PIPELINE |
+| 719 | `docs/planned/MILESTONE_SHAPE_SVG_EXPORT_AND_KEYFRAME_VERIFY_2026-08-22.md` | MILESTONE: シェイプ機能拡充（SVG品質・ブール演算・複数シェイプ・性能・頂点編集） | 2026-10-02 | In Progress | 2026-10-02 | 24.2 KB | SHAPE, SVG, EXPORT, AND, KEYFRAME |
+| 720 | `docs/planned/MILESTONE_SHARED_MEMORY_IPC.md` | MILESTONE: Shared Memory IPC Framework | 2026-08-05 | In Progress | 2026-08-16 | 27.0 KB | SHARED, MEMORY, IPC |
+| 721 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_2026-04-21.md` | M-SC-2 Shortcut Context Map / Blender-Like Keymap Routing | 2026-04-21 | --- | 2026-09-08 | 11.6 KB | SHORTCUT, CONTEXT, MAP |
+| 722 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE1_2026-04-21.md` | M-SC-2 Phase 1 Context Model Freeze | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | SHORTCUT, CONTEXT, MAP, PHASE1 |
+| 723 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE2_2026-04-21.md` | M-SC-2 Phase 2 Widget / Region Registration | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | SHORTCUT, CONTEXT, MAP, PHASE2 |
+| 724 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE3_2026-04-21.md` | M-SC-2 Phase 3 Preset / Editor Integration | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | SHORTCUT, CONTEXT, MAP, PHASE3 |
+| 725 | `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_PHASE4_2026-04-21.md` | M-SC-2 Phase 4 Shortcut Surface / UX Polish | 2026-08-04 | --- | 2026-11-10 | 0.6 KB | SHORTCUT, CONTEXT, MAP, PHASE4 |
+| 726 | `docs/planned/MILESTONE_SHORTCUT_CUSTOMIZATION_2026-04-10.md` | キーボードショートカットカスタマイズUIの実装 | 2026-09-07 | --- | 2026-09-08 | 4.2 KB | SHORTCUT, CUSTOMIZATION |
+| 727 | `docs/planned/MILESTONE_SHORTCUT_IMPROVEMENTS_2026-06-02.md` | ショートカット・操作感改善 マイルストーン | 2026-06-02 | --- | 2026-08-16 | 4.3 KB | SHORTCUT, IMPROVEMENTS |
+| 728 | `docs/planned/MILESTONE_SHOT_CONTINUITY_CHECKER_2026-11-28.md` | MILESTONE: Shot Continuity（作品横断のスタイル一貫性チェック） (2026-11-28) | 2026-11-28 | Not Started（設計のみ・2026-11-28 実コード照合済み） | 2026-11-28 | 18.7 KB | SHOT, CONTINUITY, CHECKER |
+| 729 | `docs/planned/MILESTONE_SIMPLE_PREFRACTURE_2026-07-22.md` | M-PREFRACTURE: シンプルな事前破砕（Pre-Fracture）導入 — 設計メモとギャップ修正 | 2026-07-22 | Implemented — runtime verification pending | 2026-08-16 | 7.7 KB | SIMPLE, PREFRACTURE |
+| 730 | `docs/planned/MILESTONE_SINGLE_IMAGE_LAYERIZATION_2026-08-17.md` | MILESTONE: 単一画像レイヤー化（Single Image Layerization） | 2026-08-17 | In Progress（standalone prototype implemented; app integration not started） | 2026-08-18 | 12.5 KB | SINGLE, IMAGE, LAYERIZATION |
+| 731 | `docs/planned/MILESTONE_SMART_FALLBACKS_2026-06-07.md` | MILESTONE: Smart Fallbacks | 2026-06-07 | --- | 2026-10-02 | 7.5 KB | SMART, FALLBACKS |
+| 732 | `docs/planned/MILESTONE_SMART_GUIDES_2026-04-10.md` | スマートガイドシステムの実装 | 2026-08-15 | --- | 2026-08-16 | 2.8 KB | SMART, GUIDES |
+| 733 | `docs/planned/MILESTONE_SMOKE_EMITTER_AND_VIEWPORT_INTERACTION_2026-09-27.md` | M-FLUID-SMOKE-1: Smoke / Ink の emitter 制御とビューポートかき混ぜ | 2026-10-31 | In Progress（煙エミッタのCore API・Inspector設定・永続化・Brushによるビューポートstirringを実装。エミッタ数1〜64を追加。独立Core/runtime、D3D12 production、CPU/GPU Render Queueとheadless Composition View描画wrapperの同一frame画像比較は通過。Composition View wrapperとGPU Render Queue frameは画素完全一致。本番2D runtimeに独立flame-lifetime fieldを追加し、source-stop tail・煙密度ゼロ描画・checkpoint逆再生を独立runtime testで検証。production `ArtifactIRenderer`へbounded 2.5D GPU volume pathを接続し、runtime統合テストはD3D12 / Vulkanで通過。192²初期格子案は過去のCPUコスト／形状測定を根拠に撤回し、128²へ戻した。煙のbillow品質と自動画面解像度は未達で、live viewport順序・実時間予算・高解像度負荷・実アプリUI操作は未完了） | 2026-11-01 | 331.4 KB | SMOKE, EMITTER, AND, VIEWPORT, INTERACTION |
+| 734 | `docs/planned/MILESTONE_SNAP_ADVANCED_2026-04-10.md` | 高度なスナップ機能の実装 | 2026-11-30 | In Progress | 2026-11-30 | 5.8 KB | SNAP, ADVANCED |
+| 735 | `docs/planned/MILESTONE_SOLID_LAYER_NOISE_FILL_2026-08-18.md` | MILESTONE: 平面レイヤー Noise Fill | 2026-12-07 | Superseded（2026-08-24: 独立ノイズレイヤー方式へ方針変更。平面 Fill 拡張は実装断念） | 2026-12-07 | 16.9 KB | SOLID, LAYER, NOISE, FILL |
+| 736 | `docs/planned/MILESTONE_SOURCE_CROP_NUMERIC_VALIDATION_2026-11-13.md` | Source Crop / Pan 数値検証計画 | 2026-11-13 | In Progress | 2026-11-23 | 8.7 KB | SOURCE, CROP, NUMERIC, VALIDATION |
+| 737 | `docs/planned/MILESTONE_SOURCE_RELOCATION_CONTRACT_2026-08-21.md` | マイルストーン: Source Relocation Contract（Image / Image Sequence） | 2026-12-03 | In Progress | 2026-12-05 | 12.0 KB | SOURCE, RELOCATION, CONTRACT |
+| 738 | `docs/planned/MILESTONE_SOURCE_TEXT_KEYFRAME_2026-06-16.md` | M-TXT-3 Source Text Keyframe Milestone | 2026-07-16 | --- | 2026-11-10 | 18.8 KB | SOURCE, TEXT, KEYFRAME |
+| 739 | `docs/planned/MILESTONE_SPATIAL_AUDIO_OBJECT_RENDERING_2026-09-04.md` | Spatial Audio Object Rendering Milestone | 2026-09-05 | 最小再生、speaker VBAP、解析的headphone、距離音色、明示LFE send、Property編集はコード接続済み・実行未検証。測定HRIR、room、routing／exportは未実装。 | 2026-09-05 | 25.5 KB | SPATIAL, AUDIO, OBJECT, RENDERING |
+| 740 | `docs/planned/MILESTONE_SPATIAL_DENOISE_RD_2026-11-15.md` | 空間デノイズ R&D（静止画・連番） | 2026-11-15 | In Progress（rd0 実行済み。古典 6 候補 × 3 ノイズモデルで 0/15 合格。ゲート 2 件の不備を検出し承認待ち） | 2026-11-23 | 8.2 KB | SPATIAL, DENOISE |
+| 741 | `docs/planned/MILESTONE_SPATIAL_ROOM_REFLECTION_REVERB_2026-10-08.md` | MILESTONE: Spatial Room / 初期反射 / 残響の物理化（M-AU-9.7 具体化） | 2026-10-08 | 設計確定・実装待ち | 2026-10-08 | 4.7 KB | SPATIAL, ROOM, REFLECTION, REVERB |
+| 742 | `docs/planned/MILESTONE_STARTUP_AND_COMPOSITION_OPEN_LATENCY_2026-04-28.md` | マイルストーン: Startup / Composition Open Latency Reduction | 2026-04-28 | In Progress | 2026-08-16 | 9.2 KB | STARTUP, AND, COMPOSITION, OPEN, LATENCY |
+| 743 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_2026-04-21.md` | M-DIAG-5 Startup Thread Churn / Worker Burst Trace | 2026-08-15 | --- | 2026-08-16 | 3.6 KB | STARTUP, THREAD, CHURN, TRACE |
+| 744 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE1_2026-04-21.md` | M-DIAG-5 Phase 1 | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | STARTUP, THREAD, CHURN, TRACE, PHASE1 |
+| 745 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE2_2026-04-21.md` | M-DIAG-5 Phase 2 | 2026-08-04 | --- | 2026-11-10 | 0.7 KB | STARTUP, THREAD, CHURN, TRACE, PHASE2 |
+| 746 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE3_2026-04-21.md` | M-DIAG-5 Phase 3 | 2026-08-04 | --- | 2026-11-10 | 0.6 KB | STARTUP, THREAD, CHURN, TRACE, PHASE3 |
+| 747 | `docs/planned/MILESTONE_STARTUP_THREAD_CHURN_TRACE_PHASE4_2026-04-21.md` | M-DIAG-5 Phase 4 | 2026-08-04 | --- | 2026-11-10 | 0.5 KB | STARTUP, THREAD, CHURN, TRACE, PHASE4 |
+| 748 | `docs/planned/MILESTONE_STATE_LAYER_VISIBLE_CHILD_SELECTION_2026-06-11.md` | MILESTONE: State Layer / Visible Child Selection | 2026-08-15 | --- | 2026-08-16 | 2.6 KB | STATE, LAYER, VISIBLE, CHILD, SELECTION |
+| 749 | `docs/planned/MILESTONE_STATUSBAR_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: ステータスバー 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 1.9 KB | STATUSBAR, DESIGN, AUDIT |
+| 750 | `docs/planned/MILESTONE_STD_REPLACEMENT_LIBRARY_SCALEOUT_2026-06-19.md` | M-AR-4 Standard Library Replacement Scale-Out | 2026-06-19 | --- | 2026-08-16 | 13.4 KB | STD, REPLACEMENT, LIBRARY, SCALEOUT |
+| 751 | `docs/planned/MILESTONE_STD_TO_QT_MIGRATION_2026-07-04.md` | マイルストーン: std → Qt ライブラリ置換計画 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 6.0 KB | STD, MIGRATION |
+| 752 | `docs/planned/MILESTONE_STILL_IMAGE_2_5D_PARALLAX_RD_2026-11-17.md` | 静止画 2.5D パララックス制作 R&D | 2026-11-19 | In Progress（P1-P3、P4診断、P5aの限定実写motion proxyまで実施。採用候補なし。model-based実写受入れと製品経路は未完了） | 2026-12-08 | 19.2 KB | STILL, IMAGE, PARALLAX |
+| 753 | `docs/planned/MILESTONE_STILL_IMAGE_LAYER_PRODUCTION_READINESS_2026-08-08.md` | MILESTONE: 静止画レイヤー Production Readiness | 2026-09-19 | Static implementation partial / runtime acceptance pending | 2026-09-21 | 31.0 KB | STILL, IMAGE, LAYER, PRODUCTION, READINESS |
+| 754 | `docs/planned/MILESTONE_SURFACE_FX_SYSTEM_2026-07-22.md` | SurfaceFX System Design (2026-07-22) | 2026-07-22 | In Progress | 2026-08-26 | 17.0 KB | SURFACE, SYSTEM |
+| 755 | `docs/planned/MILESTONE_TAKES_SYSTEM_2026-07-08.md` | Milestone: Takes System（レンダーバリエーション / パラメータオーバーライド一括） (2026-07-08) | 2026-07-08 | DRAFT（新規・専用マイルストーン未作成を確認済み。CROSS_APP 文書で FOUNDATION 提案のみ） | 2026-08-16 | 4.9 KB | TAKES, SYSTEM |
+| 756 | `docs/planned/MILESTONE_TASK_WORKSPACES_2026-06-07.md` | MILESTONE: Task Workspaces | 2026-06-07 | Design Note | 2026-08-16 | 4.7 KB | TASK, WORKSPACES |
+| 757 | `docs/planned/MILESTONE_TEAM_PROJECT_REALTIME_SYNC_2026-04-12.md` | MILESTONE_TEAM_PROJECT_REALTIME_SYNC_2026-04-12 | 2026-08-04 | --- | 2026-11-10 | 13.6 KB | TEAM, PROJECT, REALTIME, SYNC |
+| 758 | `docs/planned/MILESTONE_TEMPLATE_LOCKING_2026-06-07.md` | MILESTONE: Template Locking | 2026-06-07 | --- | 2026-08-16 | 5.6 KB | TEMPLATE, LOCKING |
+| 759 | `docs/planned/MILESTONE_TEMPORAL_EFFECT_HOST_FOR_TIME_DISPLACEMENT_2026-07-01.md` | Temporal Effect Host for Time Displacement (2026-07-01) | 2026-07-01 | --- | 2026-07-01 | 12.9 KB | TEMPORAL, EFFECT, HOST, FOR, TIME |
+| 760 | `docs/planned/MILESTONE_TEMPORAL_EFFECTS_RD_2026-11-12.md` | Temporal Effects R&D — 前後フレーム参照エフェクト検証 | 2026-11-12 | In Progress | 2026-11-23 | 12.1 KB | TEMPORAL, EFFECTS |
+| 761 | `docs/planned/MILESTONE_TERMINAL_SHELL_2026-04-06.md` | Terminal Shell / Command Surface Milestone | 2026-08-15 | --- | 2026-11-10 | 5.1 KB | TERMINAL, SHELL |
+| 762 | `docs/planned/MILESTONE_TEST_QA_INFRASTRUCTURE_2026-03-28.md` | テスト・QA 基盤 Milestone | 2026-03-28 | Phase 1 実装済み | 2026-04-08 | 8.1 KB | TEST, INFRASTRUCTURE |
+| 763 | `docs/planned/MILESTONE_TEXT_ANIMATOR_ADD_WORKFLOW_2026-09-21.md` | M-TXT-ANIM-1: Text Animator の追加ワークフロー仕上げ（AE 風個別追加・Timeline 露出） | 2026-10-06 | In Progress（P1 の個別プロパティ追加と P2 の Timeline 左ペイン露出は 2026-09-26 に実装・静的確認済み。ビルド・実機は未確認） | 2026-11-23 | 12.5 KB | TEXT, ANIMATOR, ADD, WORKFLOW |
+| 764 | `docs/planned/MILESTONE_TEXT_ANIMATOR_COMPLETION.md` | MILESTONE: Text Animator Completion & Inline Editing | 2026-08-04 | ** 2026-08-08 ソース実装完了、runtime確認待ち。`RangeSelector::order` を正規状態として追加し、通常評価と source-aware 評価、selector preview、JSON 保存復元、Inspector の `Order` プロパティへ接続した。既存データは `Natural` を既定値として互換維持する。 | 2026-08-16 | 24.5 KB | TEXT, ANIMATOR, COMPLETION |
+| 765 | `docs/planned/MILESTONE_TEXT_ANIMATOR_COMPLEX_SCRIPT_VERTICAL_2026-06-12.md` | MILESTONE: Text Animator Complex Script And Vertical Writing | 2026-08-04 | --- | 2026-11-05 | 21.2 KB | TEXT, ANIMATOR, COMPLEX, SCRIPT, VERTICAL |
+| 766 | `docs/planned/MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md` | MILESTONE: 次世代テキストアニメーター | 2026-08-04 | --- | 2026-11-10 | 5.5 KB | TEXT, ANIMATOR, NEXT, GEN |
+| 767 | `docs/planned/MILESTONE_TEXT_ANIMATOR_SEMANTIC_PIPELINE_2026-07-04.md` | MILESTONE: Text Animator Semantic Pipeline | 2026-08-04 | In Progress | 2026-11-10 | 12.9 KB | TEXT, ANIMATOR, SEMANTIC, PIPELINE |
+| 768 | `docs/planned/MILESTONE_TEXT_ANIMATOR_SYSTEM_2026-03-25.md` | Milestone: AE風 Text Animator システム (2026-03-25) | 2026-03-25 | --- | 2026-09-08 | 17.4 KB | TEXT, ANIMATOR, SYSTEM |
+| 769 | `docs/planned/MILESTONE_TEXT_AUTO_SIZE_2026-04-10.md` | テキストレイヤーのオートサイズ調整の実装 | 2026-04-10 | --- | 2026-08-16 | 2.9 KB | TEXT, AUTO, SIZE |
+| 770 | `docs/planned/MILESTONE_TEXT_GLYPH_SUBMITTER_2026-08-14.md` | Text Glyph Submitter 分離マイルストーン | 2026-08-30 | 独立 Submitter 実装・GPU smoke path proven / 製品 renderer 移行 pending | 2026-08-31 | 9.7 KB | TEXT, GLYPH, SUBMITTER |
+| 771 | `docs/planned/MILESTONE_TEXT_GPU_RUNTIME_2026-08-14.md` | Text GPU Runtime 分離マイルストーン | 2026-10-02 | Existing glyph GPU path / standalone runtime split pending | 2026-10-02 | 3.5 KB | TEXT, GPU, RUNTIME |
+| 772 | `docs/planned/MILESTONE_TEXT_INLINE_EDIT_SHORTCUTS_2026-11-17.md` | M-TXT-INLINE-1: キャンバス直接テキスト編集とショートカットのローカルバインド化 | 2026-11-17 | Not Started | 2026-11-23 | 10.7 KB | TEXT, INLINE, EDIT, SHORTCUTS |
+| 773 | `docs/planned/MILESTONE_TEXT_LAYER_AE_GAP_DESIGN_MEMO_2026-11-27.md` | M-TXT-DESIGN: テキストレイヤー強化に向けた現状監査と AE ドナー比較メモ | 2026-11-27 | Not Started | 2026-11-29 | 17.7 KB | TEXT, LAYER, GAP, DESIGN |
+| 774 | `docs/planned/MILESTONE_TEXT_LAYER_GPU_EDIT_ANIMATION_2026-07-16.md` | M-TXT-FOUNDATION: Text Layer GPU / Edit / Animation Completion | 2026-07-16 | Partial（静的確認済み 2026-07-16、runtime/build 検証待ち） | 2026-11-10 | 22.9 KB | TEXT, LAYER, GPU, EDIT, ANIMATION |
+| 775 | `docs/planned/MILESTONE_TEXT_LAYER_INLINE_EDIT_2026-03-27.md` | マイルストーン: テキストレイヤー コンポジットエディタ内編集 | 2026-07-16 | --- | 2026-08-16 | 8.6 KB | TEXT, LAYER, INLINE, EDIT |
+| 776 | `docs/planned/MILESTONE_TEXT_VIEWPORT_EDIT_MODE_FEASIBILITY_2026-06-25.md` | Text Viewport Edit Mode Feasibility (2026-06-25) | 2026-08-04 | --- | 2026-11-10 | 14.4 KB | TEXT, VIEWPORT, EDIT, MODE, FEASIBILITY |
+| 777 | `docs/planned/MILESTONE_TEXT_WORKSTREAM_INDEX_2026-04-30.md` | Text Workstream Index | 2026-04-30 | --- | 2026-07-16 | 2.7 KB | TEXT, WORKSTREAM, INDEX |
+| 778 | `docs/planned/MILESTONE_TGFX_INSPIRED_RENDER_REUSE_2026-09-22.md` | TGFX-inspired Render Reuse / Damage Scheduling | 2026-09-26 | In Progress | 2026-09-26 | 81.9 KB | TGFX, INSPIRED, RENDER, REUSE |
+| 779 | `docs/planned/MILESTONE_TIME_REMAP_CURVE_UI_2026-06-02.md` | M-MOTION-7 Time Remap Curve UI (2026-06-02) | 2026-06-02 | --- | 2026-11-10 | 5.3 KB | TIME, REMAP, CURVE |
+| 780 | `docs/planned/MILESTONE_TIME_WARP_CURVE_2026-07-07.md` | M-TWC-1 Time Warp Curve on Clips Milestone | 2026-07-07 | --- | 2026-08-16 | 10.6 KB | TIME, WARP, CURVE |
+| 781 | `docs/planned/MILESTONE_TIMELINE_AUDIO_LAYER_SPECIALIZATION_2026-04-23.md` | Milestone: Timeline Audio Layer Specialization (2026-04-23) | 2026-08-04 | --- | 2026-11-10 | 3.6 KB | TIMELINE, AUDIO, LAYER, SPECIALIZATION |
+| 782 | `docs/planned/MILESTONE_TIMELINE_AUDIO_WAVEFORM_2026-06-01.md` | Milestone: Timeline Audio Waveform Display | 2026-08-15 | Archived reference | 2026-08-16 | 3.0 KB | TIMELINE, AUDIO, WAVEFORM |
+| 783 | `docs/planned/MILESTONE_TIMELINE_COLOR_KEYFRAMES_2026-06-05.md` | マイルストーン: Timeline Color Keyframes | 2026-08-04 | --- | 2026-11-10 | 9.0 KB | TIMELINE, COLOR, KEYFRAMES |
+| 784 | `docs/planned/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md` | Timeline Curve Editor Mode | 2026-08-04 | --- | 2026-11-10 | 2.8 KB | TIMELINE, CURVE, EDITOR, MODE |
+| 785 | `docs/planned/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_PHASE1_EXECUTION_2026-04-10.md` | Timeline Curve Editor Mode - Phase 1 Execution | 2026-08-04 | --- | 2026-11-10 | 2.8 KB | TIMELINE, CURVE, EDITOR, MODE, PHASE1 |
+| 786 | `docs/planned/MILESTONE_TIMELINE_DCC_FEEL_GAPS_2026-08-29.md` | マイルストーン: Timeline DCC-Feel Gaps (2026-08-29) | 2026-08-29 | --- | 2026-08-30 | 11.8 KB | TIMELINE, DCC, FEEL, GAPS |
+| 787 | `docs/planned/MILESTONE_TIMELINE_DCC_FEEL_GAPS_2026-08-30.md` | MILESTONE_TIMELINE_DCC_FEEL_GAPS_2026-08-30 | 2026-08-29 | In Progress | 2026-09-08 | 16.0 KB | TIMELINE, DCC, FEEL, GAPS |
+| 788 | `docs/planned/MILESTONE_TIMELINE_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: タイムラインエディタ 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-31 | 25.0 KB | TIMELINE, DESIGN, AUDIT |
+| 789 | `docs/planned/MILESTONE_TIMELINE_DILIGENT_GPU_SURFACE_2026-08-29.md` | Timeline Diligent GPU Surface | 2026-09-16 | Phase 1 実装済み・Phase 2 部分実装、runtime / backend 実機検証待ち | 2026-09-16 | 11.8 KB | TIMELINE, DILIGENT, GPU, SURFACE |
+| 790 | `docs/planned/MILESTONE_TIMELINE_FEATURE_IMPLEMENTATION_2026-04-03.md` | マイルストーン: Timeline Feature Implementation / Interaction Surface | 2026-04-03 | --- | 2026-08-16 | 10.2 KB | TIMELINE, FEATURE, IMPLEMENTATION |
+| 791 | `docs/planned/MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03.md` | Timeline Flat Keyframe View / U-Key Style Filter | 2026-05-11 | --- | 2026-08-16 | 9.7 KB | TIMELINE, FLAT, KEYFRAME, VIEW |
+| 792 | `docs/planned/MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03_EXECUTION.md` | Timeline Flat Keyframe View Execution Memo | 2026-08-04 | --- | 2026-11-10 | 4.1 KB | TIMELINE, FLAT, KEYFRAME, VIEW, EXECUTION |
+| 793 | `docs/planned/MILESTONE_TIMELINE_INDEX_2026-04-22.md` | Timeline Milestone Index | 2026-09-16 | --- | 2026-09-16 | 8.4 KB | TIMELINE, INDEX |
+| 794 | `docs/planned/MILESTONE_TIMELINE_INOUT_SLIDE_2026-06-16.md` | M-TL-16 In/Out Slide Milestone | 2026-06-16 | --- | 2026-08-16 | 16.1 KB | TIMELINE, INOUT, SLIDE |
+| 795 | `docs/planned/MILESTONE_TIMELINE_KEYFRAME_AREA_EDITING_2026-06-15.md` | Timeline Keyframe Area Editing (2026-06-15) | 2026-08-04 | --- | 2026-11-10 | 10.7 KB | TIMELINE, KEYFRAME, AREA, EDITING |
+| 796 | `docs/planned/MILESTONE_TIMELINE_KEYFRAME_CONNECTIONS_2026-06-05.md` | マイルストーン: Timeline Keyframe Connections | 2026-08-04 | --- | 2026-11-10 | 9.0 KB | TIMELINE, KEYFRAME, CONNECTIONS |
+| 797 | `docs/planned/MILESTONE_TIMELINE_LAYER_SEARCH_2026-03-28.md` | マイルストーン: Timeline Layer Search | 2026-08-15 | --- | 2026-08-16 | 8.9 KB | TIMELINE, LAYER, SEARCH |
+| 798 | `docs/planned/MILESTONE_TIMELINE_LAYER_SPECIALIZATION_2026-04-23.md` | Milestone: Timeline Layer Specialization (2026-04-23) | 2026-04-23 | In Progress | 2026-10-05 | 13.9 KB | TIMELINE, LAYER, SPECIALIZATION |
+| 799 | `docs/planned/MILESTONE_TIMELINE_LAYER_SPECIALIZATION_EXECUTION_2026-04-23.md` | Milestone: Timeline Layer Specialization Execution (2026-04-23) | 2026-08-04 | --- | 2026-11-10 | 3.5 KB | TIMELINE, LAYER, SPECIALIZATION, EXECUTION |
+| 800 | `docs/planned/MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03.md` | Timeline Operation Feel Refinement / AE-Style Editing Flow | 2026-07-25 | --- | 2026-07-25 | 9.2 KB | TIMELINE, OPERATION, FEEL, REFINEMENT |
+| 801 | `docs/planned/MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03_EXECUTION.md` | Timeline Operation Feel Refinement Execution Memo | 2026-08-04 | --- | 2026-11-10 | 4.4 KB | TIMELINE, OPERATION, FEEL, REFINEMENT, EXECUTION |
+| 802 | `docs/planned/MILESTONE_TIMELINE_PROPORTIONAL_KEYFRAME_EDITING_2026-07-06.md` | M-TL-17 Timeline Proportional Keyframe Editing (2026-07-06) | 2026-08-04 | --- | 2026-11-10 | 5.9 KB | TIMELINE, PROPORTIONAL, KEYFRAME, EDITING |
+| 803 | `docs/planned/MILESTONE_TIMELINE_QGRAPHICSSCENE_ELIMINATION_2026-03-31.md` | Timeline QGraphicsScene Elimination (2026-03-31) | 2026-03-31 | --- | 2026-08-16 | 5.2 KB | TIMELINE, QGRAPHICSSCENE, ELIMINATION |
+| 804 | `docs/planned/MILESTONE_TIMELINE_RIGHT_PANE_FULL_OWNER_DRAW_2026-04-08.md` | マイルストーン: Timeline Right Pane Full Owner-Draw | 2026-04-08 | --- | 2026-08-16 | 8.8 KB | TIMELINE, RIGHT, PANE, FULL, OWNER |
+| 805 | `docs/planned/MILESTONE_TIMELINE_SCRUBBAR_FRAME_CACHE_OVERLAY_2026-04-10.md` | Timeline Scrub Bar Frame Cache Overlay | 2026-08-15 | --- | 2026-08-16 | 8.4 KB | TIMELINE, SCRUBBAR, FRAME, CACHE, OVERLAY |
+| 806 | `docs/planned/MILESTONE_TIMELINE_STATUS_INDEX_2026-08-29.md` | Timeline Planned Milestone — Status Index (2026-08-29) | 2026-08-29 | --- | 2026-11-10 | 12.3 KB | TIMELINE, STATUS, INDEX |
+| 807 | `docs/planned/MILESTONE_TIMELINE_STATUS_INDEX_2026-08-30.md` | Timeline Planned Milestone — Status Index (2026-08-29) | 2026-08-29 | --- | 2026-08-31 | 14.9 KB | TIMELINE, STATUS, INDEX |
+| 808 | `docs/planned/MILESTONE_TIMELINE_TOOLTIPS_2026-04-10.md` | タイムラインツールチップ拡張の実装 | 2026-04-10 | --- | 2026-11-10 | 3.8 KB | TIMELINE, TOOLTIPS |
+| 809 | `docs/planned/MILESTONE_TIMELINE_TRACKVIEW_OWNER_DRAW_MIGRATION_2026-03-27.md` | Timeline TrackView Owner-Draw Migration (2026-03-27) | 2026-03-27 | --- | 2026-08-16 | 7.6 KB | TIMELINE, TRACKVIEW, OWNER, DRAW, MIGRATION |
+| 810 | `docs/planned/MILESTONE_TIMELINE_VISUAL_LANGUAGE_2026-03-31.md` | Timeline Visual Language (2026-03-31) | 2026-03-31 | --- | 2026-08-16 | 6.7 KB | TIMELINE, VISUAL, LANGUAGE |
+| 811 | `docs/planned/MILESTONE_TIMELINE_WAVEFORM_2026-04-10.md` | タイムラインオーディオ波形表示 | 2026-08-04 | --- | 2026-11-10 | 2.6 KB | TIMELINE, WAVEFORM |
+| 812 | `docs/planned/MILESTONE_TIMELINE_ZOOM_PAN_2026-04-10.md` | タイムラインズーム/パン操作の改善 | 2026-08-30 | --- | 2026-11-10 | 5.0 KB | TIMELINE, ZOOM, PAN |
+| 813 | `docs/planned/MILESTONE_TIMING_EVENT_VIEW_2026-04-10.md` | Timing Event View Milestone | 2026-08-15 | --- | 2026-08-16 | 2.5 KB | TIMING, EVENT, VIEW |
+| 814 | `docs/planned/MILESTONE_TOOLBAR_APP_INTEGRATION_2026-04-17.md` | マイルストーン: Toolbar / App Integration | 2026-04-17 | --- | 2026-07-09 | 7.2 KB | TOOLBAR, APP, INTEGRATION |
+| 815 | `docs/planned/MILESTONE_TOOLBAR_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: ツールバー 機能監査 (2026-07-04) | 2026-07-04 | --- | 2026-08-16 | 2.5 KB | TOOLBAR, DESIGN, AUDIT |
+| 816 | `docs/planned/MILESTONE_TOP_LEVEL_WIDGET_ARCHITECTURE_2026-07-13.md` | Top-Level Widget Architecture Migration | 2026-08-15 | `ArtifactMainWindow : QWidget` 化と DockManager／backend-neutral layout 基盤は実装済み。workspace facade への全面移行、floating lifecycle、backend switch、runtime 検証は未完了。 | 2026-08-16 | 13.6 KB | TOP, LEVEL, WIDGET, ARCHITECTURE |
+| 817 | `docs/planned/MILESTONE_TRACK_MATTE_DRAG_LINK_UX_2026-06-01.md` | Milestone: Track Matte Drag-Link UX | 2026-11-24 | --- | 2026-11-24 | 7.2 KB | TRACK, MATTE, DRAG, LINK |
+| 818 | `docs/planned/MILESTONE_TRACKING_REVIEW_BAKE_2026-09-22.md` | M-TRACK-REVIEW-1 Tracking Review / Bake Acceptance | 2026-10-11 | In Progress | 2026-10-12 | 4.3 KB | TRACKING, REVIEW, BAKE |
+| 819 | `docs/planned/MILESTONE_TRANSITION_EFFECTS_RD_2026-11-12.md` | Transition Effects R&D Suite | 2026-11-22 | In Progress | 2026-11-23 | 22.0 KB | TRANSITION, EFFECTS |
+| 820 | `docs/planned/MILESTONE_TYPED_COORDINATE_SPACES_2026-09-27.md` | 座標空間・単位の強型化マイルストーン | 2026-09-30 | In Progress | 2026-10-01 | 77.4 KB | TYPED, COORDINATE, SPACES |
+| 821 | `docs/planned/MILESTONE_TYPOGRAPHY_PRESET_UI_2026-03-30.md` | Milestone: Typography Preset & Motion Style UI (M-TY-2) | 2026-08-04 | --- | 2026-11-10 | 2.6 KB | TYPOGRAPHY, PRESET |
+| 822 | `docs/planned/MILESTONE_UI_EVENT_BUS_ADOPTION_2026-04-01.md` | UI EventBus Adoption Milestone | 2026-08-15 | --- | 2026-08-16 | 3.6 KB | EVENT, BUS, ADOPTION |
+| 823 | `docs/planned/MILESTONE_UI_LAYOUT_UNDO_HISTORY_2026-06-07.md` | UI Layout Undo History Milestone | 2026-06-07 | Phase 0〜2 と安全な default reset は実装済み。全操作の granular undo、menu 同期、recovery の runtime 受入れは未完了。 | 2026-08-16 | 5.9 KB | LAYOUT, UNDO, HISTORY |
+| 824 | `docs/planned/MILESTONE_UI_SCRIPTABILITY_AND_ADAPTIVE_SURFACE_2026-06-07.md` | UI Scriptability And Adaptive Surface Milestone | 2026-08-15 | --- | 2026-08-16 | 15.7 KB | SCRIPTABILITY, AND, ADAPTIVE, SURFACE |
+| 825 | `docs/planned/MILESTONE_UI_THEME_MIGRATION.md` | MILESTONE: UI Theme Migration — QSS → Theme Tokens + QCommonStyle | 2026-03-31 | --- | 2026-08-16 | 11.6 KB | THEME, MIGRATION |
+| 826 | `docs/planned/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md` | MILESTONE: UI Theme System Rollout | 2026-08-04 | --- | 2026-11-10 | 2.6 KB | THEME, SYSTEM, ROLLOUT |
+| 827 | `docs/planned/MILESTONE_UI_UX_UNIFICATION_2026-03-28.md` | UI/UX 統一改善 Milestone | 2026-03-28 | 計画中 | 2026-08-16 | 8.7 KB | UNIFICATION |
+| 828 | `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` | マイルストーン: Undo/Redo と Audio Pipeline の完成度向上 | 2026-08-04 | --- | 2026-11-10 | 6.2 KB | UNDO, AND, AUDIO, PIPELINE, COMPLETION |
+| 829 | `docs/planned/MILESTONE_UNDO_FRAMEWORK_HARDENING.md` | MILESTONE: Undo Framework Hardening | 2026-08-04 | --- | 2026-08-31 | 54.7 KB | UNDO, FRAMEWORK, HARDENING |
+| 830 | `docs/planned/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md` | マイルストーン: Unified Audio / Video Render Output | 2026-08-04 | --- | 2026-11-10 | 5.1 KB | UNIFIED, AUDIO, VIDEO, RENDER, OUTPUT |
+| 831 | `docs/planned/MILESTONE_UPSCALER_SUPER_RESOLUTION_RD_2026-11-15.md` | 静止画アップスケーラ（超解像）R&D | 2026-11-15 | In Progress（R0 / rd0 実行済み。学習モデル比較の rd1 は重み未入手で未着手） | 2026-11-23 | 7.2 KB | UPSCALER, SUPER, RESOLUTION |
+| 832 | `docs/planned/MILESTONE_UPSCALING_FSR_DLSS_2026-08-05.md` | マイルストーン: FSR / DLSS アップスケーリング基盤（2026-08-05） | 2026-08-05 | --- | 2026-08-16 | 8.2 KB | UPSCALING, FSR, DLSS |
+| 833 | `docs/planned/MILESTONE_USABILITY_GAP_CLOSURE_2026-07-10.md` | MILESTONE: AE ユーザビリティ・ギャップの実コード検証クロージャ | 2026-07-10 | --- | 2026-07-25 | 15.9 KB | USABILITY, GAP, CLOSURE |
+| 834 | `docs/planned/MILESTONE_VARIABLE_EXPANSION_2026-08-22.md` | MILESTONE: 変数展開エンジン（Houdini クラスへの引き上げ 第1段） | 2026-08-22 | --- | 2026-08-24 | 4.8 KB | VARIABLE, EXPANSION |
+| 835 | `docs/planned/MILESTONE_VECTOR_FLOW_GLITCH_2026-06-13.md` | Milestone: VectorFlowGlitch (ベクトル・フロー・グリッチ) | 2026-08-04 | --- | 2026-11-10 | 5.6 KB | VECTOR, FLOW, GLITCH |
+| 836 | `docs/planned/MILESTONE_VECTOR_LAYER_IMPORT_2026-03-25.md` | マイルストーン: Vector / SVG Layer Import | 2026-08-15 | --- | 2026-08-16 | 6.4 KB | VECTOR, LAYER, IMPORT |
+| 837 | `docs/planned/MILESTONE_VFX_PARTICLE_FLUID_2026-03-30.md` | Milestone: Real-time Particle & Fluid Simulation (M-VFX-1) | 2026-08-04 | SUPERSEDED — Surface FX System（2026-08-15 現行コード照合） | 2026-11-29 | 6.4 KB | VFX, PARTICLE, FLUID |
+| 838 | `docs/planned/MILESTONE_VIDEO_LAYER_PLAYBACK_STABILITY_2026-06-06.md` | マイルストーン: VideoLayer Playback Stability | 2026-06-06 | --- | 2026-07-09 | 5.6 KB | VIDEO, LAYER, PLAYBACK, STABILITY |
+| 839 | `docs/planned/MILESTONE_VIDEO_PREVIEW_LAYER_SCALING_HARNESS_2026-10-12.md` | 動画プレビュー レイヤー数スケーリング検証ハーネス | 2026-10-13 | In Progress — ハーネス実行済み、プレビュー性能条件は未達 | 2026-10-13 | 59.7 KB | VIDEO, PREVIEW, LAYER, SCALING, HARNESS |
+| 840 | `docs/planned/MILESTONE_VIDEO_PROXY_IMPROVEMENT_2026-03-28.md` | ビデオプロキシ機能改善 Milestone | 2026-03-28 | 生成・品質切替・Project View／Timeline 導線・batch API は実装済み。同期実行、cache policy、runtime 検証が残る。 | 2026-08-16 | 13.5 KB | VIDEO, PROXY, IMPROVEMENT |
+| 841 | `docs/planned/MILESTONE_VIDEO_QIMAGE_RETIREMENT_COMPLETION_2026-07-09.md` | M-VIDEO-QIR: Video QImage Retirement — Completion 設計マイルストーン | 2026-08-15 | Partial（正フレーム型・色メタ経路は実装済み。CPU fallback／互換API／runtime確認が残存） | 2026-08-16 | 9.1 KB | VIDEO, QIMAGE, RETIREMENT, COMPLETION |
+| 842 | `docs/planned/MILESTONE_VIEWPORT_BOOKMARKS_2026-06-27.md` | Milestone: Viewport Bookmarks System (M-VP-8) | 2026-06-27 | 名前付き viewport／camera bookmark、template、ズーム／パン／回転／orientation／preview quality の保存・復元、UI 導線は実装済み。shortcut／並べ替え／実機受入れは未完了。なお `Ctrl+Shift+1〜9` は Rig Pose Slot が使用しており、Bookmark の `Ctrl+1〜9` は未接続。 | 2026-11-10 | 35.9 KB | VIEWPORT, BOOKMARKS |
+| 843 | `docs/planned/MILESTONE_VIEWPORT_CANVAS_ROTATION_2026-06-27.md` | Milestone: Viewport Canvas Rotation System (M-VP-4) | 2026-08-04 | In Progress（基盤実装済み、runtime 検証待ち） | 2026-11-10 | 21.5 KB | VIEWPORT, CANVAS, ROTATION |
+| 844 | `docs/planned/MILESTONE_VIEWPORT_DCC_PARITY_2026-09-22.md` | M-VP-DCC-1: ビューポート DCC パリティ導入（C4D / Houdini / Maya） | 2026-11-25 | P0-1 / P0-2 / P0-3（a / b.0 / b.1 / b.2 / d）/ P0-4 / P1-5 / P1-6 / P1-10 は以前の記録どおり。P1-4 と P1-14 は renderer / controller backend と Shading メニュー操作を追加済み。メニュー状態は hide event で適用し、新しい signal/slot 接続は使わない。2026-11-21 の VP コードはビルド成功済み（2026-11-22 時点で「未ビルド」表記は古い）。実機未確認のため部分実装。P0-3d.1（ProgressiveRenderer 統合）/ P1-1〜P1-3 / P1-7〜P1-9 / P1-11 以降 / P2 は未着手または一部実装（分析完了）。P1-13 は 2026-11-22 に設計レビューへ差し戻し。 | 2026-11-29 | 35.1 KB | VIEWPORT, DCC, PARITY |
+| 845 | `docs/planned/MILESTONE_VIEWPORT_DESIGN_AUDIT_2026-07-04.md` | マイルストーン: ビューポート（Composition Editor）デザイン監査 (2026-07-04) | 2026-07-04 | --- | 2026-09-22 | 55.5 KB | VIEWPORT, DESIGN, AUDIT |
+| 846 | `docs/planned/MILESTONE_VIEWPORT_DYNAMIC_RESOLUTION_2026-06-27.md` | Milestone: Viewport Dynamic Resolution Switching (M-VP-5) | 2026-08-04 | 部分実装（固定品質プリセットと操作中 downsample は実装済み。負荷連動の自動スケールは未完了） | 2026-11-10 | 25.4 KB | VIEWPORT, DYNAMIC, RESOLUTION |
+| 847 | `docs/planned/MILESTONE_VIEWPORT_ENHANCEMENT_PROPOSAL_2026-07-08.md` | ビューポート強化案 (Viewport Enhancement Proposal) | 2026-08-04 | --- | 2026-11-10 | 25.2 KB | VIEWPORT, ENHANCEMENT, PROPOSAL |
+| 848 | `docs/planned/MILESTONE_VIEWPORT_INTERACTION_NAVIGATION_CURSOR_2026-07-04.md` | MILESTONE: Viewport Interaction / Navigation / 3D Cursor - 2026-07-04 | 2026-08-04 | In Progress | 2026-11-10 | 14.2 KB | VIEWPORT, INTERACTION, NAVIGATION, CURSOR |
+| 849 | `docs/planned/MILESTONE_VIEWPORT_NAVIGATION_CONTRACT_TODO_2026-09-04.md` | MILESTONE: Viewport Navigation Contract TODO (2026-09-04) | 2026-09-04 | Draft (T2 実装済み。T1/T3/T4/T5 未着手) | 2026-09-22 | 5.7 KB | VIEWPORT, NAVIGATION, CONTRACT, TODO |
+| 850 | `docs/planned/MILESTONE_VIRTUAL_POINTER_CORE_2026-03-28.md` | Virtual Pointer Core Milestone | 2026-03-28 | --- | 2026-08-16 | 7.2 KB | VIRTUAL, POINTER, CORE |
+| 851 | `docs/planned/MILESTONE_VIRTUAL_TRANSITION_STACK_2026-11-20.md` | Virtual Transition / Transition Stack | 2026-11-23 | In Progress | 2026-11-29 | 29.8 KB | VIRTUAL, TRANSITION, STACK |
+| 852 | `docs/planned/MILESTONE_VISUAL_EFFECT_BUS_2026-06-02.md` | MILESTONE: Visual Effect Bus | 2026-06-02 | --- | 2026-08-16 | 6.1 KB | VISUAL, EFFECT, BUS |
+| 853 | `docs/planned/MILESTONE_VP_MOTIONPATH_OVERLAY_FIXES_2026-08-30.md` | マイルストーン: VP Motion Path Overlay Fixes (2026-08-30) | 2026-08-30 | --- | 2026-08-31 | 18.1 KB | MOTIONPATH, OVERLAY, FIXES |
+| 854 | `docs/planned/MILESTONE_VP_OFFLINE_RENDER_INDEX_2026-11-29.md` | VP とオフラインレンダリング 新機能案 索引（17 件） (2026-11-29) | 2026-11-29 | In Progress（VPO02／VPO10／VPO11／VPO12 実装済み、ビルド／実動確認待ち） | 2026-12-07 | 4.6 KB | OFFLINE, RENDER, INDEX |
+| 855 | `docs/planned/MILESTONE_VP_PLANE_IMAGE_DIRECT_EDIT_TODO_2026-09-04.md` | MILESTONE: VP Plane/Image Layer Direct Edit TODO (2026-09-04) | 2026-09-04 | Draft (未着手) | 2026-09-18 | 9.9 KB | PLANE, IMAGE, DIRECT, EDIT |
+| 856 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-29.md` | マイルストーン: VP + Timeline Hot-Path Stability (2026-08-29) | 2026-08-29 | --- | 2026-08-30 | 14.1 KB | TIMELINE, HOTPATH, STABILITY |
+| 857 | `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30.md` | MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30 | 2026-08-29 | In Progress — static triage complete for Phase 1 | 2026-08-31 | 15.8 KB | TIMELINE, HOTPATH, STABILITY |
+| 858 | `docs/planned/MILESTONE_VPO01_GIZMO_DISPLAY_SCALE_2026-11-29.md` | MILESTONE: Gizmo 表示スケールの実装（VPO01） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.6 KB | VPO01, GIZMO, DISPLAY, SCALE |
+| 859 | `docs/planned/MILESTONE_VPO02_RULER_UNITS_ORIGIN_2026-11-29.md` | MILESTONE: 定規単位と原点モードの描画反映（VPO02） | 2026-12-07 | In Progress（描画実装済み・ビルド／実動確認待ち） | 2026-12-07 | 2.7 KB | VPO02, RULER, UNITS, ORIGIN |
+| 860 | `docs/planned/MILESTONE_VPO03_CULLING_STATS_OVERLAY_2026-11-29.md` | MILESTONE: Frustum culling 統計オーバーレイ（VPO03） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO03, CULLING, STATS, OVERLAY |
+| 861 | `docs/planned/MILESTONE_VPO04_ZOOM_LIMITS_CONFIG_2026-11-29.md` | MILESTONE: ズーム上限とフィット余白の設定化（VPO04） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.5 KB | VPO04, ZOOM, LIMITS, CONFIG |
+| 862 | `docs/planned/MILESTONE_VPO05_SSGI_HISTORY_RESET_2026-11-29.md` | MILESTONE: SSGI 履歴のカット／シーク時リセット（VPO05） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO05, SSGI, HISTORY, RESET |
+| 863 | `docs/planned/MILESTONE_VPO06_MULTICHANNEL_FINAL_EFFECTS_2026-11-29.md` | MILESTONE: マルチチャンネル／Deep Beauty への最終効果（VPO06） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO06, MULTICHANNEL, FINAL, EFFECTS |
+| 864 | `docs/planned/MILESTONE_VPO07_ENV_MAP_OFFLINE_2026-11-29.md` | MILESTONE: HDRI／skybox のオフライン伝播（VPO07） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | VPO07, ENV, MAP, OFFLINE |
+| 865 | `docs/planned/MILESTONE_VPO08_SCENE_LIGHTS_OFFLINE_2026-11-29.md` | MILESTONE: シーンライトのオフライン伝播（VPO08） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.8 KB | VPO08, SCENE, LIGHTS, OFFLINE |
+| 866 | `docs/planned/MILESTONE_VPO09_INPLACE_FAILED_FRAME_REPAIR_2026-11-29.md` | MILESTONE: 失敗フレームの元シーケンスへの再描画（VPO09） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | VPO09, INPLACE, FAILED, FRAME, REPAIR |
+| 867 | `docs/planned/MILESTONE_VPO10_REQUEUE_FIDELITY_2026-11-29.md` | MILESTONE: 完了履歴からの再キュー設定忠実性（VPO10） | 2026-12-07 | In Progress（実装済み・ビルド／runtime 検証 pending） | 2026-12-07 | 3.6 KB | VPO10, REQUEUE, FIDELITY |
+| 868 | `docs/planned/MILESTONE_VPO11_VERSIONING_POLICY_2026-11-29.md` | MILESTONE: 全開始経路で統一した非上書きポリシー（VPO11） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-12-07 | 3.3 KB | VPO11, VERSIONING, POLICY |
+| 869 | `docs/planned/MILESTONE_VPO12_EXTERNAL_ENCODE_FIDELITY_2026-11-29.md` | MILESTONE: 外部レンダラ後のエンコード設定忠実性（VPO12） | 2026-12-07 | In Progress（実装済み・ビルド／実動確認待ち） | 2026-12-07 | 2.9 KB | VPO12, EXTERNAL, ENCODE, FIDELITY |
+| 870 | `docs/planned/MILESTONE_VPO13_EFFECTIVE_SIZE_PROPAGATION_2026-11-29.md` | MILESTONE: 実解像度のエンコーダ／HTML への伝播（VPO13） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO13, EFFECTIVE, SIZE, PROPAGATION |
+| 871 | `docs/planned/MILESTONE_VPO14_OFFLINE_CACHE_AGE_2026-11-29.md` | MILESTONE: オフライン GPU キャッシュの経年退休（VPO14） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO14, OFFLINE, CACHE, AGE |
+| 872 | `docs/planned/MILESTONE_VPO15_SURFACE_CACHE_KEY_UNITY_2026-11-29.md` | MILESTONE: レイヤーサーフェス key の共通化（VPO15） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | VPO15, SURFACE, CACHE, KEY, UNITY |
+| 873 | `docs/planned/MILESTONE_VPO16_DETERMINISTIC_RNG_2026-11-29.md` | MILESTONE: フレーム／ジョブ key による RNG 決定性（VPO16） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | VPO16, DETERMINISTIC, RNG |
+| 874 | `docs/planned/MILESTONE_VPO17_OFFLINE_PRECOMP_RESOLVER_2026-11-29.md` | MILESTONE: オフライン 3D プリコンポの GPU resolver（VPO17） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | VPO17, OFFLINE, PRECOMP, RESOLVER |
+| 875 | `docs/planned/MILESTONE_VR_XR_SUPPORT_2026-06-16.md` | M-XR-1 VR / XR Support Milestone | 2026-06-16 | --- | 2026-08-16 | 12.0 KB | SUPPORT |
+| 876 | `docs/planned/MILESTONE_VST3_HOST_2026-07-03.md` | M-VST3-1 VST3 + CLAP Host Integration Milestone | 2026-07-03 | In Progress — VST3／CLAP host 経路、AudioBus連鎖を含むfixtureテスト基盤を実装。第三者プラグイン互換とruntime受入が未完了。 | 2026-10-23 | 13.2 KB | VST3, HOST |
+| 877 | `docs/planned/MILESTONE_WEB_EXPORT_SVG_CSS_2026-06-16.md` | Milestone M-WEBEXPORT-1: SVG + CSS Keyframes + HTML Player Export | 2026-06-16 | --- | 2026-08-16 | 16.7 KB | WEB, EXPORT, SVG, CSS |
+| 878 | `docs/planned/MILESTONE_WORKSPACE_MANAGER_2026-03-29.md` | Milestone: Workspace Manager (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 3.8 KB | WORKSPACE, MANAGER |
+| 879 | `docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md` | ワークスペースプリセット管理の実装 | 2026-08-04 | --- | 2026-11-10 | 5.3 KB | WORKSPACE, PRESETS |
+| 880 | `docs/planned/MILESTONE_ZOOM_TO_FIT_2026-04-10.md` | ズームtoフィット機能の拡張 | 2026-08-15 | 実装完了（runtime検証待ち） | 2026-11-10 | 5.9 KB | ZOOM, FIT |
+| 881 | `docs/planned/MILESTONES_BACKLOG.md` | Milestones Backlog | 2026-12-08 | --- | 2026-12-08 | 319.4 KB | BACKLOG |
+| 882 | `docs/planned/NEXT_PHASE_ROADMAP.md` | プロジェクトビュー → タイムライン統合の次フェーズ提案 | 2026-06-07 | --- | 2026-11-10 | 9.1 KB | NEXT, PHASE, ROADMAP |
+| 883 | `docs/planned/P0_DESIGN_NOTES_2026-09-22.md` | P0 設計メモ — VIEWPORT_DCC_PARITY_C4D_HOUDINI_MAYA_2026-09-22 着手前調査 | 2026-09-22 | 着手前調査のみ。コード変更なし。 | 2026-09-22 | 21.9 KB | DESIGN, NOTES |
+| 884 | `docs/planned/PHYSICAL_LENS_FLARE_IMPLEMENTATION_2026-08-13.md` | 物理ベース・レンズフレア実装 手順書 | 2026-08-13 | --- | 2026-08-16 | 17.8 KB | PHYSICAL, LENS, FLARE, IMPLEMENTATION |
+| 885 | `docs/planned/PIMPL_CUSTOM_ALLOCATOR_DESIGN_2026-08-23.md` | PImpl と専用メモリアロケータの設計プラン | 2026-08-23 | Not Started | 2026-08-24 | 13.9 KB | PIMPL, CUSTOM, ALLOCATOR, DESIGN |
+| 886 | `docs/planned/PRODUCTION_REVIEW_VIEWER_2026-12-04.md` | 制作レビュー用ビューア | 2026-12-04 | --- | 2026-12-04 | 5.8 KB | PRODUCTION, REVIEW, VIEWER |
+| 887 | `docs/planned/PROPOSAL_RENDER_EXPORT_EFFICIENCY_2026-07-28.md` | 提案メモ: ファイル書き出し（レンダーキュー）効率化 — 2026-07-28 | 2026-07-28 | 提案（未実装・未承認） | 2026-09-08 | 4.2 KB | PROPOSAL, RENDER, EXPORT, EFFICIENCY |
+| 888 | `docs/planned/RANDOM_HELPER_PROPOSAL_2026-06-16.md` | Random / Noise Helper Proposal (ArtifactCore) — 2026-06-16 | 2026-06-16 | --- | 2026-06-17 | 21.5 KB | RANDOM, HELPER, PROPOSAL |
+| 889 | `docs/planned/RENDER_BOUNDARY_CHANGE_SAFETY_CHECKLIST_2026-04-21.md` | Render Boundary Change Safety Checklist | 2026-04-21 | --- | 2026-05-16 | 2.6 KB | RENDER, BOUNDARY, CHANGE, SAFETY, CHECKLIST |
+| 890 | `docs/planned/RENDER_QUEUE_MANAGER_GAP_ANALYSIS_2026-04-13.md` | Render Queue Manager ギャップ分析 | 2026-04-13 | --- | 2026-11-10 | 3.3 KB | RENDER, QUEUE, MANAGER, GAP, ANALYSIS |
+| 891 | `docs/planned/REPO_WIDE_BACKLOG_TRIAGE_2026-06-11.md` | Repository Audit: Backlog Triage | 2026-06-11 | --- | 2026-06-11 | 0.5 KB | REPO, WIDE, BACKLOG, TRIAGE |
+| 892 | `docs/planned/REPO_WIDE_EDITOR_INTERACTION_AUDIT_2026-06-11.md` | Repository Audit: Editor Interaction | 2026-06-11 | --- | 2026-06-11 | 0.7 KB | REPO, WIDE, EDITOR, INTERACTION, AUDIT |
+| 893 | `docs/planned/REPO_WIDE_MODULE_HYGIENE_AUDIT_2026-06-11.md` | Repository Audit: Module Hygiene | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, MODULE, HYGIENE, AUDIT |
+| 894 | `docs/planned/REPO_WIDE_PERFORMANCE_HOTSPOT_AUDIT_2026-06-11.md` | Repository Audit: Performance Hotspots | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, PERFORMANCE, HOTSPOT, AUDIT |
+| 895 | `docs/planned/REPO_WIDE_PROPERTY_SYSTEM_AUDIT_2026-06-11.md` | Repository Audit: Property System | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, PROPERTY, SYSTEM, AUDIT |
+| 896 | `docs/planned/REPO_WIDE_RENDER_PATH_AUDIT_2026-06-11.md` | Repository Audit: Render Paths | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, RENDER, PATH, AUDIT |
+| 897 | `docs/planned/REPO_WIDE_SELECTION_AND_CONTEXT_AUDIT_2026-06-11.md` | Repository Audit: Selection and Context | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, SELECTION, AND, CONTEXT |
+| 898 | `docs/planned/REPO_WIDE_TEXT_SYSTEM_AUDIT_2026-06-11.md` | Repository Audit: Text System | 2026-06-11 | --- | 2026-06-11 | 0.8 KB | REPO, WIDE, TEXT, SYSTEM, AUDIT |
+| 899 | `docs/planned/REPO_WIDE_UI_CONSISTENCY_AUDIT_2026-06-11.md` | Repository Audit: UI Consistency | 2026-06-11 | --- | 2026-06-11 | 0.6 KB | REPO, WIDE, CONSISTENCY, AUDIT |
+| 900 | `docs/planned/SHAPE_LAYER_ANALYSIS_2026-04-17.md` | ShapeLayer クラス分析レポート | 2026-04-17 | --- | 2026-07-09 | 19.5 KB | SHAPE, LAYER, ANALYSIS |
+| 901 | `docs/planned/SHAPE_LAYER_FILE_RENDERING_ISSUE_2026-04-20.md` | ShapeLayer File Rendering Issue | 2026-04-20 | --- | 2026-04-20 | 1.7 KB | SHAPE, LAYER, FILE, RENDERING, ISSUE |
+| 902 | `docs/planned/STRING_HELPER_PROPOSAL_2026-06-16.md` | String Helper Proposal (ArtifactCore) — 2026-06-16 | 2026-06-16 | --- | 2026-06-17 | 17.7 KB | STRING, HELPER, PROPOSAL |
+| 903 | `docs/planned/TEAM_PROJECT_USAGE_EXAMPLE.md` | チームプロジェクト 使用例 | --- | --- | 2026-04-13 | 4.5 KB | TEAM, PROJECT, USAGE, EXAMPLE |
+| 904 | `docs/planned/TEXT_LAYER_ROUTE_2026-04-29.md` | Text Layer Route Note - 2026-04-29 | 2026-04-29 | --- | 2026-04-30 | 1.1 KB | TEXT, LAYER, ROUTE |
+| 905 | `docs/planned/ZONE_EFFECT_DESIGN_2026-08-23.md` | Zone Effect 設計案 | 2026-08-23 | --- | 2026-08-24 | 6.5 KB | ZONE, EFFECT, DESIGN |
 
 ## plans (7 files)
 
@@ -1599,7 +1602,7 @@
 | 24 | `docs/IMPL_DOF.md` | DOF (被写界深度) 実装詳細参照書 | --- | --- | 2026-07-19 | 5.3 KB | IMPL, DOF |
 | 25 | `docs/IMPL_SSAO.md` | SSAO 実装詳細参照書 | --- | --- | 2026-07-19 | 3.8 KB | IMPL, SSAO |
 | 26 | `docs/IMPL_TONE_MAPPING.md` | トーンマッピング 実装詳細参照書 | --- | --- | 2026-07-19 | 2.6 KB | IMPL, TONE, MAPPING |
-| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-07 | --- | 2026-12-07 | 361.6 KB | INDEX, GENERATED |
+| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-09 | --- | 2026-12-08 | 362.8 KB | INDEX, GENERATED |
 | 28 | `docs/LAYER_COMPOSITE_TEST_WIDGET.md` | レイヤーコンポジットテストウィジェット | --- | --- | 2026-03-16 | 5.4 KB | LAYER, COMPOSITE, TEST, WIDGET |
 | 29 | `docs/M-CP-1_CAMERA_PROJECTION_LOG.md` | M-CP-1: Camera Projection Integration - 実装ログ | 2026-03-31 | --- | 2026-04-01 | 12.0 KB | CAMERA, PROJECTION |
 | 30 | `docs/MILESTONE_ANALYSIS_FINAL_2026-04-27.md` | Milestone Implementation Analysis - 2026-04-27 (Final) | 2026-04-27 | --- | 2026-04-27 | 2.7 KB | ANALYSIS, FINAL |
@@ -1628,7 +1631,7 @@
 | 53 | `docs/SHAPE_LAYER_GIZMO_LAG_FIX_PLAN_2026-04-25.md` | ShapeLayer Gizmo移動ラグ修正案 | 2026-04-25 | --- | 2026-04-28 | 2.7 KB | SHAPE, LAYER, GIZMO, LAG, FIX |
 | 54 | `docs/SHAPE_LAYER_GIZMO_LAG_HYPOTHESIS_2026-04-25.md` | ShapeLayer Gizmo移動ラグ仮説 | 2026-04-25 | --- | 2026-04-28 | 3.5 KB | SHAPE, LAYER, GIZMO, LAG, HYPOTHESIS |
 | 55 | `docs/SHAPE_LAYER_GIZMO_LAG_INVESTIGATION_2026-04-25.md` | ShapeLayer Gizmo Drag 追加調査（修正案2） | 2026-04-25 | --- | 2026-04-28 | 3.7 KB | SHAPE, LAYER, GIZMO, LAG, INVESTIGATION |
-| 56 | `docs/THIRD_PARTY_NOTICES.md` | Third-Party Notices | 2026-07-20 | --- | 2026-07-20 | 12.4 KB | THIRD, PARTY, NOTICES |
+| 56 | `docs/THIRD_PARTY_NOTICES.md` | Third-Party Notices | 2026-12-09 | --- | 2026-12-09 | 13.6 KB | THIRD, PARTY, NOTICES |
 | 57 | `docs/timeline-keyframe-plan.md` | タイムライン: キーフレーム編集 マイルストーン | 2026-04-11 | --- | 2026-04-13 | 2.2 KB | timeline, keyframe, plan |
 | 58 | `docs/TIMELINE_KEYBOARD_SHORTCUTS.md` | タイムライン キーボードショートカット | --- | --- | 2026-06-04 | 4.7 KB | TIMELINE, KEYBOARD, SHORTCUTS |
 | 59 | `docs/TIMELINE_LAYER_TEST_WIDGET.md` | タイムラインレイヤーテストウィジェット | --- | --- | 2026-03-16 | 7.6 KB | TIMELINE, LAYER, TEST, WIDGET |
@@ -1684,7 +1687,7 @@
 | 14 | `docs/spec/SPEC_VIEWPORT_NAVIGATION_TOOLS_2026-07-31.md` | Hand / Zoom / Rotation / AnchorPoint ツール 要求動作一覧 | 2026-07-31 | --- | 2026-08-03 | 6.3 KB | SPEC, VIEWPORT, NAVIGATION, TOOLS |
 | 15 | `docs/spec/SPEC_VIEWPORT_RULER_SCALE_OVERLAY_2026-07-31.md` | Maya-style Viewport Scale / Ruler Overlay 設計 | 2026-07-31 | --- | 2026-08-03 | 12.1 KB | SPEC, VIEWPORT, RULER, SCALE, OVERLAY |
 
-## technical (70 files)
+## technical (71 files)
 
 | # | File | Title | Date | Status | Modified | Size | Keywords |
 |---|------|-------|------|--------|----------|------|----------|
@@ -1735,29 +1738,30 @@
 | 45 | `docs/technical/MILESTONE_VIEWPORT_NAVIGATION_CONTRACT_STATUS_2026-09-04.md` | Viewport Navigation Contract Status (2026-09-04) | 2026-09-04 | --- | 2026-09-04 | 6.2 KB | VIEWPORT, NAVIGATION, CONTRACT, STATUS |
 | 46 | `docs/technical/MOTION_TRACKING_CORE_PRO_ARCHITECTURE_2026-07-11.md` | Motion Tracking Core — Professional Architecture | 2026-07-11 | In Progress | 2026-11-10 | 3.2 KB | MOTION, TRACKING, CORE, PRO, ARCHITECTURE |
 | 47 | `docs/technical/MULTICHANNEL_RENDERER_FEASIBILITY_REPORT.md` | マルチチャンネルレンダラー 実装可能性レポート | 2026-04-18 | --- | 2026-04-19 | 4.7 KB | MULTICHANNEL, RENDERER, FEASIBILITY, REPORT |
-| 48 | `docs/technical/RENDER_FORMAT_CONTRACT_2026-05-16.md` | Render Format Contract | 2026-05-16 | --- | 2026-10-17 | 6.7 KB | RENDER, FORMAT, CONTRACT |
-| 49 | `docs/technical/RENDER_PASS_AUDIT_TOOL_2026-11-17.md` | Render Pass Audit Tool | 2026-11-17 | --- | 2026-11-23 | 3.6 KB | RENDER, PASS, AUDIT, TOOL |
-| 50 | `docs/technical/RENDER_QUEUE_PROGRESS_SLIDER_BUG_REPORT.md` | レンダーキューマネージャー 進捗率スライダーバグ調査レポート | 2026-03-27 | 調査完了 | 2026-03-27 | 22.4 KB | RENDER, QUEUE, PROGRESS, SLIDER, BUG |
-| 51 | `docs/technical/RENDER_QUEUE_PROGRESS_SLIDER_FIX_REPORT_2026-03-27.md` | レンダーキューマネージャー 進捗率スライダーバグ修正レポート | 2026-03-27 | 修正完了（4 バグ） | 2026-03-27 | 14.6 KB | RENDER, QUEUE, PROGRESS, SLIDER, FIX |
-| 52 | `docs/technical/RENDER_RECOVERY_LAYER_IDENTITY_IMPLEMENTATION_2026-03-27.md` | Render Recovery & Layer Identity 実装レポート (2026-03-27) | 2026-03-27 | 実装完了 | 2026-03-27 | 10.3 KB | RENDER, RECOVERY, LAYER, IDENTITY, IMPLEMENTATION |
-| 53 | `docs/technical/RENDER_ROI_CONTEXT_IMPLEMENTATION_2026-03-28.md` | RenderROI & RenderContext 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 12.6 KB | RENDER, ROI, CONTEXT, IMPLEMENTATION |
-| 54 | `docs/technical/REVEAL_COVERAGE_SPEC.md` | 共通 Reveal / Coverage 仕様書 | 2026-10-01 | ** 実装反映中（ソース実装あり、ビルド・実機検証未実施） | 2026-10-01 | 14.5 KB | REVEAL, COVERAGE, SPEC |
-| 55 | `docs/technical/ROI_IMPLEMENTATION_GUIDE_2026-03-28.md` | ROI 実装ガイド - 成功率を上げるための完全手順 | 2026-03-28 | 実装手順確定 | 2026-03-30 | 15.1 KB | ROI, IMPLEMENTATION, GUIDE |
-| 56 | `docs/technical/ROI_IMPLEMENTATION_SPECIFICATION_2026-03-28.md` | ROI (Region of Interest) 実装仕様書 | 2026-03-28 | 実装仕様確定 | 2026-03-30 | 14.7 KB | ROI, IMPLEMENTATION, SPECIFICATION |
-| 57 | `docs/technical/ROI_PHASE1_2_3_IMPLEMENTATION_COMPLETE_2026-03-28.md` | ROI 実装 段階 1-3 完了レポート | 2026-03-28 | 段階 1-3 完了 | 2026-03-30 | 8.0 KB | ROI, PHASE1, IMPLEMENTATION |
-| 58 | `docs/technical/ROI_SPECIFICATION_2026-03-28.md` | ROI (Region of Interest) 仕様書 | 2026-03-28 | 仕様確定 | 2026-03-30 | 11.9 KB | ROI, SPECIFICATION |
-| 59 | `docs/technical/SHAPEPATH_GEOMETRY_CONTRACT_2026-07-27.md` | ShapePath ジオメトリ契約 | 2026-07-27 | ** Phase 0 documented; implementation and design-review follow-up pending | 2026-11-10 | 4.5 KB | SHAPEPATH, GEOMETRY, CONTRACT |
-| 60 | `docs/technical/SHORTCUT_SYSTEM_PHASE1_3_IMPLEMENTATION_2026-03-28.md` | Blender 風ショートカットシステム 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 11.2 KB | SHORTCUT, SYSTEM, PHASE1, IMPLEMENTATION |
-| 61 | `docs/technical/SOFT_KEYFRAMES_2026-10-05.md` | ソフトキー | 2026-10-05 | --- | 2026-10-05 | 2.5 KB | SOFT, KEYFRAMES |
-| 62 | `docs/technical/STARTUP_FLAGS_CONTRACT_2026-09-29.md` | 起動設定（ArtifactStartup.json）仕様 | 2026-10-22 | --- | 2026-10-22 | 9.7 KB | STARTUP, FLAGS, CONTRACT |
-| 63 | `docs/technical/STATUSBAR_COMPOSITION_INFO_IMPLEMENTATION_2026-03-28.md` | ステータスバー コンポジション情報表示 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 7.6 KB | STATUSBAR, COMPOSITION, INFO, IMPLEMENTATION |
-| 64 | `docs/technical/STD_REPLACEMENT_PRIORITY_GUIDE_2026-06-19.md` | Standard Library Replacement Priority Guide | 2026-06-19 | --- | 2026-06-19 | 3.8 KB | STD, REPLACEMENT, PRIORITY, GUIDE |
-| 65 | `docs/technical/TIMELINE_PERFORMANCE_HYPOTHESES_2026-03-27.md` | レイヤータイムラインウィンドウ 性能改善仮説レポート (2026-03-27) | 2026-03-27 | 調査完了・仮説立案 | 2026-03-27 | 14.8 KB | TIMELINE, PERFORMANCE, HYPOTHESES |
-| 66 | `docs/technical/TRACKING_APP_BRIDGE_DESIGN_2026-07-11.md` | Tracking App Bridge Design | 2026-07-11 | --- | 2026-07-12 | 2.5 KB | TRACKING, APP, BRIDGE, DESIGN |
-| 67 | `docs/technical/UNDO_REDO_INTEGRATION_PHASE1_2026-03-28.md` | Undo/Redo 統合 実装レポート 段階 1 | 2026-03-28 | 段階 1 完了 | 2026-03-30 | 8.5 KB | UNDO, REDO, INTEGRATION, PHASE1 |
-| 68 | `docs/technical/UNDO_REDO_INTEGRATION_PHASE2_2026-04-13.md` | Undo/Redo 統合 実装レポート 段階 2 | 2026-04-13 | 段階 2 完了 | 2026-04-13 | 1.3 KB | UNDO, REDO, INTEGRATION, PHASE2 |
-| 69 | `docs/technical/VIDEOLAYER_PROXY_PROJECT_MANAGEMENT_IMPLEMENTATION_2026-03-28.md` | VideoLayer Proxy & プロジェクト管理 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 7.9 KB | VIDEOLAYER, PROXY, PROJECT, MANAGEMENT, IMPLEMENTATION |
-| 70 | `docs/technical/VIEWPORT_CHANNEL_DISPLAY_TEST_2026-12-07.md` | Composition Viewport チャンネル分割表示テスト | 2026-12-07 | --- | 2026-12-07 | 5.5 KB | VIEWPORT, CHANNEL, DISPLAY, TEST |
+| 48 | `docs/technical/PHYSICS_3D_RND_ADOPTION_GATE.md` | 3D Physics R&D Adoption Gate | 2026-12-09 | --- | 2026-12-09 | 28.6 KB | PHYSICS, RND, ADOPTION, GATE |
+| 49 | `docs/technical/RENDER_FORMAT_CONTRACT_2026-05-16.md` | Render Format Contract | 2026-05-16 | --- | 2026-10-17 | 6.7 KB | RENDER, FORMAT, CONTRACT |
+| 50 | `docs/technical/RENDER_PASS_AUDIT_TOOL_2026-11-17.md` | Render Pass Audit Tool | 2026-11-17 | --- | 2026-11-23 | 3.6 KB | RENDER, PASS, AUDIT, TOOL |
+| 51 | `docs/technical/RENDER_QUEUE_PROGRESS_SLIDER_BUG_REPORT.md` | レンダーキューマネージャー 進捗率スライダーバグ調査レポート | 2026-03-27 | 調査完了 | 2026-03-27 | 22.4 KB | RENDER, QUEUE, PROGRESS, SLIDER, BUG |
+| 52 | `docs/technical/RENDER_QUEUE_PROGRESS_SLIDER_FIX_REPORT_2026-03-27.md` | レンダーキューマネージャー 進捗率スライダーバグ修正レポート | 2026-03-27 | 修正完了（4 バグ） | 2026-03-27 | 14.6 KB | RENDER, QUEUE, PROGRESS, SLIDER, FIX |
+| 53 | `docs/technical/RENDER_RECOVERY_LAYER_IDENTITY_IMPLEMENTATION_2026-03-27.md` | Render Recovery & Layer Identity 実装レポート (2026-03-27) | 2026-03-27 | 実装完了 | 2026-03-27 | 10.3 KB | RENDER, RECOVERY, LAYER, IDENTITY, IMPLEMENTATION |
+| 54 | `docs/technical/RENDER_ROI_CONTEXT_IMPLEMENTATION_2026-03-28.md` | RenderROI & RenderContext 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 12.6 KB | RENDER, ROI, CONTEXT, IMPLEMENTATION |
+| 55 | `docs/technical/REVEAL_COVERAGE_SPEC.md` | 共通 Reveal / Coverage 仕様書 | 2026-10-01 | ** 実装反映中（ソース実装あり、ビルド・実機検証未実施） | 2026-10-01 | 14.5 KB | REVEAL, COVERAGE, SPEC |
+| 56 | `docs/technical/ROI_IMPLEMENTATION_GUIDE_2026-03-28.md` | ROI 実装ガイド - 成功率を上げるための完全手順 | 2026-03-28 | 実装手順確定 | 2026-03-30 | 15.1 KB | ROI, IMPLEMENTATION, GUIDE |
+| 57 | `docs/technical/ROI_IMPLEMENTATION_SPECIFICATION_2026-03-28.md` | ROI (Region of Interest) 実装仕様書 | 2026-03-28 | 実装仕様確定 | 2026-03-30 | 14.7 KB | ROI, IMPLEMENTATION, SPECIFICATION |
+| 58 | `docs/technical/ROI_PHASE1_2_3_IMPLEMENTATION_COMPLETE_2026-03-28.md` | ROI 実装 段階 1-3 完了レポート | 2026-03-28 | 段階 1-3 完了 | 2026-03-30 | 8.0 KB | ROI, PHASE1, IMPLEMENTATION |
+| 59 | `docs/technical/ROI_SPECIFICATION_2026-03-28.md` | ROI (Region of Interest) 仕様書 | 2026-03-28 | 仕様確定 | 2026-03-30 | 11.9 KB | ROI, SPECIFICATION |
+| 60 | `docs/technical/SHAPEPATH_GEOMETRY_CONTRACT_2026-07-27.md` | ShapePath ジオメトリ契約 | 2026-07-27 | ** Phase 0 documented; implementation and design-review follow-up pending | 2026-11-10 | 4.5 KB | SHAPEPATH, GEOMETRY, CONTRACT |
+| 61 | `docs/technical/SHORTCUT_SYSTEM_PHASE1_3_IMPLEMENTATION_2026-03-28.md` | Blender 風ショートカットシステム 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 11.2 KB | SHORTCUT, SYSTEM, PHASE1, IMPLEMENTATION |
+| 62 | `docs/technical/SOFT_KEYFRAMES_2026-10-05.md` | ソフトキー | 2026-10-05 | --- | 2026-10-05 | 2.5 KB | SOFT, KEYFRAMES |
+| 63 | `docs/technical/STARTUP_FLAGS_CONTRACT_2026-09-29.md` | 起動設定（ArtifactStartup.json）仕様 | 2026-10-22 | --- | 2026-10-22 | 9.7 KB | STARTUP, FLAGS, CONTRACT |
+| 64 | `docs/technical/STATUSBAR_COMPOSITION_INFO_IMPLEMENTATION_2026-03-28.md` | ステータスバー コンポジション情報表示 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 7.6 KB | STATUSBAR, COMPOSITION, INFO, IMPLEMENTATION |
+| 65 | `docs/technical/STD_REPLACEMENT_PRIORITY_GUIDE_2026-06-19.md` | Standard Library Replacement Priority Guide | 2026-06-19 | --- | 2026-06-19 | 3.8 KB | STD, REPLACEMENT, PRIORITY, GUIDE |
+| 66 | `docs/technical/TIMELINE_PERFORMANCE_HYPOTHESES_2026-03-27.md` | レイヤータイムラインウィンドウ 性能改善仮説レポート (2026-03-27) | 2026-03-27 | 調査完了・仮説立案 | 2026-03-27 | 14.8 KB | TIMELINE, PERFORMANCE, HYPOTHESES |
+| 67 | `docs/technical/TRACKING_APP_BRIDGE_DESIGN_2026-07-11.md` | Tracking App Bridge Design | 2026-07-11 | --- | 2026-07-12 | 2.5 KB | TRACKING, APP, BRIDGE, DESIGN |
+| 68 | `docs/technical/UNDO_REDO_INTEGRATION_PHASE1_2026-03-28.md` | Undo/Redo 統合 実装レポート 段階 1 | 2026-03-28 | 段階 1 完了 | 2026-03-30 | 8.5 KB | UNDO, REDO, INTEGRATION, PHASE1 |
+| 69 | `docs/technical/UNDO_REDO_INTEGRATION_PHASE2_2026-04-13.md` | Undo/Redo 統合 実装レポート 段階 2 | 2026-04-13 | 段階 2 完了 | 2026-04-13 | 1.3 KB | UNDO, REDO, INTEGRATION, PHASE2 |
+| 70 | `docs/technical/VIDEOLAYER_PROXY_PROJECT_MANAGEMENT_IMPLEMENTATION_2026-03-28.md` | VideoLayer Proxy & プロジェクト管理 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 7.9 KB | VIDEOLAYER, PROXY, PROJECT, MANAGEMENT, IMPLEMENTATION |
+| 71 | `docs/technical/VIEWPORT_CHANNEL_DISPLAY_TEST_2026-12-07.md` | Composition Viewport チャンネル分割表示テスト | 2026-12-07 | --- | 2026-12-07 | 5.5 KB | VIEWPORT, CHANNEL, DISPLAY, TEST |
 
 ## theme-presets (1 files)
 
@@ -1827,22 +1831,22 @@
 | bugs | 91 |
 | codereviews | 1 |
 | design | 79 |
-| done | 100 |
+| done | 101 |
 | drafts | 2 |
 | experiments | 5 |
 | memo | 5 |
 | perf | 3 |
 | personas | 1 |
-| planned | 903 |
+| planned | 905 |
 | plans | 7 |
 | ref | 1 |
 | reports | 1 |
 | root | 61 |
 | shared | 24 |
 | spec | 15 |
-| technical | 70 |
+| technical | 71 |
 | theme-presets | 1 |
 | trash | 1 |
 | verification | 1 |
 | worklog | 29 |
-| **Total** | **1656** |
+| **Total** | **1660** |

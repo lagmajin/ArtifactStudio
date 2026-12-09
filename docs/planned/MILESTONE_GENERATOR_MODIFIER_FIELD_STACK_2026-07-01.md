@@ -1,6 +1,16 @@
 # Generator / Modifier / Field Stack Migration (2026-07-01)
 
-**最終更新:** 2026-08-15
+**最終更新:** 2026-12-09
+
+## Update 2026-12-09 — Object / Scatter generator（配置ツール拡充 第1弾）
+
+- `artifact.generator.cloner.object` と `artifact.generator.cloner.scatter` を `clonerComponentInstances()` の評価分岐に追加（linear fallthrough の手前。typeId を増やすだけでは linear として誤認されるため分岐配置が必須）。GPU placement fast path の対象外として自動でCPU経路に落ちる。
+- 点源は `ArtifactAbstractLayer::placementSourcePoints()` が担当する。解決規則は joint target と同型（ID優先→一意名、空/自己参照は自レイヤー）。sourceKind: 0=outline（`collisionOutlineLocalPoints()`、Shape系）、1=mask paths（有効なマスクの全頂点）、2=outline→空ならmask。点と接線を composition 空間で返し、評価側で owner 局所へ変換して既存の transformStack／modifier／sequence／timeOffset パイプラインへそのまま流す。`alignToTangent` で接線方向へZ回転できる。
+- Scatter は点源ポリゴンの bbox 内を seed 付き `mt19937` で rejection sampling（even-odd 内外判定、試行上限 count×32、生成上限4096）。点源が無い場合は owner `localBounds()` を領域にする。
+- 配線: `component.generators.add` に `object`/`scatter` のデフォルト設定（sourceLayerId/sourceKind/stride/alignToTangent および count/seed）、`component.generators.%1.*` setter（sourceLayerId/sourceKind/stride/count/seed/alignToTangent）、Inspector の Add Generator 選択肢。保存形式は既存の自由形 settings JSON のまま無変更。
+- 既知の残件: compat mode の UI enum（`ArtifactPropertyEditorShared` の 0=Linear〜6=Radial）のうち 1/2/4（Linear Jitter/Curve/Spline）は正規化で linear に落ち、component evaluator では区別されない既存の不整合（今回の変更対象外）。generator 詳細行の PropertyGroup ビルダーは未確認のため、Inspectorで行がどのように出るかは runtime 確認が必要。点源の glyph（Text）／3D頂点は未接続（MVPは outline/mask のみ）。
+- あわせて Layout component の parent stack で保存されていたが未使用だった `component.layout.maxPerRow` を `parentAutoLayoutOffset()` に実装（wrap: 行/列ごとに超過分を次行へ。alignment は従来どおり親全域基準）。
+- 未検証: ビルド・テスト・実機すべて未実行（AGENTS.mdのビルド禁止に従う）。要確認: module import整合、描画時の点源解決・座標変換、保存再読込、Inspector行表示。
 
 ## Update 2026-08-15
 

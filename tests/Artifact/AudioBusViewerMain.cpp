@@ -4,6 +4,7 @@
 #include <QJsonObject>
 #include <QJsonValue>
 #include <QLabel>
+#include <QLocale>
 #include <QMainWindow>
 #include <QStatusBar>
 #include <QString>
@@ -866,13 +867,18 @@ int main(int argc, char** argv)
 
     bool mcpStdio = false;
     bool alwaysOnTop = false;
+    QString testLocale = QStringLiteral("en");
     for (int index = 1; index < argc; ++index) {
         const QString argument = QString::fromLocal8Bit(argv[index]);
         if (argument == QStringLiteral("--mcp-stdio")) mcpStdio = true;
         else if (argument == QStringLiteral("--always-on-top")) alwaysOnTop = true;
+        else if (argument == QStringLiteral("--lang") && index + 1 < argc)
+            testLocale = QString::fromLocal8Bit(argv[++index]);
     }
 
+    QLocale::setDefault(QLocale(testLocale));
     AudioBusViewerWindow window;
+    window.setWindowTitle(QStringLiteral("Artifact Audio Bus Viewer [%1]").arg(testLocale));
     if (alwaysOnTop) window.setWindowFlag(Qt::WindowStaysOnTopHint, true);
     ArtifactTestMcpServer server(QStringLiteral("artifact-audio-bus-viewer"),
                                  QStringLiteral("1.0.0"));

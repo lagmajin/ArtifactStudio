@@ -11,6 +11,7 @@ import Audio.Effect;
 import Audio.Mixer;
 import Audio.Segment;
 import Core.ArtifactString;
+import Memory.SharedPtr;
 
 using namespace ArtifactCore;
 
@@ -247,10 +248,12 @@ TEST(AudioMixerRoutingTest, PrimaryPathsAlignAcrossBlockBoundaries)
     ASSERT_EQ(mixer.connect(intermediateGroup, master),
               AudioRoutingResult::Applied);
     ASSERT_EQ(mixer.connect(longPath, master), AudioRoutingResult::Applied);
-    shortPath->addEffect(SharedPtr<AudioEffect>(new ReportedLatencyEffect(2)));
+    shortPath->addEffect(
+        SharedPtr<AudioEffect>(makeShared<ReportedLatencyEffect>(2)));
     intermediateGroup->addEffect(
-        SharedPtr<AudioEffect>(new ReportedLatencyEffect(1)));
-    longPath->addEffect(SharedPtr<AudioEffect>(new ReportedLatencyEffect(5)));
+        SharedPtr<AudioEffect>(makeShared<ReportedLatencyEffect>(1)));
+    longPath->addEffect(
+        SharedPtr<AudioEffect>(makeShared<ReportedLatencyEffect>(5)));
 
     auto shortInput = makeStereoInput(0.0f);
     auto longInput = makeStereoInput(0.0f);
@@ -304,7 +307,7 @@ TEST(AudioMixerRoutingTest, BecomingAGroupClearsStaleSourceLatencyCompensation)
     ASSERT_EQ(mixer.connect(compensatedSource, master), AudioRoutingResult::Applied);
     ASSERT_EQ(mixer.connect(lateReference, master), AudioRoutingResult::Applied);
     lateReference->addEffect(
-        SharedPtr<AudioEffect>(new ReportedLatencyEffect(4)));
+        SharedPtr<AudioEffect>(makeShared<ReportedLatencyEffect>(4)));
 
     compensatedSource->clearInput(4, 48000);
     lateReference->clearInput(4, 48000);

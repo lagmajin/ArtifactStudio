@@ -9,6 +9,7 @@
 #include <vector>
 
 #include <QVector2D>
+#include <QVector3D>
 #include <QString>
 
 import Physics.System;
@@ -42,6 +43,13 @@ private:
     PhysicsSystem& system_;
     PhysicsLODSettings previous_;
 };
+
+template <typename Left, typename Right>
+bool sameSequence(const Left& left, const Right& right)
+{
+    return left.size() == right.size() &&
+           std::equal(left.begin(), left.end(), right.begin());
+}
 
 } // namespace
 
@@ -1850,13 +1858,13 @@ TEST(PhysicsLodSettingsContractTest,
     EXPECT_EQ(fluid->solverIterations(), 20)
         << "a delta just below the Reduced interval should not run the solver";
     const FluidSnapshot2D beforeInterval = fluid->snapshot();
-    EXPECT_EQ(beforeInterval.density, initial.density);
+    EXPECT_TRUE(sameSequence(beforeInterval.density, initial.density));
 
     system.update(0.0f, 0.0f, 9.8f, false);
     system.update(-1.0f / 60.0f, 0.0f, 9.8f, false);
     EXPECT_EQ(fluid->solverIterations(), 20)
         << "non-positive deltas should not advance the Reduced update interval";
-    EXPECT_EQ(fluid->snapshot().density, initial.density);
+    EXPECT_TRUE(sameSequence(fluid->snapshot().density, initial.density));
 
     system.update(2.0e-4f, 0.0f, 9.8f, false);
     EXPECT_EQ(fluid->solverIterations(), 10)
@@ -1890,14 +1898,14 @@ TEST(PhysicsLodSettingsContractTest,
     system.update(0.02f, 0.0f, 9.8f, false);
     EXPECT_EQ(fluid->solverIterations(), 20)
         << "changing to the slower Minimal rate should not step before its interval";
-    EXPECT_EQ(fluid->snapshot().density, initial.density);
+    EXPECT_TRUE(sameSequence(fluid->snapshot().density, initial.density));
 
     system.update(0.03f, 0.0f, 9.8f, false);
     EXPECT_EQ(fluid->solverIterations(), 5)
         << "elapsed time from both LOD levels should trigger one Minimal update";
     const FluidSnapshot2D afterInterval = fluid->snapshot();
-    EXPECT_NE(afterInterval.density, initial.density);
-    EXPECT_NE(afterInterval.velocityX, initial.velocityX);
+    EXPECT_FALSE(sameSequence(afterInterval.density, initial.density));
+    EXPECT_FALSE(sameSequence(afterInterval.velocityX, initial.velocityX));
 
     system.unregisterFluidSolver(layerId);
 }
@@ -1931,9 +1939,9 @@ TEST(PhysicsLodSettingsContractTest,
     system.setPhysicsLODSettings(reduced);
     system.update(0.02f, 0.0f, 9.8f, false);
     const FluidSnapshot2D afterFirstResumedDelta = fluid->snapshot();
-    EXPECT_EQ(afterFirstResumedDelta.density, initial.density);
-    EXPECT_EQ(afterFirstResumedDelta.velocityX, initial.velocityX);
-    EXPECT_EQ(afterFirstResumedDelta.velocityY, initial.velocityY)
+    EXPECT_TRUE(sameSequence(afterFirstResumedDelta.density, initial.density));
+    EXPECT_TRUE(sameSequence(afterFirstResumedDelta.velocityX, initial.velocityX));
+    EXPECT_TRUE(sameSequence(afterFirstResumedDelta.velocityY, initial.velocityY))
         << "partial pre-freeze time must not carry into the resumed Reduced interval";
     EXPECT_EQ(fluid->solverIterations(), 20)
         << "the first new partial delta should remain below the Reduced update interval";
@@ -2057,7 +2065,8 @@ TEST(PhysicsLodSettingsContractTest,
     ASSERT_EQ(actual.density.size(), expected.density.size());
     ASSERT_EQ(actual.velocityX.size(), expected.velocityX.size());
     ASSERT_EQ(actual.velocityY.size(), expected.velocityY.size());
-    EXPECT_EQ(afterPartialReduced.density, initialReference.density)
+    EXPECT_TRUE(sameSequence(afterPartialReduced.density,
+                             initialReference.density))
         << "the half Reduced interval should not simulate fluid state";
     for (std::size_t index = 0; index < expected.density.size(); ++index) {
         EXPECT_NEAR(actual.density[index], expected.density[index], 1.0e-6f);

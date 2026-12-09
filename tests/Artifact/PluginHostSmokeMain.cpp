@@ -14,6 +14,7 @@ import Audio.Bus;
 import Audio.Effect;
 import Audio.Mixer;
 import CLAP.Host;
+import Core.ArtifactString;
 import Memory.SharedPtr;
 import VST3.Interfaces;
 

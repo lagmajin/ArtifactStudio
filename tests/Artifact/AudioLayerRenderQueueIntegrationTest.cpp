@@ -7,6 +7,7 @@
 #include <QEventLoop>
 #include <QFile>
 #include <QFileInfo>
+#include <QJsonObject>
 #include <QGuiApplication>
 #include <QStandardPaths>
 #include <QString>
@@ -506,6 +507,190 @@ TEST(AudioLayerRenderIntegrationTest,
                                       4800, 48000));
     EXPECT_NEAR(rms(renderedHalfOutput.channelData[0]) / renderedFullRms,
                 0.5, 0.08);
+}
+
+TEST(AudioLayerRenderIntegrationTest, LoopWrapsTrimmedWindowAndCrossfades)
+{
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    qputenv("ARTIFACT_UI_TEST_PROJECT_ROOT", root.path().toUtf8());
+    QCoreApplication::setApplicationName(QStringLiteral("ArtifactStudioUiTest"));
+    QStandardPaths::setTestModeEnabled(true);
+
+    const QString sourcePath = root.filePath(QStringLiteral("loop_tone.wav"));
+    ASSERT_TRUE(writeFixtureWav(sourcePath));
+
+    auto& projects = Artifact::ArtifactProjectManager::getInstance();
+    struct Cleanup final {
+        Artifact::ArtifactProjectManager& projects;
+        ~Cleanup()
+        {
+            projects.closeCurrentProject();
+        }
+    } cleanup{projects};
+
+    projects.closeCurrentProject();
+    projects.createProject(QStringLiteral("AudioLoopTest"), true);
+    ASSERT_TRUE(projects.isProjectCreated());
+
+    Artifact::ArtifactCompositionInitParams compositionParams;
+    compositionParams.setCompositionName(
+        ArtifactCore::UniString(QStringLiteral("LoopComposition")));
+    compositionParams.setResolution(320, 180);
+    compositionParams.setFrameRate(30.0);
+    compositionParams.setDurationFrames(3);
+    const auto compositionResult = projects.createComposition(compositionParams);
+    ASSERT_TRUE(compositionResult.success);
+
+    Artifact::ArtifactAudioInitParams audioParams(QStringLiteral("LoopTone"));
+    audioParams.setAudioPath(sourcePath);
+    const auto layerResult = projects.addLayerToComposition(
+        compositionResult.id, audioParams);
+    ASSERT_TRUE(layerResult.success);
+    auto* audio = dynamic_cast<Artifact::ArtifactAudioLayer*>(layerResult.layer.get());
+    ASSERT_NE(audio, nullptr);
+    audio->setTimelineWindow(ArtifactCore::FramePosition(0),
+                             ArtifactCore::FramePosition(3));
+    ASSERT_TRUE(audio->isLoaded());
+
+    // Fixture is 0.1 s (4800 samples @48k). With loop on, a block starting
+    // at 0.5 s still produces audio (wrapped), unlike the one-shot path.
+    audio->setLoopEnabled(true);
+    ArtifactCore::AudioSegment looped;
+    ASSERT_TRUE(audio->getAudio(looped, ArtifactCore::FramePosition(15),
+                                1600, 48000));
+    EXPECT_GT(rms(looped.channelData[0]), 0.05);
+
+    audio->setLoopEnabled(false);
+    ArtifactCore::AudioSegment oneShot;
+    EXPECT_FALSE(audio->getAudio(oneShot, ArtifactCore::FramePosition(15),
+                                 1600, 48000));
+
+    // Hard loop vs equal-power crossfade must differ near the boundary,
+    // and the crossfaded version must stay bounded (no clicks above 1).
+    audio->setLoopEnabled(true);
+    audio->setLoopCrossfadeSeconds(0.0f);
+    ArtifactCore::AudioSegment hard;
+    ASSERT_TRUE(audio->getAudio(hard, ArtifactCore::FramePosition(0),
+                                4800, 48000));
+    audio->setLoopCrossfadeSeconds(0.05f);
+    ArtifactCore::AudioSegment faded;
+    ASSERT_TRUE(audio->getAudio(faded, ArtifactCore::FramePosition(0),
+                                4800, 48000));
+    bool differ = false;
+    float peak = 0.0f;
+    for (int i = 0; i < 4800; ++i) {
+        peak = std::max(peak, std::abs(faded.channelData[0][i]));
+        if (std::abs(faded.channelData[0][i] - hard.channelData[0][i]) > 1e-4f) {
+            differ = true;
+        }
+    }
+    EXPECT_TRUE(differ);
+    EXPECT_LE(peak, 1.0f + 1e-4f);
+
+    // Persisted loop state survives a JSON round-trip through the layer.
+    audio->setLoopEnabled(true);
+    audio->setLoopCrossfadeSeconds(0.25f);
+    const QJsonObject json = audio->toJson();
+    EXPECT_TRUE(json.value(QStringLiteral("audio.loopEnabled")).toBool());
+    EXPECT_DOUBLE_EQ(json.value(QStringLiteral("audio.loopCrossfadeSeconds")).toDouble(), 0.25);
+    Artifact::ArtifactAudioLayer restored;
+    restored.fromJsonProperties(json);
+    EXPECT_TRUE(restored.isLoopEnabled());
+    EXPECT_FLOAT_EQ(restored.loopCrossfadeSeconds(), 0.25f);
+}
+
+TEST(AudioLayerRenderIntegrationTest, PreservePitchAndPitchShift)
+{
+    QTemporaryDir root;
+    ASSERT_TRUE(root.isValid());
+    qputenv("ARTIFACT_UI_TEST_PROJECT_ROOT", root.path().toUtf8());
+    QCoreApplication::setApplicationName(QStringLiteral("ArtifactStudioUiTest"));
+    QStandardPaths::setTestModeEnabled(true);
+
+    const QString sourcePath = root.filePath(QStringLiteral("stretch_tone.wav"));
+    ASSERT_TRUE(writeFixtureWav(sourcePath));
+
+    auto& projects = Artifact::ArtifactProjectManager::getInstance();
+    struct Cleanup final {
+        Artifact::ArtifactProjectManager& projects;
+        ~Cleanup()
+        {
+            projects.closeCurrentProject();
+        }
+    } cleanup{projects};
+
+    projects.closeCurrentProject();
+    projects.createProject(QStringLiteral("AudioStretchTest"), true);
+    ASSERT_TRUE(projects.isProjectCreated());
+
+    Artifact::ArtifactCompositionInitParams compositionParams;
+    compositionParams.setCompositionName(
+        ArtifactCore::UniString(QStringLiteral("StretchComposition")));
+    compositionParams.setResolution(320, 180);
+    compositionParams.setFrameRate(30.0);
+    compositionParams.setDurationFrames(3);
+    const auto compositionResult = projects.createComposition(compositionParams);
+    ASSERT_TRUE(compositionResult.success);
+
+    Artifact::ArtifactAudioInitParams audioParams(QStringLiteral("StretchTone"));
+    audioParams.setAudioPath(sourcePath);
+    const auto layerResult = projects.addLayerToComposition(
+        compositionResult.id, audioParams);
+    ASSERT_TRUE(layerResult.success);
+    auto* audio = dynamic_cast<Artifact::ArtifactAudioLayer*>(layerResult.layer.get());
+    ASSERT_NE(audio, nullptr);
+    audio->setTimelineWindow(ArtifactCore::FramePosition(0),
+                             ArtifactCore::FramePosition(3));
+    ASSERT_TRUE(audio->isLoaded());
+
+    const auto zeroCrossings = [](const ArtifactCore::AudioSegment& seg) {
+        int crossings = 0;
+        const auto& data = seg.channelData[0];
+        for (int i = 1; i < static_cast<int>(data.size()); ++i) {
+            if ((data[i - 1] < 0.0f && data[i] >= 0.0f) ||
+                (data[i - 1] >= 0.0f && data[i] < 0.0f)) {
+                ++crossings;
+            }
+        }
+        return crossings;
+    };
+
+    // 440 Hz tone at 2x rate: naive resampling doubles the apparent
+    // frequency (many more crossings per second); pitch-preserving
+    // stretch keeps the crossing rate near the source.
+    audio->setPlaybackRate(2.0f);
+    audio->setPreservePitch(false);
+    audio->setPitchShiftSemitones(0.0f);
+    ArtifactCore::AudioSegment naive;
+    ASSERT_TRUE(audio->getAudio(naive, ArtifactCore::FramePosition(0),
+                                4800, 48000));
+    const int naiveCrossings = zeroCrossings(naive);
+
+    audio->setPreservePitch(true);
+    ArtifactCore::AudioSegment stretched;
+    ASSERT_TRUE(audio->getAudio(stretched, ArtifactCore::FramePosition(0),
+                                4800, 48000));
+    const int stretchedCrossings = zeroCrossings(stretched);
+    EXPECT_LT(stretchedCrossings, naiveCrossings);
+    EXPECT_GT(rms(stretched.channelData[0]), 0.05);
+
+    // +12 semitones doubles the apparent frequency again.
+    audio->setPitchShiftSemitones(12.0f);
+    ArtifactCore::AudioSegment shifted;
+    ASSERT_TRUE(audio->getAudio(shifted, ArtifactCore::FramePosition(0),
+                                4800, 48000));
+    EXPECT_GT(zeroCrossings(shifted), stretchedCrossings * 3 / 2);
+    EXPECT_GT(rms(shifted.channelData[0]), 0.05);
+
+    // Persisted state round-trips.
+    const QJsonObject json = audio->toJson();
+    EXPECT_TRUE(json.value(QStringLiteral("audio.preservePitch")).toBool());
+    EXPECT_DOUBLE_EQ(json.value(QStringLiteral("audio.pitchShiftSemitones")).toDouble(), 12.0);
+    Artifact::ArtifactAudioLayer restored;
+    restored.fromJsonProperties(json);
+    EXPECT_TRUE(restored.isPreservePitch());
+    EXPECT_FLOAT_EQ(restored.pitchShiftSemitones(), 12.0f);
 }
 
 TEST(AudioLayerRenderIntegrationTest,

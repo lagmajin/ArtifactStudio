@@ -29,6 +29,12 @@ def sha256(path: Path) -> str:
     return digest.hexdigest()
 
 
+def write_json_lf(path: Path, value: dict) -> None:
+    with path.open("w", encoding="utf-8", newline="\n") as stream:
+        json.dump(value, stream, indent=2)
+        stream.write("\n")
+
+
 def run_case(binary: Path, out_dir: Path, label: str, scenario: str, hz: int,
              collision_steps: int, steps: int, bodies: int = 12,
              velocity_steps: int = 10, position_steps: int = 2,
@@ -155,7 +161,7 @@ def main() -> int:
 
     durations = {entry["id"]: entry["duration_seconds"] for entry in plan["scenarios"]}
     try:
-        for scenario in ("freefall", "drop", "stack", "ccd", "stress"):
+        for scenario in ("freefall", "drop", "stack", "ccd", "stress", "body_modes"):
             hz = 30 if scenario == "ccd" else 60
             collision_steps = 2 if scenario in ("stack", "ccd", "stress") else 1
             count = 64 if scenario == "stress" else 12
@@ -317,7 +323,7 @@ def main() -> int:
             "trials": trial_rows,
             "captures": capture_rows,
         }
-        result_path.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+        write_json_lf(result_path, result)
 
         manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
         manifest["last_updated"] = datetime.now(timezone.utc).date().isoformat()
@@ -379,7 +385,7 @@ def main() -> int:
         }
         for stale_key in ("failure", "partial_trial_count", "partial_captures"):
             manifest.pop(stale_key, None)
-        MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        write_json_lf(MANIFEST_PATH, manifest)
         print(json.dumps({
             "status": manifest["status"],
             "run_id": args.run_id,
@@ -398,7 +404,7 @@ def main() -> int:
         manifest["failure"] = str(exc)
         manifest["partial_trial_count"] = len(trial_rows)
         manifest["partial_captures"] = capture_rows
-        MANIFEST_PATH.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        write_json_lf(MANIFEST_PATH, manifest)
         print(f"trial matrix failed; partial evidence is in {output_dir}: {exc}",
               file=sys.stderr)
         return 1

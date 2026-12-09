@@ -1,6 +1,14 @@
 # マイルストーン: オーディオレイヤー統合
 
-**最終更新:** 2026-08-23
+**最終更新:** 2026-12-09
+
+## Update 2026-12-09 — Preserve Pitch / Pitch Shift（オーディオレイヤー拡充 第2弾）
+
+- **Preserve Pitch**: `audio.preservePitch` を追加。非 time-remap 経路で `playbackRate != 1` のとき、trim 窓を Core `AudioTimeStretchProcessor`（Hann OLA grain、位相ボコーダではない）でストレッチしてからサンプリングする。ストレッチ結果は fingerprint（窓境界/rate/反転/シフト/チャンネル）付きでキャッシュし、ブロック毎の再計算を回避。loop/crossfade/fade/volume/pan はストレッチ後バッファに対して同じ契約で適用される。
+- **Pitch Shift**: `audio.pitchShiftSemitones`（±24st、duration は保持）。ストレッチ後（または rate=1 の生窓）に duration-preserving なリサンプルで適用する。`AudioSyncTools::pitchShift` の「持続時間不変」コメントと実挙動（linear interp で長さが変わる）の不整合は既存のまま layer 側では解消した。
+- **persist / UI**: JSON `audio.preservePitch` / `audio.pitchShiftSemitones`、Inspector Audio グループの Preserve Pitch / Pitch Shift 行、routing を接続。
+- **テスト**: `AudioLayerRenderQueueIntegrationTest.PreservePitchAndPitchShift` を追加（2x rate でのゼロ交差数比較、+12st の doubling、RMS 維持、round-trip）。未実行。
+- **未検証**: ビルド・テスト・実機すべて未実行。要確認: OLA ストレッチの音質と境界、cache の per-fingerprint 再利用、reverse+stretch の位相、loop+stretch の境界。
 ステータス: Phase 1〜4 主要経路実装済み（runtime parity・異常系 UX 検証待ち、静的確認 2026-07-29）
 
 > 2026-03-27 作成
