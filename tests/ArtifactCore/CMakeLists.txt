@@ -1372,6 +1372,18 @@ set_tests_properties(ArtifactCorePhysicsDeterminismTest PROPERTIES
     LABELS "physics;cpu;contract;lod"
 )
 
+# Jolt registers process-wide allocator/type state and owns a shared worker
+# pool for the lifetime of the process. Keep its CPU contract run isolated
+# from the legacy 2D/particle solver executable.
+artifact_add_test(ArtifactCorePhysics3DContractTest
+    SOURCES
+        Physics3DContractTest.cpp
+    LIBS
+        ArtifactCore
+    LABELS "physics;rigid-body;collision;3d;cpu;contract"
+    RUN_SERIAL
+)
+
 artifact_add_test(ArtifactCorePhysicsLodSettingsContractTest
     SOURCES
         PhysicsLodSettingsContractTest.cpp

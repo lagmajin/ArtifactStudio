@@ -1,6 +1,6 @@
 # AGENTS
 
-**最終更新:** 2026-12-06
+**最終更新:** 2026-12-08
 
 ### Windows UI 操作の既定禁止
 
@@ -58,6 +58,7 @@ When working on a date-stamped development branch (for example, `codex/YYYY-MM-D
    ```
 
 5. **Never edit child repos unless explicitly requested by user**
+6. **Physics 3D R&D exception:** When a user explicitly requests a 3D physics R&D effort, the R&D gate in [`docs/technical/PHYSICS_3D_RND_ADOPTION_GATE.md`](docs/technical/PHYSICS_3D_RND_ADOPTION_GATE.md) grants scoped permission to edit `ArtifactCore` and `Artifact` after all gate criteria pass, without asking again for permission to edit those two child repositories. Before the gate passes, keep implementation trials in `experiments/Physics3DLab/`. This exception does not authorize edits to `ArtifactWidgets`, `libs/*`, `third_party/*`, or other child repositories, and does not authorize commit/push.
 
 ### GitHub 主運用と GitLab バックアップ
 

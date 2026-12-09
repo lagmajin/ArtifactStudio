@@ -50,6 +50,7 @@ import Artifact.Application.Manager;
 import Artifact.Effect.Glow;
 import Artifact.Composition.InitParams;
 import Artifact.Layer.Composition;
+import Audio.Analyze;
 import Artifact.Layer.Image;
 import Artifact.Layer.Light;
 import Artifact.LOD.Manager;
@@ -72,6 +73,8 @@ import Composition3D;
 import Color.Float;
 import Core.Light;
 import Frame.Position;
+import Physics.RigidBody3D;
+import Physics.System;
 import Memory.SharedPtr;
 import Math.Vec;
 import Utils.String.UniString;
@@ -155,6 +158,17 @@ public:
         return renderer_->renderer()->readbackToImage();
     }
 
+    QImage renderCurrentLayer(Artifact::ArtifactAbstractLayer* layer)
+    {
+        if (!renderer_ || !layer) {
+            return {};
+        }
+        renderer_->renderLayerFrame(
+            ArtifactCore::FramePosition(layer->currentFrame()), layer);
+        renderer_->renderer()->flushGizmo3D();
+        return renderer_->renderer()->readbackToImage();
+    }
+
     void saveCapture(const QString& name, const QImage& image)
     {
         const QString root = qEnvironmentVariable(
@@ -216,6 +230,24 @@ int visiblePixelCount(const QImage& image)
     for (int y = 0; y < image.height(); ++y) {
         for (int x = 0; x < image.width(); ++x) {
             if (qAlpha(image.pixel(x, y)) > 8) {
+                ++count;
+            }
+        }
+    }
+    return count;
+}
+
+int visibleGeometryPixelCount(const QImage& image)
+{
+    if (image.isNull()) {
+        return 0;
+    }
+    int count = 0;
+    for (int y = 0; y < image.height(); ++y) {
+        for (int x = 0; x < image.width(); ++x) {
+            const QColor pixel = image.pixelColor(x, y);
+            if (pixel.alpha() > 8 &&
+                std::max({pixel.red(), pixel.green(), pixel.blue()}) > 24) {
                 ++count;
             }
         }
@@ -2253,7 +2285,8 @@ TEST(Model3DLayerImageTest,
                                             Artifact::DetailLevel::Medium,
                                             Artifact::DetailLevel::High,
                                             static_cast<Artifact::DetailLevel>(99)}) {
-        renderer->setDetailLevel(lod);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(lod));
         renderer->clear();
         model.draw(renderer);
         renderer->flushGizmo3D();
@@ -2261,7 +2294,8 @@ TEST(Model3DLayerImageTest,
         ASSERT_FALSE(regularDraw.isNull())
             << "regular draw LOD=" << static_cast<int>(lod);
 
-        renderer->setDetailLevel(lod);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(lod));
         renderer->clear();
         model.drawLOD(renderer, lod);
         renderer->flushGizmo3D();
@@ -2271,7 +2305,7 @@ TEST(Model3DLayerImageTest,
             << "current 3D model drawLOD delegates to regular draw; LOD="
             << static_cast<int>(lod);
     }
-    renderer->setDetailLevel(Artifact::DetailLevel::High);
+    renderer->setDetailLevel(Artifact::LODManager::DetailLevel::High);
 }
 
 TEST(Model3DLayerImageTest, SelectionWireframeImageChangesAcrossDetailLevels)
@@ -2299,7 +2333,8 @@ TEST(Model3DLayerImageTest, SelectionWireframeImageChangesAcrossDetailLevels)
     ASSERT_NE(renderer, nullptr);
     const auto renderOverlayAt = [&](Artifact::LODManager::DetailLevel detail) {
         renderer->clear();
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         Artifact::draw3DSelectionWireframeOverlay(
             renderer, layer, &view, &projection);
         renderer->flushGizmo3D();
@@ -2353,7 +2388,8 @@ TEST(Model3DLayerImageTest, PlainTextCompositionDrawRemainsStableAcrossDetailLev
     renderer->flushGizmo3D();
 
     const auto renderAtDetail = [&](const Artifact::DetailLevel detail) {
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         renderer->clear();
         Artifact::drawLayerForCompositionView(
             layer.get(), renderer, 1.0f, nullptr, nullptr, nullptr,
@@ -2384,7 +2420,7 @@ TEST(Model3DLayerImageTest, PlainTextCompositionDrawRemainsStableAcrossDetailLev
     EXPECT_EQ(changedPixelCount(highDetail, restoredHighDetail), 0)
         << "returning to High should preserve the original text output";
 
-    renderer->setDetailLevel(Artifact::DetailLevel::High);
+    renderer->setDetailLevel(Artifact::LODManager::DetailLevel::High);
 }
 
 TEST(Model3DLayerImageTest,
@@ -2422,7 +2458,8 @@ TEST(Model3DLayerImageTest,
         ArtifactCore::FloatColor(0.0f, 0.0f, 0.0f, 0.0f));
 
     const auto drawAtDetail = [&](const Artifact::DetailLevel detail) {
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         renderer->clear();
         Artifact::drawLayerForCompositionView(
             layer.get(), renderer, 1.0f, nullptr, nullptr, nullptr,
@@ -2453,7 +2490,7 @@ TEST(Model3DLayerImageTest,
     EXPECT_EQ(changedPixelCount(high, restoredHigh), 0)
         << "returning to High should reproduce the direct image output";
 
-    renderer->setDetailLevel(Artifact::DetailLevel::High);
+    renderer->setDetailLevel(Artifact::LODManager::DetailLevel::High);
 }
 
 TEST(Model3DLayerImageTest,
@@ -2499,7 +2536,8 @@ TEST(Model3DLayerImageTest,
     QHash<QString, Artifact::LayerSurfaceCacheEntry> surfaceCache;
     const auto draw = [&](const Artifact::DetailLevel detail,
                           QHash<QString, Artifact::LayerSurfaceCacheEntry>* cache) {
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         renderer->clear();
         Artifact::drawLayerForCompositionView(
             layer.get(), renderer, 1.0f, nullptr, cache, nullptr,
@@ -2640,7 +2678,8 @@ TEST(Model3DLayerImageTest,
     const QString ownerId = layer->id().toString();
     const auto draw = [&](const Artifact::DetailLevel detail,
                           QHash<QString, Artifact::LayerSurfaceCacheEntry>* cache) {
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         renderer->clear();
         Artifact::drawLayerForCompositionView(
             layer.get(), renderer, 1.0f, nullptr, cache, nullptr,
@@ -2742,7 +2781,8 @@ TEST(Model3DLayerImageTest,
     renderer->setClearColor(ArtifactCore::FloatColor(0.0f, 0.0f, 0.0f, 0.0f));
 
     const auto renderAtDetail = [&](const Artifact::DetailLevel detail) {
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         renderer->clear();
         Artifact::drawLayerForCompositionView(
             imageLayer.get(), renderer, 1.0f, nullptr, nullptr, nullptr,
@@ -2777,7 +2817,7 @@ TEST(Model3DLayerImageTest,
     EXPECT_EQ(changedPixelCount(high, restoredHigh), 0)
         << "returning to High should restore the original adjustment output";
 
-    renderer->setDetailLevel(Artifact::DetailLevel::High);
+    renderer->setDetailLevel(Artifact::LODManager::DetailLevel::High);
 }
 
 TEST(Model3DLayerImageTest,
@@ -2926,7 +2966,8 @@ TEST(Model3DLayerImageTest,
     renderer->setClearColor(ArtifactCore::FloatColor(0.0f, 0.0f, 0.0f, 0.0f));
 
     const auto drawAtDetail = [&](const Artifact::DetailLevel detail) {
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         renderer->clear();
         Artifact::drawLayerForCompositionView(
             &layer, renderer, 1.0f, nullptr, nullptr, nullptr,
@@ -2982,7 +3023,7 @@ TEST(Model3DLayerImageTest,
         << "an unknown detail level should use the full-resolution effect surface";
     EXPECT_EQ(changedPixelCount(effectedHigh, restoredEffectedHigh), 0)
         << "returning to High should reproduce the effected particle output";
-    renderer->setDetailLevel(Artifact::DetailLevel::High);
+    renderer->setDetailLevel(Artifact::LODManager::DetailLevel::High);
 }
 
 TEST(Model3DLayerImageTest,
@@ -3060,7 +3101,7 @@ TEST(Model3DLayerImageTest,
         << "restoring projected scale should restore the full particle population";
     EXPECT_EQ(restoredReducedScaleCount, reducedScaleCount)
         << "repeating the same projected scale should select the same particles";
-    renderer->setDetailLevel(Artifact::DetailLevel::High);
+    renderer->setDetailLevel(Artifact::LODManager::DetailLevel::High);
 }
 
 TEST(Model3DLayerImageTest,
@@ -3090,7 +3131,8 @@ TEST(Model3DLayerImageTest,
     renderer->setClearColor(ArtifactCore::FloatColor(0.0f, 0.0f, 0.0f, 0.0f));
 
     const auto drawAtDetail = [&](const Artifact::DetailLevel detail) {
-        renderer->setDetailLevel(detail);
+        renderer->setDetailLevel(
+            static_cast<Artifact::LODManager::DetailLevel>(detail));
         renderer->clear();
         Artifact::drawLayerForCompositionView(
             &layer, renderer, 1.0f, nullptr, nullptr, nullptr,
@@ -3120,7 +3162,7 @@ TEST(Model3DLayerImageTest,
         << "an unknown detail level should preserve full form-particle output";
     EXPECT_EQ(changedPixelCount(low, restoredLow), 0)
         << "returning to Low should reproduce the same form-particle output";
-    renderer->setDetailLevel(Artifact::DetailLevel::High);
+    renderer->setDetailLevel(Artifact::LODManager::DetailLevel::High);
 }
 
 TEST(Model3DLayerImageTest,
@@ -3401,4 +3443,115 @@ TEST(LightLayerImageTest, ColoredAmbientLightChangesModelLighting)
     light.setIntensity(ArtifactCore::Units::Percent{100.0f});
     expectRedLightChangesModel(model, light,
                                QStringLiteral("model3d_red_ambient_light"));
+}
+
+TEST(Model3DLayerImageTest,
+     RigidBody3DCompositionStepsLayerTransformAndCapturesMotion)
+{
+    if (rendererUnavailable()) {
+        GTEST_SKIP() << "No supported headless Diligent device is available";
+    }
+
+    Artifact::ArtifactCompositionInitParams params(
+        ArtifactCore::UniString(QStringLiteral("Rigid Body 3D Capture")),
+        ArtifactCore::FloatColor(0.015f, 0.020f, 0.030f, 1.0f));
+    params.setResolution(kWidth, kHeight);
+    params.setDurationFrames(12);
+    auto composition = ArtifactCore::makeShared<Artifact::ArtifactComposition3D>(
+        ArtifactCore::CompositionID(QStringLiteral("rigid-body-3d-capture")),
+        params);
+    ASSERT_TRUE(composition);
+
+    auto model = ArtifactCore::makeShared<Artifact::Artifact3DLayer>();
+    ASSERT_TRUE(model);
+    model->setLayerName(QStringLiteral("Rigid body 3D box"));
+    model->transform3D().setCurrentPosition(0.0f, 100.0f);
+    model->enableRigidBody3DPhysics();
+    const float authoredY = model->transform3D().positionY();
+    ASSERT_TRUE(composition->appendLayerBottom(model).success);
+    ASSERT_TRUE(model->hasRigidBody3DPhysics());
+
+    const QImage beforeStep = imageEnvironment->render(model.get());
+    ASSERT_FALSE(beforeStep.isNull());
+    ASSERT_GT(visiblePixelCount(beforeStep), 250);
+    ASSERT_GT(visibleGeometryPixelCount(beforeStep), 250);
+    imageEnvironment->saveCapture(
+        QStringLiteral("physics3d_composition_before_step"), beforeStep);
+
+    for (std::int64_t frame = 1; frame <= 8; ++frame) {
+        composition->goToFrame(frame);
+    }
+    const float steppedY = model->transform3D().positionY();
+    ArtifactCore::Physics3DBodyPose bodyPose;
+    ASSERT_TRUE(ArtifactCore::PhysicsSystem::instance()
+                    .compositionRigidBody3DState(
+                        composition->id(), model->id(), bodyPose));
+    ASSERT_EQ(model->currentFrame(), 8);
+    EXPECT_NEAR(model->getGlobalTransform4x4()
+                    .map(QVector3D(0.0f, 0.0f, 0.0f))
+                    .y(),
+                steppedY, 0.01f)
+        << "the rendered live transform should carry the current physics pose";
+    EXPECT_LT(steppedY, authoredY)
+        << "composition fixed-step physics should sync the falling body back "
+           "to the Artifact layer transform";
+    EXPECT_LT(bodyPose.positionMeters.y(), 0.95f)
+        << "the Jolt body should move downward from its 1 m starting height; "
+           "worldY=" << bodyPose.positionMeters.y();
+
+    const QImage afterStep = imageEnvironment->renderCurrentLayer(model.get());
+    ASSERT_FALSE(afterStep.isNull());
+    ASSERT_EQ(afterStep.size(), beforeStep.size());
+    ASSERT_GT(visiblePixelCount(afterStep), 250);
+    ASSERT_GT(visibleGeometryPixelCount(afterStep), 250)
+        << "the falling rigid body disappeared from the offscreen capture";
+    imageEnvironment->saveCapture(
+        QStringLiteral("physics3d_composition_after_step"), afterStep);
+    EXPECT_GT(changedPixelCount(beforeStep, afterStep), 40)
+        << "the headless Artifact renderer should show the physics-driven "
+           "layer motion; authoredY="
+        << authoredY << " steppedY=" << steppedY
+        << " worldDelta=" << (steppedY - authoredY)
+        << " joltY=" << bodyPose.positionMeters.y();
+
+    const ArtifactCore::Physics3DBodyPose frameEightPose = bodyPose;
+    composition->goToFrame(4);
+    ArtifactCore::Physics3DBodyPose frameFourPose;
+    ASSERT_TRUE(ArtifactCore::PhysicsSystem::instance()
+                    .compositionRigidBody3DState(
+                        composition->id(), model->id(), frameFourPose));
+    EXPECT_LT(frameFourPose.positionMeters.y(), 1.0f);
+    EXPECT_GT(frameFourPose.positionMeters.y(), frameEightPose.positionMeters.y());
+    const QImage seekCapture = imageEnvironment->renderCurrentLayer(model.get());
+    ASSERT_FALSE(seekCapture.isNull());
+    ASSERT_GT(visibleGeometryPixelCount(seekCapture), 250);
+    imageEnvironment->saveCapture(
+        QStringLiteral("physics3d_composition_seek_frame_4"), seekCapture);
+
+    for (std::int64_t frame = 5; frame <= 8; ++frame) {
+        composition->goToFrame(frame);
+    }
+    ArtifactCore::Physics3DBodyPose replayedFrameEightPose;
+    ASSERT_TRUE(ArtifactCore::PhysicsSystem::instance()
+                    .compositionRigidBody3DState(
+                        composition->id(), model->id(), replayedFrameEightPose));
+    EXPECT_NEAR(replayedFrameEightPose.positionMeters.x(),
+                frameEightPose.positionMeters.x(), 1.0e-5f);
+    EXPECT_NEAR(replayedFrameEightPose.positionMeters.y(),
+                frameEightPose.positionMeters.y(), 1.0e-5f);
+    EXPECT_NEAR(replayedFrameEightPose.positionMeters.z(),
+                frameEightPose.positionMeters.z(), 1.0e-5f);
+    EXPECT_NEAR(replayedFrameEightPose.rotationDegrees.x(),
+                frameEightPose.rotationDegrees.x(), 1.0e-4f);
+    EXPECT_NEAR(replayedFrameEightPose.rotationDegrees.y(),
+                frameEightPose.rotationDegrees.y(), 1.0e-4f);
+    EXPECT_NEAR(replayedFrameEightPose.rotationDegrees.z(),
+                frameEightPose.rotationDegrees.z(), 1.0e-4f);
+    const QImage replayCapture = imageEnvironment->renderCurrentLayer(model.get());
+    ASSERT_FALSE(replayCapture.isNull());
+    ASSERT_GT(visibleGeometryPixelCount(replayCapture), 250);
+    imageEnvironment->saveCapture(
+        QStringLiteral("physics3d_composition_replay_frame_8"), replayCapture);
+    EXPECT_EQ(changedPixelCount(afterStep, replayCapture), 0)
+        << "seeking back and replaying should reproduce the same rendered pose";
 }

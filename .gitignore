@@ -79,3 +79,5 @@ compile_commands.json
 /experiments/*/captures/**/*.avi
 /experiments/*/captures/**/*.mp4
 /experiments/*/captures/**/*blind*key*.json
+/experiments/Physics3DLab/captures/**/*.csv
+/experiments/Physics3DLab/captures/**/*.json

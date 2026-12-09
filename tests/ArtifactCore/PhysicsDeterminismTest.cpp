@@ -13,6 +13,7 @@ import Physics.Mpm2D;
 import Physics.SandSim2D;
 import Core.Simulation.Pyro;
 import Container.NamedVector;
+import Container.Debug;
 
 using namespace ArtifactCore;
 

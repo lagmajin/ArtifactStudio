@@ -1,5 +1,10 @@
 cmake_minimum_required(VERSION 3.30)
 
+if(CMAKE_VERSION VERSION_LESS 4.4.4)
+    message(FATAL_ERROR
+        "ArtifactStudio requires CMake 4.4.4 or newer; detected ${CMAKE_VERSION}.")
+endif()
+
 # Opt-in parallel COFF linking with LLVM LLD. CMake's MSVC platform expects
 # CMAKE_LINKER_LLD to name lld-link directly; Ninja -j controls build actions,
 # while /threads controls the parallelism inside each LLD link action.

@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "domain": "3d-rigid-body",
+  "donor": {
+    "name": "Jolt Physics",
+    "repository": "https://github.com/jrouwe/JoltPhysics",
+    "tag": "v5.7.0",
+    "revision": "cf16769",
+    "license": "MIT",
+    "integration": "build-only dependency fetched by standalone CMake; no source copied or vendored"
+  },
+  "units": {
+    "distance": "meters",
+    "time": "seconds",
+    "mass": "kilograms",
+    "up_axis": "Y"
+  },
+  "scenarios": [
+    {"id": "freefall", "purpose": "semi-implicit fixed-step free motion against its discrete analytical reference", "duration_seconds": 1.0},
+    {"id": "drop", "purpose": "floor contact and rest", "duration_seconds": 4.0},
+    {"id": "stack", "purpose": "multi-body contact stability and drift", "duration_seconds": 4.0},
+    {"id": "ccd", "purpose": "high-speed sphere against a thin static wall", "duration_seconds": 1.0},
+    {"id": "stress", "purpose": "bounded scene-size scaling and clean teardown", "duration_seconds": 4.0}
+  ],
+  "matrix": {
+    "fixed_hz": [30, 60, 120],
+    "collision_steps": [1, 2, 4],
+    "solver_quality": [
+      {"id": "low", "velocity_steps": 5, "position_steps": 1},
+      {"id": "default", "velocity_steps": 10, "position_steps": 2},
+      {"id": "high", "velocity_steps": 20, "position_steps": 4}
+    ],
+    "stress_body_counts": [8, 64, 256],
+    "repeat_count": 5,
+    "capture_scenarios": ["freefall", "drop", "stack", "ccd", "stress"]
+  },
+  "capture": {
+    "renderer": "headless Python standard-library debug projection of sampled physics state",
+    "claims": "motion and collision inspection only; not Artifact renderer parity",
+    "tracked_by_default": false
+  }
+}

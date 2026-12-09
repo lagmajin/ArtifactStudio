@@ -1,0 +1,398 @@
+{
+  "schema": 1,
+  "status": "promoted-integration-verified",
+  "last_updated": "2026-12-09",
+  "source_revision": "a76ad347d59005fceb2844ff2a8089a6f76feaae",
+  "donor_revision": "v5.7.0 / cf16769",
+  "license": "MIT",
+  "machine": "Windows 11 Home build 26300; Intel 13th Gen Core i7-13700KF; 16 physical cores, 24 logical processors; 31.9 GiB RAM",
+  "toolchain": {
+    "preset_family": "x64-Debug-Agent",
+    "compiler": "clang-cl (MSVC ABI)",
+    "generator": "Ninja",
+    "configuration": "Debug",
+    "binary_directory": "out/standalone-build/x64-Debug-Agent/Physics3DLab",
+    "cmake_cache_sha256": "a4f09f53a7786afa85a440e9597163127fe8cf45ec4a4658e5e8a0e69be7015b"
+  },
+  "backend": "CPU physics; headless state capture; no Artifact render backend",
+  "fixture": "fixtures/trial_plan.json",
+  "fixture_sha256": "7d4af32af5f07d60fffdde3a3a03c5dde605be57b2587c7e9b31a83e8a8bc1f8",
+  "trials": [],
+  "selected_captures": [
+    {
+      "file": "captures/rd_20261208_gate5/baseline_freefall.png",
+      "source_csv": "captures/rd_20261208_gate5/baseline_freefall.csv",
+      "source_sha256": "3cc005030d12c44e5b939f7ba867a185379a4af69ca2c13b1ea74a2b5f6d0a3d",
+      "sha256": "e3a6241857d7d6e7890a3e45842375109a7512f477bd6f6c4d869a5619762d45",
+      "scenario": "freefall",
+      "fixed_hz": 60,
+      "collision_steps": 1,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/baseline_drop.png",
+      "source_csv": "captures/rd_20261208_gate5/baseline_drop.csv",
+      "source_sha256": "3eb2017992576d0dec7fafb67bd45c0542f14a0c715c5e90712ca1ec43562f9e",
+      "sha256": "a5f19a6d48d64e9ad0a11267672e60b94e62e9f32e6cc59f2c9e8417ba0ebc70",
+      "scenario": "drop",
+      "fixed_hz": 60,
+      "collision_steps": 1,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/baseline_stack.png",
+      "source_csv": "captures/rd_20261208_gate5/baseline_stack.csv",
+      "source_sha256": "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+      "sha256": "7c4644eefe389cd6ed8f147cad58b39d1e9a766a35ce8e583fdfead1e126dcc8",
+      "scenario": "stack",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/baseline_ccd.png",
+      "source_csv": "captures/rd_20261208_gate5/baseline_ccd.csv",
+      "source_sha256": "ca63c4cb7ea0c370a9c3ce2a8d0b9179f651182770b1ffdf9312b4a54353b4c8",
+      "sha256": "47629e902f2f5ffec451815a4b70c61025bccf4e703b7e23a984ff93786534af",
+      "scenario": "ccd",
+      "fixed_hz": 30,
+      "collision_steps": 2,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/baseline_stress.png",
+      "source_csv": "captures/rd_20261208_gate5/baseline_stress.csv",
+      "source_sha256": "d4eff82f26877cd355672a544c9723d78b4317796e4ca6ef5c83fe8d1a5806c6",
+      "sha256": "c6edf0d5e7191f7245aab3615787d40d9b8de330c31e116612f2dbc87b9a706a",
+      "scenario": "stress",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 64
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_freefall_30hz_cs1.png",
+      "source_csv": "captures/rd_20261208_gate5/freefall_30hz_cs1.csv",
+      "source_sha256": "1a3f73b4d05eb6827e610753b415e71003ec80c3bb73953b897e126e83d4ea16",
+      "sha256": "34abf0b806ce333354ebd7fe3b69541d03579f214b7af436bf86ea05e9dee69e",
+      "scenario": "freefall",
+      "fixed_hz": 30,
+      "collision_steps": 1,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_freefall_60hz_cs2.png",
+      "source_csv": "captures/rd_20261208_gate5/freefall_60hz_cs2.csv",
+      "source_sha256": "0a0ad8548cef8482d61a91aac0e323f3312cb3e7de639a2d9c3d27fb873c4e72",
+      "sha256": "3b5cc27292f38267d7d0e73739868c8d515e8c9f9c81e8f07c18a6fff81503ec",
+      "scenario": "freefall",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_freefall_120hz_cs4.png",
+      "source_csv": "captures/rd_20261208_gate5/freefall_120hz_cs4.csv",
+      "source_sha256": "8c69a7e20f17692aa599ecd7c63c64d6e1ac331861fbf2e8e7b39f5f1fdd229e",
+      "sha256": "e3ac85a7ae19b5672af2c268f69be189beca93b65d20ea7cfdccd4b47035d4c2",
+      "scenario": "freefall",
+      "fixed_hz": 120,
+      "collision_steps": 4,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_stress_8.png",
+      "source_csv": "captures/rd_20261208_gate5/stress_8.csv",
+      "source_sha256": "508a1a729c62f4a8cf44f39446a71b08a762d9d30bd7cf46f5fe49e990e23be1",
+      "sha256": "eb356b606804cb32c4326d02bf185e85efe38d26c113a584da14b096f678cc5e",
+      "scenario": "stress",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 8
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_stress_64.png",
+      "source_csv": "captures/rd_20261208_gate5/stress_64.csv",
+      "source_sha256": "d4eff82f26877cd355672a544c9723d78b4317796e4ca6ef5c83fe8d1a5806c6",
+      "sha256": "c6edf0d5e7191f7245aab3615787d40d9b8de330c31e116612f2dbc87b9a706a",
+      "scenario": "stress",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 64
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_stress_256.png",
+      "source_csv": "captures/rd_20261208_gate5/stress_256.csv",
+      "source_sha256": "80f18cc53239619ab29636d719906523e2b559b79f6f184aed5d835987242965",
+      "sha256": "6ac03f6e96ea26e39229d9e3d5567b553bd8fe33b8fa38454040c2caeaa7a4d5",
+      "scenario": "stress",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 256
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_quality_low.png",
+      "source_csv": "captures/rd_20261208_gate5/quality_low_rep1.csv",
+      "source_sha256": "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
+      "sha256": "03aae745409a0d65ef24fabeac239ed4fcb57d5e3dfe11459a1e4e4290b46952",
+      "scenario": "stack",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_quality_default.png",
+      "source_csv": "captures/rd_20261208_gate5/baseline_stack.csv",
+      "source_sha256": "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+      "sha256": "7c4644eefe389cd6ed8f147cad58b39d1e9a766a35ce8e583fdfead1e126dcc8",
+      "scenario": "stack",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 12
+    },
+    {
+      "file": "captures/rd_20261208_gate5/comparison_quality_high.png",
+      "source_csv": "captures/rd_20261208_gate5/quality_high_rep1.csv",
+      "source_sha256": "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
+      "sha256": "7c4644eefe389cd6ed8f147cad58b39d1e9a766a35ce8e583fdfead1e126dcc8",
+      "scenario": "stack",
+      "fixed_hz": 60,
+      "collision_steps": 2,
+      "requested_bodies": 12
+    }
+  ],
+  "findings": [
+    "Six headless CTest cases passed, including five same-process world recreations.",
+    "All five behavior fixtures and all three solver-quality profiles produced identical state CSV hashes across five runs.",
+    "The 3x3 fixed-rate/collision-step sweep matched the discrete semi-implicit freefall reference with maximum position error below 0.000014 m and velocity error below 0.000017 m/s.",
+    "Jolt velocity/position solver profiles (5/1, 10/2, 20/4) had maximum final stack position errors of low=0.008636 m, default=0 m, high=0.004063 m against the default profile.",
+    "The five-cycle 64-body lifecycle returned Jolt-managed live bytes to the 5550-byte baseline; per-world peak was 22890792 bytes including the fixed 16 MiB temporary allocator.",
+    "No Jolt reallocation occurred during updates; the largest measured update-loop allocation was 419840 bytes over 240 steps (256-body stress), which remains an explicit bounded performance limitation.",
+    "Inspected captures show floor settling, a stack without visible drift, the CCD sphere stopping before the wall, and finite bounded stress scenes. They are debug projections, not Artifact render captures."
+  ],
+  "adoption_gate": "passed; Core contract and headless Artifact renderer integration verified",
+  "lab_source_sha256": {
+    "CMakeLists.txt": "c9c077c36f0624e669de5c030d0eee04d103095bd02bfd0d7bae2d5d0aee86b2",
+    "src/Physics3DLab.cpp": "6138494246f6975a2d494a1daed470182b6f79de013e7ed775d01356378be4e7",
+    "run_trials.py": "aae9944c776b67639e1d74c3bbc80927a5fc765f76d565c9c2b3c99567a4d52e",
+    "capture_png.py": "a731d9e683d1b461944cd269dcc938242274bea13f5a738b9d6e7616f098d1bb",
+    "fixtures/trial_plan.json": "7d4af32af5f07d60fffdde3a3a03c5dde605be57b2587c7e9b31a83e8a8bc1f8"
+  },
+  "trial_results": {
+    "file": "captures/rd_20261208_gate5/trial_results.json",
+    "sha256": "527e6a5b3cada0ce89508790d7f2393c967071d618a3265af01fb9bddc83c7cc",
+    "trial_count": 48,
+    "repeat_count_per_scenario": 5,
+    "repeatable": true,
+    "quality_sweep": [
+      {
+        "id": "low",
+        "velocity_steps": 5,
+        "position_steps": 1,
+        "repeat_count": 5,
+        "repeatable": true,
+        "state_hashes": [
+          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
+          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
+          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
+          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec",
+          "22f5dc575e9fd7d58063360d205bd17be19b4a18fdf10694dddd27593d803dec"
+        ],
+        "max_position_error_m": 0.008635579396205594,
+        "rms_position_error_m": 0.006350638338126623,
+        "runtime_ms_average": 46.037580000000005
+      },
+      {
+        "id": "default",
+        "velocity_steps": 10,
+        "position_steps": 2,
+        "repeat_count": 5,
+        "repeatable": true,
+        "state_hashes": [
+          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786",
+          "3c46cf5f7d81dc864a2c485e8f6664c529f751674449faa91735ab30aea51786"
+        ],
+        "max_position_error_m": 0.0,
+        "rms_position_error_m": 0.0,
+        "runtime_ms_average": 30.453300000000002
+      },
+      {
+        "id": "high",
+        "velocity_steps": 20,
+        "position_steps": 4,
+        "repeat_count": 5,
+        "repeatable": true,
+        "state_hashes": [
+          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
+          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
+          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
+          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590",
+          "051703797aac268db36a89aff9bf2f22a96b5e3d08ccb805f092cbdfae872590"
+        ],
+        "max_position_error_m": 0.004062960132152958,
+        "rms_position_error_m": 0.0028456414373784823,
+        "runtime_ms_average": 36.632799999999996
+      }
+    ],
+    "lifecycle_leak_free": true,
+    "maximum_world_jolt_bytes": 22971432,
+    "step_allocation_evidence": {
+      "max_calls_in_trial": 302,
+      "max_allocated_bytes_in_trial": 419840,
+      "all_trials_used_fixed_step_allocator": true
+    },
+    "runtime_ms_min": 1.6466,
+    "runtime_ms_max": 347.8503,
+    "ctest": {
+      "passed": 6,
+      "failed": 0,
+      "build_type": "Debug",
+      "generator": "Ninja",
+      "compiler": "clang-cl (MSVC ABI)"
+    }
+  },
+  "capture_review": {
+    "reviewed_utc_date": "2026-12-09",
+    "capture_count": 14,
+    "reviewed": true,
+    "notes": "Inspected all 14 baseline behaviors, timestep comparisons, stress counts 8/64/256, and solver-quality comparisons on 2026-12-08. Re-inspected baseline_stack.png and baseline_ccd.png on 2026-12-09; contact remains settled and the CCD sphere remains stopped before the wall."
+  },
+  "application_capture": {
+    "reviewed_date": "2026-12-09",
+    "test_target": "ArtifactModel3DAndLightLayerImageTest",
+    "test_case": "Model3DLayerImageTest.RigidBody3DCompositionStepsLayerTransformAndCapturesMotion",
+    "runs": 3,
+    "passed_runs": 3,
+    "repeatable": true,
+    "toolchain": {
+      "cmake": "4.4.4",
+      "generator": "Ninja",
+      "configuration": "Debug",
+      "compiler": "Visual Studio 18 Insider MSVC 19.52 preview",
+      "build_tree": "out/build/x64-Debug-Agent"
+    },
+    "render_backend": "Diligent Vulkan headless offscreen renderer",
+    "fixture": {
+      "shape": "default Artifact3DLayer cube",
+      "starting_height_artifact_units": 100,
+      "artifact_units_per_meter": 100,
+      "composition_frames_advanced": 8,
+      "capture_size": [
+        320,
+        240
+      ],
+      "seek_frame": 4,
+      "replay_target_frame": 8
+    },
+    "comparison": {
+      "changed_pixels": 5729,
+      "channel_threshold": 3,
+      "before_alpha_bbox_half_open": [
+        91,
+        24,
+        226,
+        151
+      ],
+      "after_alpha_bbox_half_open": [
+        93,
+        39,
+        224,
+        167
+      ],
+      "reviewed": true,
+      "replay_changed_pixels": 0,
+      "replay_pixel_identical": true,
+      "replay_sha256_matches_after_step": true
+    },
+    "captures": [
+      {
+        "file": "captures/app_renderer_20261209_moretests/run_01/physics3d_composition_before_step.png",
+        "sha256": "b93d4cd17e3ef9e152fe1c326479d9805477c464de80f0ad3356e5f679fd1a45",
+        "frame": 0
+      },
+      {
+        "file": "captures/app_renderer_20261209_moretests/run_01/physics3d_composition_after_step.png",
+        "sha256": "dd6c85afbed1a5848d6838473196d66b294bf406c54cb5b406da5842ba4873a4",
+        "frame": 8
+      },
+      {
+        "file": "captures/app_renderer_20261209_moretests/run_01/physics3d_composition_seek_frame_4.png",
+        "sha256": "40dff2f56bf3988487a25493230ddcacfdffce5ea3e1bbe9a654a7e3320c967a",
+        "frame": 4
+      },
+      {
+        "file": "captures/app_renderer_20261209_moretests/run_01/physics3d_composition_replay_frame_8.png",
+        "sha256": "dd6c85afbed1a5848d6838473196d66b294bf406c54cb5b406da5842ba4873a4",
+        "frame": 8
+      }
+    ],
+    "source_files": [
+      {
+        "file": "tests/Artifact/Model3DAndLightLayerImageTest.cpp",
+        "sha256": "fe5a4ccdf8bff8bbfa84cfdac4e1202e5e4c982e5cbfb6b2e66778d8d42c5305"
+      },
+      {
+        "file": "Artifact/src/Layer/ArtifactLayerTransformSupport.cpp",
+        "sha256": "5f785099588f8f53e8ea914cf169a95ab4e4f2c27664c4893a240baa921489fa"
+      },
+      {
+        "file": "Artifact/src/Composition/ArtifactAbstractComposition.cpp",
+        "sha256": "fe479daf14559f586a0b4584cb1f88e4151a09255aadfad8ff3b984cfc3a3720"
+      }
+    ],
+    "notes": "The Core rigid-body contract passed ten consecutive CTest repetitions. The focused offscreen app case passed three consecutive CTest runs on Vulkan; it checks Jolt pose and live Artifact transform sync, captures before/after stepping, restores cached frame 4 after seeking back from frame 8, then deterministically replays to frame 8. Captures have non-background geometry; replay is pixel-identical to frame 8. The unfiltered executable has separate shader-graph and MSVC iterator failures documented here. A direct D3D12 attempt failed before entering the focused case.",
+    "execution_filter": "GTEST_FILTER=Model3DLayerImageTest.RigidBody3DCompositionStepsLayerTransformAndCapturesMotion",
+    "unfiltered_suite": {
+      "attempted": true,
+      "passed": false,
+      "gtest_case_count": 49,
+      "observations": [
+        "Shader-graph cases reported an undefined HLSL ViewMatrix.",
+        "The run stopped at PrecompositionPreviewDownsamplesChildImageAndRestoresHigh with an MSVC STL iterator assertion."
+      ]
+    },
+    "d3d12_probe": {
+      "attempted": true,
+      "passed": false,
+      "failure": "Direct filtered launch raised SEH 0xc0000005 during GoogleTest environment setup before the test case ran; no D3D12 physics capture was produced."
+    }
+  },
+  "core_contract_validation": {
+    "reviewed_date": "2026-12-09",
+    "test_target": "ArtifactCorePhysics3DContractTest",
+    "gtest_case_count": 5,
+    "ctest_repetitions": 10,
+    "passed_repetitions": 10,
+    "all_cases_passed": true,
+    "toolchain": {
+      "cmake": "4.4.4",
+      "generator": "Ninja",
+      "configuration": "Debug",
+      "compiler": "Visual Studio 18 Insider MSVC 19.52 preview",
+      "build_tree": "out/build/x64-Debug-Agent"
+    },
+    "cases": [
+      "CompositionWorldStepsAndRestoresSnapshot",
+      "WorldRejectsInvalidAndDuplicateBodies",
+      "SnapshotRestoreRejectsMalformedStateWithoutPartialMutation",
+      "CompositionWorldResolvesBoxStackAndSphereFloorContacts",
+      "WorldEnforcesCapacityAndBodyLifecycle"
+    ],
+    "capacity_contract": {
+      "dynamic_bodies": 256,
+      "jolt_body_slots_including_static_floor": 257
+    },
+    "source_files": [
+      {
+        "file": "ArtifactCore/src/Physics/RigidBody3D.cpp",
+        "sha256": "9d1309c6edca7af780f17bd94610085061935ac12f38c506562cb5749d260d73"
+      },
+      {
+        "file": "tests/ArtifactCore/Physics3DContractTest.cpp",
+        "sha256": "18b693b55bb0ac0f8bd68a68d443603e956f43862cc12ccaaba2efa3bce4cd59"
+      }
+    ]
+  }
+}
