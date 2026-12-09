@@ -34,6 +34,10 @@
 
 - 相互作用する剛体群をまとめて選び、指定区間の評価結果をPosition・RotationへBakeする。区間外のキーを維持し、区間内のライブ物理を解除する。既存キーの置換を確定前に表示し、一回のUndoでキーと物理設定を復元する。
 - Bakeは編集できるコンポジションフレーム単位の結果。ステップ間の衝突を含むレンダー結果を確定する用途には、別途サブフレーム評価を保持する。
+- Bakeの入力は、現在のauthoring revisionと一致する連続した2D rigid frame snapshot。snapshotは各bodyのcomposition-space位置・角度を持つ。layer collision local bounds centerをbody poseへ写し、現在のglobal transformが同じcenterを写す点を基準に目標global transformを構成する。
+- 2D階層は `local * parentGlobal` の順で合成する。目標local transformは `desiredGlobal * inverse(parentGlobal)` から求める。親変換が非可逆、または結果を既存のPosition/Rotation channelで再現できないmodifier・layout・式がある場合は、キーを書き始める前にBakeを拒否する。親なしlayerはidentityを使う。
+- Bakeは選択対象すべての既存Position/Rotation keyframe配列と物理設定を先に保存し、区間内の整数コンポジションframeにlinear keyを作る。区間外keyは保持し、区間内に既存keyがあれば置換内容をpreviewへ提示する。適用と物理解除は一つのUndo transactionにまとめ、失敗・cancelでは変更前の配列と設定を保つ。
+- 相互作用したdynamic bodyを一部だけBakeすると、残したlive bodyとの接触関係が変わる。Bake UIは同一シミュレーションへ参加したbody群を初期選択し、対象を外した場合は結果が変わることを適用前に明示する。
 
 ## 受入順序
 
