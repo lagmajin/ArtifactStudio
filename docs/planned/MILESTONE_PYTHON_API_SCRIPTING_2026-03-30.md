@@ -1,6 +1,7 @@
 # Milestone: Python API & Scripting Console (M-PY-1)
 
-**最終更新:** 2026-11-20
+**最終更新:** 2026-12-10
+**ステータス:** In Progress
 
 ## 🎯 目的
 `ArtifactStudio` の操作を外部および内部からプログラム可能にし、大量の処理（バッチレンダリング、アセット整理、コンポジション生成）を自動化するための基盤を構築する。また、ユーザーが独自のツール（プラグイン）を作成できるエコシステムを提供する。
@@ -72,3 +73,9 @@ API 契約とサンプルは `docs/technical/ARTIFACT_PYTHON_API_GUIDE.md` に�
 ## 現行コード監査 (2026-08-15)
 
 `PythonEngine` は pybind11／外部 Python fallback、execute／evaluate、登録関数・global、stdout callback、複数行 console line を持ち、`CorePythonAPI`／`ArtifactPythonHookManager` から限定 API を登録できる。専用 `ScriptingConsoleWidget`、typed object model の全面 export、sandbox／権限・時間制限、履歴・補完、headless CLI の一貫した受入れは現行コードでは確認できない。したがって Python bridge の基盤は進展済みだが、Phase 1 の full bridge と Phase 2〜3 は未完了・runtime 検証待ちとする。
+
+## Update 2026-12-10 — Wrapper 外部化
+
+公開 `artifact.*` wrapper を `Artifact/src/Export/Python/artifact_api.py` に分離し、C++ callback 登録後に読み込むようにした。Artifact の `ArtifactPythonAPIScripts` target は build runtime directory へ同 file を copy し、`ARTIFACT_DEPLOY_DIR` があれば配布先の `scripts/internal` にも copy する。wrapper の引数整理・純 Python helper の変更は既存 C++ binary で反復できる。一方、新規 native callback、C++ bridge、layer init params の変更には Artifact の C++ build が必要。
+
+Python API の次の実装 slice は [NFP24: Python API のレイヤー種別拡張](MILESTONE_NFP24_PYTHON_LAYER_TYPES_2026-11-29.md)。source path／registered Footage ID を受け取る layer 作成 wrapper と native init-param mapping を追加した。runtime build、script、保存／再読込の確認は未実施。

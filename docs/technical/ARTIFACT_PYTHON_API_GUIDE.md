@@ -1,8 +1,10 @@
 # Artifact Python API ガイド
 
-**最終更新:** 2026-11-20
+**最終更新:** 2026-12-10
 
 Artifact の埋め込み Python から、現在の project／composition／layer／effect／playback／render 機能を操作するための API リファレンスです。API は `artifact` module に登録されます。
+
+公開 Python wrapper は `Artifact/src/Export/Python/artifact_api.py` にあります。開発 checkout ではこの source file を読み、CMake の `ArtifactPythonAPIScripts` target は build runtime directory にコピーします。`ARTIFACT_DEPLOY_DIR` が設定されている場合も、配布先の `scripts/internal` にコピーします。wrapper の引数整形だけを変える場合は C++ の再コンパイルを必要としません。新しい native callback や layer init params の対応には Artifact の C++ 変更と build が必要です。
 
 ## 実行方法
 
@@ -46,7 +48,7 @@ for layer in artifact.get_layers():
 |---|---|---|
 | `get_layers()` | 現在の composition の全 layer | `id`、`name`、`visible`、`locked` を持つ dict の list |
 | `get_selected_layers()` | 選択 layer | `id`、`name` を持つ dict の list |
-| `create_layer(name, layer_type="solid")` | layer を作成 | 成否 bool。type は `solid`、`text`、`null` |
+| `create_layer(name, layer_type="solid", source=None, geometry=None, composition_id=None)` | layer を作成 | 成否 bool。対応 type と引数は下記 |
 | `delete_layer(name)` | 名前で layer を削除 | 成否 bool |
 | `duplicate_layer(name, new_name=None)` | 名前で layer を複製 | 成否 bool |
 | `move_layer(name, index)` | layer を指定 index へ移動 | 成否 bool。負数／整数でない index は失敗 |
@@ -57,6 +59,30 @@ for layer in artifact.get_layers():
 | `trim_comp_to_content(...)` | layer 内容に合わせて comp range を調整 | 成否 bool |
 
 現在の `get_layer_property`／`set_layer_property` が扱う property は `visible`、`locked`、`solo`、`shy`、`name` です。API は layer 名で対象を特定するため、同名 layer がある composition では一意性に依存できません。
+
+`create_layer()` は次の type を受け取ります。
+
+| `layer_type` | 必須引数 | 動作 |
+|---|---|---|
+| `solid` / `text` / `null` | なし | 既存の基本 layer を作成 |
+| `image` | `source` | image path、または project に登録済み Footage の `assetId`／item ID |
+| `shape` / `svg` | `source` | SVG file path から SVG-backed layer を作成 |
+| `audio` | `source` | audio path、または project に登録済み Footage の `assetId`／item ID |
+| `3d` / `model3d` / `3d_model` | `source` または `geometry` | 3D model path／Footage ID、または固定形状 |
+| `composition` / `precomp` | `composition_id` | 指定 composition を source にする precomp layer |
+
+3D の `geometry` は `plane`、`box`（`cube` も可）、`sphere`、`cylinder`、`cone`、`torus`、`capsule`、`pyramid` を受け取ります。`source` と `geometry` は同時に指定できません。composition は `composition_id` の代わりに `source` へ ID を渡すこともできます。存在しない ID、現在の composition 自身、循環を作る composition は拒否されます。
+
+```python
+artifact.create_layer("Reference", "image", source=r"D:/assets/reference.png")
+artifact.create_layer("Logo", "shape", source=r"D:/assets/logo.svg")
+artifact.create_layer("Box", "3d", geometry="box")
+artifact.create_layer("Music", "audio", source="registered-footage-asset-id")
+artifact.create_layer("Nested Scene", "composition",
+                      composition_id="source-composition-uuid")
+```
+
+`create_layer()` は失敗時に `False` を返します。source path は現在の process working directory を基準に解決し、project 登録 Footage ID は現在の project から引きます。layer factory の素材読み込みは既存経路上で同期します。大量素材や重い model の作成に対する UI 応答性は runtime 計測待ちです。
 
 ### Effects
 
@@ -135,6 +161,7 @@ for layer in artifact.get_selected_layers():
 ## 注意点
 
 - API は登録済み bridge の範囲に限られ、全アプリ機能を呼び出せる汎用 object model ではありません。
+- workspace automation bridge の `addTextLayer`／`addSolidLayer`／`createNoiseLayer` は `artifact.create_layer()` とは別 API です。この変更では変更していません。
 - `Script > Macros` から起動した Python はアプリの現在状態を変更できます。破壊的な操作は project を保存し、対象を確認してから実行してください。
 - API に sandbox や実行時間制限があるとは限りません。信頼できるスクリプトだけを実行してください。
 - Python REPL、型付き `app`／`project` object、headless CLI は別途未完了の項目です。詳細は [Python API & Scripting milestone](../planned/MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md) を参照してください。
@@ -142,6 +169,7 @@ for layer in artifact.get_selected_layers():
 ## 実装参照
 
 - `Artifact/src/Export/Python/ArtifactPythonAPI.cpp`
+- `Artifact/src/Export/Python/artifact_api.py`
 - `ArtifactCore/src/Script/Python/CorePythonAPI.cpp`
 - `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cpp`
 - `Artifact/src/AppMain.cpp`（Python engine bootstrap と API 登録）
