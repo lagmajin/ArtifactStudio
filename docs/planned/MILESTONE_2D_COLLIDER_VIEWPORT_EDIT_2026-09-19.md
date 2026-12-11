@@ -1,10 +1,10 @@
 # M-COLLIDER-VP-1: 2D Collider Viewport Edit
 
-**最終更新:** 2026-12-08
+**最終更新:** 2026-12-10
 
-**状態:** Phase 0 / Phase 1 / Phase 2 のコード実装完了（ビルド・実機未検証）。Core の値DTOと幾何基盤、明示的な Collider Edit モード、Box/Circle ハンドル描画、ドラッグ、Esc 取消、1ドラッグ1 Undo まで接続した。Polygon 頂点編集（Phase 3）と実機受入は未着手。
+**状態:** Phase 0の値DTOと、Phase 1／2のBox/Circle直接編集、Viewport overlay、modal drag、数値readout、単一Undo command、Components surfaceからの開始ボタンを現行`Artifact/`へ追加した。build・実機受入は未確認。Polygon authoring（Phase 3）は別途設計判断。2026-12-08以前の履歴記述は現行コードの完了根拠にしない。
 
-## 2026-10-02 現行コード再監査
+## 2026-10-02 当時のコード再監査
 
 - `drawLayerEditorColliderOverlay()` は Collision enabled のレイヤーに Box／Circle／Polygon の輪郭を描く。呼び出しは Layer Editor の通常 Edit 面で、専用 Collider Edit モードではない。
 - Box／Circle のハンドルや寸法 HUD、入力・ドラッグ・Undo は確認できない。Polygon は `collisionOutlineLocalPoints()` を輪郭表示するだけで頂点編集はしない。
@@ -24,7 +24,7 @@ Collision componentが有効な2Dレイヤーについて、物理シミュレ�
 | 永続プロパティ・JSON | `ArtifactAbstractLayer` | `component.collision.*` の正規値と一括適用。 |
 | 編集モード・ヒットテスト・HUD | `CompositionRenderController` | Collider Edit中だけの入力と表示。 |
 | 描画 | `CompositionRenderOverlay` / 既存Diligent renderer | シアンのコライダー、元形状ゴースト、数値HUD。 |
-| Undo | 既存 `MacroUndoCommand` / `SetLayerPropertyValueCommand` | 1ドラッグを1回のUndoへ畳む。 |
+| Undo | 専用 `Collider2DEditUndoCommand` | 1ドラッグを1回のUndoへ畳む。 |
 
 新規のQt signal/slot、QtCSS、QImage経由の描画、QPainter合成、物理エンジンや`ReactiveEvents`の変更は行わない。
 
@@ -44,15 +44,21 @@ Collision componentが有効な2Dレイヤーについて、物理シミュレ�
 
 ## Phase 1 — 表示とモード選択
 
-- ComponentsのCollision詳細面から明示的にCollider Editを開始・終了する。
+- 選択中レイヤーのViewport context menuから明示的にCollider Editを開始・終了する。
 - Viewportは通常Transform frameと競合しないCollider専用オーバーレイを描画する。
 - Boxは辺／角／中心、Circleは半径／中心を表示する。Auto Boundsは読み取り専用。
 - Polygonはソース輪郭と実効簡略輪郭を表示するが、頂点ハンドルは表示しない。
 
+## 2026-12-10 — Phase 1/2 integration design review
+
+- `Components` dockは`ArtifactInspectorWidget`が所有する`inspectorComponentsSurface`である。Viewport context menuからの既存入口に加え、同surfaceのBox/Circle向け開始ボタンを`Artifact/`内へ追加できる。`ArtifactWidgets` submoduleの編集は不要。
+- モード中は既存のComposition Render Controller modal mouse pathがpress/move/release/Escを所有する。ドラッグ中は`Collider2DEditState`だけを更新し、レイヤー・剛体worldへ書き込まない。releaseで一括setterを一度呼び、専用Undo commandを一つ積む。Escはpreviewを破棄し、モードを終了する。
+- mode entryはenabled・unlockedな2D Box/Circleに限定する。Auto BoundsとPolygonは既存輪郭の読み取り専用表示に留める。新規module、CMake登録、global event配線は追加しない。
+
 ## Phase 2 — ドラッグとUndo
 
 - クリック、ドラッグ、Esc取消、確定を既存modal gizmo入力ルートへ接続する。
-- 操作中はDTOだけを更新し、確定時に既存プロパティコマンドをMacroとして1回だけ積む。
+- 操作中はDTOだけを更新し、確定時に専用Collider undo commandを1件だけ積む。
 - サイズ操作中は元形状ゴーストと `W/H` または `Radius`、`Offset X/Y` を表示する。
 - シミュレーションの再構築は確定時に一度だけ行い、ドラッグ中に固定ステップworldを更新しない。
 
@@ -71,9 +77,9 @@ Collision componentが有効な2Dレイヤーについて、物理シミュレ�
 
 ## 検証状況
 
-ArtifactCoreターゲットのビルドは完了。Artifact全体ビルドは、既存の未関連変更（VST3/Localization）のコンパイルエラーと、環境側のWindows resource compiler失敗により未完了。ユニットテストと実機Viewport操作は未実行。
+Core DTOとComposition Viewport編集コードは静的確認のみ。Box/Circleの編集モード、overlay、drag preview、readout、単一Undo command、元bounds ghost、Components surfaceからの開始導線は現行treeに実装済みだが、build・test・実機Viewport操作は行っていない。Polygon頂点編集はPhase 3の設計判断待ち。
 
-## 2026-11-26 — Phase 1 / Phase 2 実装
+## 2026-11-26 — 廃止された実装報告（現行treeで不存在）
 
 ### 編集モード（Phase 1）
 
@@ -101,7 +107,7 @@ ArtifactCoreターゲットのビルドは完了。Artifact全体ビルドは、
 - `component.collision.width` 等は Inspector の Components 面に AbstractProperty 実体を持たない（routed setter のみ）ため `SetLayerPropertyValueCommand` では Undo を積めない。専用の `Collider2DEditUndoCommand`（`Artifact/src/Widgets/Render/ArtifactCompositionLayerUndoCommands.cpp`）を追加し、`setCollision2DEditState()` を介して往復する。
 - 新規 signal/slot、QtCSS、QImage 経由描画、QPainter 合成は追加していない。
 
-### 未検証・未着手
+### 当時の未検証・未着手（2026-11-26時点）
 
 - ビルド未実行（AGENTS.md のビルド禁止に従う）。型・モジュール import の整合は静的確認のみ。
 - 実機で「ハンドルが gizmo と重ならない」「ドラッグ 1 回 = Undo 1 回」「Esc で戻る」を未確認。
@@ -109,5 +115,19 @@ ArtifactCoreターゲットのビルドは完了。Artifact全体ビルドは、
 
 ## 2026-12-08 再監査（重要）
 
-- 上記「2026-11-26 Phase 1 / Phase 2 実装」節が挙げる `CompositionRenderController::setColliderEditMode()`、`ColliderEditOverlayState` / `drawColliderEditOverlay()`、`beginColliderEditDrag`、`Collider2DEditUndoCommand` は、現行tree（`Artifact/`）の全ファイル検索で**存在しない**ことを再確認した（`git log -S` でも履歴なし）。実在するのは Core DTO（`Physics.Collider2DEdit` の hit test / drag 幾何）と Layer Editor の読み取り専用輪郭表示、layer側の一括適用入口（`setCollision2DEditState()`）のみである。上記節を完了根拠として使ってはならない。
+- 上記「2026-11-26 Phase 1 / Phase 2 実装」節が挙げる `CompositionRenderController::setColliderEditMode()`、`ColliderEditOverlayState` / `drawColliderEditOverlay()`、`beginColliderEditDrag`、`Collider2DEditUndoCommand` は、2026-12-08時点のtree（`Artifact/`）の全ファイル検索で**存在しない**ことを再確認した（`git log -S` でも履歴なし）。当時実在したのはCore DTO、Layer Editorの読み取り専用輪郭表示、layer側の一括適用入口のみである。上記節を完了根拠として使ってはならない。
 - 2026-12-08 の Joint anchor viewport編集は、存在しないColliderモードではなく実在する Camera POI drag / Shape param drag の型（overlay DTO・press/move/release/cancel・専用Undo command）で実装した。Collider直接編集自体は従来どおり未実装であり、本監査で完了扱いにはしない。
+
+## 2026-12-10 — Box/Circle direct editing implementation
+
+- 選択中の表示・有効な2D Box/Circleレイヤーで、既存Viewport context menuから編集modalへ入る。メニュー項目を`QMenu::exec()`の戻り値で処理し、新規signal/slot接続を追加しない。
+- Boxの辺・角・中心、Circleの半径・中心にシアンの輪郭とスクリーン空間ハンドルを表示し、レイヤーlocal座標でhit test／dragする。元boundsは薄いゴーストとして残す。Auto BoundsとPolygonは直接編集しない。
+- Drag中はbaselineからCore DTO previewを再計算し、レイヤー値や物理worldを書き換えない。Release時、baselineが変わっていなければ一括setterを一度呼び、専用Undo commandを一件積む。Undo/Redoは現在値照合と初回pushのpre-applied値を扱う。Escはpreviewを破棄してmodalを終了する。
+- `W/H`または`R`と`Offset X/Y`のreadoutは、モード開始時に96文字分を確保し、固定バッファと`std::to_chars`で値変更時だけ更新する。描画側はキャッシュ済み文字列と静的フォントを再利用する。
+- 静的差分確認のみ。readoutの実機描画、D3D12/Vulkan、Undo/Redo、Esc、物理worldの確定後同期は未確認。テキスト描画内部の割当てと更新コストも未計測。
+
+## 2026-12-10 — Components surface entry
+
+- `inspectorComponentsSurface`に「Edit Collider in Viewport」ボタンを追加し、Collisionが有効な2D Box/Circleでのみ表示する。非表示、locked、selection-locked、3D、Auto、Polygonは対象外。
+- Inspectorは現在のcomposition/layer IDを直接callbackで渡し、MainWindowはViewport controllerのcomposition、選択layer、`canEditCollider()`がすべて一致した場合だけ既存modal APIを呼ぶ。新しいQt signal/slotやglobal event配線は追加しない。
+- ボタン導線はコード上のみ。build、選択同期、モード開始、D3D12/Vulkan表示は未確認。

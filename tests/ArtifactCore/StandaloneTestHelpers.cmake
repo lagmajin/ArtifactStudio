@@ -41,6 +41,7 @@ function(artifact_add_standalone_module_interface target_name)
     if(MSVC)
         target_compile_options(${target_name} PRIVATE
             /experimental:module /Zc:__cplusplus /permissive- /EHsc
+            /WX- /wd5050
         )
     endif()
 endfunction()
@@ -86,6 +87,7 @@ function(artifact_add_standalone_module_implementation target_name)
             PROPERTIES CXX_SCAN_FOR_MODULES OFF)
         target_compile_options(${target_name} PRIVATE
             /experimental:module /Zc:__cplusplus /permissive- /EHsc
+            /WX- /wd5050
         )
     endif()
 endfunction()
@@ -114,6 +116,7 @@ function(artifact_add_standalone_gtest target_name)
     if(MSVC)
         target_compile_options(${target_name} PRIVATE
             /experimental:module /Zc:__cplusplus /permissive- /EHsc
+            /WX- /wd5050
         )
     endif()
     add_test(NAME ${target_name} COMMAND ${target_name})
@@ -146,6 +149,7 @@ function(artifact_finalize_standalone_gtest_group target_name)
     if(MSVC)
         target_compile_options(${target_name} PRIVATE
             /experimental:module /Zc:__cplusplus /permissive- /EHsc
+            /WX- /wd5050
         )
     endif()
     add_test(NAME ${target_name} COMMAND ${target_name})

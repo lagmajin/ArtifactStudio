@@ -1546,7 +1546,7 @@ if(ARTIFACT_BUILD_PRECOMPOSE_VIEWER)
     set_target_properties(ArtifactPrecomposeViewer PROPERTIES
         CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>")
-    target_compile_options(ArtifactPrecomposeViewer PRIVATE /utf-8 /EHsc)
+    target_compile_options(ArtifactPrecomposeViewer PRIVATE /utf-8 /EHsc /WX- /wd5050 /permissive-)
     add_custom_command(TARGET ArtifactPrecomposeViewer POST_BUILD
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different
             $<TARGET_RUNTIME_DLLS:ArtifactPrecomposeViewer>
@@ -1698,6 +1698,7 @@ if(ARTIFACT_BUILD_COMPOSITION_MOTION_PATH_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactCompositionMotionPathTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -1739,6 +1740,7 @@ if(ARTIFACT_BUILD_COMPOSITION_VIEWPORT_GRID_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactCompositionViewportGridTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -1773,6 +1775,7 @@ if(ARTIFACT_BUILD_COMPOSITION_PLAYBACK_STRESS_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactCompositionPlaybackStressTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -1808,6 +1811,7 @@ if(ARTIFACT_BUILD_COMPOSITION_LAYER_SURFACE_CACHE_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactCompositionLayerSurfaceCacheTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -1846,6 +1850,7 @@ if(ARTIFACT_BUILD_COMPOSITION_VIEWPORT_CHANNEL_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactCompositionViewportChannelTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -1881,6 +1886,7 @@ if(ARTIFACT_BUILD_COMPOSITION_LAYER_MASK_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactCompositionLayerMaskTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -1954,6 +1960,7 @@ if(ARTIFACT_BUILD_AUDIO_BUS_VIEWER)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactAudioBusViewer PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -1986,6 +1993,7 @@ if(ARTIFACT_BUILD_FBX_ANIMATION_VIEWER)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactFbxAnimationViewer PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -2018,6 +2026,7 @@ if(ARTIFACT_BUILD_CAMERA_FRUSTUM_VIEWER)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactCameraFrustumViewer PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -2050,6 +2059,7 @@ if(ARTIFACT_BUILD_LAYER_PERSISTENCE_ROUNDTRIP_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactLayerPersistenceRoundTripTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
 endif()
@@ -2083,6 +2093,7 @@ if(ARTIFACT_BUILD_MPM_SAND_PERSISTENCE_REPLAY_TEST)
     if(ARTIFACT_FRONTEND_MSVC)
         target_compile_options(ArtifactMpmSandPersistenceReplayTest PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> /Zc:__cplusplus /utf-8 /EHsc
+            /WX- /wd5050 /permissive-
         )
     endif()
     add_test(NAME ArtifactMpmSandPersistenceReplayTest
@@ -2130,10 +2141,16 @@ if(ARTIFACT_BUILD_PLUGIN_HOST_SMOKE_TEST)
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>/clap-test"
         LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>/clap-test"
     )
+    if(ARTIFACT_FRONTEND_MSVC)
+        target_compile_options(ArtifactClapHostTestPlugin PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc)
+    endif()
     add_library(ArtifactVst3HostTestPlugin MODULE
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/Artifact/FakeVst3Plugin.cpp"
     )
     target_link_libraries(ArtifactVst3HostTestPlugin PRIVATE ArtifactCoreVST3)
+    if(ARTIFACT_FRONTEND_MSVC)
+        target_compile_options(ArtifactVst3HostTestPlugin PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc)
+    endif()
     set_target_properties(ArtifactVst3HostTestPlugin PROPERTIES
         PREFIX ""
         SUFFIX ".vst3"
@@ -2183,6 +2200,7 @@ if(ARTIFACT_BUILD_PLUGIN_HOST_SMOKE_TEST)
         target_compile_options(ArtifactPluginHostSmoke PRIVATE
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module> /Zc:__cplusplus
             /permissive- /utf-8 /EHsc
+            /WX- /wd5050
         )
     endif()
 endif()

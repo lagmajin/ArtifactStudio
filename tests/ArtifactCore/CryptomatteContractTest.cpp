@@ -2,6 +2,7 @@
 
 #include <cmath>
 #include <cstdint>
+#include <cstring>
 #include <limits>
 #include <vector>
 
@@ -27,7 +28,7 @@ std::vector<CryptoSample> rankSamples(const CryptoPixel& pixel, int rank)
 
 } // namespace
 
-TEST(CryptomattePixelContractTest, NameHashIsStableAndFitsTheTwentyFourBitPayload)
+TEST(CryptomattePixelContractTest, NameHashIsStableFullMurmurPayload)
 {
     const QString name = QStringLiteral("Hero_Mesh_A");
 
@@ -35,8 +36,25 @@ TEST(CryptomattePixelContractTest, NameHashIsStableAndFitsTheTwentyFourBitPayloa
     const std::uint32_t second = CryptoSample::nameToId(name);
 
     EXPECT_EQ(first, second);
-    EXPECT_LE(first, 0x00ffffffu);
     EXPECT_NE(first, CryptoSample::nameToId(QStringLiteral("Hero_Mesh_B")));
+    // The payload is the full exponent-adjusted MurmurHash3 result whose
+    // float reinterpretation is finite and non-zero (specification vectors
+    // are covered by OfficialSpecificationIdVectors below).
+    const float encoded = CryptoSample::nameToFloat(name);
+    EXPECT_TRUE(std::isfinite(encoded));
+    EXPECT_NE(encoded, 0.0f);
+    EXPECT_EQ(CryptoSample::floatToId(encoded), first);
+}
+
+TEST(CryptomattePixelContractTest, OfficialSpecificationIdVectors)
+{
+    // Values from the Cryptomatte specification reference implementation
+    // (Psyop Universal cryptomatte_utilities_tests), as recorded by
+    // tools/CryptoMatteLab. These pin the uint32_to_float32 bit conversion.
+    EXPECT_FLOAT_EQ(CryptoSample::nameToFloat(QStringLiteral("hello")), 6.07056271024e-17f);
+    EXPECT_FLOAT_EQ(CryptoSample::nameToFloat(QStringLiteral("cube")), -4.08461912519e+15f);
+    EXPECT_FLOAT_EQ(CryptoSample::nameToFloat(QStringLiteral("sphere")), 2.79018604383e+15f);
+    EXPECT_FLOAT_EQ(CryptoSample::nameToFloat(QStringLiteral("plane")), 3.66557617593e-11f);
 }
 
 TEST(CryptomattePixelContractTest, NameToFloatAndFloatToIdRoundTripTheEncodedIdentifier)
@@ -45,22 +63,27 @@ TEST(CryptomattePixelContractTest, NameToFloatAndFloatToIdRoundTripTheEncodedIde
 
     const float encoded = CryptoSample::nameToFloat(name);
     EXPECT_TRUE(std::isfinite(encoded));
-    EXPECT_GT(encoded, 0.0f);
+    EXPECT_NE(encoded, 0.0f);
 
     EXPECT_EQ(CryptoSample::floatToId(encoded), CryptoSample::nameToId(name));
 }
 
-TEST(CryptomattePixelContractTest, FloatToIdRejectsNonFiniteAndNonPositiveEncodings)
+TEST(CryptomattePixelContractTest, FloatToIdIsExactBitReinterpretation)
 {
-    const float notANumber = std::numeric_limits<float>::quiet_NaN();
-    const float infinity = std::numeric_limits<float>::infinity();
+    // floatToId is the exact inverse of nameToFloat: a bit reinterpretation.
+    // Specification IDs may be negative, so no sign/range filtering applies;
+    // only the exact pixel value 0.0f maps to background ID 0.
+    const auto bitsOf = [](float value) {
+        std::uint32_t bits = 0;
+        std::memcpy(&bits, &value, sizeof(bits));
+        return bits;
+    };
 
-    EXPECT_EQ(CryptoSample::floatToId(notANumber), 0u);
-    EXPECT_EQ(CryptoSample::floatToId(infinity), 0u);
-    EXPECT_EQ(CryptoSample::floatToId(-infinity), 0u);
     EXPECT_EQ(CryptoSample::floatToId(0.0f), 0u);
-    EXPECT_EQ(CryptoSample::floatToId(-1.0f), 0u);
-    EXPECT_EQ(CryptoSample::floatToId(1234.0f), 1234u);
+    EXPECT_EQ(CryptoSample::floatToId(-1.0f), bitsOf(-1.0f));
+    EXPECT_EQ(CryptoSample::floatToId(1234.0f), bitsOf(1234.0f));
+    EXPECT_EQ(CryptoSample::floatToId(-4.08461912519e+15f),
+              CryptoSample::nameToId(QStringLiteral("cube")));
 }
 
 TEST(CryptomattePixelContractTest, SamplesAreKeptInDescendingCoverageOrder)
@@ -230,13 +253,19 @@ TEST(CryptomatteManifestContractTest, HashOfAnUnregisteredNameIsStillTheDetermin
     EXPECT_NE(manifest.findHash(QStringLiteral("Not_Registered")), 0u);
 }
 
-TEST(CryptomatteManifestContractTest, MetadataMapsTheHashKeyToTheOriginalName)
+TEST(CryptomatteManifestContractTest, MetadataMapsTheNameToItsIdHex)
 {
     CryptoManifest manifest;
     manifest.addEntry(QStringLiteral("Hero_Mesh_A"));
 
+    // Specification manifest shape: {"<name>":"<8 lowercase hex digits of the
+    // ID float bits>"}.
+    const QString expectedHex = QString::number(
+        CryptoSample::nameToId(QStringLiteral("Hero_Mesh_A")), 16)
+        .rightJustified(8, QLatin1Char('0'));
     const QString metadata = manifest.toMetadata();
-    EXPECT_TRUE(metadata.contains(QStringLiteral("Hero_Mesh_A")));
+    EXPECT_TRUE(metadata.contains(
+        QStringLiteral("\"Hero_Mesh_A\":\"%1\"").arg(expectedHex)));
     EXPECT_FALSE(metadata.isEmpty());
 }
 
@@ -331,17 +360,54 @@ TEST(CryptomatteImageContractTest, CoverageBuffersKeepTheSuppliedCoverageValue)
     EXPECT_FLOAT_EQ(outG[1], 0.25f);
 }
 
-TEST(CryptomatteImageContractTest, NonPositiveAndNonFiniteIdentifiersDoNotCreateSamples)
+TEST(CryptomatteImageContractTest, ZeroAndNonFiniteIdentifiersDoNotCreateSamples)
 {
     CryptoImage image;
-    ASSERT_TRUE(image.resize(3, 1));
+    ASSERT_TRUE(image.resize(4, 1));
 
+    // Background is ID exactly 0.0f. Negative finite values are valid
+    // specification IDs (sign bit set in the hash bits) and must be kept;
+    // NaN/Inf are rejected.
     const float notANumber = std::numeric_limits<float>::quiet_NaN();
     const float infinity = std::numeric_limits<float>::infinity();
-    const std::vector<float> ids{ 0.0f, -5.0f, notANumber };
-    image.fromObjectIdBuffer(ids, 3, 1);
+    const std::vector<float> ids{ 0.0f, -5.0f, notANumber, infinity };
+    image.fromObjectIdBuffer(ids, 4, 1);
 
-    EXPECT_EQ(image.maxRank(), 0);
+    EXPECT_EQ(image.maxRank(), 1);
+    std::vector<float> outR;
+    std::vector<float> outG;
+    image.generateRankLayers(CryptoLayer::Object, 0, outR, outG);
+    ASSERT_EQ(outR.size(), 4u);
+    EXPECT_FLOAT_EQ(outR[0], 0.0f);
+    EXPECT_FLOAT_EQ(outR[1], -5.0f);
+    EXPECT_FLOAT_EQ(outR[2], 0.0f);
+    EXPECT_FLOAT_EQ(outR[3], 0.0f);
+}
+
+TEST(CryptomatteImageContractTest, RankedBuffersKeepBothPairsInFirstRank)
+{
+    CryptoImage image;
+    ASSERT_TRUE(image.resize(1, 1));
+
+    const float idA = CryptoSample::nameToFloat(QStringLiteral("cube"));
+    const float idB = CryptoSample::nameToFloat(QStringLiteral("sphere"));
+    const std::vector<float> id0{ idA };
+    const std::vector<float> cov0{ 0.8f };
+    const std::vector<float> id1{ idB };
+    const std::vector<float> cov1{ 0.2f };
+    image.fromRankedBuffers(id0, cov0, id1, cov1, 1, 1);
+
+    EXPECT_EQ(image.maxRank(), 1);
+    std::vector<float> outId0;
+    std::vector<float> outCov0;
+    std::vector<float> outId1;
+    std::vector<float> outCov1;
+    image.generateRankLayers(CryptoLayer::Object, 0, outId0, outCov0, outId1, outCov1);
+    ASSERT_EQ(outId0.size(), 1u);
+    EXPECT_FLOAT_EQ(outId0[0], idA);
+    EXPECT_FLOAT_EQ(outCov0[0], 0.8f);
+    EXPECT_FLOAT_EQ(outId1[0], idB);
+    EXPECT_FLOAT_EQ(outCov1[0], 0.2f);
 }
 
 TEST(CryptomatteImageContractTest, MaxRankStaysAtOrBelowOneForTheSingleIdentifierBufferApi)

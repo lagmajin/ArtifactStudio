@@ -54,6 +54,17 @@ def parse_args() -> argparse.Namespace:
         help="show only Contents Viewer with the given image, SVG, video, audio, or 3D model",
     )
     parser.add_argument(
+        "--audio-mixer",
+        action="store_true",
+        help="show the Audio Mixer dock beside a temporary composition with audio layers",
+    )
+    parser.add_argument(
+        "--audio-mixer-input",
+        type=Path,
+        metavar="AUDIO",
+        help="audio file used by --audio-mixer (default: tests/fixtures/contents-viewer-audio.wav)",
+    )
+    parser.add_argument(
         "--tracker",
         action="store_true",
         help="show the Tracker dock beside a temporary composition",
@@ -271,8 +282,8 @@ def main() -> int:
     isolated_fixtures = sum((
         bool(args.timeline or args.curve_editor), args.render_manager,
         args.cloner, args.components, args.color_wheel_editor, args.tracker,
-        args.contents_viewer is not None, args.light_leak, args.glow,
-        args.effect_suite_id is not None,
+        args.contents_viewer is not None, args.audio_mixer, args.light_leak,
+        args.glow, args.effect_suite_id is not None,
     ))
     if isolated_fixtures > 1:
         print("capture_ui_test: choose only one isolated fixture", file=sys.stderr)
@@ -288,6 +299,17 @@ def main() -> int:
         }:
             print(f"capture_ui_test: unsupported Contents Viewer fixture: {args.contents_viewer.suffix}", file=sys.stderr)
             return 2
+    if args.audio_mixer_input is not None:
+        args.audio_mixer_input = args.audio_mixer_input.expanduser().resolve()
+        if not args.audio_mixer_input.is_file():
+            print(f"capture_ui_test: audio mixer input not found: {args.audio_mixer_input}", file=sys.stderr)
+            return 2
+        if args.audio_mixer_input.suffix.lower() not in {".wav", ".mp3", ".flac"}:
+            print(f"capture_ui_test: unsupported Audio Mixer fixture: {args.audio_mixer_input.suffix}", file=sys.stderr)
+            return 2
+    if args.audio_mixer_input is not None and not args.audio_mixer:
+        print("capture_ui_test: --audio-mixer-input requires --audio-mixer", file=sys.stderr)
+        return 2
     if args.render_manager and (args.timeline or args.curve_editor or args.cloner or args.tracker):
         print("capture_ui_test: --render-manager cannot be combined with other fixtures", file=sys.stderr)
         return 2
@@ -564,6 +586,8 @@ def main() -> int:
         "ARTIFACT_UI_TEST_RENDER_MANAGER",
         "ARTIFACT_UI_TEST_CONTENTS_VIEWER",
         "ARTIFACT_UI_TEST_CONTENTS_VIEWER_PATH",
+        "ARTIFACT_UI_TEST_AUDIO_MIXER",
+        "ARTIFACT_UI_TEST_AUDIO_MIXER_AUDIO_PATH",
         "ARTIFACT_UI_TEST_CLONER",
         "ARTIFACT_UI_TEST_COMPONENTS",
         "ARTIFACT_UI_TEST_COMPONENT",
@@ -615,13 +639,13 @@ def main() -> int:
     console_log_file = None
     console_log_path = (
         Path(f"{output_path}.console.log")
-        if args.contents_viewer is not None or args.components or args.color_wheel_editor or args.light_leak or
+        if args.contents_viewer is not None or args.audio_mixer or args.components or args.color_wheel_editor or args.light_leak or
         args.glow or args.effect_suite_id is not None else None
     )
     if console_log_path is not None:
         console_log_path.parent.mkdir(parents=True, exist_ok=True)
         console_log_file = console_log_path.open("wb")
-    if args.timeline or args.curve_editor or args.render_manager or args.cloner or args.components or args.color_wheel_editor or args.tracker or args.contents_viewer or args.light_leak or args.effect_suite_id is not None:
+    if args.timeline or args.curve_editor or args.render_manager or args.cloner or args.components or args.color_wheel_editor or args.tracker or args.contents_viewer or args.audio_mixer or args.light_leak or args.effect_suite_id is not None:
         fixture_root = Path(tempfile.mkdtemp(
             prefix="artifact_ui_test_", dir=output_path.parent
         )).resolve()
@@ -645,6 +669,16 @@ def main() -> int:
         environment["ARTIFACT_UI_TEST_CONTENTS_VIEWER_PATH"] = str(args.contents_viewer)
         environment["ARTIFACT_STARTUP_SCREENSHOT_WIDGET"] = "contentsViewerUiFixtureWidget"
         environment["ARTIFACT_STARTUP_SCREENSHOT_NATIVE_WINDOW"] = "1"
+    if args.audio_mixer:
+        environment["ARTIFACT_UI_TEST_AUDIO_MIXER"] = "1"
+        audio_mixer_input = args.audio_mixer_input
+        if audio_mixer_input is None:
+            audio_mixer_input = (
+                Path(__file__).resolve().parent.parent
+                / "tests" / "fixtures" / "contents-viewer-audio.wav"
+            )
+        environment["ARTIFACT_UI_TEST_AUDIO_MIXER_AUDIO_PATH"] = str(audio_mixer_input)
+        environment["ARTIFACT_STARTUP_SCREENSHOT_WIDGET"] = "audioMixerUiFixtureWidget"
     if args.light_leak:
         environment["ARTIFACT_UI_TEST_LIGHT_LEAK"] = "1"
         environment["ARTIFACT_UI_TEST_LIGHT_LEAK_LOOK"] = str(

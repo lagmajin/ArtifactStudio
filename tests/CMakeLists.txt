@@ -39,6 +39,7 @@ function(artifact_add_test target_name)
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
 
@@ -360,6 +361,7 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_LAYER_MASK_TEST)
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
     add_test(NAME ArtifactMaskVisualTest

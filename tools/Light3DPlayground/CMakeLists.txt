@@ -15,5 +15,5 @@ target_link_libraries(ArtifactLight3DPlayground PRIVATE ArtifactAppRuntime)
 
 if(MSVC)
     target_compile_options(ArtifactLight3DPlayground PRIVATE
-        /Zc:__cplusplus /utf-8 /permissive- /wd5050)
+        /Zc:__cplusplus /utf-8 /permissive- /wd5050 /WX- /EHsc)
 endif()

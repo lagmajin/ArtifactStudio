@@ -2,7 +2,7 @@
 
 **ステータス:** In Progress
 
-**最終更新:** 2026-09-22
+**最終更新:** 2026-12-10
 
 > 2026-07-11 作成  
 > 矩形Shape向けの試作格子を、制作で再現・ベイク・レンダーできる変形システムへ発展させる。
@@ -104,3 +104,8 @@
 - Shape の Soft Body Grid は既定で上辺を pin しないため、重力下でレイヤー全体が落下できる。固定が必要な布は solver の明示的な pin 設定を使う。
 - Soft body はレイヤーの `physics.gravityY`、`physics.gravityScale`、`physics.linearDamping` を保持して fixed-step 更新する。Composition の汎用重力値で上書きしないため、Rigid Body と同じ Authoring の落下量／空気抵抗を使える。
 - 既存の外部 collider、反発、摩擦、固定 timestep、snapshot 契約は維持する。Preview／Bake／Render parity と runtime 受入は引き続き未検証。
+
+## Update 2026-12-10
+
+- 2D Soft Body GridのComponents面にGrid Columns、Grid Rows、Stretch/Shear/Bend Stiffness、Pin Top Row、Enable Tearing、Tear Strain、Area Preservationを追加した。行・列は2〜32、初期値は6×6、上辺pin・tearing・面積保持は既定offとして既存シーンの挙動を保つ。各grid cellを2枚の三角形に分け、有限massとpin状態を使う面積拘束で局所的な面積変化を抑える。面積保持はtearing有効時には実行しない。圧力による膨張は実装していない。設定値はレイヤーJSONへ保存し、格子設定の編集ではsolverを再生成、tearing／面積保持設定の編集ではsolver設定を更新してframe cacheを無効化する。
+- 個別点のpin/weight painting、品質preset、圧力膨張、Image/VideoのGPU変形、Bake/exportは未完了。面積拘束の安定性、実機描画・保存往復・Undo・seek・tearing確認も未実施。

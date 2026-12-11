@@ -14,7 +14,9 @@ set_target_properties(ArtifactVideoPreviewBench PROPERTIES
 )
 
 if(MSVC AND CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-    target_compile_options(ArtifactVideoPreviewBench PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP)
+    target_compile_options(ArtifactVideoPreviewBench PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP /WX- /wd5050 /permissive- /EHsc)
+elseif(ARTIFACT_FRONTEND_MSVC)
+    target_compile_options(ArtifactVideoPreviewBench PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc /utf-8)
 endif()
 
 if(WIN32)

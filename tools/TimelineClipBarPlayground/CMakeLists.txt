@@ -15,5 +15,5 @@ target_link_libraries(ArtifactTimelineClipBarPlayground PRIVATE ArtifactRender)
 
 if(MSVC)
     target_compile_options(ArtifactTimelineClipBarPlayground PRIVATE
-        /Zc:__cplusplus /utf-8 /permissive- /wd5050)
+        /Zc:__cplusplus /utf-8 /permissive- /wd5050 /WX- /EHsc)
 endif()

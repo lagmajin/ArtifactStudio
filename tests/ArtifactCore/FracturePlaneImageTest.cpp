@@ -21,6 +21,7 @@
 
 import Geometry.Fracture;
 import Physics.Fracture;
+import Memory.SharedPtr;
 import Physics2D;
 
 using namespace ArtifactCore;

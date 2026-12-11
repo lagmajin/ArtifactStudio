@@ -206,7 +206,7 @@
         {
             "name": "x64-Debug-Agent-MSVC",
             "configurePreset": "x64-Debug-Agent-MSVC",
-            "jobs": 1,
+            "jobs": 8,
             "environment": {
                 "VSLANG": "1033"
             }
@@ -222,7 +222,7 @@
         {
             "name": "x64-Debug-Agent",
             "configurePreset": "x64-Debug-Agent",
-            "jobs": 1
+            "jobs": 8
         },
         {
             "name": "x64-Debug-Tests",

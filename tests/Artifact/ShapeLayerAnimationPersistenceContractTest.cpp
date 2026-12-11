@@ -3,11 +3,16 @@
 #include <QCoreApplication>
 #include <QPointF>
 #include <QJsonObject>
+#include <QRectF>
+#include <QString>
+#include <QVariant>
 
 #include <cmath>
 #include <vector>
 
 import Artifact.Layer.Shape;
+import Physics.SoftBody;
+import Physics.System;
 
 namespace {
 
@@ -171,4 +176,38 @@ TEST(ShapeLayerAnimationPersistenceContractTest,
         EXPECT_DOUBLE_EQ(middleAfterSecondRoundTrip[i].pos.y(),
                          middle[i].pos.y());
     }
+}
+
+TEST(ShapeLayerAnimationPersistenceContractTest,
+     HairSettingsRecreatePinnedStrandsUsingRestoredShapeBounds)
+{
+    ensureApplication();
+    Artifact::ArtifactShapeLayer source;
+    source.setShapeType(Artifact::ShapeType::Rect);
+    source.setSize(140, 72);
+    ASSERT_TRUE(source.setLayerPropertyValue(
+        QStringLiteral("component.softBody.hairMode"), QVariant(true)));
+    ASSERT_TRUE(source.setLayerPropertyValue(
+        QStringLiteral("component.softBody.gridColumns"), QVariant(4)));
+    ASSERT_TRUE(source.setLayerPropertyValue(
+        QStringLiteral("component.softBody.gridRows"), QVariant(7)));
+    ASSERT_TRUE(source.setLayerPropertyValue(
+        QStringLiteral("physics.softBody.enabled"), QVariant(true)));
+    const auto json = source.toJson();
+    source.disableSoftBodyPhysics();
+
+    const auto restored = Artifact::ArtifactShapeLayer::fromJson(json);
+    ASSERT_TRUE(restored);
+    const auto solver = ArtifactCore::PhysicsSystem::instance().getSoftBody(restored->id());
+    ASSERT_TRUE(solver);
+    EXPECT_EQ(solver->hairPointsPerStrand(), 7);
+    const auto& points = solver->getPoints();
+    ASSERT_EQ(points.size(), 28u);
+    const QRectF bounds = restored->localBounds();
+    EXPECT_TRUE(points.front().isPinned);
+    EXPECT_TRUE(points[21].isPinned);
+    EXPECT_FALSE(points.back().isPinned);
+    EXPECT_FLOAT_EQ(points.front().x, static_cast<float>(bounds.left()));
+    EXPECT_FLOAT_EQ(points[21].x, static_cast<float>(bounds.right()));
+    EXPECT_FLOAT_EQ(points.back().y, static_cast<float>(bounds.bottom()));
 }

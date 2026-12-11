@@ -2382,7 +2382,7 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_BUILD_TRANSITION_TEST)
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
-            /WX-
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
 
@@ -2410,7 +2410,7 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_BUILD_TRANSITION_TEST)
                 /Zc:__cplusplus
                 /utf-8
                 $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
-                /WX-
+                /WX- /wd5050 /permissive- /EHsc
             )
         endif()
     endfunction()
@@ -2461,7 +2461,7 @@ if(ARTIFACT_BUILD_TRANSITION_TEST)
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
-            /WX-
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
     if(WIN32)

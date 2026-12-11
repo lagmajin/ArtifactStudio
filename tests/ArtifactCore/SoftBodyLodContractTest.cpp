@@ -383,3 +383,40 @@ TEST(SoftBodyLodContractTest, NaNScalePreservesAlreadyReducedGridState)
                         reduced.constraints[index].stiffness);
     }
 }
+
+TEST(SoftBodyLodContractTest, HairKeepsIndependentPinnedRootsAndRespondsToMotion)
+{
+    SoftBodySolver solver;
+    constexpr int strandCount = 3;
+    constexpr int pointsPerStrand = 5;
+    solver.buildHair(0.0f, 0.0f, 24.0f, 16.0f, strandCount,
+                     pointsPerStrand, 1.0f, 0.5f);
+    const auto rest = solver.snapshot();
+    ASSERT_EQ(rest.points.size(), strandCount * pointsPerStrand);
+    ASSERT_EQ(solver.hairPointsPerStrand(), pointsPerStrand);
+    EXPECT_EQ(solver.gridRows(), 0);
+    for (const auto& constraint : rest.constraints) {
+        EXPECT_EQ(constraint.p1Idx / pointsPerStrand,
+                  constraint.p2Idx / pointsPerStrand);
+    }
+    solver.setHairBaseAcceleration(800.0f, 0.0f);
+    for (int frame = 0; frame < 12; ++frame) {
+        solver.update(1.0f / 60.0f, 0.0f, 0.0f, 8);
+    }
+    const auto& points = solver.getPoints();
+    for (int strand = 0; strand < strandCount; ++strand) {
+        const auto rootIndex = static_cast<std::size_t>(strand * pointsPerStrand);
+        const auto tipIndex = rootIndex + pointsPerStrand - 1;
+        EXPECT_TRUE(points[rootIndex].isPinned);
+        EXPECT_FLOAT_EQ(points[rootIndex].x, rest.points[rootIndex].x);
+        EXPECT_FLOAT_EQ(points[rootIndex].y, rest.points[rootIndex].y);
+        EXPECT_FALSE(points[tipIndex].isPinned);
+        EXPECT_LT(points[tipIndex].x, rest.points[tipIndex].x);
+    }
+
+    ASSERT_TRUE(solver.restoreSnapshot(rest));
+    EXPECT_FLOAT_EQ(solver.getPoints()[pointsPerStrand - 1].x,
+                    rest.points[pointsPerStrand - 1].x);
+    solver.buildGrid(0.0f, 0.0f, 24.0f, 16.0f, 3, 5);
+    EXPECT_EQ(solver.hairPointsPerStrand(), 0);
+}

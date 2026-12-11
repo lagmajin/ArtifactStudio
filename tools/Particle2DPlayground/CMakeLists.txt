@@ -19,5 +19,5 @@ endif()
 
 if(MSVC)
     target_compile_options(ArtifactParticle2DPlayground PRIVATE
-        /Zc:__cplusplus /utf-8 /permissive- /wd5050)
+        /Zc:__cplusplus /utf-8 /permissive- /wd5050 /WX- /EHsc)
 endif()

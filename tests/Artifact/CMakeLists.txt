@@ -584,7 +584,7 @@ function(artifact_fx_studio_sources target)
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
-            /WX-
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
 endfunction()
@@ -694,7 +694,7 @@ function(artifact_curve_editor_sources target)
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
-            /WX-
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
 endfunction()
@@ -2294,6 +2294,7 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
                 /Zc:__cplusplus
                 /utf-8
                 $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+                /WX- /wd5050 /permissive- /EHsc
         )
     endif()
     set_target_properties(ArtifactRenderQueueLayerImageIntegrationTest PROPERTIES
@@ -2469,7 +2470,7 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
     )
     add_test(NAME ArtifactExrMultiChannelAovContractTest
         COMMAND ArtifactRenderQueueLayerImageIntegrationTest
-            --gtest_filter=ExrWriterOutputContractTest.MultiChannelExrRoundTripsNamedAovValuesAndSingleHitCryptomatteDraftAliases
+            --gtest_filter=ExrWriterOutputContractTest.MultiChannelExrRoundTripsNamedAovValuesAndSpecificationCryptomatteSidecars
     )
     set_tests_properties(ArtifactExrMultiChannelAovContractTest PROPERTIES
         LABELS "openexr;aov;cryptomatte;metadata;contract;cpu"
@@ -2478,7 +2479,7 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
     )
     add_test(NAME ArtifactExrCryptomatteCoverageContractTest
         COMMAND ArtifactRenderQueueLayerImageIntegrationTest
-            --gtest_filter=ExrWriterOutputContractTest.CryptomatteDraftCoverageClampsAlphaAndSuppressesZeroIds
+            --gtest_filter=ExrWriterOutputContractTest.CryptomatteSidecarClampsCoverageAndSuppressesZeroIds
     )
     set_tests_properties(ArtifactExrCryptomatteCoverageContractTest PROPERTIES
         LABELS "openexr;cryptomatte;coverage;contract;cpu"
@@ -2642,7 +2643,7 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
-            /WX-
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
     add_test(NAME ArtifactPipelineIntegrationTest
@@ -3494,6 +3495,7 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_LAYER_TEST
             /Zc:__cplusplus
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX- /wd5050 /permissive- /EHsc
         )
     endif()
     set_target_properties(ArtifactModel3DLightCompositionIntegrationTest PROPERTIES

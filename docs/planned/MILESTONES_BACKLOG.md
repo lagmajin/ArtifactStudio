@@ -1,6 +1,18 @@
 # Milestones Backlog
 
-**最終更新:** 2026-12-08
+**最終更新:** 2026-12-11
+
+### 2026-12-11: 次期3トラックの設計文書を起票（ASR字幕生成 / Gaussian Splat生成 / C5受入手順）
+
+- A3 ASR: `docs/planned/MILESTONE_CAPTION_ASR_2026-12-11.md`。供給側のみを担い、Karaoke計画§3.1のsidecar契約へ接続する。Lab（`experiments/AsrCaptionLab/`）で精度と単語時刻を測ってからエンジン選定。マイクcaptureは範囲外。
+- A5 Splat生成: `docs/planned/MILESTONE_GAUSSIAN_SPLAT_GENERATION_2026-12-11.md`。生成前にPhase 0（表示予算4096問題のスパイクと決定）を行い、LabはDC-only PLY契約に合わせる。COLMAP/trainerのライセンス確認が前提。
+- C5受入: `MILESTONE_EXR_AOV_OFFLINE_AND_CRYPTOMATTE_2026-12-09.md` §9に検証手順（preset/ターゲット/切り分け順序）を追加。ビルド許可後に実施する。
+
+### 2026-12-09: EXR AOV オフライン配線・2D意味論・Cryptomatte仕様適合（Phase A〜D 実装済み・未検証）
+
+- 詳細: `docs/planned/MILESTONE_EXR_AOV_OFFLINE_AND_CRYPTOMATTE_2026-12-09.md`。前提訂正: EXR writer/readback は実装済みで、欠落は Render Queue の producer 配線と Cryptomatte のID符号化だった（`Artifact/docs/MULTI_CHANNEL_OUTPUT_DESIGN_2026-04-30.md` を訂正済み）。
+- Phase A: Render Queue で全auxターゲット確保・束縛・mesh-only producer を実行し、Normal/ObjectId/MaterialId/Albedo/Emission/Position/UV が選べるようにした。Phase B: 2D ObjectId/MaterialId/Velocity を solo描画の実測被覆から生成（支配的レイヤー規則、GPU 3D値優先）。Phase C: ID符号化を仕様化（ビット再解釈・manifest向き・7桁key・conversion・小文字suffix）、ドラフト合成をranked sidecarへ置換。Phase D: 設計メモ訂正。
+- 検証: 静的確認のみ。ビルド・テスト・実機EXR確認は未実施（本ラウンドはビルドなし）。受入条件はマイルストーン §5。
 
 ### 2026-12-08: DX12/Vulkan 多層合成 Phase 1（層境界 flush のバッチ化・オプトイン）
 

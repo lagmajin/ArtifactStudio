@@ -81,6 +81,7 @@ import Property.Abstract;
 import Time.Rational;
 import Image.OpenEXR;
 import Image.Cryptomatte.Pixel;
+import Image.Cryptomatte.Image;
 import IO.ImageExporter;
 import Image.ExportOptions;
 import Image.MultiChannelImage;
@@ -952,15 +953,21 @@ bool addAndRenderExr(Artifact::ArtifactRenderQueueService* queue,
                                .arg(framePath);
                 return false;
             }
+            // Specification-shaped packed pairs: (red,green) is the dominant
+            // ranked sample and must agree with the flat ID AOV; (blue,alpha)
+            // is the second ranked sample. Coverages are painter contributions
+            // constrained to [0,1] with a unit sum bound, and an ID of exactly
+            // 0.0f (background) never carries coverage. Specification IDs are
+            // float bit patterns and may be negative.
             const auto packedCryptomatteMatches =
                 [&spec, &pixels, &channelIndex, alphaIndex](
                     const std::string& idChannel,
                     const std::string& prefix) {
                     const int idIndex = channelIndex(idChannel);
-                    const int redIndex = channelIndex(prefix + ".R");
-                    const int greenIndex = channelIndex(prefix + ".G");
-                    const int blueIndex = channelIndex(prefix + ".B");
-                    const int packedAlphaIndex = channelIndex(prefix + ".A");
+                    const int redIndex = channelIndex(prefix + ".red");
+                    const int greenIndex = channelIndex(prefix + ".green");
+                    const int blueIndex = channelIndex(prefix + ".blue");
+                    const int packedAlphaIndex = channelIndex(prefix + ".alpha");
                     if (idIndex < 0 || alphaIndex < 0 || redIndex < 0 ||
                         greenIndex < 0 || blueIndex < 0 ||
                         packedAlphaIndex < 0) {
@@ -977,13 +984,22 @@ bool addAndRenderExr(Artifact::ArtifactRenderQueueService* queue,
                         static_cast<std::size_t>(spec.height);
                     for (std::size_t pixel = 0; pixel < pixelCount; ++pixel) {
                         const float id = component(pixel, idIndex);
-                        const float sourceAlpha = component(pixel, alphaIndex);
-                        const float coverage = id > 0.0f
-                            ? std::clamp(sourceAlpha, 0.0f, 1.0f) : 0.0f;
-                        if (component(pixel, redIndex) != id ||
-                            component(pixel, greenIndex) != coverage ||
-                            component(pixel, blueIndex) != 0.0f ||
-                            component(pixel, packedAlphaIndex) != 0.0f) {
+                        const float red = component(pixel, redIndex);
+                        const float green = component(pixel, greenIndex);
+                        const float blue = component(pixel, blueIndex);
+                        const float secondCoverage = component(pixel, packedAlphaIndex);
+                        if (red != id) {
+                            return false;
+                        }
+                        if (green < 0.0f || green > 1.0f ||
+                            secondCoverage < -1.0e-6f || secondCoverage > 1.0f ||
+                            green + secondCoverage > 1.0f + 1.0e-4f) {
+                            return false;
+                        }
+                        if ((red == 0.0f) != (green == 0.0f)) {
+                            return false;
+                        }
+                        if ((blue == 0.0f) != (secondCoverage == 0.0f)) {
                             return false;
                         }
                     }
@@ -5262,9 +5278,9 @@ TEST(ExrWriterOutputContractTest,
     };
     const QString objectId = metadataId(QStringLiteral("CryptoObject"));
     const QString materialId = metadataId(QStringLiteral("CryptoMaterial"));
-    // The exporter currently recognizes only the standard Cryptomatte layer
-    // ids below. Arbitrary ids must remain ordinary metadata, never inferred
-    // draft-channel aliases.
+    // The exporter never synthesizes Cryptomatte channels from string
+    // attributes; ranked sidecar images are passed explicitly instead.
+    // Arbitrary ids must remain ordinary preserved metadata.
     ASSERT_NE(objectId, QStringLiteral("00000000"));
     ASSERT_NE(materialId, QStringLiteral("00000001"));
 
@@ -5307,8 +5323,8 @@ TEST(ExrWriterOutputContractTest,
     };
     EXPECT_TRUE(hasChannel("ObjectId"));
     EXPECT_TRUE(hasChannel("MaterialId"));
-    EXPECT_FALSE(hasChannel("CryptoObject00.R"));
-    EXPECT_FALSE(hasChannel("CryptoMaterial00.R"));
+    EXPECT_FALSE(hasChannel("CryptoObject00.red"));
+    EXPECT_FALSE(hasChannel("CryptoMaterial00.red"));
     input->close();
 }
 
@@ -5424,7 +5440,7 @@ TEST(ExrWriterOutputContractTest,
 }
 
 TEST(ExrWriterOutputContractTest,
-     MultiChannelExrRoundTripsNamedAovValuesAndSingleHitCryptomatteDraftAliases)
+     MultiChannelExrRoundTripsNamedAovValuesAndSpecificationCryptomatteSidecars)
 {
     QTemporaryDir outputDirectory;
     ASSERT_TRUE(outputDirectory.isValid());
@@ -5491,25 +5507,23 @@ TEST(ExrWriterOutputContractTest,
     options.format = QStringLiteral("exr");
     options.dataType = OIIO::TypeDesc::FLOAT;
     options.compression = QStringLiteral("zip");
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000000/name"),
-                                    QStringLiteral("CryptoObject"));
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000000/hash"),
-                                    QStringLiteral("MurmurHash3_32"));
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000000/conversion"),
-                                    QStringLiteral("uint32_to_float32"));
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000000/manifest"),
-                                    QStringLiteral("{\"LayerA\":\"00000011\"}"));
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000001/name"),
-                                    QStringLiteral("CryptoMaterial"));
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000001/hash"),
-                                    QStringLiteral("MurmurHash3_32"));
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000001/conversion"),
-                                    QStringLiteral("uint32_to_float32"));
-    options.stringAttributes.insert(QStringLiteral("cryptomatte/00000001/manifest"),
-                                    QStringLiteral("{\"MaterialA\":\"0000001d\"}"));
+
+    // Specification-shaped ranked sidecars passed explicitly; string
+    // attributes no longer synthesize cryptomatte channels.
+    ArtifactCore::Image::Cryptomatte::CryptoImage cryptoObject;
+    cryptoObject.fromRankedBuffers(
+        std::vector<float>{17.0f, 0.0f}, std::vector<float>{1.0f, 0.0f},
+        std::vector<float>{0.0f, 0.0f}, std::vector<float>{0.0f, 0.0f}, 2, 1);
+    cryptoObject.manifest().addEntry(QStringLiteral("LayerA"));
+    ArtifactCore::Image::Cryptomatte::CryptoImage cryptoMaterial;
+    cryptoMaterial.fromRankedBuffers(
+        std::vector<float>{29.0f, 0.0f}, std::vector<float>{1.0f, 0.0f},
+        std::vector<float>{0.0f, 0.0f}, std::vector<float>{0.0f, 0.0f}, 2, 1);
+    cryptoMaterial.manifest().addEntry(QStringLiteral("MaterialA"));
 
     ArtifactCore::ImageExporter exporter;
-    const auto result = exporter.writeMultiChannel(image, path, options);
+    const auto result = exporter.writeMultiChannel(image, path, options,
+                                                   &cryptoObject, &cryptoMaterial);
     ASSERT_TRUE(result.success) << result.errorStage.toStdString() << ": "
                                 << result.errorMessage.toStdString();
 
@@ -5548,27 +5562,34 @@ TEST(ExrWriterOutputContractTest,
              "Normal.Z", "Velocity.X", "Velocity.Y", "ObjectId", "MaterialId",
              "Albedo.R", "Albedo.G", "Albedo.B", "Emission", "Position.X",
              "Position.Y", "Position.Z", "UV.U", "UV.V", "Custom",
-             "CryptoObject00.R", "CryptoObject00.G", "CryptoObject00.B",
-             "CryptoObject00.A", "CryptoMaterial00.R", "CryptoMaterial00.G",
-             "CryptoMaterial00.B", "CryptoMaterial00.A"}) {
+             "CryptoObject00.red", "CryptoObject00.green", "CryptoObject00.blue",
+             "CryptoObject00.alpha", "CryptoMaterial00.red", "CryptoMaterial00.green",
+             "CryptoMaterial00.blue", "CryptoMaterial00.alpha"}) {
         EXPECT_GE(channelIndex(name), 0) << name;
     }
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000000/name", ""),
-              "CryptoObject");
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000000/hash", ""),
-              "MurmurHash3_32");
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000000/conversion", ""),
-              "uint32_to_float32");
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000000/manifest", ""),
-              "{\"LayerA\":\"00000011\"}");
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000001/name", ""),
-              "CryptoMaterial");
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000001/hash", ""),
-              "MurmurHash3_32");
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000001/conversion", ""),
-              "uint32_to_float32");
-    EXPECT_EQ(spec.get_string_attribute("cryptomatte/00000001/manifest", ""),
-              "{\"MaterialA\":\"0000001d\"}");
+    const auto metadataKey = [](const QString& typeName) {
+        return QString::number(
+            ArtifactCore::Image::Cryptomatte::CryptoSample::nameToId(typeName), 16)
+            .rightJustified(8, QLatin1Char('0')).left(7);
+    };
+    const QByteArray objectMetaPrefix = QStringLiteral("cryptomatte/%1/")
+        .arg(metadataKey(QStringLiteral("CryptoObject"))).toUtf8();
+    const QByteArray materialMetaPrefix = QStringLiteral("cryptomatte/%1/")
+        .arg(metadataKey(QStringLiteral("CryptoMaterial"))).toUtf8();
+    const auto metaAttr = [&spec](const QByteArray& prefix, const char* field) {
+        const QByteArray name = prefix + field;
+        return spec.get_string_attribute(name.constData(), "");
+    };
+    EXPECT_EQ(metaAttr(objectMetaPrefix, "name"), "CryptoObject");
+    EXPECT_EQ(metaAttr(objectMetaPrefix, "hash"), "MurmurHash3_32");
+    EXPECT_EQ(metaAttr(objectMetaPrefix, "conversion"), "uint32_to_float32");
+    EXPECT_EQ(metaAttr(objectMetaPrefix, "manifest"),
+              cryptoObject.manifest().toMetadata().toStdString());
+    EXPECT_EQ(metaAttr(materialMetaPrefix, "name"), "CryptoMaterial");
+    EXPECT_EQ(metaAttr(materialMetaPrefix, "hash"), "MurmurHash3_32");
+    EXPECT_EQ(metaAttr(materialMetaPrefix, "conversion"), "uint32_to_float32");
+    EXPECT_EQ(metaAttr(materialMetaPrefix, "manifest"),
+              cryptoMaterial.manifest().toMetadata().toStdString());
 
     std::vector<float> pixels(static_cast<std::size_t>(spec.width) *
                               static_cast<std::size_t>(spec.height) *
@@ -5598,14 +5619,14 @@ TEST(ExrWriterOutputContractTest,
              std::pair{"UV.U", std::array{0.125f, 0.875f}},
              std::pair{"UV.V", std::array{0.25f, 0.75f}},
              std::pair{"Custom", std::array{9.0f, -9.0f}},
-             std::pair{"CryptoObject00.R", std::array{17.0f, 0.0f}},
-             std::pair{"CryptoObject00.G", std::array{1.0f, 0.0f}},
-             std::pair{"CryptoObject00.B", std::array{0.0f, 0.0f}},
-             std::pair{"CryptoObject00.A", std::array{0.0f, 0.0f}},
-             std::pair{"CryptoMaterial00.R", std::array{29.0f, 0.0f}},
-             std::pair{"CryptoMaterial00.G", std::array{1.0f, 0.0f}},
-             std::pair{"CryptoMaterial00.B", std::array{0.0f, 0.0f}},
-             std::pair{"CryptoMaterial00.A", std::array{0.0f, 0.0f}}}) {
+             std::pair{"CryptoObject00.red", std::array{17.0f, 0.0f}},
+             std::pair{"CryptoObject00.green", std::array{1.0f, 0.0f}},
+             std::pair{"CryptoObject00.blue", std::array{0.0f, 0.0f}},
+             std::pair{"CryptoObject00.alpha", std::array{0.0f, 0.0f}},
+             std::pair{"CryptoMaterial00.red", std::array{29.0f, 0.0f}},
+             std::pair{"CryptoMaterial00.green", std::array{1.0f, 0.0f}},
+             std::pair{"CryptoMaterial00.blue", std::array{0.0f, 0.0f}},
+             std::pair{"CryptoMaterial00.alpha", std::array{0.0f, 0.0f}}}) {
         const int index = channelIndex(name);
         ASSERT_GE(index, 0) << name;
         EXPECT_FLOAT_EQ(pixels[static_cast<std::size_t>(index)], expected[0]);
@@ -5616,12 +5637,12 @@ TEST(ExrWriterOutputContractTest,
 }
 
 TEST(ExrWriterOutputContractTest,
-     CryptomatteDraftCoverageClampsAlphaAndSuppressesZeroIds)
+     CryptomatteSidecarClampsCoverageAndSuppressesZeroIds)
 {
     QTemporaryDir outputDirectory;
     ASSERT_TRUE(outputDirectory.isValid());
     const QString path = outputDirectory.filePath(
-        QStringLiteral("cryptomatte_draft_coverage.exr"));
+        QStringLiteral("cryptomatte_sidecar_coverage.exr"));
 
     ArtifactCore::MultiChannelImage image(4, 1);
     image.addChannel(ArtifactCore::ChannelType::Alpha);
@@ -5638,15 +5659,21 @@ TEST(ExrWriterOutputContractTest,
     ArtifactCore::ImageExportOptions options;
     options.format = QStringLiteral("exr");
     options.dataType = OIIO::TypeDesc::FLOAT;
-    options.stringAttributes.insert(
-        QStringLiteral("cryptomatte/00000000/name"),
-        QStringLiteral("CryptoObject"));
-    options.stringAttributes.insert(
-        QStringLiteral("cryptomatte/00000000/manifest"),
-        QStringLiteral("{}"));
+
+    // Ranked sidecar intake owns coverage semantics: zero IDs are suppressed,
+    // coverage is clamped to [0,1], and non-positive coverage samples are
+    // rejected entirely (a zero-coverage ID cannot be represented).
+    ArtifactCore::Image::Cryptomatte::CryptoImage cryptoObject;
+    cryptoObject.fromRankedBuffers(
+        std::vector<float>{17.0f, 0.0f, 29.0f, 31.0f},
+        std::vector<float>{0.25f, 0.5f, 2.0f, -0.25f},
+        std::vector<float>{0.0f, 0.0f, 0.0f, 0.0f},
+        std::vector<float>{0.0f, 0.0f, 0.0f, 0.0f}, 4, 1);
+    cryptoObject.manifest().addEntry(QStringLiteral("LayerA"));
 
     ArtifactCore::ImageExporter exporter;
-    const auto result = exporter.writeMultiChannel(image, path, options);
+    const auto result = exporter.writeMultiChannel(image, path, options,
+                                                   &cryptoObject, nullptr);
     ASSERT_TRUE(result.success) << result.errorStage.toStdString() << ": "
                                 << result.errorMessage.toStdString();
 
@@ -5660,10 +5687,10 @@ TEST(ExrWriterOutputContractTest,
         return found == spec.channelnames.end()
             ? -1 : static_cast<int>(found - spec.channelnames.begin());
     };
-    const int idIndex = channelIndex("CryptoObject00.R");
-    const int coverageIndex = channelIndex("CryptoObject00.G");
-    const int unusedBIndex = channelIndex("CryptoObject00.B");
-    const int unusedAIndex = channelIndex("CryptoObject00.A");
+    const int idIndex = channelIndex("CryptoObject00.red");
+    const int coverageIndex = channelIndex("CryptoObject00.green");
+    const int unusedBIndex = channelIndex("CryptoObject00.blue");
+    const int unusedAIndex = channelIndex("CryptoObject00.alpha");
     ASSERT_GE(idIndex, 0);
     ASSERT_GE(coverageIndex, 0);
     ASSERT_GE(unusedBIndex, 0);
@@ -5683,7 +5710,9 @@ TEST(ExrWriterOutputContractTest,
     EXPECT_FLOAT_EQ(sample(1, coverageIndex), 0.0f);
     EXPECT_FLOAT_EQ(sample(2, idIndex), 29.0f);
     EXPECT_FLOAT_EQ(sample(2, coverageIndex), 1.0f);
-    EXPECT_FLOAT_EQ(sample(3, idIndex), 31.0f);
+    // Negative coverage was rejected at intake, so the sample is absent
+    // entirely rather than retained with zero coverage.
+    EXPECT_FLOAT_EQ(sample(3, idIndex), 0.0f);
     EXPECT_FLOAT_EQ(sample(3, coverageIndex), 0.0f);
     for (int x = 0; x < 4; ++x) {
         EXPECT_FLOAT_EQ(sample(x, unusedBIndex), 0.0f) << "pixel=" << x;
