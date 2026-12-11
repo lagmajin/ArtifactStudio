@@ -151,6 +151,20 @@ endif()
 
 project(ArtifactSuite LANGUAGES C CXX)
 
+# Cap concurrent C++ compile steps with a Ninja job pool. Individual large
+# module translation units can use several GiB of RAM each, so ninja -j alone
+# lets enough of them coincide to thrash a 32 GiB machine (observed free RAM
+# below 1 GiB during full builds). Link steps keep the default console pool.
+set(ARTIFACT_COMPILE_POOL_DEPTH "6" CACHE STRING
+    "Maximum concurrent C++ compile steps (Ninja job pool); 0 disables the pool")
+if(CMAKE_GENERATOR MATCHES "^Ninja" AND
+   ARTIFACT_COMPILE_POOL_DEPTH MATCHES "^[1-9][0-9]*$")
+    set_property(GLOBAL PROPERTY JOB_POOLS
+        "artifact_compile_pool=${ARTIFACT_COMPILE_POOL_DEPTH}")
+    set(CMAKE_JOB_POOL_COMPILE artifact_compile_pool)
+    message(STATUS "C++ compile job pool depth: ${ARTIFACT_COMPILE_POOL_DEPTH}")
+endif()
+
 # Standalone CPU lens flare look-development tool. This target is intentionally
 # isolated from the C++ modules and runtime dependencies used by the app.
 option(ARTIFACT_BUILD_LENS_FLARE_LAB "Build the standalone lens flare lab" OFF)
@@ -464,12 +478,24 @@ if(ARTIFACT_USE_SCCACHE)
     endif()
 
     if(_artifact_sccache_allowed)
+        # The WinGet-installed sccache lives under a versioned directory that
+        # find_program hints cannot name literally; glob it and hint its
+        # containing directories (HINTS entries are search directories).
+        file(GLOB _artifact_sccache_winget_candidates LIST_DIRECTORIES FALSE
+            "$ENV{LOCALAPPDATA}/Microsoft/WinGet/Packages/Mozilla.sccache_*/sccache-*/sccache.exe")
+        set(_artifact_sccache_winget_dirs "")
+        foreach(_artifact_sccache_winget_candidate IN LISTS _artifact_sccache_winget_candidates)
+            get_filename_component(_artifact_sccache_winget_dir
+                "${_artifact_sccache_winget_candidate}" DIRECTORY)
+            list(APPEND _artifact_sccache_winget_dirs "${_artifact_sccache_winget_dir}")
+        endforeach()
         find_program(SCCACHE_PROGRAM
             NAMES sccache sccache.exe
             HINTS
                 "${VCPKG_INSTALLED}/tools/sccache"
                 "${VCPKG_ROOT}/installed/x64-windows/tools/sccache"
                 "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows/tools/sccache"
+                ${_artifact_sccache_winget_dirs}
         )
         if(SCCACHE_PROGRAM)
             set(CMAKE_C_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}" CACHE STRING "" FORCE)
@@ -917,11 +943,20 @@ block()
     if(ARTIFACT_USE_SCCACHE AND ARTIFACT_USE_SCCACHE_DILIGENT_WITH_CLANG_CL AND
        ARTIFACT_COMPILER_CLANG_CL AND
        NOT ARTIFACT_USE_SCCACHE_WITH_CLANG_CL)
+        file(GLOB _artifact_sccache_winget_candidates LIST_DIRECTORIES FALSE
+            "$ENV{LOCALAPPDATA}/Microsoft/WinGet/Packages/Mozilla.sccache_*/sccache-*/sccache.exe")
+        set(_artifact_sccache_winget_dirs "")
+        foreach(_artifact_sccache_winget_candidate IN LISTS _artifact_sccache_winget_candidates)
+            get_filename_component(_artifact_sccache_winget_dir
+                "${_artifact_sccache_winget_candidate}" DIRECTORY)
+            list(APPEND _artifact_sccache_winget_dirs "${_artifact_sccache_winget_dir}")
+        endforeach()
         find_program(SCCACHE_PROGRAM NAMES sccache sccache.exe
             HINTS
                 "${VCPKG_INSTALLED}/tools/sccache"
                 "${VCPKG_ROOT}/installed/x64-windows/tools/sccache"
-                "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows/tools/sccache")
+                "${CMAKE_BINARY_DIR}/vcpkg_installed/x64-windows/tools/sccache"
+                ${_artifact_sccache_winget_dirs})
         if(SCCACHE_PROGRAM)
             set(CMAKE_C_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
             set(CMAKE_CXX_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
@@ -1210,10 +1245,12 @@ add_subdirectory(ArtifactCore)
 if(TARGET ArtifactCoreText AND NOT TARGET ArtifactCoreTextRuntime)
     add_library(ArtifactCoreTextRuntime ALIAS ArtifactCoreText)
 endif()
-if(ARTIFACT_COMPILER_CLANG_GNU)
-    # ArtifactCore's module targets disable GNU language extensions. Preserve
-    # that setting for subsequent local subprojects so their BMIs can import
-    # ArtifactCore's BMIs without a C++ language-mode mismatch.
+if(ARTIFACT_COMPILER_CLANG_GNU OR ARTIFACT_COMPILER_CLANG_CL OR
+   ARTIFACT_COMPILER_MSVC_CL)
+    # Keep subsequent local targets aligned with ArtifactCore's C++ module
+    # extension mode (CXX_EXTENSIONS OFF) to avoid duplicate BMI compatibility
+    # builds. CMake's module usage hash includes CXX_EXTENSIONS, so consumers
+    # inheriting the default ON would rebuild every provider module.
     set(CMAKE_CXX_EXTENSIONS OFF)
 endif()
 if(ARTIFACT_COMPILER_CLANG_GNU AND WIN32)
@@ -1268,6 +1305,11 @@ if(ARTIFACT_COMPILER_CLANG_CL AND WIN32)
 endif()
 add_subdirectory(ArtifactWidgets)
 add_subdirectory(Artifact)
+# Keep the UI capture executable as an explicit target while excluding its
+# additional application link from the default build when tests are disabled.
+if(NOT ARTIFACT_BUILD_TESTS AND TARGET ArtifactUiTest)
+    set_property(TARGET ArtifactUiTest PROPERTY EXCLUDE_FROM_ALL TRUE)
+endif()
 # Temporary local escape hatch: the Artifact child repository's
 # ArtifactPythonAPI.cpp does not compile at HEAD (toBool/toDouble take
 # std::string but are called with QString). The child repository must not be
@@ -1546,7 +1588,7 @@ if(ARTIFACT_BUILD_PRECOMPOSE_VIEWER)
     set_target_properties(ArtifactPrecomposeViewer PROPERTIES
         CXX_STANDARD 23 CXX_STANDARD_REQUIRED ON
         RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>")
-    target_compile_options(ArtifactPrecomposeViewer PRIVATE /utf-8 /EHsc /WX- /wd5050 /permissive-)
+    target_compile_options(ArtifactPrecomposeViewer PRIVATE /utf-8 /EHsc /WX- /wd5050 /permissive- $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>)
     add_custom_command(TARGET ArtifactPrecomposeViewer POST_BUILD
         COMMAND "${CMAKE_COMMAND}" -E copy_if_different
             $<TARGET_RUNTIME_DLLS:ArtifactPrecomposeViewer>
@@ -1661,11 +1703,6 @@ if(ARTIFACT_BUILD_COMPOSITION_MOTION_PATH_TEST AND ARTIFACT_FRONTEND_MSVC AND CM
         "/reference;Channel=${CMAKE_BINARY_DIR}/ArtifactCore/CMakeFiles/ArtifactCore.dir/Channel.ifc"
         "/reference;Core.ArtifactString=${CMAKE_BINARY_DIR}/ArtifactCore/CMakeFiles/ArtifactCore.dir/Core.ArtifactString.ifc"
         "/reference;Memory.SharedPtr=${CMAKE_BINARY_DIR}/ArtifactCore/CMakeFiles/ArtifactCore.dir/Memory.SharedPtr.ifc")
-    set_property(SOURCE
-        "${CMAKE_CURRENT_SOURCE_DIR}/ArtifactCore/src/Codec/MFEncoder.cpp"
-        TARGET_DIRECTORY ArtifactCore
-        APPEND PROPERTY COMPILE_OPTIONS
-        "/reference;Codec.MFEncoder=${CMAKE_BINARY_DIR}/ArtifactCore/CMakeFiles/ArtifactCore.dir/Codec.MFEncoder.ifc")
 endif()
 if(ARTIFACT_BUILD_COMPOSITION_MOTION_PATH_TEST)
     if(NOT WIN32)
@@ -2142,14 +2179,14 @@ if(ARTIFACT_BUILD_PLUGIN_HOST_SMOKE_TEST)
         LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/$<CONFIG>/clap-test"
     )
     if(ARTIFACT_FRONTEND_MSVC)
-        target_compile_options(ArtifactClapHostTestPlugin PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc)
+        target_compile_options(ArtifactClapHostTestPlugin PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>)
     endif()
     add_library(ArtifactVst3HostTestPlugin MODULE
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/Artifact/FakeVst3Plugin.cpp"
     )
     target_link_libraries(ArtifactVst3HostTestPlugin PRIVATE ArtifactCoreVST3)
     if(ARTIFACT_FRONTEND_MSVC)
-        target_compile_options(ArtifactVst3HostTestPlugin PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc)
+        target_compile_options(ArtifactVst3HostTestPlugin PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>)
     endif()
     set_target_properties(ArtifactVst3HostTestPlugin PROPERTIES
         PREFIX ""
@@ -2334,5 +2371,37 @@ if(ARTIFACT_ENABLE_EDIT_SEQUENCE_FUZZ_TEST)
             LABELS "stress;integration;edit-sequence"
             TIMEOUT 180
         )
+    endforeach()
+endif()
+
+# Targets defined directly in this directory (viewer/test executables and
+# plugins) historically received only a subset of the MSVC module compile
+# options. Their usage hashes then differed from every provider target and
+# CMake generated compatibility (synth) BMI rebuilds of all imported modules.
+# Apply the unified option set to all of them at the end of this file.
+if(ARTIFACT_COMPILER_MSVC_CL)
+    get_property(_artifact_root_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_root_target IN LISTS _artifact_root_dir_targets)
+        get_target_property(_artifact_root_target_type ${_artifact_root_target} TYPE)
+        get_target_property(_artifact_root_target_alias ${_artifact_root_target} ALIASED_TARGET)
+        if(NOT _artifact_root_target_alias AND
+           _artifact_root_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_root_target} PRIVATE
+                /WX- /wd5050 /permissive- /EHsc
+                /std:c++latest /experimental:module
+                "/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h")
+        endif()
+    endforeach()
+endif()
+if(MSVC AND _artifact_std_ifc)
+    get_property(_artifact_root_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_root_target IN LISTS _artifact_root_dir_targets)
+        get_target_property(_artifact_root_target_type ${_artifact_root_target} TYPE)
+        get_target_property(_artifact_root_target_alias ${_artifact_root_target} ALIASED_TARGET)
+        if(NOT _artifact_root_target_alias AND
+           _artifact_root_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_root_target} PRIVATE
+                "/reference;std=${_artifact_std_ifc}")
+        endif()
     endforeach()
 endif()

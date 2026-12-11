@@ -22,6 +22,7 @@ import Artifact.Layer.InitParams;
 import Artifact.Layers.SolidImage;
 import Color.Float;
 import Frame.Range;
+import Math.Interpolation.Types;
 import Physics.System;
 import Physics2D;
 import Property.Abstract;
@@ -144,6 +145,7 @@ TEST(CompositionPhysics2DContractTest,
         QStringLiteral("transform.position.x"));
     const auto rotation = layer->getProperty(
         QStringLiteral("transform.rotation"));
+    static_cast<void>(layer->getComponentPropertyGroups());
     const auto bodyType = layer->getProperty(
         QStringLiteral("component.collision.bodyType"));
     ASSERT_TRUE(positionX);
@@ -257,7 +259,7 @@ TEST(CompositionPhysics2DContractTest,
     QJsonArray invalidRigidFrames =
         preBoundaryBake.value(QStringLiteral("rigidFrames")).toArray();
     ASSERT_FALSE(invalidRigidFrames.isEmpty());
-    QJsonObject invalidFrame = invalidRigidFrames.front().toObject();
+    QJsonObject invalidFrame = invalidRigidFrames.at(0).toObject();
     invalidFrame.insert(QStringLiteral("frame"), QStringLiteral("-1"));
     invalidRigidFrames[0] = invalidFrame;
     preBoundaryBake.insert(QStringLiteral("rigidFrames"), invalidRigidFrames);
@@ -269,10 +271,12 @@ TEST(CompositionPhysics2DContractTest,
             .value(QStringLiteral("rigidFrames")).toArray();
     ASSERT_EQ(sequentialSnapshots.size(), 13);
     EXPECT_EQ(sequentialSnapshots, directForwardSnapshots);
-    const QJsonArray firstBodies = sequentialSnapshots.front().toObject()
+    const QJsonArray firstBodies = sequentialSnapshots.at(0).toObject()
         .value(QStringLiteral("state")).toObject()
         .value(QStringLiteral("bodies")).toArray();
-    const QJsonArray lastBodies = sequentialSnapshots.back().toObject()
+    const QJsonObject lastFrame =
+        sequentialSnapshots.at(sequentialSnapshots.size() - 1).toObject();
+    const QJsonArray lastBodies = lastFrame
         .value(QStringLiteral("state")).toObject()
         .value(QStringLiteral("bodies")).toArray();
     ASSERT_EQ(firstBodies.size(), 3);
@@ -289,7 +293,6 @@ TEST(CompositionPhysics2DContractTest,
             firstPosition != lastPosition;
     }
     EXPECT_TRUE(anyBodyMoved);
-    const QJsonObject lastFrame = sequentialSnapshots.back().toObject();
     bool contactCountOk = false;
     const qulonglong contactEventCount = lastFrame
         .value(QStringLiteral("contactEventCount")).toString()
@@ -351,8 +354,8 @@ TEST(CompositionPhysics2DContractTest,
     const auto restored =
         Artifact::ArtifactAbstractComposition::fromJson(composition.toJson());
     ASSERT_TRUE(restored);
-    EXPECT_EQ(restored->frameRange().start().framePosition(), -10);
-    EXPECT_EQ(restored->frameRange().end().framePosition(), 20);
+    EXPECT_EQ(restored->frameRange().start(), -10);
+    EXPECT_EQ(restored->frameRange().end(), 20);
     EXPECT_EQ(restored->physics2DSimulationStartFrame(), -4);
 }
 

@@ -1,4 +1,4 @@
-**最終更新:** 2026-09-02
+**最終更新:** 2026-12-11
 
 # MILESTONE: Out-of-Process プロキシ生成ワーカー（ArtifactProxyWorker）
 
@@ -197,3 +197,51 @@ host は worker 起動前に既存 final proxy を job 固有の退避ファイ�
 4. Proxy Manager adapter と queue polling
 5. project 反映・cancel・stale 防止
 6. 実機受入後に、汎用 worker へ広げるか判断
+
+## 設計検討: Media Foundation 実装の共通化（2026-12-11 追記、実装済み・ビルド未検証）
+
+### 現状の重複（確認できた事実）
+
+- `ArtifactCore` の `MFFrameExtractor` は SourceReader 生成（RGB32 変換）、seek + `ReadSample`、nearest-neighbor リサイズ、インスタンス単位の COM/MF 初期化・解放を持つ。利用側は `MediaPlaybackController` の MediaFoundation バックエンドのみ。
+- `ArtifactProxyWorker.cpp` の `generateWithMediaFoundation()` は関数スコープの `CoInitializeEx(MTA)` + `MFStartup`、SourceReader（RGB32）、SinkWriter による H.264 MP4 書出し（4Mbps、偶数寸法、最小 64px/axis クランプ）、逐次 `ReadSample` ループ、フレーム毎の cancel 監視、CPU nearest-neighbor リサイズの複製、HRESULT の理由文字列化を持つ。
+- 両者のリサイズ（nearest-neighbor の座標計算）と Reader の RGB32 設定が重複している。一方で Worker 側にしかないもの（SinkWriter、64px クランプ、逐次読み、cancel 契約）も多い。
+- Worker は `ArtifactCore` をリンクしない独立 exe である（`Artifact/CMakeLists.txt` の `ArtifactProxyWorker` は Qt6::Core + FFmpeg + MF ライブラリのみ）。これは失敗隔離と単独配布のための設計であり、Core へ寄せて巨大 DLL 依存を背負わせる案はこの前提を損なう。
+
+### 方針案（推奨）
+
+小さな共通ライブラリ（静的または OBJECT ライブラリ、Windows 限定）を新設し、Core と Worker の両方がリンクする。Worker はモジュール化せず現行の単一 `main` 構成を維持する。
+
+共通化する部品の候補:
+
+- `MfSession`（RAII）: COM + `MFStartup`/`MFShutdown` の所有。`RPC_E_CHANGED_MODE` の場合は所有しない（2026-12-11 に Core 側で修正した解放バグの再発防止をここに集約する）。
+- `MfVideoReader`: 開く（属性はハードウェア変換と Advanced Video Processing）、RGB32 変換設定、幅・高さ・fps・duration・ネイティブサブタイプから求めた codec 名の取得。seek と empty sample の再試行は Extractor 固有の挙動として Core 側に残す。
+- `MfH264Writer`: SinkWriter の生成、H.264 出力タイプ（偶数寸法、最小 64px/axis クランプ、bitrate、fps/PAR）、`BeginWriting`/`WriteSample`/`Finalize`。
+- nearest-neighbor リサイズ（BGRA 前提を明記）。
+
+Worker 側は `generateWithMediaFoundation()` を上記部品を呼ぶ薄いラッパにし、既存契約（逐次読み、フレーム毎 cancel、失敗・cancel 時の partial 削除、HRESULT 理由、映像のみ）をそのまま維持する。進捗コールバックが現行 MF 経路にない点は、共通化のついでに任意コールバックとして追加できる（必須ではない）。
+
+### 不採用案
+
+- Worker から `ArtifactCore` をリンクする案: 起動・配布コストと障害隔離の前提を壊すため不採用。
+- ヘッダオンリーの共通化: MF 型の露出範囲が広がり、両 target での重複コンパイルも残るため、ライブラリ化より劣る。
+- 現状維持（重複許容）: 変更コストは最小だが、リサイズや Reader 設定の乖離が今後も拡大する。
+
+### 移行手順案
+
+1. 共通ライブラリを新設し、`MfSession` / Reader / Writer / リサイズを移植する。
+2. Worker を先に共通部品へ切り替え、既存の `tools/proxy_worker_smoke_test.py`（mediaFoundation の eighth、audioReencode 拒否、cancel、auto fallback、ProRes 入力失敗）と `ProxyWorkerProtocolTest` の Media Foundation 関連テストで回帰を確認する。
+3. Core の `MFFrameExtractor` を `MfVideoReader` 利用へ置き換え、MF バックエンド再生をスモーク確認する。その後で重複実装を削除する。
+
+### リスク・未確認
+
+- H.264 MFT エンコーダが存在しない環境での失敗理由（HRESULT 文字列）の維持方法。
+- `GetCurrentMediaType`（変換前）がコンテナによっては非圧縮タイプを返す可能性（`codecName_` の空振り。Core 側に同種の仮説を記録済み）。
+- 共通ライブラリの配置先（`ArtifactCore` 配下にするか `Artifact` 配下の小 target にするか）は、Worker が子リポジトリをまたいでリンクすることになるため、CMake 構成の設計レビューが別途必要。
+- 本節は設計案であり、実装・ビルド・テストは未実施。今後の実装可否は動画対応の優先順位（後回し方針）と合わせて判断する。
+
+### 実装記録（2026-12-11）
+
+- 推奨案のライブラリ化ではなく、まず `ArtifactCore/include/Codec/MFSupport.hpp` のヘッダオンリー共通部品（`Session` / `VideoReader` / `H264Writer` / `ResizeNearestBGRARow` / `CodecNameForSubtype`）として実装した。子リポジトリをまたぐ新規 target の可視性と、ビルド検証なしでの CMake 変更リスクを避けるための逸脱であり、小さな1 TUの重複コンパイルを受け入れる。静的ライブラリへの昇格は、ビルド検証が通った後の別作業とする。
+- Worker の `generateWithMediaFoundation()` と Core の `MFFrameExtractor::Impl` の両方を共通部品へ切り替え、Reader 生成・SinkWriter 生成・nearest-neighbor リサイズ・codec 名写像・COM/MF 解放の重複を除去した。Worker には `../ArtifactCore/include` の include ディレクトリを追加した（Core はリンクしない）。
+- 挙動の差分として、`VideoReader` は frame rate / duration の取得失敗を致命エラーにせず既定値で継続する（従来の Core 実装は失敗時に開けなかった。Worker の従来実装は frame rate 不在を 30/1 で代替していたため、そちらに寄せた）。
+- ビルド・configure・テストは未実施（AGENTS.md のビルド禁止）。次に確認すべきことは、ArtifactCore と ArtifactProxyWorker のビルド、`tools/proxy_worker_smoke_test.py` の mediaFoundation 経路、および MF バックエンド再生のスモークである。

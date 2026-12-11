@@ -14,9 +14,9 @@ set_target_properties(ArtifactVideoPreviewBench PROPERTIES
 )
 
 if(MSVC AND CMAKE_CXX_COMPILER_ID STREQUAL "MSVC")
-    target_compile_options(ArtifactVideoPreviewBench PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP /WX- /wd5050 /permissive- /EHsc)
+    target_compile_options(ArtifactVideoPreviewBench PRIVATE /Zf /Zc:__cplusplus /utf-8 /MP /WX- /wd5050 /permissive- /EHsc $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>)
 elseif(ARTIFACT_FRONTEND_MSVC)
-    target_compile_options(ArtifactVideoPreviewBench PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc /utf-8)
+    target_compile_options(ArtifactVideoPreviewBench PRIVATE /WX- /wd5050 /Zc:__cplusplus /permissive- /EHsc /utf-8 $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>)
 endif()
 
 if(WIN32)
@@ -49,4 +49,7 @@ if(WIN32)
             -P "${CMAKE_SOURCE_DIR}/Artifact/cmake/CopyQtPlatformPlugin.cmake"
         VERBATIM
     )
+endif()
+if(MSVC AND _artifact_std_ifc)
+    target_compile_options(ArtifactVideoPreviewBench PRIVATE "/reference;std=${_artifact_std_ifc}")
 endif()

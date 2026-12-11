@@ -9,5 +9,9 @@ set_target_properties(ArtifactFogHdrLab PROPERTIES
 )
 
 if(ARTIFACT_FRONTEND_MSVC)
-    target_compile_options(ArtifactFogHdrLab PRIVATE /Zf /Zc:__cplusplus /utf-8)
+    target_compile_options(ArtifactFogHdrLab PRIVATE /Zf /Zc:__cplusplus /utf-8 /WX- /wd5050 /permissive- /EHsc $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module> $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>)
+endif()
+
+if(MSVC AND _artifact_std_ifc)
+    target_compile_options(ArtifactFogHdrLab PRIVATE "/reference;std=${_artifact_std_ifc}")
 endif()

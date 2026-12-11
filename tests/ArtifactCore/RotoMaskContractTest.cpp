@@ -1,6 +1,7 @@
 #include <gtest/gtest.h>
 
 #include <QPointF>
+#include <QRectF>
 
 #include <algorithm>
 #include <array>

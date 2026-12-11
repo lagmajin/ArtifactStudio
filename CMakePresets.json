@@ -38,7 +38,9 @@
             "cacheVariables": {
                 "DILIGENT_NO_RADIENT": "ON",
                 "VCPKG_INSTALLED_DIR": "${sourceDir}/out/vcpkg_installed",
-                "ARTIFACT_DEPLOY_DIR": "C:/Users/lagma/Desktop/Artifact"
+                "ARTIFACT_DEPLOY_DIR": "C:/Users/lagma/Desktop/Artifact",
+                "ARTIFACT_USE_LLD": "ON",
+                "ARTIFACT_LLD_THREADS": "8"
             }
         },
         {
@@ -46,7 +48,11 @@
             "displayName": "x64 Debug (MSVC compatibility agent build)",
             "inherits": "x64-Debug-MSVC",
             "binaryDir": "${sourceDir}/out/build/x64-Debug-Agent",
-            "installDir": "${sourceDir}/out/install/x64-Debug-Agent"
+            "installDir": "${sourceDir}/out/install/x64-Debug-Agent",
+            "cacheVariables": {
+                "ARTIFACT_BUILD_TESTS": "OFF",
+                "ARTIFACT_ENABLE_RAY_TRACING_TEST": "OFF"
+            }
         },
         {
             "name": "x64-Debug-Tests-MSVC",
@@ -86,7 +92,10 @@
                 "VCPKG_TARGET_TRIPLET": "x64-windows",
                 "VCPKG_INSTALLED_DIR": "C:/vcpkg/installed",
                 "VCPKG_MANIFEST_MODE": "OFF",
-                "ARTIFACT_DEPLOY_DIR": "C:/Users/lagma/Desktop/Artifact"
+                "ARTIFACT_DEPLOY_DIR": "C:/Users/lagma/Desktop/Artifact",
+                "ARTIFACT_USE_LLD": "ON",
+                "ARTIFACT_LLD_THREADS": "8",
+                "ARTIFACT_USE_SCCACHE_DILIGENT_WITH_CLANG_CL": "ON"
             },
             "environment": {
                 "PATH": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin;$penv{PATH}"
@@ -118,7 +127,11 @@
             "displayName": "x64 Debug (shared modified Clang 24 agent build)",
             "inherits": "x64-Debug",
             "binaryDir": "${sourceDir}/out/build/x64-Debug-Agent-Clang24SLOC",
-            "installDir": "${sourceDir}/out/install/x64-Debug-Agent-Clang24SLOC"
+            "installDir": "${sourceDir}/out/install/x64-Debug-Agent-Clang24SLOC",
+            "cacheVariables": {
+                "ARTIFACT_BUILD_TESTS": "OFF",
+                "ARTIFACT_ENABLE_RAY_TRACING_TEST": "OFF"
+            }
         },
         {
             "name": "x64-Debug-Tests",
@@ -222,12 +235,20 @@
         {
             "name": "x64-Debug-Agent",
             "configurePreset": "x64-Debug-Agent",
-            "jobs": 8
+            "jobs": 8,
+            "environment": {
+                "SCCACHE_DIR": "${sourceDir}/out/sccache-cache",
+                "SCCACHE_CACHE_SIZE": "24G"
+            }
         },
         {
             "name": "x64-Debug-Tests",
             "configurePreset": "x64-Debug-Tests",
-            "jobs": 4
+            "jobs": 4,
+            "environment": {
+                "SCCACHE_DIR": "${sourceDir}/out/sccache-cache",
+                "SCCACHE_CACHE_SIZE": "24G"
+            }
         }
     ],
     "testPresets": [

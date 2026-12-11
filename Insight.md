@@ -1498,3 +1498,24 @@
 - **価値または懸念:** 残存synth_0系統（Core 1,104 edges＋split lib/Widgets側約800 edges）は、解消できればさらに約2割のgraph削減が見込めるが、INTERFACE同一性の仕組み解明（reproでの完全再現）が先決。UiTest 39失敗はソース側の直接include/import衛生の問題で、AGENTS.mdの「使うファイル側で直接include」ルールに沿った修正がユーザー作業側で必要。
 - **次に確認すべきこと:** (a) vcpkg onnxruntime修復後に既存ツリーで再configure・ビルドが通ること。(b) synth_0候補策（PUBLIC include追加）のgraph再計数と検証ビルド。(c) MSVCレーンでのsynth数（/Zf・/MP・/experimental:module・/FI の扱いが別途必要）。(d) Artifact.exe フルビルドのwall timeとピークRAM。(e) テストexe 406本の EXCLUDE_FROM_ALL 化／feature単位統合、RenderController系142imports最小化、ハブ `.ixx` の実装逃がし（残存の大きい方から）。
 - **未検証:** Artifact.exe フルビルド、synth_0解消策、MSVCレーンgraph、-j8ピークRAM。UiTest 39失敗の根本原因カテゴリは「直接include/import不足の既存ソース問題」と特定できたが、個別TUの修正要否はユーザー作業中のため未実施。
+
+## 2026-12-11: Media Foundation 保守的整備 — 死骸スタブ削除とCOM解放バグ修正
+
+- **関連:** `ArtifactCore/include/Codec/MFFrameExtractor.ixx`、`src/Codec/MFFrameExtractor.cpp`、削除した `include/Codec/MFEncoder.ixx` / `src/Codec/MFEncoder.cpp`、`cmake/ArtifactCoreSources.cmake`、`cmake/ArtifactCoreModuleReferences.cmake`、ルート `CMakeLists.txt`。利用側は `ArtifactCore/src/Media/MediaPlaybackController.cpp`（MFバックエンド）と `Artifact/src/Worker/ArtifactProxyWorker.cpp` の独立MFトランスコード。
+- **確認できた事実:** (1) `Codec.MFEncoder` は呼出ゼロの未完成スタブ（`close()` 空、ストリーム追加・Finalize なし）で、`using MFEncoder = MFFrameExtractor` エイリアスと同名の `MfEncoderEnumerator` が2モジュールに二重定義されていた（片方は COM/MF 解放漏れ、片方は無条件 `CoUninitialize`）。(2) `MFFrameExtractor::Impl` は `RPC_E_CHANGED_MODE` 時にも `CoUninitialize()` を呼ぶバグがあり、スレッドが STA の環境（Qt GUIスレッド等）で呼出元のCOM参照カウントを壊し得た。(3) 公開 `.ixx` が `mfapi.h` 等を露出していたが、呼出側は MF 型を一切使っていなかった。
+- **実施したこと:** スタブと二重Enumerator・エイリアスを削除、公開 `.ixx` から MF ヘッダを除去（宣言は従来通り）、COM初期化成否の扱いを `SUCCEEDED(hr)` のみに修正しエラーにHRESULTを含めた、`extractFrameRange` の step<=0 ガード、利用ガイドを UTF-8 化して訂正。ProxyWorker の MF 実装は正しい COM 扱いのため無変更。
+- **価値または懸念:** 今後 MF エンコーダが必要になったら、スタブの復活ではなく ProxyWorker の SinkWriter 経路を Core へ切り出す設計から始めるのが安全（未検証の仮説）。その後 `codecName_` も設定するようにした。変換前の `GetCurrentMediaType` からネイティブサブタイプを捕捉し、圧縮コーデック（h264/hevc/vp8/vp9/av1/mpeg2/mpeg4/h263/wmv2/wmv3/vc1/mjpeg）のみ FFmpeg 形式の名前へ写像する。ただし SourceReader が変換前に非圧縮タイプを返すコンテナでは空のままになる可能性があり（仮説、未検証）、実機で代表ファイルを開いて `getCodecName()` を確認する必要がある。
+- **次に確認すべきこと:** ビルド許可後に ArtifactCore と ArtifactProxyWorker のビルド、および MF バックエンドでの動画開閉・フレーム抽出、ProxyWorker の `mediaFoundation` 経路の既存テスト（`ProxyWorkerProtocolTest.MediaFoundationAudioReencodeRejectionPreservesExistingOutput`）実行。
+- **未検証:** ビルド・configure・テストは全て未実施（AGENTS.md のビルド禁止）。検証は静的差分確認と参照残りゼロの機械検査のみ。
+
+### 追記（2026-12-11 後続）: MFデコードのseek精度と堅牢化
+
+- **実施したこと:** `MFFrameExtractor::Impl::open()` を Reader 生成ヘルパ `openReader(path, useHardware)` に分離し、ハードウェア変換で開けなかった場合はソフトウェア変換で1回だけ再試行するようにした。失敗時は両attemptのHRESULTを含むエラーを返す。`extractFrame()` は seek 後に目標時刻より前のサンプルを読み捨て（上限300試行）、目標を含むフレームまたは直前フレームを返すようになり、空サンプル時は実際に1ms待機するようになった（旧コードはコメントと違い待機なしで12回空転していた）。
+- **仮説（未検証）:** SourceReader の seek がキーフレームから復号を開始し逐次サンプルを返す前提で読み捨てを設計した。実際は seek 位置のサンプルが直接返る実装（MRU等）でも、許容幅（1フレーム間隔）内はそのまま採用されるため壊れない想定だが、長 GOP（300フレーム超）では目標前のフレームを返す劣化があり得る。
+- **未検証:** ビルド・実ファイルでの seek 精度確認（異なるGOP・可変fps・ハードウェア変換が拒否される環境）は全て未実施。次に確認すべきことはビルド許可後の、MFバックエンドでの任意フレーム表示が要求番号と一致することの実機確認。
+
+### 追記（2026-12-11 後続2）: MF回転メタデータ対応
+
+- **実施したこと:** `VideoReader` が `MF_MT_VIDEO_ROTATION` を変換前の型と変換後の型から取得（変換後を優先）し、`MFFrameExtractor` がピクセルを時計回りに回転して表示向きの寸法で返し、`getWidth()/getHeight()` も表示寸法を返すようにした。`ExtractedFrame::rotationDegrees` と `getRotationDegrees()` を追加。呼出側（`MediaPlaybackController`）は変更なしで、メタデータの解像度とフレームが揃う。
+- **仮説（未検証）:** (1) 回転方向は「時計回り」として実装したが、MFの値の解釈が逆の場合は90/270が入れ替わる。縦動画フィクスチャでの実機確認が必要。(2) Advanced Video Processing 等が既にピクセルを回転済みで、かつ属性も残っている場合は二重回転になる。変換後の型に属性が残る場合は未回転とみなす設計だが、実挙動は未確認。(3) 変換後のフレームデータは回転前に tight packing である前提で回転している（自コード経路では成立）。
+- **未検証:** ビルド・実ファイル確認は全て未実施。
