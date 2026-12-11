@@ -5,7 +5,9 @@
 #include <algorithm>
 #include <array>
 #include <cstddef>
+#include <limits>
 #include <tuple>
+#include <utility>
 #include <vector>
 
 import Core.Mask.RotoMask;
@@ -24,9 +26,10 @@ TEST(RotoMaskContractTest, VertexIdsRemainUniqueAfterReverseAndSubsequentEdits)
     mask.reverse();
     const auto reversedIds = mask.vertexIDs();
     ASSERT_EQ(reversedIds.size(), 3u);
-    EXPECT_NE(reversedIds[0], third);
-    EXPECT_NE(reversedIds[1], second);
-    EXPECT_NE(reversedIds[2], first);
+    // reverse は頂点IDを保持し、パス順序だけを反転する
+    EXPECT_EQ(reversedIds[0], third);
+    EXPECT_EQ(reversedIds[1], second);
+    EXPECT_EQ(reversedIds[2], first);
     EXPECT_EQ(mask.vertexPosition(reversedIds[0], 0.0), QPointF(5.0, 6.0));
     EXPECT_EQ(mask.vertexPosition(reversedIds[1], 0.0), QPointF(5.0, 2.0));
     EXPECT_EQ(mask.vertexPosition(reversedIds[2], 0.0), QPointF(1.0, 2.0));
@@ -361,4 +364,133 @@ TEST(RotoMaskContractTest,
         EXPECT_NEAR(actual[pixel], expected[pixel], 1.0e-6f)
             << "pixel=" << pixel;
     }
+}
+
+TEST(RotoMaskContractTest, InsertVertexAfterPlacesVertexInPathOrder)
+{
+    RotoMask mask;
+    const auto a = mask.addVertex(QPointF(0.0, 0.0));
+    const auto b = mask.addVertex(QPointF(10.0, 0.0));
+    const auto c = mask.addVertex(QPointF(10.0, 10.0));
+
+    const auto inserted = mask.insertVertexAfter(a, QPointF(5.0, 0.0),
+                                                 QPointF(-1.0, 0.0), QPointF(1.0, 0.0));
+    EXPECT_EQ(mask.vertexIDs(),
+              (std::vector<RotoMask::VertexID>{a, inserted, b, c}));
+
+    const auto vertices = mask.sampleVertices(0.0);
+    ASSERT_EQ(vertices.size(), 4u);
+    EXPECT_EQ(vertices[0].position, QPointF(0.0, 0.0));
+    EXPECT_EQ(vertices[1].position, QPointF(5.0, 0.0));
+    EXPECT_EQ(vertices[1].inTangent, QPointF(-1.0, 0.0));
+    EXPECT_EQ(vertices[1].outTangent, QPointF(1.0, 0.0));
+    EXPECT_EQ(vertices[2].position, QPointF(10.0, 0.0));
+    EXPECT_EQ(vertices[3].position, QPointF(10.0, 10.0));
+
+    // 末尾の直後への挿入も末尾に追加される
+    const auto tail = mask.insertVertexAfter(c, QPointF(0.0, 10.0));
+    EXPECT_EQ(mask.vertexIDs().back(), tail);
+
+    // 不明なIDを指定した場合は末尾に追加される
+    const auto unknown = mask.insertVertexAfter(9999, QPointF(20.0, 20.0));
+    EXPECT_EQ(mask.vertexIDs().back(), unknown);
+    EXPECT_EQ(mask.vertexCount(), 6);
+}
+
+TEST(RotoMaskContractTest, ReversePreservesVertexIdentity)
+{
+    RotoMask mask;
+    const auto a = mask.addVertex(QPointF(0.0, 0.0), QPointF(-1.0, 0.0),
+                                  QPointF(2.0, 0.0));
+    const auto b = mask.addVertex(QPointF(10.0, 0.0), QPointF(-2.0, 1.0),
+                                  QPointF(1.0, 1.0));
+    const auto c = mask.addVertex(QPointF(10.0, 10.0));
+    mask.setVertexPosition(a, QPointF(0.0, 0.0), 0.0);
+    mask.setVertexPosition(a, QPointF(1.0, 1.0), 10.0);
+
+    mask.reverse();
+
+    // IDは保持されたまま、パス順序だけが反転する
+    EXPECT_EQ(mask.vertexIDs(), (std::vector<RotoMask::VertexID>{c, b, a}));
+    EXPECT_EQ(mask.vertexPosition(a, 0.0), QPointF(0.0, 0.0));
+    EXPECT_EQ(mask.vertexPosition(a, 10.0), QPointF(1.0, 1.0));
+    EXPECT_EQ(mask.inTangent(a, 0.0), QPointF(2.0, 0.0));
+    EXPECT_EQ(mask.outTangent(a, 0.0), QPointF(-1.0, 0.0));
+
+    // 反転後も既存IDで編集できる
+    mask.setVertexPosition(a, QPointF(3.0, 3.0), 0.0);
+    EXPECT_EQ(mask.vertexPosition(a, 0.0), QPointF(3.0, 3.0));
+}
+
+TEST(RotoMaskContractTest, BoundingBoxFollowsCurveExtremaAndPadding)
+{
+    RotoMask mask;
+    mask.setClosed(false);
+    mask.addVertex(QPointF(0.0, 0.0), QPointF(0.0, 0.0), QPointF(0.0, -10.0));
+    mask.addVertex(QPointF(10.0, 0.0), QPointF(0.0, -10.0), QPointF(0.0, 0.0));
+
+    // 3次ベジェ y(t) = -30 * t * (1-t) の最小値は t=0.5 で -7.5（アンカー範囲外）
+    const QRectF curveBox = mask.boundingBox(0.0);
+    EXPECT_NEAR(curveBox.top(), -7.5, 1.0e-6);
+    EXPECT_NEAR(curveBox.bottom(), 0.0, 1.0e-6);
+    EXPECT_NEAR(curveBox.left(), 0.0, 1.0e-6);
+    EXPECT_NEAR(curveBox.right(), 10.0, 1.0e-6);
+
+    mask.setFeather(2.0f, 0.0);
+    mask.setExpansion(1.0f, 0.0);
+    const QRectF paddedBox = mask.boundingBox(0.0);
+    EXPECT_NEAR(paddedBox.top(), -10.5, 1.0e-6);
+    EXPECT_NEAR(paddedBox.left(), -3.0, 1.0e-6);
+    EXPECT_NEAR(paddedBox.bottom(), 3.0, 1.0e-6);
+    EXPECT_NEAR(paddedBox.right(), 13.0, 1.0e-6);
+}
+
+TEST(RotoMaskContractTest, MovedFromMaskRemainsUsable)
+{
+    RotoMask source;
+    source.addVertex(QPointF(1.0, 1.0));
+    source.setOpacity(0.5f, 0.0);
+
+    RotoMask moved = std::move(source);
+    EXPECT_EQ(source.vertexCount(), 0);
+    EXPECT_EQ(moved.vertexCount(), 1);
+    EXPECT_FLOAT_EQ(moved.opacity(0.0), 0.5f);
+
+    const auto added = source.addVertex(QPointF(2.0, 2.0));
+    EXPECT_EQ(source.vertexPosition(added, 0.0), QPointF(2.0, 2.0));
+
+    RotoMask assigned;
+    assigned = std::move(moved);
+    EXPECT_EQ(moved.vertexCount(), 0);
+    EXPECT_EQ(assigned.vertexCount(), 1);
+    moved.addVertex(QPointF(3.0, 3.0));
+    EXPECT_EQ(moved.vertexCount(), 1);
+}
+
+TEST(RotoMaskContractTest, NonFiniteEditsAreIgnored)
+{
+    RotoMask mask;
+    const auto vertex = mask.addVertex(QPointF(1.0, 2.0));
+    const double nan = std::numeric_limits<double>::quiet_NaN();
+    const double inf = std::numeric_limits<double>::infinity();
+
+    mask.setVertexPosition(vertex, QPointF(nan, 0.0), 0.0);
+    mask.setVertexPosition(vertex, QPointF(5.0, 5.0), nan);
+    mask.setInTangent(vertex, QPointF(inf, 0.0), 0.0);
+    mask.setOpacity(static_cast<float>(nan), 0.0);
+    mask.setFeather(static_cast<float>(inf), 0.0);
+
+    EXPECT_EQ(mask.vertexPosition(vertex, 0.0), QPointF(1.0, 2.0));
+    EXPECT_EQ(mask.inTangent(vertex, 0.0), QPointF(0.0, 0.0));
+    EXPECT_FLOAT_EQ(mask.opacity(0.0), 1.0f);
+    EXPECT_FLOAT_EQ(mask.feather(0.0), 0.0f);
+    EXPECT_FALSE(mask.isAnimated());
+    EXPECT_TRUE(mask.keyframeTimes().empty());
+
+    // 追加時の非有限座標は成分ごとに 0 へ寄せられる
+    const auto sanitized = mask.addVertex(QPointF(nan, 3.0), QPointF(0.0, inf),
+                                          QPointF(-inf, 0.0));
+    EXPECT_EQ(mask.vertexPosition(sanitized, 0.0), QPointF(0.0, 3.0));
+    EXPECT_EQ(mask.inTangent(sanitized, 0.0), QPointF(0.0, 0.0));
+    EXPECT_EQ(mask.outTangent(sanitized, 0.0), QPointF(0.0, 0.0));
 }
