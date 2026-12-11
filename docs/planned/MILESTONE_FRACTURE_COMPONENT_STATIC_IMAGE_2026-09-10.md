@@ -1,8 +1,8 @@
 # Fracture Component — Static Image MVP
 
-**最終更新:** 2026-09-10
+**最終更新:** 2026-12-11
 
-**ステータス:** In progress — 破砕設定の統一、保存／再読込、seek再現、Undo/Redo、静止画 GPU テクスチャ破片描画まで実装済み。runtime受入確認と実 GPU 表示確認が未完了。
+**ステータス:** In Progress — 破砕パターン選択と接触強度による破片剛体化を実装。ビルド、seek再現、Undo/Redo、実 GPU 表示の受入確認は未完了。
 
 ## 目的
 
@@ -56,6 +56,19 @@ ArtifactIRenderer::drawTexturedTriangleLocal(
 - UVが不正またはtextureが利用できない場合は、既存のsolid polygon fallbackへ落とす。fallbackは診断可能にするが、通常フレームで文字列を構築しない。
 - Immediate submitterとbindless submitterは同じpacket意味論を使い、D3D12/Vulkan固有コードをArtifactの上位層へ漏らさない。
 - 描画用textureは静止画のsource revisionに紐づけ、source変更時だけgeometry/material参照を無効化する。
+
+## 衝突破砕・独立剛体化の実装進捗
+
+- `fracture.pattern` を追加し、`-1` は素材プリセット追従、`0..4` は Radial / Grid / Voronoi / Hybrid / Splinter を選ぶ。Concrete / Stone は Voronoi、Wood は Splinter を既定にした。
+- 2D rigid body の Hit イベントから相対接近速度と元剛体質量を使って衝撃量を算出し、既存の crack / shatter 閾値へ渡す。接触点はレイヤーのローカル座標へ変換する。
+- 破砕時は元コライダーを最大256個の動的ポリゴン剛体に置き換える。各コライダーはBox2Dの8頂点上限に抑え、描画側は既存の UV 付き破片 geometry を維持する。破片の位置・回転・速度はシミュレーション境界で剛体から同期する。
+- 物理 topology が変わった時点で2D rigid snapshotとComposition側sidecarを破棄し、以後のseekは新しいbody topologyから記録する。古いトポロジーへ戻るseekでは既存の再生経路で再構築する。
+- 破片剛体の生成は接触イベント時だけに限定し、最大 body 数と頂点数を固定上限にした。Box2D body/shape生成と既存 `addPolygonBody()` 内の一時頂点配列はこのイベント境界で発生する。
+- この実装差分ではビルド／テストを実行していない。GPU表示、衝突後の接触、snapshotからのseek復元、およびレイヤー変形下での描画と物理の一致を受入確認する。
+
+## 画像評価計画（未実施）
+
+評価対象、比較条件、fixture の仕様、ケース、判定方法、必要証跡は [`experiments/FractureLab/EVALUATION_PLAN.md`](../../experiments/FractureLab/EVALUATION_PLAN.md) に記録した。計画は実装開始後に追記したもので、fixture 作成、画像評価、実機・GPU・性能確認はいずれも未実施。
 
 ### 未解決の受け入れ確認
 
