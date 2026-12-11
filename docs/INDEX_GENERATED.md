@@ -1,6 +1,6 @@
 # Document Inventory (Auto-Generated)
 
-> Generated: 2026-12-10 11:14
+> Generated: 2026-12-10 14:21
 > Total documents: 1660
 
 ---
@@ -1207,7 +1207,7 @@
 | 563 | `docs/planned/MILESTONE_NFP21_SSGI_COLOR_BOUNCE_2026-11-29.md` | MILESTONE: SSGI の albedo/emission を使用した色付き間接光（#21） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.1 KB | NFP21, SSGI, COLOR, BOUNCE |
 | 564 | `docs/planned/MILESTONE_NFP22_GI_SETTINGS_EXPOSURE_2026-11-29.md` | MILESTONE: GI 設定 API の公開と有効化（#22） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP22, SETTINGS, EXPOSURE |
 | 565 | `docs/planned/MILESTONE_NFP23_PROFILER_TELEMETRY_2026-11-29.md` | MILESTONE: パフォーマンスプロファイラのテレメトリ実測接続（#23） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 3.0 KB | NFP23, PROFILER, TELEMETRY |
-| 566 | `docs/planned/MILESTONE_NFP24_PYTHON_LAYER_TYPES_2026-11-29.md` | MILESTONE: Python API のレイヤー種別拡張（#24） | 2026-12-10 | In Progress（実装済み・runtime 検証待ち） | 2026-11-30 | 4.3 KB | NFP24, PYTHON, LAYER, TYPES |
+| 566 | `docs/planned/MILESTONE_NFP24_PYTHON_LAYER_TYPES_2026-11-29.md` | MILESTONE: Python API のレイヤー種別拡張（#24） | 2026-12-10 | In Progress（実装済み・runtime 検証待ち） | 2026-12-10 | 4.3 KB | NFP24, PYTHON, LAYER, TYPES |
 | 567 | `docs/planned/MILESTONE_NFP25_ROTATION_TURNS_UI_2026-11-29.md` | MILESTONE: RotationTurns の編集露出（#25） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | NFP25, ROTATION, TURNS |
 | 568 | `docs/planned/MILESTONE_NFP26_VIEWER_FOOTER_TELEMETRY_2026-11-29.md` | MILESTONE: Composition Viewer フッターの実データ接続（#26） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.9 KB | NFP26, VIEWER, FOOTER, TELEMETRY |
 | 569 | `docs/planned/MILESTONE_NFP27_STATUS_BAR_CONSOLE_2026-11-29.md` | MILESTONE: ステータスバー Console 項目の配線（#27） | 2026-11-29 | Not Started（設計のみ・未ビルド） | 2026-11-30 | 2.7 KB | NFP27, STATUS, BAR, CONSOLE |
@@ -1245,7 +1245,7 @@
 | 601 | `docs/planned/MILESTONE_PERFORMANCE_STABILITY_PROGRAM_2026-04-28.md` | マイルストーン: Performance Stability Program | 2026-04-28 | --- | 2026-08-16 | 7.7 KB | PERFORMANCE, STABILITY, PROGRAM |
 | 602 | `docs/planned/MILESTONE_PHOTOSHOP_LIKE_IMAGE_EDITING_2026-04-11.md` | Milestone: Photoshop-like Image Editing in ArtifactCore (2026-04-11) | 2026-04-11 | --- | 2026-11-10 | 4.5 KB | PHOTOSHOP, LIKE, IMAGE, EDITING |
 | 603 | `docs/planned/MILESTONE_PHYSICAL_MOTION_BLUR_2026-06-07.md` | Physical Motion Blur Milestone | 2026-08-15 | --- | 2026-11-23 | 10.5 KB | PHYSICAL, MOTION, BLUR |
-| 604 | `docs/planned/MILESTONE_PHYSICS_2D_PRODUCTION_2026-12-09.md` | コンポジションの2D剛体物理 | 2026-12-10 | In Progress | 2026-12-10 | 15.9 KB | PHYSICS, PRODUCTION |
+| 604 | `docs/planned/MILESTONE_PHYSICS_2D_PRODUCTION_2026-12-09.md` | コンポジションの2D剛体物理 | 2026-12-10 | In Progress | 2026-12-10 | 17.2 KB | PHYSICS, PRODUCTION |
 | 605 | `docs/planned/MILESTONE_PHYSICS_3D_PRODUCTION_2026-12-09.md` | 3D Rigid Body Production Milestone | 2026-12-09 | In Progress | 2026-12-09 | 13.1 KB | PHYSICS, PRODUCTION |
 | 606 | `docs/planned/MILESTONE_PHYSICS_LOD_2026-08-05.md` | 物理LOD導入マイルストーン | 2026-08-05 | --- | 2026-08-16 | 8.1 KB | PHYSICS, LOD |
 | 607 | `docs/planned/MILESTONE_PHYSICS_PRODUCTION_HARDENING.md` | MILESTONE: Physics/Simulation Production Hardening | 2026-08-04 | --- | 2026-08-16 | 13.1 KB | PHYSICS, PRODUCTION, HARDENING |
@@ -1298,7 +1298,7 @@
 | 654 | `docs/planned/MILESTONE_PROXY_WORKFLOW_2026-03-29.md` | Milestone: Proxy Workflow (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 5.0 KB | PROXY, WORKFLOW |
 | 655 | `docs/planned/MILESTONE_PUPPET_ENGINE_2026-03-29.md` | Milestone: OpenCV Puppet Engine (2026-03-29) | 2026-03-29 | --- | 2026-08-16 | 7.4 KB | PUPPET, ENGINE |
 | 656 | `docs/planned/MILESTONE_PYRO_DOMAIN_LAYER_INTEGRATION_2026-09-27.md` | M-PYRO-1: Pyro Domain のレイヤー統合（燃焼・火・煙の emitting 経路） | 2026-10-28 | In Progress（resolution-scaled effect profile、爆発向けradial velocity source、Diligent GPU volume raymarch、任意の時間変化ディテールと実験的な煙の自己遮蔽を追加。FireAndSmoke transferと5 profileをD3D12/Vulkanで検証。細部の品質、Composition描画への接続、preview/render queue parityは未完了） | 2026-10-29 | 108.7 KB | PYRO, DOMAIN, LAYER, INTEGRATION |
-| 657 | `docs/planned/MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md` | Milestone: Python API & Scripting Console (M-PY-1) | 2026-12-10 | In Progress | 2026-11-24 | 8.4 KB | PYTHON, API, SCRIPTING |
+| 657 | `docs/planned/MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md` | Milestone: Python API & Scripting Console (M-PY-1) | 2026-12-10 | In Progress | 2026-12-10 | 8.4 KB | PYTHON, API, SCRIPTING |
 | 658 | `docs/planned/MILESTONE_QADS_FLOATING_SURFACE_STABILIZATION_2026-05-16.md` | Milestone: QADS Floating Surface Stabilization | 2026-05-16 | --- | 2026-08-16 | 5.9 KB | QADS, FLOATING, SURFACE, STABILIZATION |
 | 659 | `docs/planned/MILESTONE_QSS_DECOMMISSION_COMMONSTYLE_2026-04-03.md` | Milestone: QSS Decommission / CommonStyle Path to QCommonStyle (2026-04-03) | 2026-08-04 | --- | 2026-11-10 | 6.1 KB | QSS, DECOMMISSION, COMMONSTYLE |
 | 660 | `docs/planned/MILESTONE_QSS_EXORCISM_PROPERTY_THEME_2026-04-02.md` | Milestone: QSS Exorcism / Property Theme Ownership (2026-04-02) | 2026-08-04 | --- | 2026-11-10 | 4.7 KB | QSS, EXORCISM, PROPERTY, THEME |
@@ -1602,7 +1602,7 @@
 | 24 | `docs/IMPL_DOF.md` | DOF (被写界深度) 実装詳細参照書 | --- | --- | 2026-07-19 | 5.3 KB | IMPL, DOF |
 | 25 | `docs/IMPL_SSAO.md` | SSAO 実装詳細参照書 | --- | --- | 2026-07-19 | 3.8 KB | IMPL, SSAO |
 | 26 | `docs/IMPL_TONE_MAPPING.md` | トーンマッピング 実装詳細参照書 | --- | --- | 2026-07-19 | 2.6 KB | IMPL, TONE, MAPPING |
-| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-10 | --- | 2026-12-09 | 362.9 KB | INDEX, GENERATED |
+| 27 | `docs/INDEX_GENERATED.md` | Document Inventory (Auto-Generated) | 2026-12-10 | --- | 2026-12-10 | 362.9 KB | INDEX, GENERATED |
 | 28 | `docs/LAYER_COMPOSITE_TEST_WIDGET.md` | レイヤーコンポジットテストウィジェット | --- | --- | 2026-03-16 | 5.4 KB | LAYER, COMPOSITE, TEST, WIDGET |
 | 29 | `docs/M-CP-1_CAMERA_PROJECTION_LOG.md` | M-CP-1: Camera Projection Integration - 実装ログ | 2026-03-31 | --- | 2026-04-01 | 12.0 KB | CAMERA, PROJECTION |
 | 30 | `docs/MILESTONE_ANALYSIS_FINAL_2026-04-27.md` | Milestone Implementation Analysis - 2026-04-27 (Final) | 2026-04-27 | --- | 2026-04-27 | 2.7 KB | ANALYSIS, FINAL |
@@ -1691,7 +1691,7 @@
 
 | # | File | Title | Date | Status | Modified | Size | Keywords |
 |---|------|-------|------|--------|----------|------|----------|
-| 1 | `docs/technical/ARTIFACT_PYTHON_API_GUIDE.md` | Artifact Python API ガイド | 2026-12-10 | --- | 2026-11-24 | 12.5 KB | ARTIFACT, PYTHON, API, GUIDE |
+| 1 | `docs/technical/ARTIFACT_PYTHON_API_GUIDE.md` | Artifact Python API ガイド | 2026-12-10 | --- | 2026-12-10 | 12.5 KB | ARTIFACT, PYTHON, API, GUIDE |
 | 2 | `docs/technical/ASIO_STUB_BACKEND_IMPLEMENTATION_2026-03-28.md` | ASIO スタブバックエンド 実装レポート | 2026-03-28 | 実装完了 | 2026-03-30 | 9.1 KB | ASIO, STUB, BACKEND, IMPLEMENTATION |
 | 3 | `docs/technical/BLEND_MASK_COMPOSITION_CONTRACT_2026-05-08.md` | Blend / Mask Composition Contract | 2026-05-08 | --- | 2026-05-28 | 4.1 KB | BLEND, MASK, COMPOSITION, CONTRACT |
 | 4 | `docs/technical/BLENDER_STYLE_SHORTCUT_SYSTEM_ANALYSIS_2026-03-28.md` | Blender 風ショートカットシステム 調査レポート | 2026-03-28 | 調査完了 | 2026-03-30 | 14.9 KB | BLENDER, STYLE, SHORTCUT, SYSTEM, ANALYSIS |

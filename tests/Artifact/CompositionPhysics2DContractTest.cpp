@@ -188,7 +188,7 @@ TEST(CompositionPhysics2DContractTest,
 }
 
 TEST(CompositionPhysics2DContractTest,
-     CachedRewindAndReplayMatchesSequentialRigidSnapshots)
+     CachedRewindAndReplayMatchesMultiBodyContactsAndRigidSnapshots)
 {
     using namespace ArtifactCore;
 
@@ -196,24 +196,62 @@ TEST(CompositionPhysics2DContractTest,
         CompositionID(QStringLiteral("physics2d-replay-contract")),
         makeCompositionParams());
     Artifact::ArtifactLayerFactory factory;
-    Artifact::ArtifactSolidLayerInitParams layerParams(
-        QStringLiteral("ReplayBody"));
-    layerParams.setWidth(48);
-    layerParams.setHeight(32);
-    const auto created = factory.createLayer(layerParams);
-    ASSERT_TRUE(created.success);
-    ASSERT_TRUE(created.layer);
-    ASSERT_TRUE(composition.appendLayerTop(created.layer).success);
-    ASSERT_TRUE(created.layer->setLayerPropertyValue(
-        QStringLiteral("component.collision.enabled"), QVariant(true)));
+    Artifact::ArtifactSolidLayerInitParams floorParams(
+        QStringLiteral("ReplayFloor"));
+    floorParams.setWidth(240);
+    floorParams.setHeight(20);
+    const auto floor = factory.createLayer(floorParams);
+    ASSERT_TRUE(floor.success);
+    ASSERT_TRUE(floor.layer);
+    ASSERT_TRUE(composition.appendLayerTop(floor.layer).success);
 
+    Artifact::ArtifactSolidLayerInitParams lowerParams(
+        QStringLiteral("ReplayLowerBody"));
+    lowerParams.setWidth(40);
+    lowerParams.setHeight(32);
+    const auto lower = factory.createLayer(lowerParams);
+    ASSERT_TRUE(lower.success);
+    ASSERT_TRUE(lower.layer);
+    ASSERT_TRUE(composition.appendLayerTop(lower.layer).success);
+
+    Artifact::ArtifactSolidLayerInitParams upperParams(
+        QStringLiteral("ReplayUpperBody"));
+    upperParams.setWidth(40);
+    upperParams.setHeight(32);
+    const auto upper = factory.createLayer(upperParams);
+    ASSERT_TRUE(upper.success);
+    ASSERT_TRUE(upper.layer);
+    ASSERT_TRUE(composition.appendLayerTop(upper.layer).success);
+
+    const auto configureBody = [](const auto& layer, const double x,
+                                  const double y, const int bodyType) {
+        return layer->setLayerPropertyValue(
+                   QStringLiteral("transform.position.x"), QVariant(x)) &&
+            layer->setLayerPropertyValue(
+                   QStringLiteral("transform.position.y"), QVariant(y)) &&
+            layer->setLayerPropertyValue(
+                   QStringLiteral("component.collision.bodyType"),
+                   QVariant(bodyType)) &&
+            layer->setLayerPropertyValue(
+                   QStringLiteral("component.collision.enabled"),
+                   QVariant(true));
+    };
+    ASSERT_TRUE(configureBody(floor.layer, 160.0, 165.0, 1));
+    ASSERT_TRUE(configureBody(lower.layer, 160.0, 100.0, 0));
+    ASSERT_TRUE(configureBody(upper.layer, 160.0, 60.0, 0));
+
+    composition.goToFrame(12);
+    const QJsonArray directForwardSnapshots =
+        composition.exportLayerComponentSimulationBake()
+            .value(QStringLiteral("rigidFrames")).toArray();
+    ASSERT_EQ(directForwardSnapshots.size(), 13);
     composition.goToFrame(0);
-    for (std::int64_t frame = 1; frame <= 8; ++frame) {
+    for (std::int64_t frame = 1; frame <= 12; ++frame) {
         composition.goToFrame(frame);
     }
-    EXPECT_TRUE(composition.hasCompleteRigidBody2DBake(0, 8));
+    EXPECT_TRUE(composition.hasCompleteRigidBody2DBake(0, 12));
     EXPECT_FALSE(composition.hasCompleteRigidBody2DBake(-1, 8));
-    EXPECT_FALSE(composition.hasCompleteRigidBody2DBake(0, 9));
+    EXPECT_FALSE(composition.hasCompleteRigidBody2DBake(0, 13));
     QJsonObject preBoundaryBake =
         composition.exportLayerComponentSimulationBake();
     QJsonArray invalidRigidFrames =
@@ -225,34 +263,78 @@ TEST(CompositionPhysics2DContractTest,
     preBoundaryBake.insert(QStringLiteral("rigidFrames"), invalidRigidFrames);
     EXPECT_FALSE(composition.importLayerComponentSimulationBake(
         preBoundaryBake));
-    EXPECT_TRUE(composition.hasCompleteRigidBody2DBake(0, 8));
+    EXPECT_TRUE(composition.hasCompleteRigidBody2DBake(0, 12));
     const QJsonArray sequentialSnapshots =
         composition.exportLayerComponentSimulationBake()
             .value(QStringLiteral("rigidFrames")).toArray();
-    ASSERT_EQ(sequentialSnapshots.size(), 9);
+    ASSERT_EQ(sequentialSnapshots.size(), 13);
+    EXPECT_EQ(sequentialSnapshots, directForwardSnapshots);
     const QJsonArray firstBodies = sequentialSnapshots.front().toObject()
         .value(QStringLiteral("state")).toObject()
         .value(QStringLiteral("bodies")).toArray();
     const QJsonArray lastBodies = sequentialSnapshots.back().toObject()
         .value(QStringLiteral("state")).toObject()
         .value(QStringLiteral("bodies")).toArray();
-    ASSERT_EQ(firstBodies.size(), 1);
-    ASSERT_EQ(lastBodies.size(), 1);
-    const QJsonArray firstPosition = firstBodies.front().toObject()
-        .value(QStringLiteral("position")).toArray();
-    const QJsonArray lastPosition = lastBodies.front().toObject()
-        .value(QStringLiteral("position")).toArray();
-    ASSERT_EQ(firstPosition.size(), 2);
-    ASSERT_EQ(lastPosition.size(), 2);
-    EXPECT_NE(firstPosition[1].toDouble(), lastPosition[1].toDouble());
+    ASSERT_EQ(firstBodies.size(), 3);
+    ASSERT_EQ(lastBodies.size(), 3);
+    bool anyBodyMoved = false;
+    for (qsizetype bodyIndex = 0; bodyIndex < firstBodies.size(); ++bodyIndex) {
+        const QJsonArray firstPosition = firstBodies[bodyIndex].toObject()
+            .value(QStringLiteral("position")).toArray();
+        const QJsonArray lastPosition = lastBodies[bodyIndex].toObject()
+            .value(QStringLiteral("position")).toArray();
+        ASSERT_EQ(firstPosition.size(), 2);
+        ASSERT_EQ(lastPosition.size(), 2);
+        anyBodyMoved = anyBodyMoved ||
+            firstPosition != lastPosition;
+    }
+    EXPECT_TRUE(anyBodyMoved);
+    const QJsonObject lastFrame = sequentialSnapshots.back().toObject();
+    bool contactCountOk = false;
+    const qulonglong contactEventCount = lastFrame
+        .value(QStringLiteral("contactEventCount")).toString()
+        .toULongLong(&contactCountOk);
+    ASSERT_TRUE(contactCountOk);
+    EXPECT_GT(contactEventCount, 0U);
 
-    composition.goToFrame(3);
-    composition.goToFrame(8);
-    EXPECT_TRUE(composition.restoreRigidBody2DBakeFrame(4));
+    auto& physics = PhysicsSystem::instance();
+    auto world = physics.getCompositionRigidWorld(composition.id());
+    ASSERT_TRUE(world);
+    const Physics2DSnapshot sequentialLiveState = world->snapshot();
+    ASSERT_EQ(sequentialLiveState.bodies.size(), 3U);
+
+    composition.goToFrame(4);
+    composition.goToFrame(12);
     const QJsonArray replayedSnapshots =
         composition.exportLayerComponentSimulationBake()
             .value(QStringLiteral("rigidFrames")).toArray();
     EXPECT_EQ(replayedSnapshots, sequentialSnapshots);
+    world = physics.getCompositionRigidWorld(composition.id());
+    ASSERT_TRUE(world);
+    const Physics2DSnapshot replayedLiveState = world->snapshot();
+    ASSERT_EQ(replayedLiveState.bodies.size(),
+              sequentialLiveState.bodies.size());
+    EXPECT_EQ(replayedLiveState.gravity, sequentialLiveState.gravity);
+    for (std::size_t bodyIndex = 0;
+         bodyIndex < sequentialLiveState.bodies.size(); ++bodyIndex) {
+        const auto& expected = sequentialLiveState.bodies[bodyIndex];
+        const auto& actual = replayedLiveState.bodies[bodyIndex];
+        EXPECT_EQ(actual.bodyIndex, expected.bodyIndex);
+        EXPECT_EQ(actual.ownerLayerId, expected.ownerLayerId);
+        EXPECT_EQ(actual.cloneIndex, expected.cloneIndex);
+        EXPECT_NEAR(actual.position.x(), expected.position.x(), 1.0e-5f);
+        EXPECT_NEAR(actual.position.y(), expected.position.y(), 1.0e-5f);
+        EXPECT_NEAR(actual.angle, expected.angle, 1.0e-5f);
+        EXPECT_NEAR(actual.linearVelocity.x(),
+                    expected.linearVelocity.x(), 1.0e-5f);
+        EXPECT_NEAR(actual.linearVelocity.y(),
+                    expected.linearVelocity.y(), 1.0e-5f);
+        EXPECT_NEAR(actual.angularVelocity, expected.angularVelocity,
+                    1.0e-5f);
+        EXPECT_EQ(actual.type, expected.type);
+        EXPECT_EQ(actual.awake, expected.awake);
+    }
+    EXPECT_TRUE(composition.restoreRigidBody2DBakeFrame(6));
 }
 
 TEST(CompositionPhysics2DContractTest,
