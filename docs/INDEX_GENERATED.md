@@ -1,6 +1,6 @@
 # Document Inventory (Auto-Generated)
 
-> Generated: 2026-12-11 11:11
+> Generated: 2026-12-11 16:40
 > Total documents: 1663
 
 ---
@@ -1248,7 +1248,7 @@
 | 604 | `docs/planned/MILESTONE_PERFORMANCE_STABILITY_PROGRAM_2026-04-28.md` | マイルストーン: Performance Stability Program | 2026-04-28 | --- | 2026-08-16 | 7.7 KB | PERFORMANCE, STABILITY, PROGRAM |
 | 605 | `docs/planned/MILESTONE_PHOTOSHOP_LIKE_IMAGE_EDITING_2026-04-11.md` | Milestone: Photoshop-like Image Editing in ArtifactCore (2026-04-11) | 2026-04-11 | --- | 2026-11-10 | 4.5 KB | PHOTOSHOP, LIKE, IMAGE, EDITING |
 | 606 | `docs/planned/MILESTONE_PHYSICAL_MOTION_BLUR_2026-06-07.md` | Physical Motion Blur Milestone | 2026-08-15 | --- | 2026-11-23 | 10.5 KB | PHYSICAL, MOTION, BLUR |
-| 607 | `docs/planned/MILESTONE_PHYSICS_2D_PRODUCTION_2026-12-09.md` | コンポジションの2D剛体物理 | 2026-12-10 | In Progress | 2026-12-11 | 33.2 KB | PHYSICS, PRODUCTION |
+| 607 | `docs/planned/MILESTONE_PHYSICS_2D_PRODUCTION_2026-12-09.md` | コンポジションの2D剛体物理 | 2026-12-10 | In Progress | 2026-12-11 | 34.4 KB | PHYSICS, PRODUCTION |
 | 608 | `docs/planned/MILESTONE_PHYSICS_3D_PRODUCTION_2026-12-09.md` | 3D Rigid Body Production Milestone | 2026-12-09 | In Progress | 2026-12-09 | 13.1 KB | PHYSICS, PRODUCTION |
 | 609 | `docs/planned/MILESTONE_PHYSICS_LOD_2026-08-05.md` | 物理LOD導入マイルストーン | 2026-08-05 | --- | 2026-08-16 | 8.1 KB | PHYSICS, LOD |
 | 610 | `docs/planned/MILESTONE_PHYSICS_PRODUCTION_HARDENING.md` | MILESTONE: Physics/Simulation Production Hardening | 2026-08-04 | --- | 2026-08-16 | 13.1 KB | PHYSICS, PRODUCTION, HARDENING |
