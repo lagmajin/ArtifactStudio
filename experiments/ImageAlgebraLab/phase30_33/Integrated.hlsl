@@ -8,7 +8,7 @@ cbuffer Params : register(b0) {
     int4 Panel;
 };
 struct Offset { uint2 origin; };
-#ifdef __spirv__
+#if defined(__spirv__) && !defined(IAE_OFFSET_BUFFER)
 [[vk::push_constant]] ConstantBuffer<Offset> Area;
 #else
 ConstantBuffer<Offset> Area : register(b1);

@@ -1,5 +1,7 @@
 # Image Algebra Engine　実行計画ライブラリ試作版
 
+[実験58の任意依存アダプター](../phase58/README.md)でDiligentEngineへのコマンド記録を検査した。計画だけを使う場合はDiligentEngine不要。
+
 2026-12-14　[公開ヘッダー](../include/iae/ImageAlgebra.hpp)・[利用例と検査](consumer.cpp)・[評価計画](Plan.md)
 
 親リポジトリ内のヘッダー専用ターゲット。利用側が明示的に取り込む。製品のレンダーパス、自動起動、GPUリソース管理は含まない。C++20以上を要求し、開発時はC++26相当のclang-cl /std:c++latestで確認した。

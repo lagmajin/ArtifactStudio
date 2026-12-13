@@ -1,0 +1,37 @@
+from pathlib import Path
+import statistics, math, json, hashlib, re
+
+assert __debug__
+lab=Path(__file__).resolve().parent
+def sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+files=[lab/n for n in ("generate.py","Planar.hlsli","report.py","run.ps1","../phase59/probe.cpp",
+    "../phase58/Record.hlsl","../phase30_33/Integrated.hlsl","../include/iae/diligent/Record.hpp")]
+report=dict(date="2026-12-14",ms="mean, median, p95, max",compile=json.loads(Path("compile.json").read_text()),
+            sha={p.name:sha(p) for p in files+sorted(Path().glob("*.dxil"))})
+def load(name,count,w,h):
+    p=Path(name+".txt")
+    report["sha"][p.name]=sha(p)
+    lines=re.sub(r"\x1b\[[0-9;]*m","",p.read_text()).splitlines()
+    assert not any("DILIGENT ENGINE: ERROR" in r.upper() for r in lines)
+    device,x,y=next(r for r in lines if r.startswith("gpu ")).rsplit(" ",2)
+    assert report.setdefault("device",device)==device and (int(x),int(y))==(w,h)
+    data=[list(map(float,r.split()[1:])) for r in lines if r.startswith("frame ")]
+    assert [r[0] for r in data]==list(range(count))
+    assert all(len(r)==4 and all(math.isfinite(v) and v>=0 for v in r) for r in data)
+    return data
+
+def stats(v):
+    return [round(x,6) for x in (statistics.mean(v),statistics.median(v),sorted(v)[math.ceil(.95*len(v))-1],max(v))]
+
+for anim in (0,1):
+    load(f"small-{anim}",60,257,131)
+    for w in (3840,7680):
+        load(f"check-{anim}-{w}",8,w,w*9//16)
+        for run in (1,2):
+            key=f"time-{anim}-{w}-{run}"
+            rows=load(key,230,w,w*9//16)[30:]
+            d=report[key]={name:stats([r[i] for r in rows]) for i,name in enumerate(("generic","fixed","planar"),1)}
+            print(key,*d.values())
+Path("report.json").write_text(json.dumps(report,indent=2)+"\n",newline="\n")

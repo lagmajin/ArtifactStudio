@@ -1,0 +1,233 @@
+{
+  "date": "2026-12-14",
+  "ms": "mean, median, p95, max",
+  "compile": [
+    {
+      "name": "ComposeCS",
+      "ms": 53.6504,
+      "bytes": 4600
+    },
+    {
+      "name": "ShadeCS",
+      "ms": 40.5822,
+      "bytes": 7028
+    },
+    {
+      "name": "FusedCS",
+      "ms": 34.2259,
+      "bytes": 7376
+    },
+    {
+      "name": "FixedCS0",
+      "ms": 49.9116,
+      "bytes": 7076
+    },
+    {
+      "name": "FixedCS1",
+      "ms": 46.8938,
+      "bytes": 7112
+    },
+    {
+      "name": "PlanarCS0",
+      "ms": 34.8595,
+      "bytes": 7124
+    },
+    {
+      "name": "PlanarCS1",
+      "ms": 32.4014,
+      "bytes": 7160
+    }
+  ],
+  "sha": {
+    "generate.py": "fa8f9484b7f8ca423e57fc92f755ccb3ec0c24fb351107b1df5058d4e403afc6",
+    "Planar.hlsli": "6b3e42c36a5f2373ffeb34951ffdfb2cf6043ed9475a3648b0805e82bcf1598d",
+    "report.py": "9422ba10ca22ba9ad8ec2bcde6f973d84a46e95bcc74de88ddf5f0f899849431",
+    "run.ps1": "647d05f28baea36cdd2dd86b4fde0106567915a9638f6cd1e6985eb54631ae2c",
+    "probe.cpp": "ed02dd7622f683f273afb1bce4cab7da5fc445a57644faa2fb31c4387ee95077",
+    "Record.hlsl": "05f922fd15def3a9492601f66882820b94f641a272df4429e919481181574f45",
+    "Integrated.hlsl": "08147b18c82ac6f93edc48005d56d2c364423319cbebaf40504d2936d0424e2b",
+    "Record.hpp": "5f84d06a3fcd52f53b7e45adf528f6c95f033817c8a9c28575ccf627686a5dff",
+    "ComposeCS.dxil": "7f5773fa4d6adec13b41a33b831a8a8d6563b2c675993d2ddd1630ceefa7f6ba",
+    "FixedCS0.dxil": "2196b9a65183f45ae50931f320cdbe2edd3030fca1d44dd41d3452db8c29a94e",
+    "FixedCS1.dxil": "598324fdb11c09da5b31b41fbc736f384035d82457127a560ad3535ab6e6d91f",
+    "FusedCS.dxil": "8d3e12c2d322702c5bb751fc193b4abcc0d8c80d977bb9861f06e313275f9e29",
+    "PlanarCS0.dxil": "a34587686b7d2248c883b29045dc50b1379f6ba116afc87bd0a6e1dce25fddf5",
+    "PlanarCS1.dxil": "0b33f24812b244ffe26d4b45d98ac5ceec3166ba31e16a69e939519f64ef31fb",
+    "ShadeCS.dxil": "04783e906916eda37702857169d0745aa6b316085a74f44babad4e657857c3e2",
+    "small-0.txt": "bd1a69e77706daa60d31e0576ddc2edc5c39905b454f9612b5419d2daa55afe0",
+    "check-0-3840.txt": "4ffe105d58900fe17bb4977ac8d77a9018e9dba7632a2a73a877516305a24d2a",
+    "time-0-3840-1.txt": "aeb5dffabdadfe04f3ed1a8c20574a65abbda022bfa0fe191a2044fc93665f6d",
+    "time-0-3840-2.txt": "65c5e7cb0fa5c0ad1326ba90dcfa6c93142cb7ea3940782b34be447e4c62f029",
+    "check-0-7680.txt": "33f0759848bcc5c72dc6049b2b85eea24124619afc483d03c034a5cb2fe61f94",
+    "time-0-7680-1.txt": "2d1cd87112189a4e78b42abbb273b72fc24a9c0c77ce0d907f2d30606afb6af9",
+    "time-0-7680-2.txt": "6111d7a17ef07278b99de4e9132cb390781f67400d414e041a9d1c49441eba0c",
+    "small-1.txt": "22986406b45fd49c43b862087756aa0caf7eb6c7c3c2b758291b18193412acbc",
+    "check-1-3840.txt": "f8dadd4e774a76f0051aa74e1e488a51c49534f59df14345c2c7afd8d6165ab0",
+    "time-1-3840-1.txt": "91dba228be5b05422e1255d6cc5b59c106132133732cba536b653fe3cf9f3666",
+    "time-1-3840-2.txt": "d865cc67ce212a2c158986ec47e41f7ff79020cc1cd435578455be2faeca906e",
+    "check-1-7680.txt": "768771bafcfb0a609ed5f02cce6a6e710fc68125d43110ac1833b5162fe32dba",
+    "time-1-7680-1.txt": "0d55dc2d7f1d93f618e48d8cbf9fbca89a849a884325ebe1beb01d0bcd53fac0",
+    "time-1-7680-2.txt": "d1e267e88513394d1722335c2d8253b95651a5d6cb23d6a3d9d1aefae97e23e3"
+  },
+  "device": "gpu NVIDIA GeForce RTX 4070 Ti",
+  "time-0-3840-1": {
+    "generic": [
+      0.07551,
+      0.021504,
+      0.201728,
+      0.20992
+    ],
+    "fixed": [
+      0.075138,
+      0.021504,
+      0.19968,
+      0.205824
+    ],
+    "planar": [
+      0.078408,
+      0.024576,
+      0.202752,
+      0.208896
+    ]
+  },
+  "time-0-3840-2": {
+    "generic": [
+      0.075812,
+      0.021504,
+      0.201728,
+      0.208896
+    ],
+    "fixed": [
+      0.075105,
+      0.021504,
+      0.200704,
+      0.206848
+    ],
+    "planar": [
+      0.078346,
+      0.024576,
+      0.202752,
+      0.206848
+    ]
+  },
+  "time-0-7680-1": {
+    "generic": [
+      0.26455,
+      0.029696,
+      0.779264,
+      0.789504
+    ],
+    "fixed": [
+      0.265543,
+      0.029696,
+      0.781312,
+      0.791552
+    ],
+    "planar": [
+      0.270254,
+      0.034816,
+      0.78336,
+      0.794624
+    ]
+  },
+  "time-0-7680-2": {
+    "generic": [
+      0.29255,
+      0.029696,
+      0.835584,
+      1.826816
+    ],
+    "fixed": [
+      0.274652,
+      0.029696,
+      0.784384,
+      1.041408
+    ],
+    "planar": [
+      0.285286,
+      0.034816,
+      0.782336,
+      1.911808
+    ]
+  },
+  "time-1-3840-1": {
+    "generic": [
+      0.19647,
+      0.16896,
+      0.265216,
+      0.275456
+    ],
+    "fixed": [
+      0.196096,
+      0.169984,
+      0.265216,
+      0.313344
+    ],
+    "planar": [
+      0.196055,
+      0.16896,
+      0.263168,
+      0.270336
+    ]
+  },
+  "time-1-3840-2": {
+    "generic": [
+      0.195226,
+      0.169984,
+      0.263168,
+      0.270336
+    ],
+    "fixed": [
+      0.193091,
+      0.167936,
+      0.262144,
+      0.273408
+    ],
+    "planar": [
+      0.194975,
+      0.167936,
+      0.263168,
+      0.29696
+    ]
+  },
+  "time-1-7680-1": {
+    "generic": [
+      0.81752,
+      0.673792,
+      1.189888,
+      1.555456
+    ],
+    "fixed": [
+      0.82476,
+      0.672256,
+      1.221632,
+      1.41312
+    ],
+    "planar": [
+      0.814372,
+      0.670208,
+      1.2032,
+      1.509376
+    ]
+  },
+  "time-1-7680-2": {
+    "generic": [
+      0.786924,
+      0.66048,
+      1.045504,
+      1.534976
+    ],
+    "fixed": [
+      0.802892,
+      0.664576,
+      1.076224,
+      1.370112
+    ],
+    "planar": [
+      0.8045,
+      0.663552,
+      1.206272,
+      1.451008
+    ]
+  }
+}

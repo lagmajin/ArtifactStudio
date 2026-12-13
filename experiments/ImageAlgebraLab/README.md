@@ -1,4 +1,16 @@
-# Image Algebra Engine • 研究ノート 2026-12-13
+# Image Algebra Engine • 研究ノート 2026-12-14
+
+[実験75〜77 確定フレームのシェーダー特殊化](phase75/README.md)
+
+[実験71〜74 独立Compute Queueでの先読み](phase71/README.md)
+
+[実験67〜70 フェンスを用いた非同期先読み](phase67/README.md)
+
+[実験63〜66 投機の選択と早期停止](phase63/README.md)
+
+[実験59〜62 DiligentEngine D3D12実行と投機の費用](phase59/README.md)
+
+[実験58 DiligentEngine向けコマンド記録](phase58/README.md)
 
 [実行計画ライブラリ試作版の導入と検証（2026-12-14）](library/README.md)
 
