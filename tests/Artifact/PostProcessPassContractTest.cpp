@@ -2464,3 +2464,173 @@ TEST_F(PostProcessPassGpuContractTest,
     std::filesystem::remove(dotVsPath, fsError);
     std::filesystem::remove(dotPsPath, fsError);
 }
+
+// Remaining graphics families (Solid/Outline/Gradient/Checker/Grid/
+// Batch/Skybox): override files rebuild all nine PSOs all-or-nothing.
+TEST_F(PostProcessPassGpuContractTest,
+       RemainingGraphicsShaderHotReloadRebuildsPipelines)
+{
+    if (!ArtifactCore::shaderHotReloadEnabled()) {
+        GTEST_SKIP() << "Set ARTIFACT_SHADER_HOT_RELOAD=1 and "
+                        "ARTIFACT_SHADER_HOT_RELOAD_DIR=<dir> to run this test";
+    }
+    const std::string directory = ArtifactCore::shaderHotReloadDirectory();
+    ASSERT_FALSE(directory.empty());
+    const std::filesystem::path hotDir(directory);
+    std::error_code fsError;
+    std::filesystem::create_directories(hotDir, fsError);
+    ASSERT_FALSE(fsError) << fsError.message();
+    const std::array<const char*, 14> pilotFiles{
+        "SolidRectVS.hlsl", "SolidRectPS.hlsl", "SolidRectTransformVS.hlsl",
+        "GradientPS.hlsl", "OutlineVS.hlsl", "OutlinePS.hlsl",
+        "CheckerboardPS.hlsl", "GridPS.hlsl", "BatchSolidRectVS.hlsl",
+        "BatchSolidRectPS.hlsl", "BatchSolidRectAAVS.hlsl",
+        "BatchSolidRectAAPS.hlsl", "SkyboxVS.hlsl", "SkyboxPS.hlsl"};
+    for (const char* file : pilotFiles) {
+        std::filesystem::remove(hotDir / file, fsError);
+    }
+    const std::filesystem::path solidPsPath = hotDir / "BatchSolidRectAAPS.hlsl";
+
+    Artifact::ShaderManager shaders(
+        RefCntAutoPtr<IRenderDevice>(gpu_.device()), TEX_FORMAT_RGBA8_UNORM);
+    ASSERT_TRUE(shaders.isInitialized());
+    shaders.createShaders();
+    shaders.createPSOs();
+    Artifact::DiligentImmediateSubmitter submitter;
+    submitter.createBuffers(
+        RefCntAutoPtr<IRenderDevice>(gpu_.device()), TEX_FORMAT_RGBA8_UNORM);
+    submitter.setPSOs(shaders);
+
+    auto outputTexture = createTextureWithSize(
+        gpu_.device(), "Remaining graphics output", TEX_FORMAT_RGBA8_UNORM,
+        BIND_RENDER_TARGET | BIND_SHADER_RESOURCE, 64, 64, nullptr, 0);
+    ASSERT_NE(outputTexture, nullptr);
+    auto* rtv = outputTexture->GetDefaultView(TEXTURE_VIEW_RENDER_TARGET);
+    ASSERT_NE(rtv, nullptr);
+
+    const auto drawSolidAndReadCenter = [&]() -> std::array<float, 4> {
+        const float clearColor[4] = {0.0f, 0.0f, 0.0f, 0.0f};
+        gpu_.context()->ClearRenderTarget(
+            rtv, clearColor, RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+        Artifact::RenderCommandBuffer buffer;
+        buffer.setTargetRTV(rtv);
+        Artifact::SolidRectPkt rect{};
+        rect.xform.offset = {8.0f, 8.0f};
+        rect.xform.scale = {48.0f, 48.0f};
+        rect.xform.screenSize = {64.0f, 64.0f};
+        rect.color = {1.0f, 1.0f, 1.0f, 1.0f};
+        buffer.append(rect);
+        submitter.submit(buffer, gpu_.context());
+        gpu_.flushAndWait();
+
+        auto desc = outputTexture->GetDesc();
+        desc.Name = "Remaining graphics readback";
+        desc.Usage = USAGE_STAGING;
+        desc.BindFlags = BIND_NONE;
+        desc.CPUAccessFlags = CPU_ACCESS_READ;
+        RefCntAutoPtr<ITexture> staging;
+        gpu_.device()->CreateTexture(desc, nullptr, &staging);
+        EXPECT_NE(staging, nullptr);
+        if (!staging) {
+            return {};
+        }
+        CopyTextureAttribs copy;
+        copy.pSrcTexture = outputTexture.RawPtr();
+        copy.SrcTextureTransitionMode = RESOURCE_STATE_TRANSITION_MODE_TRANSITION;
+        copy.pDstTexture = staging.RawPtr();
+        copy.DstTextureTransitionMode = RESOURCE_STATE_TRANSITION_MODE_TRANSITION;
+        gpu_.context()->CopyTexture(copy);
+        gpu_.flushAndWait();
+        MappedTextureSubresource mapped;
+        gpu_.context()->MapTextureSubresource(
+            staging, 0, 0, MAP_READ, MAP_FLAG_DO_NOT_WAIT, nullptr, mapped);
+        EXPECT_NE(mapped.pData, nullptr);
+        if (!mapped.pData) {
+            return {};
+        }
+        const auto* center = reinterpret_cast<const unsigned char*>(mapped.pData) +
+                             static_cast<std::size_t>(32) * mapped.Stride + 32 * 4;
+        const std::array<float, 4> pixel{
+            center[0] / 255.0f, center[1] / 255.0f,
+            center[2] / 255.0f, center[3] / 255.0f};
+        gpu_.context()->UnmapTextureSubresource(staging, 0, 0);
+        return pixel;
+    };
+
+    const auto solidBefore = shaders.solidRectPsoAndSrb().pPSO;
+    const auto solidTransformBefore = shaders.solidRectTransformPsoAndSrb().pPSO;
+    const auto gradientBefore = shaders.gradientRectPsoAndSrb().pPSO;
+    const auto outlineBefore = shaders.outlinePsoAndSrb().pPSO;
+    const auto checkerBefore = shaders.checkerboardPsoAndSrb().pPSO;
+    const auto gridBefore = shaders.gridPsoAndSrb().pPSO;
+    const auto batchBefore = shaders.batchSolidRectPsoAndSrb().pPSO;
+    const auto batchAaBefore = shaders.batchSolidRectAAPsoAndSrb().pPSO;
+    const auto skyboxBefore = shaders.skyboxPsoAndSrb().pPSO;
+    const auto generationBefore = shaders.pipelineGeneration();
+
+    const auto baseline = drawSolidAndReadCenter();
+    EXPECT_GT(baseline[0], 0.9f);
+
+    // SolidRectPkt draws take the batched AA path by default
+    // (Render/SolidRectBatch), so the pixel-driving variant targets the
+    // BatchSolidRectAA PS. Interface mirrors the embedded AA shader.
+    const std::string scaledSource = R"(
+struct PSInput {
+    float4 pos   : SV_POSITION;
+    float4 color : COLOR0;
+    float2 uv    : TEXCOORD0;
+};
+float4 main(PSInput input) : SV_TARGET
+{
+    return input.color * float4(0.25f, 0.25f, 0.25f, 1.0f);
+}
+)";
+    {
+        std::ofstream file(solidPsPath, std::ios::binary | std::ios::trunc);
+        file << scaledSource;
+        ASSERT_TRUE(file.good());
+    }
+
+    EXPECT_TRUE(shaders.reloadRemainingGraphicsShadersFromDisk());
+    EXPECT_GT(shaders.pipelineGeneration(), generationBefore);
+    EXPECT_NE(shaders.solidRectPsoAndSrb().pPSO, solidBefore);
+    EXPECT_NE(shaders.solidRectTransformPsoAndSrb().pPSO, solidTransformBefore);
+    EXPECT_NE(shaders.gradientRectPsoAndSrb().pPSO, gradientBefore);
+    EXPECT_NE(shaders.outlinePsoAndSrb().pPSO, outlineBefore);
+    EXPECT_NE(shaders.checkerboardPsoAndSrb().pPSO, checkerBefore);
+    EXPECT_NE(shaders.gridPsoAndSrb().pPSO, gridBefore);
+    EXPECT_NE(shaders.batchSolidRectPsoAndSrb().pPSO, batchBefore);
+    EXPECT_NE(shaders.batchSolidRectAAPsoAndSrb().pPSO, batchAaBefore);
+    // createSkyboxPSO currently has no caller, so the skybox PSO may not
+    // exist yet; only assert the swap when it was created.
+    if (skyboxBefore != nullptr) {
+        EXPECT_NE(shaders.skyboxPsoAndSrb().pPSO, skyboxBefore);
+    }
+
+    const auto scaled = drawSolidAndReadCenter();
+    EXPECT_NEAR(scaled[0], 0.25f, 0.03f);
+    EXPECT_NEAR(scaled[1], 0.25f, 0.03f);
+    EXPECT_NEAR(scaled[2], 0.25f, 0.03f);
+
+    {
+        std::ofstream file(solidPsPath, std::ios::binary | std::ios::trunc);
+        file << "this is not valid HLSL {{{";
+        ASSERT_TRUE(file.good());
+    }
+    const auto generationAfterGood = shaders.pipelineGeneration();
+    const auto solidAfterGood = shaders.solidRectPsoAndSrb().pPSO;
+    EXPECT_FALSE(shaders.reloadRemainingGraphicsShadersFromDisk());
+    EXPECT_EQ(shaders.pipelineGeneration(), generationAfterGood);
+    EXPECT_EQ(shaders.solidRectPsoAndSrb().pPSO, solidAfterGood);
+
+    const auto lastGood = drawSolidAndReadCenter();
+    EXPECT_NEAR(lastGood[0], 0.25f, 0.03f);
+
+    submitter.destroy();
+    shaders.destroy();
+    gpu_.flushAndWait();
+
+    for (const char* file : pilotFiles) {
+        std::filesystem::remove(hotDir / file, fsError);
+    }
+}

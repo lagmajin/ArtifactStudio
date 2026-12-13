@@ -56,6 +56,7 @@ AI デスクトップアプリ等の外部ドライバが、ファイル経由�
 - 伝播: `ShaderManager::pipelineGeneration()`（成功時に release で +1）を `DiligentImmediateSubmitter` が `submitImpl` 冒頭でポーリングし、変化時にスプライト系PSOを再クローンして TransformCB / g_sampler 等を再バインドする（新規シグナルなし、未変化時は atomic load 比較のみ）。スワップとゲッターは `spriteMutex_` で排他する。
 - 横展開（同Phaseで実施）: スプライトシェーダを共有する SpriteTransform / MaskedSprite / GlyphQuad / ClonerSpriteTransform の各PSOも保存済み create-info を再利用して一括再構築する（全て成功時のみ差し替え）。GlyphQuadTransform は無関係なシェーダのみ使うため対象外。`PrimitiveRenderer3D` のギズモPSOコピーも `setPSOs` 時点の世代を保持し、flush境界で世代変化時に追従する。
 - 太線/ギズモのファイル化（追加対応）: `ThickLineVS.hlsl` / `ThickLinePS.hlsl` / `GizmoVS.hlsl` をオーバーライド対象に追加し、Line / ThickLine / SolidTriangle / Gizmo3D / Gizmo3DTriangle の5PSOを一括再構築する（保存済みcreate-info再利用、全成功時のみ差し替え、`thickMutex_` で排他）。Submitterの世代更新対象にも線系3PSOを追加。サンプル3ファイルを `ArtifactCore/resources/shader-hot-reload/` に収録（埋め込みと一致を機械照合済み）。DotLineシェーダ（`DotLineVS.hlsl` / `DotLinePS.hlsl`、DrawDotLine PSO）も同型でファイル化済み。
+- 残りPSO群のファイル化: SolidRect / SolidRectTransform / Gradient / Outline / Checkerboard / Grid / BatchSolidRect / BatchSolidRectAA / Skybox の9PSOと対応する14シェーダ（`SolidRectVS/PS.hlsl`、`SolidRectTransformVS.hlsl`、`GradientPS.hlsl`、`OutlineVS/PS.hlsl`、`CheckerboardPS.hlsl`、`GridPS.hlsl`、`BatchSolidRectVS/PS.hlsl`、`BatchSolidRectAAVS/AAPS.hlsl`、`SkyboxVS/PS.hlsl`）を一括再構築する `reloadRemainingGraphicsShaders` に集約。共有（retain）関係は差し替え時に参照を付け替える。Submitterの世代更新対象にSolid/Transform/Gradient/Outline/Checker/Grid/BatchAAを追加。注: `createSkyboxPSO` は現在呼び出し元が無くSkybox PSO自体は生成されない（死に経路）ため、Skyboxの再構築は将来の生成経路復活時に効く。
 
 ## Phase 3: ブレンドモード群＋コンピュータ横展開
 
@@ -64,7 +65,7 @@ AI デスクトップアプリ等の外部ドライバが、ファイル経由�
 
 ## 既知の制限・未対応
 
-- **グラフィックス PSO の残り。** スプライト系5PSO・太線/ギズモ系5PSO・DotLineは対応済み。SolidRect/Outline/Gradient/Checker/Grid/Batch/Skybox等の残りPSOは同型の保存info再構築で横展開可能（未実施）。
+- **グラフィックス PSO の残り。** ShaderManager内の全PSOファミリ（スプライト系・太線/ギズモ系・DotLine・Solid/Outline/Gradient/Checker/Grid/Batch/Skybox）はファイル化済み。Skybox PSOのみ生成呼び出し元が無い（死に経路）ため実質未使用。
 - **ブレンドモード executor 群は未登録。** `LayerBlendPipeline` は全モード共通名 `"Blend PSO"` で個別ソースを渡すため、ファイル名ベースの登録キーと衝突する。Phase 2 でモード別ファイル名（例: `Blend/Normal.hlsl`）を割り当てる。
 - **登録タイミングの競合**: executor が ShaderManager の監視開始後に登録された場合、その登録を含む初回編集はディレクトリ変更ハンドラ側の全ファイル再試行（ハッシュ差分のみ再コンパイル）で拾う。最悪でも次の保存で反映される。
 - **ShaderManager が作られない経路**（GPU 無効環境・テスト）ではウォッチャーは働かない。その環境ではコンパラブルなシェーダも無いため実害なし。
@@ -74,8 +75,9 @@ AI デスクトップアプリ等の外部ドライバが、ファイル経由�
 
 - ビルド成功: `x64-Debug-Agent-Clang24SLOC` ツリーで `ArtifactCore` / `ArtifactRender`（ShaderManager.cpp 含む）をビルド。初期エラー3件（`qEnvironmentVariable` は `const char*` 版、`QDir::filePath` は非 static、`IRenderDevice` の宣言不足）は修正済み。
 - 実行時検証成功: `tests/Artifact/PostProcessPassContractTest.cpp` の `Lut3dShaderHotReloadSwapsAndKeepsLastGood` を追加し、`ARTIFACT_SHADER_HOT_RELOAD=1` + `ARTIFACT_SHADER_HOT_RELOAD_DIR=<tmp>` で実行して合格。起動時オーバーライド（出力0.25倍）→埋め込みソースへリロードして復元→壊れた HLSL でリロード失敗時に旧パイプライン継続、の3段階を Vulkan ヘッドレスで確認した。無効時は同テストが SKIP される。
-- 全件実行（同テスト実行体）: 24 passed / 2 failed。失敗2件（`UploadedLutTransformsPixelsAndRejectsMissingTransform` のチャンネル0不一致、`LutRejectsMismatchedOutputDimensionsWithoutWriting` の戻り値）は本変更を全て退避した A/B でも同一に失敗する**既存の不具合**であり、本変更起因ではない。新規テストはチャンネル0を絶対値ではなく相対スケールで検証し、この既存不一致を踏まない形にした。
-- 太線/ギズモ検証: `ThickLineGizmoShaderHotReloadRebuildsPipelines` を追加し、線描画ベースライン→`ThickLinePS.hlsl`（×0.25）書換え＋リロードで5PSOのポインタ変化と出力低下→壊れたHLSLで旧維持を確認して合格。同型で `DotLineShaderHotReloadRebuildsPipeline` も合格。ホットリロード系6テストは無効時に全てSKIP。
+- 全件実行（同テスト実行体）: 25 passed / 2 failed。失敗2件（`UploadedLutTransformsPixelsAndRejectsMissingTransform` のチャンネル0不一致、`LutRejectsMismatchedOutputDimensionsWithoutWriting` の戻り値）は本変更を全て退避した A/B でも同一に失敗する**既存の不具合**であり、本変更起因ではない。新規テストはチャンネル0を絶対値ではなく相対スケールで検証し、この既存不一致を踏まない形にした。
+- 太線/ギズモ検証: `ThickLineGizmoShaderHotReloadRebuildsPipelines` を追加し、線描画ベースライン→`ThickLinePS.hlsl`（×0.25）書換え＋リロードで5PSOのポインタ変化と出力低下→壊れたHLSLで旧維持を確認して合格。同型で `DotLineShaderHotReloadRebuildsPipeline` も合格。
+- 残りPSO群検証: `RemainingGraphicsShaderHotReloadRebuildsPipelines` を追加し、SolidRect描画（バッチAA経路）ベースライン→`BatchSolidRectAAPS.hlsl`（×0.25）書換え＋リロードで9PSOのポインタ変化（Skyboxは未生成のため条件付き）と出力低下→壊れたHLSLで旧維持を確認して合格。ホットリロード系7テストは無効時に全てSKIP。
 - Phase 3検証: `BlendShaderHotReloadSwapsNormalModeOutput` を追加し、Normalブレンドのベースライン→`Blend_Normal.hlsl`（×0.25）書換え＋リロードで出力が0.25倍になること→壊れたHLSLで旧維持を確認して合格。検証過程で既存不具合を1件修正した: `ShaderManager::createShaders` が `solidRectTransformShaders_.PS` を上書きする際に旧シェーダ参照を解放せず漏らしており、デバイス参照がプロセス寿命で残って次回Vulkanデバイス作成が失敗していた（`Impl::destroy` の永続化経路でも同様に参照解放するよう修正）。
 - コマンドチャンネル検証: `Lut3dShaderHotReloadCommandChannelDrivesReload` を追加し、`status` / `reloadShader` / 不正アクションの3応答と、コマンド経由のリロードで出力が復元されることを確認して合格。ドライバスクリプトはアプリ不在時にタイムアウト（終了コード3）とリクエストファイル生成までを確認。
 - Phase 2検証: `SpriteShaderHotReloadRebuildsPipelineAndSubmitterRefreshes`（PostProcessテスト実行体、Vulkanヘッドレス）を追加し、(1) 埋め込みスプライト描画が白いこと、(2) `SpritePS.hlsl`（RGB×0.25）への書換え＋`reloadSpriteShadersFromDisk()`で世代増加とPSOポインタ変化、(3) `setPSOs` 再呼び出しなしで次回submitの出力が0.25倍になること（世代ポーリングによるSubmitter自動更新）、(4) 壊れたHLSLで失敗し旧PSO・世代・出力が維持されること、を全て確認して合格。無効時は3テストともSKIP。
