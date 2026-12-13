@@ -1,5 +1,15 @@
 # Image Algebra Engine • 研究ノート 2026-12-13
 
+[実行計画ライブラリ試作版の導入と検証（2026-12-14）](library/README.md)
+
+[実験52〜57 遮蔽判定のグループサイズと実行順](phase52_54/README.md)
+
+[実験49〜51 固定ラスタマスクの遮蔽要約と再利用](phase49_51/README.md)
+
+[実験46〜48 円形マスクのCPU分割とGPU判定](phase46_48/README.md)
+
+[実験43〜45 動く前景の遮蔽と再露出](phase43_45/README.md)
+
 [実験40〜42 遮蔽と時間差分の統合](phase40_42/README.md)
 
 [実験30〜39 静止背景と移動レイヤーの時間方向再利用](phase30_33/README.md)

@@ -1,0 +1,182 @@
+{
+  "52\\solo-0-1.txt": {
+    "mode": "adaptive",
+    "ms": {
+      "median": 0.12393599999999999,
+      "mean": 0.127188,
+      "p95": 0.26816
+    },
+    "sha256": "3a1e4eb68c221541f5e20a80020c8eecbe7e9c5945bae20c9812a0bdbbc04ba1"
+  },
+  "52\\solo-0-2.txt": {
+    "mode": "cached",
+    "ms": {
+      "median": 0.073168,
+      "mean": 0.11989152,
+      "p95": 0.272384
+    },
+    "sha256": "db2de9eee09b9bdb84cd8e8de471283f400bff2ff28b396879ca9084fd43c246"
+  },
+  "52\\solo-0-3.txt": {
+    "mode": "wave",
+    "ms": {
+      "median": 0.08748800000000001,
+      "mean": 0.12131184,
+      "p95": 0.282752
+    },
+    "sha256": "ba62373bfa071edc5ede241c42328c98d4f72239ab996064611de1c93e35765f"
+  },
+  "52\\solo-0-4.txt": {
+    "mode": "unculled",
+    "ms": {
+      "median": 0.512736,
+      "mean": 0.55882448,
+      "p95": 0.81968
+    },
+    "sha256": "81efa0f84eb8679391443b02547dd2f36ca3f467b9592187ad8601cc7fc7314c"
+  },
+  "52\\solo-0-5.txt": {
+    "mode": "batch",
+    "ms": {
+      "median": 0.136336,
+      "mean": 0.1356888,
+      "p95": 0.277888
+    },
+    "sha256": "5e1c14c44a2605465d320755c525c80df4b5cd21876dd6bc64284a55a7d23201"
+  },
+  "52\\solo-1-1.txt": {
+    "mode": "adaptive",
+    "ms": {
+      "median": 0.07156799999999999,
+      "mean": 0.11524592,
+      "p95": 0.268512
+    },
+    "sha256": "f846cf0ad54253f21386fd18af8ae570326c39fb1975528e049b1b2e19e2837c"
+  },
+  "52\\solo-1-2.txt": {
+    "mode": "cached",
+    "ms": {
+      "median": 0.072912,
+      "mean": 0.12031776,
+      "p95": 0.277312
+    },
+    "sha256": "f8ec0fdf8bf2ab075aed5be4865e8af7cc83f31710eaa6290f6e158b73e55fcc"
+  },
+  "52\\solo-1-3.txt": {
+    "mode": "wave",
+    "ms": {
+      "median": 0.08063999999999999,
+      "mean": 0.12012928,
+      "p95": 0.272
+    },
+    "sha256": "4170c4e1b70ec4c684c38f85f56204366c698a4585779bc9dd35c7f48b813d47"
+  },
+  "52\\solo-1-4.txt": {
+    "mode": "unculled",
+    "ms": {
+      "median": 0.512416,
+      "mean": 0.56158496,
+      "p95": 0.82816
+    },
+    "sha256": "e1ec6d571a877bb86af45d04a0774d2e3dd6aa28e84aca031cbf24d2fe3d7f93"
+  },
+  "52\\solo-1-5.txt": {
+    "mode": "batch",
+    "ms": {
+      "median": 0.07568,
+      "mean": 0.11997328,
+      "p95": 0.272096
+    },
+    "sha256": "5035a93950530669ad71454177f3670cd89373313b0390a6fc39d98ae790e464"
+  },
+  "54\\solo-0-1.txt": {
+    "mode": "adaptive",
+    "ms": {
+      "median": 0.032112,
+      "mean": 0.03276864,
+      "p95": 0.040992
+    },
+    "sha256": "a881252460ac143010ab462df9f8b8ec37c247c902993282f9f6e094b285a317"
+  },
+  "54\\solo-0-2.txt": {
+    "mode": "cached",
+    "ms": {
+      "median": 0.032687999999999995,
+      "mean": 0.03339568,
+      "p95": 0.041888
+    },
+    "sha256": "10cf546c2113e710f451ea1fab66c25d27a7b88b4ecef068492663577acd6536"
+  },
+  "54\\solo-0-3.txt": {
+    "mode": "wave",
+    "ms": {
+      "median": 0.198544,
+      "mean": 0.19095904,
+      "p95": 0.276384
+    },
+    "sha256": "f6e1ec11b77d75f17a12de32399f85fc067ad40f539e86dafdd67978e755fb43"
+  },
+  "54\\solo-0-4.txt": {
+    "mode": "unculled",
+    "ms": {
+      "median": 0.032192,
+      "mean": 0.03277376,
+      "p95": 0.041568
+    },
+    "sha256": "bfaafaca996d2065ea1b5e325538829261807d179f5aeb2ed07f385da37e9ef5"
+  },
+  "54\\solo-0-5.txt": {
+    "mode": "batch",
+    "ms": {
+      "median": 0.207584,
+      "mean": 0.20212432,
+      "p95": 0.26448
+    },
+    "sha256": "63f68aaf041e3f463f08ade1392cce65620c0d92aa0a0ddea26d79bfc0c8c993"
+  },
+  "54\\solo-1-1.txt": {
+    "mode": "adaptive",
+    "ms": {
+      "median": 0.032144,
+      "mean": 0.03276192,
+      "p95": 0.040704
+    },
+    "sha256": "64e664336586d66bb5d82616aee99d2040029b31ba8d8281328ce2c944724e01"
+  },
+  "54\\solo-1-2.txt": {
+    "mode": "cached",
+    "ms": {
+      "median": 0.032784,
+      "mean": 0.0336688,
+      "p95": 0.04208
+    },
+    "sha256": "a0d5d94a54ccd20d6b84544ac4a1fca01dbbf31f4c3b1f8a776744ad565b93d9"
+  },
+  "54\\solo-1-3.txt": {
+    "mode": "wave",
+    "ms": {
+      "median": 0.208448,
+      "mean": 0.19144816,
+      "p95": 0.276448
+    },
+    "sha256": "43662ebbdc04d8c27560489b0be6f5f3fe65c3860c7c8c130e11a0e60fba66c1"
+  },
+  "54\\solo-1-4.txt": {
+    "mode": "unculled",
+    "ms": {
+      "median": 0.032064,
+      "mean": 0.0328536,
+      "p95": 0.041728
+    },
+    "sha256": "31e90bba1b7e7ca7c2b4609c83dc6c2ba6853a24e86cbf8ef4c7520ae54f93f3"
+  },
+  "54\\solo-1-5.txt": {
+    "mode": "batch",
+    "ms": {
+      "median": 0.209648,
+      "mean": 0.2020344,
+      "p95": 0.257504
+    },
+    "sha256": "ef5fb08ad22a976b34fff0606049a40dbda1277f045b4f361dc91ec5212ba9e7"
+  }
+}

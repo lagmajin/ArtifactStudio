@@ -39,7 +39,7 @@ inline Rect intersect(Rect a,Rect b) noexcept {
 // No history mutation. Commit now only after successful rendering and synchronization.
 // Elastic fallbacks always cover the entire surface. Invalid dimensions return false.
 [[nodiscard]] inline bool build(const State& old,const State& now,Change change,
-                                int radius,bool bounding,Plan& out) noexcept {
+                                int radius,bool bounding,Plan& out,Rect extra={}) noexcept {
     out.count=0; out.tiles=0; out.reset=false;
     int w=now.key.width,h=now.key.height;
     if(w<=0 || h<=0 || w>65536 || h>65536 || radius<0 || radius>65536) return false;
@@ -54,8 +54,10 @@ inline Rect intersect(Rect a,Rect b) noexcept {
     if(change!=Change::StaticInterior && change!=Change::AnimatedInterior) return full();
     Rect bounds{0,0,w,h};
     Rect a=intersect(old.panel,bounds),b=intersect(now.panel,bounds);
-    if(a==b && (change==Change::StaticInterior || old.frame==now.frame)) return true;
-    Rect dirty[8]{};
+    extra=intersect(extra,bounds);
+    bool unchanged=a==b && (change==Change::StaticInterior || old.frame==now.frame);
+    if(unchanged && extra.empty()) return true;
+    Rect dirty[9]{};
     int n=0;
     auto add=[&](Rect p){
         if(p.empty()) return;
@@ -68,8 +70,11 @@ inline Rect intersect(Rect a,Rect b) noexcept {
         add({x.x,x.y,x.r,c.y}); add({x.x,c.b,x.r,x.b});
         add({x.x,c.y,c.x,c.b}); add({c.r,c.y,x.r,c.b});
     };
-    if(bounding || change==Change::AnimatedInterior){add(a); add(b);}
-    else {difference(a,b); difference(b,a);}
+    add(extra);
+    if(!unchanged){
+        if(bounding || change==Change::AnimatedInterior){add(a); add(b);}
+        else {difference(a,b); difference(b,a);}
+    }
     if(!n) return true;
     if(bounding){
         auto u=dirty[0];
@@ -80,7 +85,7 @@ inline Rect intersect(Rect a,Rect b) noexcept {
         out.groups[0]=u; out.count=1; out.tiles=unsigned((u.r-u.x)*(u.b-u.y));
         return true;
     }
-    int ys[16]{};
+    int ys[18]{};
     for(int i=0;i<n;i++){ys[2*i]=dirty[i].y;ys[2*i+1]=dirty[i].b;}
     std::sort(ys,ys+2*n);
     std::sort(dirty,dirty+n,[](Rect u,Rect v){return u.x<v.x;});
