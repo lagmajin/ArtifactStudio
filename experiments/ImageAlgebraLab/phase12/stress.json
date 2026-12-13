@@ -1,0 +1,50 @@
+{
+  "ramp-682-0": {
+    "sourceFallback": 0.0,
+    "temporalRGB": 0.00014303740451164154
+  },
+  "ramp-682-1": {
+    "sourceFallback": 0.9821189889209018,
+    "temporalRGB": 9.146324001100253e-06
+  },
+  "ramp-800-0": {
+    "sourceFallback": 0.0,
+    "temporalRGB": 0.0002648222453853771
+  },
+  "ramp-800-1": {
+    "sourceFallback": 0.9810199899010901,
+    "temporalRGB": 7.5352169689171105e-06
+  },
+  "noise-682-0": {
+    "sourceFallback": 0.0,
+    "temporalRGB": 0.00021722980711752374
+  },
+  "noise-682-1": {
+    "sourceFallback": 0.9820298808922684,
+    "temporalRGB": 1.2079198641866606e-05
+  },
+  "noise-800-0": {
+    "sourceFallback": 0.0,
+    "temporalRGB": 0.00021236879594805632
+  },
+  "noise-800-1": {
+    "sourceFallback": 0.9695250542073841,
+    "temporalRGB": 1.2612558949552889e-05
+  },
+  "v7band-682-0": {
+    "sourceFallback": 0.06614785992217899,
+    "temporalRGB": 0.00012610428885630046
+  },
+  "v7band-682-1": {
+    "sourceFallback": 1.0,
+    "temporalRGB": 0.0
+  },
+  "v7band-800-0": {
+    "sourceFallback": 0.06614785992217899,
+    "temporalRGB": 3.326822916666933e-05
+  },
+  "v7band-800-1": {
+    "sourceFallback": 0.8869516143404521,
+    "temporalRGB": 9.220597375902973e-18
+  }
+}

@@ -1,0 +1,441 @@
+{
+  "date": "2026-12-13",
+  "ms": "median, p95, mean",
+  "coverage": "unculled, visible",
+  "modes": [
+    "reference",
+    "whole",
+    "two",
+    "visible",
+    "unculled",
+    "copy"
+  ],
+  "smallFrames": 60,
+  "largeFrames": 12,
+  "40": {
+    "quality": [
+      {
+        "cpuMax": [
+          1.861333853714342e-07,
+          0.0
+        ],
+        "referenceSHA": "acd90271ed50d732b20c63e2e5a9ed5af6e03999c6d70cb2ea36555472d59fd3"
+      },
+      {
+        "cpuMax": [
+          3.4523672489683577e-06,
+          2.2202730176612562e-07
+        ],
+        "referenceSHA": "fcc794719165228034b0bef5c88f53548255bea890224d554014cd9b26e5206d"
+      },
+      {
+        "cpuMax": [
+          3.4523672489683577e-06,
+          2.2202730176612562e-07
+        ],
+        "referenceSHA": "151eb679df363eb739ae71f31a1e13b012ede3c1fc87a6a83d49a011e1c2e22f"
+      },
+      {
+        "cpuMax": [
+          1.861333853714342e-07,
+          2.2202730176612562e-07
+        ],
+        "referenceSHA": "cfcdb21b14872f0ad8dcbf5d844c7fdbf03aae6f0866f47391799884045223dc"
+      },
+      {
+        "cpuMax": [
+          9.099451691696459e-06,
+          2.2202730176612562e-07
+        ],
+        "referenceSHA": "6a48111db0ae29d2dc614f6ccfef2aa3fb2c1f4adaaf5cb75a1cc7e8b5ee1fe5"
+      },
+      {
+        "cpuMax": [
+          4.1326880428904644e-07,
+          0.0
+        ],
+        "referenceSHA": "3a5a14af5cdff52cd7bfe4a08eaf97a2e6b5d73d4909b6a56a8b69b65cd4f898"
+      },
+      {
+        "cpuMax": [
+          3.504037855428521e-07,
+          0.0
+        ],
+        "referenceSHA": "4a4762331159805e6371e627096f0c4956a7561849ff40242715c0c4cb642f86"
+      }
+    ],
+    "large": {
+      "3840": {
+        "device": "NVIDIA GeForce RTX 4070 Ti 3840x2160 fixture=1 period=1 ns",
+        "coverage": [
+          0.26031,
+          0.071437
+        ],
+        "ms": {
+          "reference": [
+            0.93176,
+            1.246144,
+            0.981026
+          ],
+          "whole": [
+            0.526848,
+            0.724736,
+            0.551615
+          ],
+          "two": [
+            0.201072,
+            0.243968,
+            0.206891
+          ],
+          "visible": [
+            0.033504,
+            0.106368,
+            0.041663
+          ],
+          "unculled": [
+            0.13408,
+            0.151808,
+            0.135848
+          ],
+          "copy": [
+            0.384096,
+            0.560192,
+            0.407373
+          ]
+        },
+        "checkSHA": "3d83d624ad07cf69edb4cd046cfe7727da045d054050963cb7f266b6d2c32a68",
+        "timeSHA": "2b89c2faf6447c342aa42c0949ca39e5c706f695b8d35049e17bf20b6a27ac56"
+      },
+      "7680": {
+        "device": "NVIDIA GeForce RTX 4070 Ti 7680x4320 fixture=1 period=1 ns",
+        "coverage": [
+          0.254523,
+          0.092143
+        ],
+        "ms": {
+          "reference": [
+            4.079856,
+            4.930208,
+            4.185983
+          ],
+          "whole": [
+            2.113232,
+            2.786176,
+            2.237592
+          ],
+          "two": [
+            0.95296,
+            1.425248,
+            0.987342
+          ],
+          "visible": [
+            0.222816,
+            0.38768,
+            0.225015
+          ],
+          "unculled": [
+            0.554112,
+            0.713664,
+            0.567844
+          ],
+          "copy": [
+            1.759728,
+            2.225184,
+            1.786456
+          ]
+        },
+        "checkSHA": "d4eb3c122d533e2366c0c7432114ed96637e3752a108c8e0b17d38679d7c7997",
+        "timeSHA": "4ea8f07a1e54beab020e52ea36c00ea9e8b0432113a99c86c4817f9a23ce251d"
+      }
+    }
+  },
+  "41": {
+    "quality": [
+      {
+        "cpuMax": [
+          2.5448322293897263e-07,
+          0.0
+        ],
+        "referenceSHA": "3773f1a0daaa1347168fc1c7e77ef744906cfe77c2e7875d94acd974e3063371"
+      },
+      {
+        "cpuMax": [
+          1.780390739725135e-06,
+          1.5497207639381116e-07
+        ],
+        "referenceSHA": "88b659ef3b0beb82e105a894ecf3b5b6a93076706fcc3f81c8b1f9d5aafd72e8"
+      },
+      {
+        "cpuMax": [
+          3.1548087751076537e-06,
+          1.5497207639381116e-07
+        ],
+        "referenceSHA": "bb3656b817af8b18c4448e3136fe9a4a673fd4f8fe03ad112c96ec52320d7f24"
+      },
+      {
+        "cpuMax": [
+          2.5448322293897263e-07,
+          1.5497207639381116e-07
+        ],
+        "referenceSHA": "af841e4868a379e428df8f4055505f432f0bf2419d8bd2843de1cb1d9b531335"
+      },
+      {
+        "cpuMax": [
+          1.385269157339053e-05,
+          2.2202730176612562e-07
+        ],
+        "referenceSHA": "81222d9e445cfd7681ce766426d99f61c1b80cf743141714fec408d0f1b6c0ef"
+      },
+      {
+        "cpuMax": [
+          5.890280008191695e-07,
+          0.0
+        ],
+        "referenceSHA": "66c3cdf9fb5d01678f1ad31a2f940fad64ed04c6784ac5476fc00bd871b1870d"
+      },
+      {
+        "cpuMax": [
+          3.9809942253832276e-07,
+          0.0
+        ],
+        "referenceSHA": "c27c3e358cacebe80f20e8a7df36065aaaa3bccc48a29238e4ef30c3987faf52"
+      }
+    ],
+    "large": {
+      "3840": {
+        "device": "NVIDIA GeForce RTX 4070 Ti 3840x2160 fixture=1 period=1 ns",
+        "coverage": [
+          0.523621,
+          0.426479
+        ],
+        "ms": {
+          "reference": [
+            0.920032,
+            1.306752,
+            0.976191
+          ],
+          "whole": [
+            0.525408,
+            0.717312,
+            0.55449
+          ],
+          "two": [
+            0.19832,
+            1.319168,
+            0.497947
+          ],
+          "visible": [
+            0.028992,
+            0.54192,
+            0.235358
+          ],
+          "unculled": [
+            0.137376,
+            0.542208,
+            0.280068
+          ],
+          "copy": [
+            0.378016,
+            0.5384,
+            0.43319
+          ]
+        },
+        "checkSHA": "7ff3419d2ab1304c348bf63e5c1c387572f255a31b9d5a8c2207f9254503efa0",
+        "timeSHA": "0096b7446a1eebcc48e16bcb9c457f961e9eb4f9ce9d28f1d41e67546d2ef6a8"
+      },
+      "7680": {
+        "device": "NVIDIA GeForce RTX 4070 Ti 7680x4320 fixture=1 period=1 ns",
+        "coverage": [
+          0.521728,
+          0.42066
+        ],
+        "ms": {
+          "reference": [
+            3.8828,
+            4.591904,
+            4.045368
+          ],
+          "whole": [
+            2.107712,
+            2.61584,
+            2.199005
+          ],
+          "two": [
+            0.766944,
+            4.30336,
+            1.979344
+          ],
+          "visible": [
+            0.063824,
+            2.543392,
+            0.929317
+          ],
+          "unculled": [
+            0.497008,
+            2.60128,
+            1.133657
+          ],
+          "copy": [
+            1.660544,
+            2.514176,
+            1.802914
+          ]
+        },
+        "checkSHA": "73e8ebc251428eab13da190115a1370201bdf46b7c485a24106dfb973b8c0bff",
+        "timeSHA": "4858d399f8a639be9f368fcd2b974141a8f8e2ef606a4e175c7e69f7e9dd6698"
+      }
+    }
+  },
+  "42": {
+    "quality": [
+      {
+        "cpuMax": [
+          1.8989504602107132e-07,
+          0.0
+        ],
+        "referenceSHA": "de7de8e05541a6086c6230e9a2f107bb9b8a4b39d6d4748c6098b2cbe85b898f"
+      },
+      {
+        "cpuMax": [
+          3.4523672489683577e-06,
+          2.7921646839068615e-07
+        ],
+        "referenceSHA": "1fb1353c54569000ada87fb09a4fbc9db73f2c313dad3bd86dc7061dcf87376f"
+      },
+      {
+        "cpuMax": [
+          3.4523672489683577e-06,
+          2.2202730165510332e-07
+        ],
+        "referenceSHA": "8b587efd64df06a873a4f5eb9e41a6bcceb8c4ed9fb1bdc1493b75805ffde8c5"
+      },
+      {
+        "cpuMax": [
+          1.8989504602107132e-07,
+          2.7921646839068615e-07
+        ],
+        "referenceSHA": "a4c7f192bc8d45365dfe1f33cd6a10720f3e956c5e2d91d99a36187b74c9e56a"
+      },
+      {
+        "cpuMax": [
+          9.099451691696459e-06,
+          3.091454509052127e-07
+        ],
+        "referenceSHA": "ab4e6618d0b457101b3cb0e3c3d757d446c26bb2158043ec8f56ab87b20fc1de"
+      },
+      {
+        "cpuMax": [
+          2.4366378781337517e-07,
+          0.0
+        ],
+        "referenceSHA": "c366af970c86c5ccc12b84065d44f91f112758d16dd288a0f066d40f2eb712d6"
+      },
+      {
+        "cpuMax": [
+          2.0639797027044438e-07,
+          0.0
+        ],
+        "referenceSHA": "63e9626a85561b90a2ef0ae67f67bda47adc73110eb5d0e5a5c963e1e790e1ef"
+      }
+    ],
+    "large": {
+      "3840": {
+        "device": "NVIDIA GeForce RTX 4070 Ti 3840x2160 fixture=1 period=1 ns",
+        "coverage": [
+          0.020441,
+          0.020441
+        ],
+        "ms": {
+          "reference": [
+            1.286432,
+            1.713984,
+            1.330777
+          ],
+          "whole": [
+            0.636992,
+            0.902176,
+            0.660366
+          ],
+          "two": [
+            0.03544,
+            0.0392,
+            0.038659
+          ],
+          "visible": [
+            0.015952,
+            0.026272,
+            0.01854
+          ],
+          "unculled": [
+            0.013312,
+            0.017312,
+            0.015134
+          ],
+          "copy": [
+            0.654832,
+            0.843776,
+            0.678126
+          ]
+        },
+        "checkSHA": "061593f766f42d1415284cedb1d45d1e376b329a88b3a1ff09f9a86fbbd2e942",
+        "timeSHA": "f8f07e16d11a4592dd4d4f79e1dec09494a1e480175c9a57c40fe069a63a7c9b"
+      },
+      "7680": {
+        "device": "NVIDIA GeForce RTX 4070 Ti 7680x4320 fixture=1 period=1 ns",
+        "coverage": [
+          0.009007,
+          0.009007
+        ],
+        "ms": {
+          "reference": [
+            5.478752,
+            6.255552,
+            5.52829
+          ],
+          "whole": [
+            2.575664,
+            3.176544,
+            2.726441
+          ],
+          "two": [
+            0.065088,
+            0.075712,
+            0.06586
+          ],
+          "visible": [
+            0.036096,
+            0.051648,
+            0.037877
+          ],
+          "unculled": [
+            0.03136,
+            0.038432,
+            0.031911
+          ],
+          "copy": [
+            2.640592,
+            3.167072,
+            2.767311
+          ]
+        },
+        "checkSHA": "c0a7a66aafa54ef71e84416872705d4b055175fa18432c2d455944620f606ee1",
+        "timeSHA": "5981ac0134e14b63c792a4c18a8b2f0d4a28b6e42e559b9109a3f8b560812241"
+      }
+    }
+  },
+  "sha256": {
+    "generate.py": "16fe957a7cd634ed1d6dceed7f84c6abe344bd756a9ed136b08af6a1120eec4a",
+    "Cover.hlsli": "9b3194165178eefbfee8ab92fa3929fe7bc1c5e34715aab3ea62a68baae34cc0",
+    "evaluate.py": "b23569c7e3912bd261518adfee26134fe0a527fdd687c9ba6b1b55472f39e713",
+    "run.ps1": "62f32c3010f2a29b9b0c8340f20724cf8856d0dd186475aa4c4e9df5e6aa102c",
+    "Damage.hpp": "02d0c4439ec950a94396e4fafda9ad8778e8125156970ab26b687f9beaec4d2e",
+    "CoveredDamage.hpp": "13f12336497a70c2a9df935db681fe1a2cfe4051c85c2a4b0114b2431c33acb9",
+    "ComposeCS.spv": "867926756e170a11d59ee749c6dcba6a7ac3dc04b933bc48675f2ff086a4ac49",
+    "FusedCS.spv": "67b81c182ef1b3c11c1726def1716726cc51f70d68ab97f1114ed13dd1be1d0e",
+    "ShadeCS.spv": "f43a3548b7d69f254b0eca996e491667d5c5e5a41ff1283e5372b3d5769c55e9",
+    "ComposeCS.dxil": "abb3b5038e960a228d408a5fbf3f8cb7b25117ba6158920c515a6af49a61231c",
+    "FusedCS.dxil": "5b21eb1319e6a242c54b58e408f5b304772e0a9fdf4738bfcf259af3962611ac",
+    "ShadeCS.dxil": "777706a21dfd91c1ea5404111117cfe8f60c96d9a1ba12fe2d598235eade9926",
+    "Cover.hlsl": "7d0ccfdfda8daec7dcd86053e01a8588420ab9f0742fd05f2cf2a080843b1f3d"
+  }
+}

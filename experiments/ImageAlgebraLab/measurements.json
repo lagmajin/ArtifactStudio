@@ -1,0 +1,1247 @@
+{
+  "date": "2026-12-13",
+  "gpu": "RTX 4070 Ti",
+  "driver": "32.0.16.1088",
+  "backend": "Vulkan",
+  "frame": 17,
+  "fixture": "Evaluation.md stress v1",
+  "warmup": 30,
+  "repetitions": 200,
+  "results": {
+    "3840x2160_8": {
+      "estimatedCoverage": 1.0,
+      "timeMsMedianP95Max": {
+        "direct": [
+          1.107632,
+          1.422784,
+          1.631328
+        ],
+        "separable": [
+          1.525184,
+          1.99776,
+          2.310816
+        ],
+        "inline": [
+          2.414384,
+          2.927552,
+          3.208864
+        ],
+        "fold": [
+          0.877504,
+          1.214784,
+          1.584384
+        ],
+        "tile": [
+          0.605568,
+          0.792992,
+          0.9512
+        ],
+        "shared": [
+          1.026672,
+          1.30512,
+          1.54304
+        ],
+        "ordered": [
+          0.659216,
+          0.867616,
+          1.0464
+        ]
+      },
+      "quality": {
+        "direct": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "741b0ebeae2189dbd3994cf7a682251e801d3937445e0bb44ca91140fd8b35f1"
+        },
+        "inline": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "741b0ebeae2189dbd3994cf7a682251e801d3937445e0bb44ca91140fd8b35f1"
+        },
+        "separable": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "741b0ebeae2189dbd3994cf7a682251e801d3937445e0bb44ca91140fd8b35f1"
+        },
+        "shared": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "741b0ebeae2189dbd3994cf7a682251e801d3937445e0bb44ca91140fd8b35f1"
+        },
+        "fold": {
+          "maxRGBA": 2.86102294921875e-06,
+          "changed": 1068778,
+          "rmseRGB": 1.0208819275536877e-08,
+          "psnrRGB": 195.94408916638486,
+          "sha256": "a95144017502f607a8e3244db16f4874cd36be6de5e8e3998146bf2fcd985236"
+        },
+        "tile": {
+          "maxRGBA": 2.86102294921875e-06,
+          "changed": 1068778,
+          "rmseRGB": 1.0208819275536877e-08,
+          "psnrRGB": 195.94408916638486,
+          "sha256": "a95144017502f607a8e3244db16f4874cd36be6de5e8e3998146bf2fcd985236"
+        },
+        "ordered": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "741b0ebeae2189dbd3994cf7a682251e801d3937445e0bb44ca91140fd8b35f1"
+        }
+      },
+      "rawTimingSHA256": "172f7dfeacd5da2e0bf2cade12f05b498abd0be19590fb527d81f5445fc54722",
+      "tileVsDirectDisplay": {
+        "meanLoss": 2.4002726792591604e-15,
+        "worstLoss": 6.339560018307596e-14,
+        "regions": {
+          "edge": {
+            "count": 47936,
+            "meanPeak": 3.4486290529987047e-09,
+            "maxPeak": 1.9073486328125e-06
+          },
+          "seam": {
+            "count": 5054400,
+            "meanPeak": 2.2357770806389632e-09,
+            "maxPeak": 2.86102294921875e-06
+          },
+          "hdr": {
+            "count": 10455,
+            "meanPeak": 2.7060263454139103e-07,
+            "maxPeak": 2.86102294921875e-06
+          },
+          "translucent": {
+            "count": 8294400,
+            "meanPeak": 2.1993950088333097e-09,
+            "maxPeak": 2.86102294921875e-06
+          }
+        }
+      },
+      "paired": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            1.102768,
+            1.405248,
+            2.014656
+          ],
+          "separable": [
+            1.544688,
+            1.973344,
+            2.366272
+          ],
+          "wide384": [
+            0.728608,
+            1.010304,
+            1.195296
+          ],
+          "wide512": [
+            0.810048,
+            1.14752,
+            1.605024
+          ],
+          "tile": [
+            0.608144,
+            0.865088,
+            0.980896
+          ],
+          "shared": [
+            1.023792,
+            1.369696,
+            1.805248
+          ],
+          "ordered": [
+            0.660736,
+            0.845504,
+            1.263904
+          ]
+        },
+        "rawTimingSHA256": "1694507bb213fc8a83af3750cfb153e3acc5ae59e36dbacc9c4722e3b2eca1c0"
+      },
+      "384": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            1.109584,
+            2.4424,
+            3.05136
+          ],
+          "separable": [
+            1.534368,
+            3.126336,
+            3.742112
+          ],
+          "inline": [
+            2.58688,
+            4.454528,
+            5.290784
+          ],
+          "fold": [
+            0.87792,
+            2.322592,
+            4.255808
+          ],
+          "tile": [
+            0.61184,
+            1.01888,
+            2.350464
+          ],
+          "shared": [
+            1.020592,
+            2.622688,
+            3.347104
+          ],
+          "ordered": [
+            0.726208,
+            1.151584,
+            2.651616
+          ]
+        },
+        "rawTimingSHA256": "5be5f78d8676ea283367b96471a999eeaede61ed8c0fe920ed93bef47304d937",
+        "shader": "d9d3b326b1d9fdd620df0a23767a7f218285b1d400d1a4f9bd4880d2dcd9195f",
+        "tileShader": "dae9b5a833636e3613dc71e11e5832b92fccc5abfc62f53ea459ce5955b6a5c0"
+      },
+      "512": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            1.108192,
+            1.464384,
+            1.797664
+          ],
+          "separable": [
+            1.54152,
+            2.06096,
+            2.578784
+          ],
+          "inline": [
+            2.427328,
+            3.216672,
+            3.647488
+          ],
+          "fold": [
+            0.882352,
+            1.242656,
+            1.449568
+          ],
+          "tile": [
+            0.623408,
+            0.89232,
+            1.092
+          ],
+          "shared": [
+            1.027792,
+            1.38848,
+            1.88576
+          ],
+          "ordered": [
+            0.814976,
+            1.151072,
+            1.438688
+          ]
+        },
+        "rawTimingSHA256": "e3ef4038c25886f0b9d36c388956c6dd97b3f0cabd18036cfea0e327d7f15131",
+        "shader": "93b5f45d670b1c38c321e12ec7c5e6325d6611ba8e67b7fe50f0fc52f5a6da4c",
+        "tileShader": "267c06f1282b81567a9deb495f963e96b0491ad6d91c72d207b7a1ab655de34c"
+      }
+    },
+    "3840x2160_32": {
+      "estimatedCoverage": 0.977446,
+      "timeMsMedianP95Max": {
+        "direct": [
+          1.110976,
+          1.438464,
+          1.631616
+        ],
+        "separable": [
+          1.526272,
+          1.90112,
+          2.240992
+        ],
+        "inline": [
+          2.360848,
+          2.895936,
+          3.280512
+        ],
+        "fold": [
+          0.85904,
+          1.205088,
+          1.491808
+        ],
+        "tile": [
+          0.624048,
+          0.832288,
+          1.112672
+        ],
+        "shared": [
+          1.026992,
+          1.258592,
+          1.528928
+        ],
+        "ordered": [
+          0.698192,
+          0.882976,
+          1.056544
+        ]
+      },
+      "quality": {
+        "direct": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "be00c0ceeb5c5886058902e1ff005ffbf42685bc5b541fdf5d5b91481ccf7ce1"
+        },
+        "inline": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "be00c0ceeb5c5886058902e1ff005ffbf42685bc5b541fdf5d5b91481ccf7ce1"
+        },
+        "separable": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "be00c0ceeb5c5886058902e1ff005ffbf42685bc5b541fdf5d5b91481ccf7ce1"
+        },
+        "shared": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "be00c0ceeb5c5886058902e1ff005ffbf42685bc5b541fdf5d5b91481ccf7ce1"
+        },
+        "fold": {
+          "maxRGBA": 2.86102294921875e-06,
+          "changed": 1033607,
+          "rmseRGB": 1.0539623979312641e-08,
+          "psnrRGB": 195.66709714188653,
+          "sha256": "89a475a9472395a119af27670c6c38b66dc8a67a95f4dc25f424cbea548d765b"
+        },
+        "tile": {
+          "maxRGBA": 2.86102294921875e-06,
+          "changed": 1033607,
+          "rmseRGB": 1.0539623979312641e-08,
+          "psnrRGB": 195.66709714188653,
+          "sha256": "89a475a9472395a119af27670c6c38b66dc8a67a95f4dc25f424cbea548d765b"
+        },
+        "ordered": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "be00c0ceeb5c5886058902e1ff005ffbf42685bc5b541fdf5d5b91481ccf7ce1"
+        }
+      },
+      "rawTimingSHA256": "4ee8a9e1e837eda479723ec64d87505fa7c05ae15d056f839bd9c639b381327a",
+      "tileVsDirectDisplay": {
+        "meanLoss": 2.3269332947749994e-15,
+        "worstLoss": 4.874120593019945e-14,
+        "regions": {
+          "edge": {
+            "count": 47936,
+            "meanPeak": 2.2153032376917107e-09,
+            "maxPeak": 1.9073486328125e-06
+          },
+          "seam": {
+            "count": 5054400,
+            "meanPeak": 2.17093475160477e-09,
+            "maxPeak": 2.86102294921875e-06
+          },
+          "hdr": {
+            "count": 10431,
+            "meanPeak": 2.843875868502919e-07,
+            "maxPeak": 2.86102294921875e-06
+          },
+          "translucent": {
+            "count": 8294400,
+            "meanPeak": 2.157193124815753e-09,
+            "maxPeak": 2.86102294921875e-06
+          }
+        }
+      }
+    },
+    "3840x2160_64": {
+      "estimatedCoverage": 0.335648,
+      "timeMsMedianP95Max": {
+        "direct": [
+          1.109072,
+          1.439232,
+          1.925536
+        ],
+        "separable": [
+          1.528064,
+          1.99616,
+          2.195264
+        ],
+        "inline": [
+          2.167008,
+          2.81024,
+          3.348832
+        ],
+        "fold": [
+          0.828336,
+          1.20288,
+          1.445024
+        ],
+        "tile": [
+          0.767696,
+          0.993536,
+          1.163936
+        ],
+        "shared": [
+          1.027248,
+          1.40608,
+          1.6904
+        ],
+        "ordered": [
+          1.563104,
+          2.060384,
+          2.377536
+        ]
+      },
+      "quality": {
+        "direct": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "7afee475676d0bf90270baa040ae9f6c50dc22292699611dae9763e4f5bc28a2"
+        },
+        "inline": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "7afee475676d0bf90270baa040ae9f6c50dc22292699611dae9763e4f5bc28a2"
+        },
+        "separable": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "7afee475676d0bf90270baa040ae9f6c50dc22292699611dae9763e4f5bc28a2"
+        },
+        "shared": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "7afee475676d0bf90270baa040ae9f6c50dc22292699611dae9763e4f5bc28a2"
+        },
+        "fold": {
+          "maxRGBA": 3.814697265625e-06,
+          "changed": 986653,
+          "rmseRGB": 9.654008595355744e-09,
+          "psnrRGB": 196.4294458566207,
+          "sha256": "dc4352f05b0f43d4f03a2d56bef87868a8166e64e20ea11f04a70401bbb16678"
+        },
+        "tile": {
+          "maxRGBA": 3.814697265625e-06,
+          "changed": 986653,
+          "rmseRGB": 9.654008595355744e-09,
+          "psnrRGB": 196.4294458566207,
+          "sha256": "dc4352f05b0f43d4f03a2d56bef87868a8166e64e20ea11f04a70401bbb16678"
+        },
+        "ordered": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "7afee475676d0bf90270baa040ae9f6c50dc22292699611dae9763e4f5bc28a2"
+        }
+      },
+      "rawTimingSHA256": "febcb66314c8f272c830a8fe8b75514b7a3561e8fbb9aebf6706f336c539eeab",
+      "tileVsDirectDisplay": {
+        "meanLoss": 2.2080439935839023e-15,
+        "worstLoss": 6.872258217662972e-14,
+        "regions": {
+          "edge": {
+            "count": 47936,
+            "meanPeak": 3.1205236786498983e-09,
+            "maxPeak": 1.9073486328125e-06
+          },
+          "seam": {
+            "count": 5054400,
+            "meanPeak": 2.0044404806878187e-09,
+            "maxPeak": 1.9073486328125e-06
+          },
+          "hdr": {
+            "count": 8119,
+            "meanPeak": 2.944277841948805e-07,
+            "maxPeak": 3.814697265625e-06
+          },
+          "translucent": {
+            "count": 8294400,
+            "meanPeak": 2.0026089332778636e-09,
+            "maxPeak": 3.814697265625e-06
+          }
+        }
+      },
+      "paired": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            1.105648,
+            1.403584,
+            1.698592
+          ],
+          "separable": [
+            1.538832,
+            1.962912,
+            2.244672
+          ],
+          "wide384": [
+            0.8444,
+            1.106272,
+            1.355616
+          ],
+          "wide512": [
+            0.932704,
+            1.340736,
+            1.5568
+          ],
+          "tile": [
+            0.769888,
+            1.03424,
+            1.225088
+          ],
+          "shared": [
+            1.02144,
+            1.33424,
+            1.566016
+          ],
+          "ordered": [
+            1.56664,
+            1.993088,
+            2.271808
+          ]
+        },
+        "rawTimingSHA256": "103003e496251df08ee3777fb8aa223fce96a18bc2419a44e8fd55d04573b12d"
+      },
+      "384": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            1.106384,
+            2.831296,
+            3.665024
+          ],
+          "separable": [
+            1.523904,
+            3.264448,
+            4.039392
+          ],
+          "inline": [
+            2.346496,
+            4.417888,
+            5.276288
+          ],
+          "fold": [
+            0.831936,
+            2.283968,
+            3.034624
+          ],
+          "tile": [
+            0.671072,
+            1.322656,
+            3.267616
+          ],
+          "shared": [
+            1.02248,
+            2.683008,
+            3.509632
+          ],
+          "ordered": [
+            0.842368,
+            2.454944,
+            3.269408
+          ]
+        },
+        "rawTimingSHA256": "d5d1b2a47941100be41b6957fd623adf656944c4df4e3f9965e3419fbc2af014",
+        "shader": "d9d3b326b1d9fdd620df0a23767a7f218285b1d400d1a4f9bd4880d2dcd9195f",
+        "tileShader": "dae9b5a833636e3613dc71e11e5832b92fccc5abfc62f53ea459ce5955b6a5c0",
+        "hashes": {
+          "direct": "7afee475676d0bf90270baa040ae9f6c50dc22292699611dae9763e4f5bc28a2",
+          "ordered": "7afee475676d0bf90270baa040ae9f6c50dc22292699611dae9763e4f5bc28a2",
+          "tile": "dc4352f05b0f43d4f03a2d56bef87868a8166e64e20ea11f04a70401bbb16678"
+        }
+      },
+      "512": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            1.105536,
+            1.518816,
+            1.749184
+          ],
+          "separable": [
+            1.524528,
+            2.007808,
+            2.183712
+          ],
+          "inline": [
+            2.209216,
+            2.882432,
+            3.080352
+          ],
+          "fold": [
+            0.831776,
+            1.183168,
+            1.671904
+          ],
+          "tile": [
+            0.67688,
+            0.869248,
+            1.211776
+          ],
+          "shared": [
+            1.0272,
+            1.374752,
+            1.718528
+          ],
+          "ordered": [
+            0.936512,
+            1.355008,
+            1.799296
+          ]
+        },
+        "rawTimingSHA256": "784d7fc51fcc6b63f3d15f1627a3a2388b29bbe567c3d25a179c07506acaac88",
+        "shader": "93b5f45d670b1c38c321e12ec7c5e6325d6611ba8e67b7fe50f0fc52f5a6da4c",
+        "tileShader": "267c06f1282b81567a9deb495f963e96b0491ad6d91c72d207b7a1ab655de34c"
+      }
+    },
+    "7680x4320_8": {
+      "estimatedCoverage": 1.0,
+      "timeMsMedianP95Max": {
+        "direct": [
+          4.652736,
+          5.379584,
+          5.911232
+        ],
+        "separable": [
+          6.57824,
+          7.126144,
+          7.697088
+        ],
+        "inline": [
+          10.191008,
+          10.780096,
+          11.151072
+        ],
+        "fold": [
+          3.50976,
+          4.114944,
+          4.396512
+        ],
+        "tile": [
+          2.49048,
+          3.047136,
+          3.483808
+        ],
+        "shared": [
+          4.262224,
+          4.850656,
+          15.137184
+        ],
+        "ordered": [
+          2.642112,
+          3.189056,
+          3.644064
+        ]
+      },
+      "quality": {
+        "direct": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "ce88cd4c9bbef4d9f623dad19f0b317eb501b58b7e66fd9692b8d4d26bb5a09f"
+        },
+        "inline": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "ce88cd4c9bbef4d9f623dad19f0b317eb501b58b7e66fd9692b8d4d26bb5a09f"
+        },
+        "separable": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "ce88cd4c9bbef4d9f623dad19f0b317eb501b58b7e66fd9692b8d4d26bb5a09f"
+        },
+        "shared": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "ce88cd4c9bbef4d9f623dad19f0b317eb501b58b7e66fd9692b8d4d26bb5a09f"
+        },
+        "fold": {
+          "maxRGBA": 2.86102294921875e-06,
+          "changed": 1958361,
+          "rmseRGB": 7.122479749937523e-09,
+          "psnrRGB": 199.07097501643625,
+          "sha256": "65f57b2220fcf67be213e3c7ad714bc09cd31537c5a82916cc070e3b09ac94e7"
+        },
+        "tile": {
+          "maxRGBA": 2.86102294921875e-06,
+          "changed": 1958361,
+          "rmseRGB": 7.122479749937523e-09,
+          "psnrRGB": 199.07097501643625,
+          "sha256": "65f57b2220fcf67be213e3c7ad714bc09cd31537c5a82916cc070e3b09ac94e7"
+        },
+        "ordered": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "ce88cd4c9bbef4d9f623dad19f0b317eb501b58b7e66fd9692b8d4d26bb5a09f"
+        }
+      },
+      "rawTimingSHA256": "0ca1b81fede8e0168635a72cedc2ea5b1e17c3d28f0f8746c1a5a19c1f089f2b",
+      "tileVsDirectDisplay": {
+        "meanLoss": 1.1023702641661087e-15,
+        "worstLoss": 6.339560018307596e-14,
+        "regions": {
+          "edge": {
+            "count": 95936,
+            "meanPeak": 3.178957619861494e-09,
+            "maxPeak": 1.9073486328125e-06
+          },
+          "seam": {
+            "count": 20217600,
+            "meanPeak": 1.0486866566489658e-09,
+            "maxPeak": 2.86102294921875e-06
+          },
+          "hdr": {
+            "count": 20898,
+            "meanPeak": 2.688819482464513e-07,
+            "maxPeak": 2.86102294921875e-06
+          },
+          "translucent": {
+            "count": 33177600,
+            "meanPeak": 1.0258915057377223e-09,
+            "maxPeak": 2.86102294921875e-06
+          }
+        }
+      },
+      "paired": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            5.060304,
+            5.72656,
+            6.25344
+          ],
+          "separable": [
+            6.84,
+            7.489664,
+            7.96688
+          ],
+          "wide384": [
+            3.167136,
+            3.707392,
+            4.004608
+          ],
+          "wide512": [
+            3.549824,
+            4.119072,
+            4.42736
+          ],
+          "tile": [
+            2.632176,
+            3.157696,
+            3.679584
+          ],
+          "shared": [
+            4.60616,
+            5.193184,
+            5.468544
+          ],
+          "ordered": [
+            2.843072,
+            3.435872,
+            3.784256
+          ]
+        },
+        "rawTimingSHA256": "4972c4c565a7eabdb4fb066f8961732f704bef29361ef9874804f7775f4f3958"
+      },
+      "384": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            5.024784,
+            5.762976,
+            6.05088
+          ],
+          "separable": [
+            6.840512,
+            7.637248,
+            7.998336
+          ],
+          "inline": [
+            10.524848,
+            11.263392,
+            11.828768
+          ],
+          "fold": [
+            3.779344,
+            4.329344,
+            4.679776
+          ],
+          "tile": [
+            2.652672,
+            3.305248,
+            3.698624
+          ],
+          "shared": [
+            4.459616,
+            5.095744,
+            5.550272
+          ],
+          "ordered": [
+            3.0856,
+            3.721024,
+            4.162592
+          ]
+        },
+        "rawTimingSHA256": "558adde0a2a79fe19e671eeec9694bc111df394be643a1f1503323890c1495bb",
+        "shader": "d9d3b326b1d9fdd620df0a23767a7f218285b1d400d1a4f9bd4880d2dcd9195f",
+        "tileShader": "dae9b5a833636e3613dc71e11e5832b92fccc5abfc62f53ea459ce5955b6a5c0"
+      },
+      "512": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            5.388608,
+            6.768224,
+            7.393984
+          ],
+          "separable": [
+            7.32504,
+            8.736224,
+            9.71664
+          ],
+          "inline": [
+            11.518208,
+            12.81088,
+            13.94528
+          ],
+          "fold": [
+            3.892928,
+            5.319808,
+            6.015296
+          ],
+          "tile": [
+            2.815776,
+            4.332896,
+            5.10368
+          ],
+          "shared": [
+            4.766784,
+            6.198592,
+            7.069696
+          ],
+          "ordered": [
+            3.61952,
+            5.264896,
+            5.890432
+          ]
+        },
+        "rawTimingSHA256": "a51b8cf7d649393ad942ee0da4ccb5e917af7794e26e2ca7f4e2e738fea0f7e9",
+        "shader": "93b5f45d670b1c38c321e12ec7c5e6325d6611ba8e67b7fe50f0fc52f5a6da4c",
+        "tileShader": "267c06f1282b81567a9deb495f963e96b0491ad6d91c72d207b7a1ab655de34c"
+      }
+    },
+    "7680x4320_32": {
+      "estimatedCoverage": 0.976736,
+      "timeMsMedianP95Max": {
+        "direct": [
+          4.835184,
+          5.513568,
+          6.09472
+        ],
+        "separable": [
+          6.700736,
+          7.41168,
+          8.090784
+        ],
+        "inline": [
+          10.056992,
+          10.888256,
+          11.50352
+        ],
+        "fold": [
+          3.540336,
+          4.333248,
+          5.073792
+        ],
+        "tile": [
+          2.552624,
+          3.227136,
+          3.501312
+        ],
+        "shared": [
+          4.330192,
+          5.090272,
+          5.554752
+        ],
+        "ordered": [
+          2.806224,
+          3.533856,
+          4.113696
+        ]
+      },
+      "quality": {
+        "direct": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "bcc79f9caf634a8262adc8ceba53ddbd8a778fc508bfec9ab8a56f9159e63c5e"
+        },
+        "inline": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "bcc79f9caf634a8262adc8ceba53ddbd8a778fc508bfec9ab8a56f9159e63c5e"
+        },
+        "separable": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "bcc79f9caf634a8262adc8ceba53ddbd8a778fc508bfec9ab8a56f9159e63c5e"
+        },
+        "shared": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "bcc79f9caf634a8262adc8ceba53ddbd8a778fc508bfec9ab8a56f9159e63c5e"
+        },
+        "fold": {
+          "maxRGBA": 3.814697265625e-06,
+          "changed": 1877937,
+          "rmseRGB": 7.3231069199276964e-09,
+          "psnrRGB": 198.8296919789819,
+          "sha256": "26db5294130124b92fd5a5a3066c0e97093f92ea1494d2fb5152bd9bc1c78d66"
+        },
+        "tile": {
+          "maxRGBA": 3.814697265625e-06,
+          "changed": 1877937,
+          "rmseRGB": 7.3231069199276964e-09,
+          "psnrRGB": 198.8296919789819,
+          "sha256": "26db5294130124b92fd5a5a3066c0e97093f92ea1494d2fb5152bd9bc1c78d66"
+        },
+        "ordered": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "bcc79f9caf634a8262adc8ceba53ddbd8a778fc508bfec9ab8a56f9159e63c5e"
+        }
+      },
+      "rawTimingSHA256": "6522f260506f809b8ccaa6917335eb086c23edc8a952a4426dca24ee550e6c28",
+      "tileVsDirectDisplay": {
+        "meanLoss": 1.0582829421476533e-15,
+        "worstLoss": 5.797449874919866e-14,
+        "regions": {
+          "edge": {
+            "count": 95936,
+            "meanPeak": 1.7720293829135541e-09,
+            "maxPeak": 1.9073486328125e-06
+          },
+          "seam": {
+            "count": 20217600,
+            "meanPeak": 1.0080261130636439e-09,
+            "maxPeak": 3.814697265625e-06
+          },
+          "hdr": {
+            "count": 20878,
+            "meanPeak": 2.799366220931079e-07,
+            "maxPeak": 3.814697265625e-06
+          },
+          "translucent": {
+            "count": 33177600,
+            "meanPeak": 9.975968124004347e-10,
+            "maxPeak": 3.814697265625e-06
+          }
+        }
+      }
+    },
+    "7680x4320_64": {
+      "estimatedCoverage": 0.319558,
+      "timeMsMedianP95Max": {
+        "direct": [
+          4.813072,
+          5.609408,
+          6.182496
+        ],
+        "separable": [
+          6.759024,
+          7.53616,
+          8.078912
+        ],
+        "inline": [
+          9.210272,
+          10.033184,
+          12.350368
+        ],
+        "fold": [
+          3.736704,
+          4.3624,
+          4.717824
+        ],
+        "tile": [
+          3.284704,
+          3.968928,
+          4.425504
+        ],
+        "shared": [
+          4.358816,
+          4.991424,
+          5.47632
+        ],
+        "ordered": [
+          6.878896,
+          7.646752,
+          8.018752
+        ]
+      },
+      "quality": {
+        "direct": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "5f37b8ecca2eba7ec2d6b3ca66261e4f6c302ad0e2fe45a5bc18b7973f684ac6"
+        },
+        "inline": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "5f37b8ecca2eba7ec2d6b3ca66261e4f6c302ad0e2fe45a5bc18b7973f684ac6"
+        },
+        "separable": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "5f37b8ecca2eba7ec2d6b3ca66261e4f6c302ad0e2fe45a5bc18b7973f684ac6"
+        },
+        "shared": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "5f37b8ecca2eba7ec2d6b3ca66261e4f6c302ad0e2fe45a5bc18b7973f684ac6"
+        },
+        "fold": {
+          "maxRGBA": 3.814697265625e-06,
+          "changed": 1810085,
+          "rmseRGB": 6.781038092095707e-09,
+          "psnrRGB": 199.4976757995096,
+          "sha256": "fa22c47f0813dc4bd63c606d08c76a0666a55adab6597c64309fb2561a6350bc"
+        },
+        "tile": {
+          "maxRGBA": 3.814697265625e-06,
+          "changed": 1810085,
+          "rmseRGB": 6.781038092095707e-09,
+          "psnrRGB": 199.4976757995096,
+          "sha256": "fa22c47f0813dc4bd63c606d08c76a0666a55adab6597c64309fb2561a6350bc"
+        },
+        "ordered": {
+          "maxRGBA": 0.0,
+          "changed": 0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "sha256": "5f37b8ecca2eba7ec2d6b3ca66261e4f6c302ad0e2fe45a5bc18b7973f684ac6"
+        }
+      },
+      "rawTimingSHA256": "d2d2e8319dc2c491070b92f0f33e29dbb9979704a64691c608d1c397e5aa3a7e",
+      "tileVsDirectDisplay": {
+        "meanLoss": 1.0188731038115763e-15,
+        "worstLoss": 5.754997268693034e-14,
+        "regions": {
+          "edge": {
+            "count": 95936,
+            "meanPeak": 2.972016328392181e-09,
+            "maxPeak": 1.9073486328125e-06
+          },
+          "seam": {
+            "count": 20217600,
+            "meanPeak": 9.340920593983786e-10,
+            "maxPeak": 3.814697265625e-06
+          },
+          "hdr": {
+            "count": 16213,
+            "meanPeak": 2.9290482711580234e-07,
+            "maxPeak": 3.814697265625e-06
+          },
+          "translucent": {
+            "count": 33177600,
+            "meanPeak": 9.351719062371066e-10,
+            "maxPeak": 3.814697265625e-06
+          }
+        }
+      },
+      "paired": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            5.03528,
+            5.653824,
+            6.128672
+          ],
+          "separable": [
+            6.90152,
+            7.59456,
+            8.173504
+          ],
+          "wide384": [
+            3.692352,
+            4.271776,
+            4.664576
+          ],
+          "wide512": [
+            4.125056,
+            4.84352,
+            5.298944
+          ],
+          "tile": [
+            3.482544,
+            4.090336,
+            4.500416
+          ],
+          "shared": [
+            4.624848,
+            5.176736,
+            5.655648
+          ],
+          "ordered": [
+            6.98648,
+            7.770048,
+            8.296768
+          ]
+        },
+        "rawTimingSHA256": "3c7290f8d24d3327cf9ec4f723d9c5bd865570ef1825dce111676c85a4684f58"
+      },
+      "384": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            4.987376,
+            6.474624,
+            7.73344
+          ],
+          "separable": [
+            6.812592,
+            8.785216,
+            9.432608
+          ],
+          "inline": [
+            9.464544,
+            11.488,
+            12.112064
+          ],
+          "fold": [
+            3.813264,
+            5.452416,
+            6.810176
+          ],
+          "tile": [
+            2.745168,
+            4.2192,
+            5.409472
+          ],
+          "shared": [
+            4.553504,
+            6.349312,
+            7.911488
+          ],
+          "ordered": [
+            3.691264,
+            5.265472,
+            6.110624
+          ]
+        },
+        "rawTimingSHA256": "fcd570cfdf1e2121de8575652d29c49e125f4fd2ec6544a3fef6ab11ef021b21",
+        "shader": "d9d3b326b1d9fdd620df0a23767a7f218285b1d400d1a4f9bd4880d2dcd9195f",
+        "tileShader": "dae9b5a833636e3613dc71e11e5832b92fccc5abfc62f53ea459ce5955b6a5c0",
+        "hashes": {
+          "direct": "5f37b8ecca2eba7ec2d6b3ca66261e4f6c302ad0e2fe45a5bc18b7973f684ac6",
+          "ordered": "5f37b8ecca2eba7ec2d6b3ca66261e4f6c302ad0e2fe45a5bc18b7973f684ac6",
+          "tile": "fa22c47f0813dc4bd63c606d08c76a0666a55adab6597c64309fb2561a6350bc"
+        }
+      },
+      "512": {
+        "timeMsMedianP95Max": {
+          "direct": [
+            4.950624,
+            5.72752,
+            6.035584
+          ],
+          "separable": [
+            6.832688,
+            7.57776,
+            8.166528
+          ],
+          "inline": [
+            9.542752,
+            10.307488,
+            21.883776
+          ],
+          "fold": [
+            3.866288,
+            4.654432,
+            5.116224
+          ],
+          "tile": [
+            2.938832,
+            3.520832,
+            3.691712
+          ],
+          "shared": [
+            4.577936,
+            5.268768,
+            5.84256
+          ],
+          "ordered": [
+            4.142544,
+            4.833696,
+            5.581568
+          ]
+        },
+        "rawTimingSHA256": "af435d114930e33d1632f7927b959685e3837e414b78e18b107b559a0fd108af",
+        "shader": "93b5f45d670b1c38c321e12ec7c5e6325d6611ba8e67b7fe50f0fc52f5a6da4c",
+        "tileShader": "267c06f1282b81567a9deb495f963e96b0491ad6d91c72d207b7a1ab655de34c"
+      }
+    }
+  },
+  "hashes": {
+    "Warp.hlsl": "8f581f1d251c54bc80e7c5824d9547a412c73873db861e6f920030c6e2afc8e3",
+    "probe.cpp": "8d4885d5c0df0980c4c3a2271c840afda4eb4308d6ac56520c72e7aedc2c481a",
+    "compare.py": "3435b2504e25377107928972f33caae0afb76fbbca2451f67f120b4342794fd1",
+    "Planner.hpp": "efd3065e8dd408149ae559cac2efd0e79bd88f97df56831460c1eb3d12ebc3ec",
+    "BlurCS.spv": "f8916b4794a156944e54d7824b9b124b1481f6f72f01c152e8035626d3bf439f",
+    "FoldCS.spv": "0d4a60b34138005230fc5a86692d0299af064c4e3ae8bcf577b19104bc62bec5",
+    "HorizontalCS.spv": "be989fcdf6b704cf9ea7d7ccc7c4fee4d6ace70e1f101e2747eaf62c2f1b12ce",
+    "InlineCS.spv": "f2fde44ea6f6f2f8508c7367dc9f545a552b68fa0560f3cb62866c51796e2f83",
+    "OrderedCS.spv": "8afe83a791c3d70ff9ef9b780b9254be55de697882c80a8d10a483e62664df63",
+    "SharedBlurCS.spv": "3463616310999976609150cd23ed54b4daa76882b0792ff0e9811c4f8b779174",
+    "TileCS.spv": "cc0cb1a020d699da95cc9aee180ab1af3fb1eeaa409b73dff5be3dae40306aac",
+    "VerticalCS.spv": "1aa41b06510026a23a9c505918f6a1c019d60eee84689df5c11e744afb7c011e",
+    "WarpCS.spv": "bfe5d80557169524f5efd53c608e67468fc7af8b34f826006878921051baee65"
+  },
+  "replayHashes": {
+    "Planner.hpp": "2aa8e52a2745bfc285d8a72267468144944e67e5598417f4e28b06f759fcfe59",
+    "replay.cpp": "2b1bf335b389fc083dc39d857c94cb74e19767554196f4775d02cc2b98da0582",
+    "detail.py": "9d94b48b070b3fd40a57f0cdd7fdd495a4efe833ad545f895a2bed9f111b3bdd",
+    "paired.ps1": "dd0d3196adc82fb72dd99e66de2fecb1b01b92c982edeef6083c0d20b4d7f8b4"
+  }
+}

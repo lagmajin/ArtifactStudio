@@ -1,0 +1,32 @@
+{
+  "1-3840": {
+    "cold": "first",
+    "warm": "packed",
+    "limited": "packed"
+  },
+  "1-7680": {
+    "cold": "sym",
+    "warm": "packed",
+    "limited": "packed"
+  },
+  "5-3840": {
+    "cold": "first",
+    "warm": "protect",
+    "limited": "local"
+  },
+  "5-7680": {
+    "cold": "sym",
+    "warm": "protect",
+    "limited": "local"
+  },
+  "6-3840": {
+    "cold": "sym",
+    "warm": "protect",
+    "limited": "sym"
+  },
+  "6-7680": {
+    "cold": "sym",
+    "warm": "protect",
+    "limited": "sym"
+  }
+}

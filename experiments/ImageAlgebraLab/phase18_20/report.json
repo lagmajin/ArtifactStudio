@@ -1,0 +1,3017 @@
+{
+  "18": {
+    "stage": 18,
+    "date": "2026-12-13",
+    "backend": "Vulkan",
+    "gpu": "RTX 4070 Ti",
+    "warmup": 30,
+    "samples": 200,
+    "small": {
+      "0": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "tile": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "slide": {
+          "identical": false,
+          "peaks": {
+            "rgb": 3.8743019104003906e-07,
+            "alpha": 0.0,
+            "display": 2.663513379852489e-07,
+            "temporalRGB": 3.8743019104003906e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 3.8743019104003906e-07,
+            "seamMotion": 3.8743019104003906e-07,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 3.2136420425442295e-13,
+            "windowLoss": 2.3265923716352246e-12
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 2.7095870897363455e-08,
+          "psnr": 187.46553719216638,
+          "videoPass": true
+        },
+        "axes": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "1": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 690600,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "tile": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 690600,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "slide": {
+          "identical": false,
+          "peaks": {
+            "rgb": 1.9073486328125e-06,
+            "alpha": 0.0,
+            "display": 6.370899425234278e-07,
+            "temporalRGB": 1.9073486328125e-06,
+            "temporalAlpha": 0.0,
+            "seamRGB": 1.9073486328125e-06,
+            "seamMotion": 1.9073486328125e-06,
+            "hdr": 1.9073486328125e-06,
+            "translucent": 9.5367431640625e-07,
+            "ssimLoss": 2.625144947540686e-13,
+            "windowLoss": 2.3265923716352246e-12
+          },
+          "roiCounts": {
+            "hdr": 690600,
+            "translucent": 133620
+          },
+          "rmse": 7.528568919096241e-08,
+          "psnr": 178.58935087095287,
+          "videoPass": true
+        },
+        "axes": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 690600,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "2": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "tile": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "slide": {
+          "identical": false,
+          "peaks": {
+            "rgb": 2.86102294921875e-06,
+            "alpha": 0.0,
+            "display": 1.1983464454079495e-07,
+            "temporalRGB": 2.86102294921875e-06,
+            "temporalAlpha": 0.0,
+            "seamRGB": 2.86102294921875e-06,
+            "seamMotion": 2.86102294921875e-06,
+            "hdr": 2.86102294921875e-06,
+            "translucent": 2.6226043701171875e-06,
+            "ssimLoss": 1.93914625581898e-13,
+            "windowLoss": 9.491851605208754e-13
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 133620
+          },
+          "rmse": 1.6933020371955686e-07,
+          "psnr": 171.54891086223756,
+          "videoPass": true
+        },
+        "axes": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "3": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "tile": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "slide": {
+          "identical": false,
+          "peaks": {
+            "rgb": 3.8743019104003906e-07,
+            "alpha": 0.0,
+            "display": 2.663513379852489e-07,
+            "temporalRGB": 3.8743019104003906e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 3.8743019104003906e-07,
+            "seamMotion": 3.8743019104003906e-07,
+            "hdr": 0.0,
+            "translucent": 1.341104507446289e-07,
+            "ssimLoss": 2.772025764564755e-13,
+            "windowLoss": 2.3265923716352246e-12
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 2.541586904883302e-08,
+          "psnr": 188.0215001958264,
+          "videoPass": true
+        },
+        "axes": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "4": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "tile": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "slide": {
+          "identical": false,
+          "peaks": {
+            "rgb": 8.940696716308594e-08,
+            "alpha": 0.0,
+            "display": 7.3664964461706e-08,
+            "temporalRGB": 1.4901161193847656e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 8.940696716308594e-08,
+            "seamMotion": 1.4901161193847656e-07,
+            "hdr": 8.940696716308594e-08,
+            "translucent": 8.940696716308594e-08,
+            "ssimLoss": 3.885072520100693e-14,
+            "windowLoss": 6.480562138477789e-13
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 6.441766437188626e-09,
+          "psnr": 199.9434999935654,
+          "videoPass": true
+        },
+        "axes": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "5": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "tile": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "slide": {
+          "identical": false,
+          "peaks": {
+            "rgb": 2.384185791015625e-07,
+            "alpha": 0.0,
+            "display": 1.297800175104058e-07,
+            "temporalRGB": 2.980232238769531e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 2.384185791015625e-07,
+            "seamMotion": 2.980232238769531e-07,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 1.1200000183517338e-15,
+            "windowLoss": 1.1653188513122254e-14
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 1.49384243060706e-08,
+          "psnr": 192.637503662979,
+          "videoPass": true
+        },
+        "axes": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "6": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "tile": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "slide": {
+          "identical": false,
+          "peaks": {
+            "rgb": 1.7881393432617188e-07,
+            "alpha": 0.0,
+            "display": 1.198616521591589e-07,
+            "temporalRGB": 2.980232238769531e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 1.7881393432617188e-07,
+            "seamMotion": 2.980232238769531e-07,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 2.0765700326657335e-13,
+            "windowLoss": 1.1925823447615697e-12
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 2.857501130208705e-08,
+          "psnr": 187.00387126285764,
+          "videoPass": true
+        },
+        "axes": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      }
+    },
+    "main": {
+      "1-3840": {
+        "check": {
+          "reference": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "tile": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "slide": {
+            "rgb": 7.62939453125e-06,
+            "alpha": 0.0,
+            "identical": false,
+            "rms": 1.83362740983e-07,
+            "peak": [
+              2997,
+              0
+            ],
+            "psnr": 170.8573776326475,
+            "eligible": true
+          },
+          "axes": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          }
+        },
+        "msMedianP95MeanMax": {
+          "reference": [
+            1.69016,
+            2.46016,
+            1.838213,
+            2.596
+          ],
+          "tile": [
+            3.165088,
+            3.803072,
+            3.244737,
+            4.351552
+          ],
+          "slide": [
+            1.465072,
+            2.019776,
+            1.586179,
+            2.331072
+          ],
+          "axes": [
+            1.270688,
+            1.701344,
+            1.344426,
+            2.006368
+          ]
+        },
+        "logSHA": "8725bf0c21ce34388307628e088fe296f3ec9fac741315c00b7b60aefd010498",
+        "timingSHA": "89180ec6231635652601486b2472e237ca4f7e0c70bff237cefb6b104b92ec0e"
+      },
+      "1-7680": {
+        "check": {
+          "reference": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "tile": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "slide": {
+            "rgb": 8.58306884766e-06,
+            "alpha": 0.0,
+            "identical": false,
+            "rms": 1.98948212524e-07,
+            "peak": [
+              5178,
+              7
+            ],
+            "psnr": 170.1487986491802,
+            "eligible": true
+          },
+          "axes": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          }
+        },
+        "msMedianP95MeanMax": {
+          "reference": [
+            7.3504,
+            8.231232,
+            7.414376,
+            8.821344
+          ],
+          "tile": [
+            13.134176,
+            13.680224,
+            13.111082,
+            14.501376
+          ],
+          "slide": [
+            6.375344,
+            7.07344,
+            6.383897,
+            7.292864
+          ],
+          "axes": [
+            5.47856,
+            6.081472,
+            5.536399,
+            6.41344
+          ]
+        },
+        "logSHA": "1edba4795cc7f8c94d1fcbef9bf1aa68f3e49ec827249b9c7a797cee6cde1dd1",
+        "timingSHA": "b8105ee9e8d20af25aaae24a51d3a0e6f74e1d0d1d8ec1ad4ec54627c2a3dd06"
+      }
+    },
+    "hashes": {
+      "Box.hlsl": "46058bf30643bc1537c2ed300ddd65bdb0cd3e6f835e413611f8d38af7e42009",
+      "Producer.hlsl": "f7197d9d508bec8271ab13ba2e44adc670cf050d93eec8ae20b1ce94ee5f4144",
+      "generate.py": "c25350f046d8305f3195825ee97329950a7da1bea2becce242e25e176a30fcfa",
+      "measure.py": "d0097d27b3385e291ce023731bd4557aefca0fec3e2de1d695f46c81b1ce6ff9",
+      "run.ps1": "b94fd7e77200ed433f08e74fe1b8d3afc6a1f65e0f4cc0e761ea46ec5b238599",
+      "adaptive.cpp": "bb5ce4024eb4eff47b5702b24aaef681d62d6a94536f471b48d0f25cc7c3cdbe",
+      "AxisXCS.spv": "9afd6d1f8445b87a86ee579d60d8a101b87c4a3e8731defa671a8ac59bf1613f",
+      "AxisYCS.spv": "1111ee913a41562dc013d9422dd6ddce3018f00e9323ceec80229dfdc274b5e3",
+      "BuildCS.spv": "0a25d1678f51946687867d940b28d26dae14e047897a9ee5738728795ae14381",
+      "HorizontalCS.spv": "bcd9c220474a1fb9c5f0756a8f23c96f20379b36db9d4cf3aa4ec9b8bef8c69d",
+      "SlideCS.spv": "d681abf361a398d29004d163e10eadac4c1acef05928b01d3e961a1d9c5c45d8",
+      "TileBoxCS.spv": "cb629928e4134d03009e4daf055cbb782223382aea02cc4b724577185c73181a",
+      "VerticalCS.spv": "b021258e56a8d3b299c74165b1e8bd3e8c88b5bb445f25f4c457c4b607876974"
+    },
+    "cpu": {
+      "0": {
+        "reference": [
+          2.510619894202648e-07,
+          0.0
+        ],
+        "tile": [
+          2.510619894202648e-07,
+          0.0
+        ],
+        "slide": [
+          2.510619894202648e-07,
+          0.0
+        ],
+        "axes": [
+          2.510619894202648e-07,
+          0.0
+        ]
+      },
+      "1": {
+        "reference": [
+          5.485625088397228e-06,
+          0.0
+        ],
+        "tile": [
+          5.485625088397228e-06,
+          0.0
+        ],
+        "slide": [
+          5.485625088397228e-06,
+          0.0
+        ],
+        "axes": [
+          5.485625088397228e-06,
+          0.0
+        ]
+      },
+      "2": {
+        "reference": [
+          2.491873705601222e-06,
+          0.0
+        ],
+        "tile": [
+          2.491873705601222e-06,
+          0.0
+        ],
+        "slide": [
+          2.491873703824865e-06,
+          0.0
+        ],
+        "axes": [
+          2.491873705601222e-06,
+          0.0
+        ]
+      },
+      "3": {
+        "reference": [
+          2.510619893092425e-07,
+          0.0
+        ],
+        "tile": [
+          2.510619893092425e-07,
+          0.0
+        ],
+        "slide": [
+          2.510619893092425e-07,
+          0.0
+        ],
+        "axes": [
+          2.510619893092425e-07,
+          0.0
+        ]
+      },
+      "4": {
+        "reference": [
+          3.814697265625e-06,
+          0.0
+        ],
+        "tile": [
+          3.814697265625e-06,
+          0.0
+        ],
+        "slide": [
+          3.814697265625e-06,
+          0.0
+        ],
+        "axes": [
+          3.814697265625e-06,
+          0.0
+        ]
+      },
+      "5": {
+        "reference": [
+          3.471190607173824e-07,
+          0.0
+        ],
+        "tile": [
+          3.471190607173824e-07,
+          0.0
+        ],
+        "slide": [
+          3.471190607173824e-07,
+          0.0
+        ],
+        "axes": [
+          3.471190607173824e-07,
+          0.0
+        ]
+      },
+      "6": {
+        "reference": [
+          2.458623183931863e-07,
+          0.0
+        ],
+        "tile": [
+          2.458623183931863e-07,
+          0.0
+        ],
+        "slide": [
+          2.1105189118575396e-07,
+          0.0
+        ],
+        "axes": [
+          2.458623183931863e-07,
+          0.0
+        ]
+      }
+    },
+    "selection": {
+      "3840": {
+        "exact": "axes",
+        "relaxed": "axes"
+      },
+      "7680": {
+        "exact": "axes",
+        "relaxed": "axes"
+      }
+    }
+  },
+  "19": {
+    "stage": 19,
+    "date": "2026-12-13",
+    "backend": "Vulkan",
+    "gpu": "RTX 4070 Ti",
+    "warmup": 30,
+    "samples": 200,
+    "small": {
+      "0": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "1": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 291660,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 291660,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 291660,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 291660,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "2": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 1404420,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 1404420,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 1404420,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 1404420,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "3": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "4": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "5": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      },
+      "6": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 0,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        }
+      }
+    },
+    "main": {
+      "1-3840": {
+        "check": {
+          "reference": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "direct": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "hand": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "generated": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          }
+        },
+        "msMedianP95MeanMax": {
+          "reference": [
+            1.870832,
+            2.427968,
+            1.993665,
+            2.817728
+          ],
+          "direct": [
+            3.921984,
+            4.553024,
+            3.932547,
+            4.822304
+          ],
+          "hand": [
+            0.655376,
+            0.970336,
+            0.700398,
+            1.115968
+          ],
+          "generated": [
+            0.654656,
+            0.969728,
+            0.6995,
+            1.462336
+          ]
+        },
+        "logSHA": "eab9bb285313f3205ce18e2243febb3fadbd815fc46473881089ada80b42a09e",
+        "timingSHA": "2b9190c4bc515583983d531c3f4a0bbe359a1e7b7fbc38c0929e3bd1ef54cc6e"
+      },
+      "1-7680": {
+        "check": {
+          "reference": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "direct": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "hand": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "generated": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          }
+        },
+        "msMedianP95MeanMax": {
+          "reference": [
+            8.20608,
+            8.95216,
+            8.179896,
+            9.219136
+          ],
+          "direct": [
+            15.962688,
+            16.432416,
+            15.981089,
+            17.06064
+          ],
+          "hand": [
+            2.620928,
+            3.416,
+            2.844693,
+            3.86656
+          ],
+          "generated": [
+            2.621664,
+            3.39296,
+            2.841335,
+            3.890656
+          ]
+        },
+        "logSHA": "b42d6f11803b91e294bb5c849753ed263992842a77072f53a0a9d2407101c795",
+        "timingSHA": "340987d0a1e390b3ec66d9b5a7e545b8e106ea5769fbe445bcd70e3146e41040"
+      }
+    },
+    "hashes": {
+      "Stencil.hlsl": "fcf60b85c0a7f38991db692ddd4268d68f5142c3a88f681b1bee5398034ad433",
+      "Producer.hlsl": "f7197d9d508bec8271ab13ba2e44adc670cf050d93eec8ae20b1ce94ee5f4144",
+      "generate.py": "c25350f046d8305f3195825ee97329950a7da1bea2becce242e25e176a30fcfa",
+      "measure.py": "d0097d27b3385e291ce023731bd4557aefca0fec3e2de1d695f46c81b1ce6ff9",
+      "run.ps1": "b94fd7e77200ed433f08e74fe1b8d3afc6a1f65e0f4cc0e761ea46ec5b238599",
+      "adaptive.cpp": "98ede071a4313de1b7360cf23b48a48bed68021925f11eff175d3ab8dc5d4db8",
+      "BranchCS.spv": "125176661da97da11d409f64525cb79b2a1fd3bfbccba47fc2f65f907f868598",
+      "BuildCS.spv": "0a25d1678f51946687867d940b28d26dae14e047897a9ee5738728795ae14381",
+      "FinishCS.spv": "41d0d6aa5b64d3c253027fcf870c42551022c660fb11cf02c98ad0d22270a01b",
+      "GeneratedCS.spv": "c6ebeba269e21fcde23f58111eb7e9f33a3601b8abc653b5b8315b01b6a5d85c",
+      "HandCS.spv": "14ac21e070e0874f6ecf6b7b9c03e9aca9ae096266a500c5ffbf0a8608bddc8e",
+      "InlineFilterCS.spv": "3d55a0fc3fa310de1028ae892cb97cc7b6cc17f8f801b280974dcbd781559f88"
+    },
+    "compiler": {
+      "expr": [
+        "shift",
+        [
+          -2,
+          0,
+          2
+        ],
+        [
+          "disk",
+          4,
+          "input"
+        ]
+      ],
+      "raw": 147,
+      "combined": 147,
+      "sharedBytes": 10752,
+      "extent": [
+        28,
+        24
+      ],
+      "dc": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "generatedSHA": "1a0d150308a81668a22c202259cbbc715d64c3c6b6182de1e657830e14e7fc50",
+    "compilerSHA": "51748e7ad14595bb5976deb17e3294b85d21ecfc12eeb8ef94d2fd4a477979ac",
+    "cpu": {
+      "0": {
+        "reference": [
+          2.4571710710574735e-07,
+          0.0
+        ],
+        "direct": [
+          2.4571710710574735e-07,
+          0.0
+        ],
+        "hand": [
+          2.4571710710574735e-07,
+          0.0
+        ],
+        "generated": [
+          2.4571710710574735e-07,
+          0.0
+        ]
+      },
+      "1": {
+        "reference": [
+          1.6091429472453456e-05,
+          0.0
+        ],
+        "direct": [
+          1.6091429472453456e-05,
+          0.0
+        ],
+        "hand": [
+          1.6091429472453456e-05,
+          0.0
+        ],
+        "generated": [
+          1.6091429472453456e-05,
+          0.0
+        ]
+      },
+      "2": {
+        "reference": [
+          2.149416474139798e-06,
+          0.0
+        ],
+        "direct": [
+          2.149416474139798e-06,
+          0.0
+        ],
+        "hand": [
+          2.149416474139798e-06,
+          0.0
+        ],
+        "generated": [
+          2.149416474139798e-06,
+          0.0
+        ]
+      },
+      "3": {
+        "reference": [
+          2.597059521880496e-07,
+          0.0
+        ],
+        "direct": [
+          2.597059521880496e-07,
+          0.0
+        ],
+        "hand": [
+          2.597059521880496e-07,
+          0.0
+        ],
+        "generated": [
+          2.597059521880496e-07,
+          0.0
+        ]
+      },
+      "4": {
+        "reference": [
+          1.5258789083816282e-05,
+          0.0
+        ],
+        "direct": [
+          1.5258789083816282e-05,
+          0.0
+        ],
+        "hand": [
+          1.5258789083816282e-05,
+          0.0
+        ],
+        "generated": [
+          1.5258789083816282e-05,
+          0.0
+        ]
+      },
+      "5": {
+        "reference": [
+          4.3182956976917097e-07,
+          0.0
+        ],
+        "direct": [
+          4.3182956976917097e-07,
+          0.0
+        ],
+        "hand": [
+          4.3182956976917097e-07,
+          0.0
+        ],
+        "generated": [
+          4.3182956976917097e-07,
+          0.0
+        ]
+      },
+      "6": {
+        "reference": [
+          2.6396342700518716e-07,
+          0.0
+        ],
+        "direct": [
+          2.6396342700518716e-07,
+          0.0
+        ],
+        "hand": [
+          2.6396342700518716e-07,
+          0.0
+        ],
+        "generated": [
+          2.6396342700518716e-07,
+          0.0
+        ]
+      }
+    },
+    "selection": {
+      "3840": {
+        "exact": "generated",
+        "relaxed": "generated"
+      },
+      "7680": {
+        "exact": "generated",
+        "relaxed": "generated"
+      }
+    }
+  },
+  "20": {
+    "stage": 20,
+    "date": "2026-12-13",
+    "backend": "Vulkan",
+    "gpu": "RTX 4070 Ti",
+    "warmup": 30,
+    "samples": 200,
+    "small": {
+      "0": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 4568,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 4568,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 4568,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": false,
+          "peaks": {
+            "rgb": 1.7881393432617188e-07,
+            "alpha": 0.0,
+            "display": 6.425471206911171e-07,
+            "temporalRGB": 2.384185791015625e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 1.7881393432617188e-07,
+            "seamMotion": 2.384185791015625e-07,
+            "hdr": 1.1920928955078125e-07,
+            "translucent": 0.0,
+            "ssimLoss": 5.660129074602402e-14,
+            "windowLoss": 2.455311709596343e-13
+          },
+          "roiCounts": {
+            "hdr": 4568,
+            "translucent": 0
+          },
+          "rmse": 2.8386378333588407e-08,
+          "psnr": 187.06139974474397,
+          "videoPass": true
+        }
+      },
+      "1": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 220553,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 220553,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 220553,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": false,
+          "peaks": {
+            "rgb": 1.1444091796875e-05,
+            "alpha": 0.0,
+            "display": 4.5599947681163044e-06,
+            "temporalRGB": 1.52587890625e-05,
+            "temporalAlpha": 0.0,
+            "seamRGB": 1.1444091796875e-05,
+            "seamMotion": 1.52587890625e-05,
+            "hdr": 1.1444091796875e-05,
+            "translucent": 1.1444091796875e-05,
+            "ssimLoss": 8.785965164304509e-14,
+            "windowLoss": 9.684317331299183e-12
+          },
+          "roiCounts": {
+            "hdr": 220553,
+            "translucent": 133620
+          },
+          "rmse": 6.883277891190969e-07,
+          "psnr": 159.36769341542396,
+          "videoPass": true
+        }
+      },
+      "2": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 556759,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 556759,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 556759,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": false,
+          "peaks": {
+            "rgb": 3.814697265625e-06,
+            "alpha": 0.0,
+            "display": 3.7037660770011804e-06,
+            "temporalRGB": 4.172325134277344e-06,
+            "temporalAlpha": 0.0,
+            "seamRGB": 3.814697265625e-06,
+            "seamMotion": 4.172325134277344e-06,
+            "hdr": 3.814697265625e-06,
+            "translucent": 3.814697265625e-06,
+            "ssimLoss": 5.91738786468746e-14,
+            "windowLoss": 4.228337360248991e-12
+          },
+          "roiCounts": {
+            "hdr": 556759,
+            "translucent": 133620
+          },
+          "rmse": 3.659136439904571e-07,
+          "psnr": 164.85602740914257,
+          "videoPass": true
+        }
+      },
+      "3": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 4254,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 4254,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 4254,
+            "translucent": 133620
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": false,
+          "peaks": {
+            "rgb": 1.7881393432617188e-07,
+            "alpha": 0.0,
+            "display": 4.582887811743763e-07,
+            "temporalRGB": 2.980232238769531e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 1.7881393432617188e-07,
+            "seamMotion": 2.980232238769531e-07,
+            "hdr": 1.1920928955078125e-07,
+            "translucent": 1.7881393432617188e-07,
+            "ssimLoss": 5.482215212858478e-14,
+            "windowLoss": 3.3642003077707984e-13
+          },
+          "roiCounts": {
+            "hdr": 4254,
+            "translucent": 133620
+          },
+          "rmse": 2.8143348763339654e-08,
+          "psnr": 187.1360840264381,
+          "videoPass": true
+        }
+      },
+      "4": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": false,
+          "peaks": {
+            "rgb": 3.814697265625e-06,
+            "alpha": 0.0,
+            "display": 2.391855763173023e-07,
+            "temporalRGB": 1.7881393432617188e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 3.814697265625e-06,
+            "seamMotion": 1.7881393432617188e-07,
+            "hdr": 3.814697265625e-06,
+            "translucent": 3.814697265625e-06,
+            "ssimLoss": 6.271642427708827e-14,
+            "windowLoss": 4.330810632629099e-13
+          },
+          "roiCounts": {
+            "hdr": 2020020,
+            "translucent": 2020020
+          },
+          "rmse": 2.2025139217858387e-06,
+          "psnr": 149.2652262355156,
+          "videoPass": true
+        }
+      },
+      "5": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 960,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 960,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 960,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": false,
+          "peaks": {
+            "rgb": 1.7881393432617188e-07,
+            "alpha": 0.0,
+            "display": 3.531700096814916e-07,
+            "temporalRGB": 2.384185791015625e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 1.7881393432617188e-07,
+            "seamMotion": 2.384185791015625e-07,
+            "hdr": 1.1920928955078125e-07,
+            "translucent": 0.0,
+            "ssimLoss": 2.2042522258672217e-13,
+            "windowLoss": 1.0638157217765335e-12
+          },
+          "roiCounts": {
+            "hdr": 960,
+            "translucent": 0
+          },
+          "rmse": 3.8355422359001624e-08,
+          "psnr": 184.4470640909646,
+          "videoPass": true
+        }
+      },
+      "6": {
+        "reference": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 46465,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "direct": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 46465,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "hand": {
+          "identical": true,
+          "peaks": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "display": 0.0,
+            "temporalRGB": 0.0,
+            "temporalAlpha": 0.0,
+            "seamRGB": 0.0,
+            "seamMotion": 0.0,
+            "hdr": 0.0,
+            "translucent": 0.0,
+            "ssimLoss": 0.0,
+            "windowLoss": 0.0
+          },
+          "roiCounts": {
+            "hdr": 46465,
+            "translucent": 0
+          },
+          "rmse": 0.0,
+          "psnr": "inf",
+          "videoPass": true
+        },
+        "generated": {
+          "identical": false,
+          "peaks": {
+            "rgb": 2.384185791015625e-07,
+            "alpha": 0.0,
+            "display": 1.1551380157473479e-06,
+            "temporalRGB": 3.5762786865234375e-07,
+            "temporalAlpha": 0.0,
+            "seamRGB": 2.384185791015625e-07,
+            "seamMotion": 3.5762786865234375e-07,
+            "hdr": 2.384185791015625e-07,
+            "translucent": 0.0,
+            "ssimLoss": 1.3707888214818063e-14,
+            "windowLoss": 3.940160718227255e-13
+          },
+          "roiCounts": {
+            "hdr": 46465,
+            "translucent": 0
+          },
+          "rmse": 4.0063322354539765e-08,
+          "psnr": 184.06866025081385,
+          "videoPass": true
+        }
+      }
+    },
+    "main": {
+      "1-3840": {
+        "check": {
+          "reference": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "direct": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "hand": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "generated": {
+            "rgb": 1.14440917969e-05,
+            "alpha": 0.0,
+            "identical": false,
+            "rms": 7.20516943071e-07,
+            "peak": [
+              310,
+              6
+            ],
+            "psnr": 158.97071552419388,
+            "eligible": true
+          }
+        },
+        "msMedianP95MeanMax": {
+          "reference": [
+            1.602432,
+            2.03616,
+            1.691705,
+            2.4624
+          ],
+          "direct": [
+            0.864464,
+            1.304672,
+            0.951003,
+            1.53088
+          ],
+          "hand": [
+            0.621424,
+            0.806944,
+            0.641901,
+            0.988
+          ],
+          "generated": [
+            0.631696,
+            0.912544,
+            0.666342,
+            1.15776
+          ]
+        },
+        "logSHA": "514b691e98ade39f7ea1f52832ba0c3022d6670846360f95e038fa4562deafdf",
+        "timingSHA": "f9db04106d2d8cd8750fb33b78141ddd357397958120c7066da0fba4e950c465"
+      },
+      "1-7680": {
+        "check": {
+          "reference": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "direct": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "hand": {
+            "rgb": 0.0,
+            "alpha": 0.0,
+            "identical": true,
+            "rms": 0.0,
+            "peak": [
+              0,
+              0
+            ],
+            "psnr": "inf",
+            "eligible": true
+          },
+          "generated": {
+            "rgb": 1.52587890625e-05,
+            "alpha": 0.0,
+            "identical": false,
+            "rms": 7.24508297295e-07,
+            "peak": [
+              7608,
+              7
+            ],
+            "psnr": 158.92273220944696,
+            "eligible": true
+          }
+        },
+        "msMedianP95MeanMax": {
+          "reference": [
+            6.796896,
+            7.57104,
+            6.861384,
+            8.181408
+          ],
+          "direct": [
+            3.729984,
+            4.425536,
+            3.785644,
+            4.76928
+          ],
+          "hand": [
+            2.65728,
+            3.254464,
+            2.762056,
+            3.537088
+          ],
+          "generated": [
+            2.611392,
+            3.235648,
+            2.765287,
+            3.495488
+          ]
+        },
+        "logSHA": "3aeb46870ef44d7c3afd7d51f3f2eb931fbcea4e5c3486029549acbc05f179e7",
+        "timingSHA": "245d545fe6dfa83e6bd763e5db6664f98122f53ad7a9a515f0334699164493c4"
+      }
+    },
+    "hashes": {
+      "Stencil.hlsl": "fcf60b85c0a7f38991db692ddd4268d68f5142c3a88f681b1bee5398034ad433",
+      "Producer.hlsl": "f7197d9d508bec8271ab13ba2e44adc670cf050d93eec8ae20b1ce94ee5f4144",
+      "generate.py": "c25350f046d8305f3195825ee97329950a7da1bea2becce242e25e176a30fcfa",
+      "measure.py": "d0097d27b3385e291ce023731bd4557aefca0fec3e2de1d695f46c81b1ce6ff9",
+      "run.ps1": "b94fd7e77200ed433f08e74fe1b8d3afc6a1f65e0f4cc0e761ea46ec5b238599",
+      "adaptive.cpp": "98ede071a4313de1b7360cf23b48a48bed68021925f11eff175d3ab8dc5d4db8",
+      "BranchCS.spv": "e6986dbcbe7eca3ebcf582c12dfe01d62a3ee6333ac60faa0986a29f815998eb",
+      "BuildCS.spv": "0a25d1678f51946687867d940b28d26dae14e047897a9ee5738728795ae14381",
+      "FinishCS.spv": "bdaa7936e1d37394d3cb6fdad1b6a83dc1b1b1b79e4761f7ee56419aa7c4146f",
+      "GeneratedCS.spv": "51f2e32c804c7ea6cef09c036c998884bd0595e34ab3edde6c15c36c12eecdbf",
+      "HandCS.spv": "4bc95ad4c9fe370288f399e968a25e8361e918d419f46607b439cc5f88ea19b2",
+      "InlineFilterCS.spv": "017582e4d363fcebd6106928c2f9d41fd4c9b6818f0ffe3eac1020ce4b364ff2"
+    },
+    "compiler": {
+      "expr": [
+        "sum",
+        [
+          1,
+          "input"
+        ],
+        [
+          "-1/2",
+          [
+            "box",
+            1,
+            "input"
+          ]
+        ],
+        [
+          "1/2",
+          [
+            "box",
+            2,
+            "input"
+          ]
+        ]
+      ],
+      "raw": 105,
+      "combined": 75,
+      "sharedBytes": 6400,
+      "extent": [
+        20,
+        20
+      ],
+      "dc": [
+        "1",
+        "1",
+        "1"
+      ]
+    },
+    "generatedSHA": "0da99739f19267ffab56153f4dab5d9e64dffc89248dda360da4b09c842ced4e",
+    "compilerSHA": "51748e7ad14595bb5976deb17e3294b85d21ecfc12eeb8ef94d2fd4a477979ac",
+    "cpu": {
+      "0": {
+        "reference": [
+          1.5311771028869714e-07,
+          0.0
+        ],
+        "direct": [
+          1.5311771028869714e-07,
+          0.0
+        ],
+        "hand": [
+          1.5311771028869714e-07,
+          0.0
+        ],
+        "generated": [
+          1.449055142543898e-07,
+          0.0
+        ]
+      },
+      "1": {
+        "reference": [
+          8.442401892239104e-06,
+          0.0
+        ],
+        "direct": [
+          8.442401892239104e-06,
+          0.0
+        ],
+        "hand": [
+          8.442401892239104e-06,
+          0.0
+        ],
+        "generated": [
+          4.832148555067306e-06,
+          0.0
+        ]
+      },
+      "2": {
+        "reference": [
+          4.9152970333921076e-06,
+          0.0
+        ],
+        "direct": [
+          4.9152970333921076e-06,
+          0.0
+        ],
+        "hand": [
+          4.9152970333921076e-06,
+          0.0
+        ],
+        "generated": [
+          4.480944738816106e-06,
+          0.0
+        ]
+      },
+      "3": {
+        "reference": [
+          1.5311771028869714e-07,
+          0.0
+        ],
+        "direct": [
+          1.5311771028869714e-07,
+          0.0
+        ],
+        "hand": [
+          1.5311771028869714e-07,
+          0.0
+        ],
+        "generated": [
+          1.5735626213153608e-07,
+          0.0
+        ]
+      },
+      "4": {
+        "reference": [
+          3.814697265625e-06,
+          0.0
+        ],
+        "direct": [
+          3.814697265625e-06,
+          0.0
+        ],
+        "hand": [
+          3.814697265625e-06,
+          0.0
+        ],
+        "generated": [
+          1.433822844898458e-07,
+          0.0
+        ]
+      },
+      "5": {
+        "reference": [
+          2.3002011872996775e-07,
+          0.0
+        ],
+        "direct": [
+          2.3002011872996775e-07,
+          0.0
+        ],
+        "hand": [
+          2.3002011872996775e-07,
+          0.0
+        ],
+        "generated": [
+          1.8768840348570848e-07,
+          0.0
+        ]
+      },
+      "6": {
+        "reference": [
+          1.6358163601459808e-07,
+          0.0
+        ],
+        "direct": [
+          1.6358163601459808e-07,
+          0.0
+        ],
+        "hand": [
+          1.6358163601459808e-07,
+          0.0
+        ],
+        "generated": [
+          1.355012257953092e-07,
+          0.0
+        ]
+      }
+    },
+    "selection": {
+      "3840": {
+        "exact": "hand",
+        "relaxed": "hand"
+      },
+      "7680": {
+        "exact": "hand",
+        "relaxed": "generated"
+      }
+    }
+  }
+}

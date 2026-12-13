@@ -1,0 +1,924 @@
+{
+  "date": "2026-12-13",
+  "device": "RTX 4070 Ti",
+  "driver": "32.0.16.1088",
+  "backend": "Vulkan",
+  "fixture": "stress v1",
+  "frame": 17,
+  "repetitions": 200,
+  "warmup": 30,
+  "compile": [
+    {
+      "entry": "ExtractCS",
+      "dxilMs": "32.4606",
+      "spirvMs": "26.6773"
+    },
+    {
+      "entry": "ConvolveCS",
+      "dxilMs": "32.0219",
+      "spirvMs": "41.8273"
+    },
+    {
+      "entry": "FinishCS",
+      "dxilMs": "27.3679",
+      "spirvMs": "24.5879"
+    },
+    {
+      "entry": "GlowInlineCS",
+      "dxilMs": "34.3822",
+      "spirvMs": "44.7581"
+    },
+    {
+      "entry": "GlowTileCS",
+      "dxilMs": "41.9647",
+      "spirvMs": "44.0525"
+    },
+    {
+      "entry": "GlowSepCS",
+      "dxilMs": "32.125",
+      "spirvMs": "30.4586"
+    },
+    {
+      "entry": "AdvectCS",
+      "dxilMs": "26.8222",
+      "spirvMs": "24.3358"
+    },
+    {
+      "entry": "DirectionCS",
+      "dxilMs": "29.1201",
+      "spirvMs": "37.3248"
+    },
+    {
+      "entry": "FlowInlineCS",
+      "dxilMs": "44.2065",
+      "spirvMs": "46.368"
+    },
+    {
+      "entry": "FlowTileCS",
+      "dxilMs": "32.183",
+      "spirvMs": "28.2689"
+    },
+    {
+      "entry": "FrozenCS",
+      "dxilMs": "36.0433",
+      "spirvMs": "42.4897"
+    }
+  ],
+  "hashes": {
+    "Effects.hlsl": "7755457a2ce848dbd755787158d950fa727a41b6959cea450ec4ffa3943f24ac",
+    "generate.py": "fbca2ee682c5edc2076e00889820b60f512f59af37b65eac799ad1cdff439aff",
+    "probe.cpp": "8d4885d5c0df0980c4c3a2271c840afda4eb4308d6ac56520c72e7aedc2c481a",
+    "effects.cpp": "20d5b995af19a7ae13ce362fc565f80a7e619c54df663571c284008c979dca0e",
+    "AdvectCS.spv": "5f2b49592a8b8af2e9128c81df12b9dc8828a07f16824b19b86ef93b9888c98d",
+    "ConvolveCS.spv": "5fae341ebd2995f60831bbd15bcbd39a2f539c543807fb705d55bb133f511e6e",
+    "DirectionCS.spv": "c56c08c1f77afd69945992d3e64ee6ecfea2363f626d2651a6decf42e1a978c3",
+    "ExtractCS.spv": "501669d90a4293ced6a4428ab23e43c859e3505bcf6290a83eb2b943a77dd26f",
+    "FinishCS.spv": "798060504213a0edb7a17aa17f0e8a9871b04b955ae9f9b687b591d61da1c523",
+    "FlowInlineCS.spv": "7d68c22ab9b3d8e6918b52b85e2be32ef3c7e1416fc8b1b6dadfae9e216b12b0",
+    "FlowTileCS.spv": "5b51bdfaeb2b626758661683cb99d3b2bf48af4f4bc8e436c1b596c5715b3e46",
+    "FrozenCS.spv": "57fa37526c099b838e9548170cffb1bb3806cb57571e508aa3407c18ffd660a4",
+    "GlowInlineCS.spv": "f3ab66411fae9f409d13c12f6c28eaa4b8b8782fef074e15052fb25ddecfdac1",
+    "GlowSepCS.spv": "fcee91110b455549408d6a5e470bc4b6cb6eff86e72129e6f7de3b97711b8a96",
+    "GlowTileCS.spv": "b29b09a5b18c11558ff4183f5055fb713a05355c35cf07f8cc0eb67ae1aa30fb",
+    "Wide.hlsl": "3f63b4795c8704f98a05f28f5a43cea0ad0946ce034d32af09e52a80a98701c5",
+    "wide.py": "29ec3d251d5932096d282e68e3ccb0ef6051ae99817b79766ff02149f72e35c9",
+    "FlowWideCS.spv": "51ad132ad23e02aa83841e14e53527d4347a33d7e854cc0d88ff42f012a33e9f",
+    "wide.cpp": "f0aa27d278748a2d7e202b9fa223a12698fc2565f2668a990e455e8919e281f0",
+    "ramp.cpp": "85e184a2f1fcb69c0e0d0de7b77703db7d70af5230aef9574df77484cf8a7a9f",
+    "evaluate.py": "e935d69fa25bf525a28b9ec74bde392f93323e28f882811ac87947528480427c"
+  },
+  "runs": {
+    "257x131_0": {
+      "output": {
+        "gRefVsCPU": {
+          "maxRGBA": [
+            5.833411376165998e-08,
+            0.0,
+            5.428971150411854e-08,
+            0.0
+          ],
+          "changed": 1397,
+          "rmseRGB": 1.9243925479265703e-09,
+          "psnrRGB": 210.43772615049264,
+          "seamMax": 5.833411376165998e-08,
+          "edgeMax": 3.293886263744383e-08,
+          "outputOverOneMax": 0.0
+        },
+        "gRef": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gInline": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gTile": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gSep": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "fRefVsCPU": {
+          "maxRGBA": [
+            1.5894571969710114e-07,
+            2.6490953208835322e-08,
+            9.934107481068821e-09,
+            0.0
+          ],
+          "changed": 28490,
+          "rmseRGB": 1.0218990863569868e-08,
+          "psnrRGB": 195.93543926237672,
+          "seamMax": 1.5894571969710114e-07,
+          "edgeMax": 1.5894571969710114e-07,
+          "outputOverOneMax": 1.5894571969710114e-07
+        },
+        "fRef": {
+          "sha256": "9d44b5d24f2b3a37e04b4b575a33651605b836fc4a2e581ae8013d1861da9909",
+          "identical": true
+        },
+        "fInline": {
+          "sha256": "9d44b5d24f2b3a37e04b4b575a33651605b836fc4a2e581ae8013d1861da9909",
+          "identical": true
+        },
+        "fTile": {
+          "sha256": "9d44b5d24f2b3a37e04b4b575a33651605b836fc4a2e581ae8013d1861da9909",
+          "identical": true
+        },
+        "fFrozen": {
+          "sha256": "9d44b5d24f2b3a37e04b4b575a33651605b836fc4a2e581ae8013d1861da9909",
+          "identical": true
+        }
+      }
+    },
+    "257x131_8": {
+      "output": {
+        "gRefVsCPU": {
+          "maxRGBA": [
+            5.833411376165998e-08,
+            0.0,
+            5.428971150411854e-08,
+            0.0
+          ],
+          "changed": 1397,
+          "rmseRGB": 1.9243925479265703e-09,
+          "psnrRGB": 210.43772615049264,
+          "seamMax": 5.833411376165998e-08,
+          "edgeMax": 3.293886263744383e-08,
+          "outputOverOneMax": 0.0
+        },
+        "gRef": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gInline": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gTile": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gSep": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "fRefVsCPU": {
+          "maxRGBA": [
+            3.34670810371307e-05,
+            4.629001789768772e-06,
+            2.722188289450145e-06,
+            3.792977331329439e-06
+          ],
+          "changed": 98144,
+          "rmseRGB": 6.916926805862962e-07,
+          "psnrRGB": 159.32533587871944,
+          "seamMax": 3.34670810371307e-05,
+          "edgeMax": 6.5222567289247024e-06,
+          "outputOverOneMax": 3.34670810371307e-05
+        },
+        "fRef": {
+          "sha256": "323a0731b6bea6b8c592cd63fdfa11ab4964b351a16bb0cbf69b35eea03441d3",
+          "identical": true
+        },
+        "fInline": {
+          "sha256": "323a0731b6bea6b8c592cd63fdfa11ab4964b351a16bb0cbf69b35eea03441d3",
+          "identical": true
+        },
+        "fTile": {
+          "sha256": "323a0731b6bea6b8c592cd63fdfa11ab4964b351a16bb0cbf69b35eea03441d3",
+          "identical": true
+        },
+        "fFrozen": {
+          "sha256": "7324080f59e82a08c8248b0c1b355901bf9aae0e7e27f31949e10413dcd63fed",
+          "identical": false,
+          "maxRGBA": [
+            0.45446109771728516,
+            0.08530688285827637,
+            0.08860793709754944,
+            0.11816447973251343
+          ],
+          "changed": 98153,
+          "rmseRGB": 0.012301235885368841,
+          "psnrRGB": 74.32462454969883,
+          "seamMax": 0.45446109771728516,
+          "edgeMax": 0.45446109771728516,
+          "outputOverOneMax": 0.45446109771728516
+        }
+      }
+    },
+    "257x131_64": {
+      "output": {
+        "gRefVsCPU": {
+          "maxRGBA": [
+            5.833411376165998e-08,
+            0.0,
+            5.428971150411854e-08,
+            0.0
+          ],
+          "changed": 1397,
+          "rmseRGB": 1.9243925479265703e-09,
+          "psnrRGB": 210.43772615049264,
+          "seamMax": 5.833411376165998e-08,
+          "edgeMax": 3.293886263744383e-08,
+          "outputOverOneMax": 0.0
+        },
+        "gRef": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gInline": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gTile": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "gSep": {
+          "sha256": "9df804754f36f168459f41c4d68f7fd37c9c5aa1787cfd60e477ac65d9bbd830",
+          "identical": true
+        },
+        "fRefVsCPU": {
+          "maxRGBA": [
+            0.0001317193089622748,
+            1.6185940983182157e-05,
+            6.375489500845544e-06,
+            1.1222403786259605e-05
+          ],
+          "changed": 71201,
+          "rmseRGB": 1.7209270635494372e-06,
+          "psnrRGB": 151.40835019130486,
+          "seamMax": 0.0001317193089622748,
+          "edgeMax": 4.6703758685762153e-05,
+          "outputOverOneMax": 0.0001317193089622748
+        },
+        "fRef": {
+          "sha256": "ee9f3a9778ab693f1f4fc76a1cd8bc2b0fdd0e909824fd26d2400575b231552b",
+          "identical": true
+        },
+        "fInline": {
+          "sha256": "ee9f3a9778ab693f1f4fc76a1cd8bc2b0fdd0e909824fd26d2400575b231552b",
+          "identical": true
+        },
+        "fTile": {
+          "sha256": "ee9f3a9778ab693f1f4fc76a1cd8bc2b0fdd0e909824fd26d2400575b231552b",
+          "identical": true
+        },
+        "fFrozen": {
+          "sha256": "91e56bec89ac8785ae7da36883ad98907ea52933fa837a0696bab7f3e1c4ef0a",
+          "identical": false,
+          "maxRGBA": [
+            6.520144671201706,
+            0.6668930053710938,
+            0.1212012842297554,
+            0.6048143208026886
+          ],
+          "changed": 71201,
+          "rmseRGB": 0.13957067957846547,
+          "psnrRGB": 53.22771561747453,
+          "seamMax": 6.520144671201706,
+          "edgeMax": 2.0188851356506348,
+          "outputOverOneMax": 6.520144671201706
+        }
+      }
+    },
+    "3840x2160_8": {
+      "output": {
+        "gRef": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "gInline": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "gTile": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "gSep": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "fRef": {
+          "sha256": "57f05cb8bd505f752ff104d1f1399a8e79f481dca68a24708314dc69c139d827",
+          "identical": true
+        },
+        "fInline": {
+          "sha256": "57f05cb8bd505f752ff104d1f1399a8e79f481dca68a24708314dc69c139d827",
+          "identical": true
+        },
+        "fTile": {
+          "sha256": "57f05cb8bd505f752ff104d1f1399a8e79f481dca68a24708314dc69c139d827",
+          "identical": true
+        },
+        "fFrozen": {
+          "sha256": "cacb1ccba9b16139d934d2122a3e64150f448a9fddc5392b1c378b4a280e0bad",
+          "identical": false,
+          "maxRGBA": [
+            0.7235980033874512,
+            0.0860399603843689,
+            0.15601103007793427,
+            0.118618443608284
+          ],
+          "changed": 24834498,
+          "rmseRGB": 0.008205201188298566,
+          "psnrRGB": 77.84181479469457,
+          "seamMax": 0.7229008674621582,
+          "edgeMax": 0.4822697639465332,
+          "outputOverOneMax": 0.7235980033874512
+        }
+      },
+      "msMedianP95Max": {
+        "gRef": [
+          1.3444,
+          1.861888,
+          2.131136
+        ],
+        "gInline": [
+          0.61776,
+          0.906304,
+          1.102528
+        ],
+        "gTile": [
+          0.418176,
+          0.607072,
+          0.85616
+        ],
+        "gSep": [
+          0.436368,
+          0.609024,
+          0.817664
+        ],
+        "fRef": [
+          1.293056,
+          1.746656,
+          1.930528
+        ],
+        "fInline": [
+          0.877792,
+          1.298912,
+          1.518368
+        ],
+        "fTile": [
+          0.619216,
+          0.803488,
+          0.96112
+        ],
+        "fFrozen": [
+          0.878048,
+          1.236,
+          1.423424
+        ]
+      },
+      "timingSHA256": "daaa447ce76923bb61f4265061cdee730353b73a7f43de0e18812966f0b007ae"
+    },
+    "3840x2160_64": {
+      "output": {
+        "gRef": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "gInline": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "gTile": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "gSep": {
+          "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+          "identical": true
+        },
+        "fRef": {
+          "sha256": "e854732c04dfd679fc5dfec085f8540ac98d514afbf1bb16e05f326baec717b1",
+          "identical": true
+        },
+        "fInline": {
+          "sha256": "e854732c04dfd679fc5dfec085f8540ac98d514afbf1bb16e05f326baec717b1",
+          "identical": true
+        },
+        "fTile": {
+          "sha256": "e854732c04dfd679fc5dfec085f8540ac98d514afbf1bb16e05f326baec717b1",
+          "identical": true
+        },
+        "fFrozen": {
+          "sha256": "6c779e81f62b6ed7629d2dd592c93e93c35ee1903bef04a60ac20b47e0b0aef5",
+          "identical": false,
+          "maxRGBA": [
+            18.42218291759491,
+            0.6669277548789978,
+            0.7570313401520252,
+            0.5140575766563416
+          ],
+          "changed": 24443688,
+          "rmseRGB": 0.09102575825557653,
+          "psnrRGB": 56.94031337274544,
+          "seamMax": 13.795726537704468,
+          "edgeMax": 18.42218291759491,
+          "outputOverOneMax": 18.42218291759491
+        }
+      },
+      "msMedianP95Max": {
+        "gRef": [
+          1.344512,
+          1.825248,
+          2.205312
+        ],
+        "gInline": [
+          0.619712,
+          0.912768,
+          1.210496
+        ],
+        "gTile": [
+          0.419504,
+          0.69392,
+          0.811456
+        ],
+        "gSep": [
+          0.437344,
+          0.721216,
+          0.891648
+        ],
+        "fRef": [
+          1.277184,
+          1.765952,
+          2.115584
+        ],
+        "fInline": [
+          0.8124,
+          1.129632,
+          1.528256
+        ],
+        "fTile": [
+          0.608992,
+          0.86224,
+          1.02544
+        ],
+        "fFrozen": [
+          0.821376,
+          1.156704,
+          1.551904
+        ]
+      },
+      "timingSHA256": "dec715ef283cc16502fbd706e33ab134fd05bb9b0aa7abd33993b525be380592",
+      "paired": {
+        "output": {
+          "gRef": {
+            "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+            "identical": true
+          },
+          "gInline": {
+            "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+            "identical": true
+          },
+          "gTile": {
+            "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+            "identical": true
+          },
+          "gSep": {
+            "sha256": "14682e74afc351c22ec8939e92a190751ed280fa9ca96d15a7bf4523fdff205b",
+            "identical": true
+          },
+          "fRef": {
+            "sha256": "e854732c04dfd679fc5dfec085f8540ac98d514afbf1bb16e05f326baec717b1",
+            "identical": true
+          },
+          "fInline": {
+            "sha256": "e854732c04dfd679fc5dfec085f8540ac98d514afbf1bb16e05f326baec717b1",
+            "identical": true
+          },
+          "fTile": {
+            "sha256": "e854732c04dfd679fc5dfec085f8540ac98d514afbf1bb16e05f326baec717b1",
+            "identical": true
+          },
+          "fWide": {
+            "sha256": "e854732c04dfd679fc5dfec085f8540ac98d514afbf1bb16e05f326baec717b1",
+            "identical": true
+          }
+        },
+        "msMedianP95Max": {
+          "gRef": [
+            1.360496,
+            1.83168,
+            1.982944
+          ],
+          "gInline": [
+            0.617776,
+            0.799648,
+            0.987104
+          ],
+          "gTile": [
+            0.427488,
+            0.644608,
+            0.961408
+          ],
+          "gSep": [
+            0.448224,
+            0.661696,
+            1.098688
+          ],
+          "fRef": [
+            1.313568,
+            1.689056,
+            1.887552
+          ],
+          "fInline": [
+            0.810688,
+            1.144896,
+            1.481664
+          ],
+          "fTile": [
+            0.613936,
+            0.855968,
+            0.94848
+          ],
+          "fWide": [
+            0.610368,
+            0.886272,
+            0.999968
+          ]
+        },
+        "timingSHA256": "69b1728bc3be49ad3d20c05522ed0e072082e9353695c507c75bab0b904c7a85"
+      }
+    },
+    "7680x4320_8": {
+      "output": {
+        "gRef": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "gInline": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "gTile": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "gSep": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "fRef": {
+          "sha256": "e86f7c9c86256585665af156444310901ee7d476beb4c07a3bc497c77cca6dec",
+          "identical": true
+        },
+        "fInline": {
+          "sha256": "e86f7c9c86256585665af156444310901ee7d476beb4c07a3bc497c77cca6dec",
+          "identical": true
+        },
+        "fTile": {
+          "sha256": "e86f7c9c86256585665af156444310901ee7d476beb4c07a3bc497c77cca6dec",
+          "identical": true
+        },
+        "fFrozen": {
+          "sha256": "5a95261e7098f5605e033dd0370c645965f3c79bacd6ed5a8c10113e93906fd5",
+          "identical": false,
+          "maxRGBA": [
+            0.7235980033874512,
+            0.10496950149536133,
+            0.156358502805233,
+            0.1187608540058136
+          ],
+          "changed": 99398330,
+          "rmseRGB": 0.007712807065145771,
+          "psnrRGB": 78.37935012609655,
+          "seamMax": 0.7229008674621582,
+          "edgeMax": 0.6401171684265137,
+          "outputOverOneMax": 0.7235980033874512
+        }
+      },
+      "msMedianP95Max": {
+        "gRef": [
+          5.744368,
+          6.369632,
+          6.682208
+        ],
+        "gInline": [
+          2.47656,
+          3.100992,
+          3.617216
+        ],
+        "gTile": [
+          1.837344,
+          2.377728,
+          2.704256
+        ],
+        "gSep": [
+          1.928192,
+          2.430176,
+          2.682752
+        ],
+        "fRef": [
+          5.717872,
+          6.252416,
+          6.407104
+        ],
+        "fInline": [
+          3.511312,
+          4.254688,
+          4.73376
+        ],
+        "fTile": [
+          2.671376,
+          3.303904,
+          3.560608
+        ],
+        "fFrozen": [
+          3.689584,
+          4.383968,
+          4.767904
+        ]
+      },
+      "timingSHA256": "9abd41c1553ba11ac75eb12316144c859b9ad72d90a370ea8fc406c781ed7189"
+    },
+    "7680x4320_64": {
+      "output": {
+        "gRef": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "gInline": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "gTile": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "gSep": {
+          "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+          "identical": true
+        },
+        "fRef": {
+          "sha256": "15769e3d1fb255b39e31a52f7e751c990202aa5c39ae14f496403c7571f3242e",
+          "identical": true
+        },
+        "fInline": {
+          "sha256": "15769e3d1fb255b39e31a52f7e751c990202aa5c39ae14f496403c7571f3242e",
+          "identical": true
+        },
+        "fTile": {
+          "sha256": "15769e3d1fb255b39e31a52f7e751c990202aa5c39ae14f496403c7571f3242e",
+          "identical": true
+        },
+        "fFrozen": {
+          "sha256": "c20724d528224e4bdfcc77697537a425e946a19ff302cf659d3bae8b6092141f",
+          "identical": false,
+          "maxRGBA": [
+            18.42218291759491,
+            0.6869778037071228,
+            0.7988330656662583,
+            0.5143229365348816
+          ],
+          "changed": 98675500,
+          "rmseRGB": 0.08695208473272506,
+          "psnrRGB": 57.33799950055924,
+          "seamMax": 17.988394379615784,
+          "edgeMax": 18.42218291759491,
+          "outputOverOneMax": 18.42218291759491
+        }
+      },
+      "msMedianP95Max": {
+        "gRef": [
+          5.683968,
+          6.445088,
+          6.734976
+        ],
+        "gInline": [
+          2.481008,
+          3.049536,
+          3.4936
+        ],
+        "gTile": [
+          1.86032,
+          2.550592,
+          2.874144
+        ],
+        "gSep": [
+          1.923888,
+          2.483584,
+          2.963296
+        ],
+        "fRef": [
+          5.729312,
+          6.342688,
+          6.667136
+        ],
+        "fInline": [
+          3.331792,
+          4.021696,
+          4.481856
+        ],
+        "fTile": [
+          2.718432,
+          3.38416,
+          3.658528
+        ],
+        "fFrozen": [
+          3.548912,
+          4.173376,
+          4.564672
+        ]
+      },
+      "timingSHA256": "c9b0be5e79236067a49c0f3d30a6619aab4210399bf55c0cf13a74dae0091b93",
+      "paired": {
+        "output": {
+          "gRef": {
+            "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+            "identical": true
+          },
+          "gInline": {
+            "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+            "identical": true
+          },
+          "gTile": {
+            "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+            "identical": true
+          },
+          "gSep": {
+            "sha256": "89a86629e3e32a68ae8113102185800e438cb37ad70fd2e95589613bc8ade40f",
+            "identical": true
+          },
+          "fRef": {
+            "sha256": "15769e3d1fb255b39e31a52f7e751c990202aa5c39ae14f496403c7571f3242e",
+            "identical": true
+          },
+          "fInline": {
+            "sha256": "15769e3d1fb255b39e31a52f7e751c990202aa5c39ae14f496403c7571f3242e",
+            "identical": true
+          },
+          "fTile": {
+            "sha256": "15769e3d1fb255b39e31a52f7e751c990202aa5c39ae14f496403c7571f3242e",
+            "identical": true
+          },
+          "fWide": {
+            "sha256": "15769e3d1fb255b39e31a52f7e751c990202aa5c39ae14f496403c7571f3242e",
+            "identical": true
+          }
+        },
+        "msMedianP95Max": {
+          "gRef": [
+            5.615088,
+            6.293216,
+            6.672448
+          ],
+          "gInline": [
+            2.474064,
+            3.225376,
+            3.955872
+          ],
+          "gTile": [
+            1.835328,
+            2.368576,
+            2.853216
+          ],
+          "gSep": [
+            1.932096,
+            2.565312,
+            2.882944
+          ],
+          "fRef": [
+            5.672816,
+            6.195168,
+            6.598208
+          ],
+          "fInline": [
+            3.412976,
+            4.05408,
+            4.561344
+          ],
+          "fTile": [
+            2.64248,
+            3.205216,
+            3.568096
+          ],
+          "fWide": [
+            2.629504,
+            3.2392,
+            3.63568
+          ]
+        },
+        "timingSHA256": "d8ad65d8924df4a25d061fdecb48e057668f113620a8237077e47335e1213ffc"
+      }
+    }
+  },
+  "ramp": {
+    "257x131_64": {
+      "gRef": {
+        "sha256": "2743d615ac5a2bc23c35fcaa8ba718dd3433009ebae0810a5e4d7ac340bd6039",
+        "identical": true
+      },
+      "gInline": {
+        "sha256": "2743d615ac5a2bc23c35fcaa8ba718dd3433009ebae0810a5e4d7ac340bd6039",
+        "identical": true
+      },
+      "gTile": {
+        "sha256": "2743d615ac5a2bc23c35fcaa8ba718dd3433009ebae0810a5e4d7ac340bd6039",
+        "identical": true
+      },
+      "gSep": {
+        "sha256": "44421e862d5689b26e0f43fd82e71dd82040766f1bc948e7e7a911aa2516b761",
+        "identical": false,
+        "maxRGBA": [
+          1.1920928955078125e-07,
+          5.960464477539063e-08,
+          1.1920928955078125e-07,
+          0.0
+        ],
+        "changed": 6300,
+        "rmseRGB": 1.0131640204855642e-08,
+        "psnrRGB": 196.01000430543283,
+        "seamMax": 1.1920928955078125e-07,
+        "edgeMax": 1.1920928955078125e-07,
+        "outputOverOneMax": 0.0
+      },
+      "fRef": {
+        "sha256": "2d622f801298bcef5ac6d5338c3d914f5047ccdb89d2b1ba065f15385ff1bc12",
+        "identical": true
+      },
+      "fInline": {
+        "sha256": "2d622f801298bcef5ac6d5338c3d914f5047ccdb89d2b1ba065f15385ff1bc12",
+        "identical": true
+      },
+      "fTile": {
+        "sha256": "2d622f801298bcef5ac6d5338c3d914f5047ccdb89d2b1ba065f15385ff1bc12",
+        "identical": true
+      },
+      "fWide": {
+        "sha256": "2d622f801298bcef5ac6d5338c3d914f5047ccdb89d2b1ba065f15385ff1bc12",
+        "identical": true
+      }
+    },
+    "3840x2160_64": {
+      "gRef": {
+        "sha256": "b9caf920cfe80b751e931751d7568be3dab31a6f1a1c0fa8781f2a21ee37cac8",
+        "identical": true
+      },
+      "gInline": {
+        "sha256": "b9caf920cfe80b751e931751d7568be3dab31a6f1a1c0fa8781f2a21ee37cac8",
+        "identical": true
+      },
+      "gTile": {
+        "sha256": "b9caf920cfe80b751e931751d7568be3dab31a6f1a1c0fa8781f2a21ee37cac8",
+        "identical": true
+      },
+      "gSep": {
+        "sha256": "2a8220953c1c2c7776ddb0e4d5ef43d988ab2e1a0f320a45f37e23d0c78de223",
+        "identical": false,
+        "maxRGBA": [
+          1.7881393432617188e-07,
+          5.960464477539063e-08,
+          1.1920928955078125e-07,
+          0.0
+        ],
+        "changed": 1510272,
+        "rmseRGB": 9.805761470138712e-09,
+        "psnrRGB": 196.29397298734543,
+        "seamMax": 1.7881393432617188e-07,
+        "edgeMax": 1.7881393432617188e-07,
+        "outputOverOneMax": 0.0
+      },
+      "fRef": {
+        "sha256": "3b7abc848523bb407d3804d8bc8a4ae8b515abda98bda23783a31bcc4d613b89",
+        "identical": true
+      },
+      "fInline": {
+        "sha256": "3b7abc848523bb407d3804d8bc8a4ae8b515abda98bda23783a31bcc4d613b89",
+        "identical": true
+      },
+      "fTile": {
+        "sha256": "3b7abc848523bb407d3804d8bc8a4ae8b515abda98bda23783a31bcc4d613b89",
+        "identical": true
+      },
+      "fWide": {
+        "sha256": "3b7abc848523bb407d3804d8bc8a4ae8b515abda98bda23783a31bcc4d613b89",
+        "identical": true
+      }
+    }
+  }
+}

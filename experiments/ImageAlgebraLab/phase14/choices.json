@@ -1,0 +1,26 @@
+{
+  "1-3840": {
+    "exact": "direct",
+    "relaxed": "factor"
+  },
+  "1-7680": {
+    "exact": "direct",
+    "relaxed": "ordered"
+  },
+  "5-3840": {
+    "exact": "direct",
+    "relaxed": "factor"
+  },
+  "5-7680": {
+    "exact": "direct",
+    "relaxed": "factor"
+  },
+  "6-3840": {
+    "exact": "direct",
+    "relaxed": "factor"
+  },
+  "6-7680": {
+    "exact": "direct",
+    "relaxed": "ordered"
+  }
+}

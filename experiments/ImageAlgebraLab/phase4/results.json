@@ -1,0 +1,3124 @@
+{
+  "date": "2026-12-13",
+  "device": "RTX 4070 Ti",
+  "driver": "32.0.16.1088",
+  "backend": "Vulkan",
+  "warmup": 30,
+  "repetitions": 200,
+  "fixture": "packed v1",
+  "hashes": {
+    "Layers.hlsl": "6f8c67f1c256b9227e25589102a00d95e76a3586ce097de13b1f8440fd984a9b",
+    "Coverage.hlsl": "653d8730e617ba1771a88803a9ca1fa27aa9e5300469f8c67ee2d15cc0c5b954",
+    "generate.py": "7f945bfa0e1494a968ba0e33598d3eb73534ab456c0a494c125b5021aff86aff",
+    "probe.cpp": "8d4885d5c0df0980c4c3a2271c840afda4eb4308d6ac56520c72e7aedc2c481a",
+    "layers.cpp": "2e662da7466f7fabd030d1b16afdecc8d7289fb913cc0e890671c0dfa15132c1",
+    "coverage\\coverage.cpp": "3b48346f67144f420ced07fe17a0da92c9310b4b18ae27aabd3f2f4d951098b9",
+    "BlurCS.spv": "62c9b7cd1f10858299646398713c09844235cdee4434c8baefb6b2f9664e0c61",
+    "BoundCS.spv": "1b0c3ca7c0405a2aed2be7e078bfd9582da1352b76bd41d757189e95a4e9b190",
+    "CullCS.spv": "b0c5c7f0219f69cf95d17be07758235f36b228e233e68f969c9ee0d7a8edb203",
+    "EraseCS.spv": "3b2dc0adf8f6785c45529ccf28f4ab09196686b431763e6bf69f7a10d7b8bcde",
+    "FixedCS.spv": "f47dca688d7f8db10e934fc3f2fe66c14c86c2f4d6131752254a1f24a1278adb",
+    "InlineCS.spv": "404fc502f9c5fab373f40638fb0626210ee4821735df7e0817ab839cca14ad4b",
+    "OverCS.spv": "535a19bd0533de0ca2f863ddc58239336a0a3639ede73997c3da956fff479f1e",
+    "PixelCS.spv": "d2c0decabf56d2ad81ef1f4ab1afeea8f37214dd89bdd1cea550d31b64e5705d",
+    "SharedCS.spv": "518e342ef2105f0987f1832399a4c021e403b0b754dec2daf5b5ad334f77a314",
+    "coverage\\KnownCS.spv": "3b0865d51276ddd9cf15d2a1fddd2494dc49447edb2a03b113004b88768280bf",
+    "coverage\\StaleCS.spv": "478a824c00ebe9c6dd42850fea5f5972b5bd50325903c324a3314c339e3b5330"
+  },
+  "base": {
+    "257-0": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "0715c206c7209a6a8a89e523df513a7b3b25fafbbc651058d7bcc289787e27fd",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "inline": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "pixel": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "shared": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "cull": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "fixed": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "erase": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "bound": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb"
+      }
+    },
+    "257-1": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": false,
+          "changedPixels": 4192,
+          "maxRGB": 10.0,
+          "boundaryMax": 10.0,
+          "insideMax": 0.0,
+          "rmseRGB": 1.20651501875,
+          "psnrRGB": 34.492944831786986,
+          "peakXY": [
+            255,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "065c2eff9effb15c6065859f5ba39970817f73b591206dcafba9ce1c17544185",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "inline": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "pixel": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "shared": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "cull": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "fixed": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "erase": "9292d0ef82040e286a9b14e894dbb8e5bf0843fd7fc49d6957232a24f91571fb",
+        "bound": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c"
+      }
+    },
+    "257-2": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": false,
+          "changedPixels": 8320,
+          "maxRGB": 9.94140625,
+          "boundaryMax": 9.94140625,
+          "insideMax": 0.0,
+          "rmseRGB": 0.945498974157,
+          "psnrRGB": 36.610378240026876,
+          "peakXY": [
+            1,
+            3
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "254dd083efa4accc9ec71306b8e2cd008c4eef6f68f55a107912fea0708e15ed",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "inline": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "pixel": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "shared": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "cull": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "fixed": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "erase": "262d37f8025e36f9a7984bfb02941815391d4ec904927433117c4a68d7f0afae",
+        "bound": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf"
+      }
+    },
+    "257-3": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "bffbcd3377f2f2eff8fe21b6924b73bb214696c0b4cf7d2b69ab77bdabc0bcb9",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "inline": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "pixel": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "shared": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "cull": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "fixed": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "erase": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "bound": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf"
+      }
+    },
+    "257-4": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": false,
+          "changedPixels": 33667,
+          "maxRGB": 0.171569824219,
+          "boundaryMax": 0.0,
+          "insideMax": 0.171569824219,
+          "rmseRGB": 0.0205076399844,
+          "psnrRGB": 69.88528578545042,
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "cb9f15bfe61b91c6518b7888fb297d58a5dfb615e6042014d2089657ff8346ca",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "inline": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "pixel": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "shared": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "cull": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "fixed": "214ffa72b43b784152c6e636fff2e736c79ae5cdc3618520ae59447ef43beee8",
+        "erase": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "bound": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae"
+      }
+    },
+    "257-5": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": false,
+          "changedPixels": 33667,
+          "maxRGB": 0.000335097312927,
+          "boundaryMax": 0.0,
+          "insideMax": 0.000335097312927,
+          "rmseRGB": 4.00539843445e-05,
+          "psnrRGB": 124.07068500497383,
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": false,
+          "changedPixels": 33667,
+          "maxRGB": 0.000335097312927,
+          "boundaryMax": 0.0,
+          "insideMax": 0.000335097312927,
+          "rmseRGB": 4.00539843445e-05,
+          "psnrRGB": 124.07068500497383,
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "04fb24e8588271fdf5222b0e635f0e48d79c7f08712563c1831a39542c4d80ec",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "inline": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "pixel": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "shared": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "cull": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "fixed": "c0c87e044f0eb9297bb95bfdf546de6fa91bd6fe017f4a26e2a9737700fbc421",
+        "erase": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "bound": "c0c87e044f0eb9297bb95bfdf546de6fa91bd6fe017f4a26e2a9737700fbc421"
+      }
+    },
+    "3840-1": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": false,
+          "changedPixels": 1032480,
+          "maxRGB": 7.9921875,
+          "boundaryMax": 7.9921875,
+          "insideMax": 0.0,
+          "rmseRGB": 1.18677329618,
+          "psnrRGB": 34.636244167498674,
+          "peakXY": [
+            24,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "caf6c5c12575aa9d0a48a33ea0732e0db3a21eb79f5dc9407948f69078ac07eb",
+      "msMedianP95Max": {
+        "ref": [
+          0.901632,
+          0.91552,
+          0.93728
+        ],
+        "inline": [
+          0.619328,
+          0.626528,
+          0.644736
+        ],
+        "pixel": [
+          0.4524,
+          0.498048,
+          0.512384
+        ],
+        "shared": [
+          0.43392,
+          0.463424,
+          0.477472
+        ],
+        "cull": [
+          0.461952,
+          0.501568,
+          0.511072
+        ],
+        "fixed": [
+          0.454912,
+          0.478016,
+          0.500928
+        ],
+        "erase": [
+          0.61536,
+          0.621792,
+          0.640832
+        ],
+        "bound": [
+          0.449776,
+          0.487072,
+          0.496768
+        ]
+      },
+      "timeSHA256": "9af3e3041fc62d51f57e279cee6f840e6d8aba63fdb73fe90fedb5ca93c67f34"
+    },
+    "3840-2": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": false,
+          "changedPixels": 2073600,
+          "maxRGB": 9.955078125,
+          "boundaryMax": 9.955078125,
+          "insideMax": 0.0,
+          "rmseRGB": 0.924593672567,
+          "psnrRGB": 36.80458113909526,
+          "peakXY": [
+            1,
+            2159
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "7cfc60062956bbc19e2fa7c7efc328ff6ed11a6ad6a15aadbe715ad185b01b3d",
+      "msMedianP95Max": {
+        "ref": [
+          0.934176,
+          0.948864,
+          0.9616
+        ],
+        "inline": [
+          0.634096,
+          0.636704,
+          0.670912
+        ],
+        "pixel": [
+          0.587568,
+          0.620192,
+          0.634176
+        ],
+        "shared": [
+          0.514992,
+          0.530048,
+          0.53728
+        ],
+        "cull": [
+          0.520912,
+          0.540352,
+          0.555136
+        ],
+        "fixed": [
+          0.587696,
+          0.607584,
+          0.6168
+        ],
+        "erase": [
+          0.615648,
+          0.6256,
+          0.657152
+        ],
+        "bound": [
+          0.584928,
+          0.605184,
+          0.619136
+        ]
+      },
+      "timeSHA256": "59531d988a55a80ac7e3f18355ffe1462db3c68946b68779082b828dee349b16"
+    },
+    "3840-4": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": false,
+          "changedPixels": 8294400,
+          "maxRGB": 0.171569824219,
+          "boundaryMax": 0.0,
+          "insideMax": 0.171569824219,
+          "rmseRGB": 0.0187825716169,
+          "psnrRGB": 70.64849841056503,
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "ef4484741e7be9f33ec5155ef03e3a1620dc2a27cbbab50616f8417d430216ea"
+    },
+    "3840-5": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": false,
+          "changedPixels": 8294400,
+          "maxRGB": 0.000335097312927,
+          "boundaryMax": 0.0,
+          "insideMax": 0.000335097312927,
+          "rmseRGB": 3.66847101893e-05,
+          "psnrRGB": 124.83389763007166,
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": false,
+          "changedPixels": 8294400,
+          "maxRGB": 0.000335097312927,
+          "boundaryMax": 0.0,
+          "insideMax": 0.000335097312927,
+          "rmseRGB": 3.66847101893e-05,
+          "psnrRGB": 124.83389763007166,
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "ba91d0409b63ae4b8f3205d86890b08a16f1c1d4630ac5b08ffb197de8c63ffc"
+    },
+    "7680-1": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": false,
+          "changedPixels": 4138560,
+          "maxRGB": 7.9921875,
+          "boundaryMax": 7.9921875,
+          "insideMax": 0.0,
+          "rmseRGB": 1.18801402042,
+          "psnrRGB": 34.627168159112465,
+          "peakXY": [
+            24,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "80163138971544c50db44bcbf08dc539633c8a43406f88d0e87968a66d152b39",
+      "msMedianP95Max": {
+        "ref": [
+          3.788768,
+          4.75072,
+          11.758592
+        ],
+        "inline": [
+          2.458752,
+          3.250272,
+          3.969152
+        ],
+        "pixel": [
+          1.948912,
+          2.682176,
+          3.126816
+        ],
+        "shared": [
+          1.873168,
+          2.584416,
+          3.361088
+        ],
+        "cull": [
+          1.981808,
+          2.824032,
+          3.293504
+        ],
+        "fixed": [
+          1.954688,
+          2.696416,
+          3.53232
+        ],
+        "erase": [
+          2.457168,
+          3.278112,
+          3.861184
+        ],
+        "bound": [
+          1.939152,
+          2.744416,
+          3.554752
+        ]
+      },
+      "timeSHA256": "c9a771b70b81f9c4c2c25e913fb40edcf23aeb02f79507f20262cc21d3f6267a"
+    },
+    "7680-2": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": false,
+          "changedPixels": 8294400,
+          "maxRGB": 9.955078125,
+          "boundaryMax": 9.955078125,
+          "insideMax": 0.0,
+          "rmseRGB": 0.924935306845,
+          "psnrRGB": 36.801372324632695,
+          "peakXY": [
+            1,
+            4319
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "6327430854f451e94aef539fa59f4d6c93a3a028879092a57f911c6cdf11ed82",
+      "msMedianP95Max": {
+        "ref": [
+          3.9056,
+          5.021184,
+          5.355552
+        ],
+        "inline": [
+          2.502736,
+          3.348736,
+          3.995392
+        ],
+        "pixel": [
+          2.42176,
+          3.11744,
+          3.58384
+        ],
+        "shared": [
+          2.09584,
+          2.749696,
+          3.358624
+        ],
+        "cull": [
+          2.140528,
+          3.05248,
+          3.710208
+        ],
+        "fixed": [
+          2.41776,
+          3.246784,
+          3.828544
+        ],
+        "erase": [
+          2.495456,
+          3.447136,
+          3.922336
+        ],
+        "bound": [
+          2.416496,
+          3.165088,
+          3.663776
+        ]
+      },
+      "timeSHA256": "aec09d303c746474989844f284d63f12230ad2e36c7dd8d5fc5510d75451ef06"
+    },
+    "7680-4": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": false,
+          "changedPixels": 33177600,
+          "maxRGB": 0.171569824219,
+          "boundaryMax": 0.0,
+          "insideMax": 0.171569824219,
+          "rmseRGB": 0.0187606992441,
+          "psnrRGB": 70.65861905447274,
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "7cc3e25bd530594d469c9d8b447c16b2e5421ee2f5bc8e50a20ad8ed032d9038"
+    },
+    "7680-5": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "fixed": {
+          "identical": false,
+          "changedPixels": 33177600,
+          "maxRGB": 0.000335097312927,
+          "boundaryMax": 0.0,
+          "insideMax": 0.000335097312927,
+          "rmseRGB": 3.66419907111e-05,
+          "psnrRGB": 124.84401827399714,
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "erase": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": false,
+          "changedPixels": 33177600,
+          "maxRGB": 0.000335097312927,
+          "boundaryMax": 0.0,
+          "insideMax": 0.000335097312927,
+          "rmseRGB": 3.66419907111e-05,
+          "psnrRGB": 124.84401827399714,
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "0f5ff2794e58bbbc71896af118c817f9facf79ee06f6c36337ccaa1a48e70da8"
+    }
+  },
+  "coverage": {
+    "257-0": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "dedac74fb38fda8fd6c65abf42c4d29b66d1f2fdaceec2df4acf1d5e4302caf4",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "inline": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "pixel": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "shared": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "cull": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "known": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "stale": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb",
+        "bound": "23517fa9ae1b370d2e39ce3ee56ba071077ef94068c50146a623f5f5e63dc2cb"
+      }
+    },
+    "257-1": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "574de256fcc666cdf5c70038a51cb8f2f8332704418f24d8089da82de3c6d0d1",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "inline": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "pixel": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "shared": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "cull": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "known": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "stale": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c",
+        "bound": "6bc87a133aba21a45c84f167795371f7519ef0484bce0d0bb1f00f3751d9bf8c"
+      }
+    },
+    "257-2": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": false,
+          "changedPixels": 6240,
+          "maxRGB": 12.046875,
+          "boundaryMax": 12.046875,
+          "insideMax": 0.0,
+          "rmseRGB": 1.06300159074,
+          "psnrRGB": 35.59292119111045,
+          "peakXY": [
+            23,
+            1
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "1b1a0bf7413e90c4dd5276f91639c3d866c68b81106af89620305470215cc17d",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "inline": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "pixel": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "shared": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "cull": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "known": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf",
+        "stale": "9bb7f6c2e6dc89a64cd604f292061ef04573b32d7522eb4d363f58d872bef913",
+        "bound": "8907df86679dab610e8d86916cb916aabfade45e118ca042e8bfdc313272abcf"
+      }
+    },
+    "257-3": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "3fe78ef6834f9e53551dc2a6405bda7296387669434d054b24f858966929e4ee",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "inline": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "pixel": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "shared": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "cull": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "known": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "stale": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf",
+        "bound": "234ac860c831bfe995c3b09fd0477c778e8cbf176a37f6f941d2eae2c014b3cf"
+      }
+    },
+    "257-4": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "2abcb9329dec640e15c0769e77836354fd52de3ba9cadf3fd4288e7d5a531242",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "inline": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "pixel": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "shared": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "cull": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "known": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "stale": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae",
+        "bound": "cc250456e4326d8e1c5cb9a2f2effd947bdfab0e0ab870b8b0eed507c4d000ae"
+      }
+    },
+    "257-5": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": false,
+          "changedPixels": 33667,
+          "maxRGB": 0.000335097312927,
+          "boundaryMax": 0.0,
+          "insideMax": 0.000335097312927,
+          "rmseRGB": 4.00539843445e-05,
+          "psnrRGB": 124.07068500497383,
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "d5d29c3bacf065d9ffc915cf21efc8285b56369e5c5bcb00af5a0a97bcbe330f",
+      "cpuMax": 0.0,
+      "rawHashes": {
+        "ref": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "inline": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "pixel": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "shared": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "cull": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "known": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "stale": "dc10794f3e22b368b03bc7f7e15bb8969bdd7abc820ff783b69c0db8af5dd929",
+        "bound": "c0c87e044f0eb9297bb95bfdf546de6fa91bd6fe017f4a26e2a9737700fbc421"
+      }
+    },
+    "3840-1": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "96afd404ccba8de0500cb0a209d93d42288308361b32c5ce386960398e86244f",
+      "msMedianP95Max": {
+        "ref": [
+          0.908624,
+          1.515264,
+          1.990272
+        ],
+        "inline": [
+          0.619648,
+          0.920352,
+          1.688512
+        ],
+        "pixel": [
+          0.455072,
+          0.821152,
+          1.184256
+        ],
+        "shared": [
+          0.437184,
+          0.752992,
+          1.13712
+        ],
+        "cull": [
+          0.468256,
+          0.819552,
+          1.451296
+        ],
+        "known": [
+          0.301376,
+          0.33008,
+          0.340384
+        ],
+        "stale": [
+          0.328784,
+          0.337248,
+          0.346048
+        ],
+        "bound": [
+          0.503856,
+          0.834176,
+          1.291232
+        ]
+      },
+      "timeSHA256": "0c533cb769b48d2932ab46b8124333b0b9169002dbba0bb99c68e22bf6f221c5"
+    },
+    "3840-2": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": false,
+          "changedPixels": 1555200,
+          "maxRGB": 12.046875,
+          "boundaryMax": 12.046875,
+          "insideMax": 0.0,
+          "rmseRGB": 1.05880341286,
+          "psnrRGB": 35.62729282966281,
+          "peakXY": [
+            23,
+            1
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "dc49259e9cc50e1ee2d1a8b4703d78bc7c7534ab6fe259485da59df72eb134a1",
+      "msMedianP95Max": {
+        "ref": [
+          0.939536,
+          1.404224,
+          2.19104
+        ],
+        "inline": [
+          0.635552,
+          0.98256,
+          1.33776
+        ],
+        "pixel": [
+          0.593808,
+          0.898208,
+          1.114816
+        ],
+        "shared": [
+          0.521376,
+          0.841024,
+          1.377408
+        ],
+        "cull": [
+          0.528304,
+          0.867424,
+          1.189312
+        ],
+        "known": [
+          0.5244,
+          0.873792,
+          1.43424
+        ],
+        "stale": [
+          0.345616,
+          0.369024,
+          0.395232
+        ],
+        "bound": [
+          0.56776,
+          0.928128,
+          1.256768
+        ]
+      },
+      "timeSHA256": "df359b514c83362400b9e08a6f2554ca9ad9d756a7e1778b0d65ad559967e2cd"
+    },
+    "7680-1": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "93bd2dafc6ca224579adfbb2a3ea76ef21f0597b2ba479741a9ab3594d8982d5",
+      "msMedianP95Max": {
+        "ref": [
+          3.99552,
+          6.358848,
+          8.47872
+        ],
+        "inline": [
+          2.486096,
+          3.729568,
+          6.85392
+        ],
+        "pixel": [
+          1.987168,
+          4.369248,
+          6.403616
+        ],
+        "shared": [
+          1.917344,
+          2.959552,
+          5.746464
+        ],
+        "cull": [
+          2.006976,
+          2.94208,
+          4.574848
+        ],
+        "known": [
+          1.400144,
+          2.13088,
+          4.659872
+        ],
+        "stale": [
+          1.424272,
+          2.284448,
+          5.0456
+        ],
+        "bound": [
+          2.004336,
+          4.466784,
+          5.612704
+        ]
+      },
+      "timeSHA256": "940d0523bcc44d68de669fe9b467596b0453ea2553b7a5085d33763349c79c97"
+    },
+    "7680-2": {
+      "metrics": {
+        "ref": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "inline": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "pixel": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "shared": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "cull": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "known": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        },
+        "stale": {
+          "identical": false,
+          "changedPixels": 6220800,
+          "maxRGB": 12.046875,
+          "boundaryMax": 12.046875,
+          "insideMax": 0.0,
+          "rmseRGB": 1.05843134081,
+          "psnrRGB": 35.63034565768896,
+          "peakXY": [
+            23,
+            1
+          ]
+        },
+        "bound": {
+          "identical": true,
+          "changedPixels": 0,
+          "maxRGB": 0.0,
+          "boundaryMax": 0.0,
+          "insideMax": 0.0,
+          "rmseRGB": 0.0,
+          "psnrRGB": "inf",
+          "peakXY": [
+            0,
+            0
+          ]
+        }
+      },
+      "logSHA256": "9bf85c00ffb7470807f22fc2dfa1714d1c981384ada63cc351f45ea46d203466",
+      "msMedianP95Max": {
+        "ref": [
+          4.34496,
+          5.530912,
+          6.365088
+        ],
+        "inline": [
+          2.683792,
+          3.703264,
+          4.572768
+        ],
+        "pixel": [
+          2.531936,
+          3.774592,
+          4.583936
+        ],
+        "shared": [
+          2.137536,
+          3.30064,
+          3.905024
+        ],
+        "cull": [
+          2.19016,
+          3.430208,
+          4.424544
+        ],
+        "known": [
+          2.122416,
+          3.199584,
+          3.939968
+        ],
+        "stale": [
+          1.520768,
+          2.132224,
+          3.363488
+        ],
+        "bound": [
+          2.419504,
+          3.54288,
+          5.389696
+        ]
+      },
+      "timeSHA256": "58f6574358ec41851cb218877ffc9baec9cfc2efa3cbf501022c1fc9dc2f6eb9"
+    }
+  }
+}

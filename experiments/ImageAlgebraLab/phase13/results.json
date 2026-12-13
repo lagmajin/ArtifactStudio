@@ -1,0 +1,2800 @@
+{
+  "date": "2026-12-13",
+  "backend": "Vulkan",
+  "gpu": "RTX 4070 Ti",
+  "warmup": 30,
+  "samples": 200,
+  "small": {
+    "0": {
+      "reference": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "tile": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "first": {
+        "identical": false,
+        "peaks": {
+          "rgb": 2.384185791015625e-07,
+          "alpha": 0.0,
+          "display": 2.6171095669248745e-07,
+          "temporalRGB": 2.384185791015625e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 2.384185791015625e-07,
+          "seamMotion": 2.384185791015625e-07,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 2.391046738105914e-13,
+          "windowLoss": 1.596585236934608e-12
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.176553591177466e-08,
+        "psnr": 186.08447574662475,
+        "videoPass": true
+      },
+      "sym": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.7881393432617188e-07,
+          "alpha": 0.0,
+          "display": 1.417356222804811e-07,
+          "temporalRGB": 1.7881393432617188e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.7881393432617188e-07,
+          "seamMotion": 1.7881393432617188e-07,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 1.0512721925384291e-13,
+          "windowLoss": 7.287551569959873e-13
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 2.0290033163723166e-08,
+        "psnr": 189.97794434205645,
+        "videoPass": true
+      },
+      "packed": {
+        "identical": false,
+        "peaks": {
+          "rgb": 2.2649765014648438e-05,
+          "alpha": 0.0,
+          "display": 0.00012270032428204902,
+          "temporalRGB": 1.901388168334961e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 2.2649765014648438e-05,
+          "seamMotion": 1.901388168334961e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 3.883604116732969e-09,
+          "windowLoss": 1.5097416982386804e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 4.218450528703112e-06,
+        "psnr": 143.620540272789,
+        "videoPass": true
+      },
+      "protect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 0.0,
+          "display": 0.000151599992462087,
+          "temporalRGB": 7.867813110351562e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 7.867813110351562e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 3.2138978784820396e-08,
+          "windowLoss": 8.209754835666927e-08
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 8.120698067359991e-05,
+        "psnr": 117.93173221068741,
+        "videoPass": true
+      },
+      "local": {
+        "identical": false,
+        "peaks": {
+          "rgb": 6.689131259918213e-05,
+          "alpha": 0.0,
+          "display": 0.00019287717774882362,
+          "temporalRGB": 5.751103162765503e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 6.689131259918213e-05,
+          "seamMotion": 5.751103162765503e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 2.9533523109563766e-08,
+          "windowLoss": 1.4581868028767364e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 9.257233499848864e-06,
+        "psnr": 136.79397511377317,
+        "videoPass": true
+      },
+      "packNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 2.2649765014648438e-05,
+          "alpha": 0.0,
+          "display": 0.00012270032428204902,
+          "temporalRGB": 1.901388168334961e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 2.2649765014648438e-05,
+          "seamMotion": 1.901388168334961e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 3.883604116732969e-09,
+          "windowLoss": 1.5097416982386804e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 4.218450528703112e-06,
+        "psnr": 143.620540272789,
+        "videoPass": true
+      },
+      "convertProtect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 0.0,
+          "display": 0.000151599992462087,
+          "temporalRGB": 7.867813110351562e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 7.867813110351562e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 3.2138978784820396e-08,
+          "windowLoss": 8.209754835666927e-08
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 8.120698067359991e-05,
+        "psnr": 117.93173221068741,
+        "videoPass": true
+      },
+      "localNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 6.689131259918213e-05,
+          "alpha": 0.0,
+          "display": 0.00019287717774882362,
+          "temporalRGB": 5.751103162765503e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 6.689131259918213e-05,
+          "seamMotion": 5.751103162765503e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 2.9533523109563766e-08,
+          "windowLoss": 1.4581868028767364e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 9.257233499848864e-06,
+        "psnr": 136.79397511377317,
+        "videoPass": true
+      }
+    },
+    "1": {
+      "reference": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "tile": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "first": {
+        "identical": false,
+        "peaks": {
+          "rgb": 5.7220458984375e-06,
+          "alpha": 2.384185791015625e-07,
+          "display": 2.6536671215993124e-07,
+          "temporalRGB": 9.5367431640625e-06,
+          "temporalAlpha": 2.980232238769531e-07,
+          "seamRGB": 5.7220458984375e-06,
+          "seamMotion": 9.5367431640625e-06,
+          "hdr": 5.7220458984375e-06,
+          "translucent": 5.7220458984375e-06,
+          "ssimLoss": 2.1482574726858106e-13,
+          "windowLoss": 1.596585236934608e-12
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 3.1180768893348083e-07,
+        "psnr": 166.2458630727425,
+        "videoPass": true
+      },
+      "sym": {
+        "identical": false,
+        "peaks": {
+          "rgb": 3.814697265625e-06,
+          "alpha": 1.7881393432617188e-07,
+          "display": 2.0977982018166585e-07,
+          "temporalRGB": 5.7220458984375e-06,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 3.814697265625e-06,
+          "seamMotion": 5.7220458984375e-06,
+          "hdr": 3.814697265625e-06,
+          "translucent": 3.814697265625e-06,
+          "ssimLoss": 9.760241623281643e-14,
+          "windowLoss": 6.515404014159373e-13
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 2.1874106469003016e-07,
+        "psnr": 169.3249930467115,
+        "videoPass": true
+      },
+      "packed": {
+        "identical": false,
+        "peaks": {
+          "rgb": 4.76837158203125e-05,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00012270032428204902,
+          "temporalRGB": 3.4332275390625e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 4.76837158203125e-05,
+          "seamMotion": 3.4332275390625e-05,
+          "hdr": 4.76837158203125e-05,
+          "translucent": 4.76837158203125e-05,
+          "ssimLoss": 2.9903866197867275e-09,
+          "windowLoss": 1.5097416982386804e-07
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 4.5843973473835385e-06,
+        "psnr": 142.89795442833844,
+        "videoPass": true
+      },
+      "protect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00015932168808653613,
+          "temporalRGB": 9.381771087646484e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 9.340047836303711e-05,
+          "hdr": 0.00020015239715576172,
+          "translucent": 0.00020372867584228516,
+          "ssimLoss": 3.45633782172535e-08,
+          "windowLoss": 2.994231850810787e-07
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 7.808471616350504e-05,
+        "psnr": 118.27227875998582,
+        "videoPass": true
+      },
+      "local": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00010004639625549316,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00019287717774882362,
+          "temporalRGB": 7.671117782592773e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 9.784102439880371e-05,
+          "seamMotion": 7.316470146179199e-05,
+          "hdr": 9.47415828704834e-05,
+          "translucent": 9.47415828704834e-05,
+          "ssimLoss": 2.7481723020362323e-08,
+          "windowLoss": 3.1933176759091024e-07
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 9.217339225057539e-06,
+        "psnr": 136.83148805783972,
+        "videoPass": true
+      },
+      "packNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 4.76837158203125e-05,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00012270032428204902,
+          "temporalRGB": 3.4332275390625e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 4.76837158203125e-05,
+          "seamMotion": 3.4332275390625e-05,
+          "hdr": 4.76837158203125e-05,
+          "translucent": 4.76837158203125e-05,
+          "ssimLoss": 2.9903866197867275e-09,
+          "windowLoss": 1.5097416982386804e-07
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 4.5843973473835385e-06,
+        "psnr": 142.89795442833844,
+        "videoPass": true
+      },
+      "convertProtect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00015932168808653613,
+          "temporalRGB": 9.381771087646484e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 9.340047836303711e-05,
+          "hdr": 0.00020015239715576172,
+          "translucent": 0.00020372867584228516,
+          "ssimLoss": 3.45633782172535e-08,
+          "windowLoss": 2.994231850810787e-07
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 7.808471616350504e-05,
+        "psnr": 118.27227875998582,
+        "videoPass": true
+      },
+      "localNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00010004639625549316,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00019287717774882362,
+          "temporalRGB": 7.671117782592773e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 9.784102439880371e-05,
+          "seamMotion": 7.316470146179199e-05,
+          "hdr": 9.47415828704834e-05,
+          "translucent": 9.47415828704834e-05,
+          "ssimLoss": 2.7481723020362323e-08,
+          "windowLoss": 3.1933176759091024e-07
+        },
+        "roiCounts": {
+          "hdr": 287665,
+          "translucent": 323086
+        },
+        "rmse": 9.217339225057539e-06,
+        "psnr": 136.83148805783972,
+        "videoPass": true
+      }
+    },
+    "2": {
+      "reference": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "tile": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "first": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.9073486328125e-06,
+          "alpha": 1.1920928955078125e-07,
+          "display": 2.0945054812759878e-07,
+          "temporalRGB": 2.384185791015625e-06,
+          "temporalAlpha": 2.384185791015625e-07,
+          "seamRGB": 1.9073486328125e-06,
+          "seamMotion": 2.384185791015625e-06,
+          "hdr": 1.9073486328125e-06,
+          "translucent": 1.9073486328125e-06,
+          "ssimLoss": 1.1697163436782863e-13,
+          "windowLoss": 1.3828819206794488e-12
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 2.0081495052408413e-07,
+        "psnr": 170.06767862810574,
+        "videoPass": true
+      },
+      "sym": {
+        "identical": false,
+        "peaks": {
+          "rgb": 3.814697265625e-06,
+          "alpha": 1.1920928955078125e-07,
+          "display": 1.8062506501603792e-07,
+          "temporalRGB": 2.8312206268310547e-06,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 2.86102294921875e-06,
+          "seamMotion": 2.8312206268310547e-06,
+          "hdr": 3.814697265625e-06,
+          "translucent": 3.814697265625e-06,
+          "ssimLoss": 5.5985695730659204e-14,
+          "windowLoss": 5.89553567092808e-13
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 1.60456150932702e-07,
+        "psnr": 172.01647207941386,
+        "videoPass": true
+      },
+      "packed": {
+        "identical": false,
+        "peaks": {
+          "rgb": 4.863739013671875e-05,
+          "alpha": 1.1920928955078125e-07,
+          "display": 0.00012270032428204902,
+          "temporalRGB": 2.956390380859375e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 4.863739013671875e-05,
+          "seamMotion": 2.956390380859375e-05,
+          "hdr": 4.863739013671875e-05,
+          "translucent": 4.863739013671875e-05,
+          "ssimLoss": 1.3550563755699166e-09,
+          "windowLoss": 2.686798568484169e-08
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 7.228111432124406e-06,
+        "psnr": 138.94310269491675,
+        "videoPass": true
+      },
+      "protect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 1.1920928955078125e-07,
+          "display": 0.000394214913249015,
+          "temporalRGB": 8.448958396911621e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 8.448958396911621e-05,
+          "hdr": 0.00020188093185424805,
+          "translucent": 0.00020331144332885742,
+          "ssimLoss": 2.994572903032224e-08,
+          "windowLoss": 2.395970777922951e-07
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 7.587500579677424e-05,
+        "psnr": 118.5216247344182,
+        "videoPass": true
+      },
+      "local": {
+        "identical": false,
+        "peaks": {
+          "rgb": 6.689131259918213e-05,
+          "alpha": 1.1920928955078125e-07,
+          "display": 0.0005290050804615046,
+          "temporalRGB": 5.5752694606781006e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 6.689131259918213e-05,
+          "seamMotion": 5.5752694606781006e-05,
+          "hdr": 6.014108657836914e-05,
+          "translucent": 6.29127025604248e-05,
+          "ssimLoss": 1.8514058413793182e-08,
+          "windowLoss": 1.6387357215621472e-07
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 8.401037597300088e-06,
+        "psnr": 137.63694091331413,
+        "videoPass": true
+      },
+      "packNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 4.863739013671875e-05,
+          "alpha": 1.1920928955078125e-07,
+          "display": 0.00012270032428204902,
+          "temporalRGB": 2.956390380859375e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 4.863739013671875e-05,
+          "seamMotion": 2.956390380859375e-05,
+          "hdr": 4.863739013671875e-05,
+          "translucent": 4.863739013671875e-05,
+          "ssimLoss": 1.3550563755699166e-09,
+          "windowLoss": 2.686798568484169e-08
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 7.228111432124406e-06,
+        "psnr": 138.94310269491675,
+        "videoPass": true
+      },
+      "convertProtect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 1.1920928955078125e-07,
+          "display": 0.000394214913249015,
+          "temporalRGB": 8.448958396911621e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 8.448958396911621e-05,
+          "hdr": 0.00020188093185424805,
+          "translucent": 0.00020331144332885742,
+          "ssimLoss": 2.994572903032224e-08,
+          "windowLoss": 2.395970777922951e-07
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 7.587500579677424e-05,
+        "psnr": 118.5216247344182,
+        "videoPass": true
+      },
+      "localNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 6.689131259918213e-05,
+          "alpha": 1.1920928955078125e-07,
+          "display": 0.0005290050804615046,
+          "temporalRGB": 5.5752694606781006e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 6.689131259918213e-05,
+          "seamMotion": 5.5752694606781006e-05,
+          "hdr": 6.014108657836914e-05,
+          "translucent": 6.29127025604248e-05,
+          "ssimLoss": 1.8514058413793182e-08,
+          "windowLoss": 1.6387357215621472e-07
+        },
+        "roiCounts": {
+          "hdr": 1329504,
+          "translucent": 1649348
+        },
+        "rmse": 8.401037597300088e-06,
+        "psnr": 137.63694091331413,
+        "videoPass": true
+      }
+    },
+    "3": {
+      "reference": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "tile": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "first": {
+        "identical": false,
+        "peaks": {
+          "rgb": 2.384185791015625e-07,
+          "alpha": 2.384185791015625e-07,
+          "display": 3.1766295433052066e-06,
+          "temporalRGB": 2.384185791015625e-07,
+          "temporalAlpha": 2.980232238769531e-07,
+          "seamRGB": 2.384185791015625e-07,
+          "seamMotion": 2.384185791015625e-07,
+          "hdr": 0.0,
+          "translucent": 2.384185791015625e-07,
+          "ssimLoss": 2.306662648774139e-13,
+          "windowLoss": 1.596585236934608e-12
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 3.118017940610022e-08,
+        "psnr": 186.24602728516447,
+        "videoPass": true
+      },
+      "sym": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.7881393432617188e-07,
+          "alpha": 1.7881393432617188e-07,
+          "display": 7.700920104988102e-07,
+          "temporalRGB": 2.086162567138672e-07,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 1.7881393432617188e-07,
+          "seamMotion": 2.086162567138672e-07,
+          "hdr": 0.0,
+          "translucent": 1.7881393432617188e-07,
+          "ssimLoss": 1.0274604841711784e-13,
+          "windowLoss": 6.727058723071742e-13
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 2.0242023559257822e-08,
+        "psnr": 189.99852095990855,
+        "videoPass": true
+      },
+      "packed": {
+        "identical": false,
+        "peaks": {
+          "rgb": 4.7534704208374023e-05,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00024568341672420724,
+          "temporalRGB": 3.325939178466797e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 4.7534704208374023e-05,
+          "seamMotion": 3.325939178466797e-05,
+          "hdr": 0.0,
+          "translucent": 4.7534704208374023e-05,
+          "ssimLoss": 4.567150808748803e-09,
+          "windowLoss": 1.7701959490881756e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 4.564443053572374e-06,
+        "psnr": 142.93584361671375,
+        "videoPass": true
+      },
+      "protect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00021008621435612482,
+          "temporalRGB": 9.381771087646484e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 9.340047836303711e-05,
+          "hdr": 0.0,
+          "translucent": 0.00020372867584228516,
+          "ssimLoss": 3.813926044509586e-08,
+          "windowLoss": 6.102029266183249e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 7.808346148052353e-05,
+        "psnr": 118.27241832795764,
+        "videoPass": true
+      },
+      "local": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00010004639625549316,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00019287717774882362,
+          "temporalRGB": 7.671117782592773e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 9.784102439880371e-05,
+          "seamMotion": 7.316470146179199e-05,
+          "hdr": 0.0,
+          "translucent": 9.47415828704834e-05,
+          "ssimLoss": 2.885838579166344e-08,
+          "windowLoss": 4.458301965917149e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 9.21457421274636e-06,
+        "psnr": 136.83409403708805,
+        "videoPass": true
+      },
+      "packNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 4.7534704208374023e-05,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00024568341672420724,
+          "temporalRGB": 3.325939178466797e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 4.7534704208374023e-05,
+          "seamMotion": 3.325939178466797e-05,
+          "hdr": 0.0,
+          "translucent": 4.7534704208374023e-05,
+          "ssimLoss": 4.567150808748803e-09,
+          "windowLoss": 1.7701959490881756e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 4.564443053572374e-06,
+        "psnr": 142.93584361671375,
+        "videoPass": true
+      },
+      "convertProtect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020647048950195312,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00021008621435612482,
+          "temporalRGB": 9.381771087646484e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 0.00020647048950195312,
+          "seamMotion": 9.340047836303711e-05,
+          "hdr": 0.0,
+          "translucent": 0.00020372867584228516,
+          "ssimLoss": 3.813926044509586e-08,
+          "windowLoss": 6.102029266183249e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 7.808346148052353e-05,
+        "psnr": 118.27241832795764,
+        "videoPass": true
+      },
+      "localNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00010004639625549316,
+          "alpha": 1.7881393432617188e-07,
+          "display": 0.00019287717774882362,
+          "temporalRGB": 7.671117782592773e-05,
+          "temporalAlpha": 1.7881393432617188e-07,
+          "seamRGB": 9.784102439880371e-05,
+          "seamMotion": 7.316470146179199e-05,
+          "hdr": 0.0,
+          "translucent": 9.47415828704834e-05,
+          "ssimLoss": 2.885838579166344e-08,
+          "windowLoss": 4.458301965917149e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 323086
+        },
+        "rmse": 9.21457421274636e-06,
+        "psnr": 136.83409403708805,
+        "videoPass": true
+      }
+    },
+    "4": {
+      "reference": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "tile": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "first": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.4901161193847656e-07,
+          "alpha": 0.0,
+          "display": 1.0765621294428485e-07,
+          "temporalRGB": 1.7881393432617188e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.4901161193847656e-07,
+          "seamMotion": 1.7881393432617188e-07,
+          "hdr": 1.4901161193847656e-07,
+          "translucent": 1.4901161193847656e-07,
+          "ssimLoss": 2.0861123124711303e-13,
+          "windowLoss": 9.688643013002589e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.7807279164137216e-08,
+        "psnr": 191.11164813619672,
+        "videoPass": true
+      },
+      "sym": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.1920928955078125e-07,
+          "alpha": 5.960464477539063e-08,
+          "display": 9.61066194404836e-08,
+          "temporalRGB": 1.1920928955078125e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.1920928955078125e-07,
+          "hdr": 1.1920928955078125e-07,
+          "translucent": 1.1920928955078125e-07,
+          "ssimLoss": 1.182332091818412e-13,
+          "windowLoss": 4.4109700751912447e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.4989407853544305e-08,
+        "psnr": 192.60790994615138,
+        "videoPass": true
+      },
+      "packed": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.1920928955078125e-07,
+          "alpha": 5.960464477539063e-08,
+          "display": 9.61066194404836e-08,
+          "temporalRGB": 1.1920928955078125e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.1920928955078125e-07,
+          "hdr": 1.1920928955078125e-07,
+          "translucent": 1.1920928955078125e-07,
+          "ssimLoss": 1.182332091818412e-13,
+          "windowLoss": 4.4109700751912447e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.4989407853544305e-08,
+        "psnr": 192.60790994615138,
+        "videoPass": true
+      },
+      "protect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.1920928955078125e-07,
+          "alpha": 5.960464477539063e-08,
+          "display": 9.61066194404836e-08,
+          "temporalRGB": 1.1920928955078125e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.1920928955078125e-07,
+          "hdr": 1.1920928955078125e-07,
+          "translucent": 1.1920928955078125e-07,
+          "ssimLoss": 1.182332091818412e-13,
+          "windowLoss": 4.4109700751912447e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.4989407853544305e-08,
+        "psnr": 192.60790994615138,
+        "videoPass": true
+      },
+      "local": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.1920928955078125e-07,
+          "alpha": 5.960464477539063e-08,
+          "display": 9.61066194404836e-08,
+          "temporalRGB": 1.1920928955078125e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.1920928955078125e-07,
+          "hdr": 1.1920928955078125e-07,
+          "translucent": 1.1920928955078125e-07,
+          "ssimLoss": 1.182332091818412e-13,
+          "windowLoss": 4.4109700751912447e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.4989407853544305e-08,
+        "psnr": 192.60790994615138,
+        "videoPass": true
+      },
+      "packNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.1920928955078125e-07,
+          "alpha": 5.960464477539063e-08,
+          "display": 9.61066194404836e-08,
+          "temporalRGB": 1.1920928955078125e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.1920928955078125e-07,
+          "hdr": 1.1920928955078125e-07,
+          "translucent": 1.1920928955078125e-07,
+          "ssimLoss": 1.182332091818412e-13,
+          "windowLoss": 4.4109700751912447e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.4989407853544305e-08,
+        "psnr": 192.60790994615138,
+        "videoPass": true
+      },
+      "convertProtect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.1920928955078125e-07,
+          "alpha": 5.960464477539063e-08,
+          "display": 9.61066194404836e-08,
+          "temporalRGB": 1.1920928955078125e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.1920928955078125e-07,
+          "hdr": 1.1920928955078125e-07,
+          "translucent": 1.1920928955078125e-07,
+          "ssimLoss": 1.182332091818412e-13,
+          "windowLoss": 4.4109700751912447e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.4989407853544305e-08,
+        "psnr": 192.60790994615138,
+        "videoPass": true
+      },
+      "localNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.1920928955078125e-07,
+          "alpha": 5.960464477539063e-08,
+          "display": 9.61066194404836e-08,
+          "temporalRGB": 1.1920928955078125e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.1920928955078125e-07,
+          "hdr": 1.1920928955078125e-07,
+          "translucent": 1.1920928955078125e-07,
+          "ssimLoss": 1.182332091818412e-13,
+          "windowLoss": 4.4109700751912447e-13
+        },
+        "roiCounts": {
+          "hdr": 2020020,
+          "translucent": 2020020
+        },
+        "rmse": 1.4989407853544305e-08,
+        "psnr": 192.60790994615138,
+        "videoPass": true
+      }
+    },
+    "5": {
+      "reference": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "tile": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "first": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.7881393432617188e-07,
+          "alpha": 0.0,
+          "display": 1.3377310359441452e-07,
+          "temporalRGB": 3.5762786865234375e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.7881393432617188e-07,
+          "seamMotion": 3.5762786865234375e-07,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 2.2242231547277784e-13,
+          "windowLoss": 8.729617079293881e-13
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 4.112823950351077e-08,
+        "psnr": 183.840797081507,
+        "videoPass": true
+      },
+      "sym": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.7881393432617188e-07,
+          "alpha": 0.0,
+          "display": 1.2062121035327777e-07,
+          "temporalRGB": 2.384185791015625e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.7881393432617188e-07,
+          "seamMotion": 2.384185791015625e-07,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 2.620669805881886e-13,
+          "windowLoss": 1.1813048918712794e-12
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.204793825475138e-08,
+        "psnr": 186.00759757536483,
+        "videoPass": true
+      },
+      "packed": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00028946995735168457,
+          "alpha": 0.0,
+          "display": 0.001782931263206361,
+          "temporalRGB": 0.00026485323905944824,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00028946995735168457,
+          "seamMotion": 0.0002586841583251953,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 8.561364938194378e-07,
+          "windowLoss": 1.1938914729123735e-05
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.8890700592592026e-05,
+        "psnr": 124.32668414423885,
+        "videoPass": false
+      },
+      "protect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00024086236953735352,
+          "alpha": 0.0,
+          "display": 0.00016834415961652915,
+          "temporalRGB": 9.353458881378174e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00024086236953735352,
+          "seamMotion": 9.32738184928894e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 7.347561383211555e-08,
+          "windowLoss": 2.556051285362395e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.00011169180006367847,
+        "psnr": 115.16317367498718,
+        "videoPass": true
+      },
+      "local": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.767277717590332e-05,
+          "alpha": 0.0,
+          "display": 8.489939170153171e-05,
+          "temporalRGB": 1.33514404296875e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.767277717590332e-05,
+          "seamMotion": 1.3262033462524414e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 5.6221384192138705e-09,
+          "windowLoss": 5.184355948681589e-08
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.6504796914878352e-06,
+        "psnr": 144.87660074573756,
+        "videoPass": true
+      },
+      "packNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00028946995735168457,
+          "alpha": 0.0,
+          "display": 0.001782931263206361,
+          "temporalRGB": 0.00026485323905944824,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00028946995735168457,
+          "seamMotion": 0.0002586841583251953,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 8.561364938194378e-07,
+          "windowLoss": 1.1938914729123735e-05
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.8890700592592026e-05,
+        "psnr": 124.32668414423885,
+        "videoPass": false
+      },
+      "convertProtect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00024086236953735352,
+          "alpha": 0.0,
+          "display": 0.00016834415961652915,
+          "temporalRGB": 9.353458881378174e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00024086236953735352,
+          "seamMotion": 9.32738184928894e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 7.347561383211555e-08,
+          "windowLoss": 2.556051285362395e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.00011169180006367847,
+        "psnr": 115.16317367498718,
+        "videoPass": true
+      },
+      "localNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.767277717590332e-05,
+          "alpha": 0.0,
+          "display": 8.489939170153171e-05,
+          "temporalRGB": 1.33514404296875e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.767277717590332e-05,
+          "seamMotion": 1.3262033462524414e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 5.6221384192138705e-09,
+          "windowLoss": 5.184355948681589e-08
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.6504796914878352e-06,
+        "psnr": 144.87660074573756,
+        "videoPass": true
+      }
+    },
+    "6": {
+      "reference": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "tile": {
+        "identical": true,
+        "peaks": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "display": 0.0,
+          "temporalRGB": 0.0,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0,
+          "seamMotion": 0.0,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 0.0,
+          "windowLoss": 0.0
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.0,
+        "psnr": "inf",
+        "videoPass": true
+      },
+      "first": {
+        "identical": false,
+        "peaks": {
+          "rgb": 2.086162567138672e-07,
+          "alpha": 0.0,
+          "display": 1.5214282678144286e-07,
+          "temporalRGB": 2.682209014892578e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 2.086162567138672e-07,
+          "seamMotion": 2.682209014892578e-07,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 3.382864200517202e-13,
+          "windowLoss": 1.1982549937916382e-12
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.71345055400607e-08,
+        "psnr": 184.72804656977016,
+        "videoPass": true
+      },
+      "sym": {
+        "identical": false,
+        "peaks": {
+          "rgb": 1.7881393432617188e-07,
+          "alpha": 0.0,
+          "display": 1.1478923578334133e-07,
+          "temporalRGB": 1.7881393432617188e-07,
+          "temporalAlpha": 0.0,
+          "seamRGB": 1.1920928955078125e-07,
+          "seamMotion": 1.7881393432617188e-07,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 1.7201876877808567e-13,
+          "windowLoss": 5.546067078433002e-13
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 2.637232954761466e-08,
+        "psnr": 187.70062959902378,
+        "videoPass": true
+      },
+      "packed": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00027436017990112305,
+          "alpha": 0.0,
+          "display": 0.0002649743591960352,
+          "temporalRGB": 0.00019282102584838867,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0002518892288208008,
+          "seamMotion": 0.00019282102584838867,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 1.4363915111012095e-07,
+          "windowLoss": 8.167329133533873e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.330572115016976e-05,
+        "psnr": 125.67322264706917,
+        "videoPass": false
+      },
+      "protect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00023102760314941406,
+          "alpha": 0.0,
+          "display": 0.00016544318059197316,
+          "temporalRGB": 8.183717727661133e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00023102760314941406,
+          "seamMotion": 8.183717727661133e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 6.32720190642951e-08,
+          "windowLoss": 2.7931383126860215e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.00011952842809448354,
+        "psnr": 114.57417531604128,
+        "videoPass": true
+      },
+      "local": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020635128021240234,
+          "alpha": 0.0,
+          "display": 0.00017333140981146133,
+          "temporalRGB": 0.00014352798461914062,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00020635128021240234,
+          "seamMotion": 0.00014352798461914062,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 8.549859067816347e-08,
+          "windowLoss": 4.652899185153423e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 2.6016909006962997e-05,
+        "psnr": 127.81848551907092,
+        "videoPass": false
+      },
+      "packNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00027436017990112305,
+          "alpha": 0.0,
+          "display": 0.0002649743591960352,
+          "temporalRGB": 0.00019282102584838867,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.0002518892288208008,
+          "seamMotion": 0.00019282102584838867,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 1.4363915111012095e-07,
+          "windowLoss": 8.167329133533873e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 3.330572115016976e-05,
+        "psnr": 125.67322264706917,
+        "videoPass": false
+      },
+      "convertProtect": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00023102760314941406,
+          "alpha": 0.0,
+          "display": 0.00016544318059197316,
+          "temporalRGB": 8.183717727661133e-05,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00023102760314941406,
+          "seamMotion": 8.183717727661133e-05,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 6.32720190642951e-08,
+          "windowLoss": 2.7931383126860215e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 0.00011952842809448354,
+        "psnr": 114.57417531604128,
+        "videoPass": true
+      },
+      "localNow": {
+        "identical": false,
+        "peaks": {
+          "rgb": 0.00020635128021240234,
+          "alpha": 0.0,
+          "display": 0.00017333140981146133,
+          "temporalRGB": 0.00014352798461914062,
+          "temporalAlpha": 0.0,
+          "seamRGB": 0.00020635128021240234,
+          "seamMotion": 0.00014352798461914062,
+          "hdr": 0.0,
+          "translucent": 0.0,
+          "ssimLoss": 8.549859067816347e-08,
+          "windowLoss": 4.652899185153423e-07
+        },
+        "roiCounts": {
+          "hdr": 0,
+          "translucent": 0
+        },
+        "rmse": 2.6016909006962997e-05,
+        "psnr": 127.81848551907092,
+        "videoPass": false
+      }
+    }
+  },
+  "main": {
+    "1-3840": {
+      "check": {
+        "reference": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "tile": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "first": {
+          "rgb": 9.53674316406e-06,
+          "alpha": 2.38418579102e-07,
+          "identical": false,
+          "rms": 3.35942915438e-07,
+          "peak": [
+            952,
+            0
+          ],
+          "psnr": 165.5982897423861,
+          "eligible": true
+        },
+        "packed": {
+          "rgb": 3.19480895996e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 4.50613593252e-06,
+          "peak": [
+            1595,
+            2
+          ],
+          "psnr": 143.04751370860632,
+          "eligible": true
+        },
+        "sym": {
+          "rgb": 5.72204589844e-06,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 2.33561630276e-07,
+          "peak": [
+            698,
+            8
+          ],
+          "psnr": 168.75556951978314,
+          "eligible": true
+        },
+        "protect": {
+          "rgb": 0.000183165073395,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 7.89863912918e-05,
+          "peak": [
+            2603,
+            8
+          ],
+          "psnr": 118.17255403259962,
+          "eligible": true
+        },
+        "local": {
+          "rgb": 7.54594802856e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 9.33039948033e-06,
+          "peak": [
+            1858,
+            12
+          ],
+          "psnr": 136.7255947110953,
+          "eligible": true
+        },
+        "packNow": {
+          "rgb": 3.19480895996e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 4.50613593252e-06,
+          "peak": [
+            1595,
+            2
+          ],
+          "psnr": 143.04751370860632,
+          "eligible": true
+        },
+        "convertProtect": {
+          "rgb": 0.000183165073395,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 7.89863912918e-05,
+          "peak": [
+            2603,
+            8
+          ],
+          "psnr": 118.17255403259962,
+          "eligible": true
+        },
+        "localNow": {
+          "rgb": 7.54594802856e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 9.33039948033e-06,
+          "peak": [
+            1858,
+            12
+          ],
+          "psnr": 136.7255947110953,
+          "eligible": true
+        }
+      },
+      "msMedianP95MeanMax": {
+        "reference": [
+          3.306896,
+          4.162016,
+          3.526404,
+          4.437888
+        ],
+        "tile": [
+          0.695984,
+          0.986432,
+          0.726275,
+          1.11488
+        ],
+        "first": [
+          0.619952,
+          0.805408,
+          0.637272,
+          0.930624
+        ],
+        "packed": [
+          0.411776,
+          0.702912,
+          0.439651,
+          0.835648
+        ],
+        "sym": [
+          0.619456,
+          0.914176,
+          0.64688,
+          1.030688
+        ],
+        "protect": [
+          0.437616,
+          0.723648,
+          0.464891,
+          1.0264
+        ],
+        "local": [
+          0.45008,
+          0.745504,
+          0.481049,
+          1.348
+        ],
+        "packNow": [
+          0.796768,
+          1.166208,
+          0.840209,
+          1.260768
+        ],
+        "convertProtect": [
+          0.832048,
+          1.173824,
+          0.878815,
+          1.4904
+        ],
+        "localNow": [
+          0.844144,
+          1.242976,
+          0.909716,
+          1.531072
+        ]
+      },
+      "logSHA": "281a34050a689d5c3faf1d4fdc47c48a0da19e972057ca92f0014b385b6fd1cf",
+      "timingSHA": "85baba2e8812f14c9c11d3c6f2337b6ea0443450a1dfe835cdc271dd0de99f34"
+    },
+    "1-7680": {
+      "check": {
+        "reference": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "tile": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "first": {
+          "rgb": 9.53674316406e-06,
+          "alpha": 2.38418579102e-07,
+          "identical": false,
+          "rms": 3.35643408479e-07,
+          "peak": [
+            952,
+            0
+          ],
+          "psnr": 165.60603702511514,
+          "eligible": true
+        },
+        "packed": {
+          "rgb": 3.19480895996e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 4.51904753382e-06,
+          "peak": [
+            1595,
+            2
+          ],
+          "psnr": 143.02266128962304,
+          "eligible": true
+        },
+        "sym": {
+          "rgb": 5.72204589844e-06,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 2.32981462645e-07,
+          "peak": [
+            698,
+            8
+          ],
+          "psnr": 168.7771721313682,
+          "eligible": true
+        },
+        "protect": {
+          "rgb": 0.000185430049896,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 7.90030736867e-05,
+          "peak": [
+            15,
+            16
+          ],
+          "psnr": 118.17071971482966,
+          "eligible": true
+        },
+        "local": {
+          "rgb": 7.54594802856e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 9.30708636406e-06,
+          "peak": [
+            194,
+            12
+          ],
+          "psnr": 136.7473246013117,
+          "eligible": true
+        },
+        "packNow": {
+          "rgb": 3.19480895996e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 4.51904753382e-06,
+          "peak": [
+            1595,
+            2
+          ],
+          "psnr": 143.02266128962304,
+          "eligible": true
+        },
+        "convertProtect": {
+          "rgb": 0.000185430049896,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 7.90030736867e-05,
+          "peak": [
+            15,
+            16
+          ],
+          "psnr": 118.17071971482966,
+          "eligible": true
+        },
+        "localNow": {
+          "rgb": 7.54594802856e-05,
+          "alpha": 1.78813934326e-07,
+          "identical": false,
+          "rms": 9.30708636406e-06,
+          "peak": [
+            194,
+            12
+          ],
+          "psnr": 136.7473246013117,
+          "eligible": true
+        }
+      },
+      "msMedianP95MeanMax": {
+        "reference": [
+          14.300192,
+          14.741824,
+          14.241468,
+          14.917984
+        ],
+        "tile": [
+          2.797008,
+          3.527104,
+          3.008023,
+          3.888512
+        ],
+        "first": [
+          2.64936,
+          3.242592,
+          2.774564,
+          3.588064
+        ],
+        "packed": [
+          1.67264,
+          2.16912,
+          1.799606,
+          2.4624
+        ],
+        "sym": [
+          2.548832,
+          3.181568,
+          2.702595,
+          3.694336
+        ],
+        "protect": [
+          1.780528,
+          2.455168,
+          1.907178,
+          2.92544
+        ],
+        "local": [
+          1.825952,
+          2.495968,
+          1.932208,
+          3.042528
+        ],
+        "packNow": [
+          3.362064,
+          4.092928,
+          3.40862,
+          4.616928
+        ],
+        "convertProtect": [
+          3.298896,
+          4.13344,
+          3.493699,
+          4.539328
+        ],
+        "localNow": [
+          3.320464,
+          4.156384,
+          3.518063,
+          4.703872
+        ]
+      },
+      "logSHA": "10b3f5106dca608e8b3e36c824f0cd9f9eedf2ce77797590cf1d876b9b637d25",
+      "timingSHA": "dbcad55c115636135038a0d1360b2162ffec4d0b79ee141ed045412872766f5c"
+    },
+    "5-3840": {
+      "check": {
+        "reference": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "tile": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "first": {
+          "rgb": 2.98023223877e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 4.38472145228e-08,
+          "peak": [
+            2892,
+            14
+          ],
+          "psnr": 183.2847592956714,
+          "eligible": true
+        },
+        "packed": {
+          "rgb": 0.000153601169586,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.75810801291e-05,
+          "peak": [
+            50,
+            1536
+          ],
+          "psnr": 124.62421431703974,
+          "eligible": false
+        },
+        "sym": {
+          "rgb": 1.78813934326e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.01108999617e-08,
+          "peak": [
+            3731,
+            0
+          ],
+          "psnr": 186.54912475961896,
+          "eligible": true
+        },
+        "protect": {
+          "rgb": 0.000313103199005,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000140438382643,
+          "peak": [
+            0,
+            1788
+          ],
+          "psnr": 113.17388309418246,
+          "eligible": true
+        },
+        "local": {
+          "rgb": 8.94069671631e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.22980794756e-07,
+          "peak": [
+            2304,
+            5
+          ],
+          "psnr": 169.15825029859565,
+          "eligible": true
+        },
+        "packNow": {
+          "rgb": 0.000153601169586,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.75810801291e-05,
+          "peak": [
+            50,
+            1536
+          ],
+          "psnr": 124.62421431703974,
+          "eligible": false
+        },
+        "convertProtect": {
+          "rgb": 0.000313103199005,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000140438382643,
+          "peak": [
+            0,
+            1788
+          ],
+          "psnr": 113.17388309418246,
+          "eligible": true
+        },
+        "localNow": {
+          "rgb": 8.94069671631e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.22980794756e-07,
+          "peak": [
+            2304,
+            5
+          ],
+          "psnr": 169.15825029859565,
+          "eligible": true
+        }
+      },
+      "msMedianP95MeanMax": {
+        "reference": [
+          3.304208,
+          4.191552,
+          3.517785,
+          4.642304
+        ],
+        "tile": [
+          0.69992,
+          1.008448,
+          0.733448,
+          1.158432
+        ],
+        "first": [
+          0.621088,
+          0.884256,
+          0.643222,
+          1.004288
+        ],
+        "packed": [
+          0.363648,
+          0.377952,
+          0.364499,
+          0.388352
+        ],
+        "sym": [
+          0.621376,
+          0.92624,
+          0.661164,
+          1.3008
+        ],
+        "protect": [
+          0.399264,
+          0.421632,
+          0.415572,
+          1.117024
+        ],
+        "local": [
+          0.427104,
+          0.782272,
+          0.469577,
+          0.954144
+        ],
+        "packNow": [
+          0.72848,
+          1.025088,
+          0.759475,
+          1.26944
+        ],
+        "convertProtect": [
+          0.76976,
+          1.106048,
+          0.807322,
+          1.344192
+        ],
+        "localNow": [
+          0.827728,
+          1.184256,
+          0.874429,
+          1.405952
+        ]
+      },
+      "logSHA": "59486c3271a360a2ff252344351e04dbf5bb23605e213dedacf017f4cd536246",
+      "timingSHA": "b8c20197cc55539750efe05e38358411e12c66772dedaa9fa9f0879398c30421"
+    },
+    "5-7680": {
+      "check": {
+        "reference": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "tile": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "first": {
+          "rgb": 2.98023223877e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 4.23570496499e-08,
+          "peak": [
+            47,
+            14
+          ],
+          "psnr": 183.5850854393502,
+          "eligible": true
+        },
+        "packed": {
+          "rgb": 0.000188589096069,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 4.0148715582e-05,
+          "peak": [
+            54,
+            1481
+          ],
+          "psnr": 124.05016635765645,
+          "eligible": false
+        },
+        "sym": {
+          "rgb": 1.78813934326e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.15226256557e-08,
+          "peak": [
+            5511,
+            0
+          ],
+          "psnr": 186.15115178791496,
+          "eligible": true
+        },
+        "protect": {
+          "rgb": 0.000251054763794,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000137671511877,
+          "peak": [
+            0,
+            3388
+          ],
+          "psnr": 113.34671784441767,
+          "eligible": true
+        },
+        "local": {
+          "rgb": 4.76837158203e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 1.16959568188e-07,
+          "peak": [
+            30,
+            1
+          ],
+          "psnr": 174.76288435544495,
+          "eligible": true
+        },
+        "packNow": {
+          "rgb": 0.000188589096069,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 4.0148715582e-05,
+          "peak": [
+            54,
+            1481
+          ],
+          "psnr": 124.05016635765645,
+          "eligible": false
+        },
+        "convertProtect": {
+          "rgb": 0.000251054763794,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000137671511877,
+          "peak": [
+            0,
+            3388
+          ],
+          "psnr": 113.34671784441767,
+          "eligible": true
+        },
+        "localNow": {
+          "rgb": 4.76837158203e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 1.16959568188e-07,
+          "peak": [
+            30,
+            1
+          ],
+          "psnr": 174.76288435544495,
+          "eligible": true
+        }
+      },
+      "msMedianP95MeanMax": {
+        "reference": [
+          14.298352,
+          14.67712,
+          14.224658,
+          14.956384
+        ],
+        "tile": [
+          2.818064,
+          3.566464,
+          3.017639,
+          3.920928
+        ],
+        "first": [
+          2.648944,
+          3.322944,
+          2.802789,
+          3.67184
+        ],
+        "packed": [
+          1.457376,
+          1.916288,
+          1.54398,
+          2.194944
+        ],
+        "sym": [
+          2.5472,
+          3.174848,
+          2.695404,
+          3.558208
+        ],
+        "protect": [
+          1.613712,
+          2.196064,
+          1.714487,
+          2.614848
+        ],
+        "local": [
+          1.725616,
+          2.30848,
+          1.842343,
+          2.84736
+        ],
+        "packNow": [
+          2.776368,
+          3.530176,
+          2.946671,
+          4.203712
+        ],
+        "convertProtect": [
+          2.993664,
+          3.714944,
+          3.186408,
+          4.02176
+        ],
+        "localNow": [
+          3.259456,
+          4.092576,
+          3.448899,
+          4.599616
+        ]
+      },
+      "logSHA": "f1738dae71e6c6be7a87948aed51681e3ca94c8104c9e29f0a448d2a299d4344",
+      "timingSHA": "5e1f9d3a29f004848bdadf54bcfb7cedd731c51060d2278d9994a3f97603acdf"
+    },
+    "6-3840": {
+      "check": {
+        "reference": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "tile": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "first": {
+          "rgb": 2.08616256714e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.74107645963e-08,
+          "peak": [
+            2442,
+            241
+          ],
+          "psnr": 184.66366779282637,
+          "eligible": true
+        },
+        "packed": {
+          "rgb": 0.000238716602325,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.31530023766e-05,
+          "peak": [
+            365,
+            1823
+          ],
+          "psnr": 125.71314218441177,
+          "eligible": false
+        },
+        "sym": {
+          "rgb": 1.49011611938e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.62337373266e-08,
+          "peak": [
+            1494,
+            589
+          ],
+          "psnr": 187.7463961652413,
+          "eligible": true
+        },
+        "protect": {
+          "rgb": 0.000224828720093,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000120117899915,
+          "peak": [
+            1763,
+            1776
+          ],
+          "psnr": 114.53144486783017,
+          "eligible": true
+        },
+        "local": {
+          "rgb": 0.000189036130905,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.55332370725e-05,
+          "peak": [
+            2890,
+            1919
+          ],
+          "psnr": 127.98148192734126,
+          "eligible": false
+        },
+        "packNow": {
+          "rgb": 0.000238716602325,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.31530023766e-05,
+          "peak": [
+            365,
+            1823
+          ],
+          "psnr": 125.71314218441177,
+          "eligible": false
+        },
+        "convertProtect": {
+          "rgb": 0.000224828720093,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000120117899915,
+          "peak": [
+            1763,
+            1776
+          ],
+          "psnr": 114.53144486783017,
+          "eligible": true
+        },
+        "localNow": {
+          "rgb": 0.000189036130905,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.55332370725e-05,
+          "peak": [
+            2890,
+            1919
+          ],
+          "psnr": 127.98148192734126,
+          "eligible": false
+        }
+      },
+      "msMedianP95MeanMax": {
+        "reference": [
+          3.312544,
+          4.17616,
+          3.504421,
+          4.715904
+        ],
+        "tile": [
+          0.706016,
+          1.021792,
+          0.744765,
+          1.274976
+        ],
+        "first": [
+          0.621264,
+          0.864128,
+          0.650817,
+          1.221152
+        ],
+        "packed": [
+          0.395648,
+          0.411584,
+          0.399456,
+          0.688992
+        ],
+        "sym": [
+          0.61912,
+          0.86336,
+          0.64294,
+          0.994112
+        ],
+        "protect": [
+          0.473072,
+          0.806304,
+          0.50788,
+          1.005728
+        ],
+        "local": [
+          0.426176,
+          0.734464,
+          0.464499,
+          1.073536
+        ],
+        "packNow": [
+          0.783456,
+          1.074592,
+          0.817852,
+          1.406304
+        ],
+        "convertProtect": [
+          0.937392,
+          1.264832,
+          0.978137,
+          1.941088
+        ],
+        "localNow": [
+          0.827296,
+          1.20688,
+          0.891338,
+          1.716128
+        ]
+      },
+      "logSHA": "feb62eedba899b77a2fab6bae107170830a7de541d2a7860c4025da0ef2e1829",
+      "timingSHA": "749ab0c3af00386d5370a9a3a173b84e98e83348f30b9b1f02251406c0714b38"
+    },
+    "6-7680": {
+      "check": {
+        "reference": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "tile": {
+          "rgb": 0.0,
+          "alpha": 0.0,
+          "identical": true,
+          "rms": 0.0,
+          "peak": [
+            0,
+            0
+          ],
+          "psnr": "inf",
+          "eligible": true
+        },
+        "first": {
+          "rgb": 2.38418579102e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.74119492216e-08,
+          "peak": [
+            5360,
+            400
+          ],
+          "psnr": 184.6633927553653,
+          "eligible": true
+        },
+        "packed": {
+          "rgb": 0.00023478269577,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.30835031977e-05,
+          "peak": [
+            5606,
+            2257
+          ],
+          "psnr": 125.73136966830937,
+          "eligible": false
+        },
+        "sym": {
+          "rgb": 1.49011611938e-07,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.62382632196e-08,
+          "peak": [
+            2034,
+            144
+          ],
+          "psnr": 187.74489778870526,
+          "eligible": true
+        },
+        "protect": {
+          "rgb": 0.000222951173782,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000120121552429,
+          "peak": [
+            5144,
+            3280
+          ],
+          "psnr": 114.53118075356252,
+          "eligible": true
+        },
+        "local": {
+          "rgb": 0.000193119049072,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.55132739285e-05,
+          "peak": [
+            4855,
+            1359
+          ],
+          "psnr": 127.98827564041008,
+          "eligible": false
+        },
+        "packNow": {
+          "rgb": 0.00023478269577,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 3.30835031977e-05,
+          "peak": [
+            5606,
+            2257
+          ],
+          "psnr": 125.73136966830937,
+          "eligible": false
+        },
+        "convertProtect": {
+          "rgb": 0.000222951173782,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 0.000120121552429,
+          "peak": [
+            5144,
+            3280
+          ],
+          "psnr": 114.53118075356252,
+          "eligible": true
+        },
+        "localNow": {
+          "rgb": 0.000193119049072,
+          "alpha": 0.0,
+          "identical": false,
+          "rms": 2.55132739285e-05,
+          "peak": [
+            4855,
+            1359
+          ],
+          "psnr": 127.98827564041008,
+          "eligible": false
+        }
+      },
+      "msMedianP95MeanMax": {
+        "reference": [
+          14.340576,
+          14.80752,
+          14.274928,
+          15.016256
+        ],
+        "tile": [
+          2.845792,
+          3.718848,
+          3.039131,
+          4.29824
+        ],
+        "first": [
+          2.651776,
+          3.364384,
+          2.799776,
+          3.758368
+        ],
+        "packed": [
+          1.62408,
+          2.028416,
+          1.69144,
+          2.46112
+        ],
+        "sym": [
+          2.544192,
+          3.213824,
+          2.707822,
+          3.546912
+        ],
+        "protect": [
+          1.925328,
+          2.374528,
+          2.007643,
+          2.974496
+        ],
+        "local": [
+          1.728736,
+          2.447616,
+          1.854008,
+          2.587744
+        ],
+        "packNow": [
+          3.133376,
+          4.061504,
+          3.32074,
+          4.385696
+        ],
+        "convertProtect": [
+          3.848688,
+          4.610496,
+          4.001649,
+          5.050752
+        ],
+        "localNow": [
+          3.250384,
+          4.064128,
+          3.426128,
+          4.687136
+        ]
+      },
+      "logSHA": "1ab34dfd0742e4a19692b75f1d860d1dd9f905997411131e4a3c79df9facbcc7",
+      "timingSHA": "1918271f76a54d02a49c27081a842188b193b90a8db2748c4f37e19659285552"
+    }
+  },
+  "hashes": {
+    "Local.hlsl": "aacbc27c74db76876357f28837d4dc2625f3f82758b472b4d9400aa1474f50ec",
+    "Producer.hlsl": "f7197d9d508bec8271ab13ba2e44adc670cf050d93eec8ae20b1ce94ee5f4144",
+    "LocalBody.hlsli": "4c26105b4980623b0512c6b7412f9134b3eee2fa9734d812a0c6bb87e04f3a40",
+    "PackedBody.hlsli": "32b46a040bfb61f23a39263346bcef3b388702ebd3f4ce4947dd454acef02443",
+    "generate.py": "a83d91785374ed4d9290f4585b75b4cba259d3d98eb79ed4d2ed0e28ee1e82f0",
+    "measure.py": "778e3cd6f572dd85f5f5f6c313f263c8ef553b06fb4beffcb4e42b9406300a13",
+    "run.ps1": "a60b631e61c970a92cb3c8d8c55d26c2bc5a297515657dd218a4e1a138ff47fd",
+    "adaptive.cpp": "a4ef9798f579424db374edfe79f8f6961476fd93f587255247dcefd8c8f7efbf",
+    "AdaptiveCS.spv": "dd6746ae5ed233d6efd0543041db22afc59bbadd70b9df657c64e3acd917b102",
+    "BothCS.spv": "e9e5d8cc5063c3c42ac4999ffa9e81584a8da9ad6d39b14d20f36ad9004219a2",
+    "BuildCS.spv": "385fb2696b4f1628491d6d0fc984db9581cae8580bc3c04581ad255a725bc77c",
+    "CacheCS.spv": "0a7280ef381e4656bc85957f562db22668ea5b4318268b6fcd84f43078f72b9b",
+    "CenterCS.spv": "8fc2ef21cb5e3bd5e6f66ffcefc8829c255eaad50f73495a67491b5be5791ac1",
+    "ClassifyCS.spv": "084a31098d53520f6e1644b0faec946d28ee971b4e2fddd9f391d4edc099a75a",
+    "ColorCS.spv": "e750c0cdbf65374ffa2fa988ed4e074935f9c1474a80ca292559331cfd2c5afc",
+    "DecodeCS.spv": "8791422f49db9f0bfa9e90e92c562e03c522e6e3d7947de6580e050f8c400e94",
+    "FirstCS.spv": "df98b84d795c0ec6d10339adaf10a6c16154069b1b14034259d67bd76c06816f",
+    "GuardCS.spv": "1d32236bf733dec0d599f1feeb9ffd12ce3500f3ab4c1a8cca13c5b458f72b24",
+    "HalfCS.spv": "774f8e81e6d7007ece227ffa9cea8cd8bc489da15914a23294124d68f057e70e",
+    "LazyCS.spv": "0d43a7f6da03b0288769375e54f21d4adc682aa68a0fc4eb0779d9fb20a6050e",
+    "LazyFullCS.spv": "2a95674c2e1dd2e9b953523b402bca90d9c9bf5f41760a461b663206c2c885de",
+    "LocalCS.spv": "b0e639e85341f8dcdfb56afcbb4260ae692332f579aa2b4e177c5e164e2c5187",
+    "LocalReadCS.spv": "69c05c401b34fa0763a3b570f307a349f6aeac25b94ee82506cd5965491e917c",
+    "LowCS.spv": "e73651a5dddda47f17b0bf4f381be8bd7373b9bbc80b493ddbb1cb227baa638d",
+    "MixCS.spv": "e6df9923b8e025f7e2889a732577dd4f0bd81d91e661c5b134746771ce4cd6b0",
+    "NowCS.spv": "f4751957a51a80bf2f45494e282f62f888542bafa660077e1ac8494652f8a56e",
+    "OldCS.spv": "0f6bfb24720aa3d20c276f767d87d0aa986432ea94bc8eca82fcef3280e5cf92",
+    "PackCS.spv": "576d3937cb7957665097fac7eaab21a4b4478daf6bec4821c9436daa44f22b9d",
+    "PrevCS.spv": "8ee5e188bae6598e833421968bd50c0d2919ab81a0d4c107e9b512740f59b0bb",
+    "ProtectCS.spv": "aadc240051b774c6bfd171380654ac1559e41c69d262bfc6a3b4de5ed6c1ed2c",
+    "StableCS.spv": "112a2ff9086144ec4375b502a5f2ca2776c3a5d0ce34c51ba072db6c7a6c4269",
+    "StrictCS.spv": "478566997ea3c701e1d073ff404fee4f23f6ef8fbc99b023d23c656438b3a9e8",
+    "SymCS.spv": "43378a4c5ba94e4fe4f67b113c5298d29f74145b2b6445a5d53b1ce6740e3c81",
+    "TileCS.spv": "484f361ab18a3a40ef32b97b6d50497416df2fe88794ad5de17070c41433fc69",
+    "WideCS.spv": "31d2a4f1e4a3ff0c4408956570c0a596a4e7505dbd21c5df6667ee2a78ae8098"
+  }
+}

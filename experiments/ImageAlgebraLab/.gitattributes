@@ -1,0 +1,3 @@
+*.hlsl text eol=lf
+*.hlsli text eol=lf
+*.inl text eol=lf
