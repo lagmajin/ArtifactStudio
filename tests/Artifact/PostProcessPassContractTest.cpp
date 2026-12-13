@@ -2634,3 +2634,74 @@ float4 main(PSInput input) : SV_TARGET
         std::filesystem::remove(hotDir / file, fsError);
     }
 }
+
+// External (app-layer) actions on the command channel: a registered
+// handler (e.g. OFX rescan in the app) receives unknown actions first;
+// clearing the handler restores the unknown-action error.
+TEST_F(PostProcessPassGpuContractTest, ShaderHotReloadCommandExternalActionDispatch)
+{
+    if (!ArtifactCore::shaderHotReloadEnabled()) {
+        GTEST_SKIP() << "Set ARTIFACT_SHADER_HOT_RELOAD=1 and "
+                        "ARTIFACT_SHADER_HOT_RELOAD_DIR=<dir> to run this test";
+    }
+    const std::string directory = ArtifactCore::shaderHotReloadDirectory();
+    ASSERT_FALSE(directory.empty());
+    const std::filesystem::path commandsDir =
+        std::filesystem::path(directory) / "commands";
+    std::error_code fsError;
+    std::filesystem::create_directories(commandsDir, fsError);
+    ASSERT_FALSE(fsError) << fsError.message();
+
+    auto calls = std::make_shared<int>(0);
+    ArtifactCore::setShaderHotReloadActionHandler(
+        [calls](const std::string& action) -> ArtifactCore::ShaderHotReloadActionResult {
+            if (action == "rescanOfxPlugins") {
+                ++*calls;
+                return {true, true, "rescanned (test)"};
+            }
+            return {};
+        });
+
+    const auto runCommand = [&](const std::string& id, const std::string& json) -> QJsonObject {
+        const std::filesystem::path requestPath = commandsDir / ("req-" + id + ".json");
+        const std::filesystem::path resultPath = commandsDir / ("res-" + id + ".json");
+        std::error_code ignored;
+        std::filesystem::remove(resultPath, ignored);
+        {
+            std::ofstream file(requestPath, std::ios::binary | std::ios::trunc);
+            file << json;
+            EXPECT_TRUE(file.good());
+        }
+        EXPECT_TRUE(ArtifactCore::processShaderHotReloadCommands(commandsDir.string()));
+        EXPECT_FALSE(std::filesystem::exists(requestPath)) << "request must be consumed";
+        std::ifstream resultFile(resultPath);
+        EXPECT_TRUE(resultFile.good()) << "missing result for " << id;
+        if (!resultFile.good()) {
+            return QJsonObject{};
+        }
+        const std::string text{std::istreambuf_iterator<char>(resultFile),
+                               std::istreambuf_iterator<char>()};
+        const QJsonDocument doc = QJsonDocument::fromJson(QByteArray(text.data(), static_cast<qsizetype>(text.size())));
+        EXPECT_FALSE(doc.isNull());
+        return doc.object();
+    };
+
+    const QJsonObject handled = runCommand("x1", R"({"id":"x1","action":"rescanOfxPlugins"})");
+    EXPECT_TRUE(handled.value(QStringLiteral("ok")).toBool());
+    EXPECT_EQ(*calls, 1);
+    EXPECT_TRUE(handled.value(QStringLiteral("message")).toString().contains(QStringLiteral("rescanned")));
+
+    const QJsonObject unknown = runCommand("x2", R"({"id":"x2","action":"unknownThing"})");
+    EXPECT_FALSE(unknown.value(QStringLiteral("ok")).toBool());
+    EXPECT_EQ(*calls, 1);
+
+    ArtifactCore::setShaderHotReloadActionHandler({});
+
+    const QJsonObject cleared = runCommand("x3", R"({"id":"x3","action":"rescanOfxPlugins"})");
+    EXPECT_FALSE(cleared.value(QStringLiteral("ok")).toBool());
+    EXPECT_EQ(*calls, 1);
+
+    for (const char* file : {"res-x1.json", "res-x2.json", "res-x3.json"}) {
+        std::filesystem::remove(commandsDir / file, fsError);
+    }
+}

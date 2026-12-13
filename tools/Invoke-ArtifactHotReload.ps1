@@ -17,11 +17,14 @@
 
 .EXAMPLE
   .\tools\Invoke-ArtifactHotReload.ps1 -Action reloadShader -File LUT3DApply.hlsl -Dir C:\path\shader-hot-reload
+
+.EXAMPLE
+  .\tools\Invoke-ArtifactHotReload.ps1 -Action rescanOfxPlugins -Dir C:\path\shader-hot-reload
 #>
 [CmdletBinding()]
 param(
     [Parameter(Mandatory = $true)]
-    [ValidateSet('status', 'reloadShader', 'reloadAllShaders')]
+    [ValidateSet('status', 'reloadShader', 'reloadAllShaders', 'rescanOfxPlugins')]
     [string]$Action,
 
     [string]$File,

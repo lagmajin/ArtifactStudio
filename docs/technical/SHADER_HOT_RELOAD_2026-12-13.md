@@ -44,9 +44,10 @@ AI デスクトップアプリ等の外部ドライバが、ファイル経由�
 
 - リクエスト: `<DIR>/commands/req-<id>.json` に JSON を書く（temp ファイル + rename で原子的に置くのが安全）。
 - レスポンス: アプリが `res-<id>.json` を書き、リクエストを消費（削除）する。
-- アクション: `status`（登録ファイル一覧等を返す）/ `reloadShader`（`file` 指定、相対は `<DIR>` 基準）/ `reloadAllShaders`。
+- アクション: `status`（登録ファイル一覧等を返す）/ `reloadShader`（`file` 指定、相対は `<DIR>` 基準）/ `reloadAllShaders` / `rescanOfxPlugins`（アプリ層ハンドラ経由のOFX再スキャン。世代ガード付きで安全に再読込される）。
 - 結果 JSON: `id` / `action` / `ok`、成功時は `file`・`reloaded`・`message`、失敗時は `error`。
-- ドライバ用スクリプト: `tools/Invoke-ArtifactHotReload.ps1 -Action status|reloadShader|reloadAllShaders [-File ...] -Dir <DIR>`（結果をポーリングして表示し、`ok` で終了コード 0/2、タイムアウトで 3 を返す）。
+- アプリ層アクション: Coreの処理は未知アクションを登録済みハンドラ（`setShaderHotReloadActionHandler`）へ委譲する。OFXホスト（Artifact側）が起動時に `rescanOfxPlugins` を登録する。VST3/CLAPの再スキャンはインスタンス状態の扱いの設計が要るため未対応。
+- ドライバ用スクリプト: `tools/Invoke-ArtifactHotReload.ps1 -Action status|reloadShader|reloadAllShaders|rescanOfxPlugins [-File ...] -Dir <DIR>`（結果をポーリングして表示し、`ok` で終了コード 0/2、タイムアウトで 3 を返す）。
 
 前提は通常のホットリロードと同一（アプリ側 `ARTIFACT_SHADER_HOT_RELOAD=1`）。書き込み権限がそのまま指示権限になるため、共有ディレクトリでの運用は想定しない（ローカル開発専用）。
 
@@ -75,7 +76,7 @@ AI デスクトップアプリ等の外部ドライバが、ファイル経由�
 
 - ビルド成功: `x64-Debug-Agent-Clang24SLOC` ツリーで `ArtifactCore` / `ArtifactRender`（ShaderManager.cpp 含む）をビルド。初期エラー3件（`qEnvironmentVariable` は `const char*` 版、`QDir::filePath` は非 static、`IRenderDevice` の宣言不足）は修正済み。
 - 実行時検証成功: `tests/Artifact/PostProcessPassContractTest.cpp` の `Lut3dShaderHotReloadSwapsAndKeepsLastGood` を追加し、`ARTIFACT_SHADER_HOT_RELOAD=1` + `ARTIFACT_SHADER_HOT_RELOAD_DIR=<tmp>` で実行して合格。起動時オーバーライド（出力0.25倍）→埋め込みソースへリロードして復元→壊れた HLSL でリロード失敗時に旧パイプライン継続、の3段階を Vulkan ヘッドレスで確認した。無効時は同テストが SKIP される。
-- 全件実行（同テスト実行体）: 25 passed / 2 failed。失敗2件（`UploadedLutTransformsPixelsAndRejectsMissingTransform` のチャンネル0不一致、`LutRejectsMismatchedOutputDimensionsWithoutWriting` の戻り値）は本変更を全て退避した A/B でも同一に失敗する**既存の不具合**であり、本変更起因ではない。新規テストはチャンネル0を絶対値ではなく相対スケールで検証し、この既存不一致を踏まない形にした。
+- 全件実行（同テスト実行体）: 26 passed / 2 failed。外部アクション拡張は `ShaderHotReloadCommandExternalActionDispatch`（登録ハンドラへのディスパッチ・クリア時の未知アクション化）で確認。OFX実体側の登録コード（静的初期化で `rescanOfxPlugins` を登録）は単体コンパイルで確認する（AppRuntime全体ビルドは既知のclang TU問題でブロック中）。失敗2件（`UploadedLutTransformsPixelsAndRejectsMissingTransform` のチャンネル0不一致、`LutRejectsMismatchedOutputDimensionsWithoutWriting` の戻り値）は本変更を全て退避した A/B でも同一に失敗する**既存の不具合**であり、本変更起因ではない。新規テストはチャンネル0を絶対値ではなく相対スケールで検証し、この既存不一致を踏まない形にした。
 - 太線/ギズモ検証: `ThickLineGizmoShaderHotReloadRebuildsPipelines` を追加し、線描画ベースライン→`ThickLinePS.hlsl`（×0.25）書換え＋リロードで5PSOのポインタ変化と出力低下→壊れたHLSLで旧維持を確認して合格。同型で `DotLineShaderHotReloadRebuildsPipeline` も合格。
 - 残りPSO群検証: `RemainingGraphicsShaderHotReloadRebuildsPipelines` を追加し、SolidRect描画（バッチAA経路）ベースライン→`BatchSolidRectAAPS.hlsl`（×0.25）書換え＋リロードで9PSOのポインタ変化（Skyboxは未生成のため条件付き）と出力低下→壊れたHLSLで旧維持を確認して合格。ホットリロード系7テストは無効時に全てSKIP。
 - Phase 3検証: `BlendShaderHotReloadSwapsNormalModeOutput` を追加し、Normalブレンドのベースライン→`Blend_Normal.hlsl`（×0.25）書換え＋リロードで出力が0.25倍になること→壊れたHLSLで旧維持を確認して合格。検証過程で既存不具合を1件修正した: `ShaderManager::createShaders` が `solidRectTransformShaders_.PS` を上書きする際に旧シェーダ参照を解放せず漏らしており、デバイス参照がプロセス寿命で残って次回Vulkanデバイス作成が失敗していた（`Impl::destroy` の永続化経路でも同様に参照解放するよう修正）。
