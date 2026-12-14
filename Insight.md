@@ -1692,6 +1692,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `FallbackPolicyStandaloneTest`・`SpatialGridStandaloneTest` とBoidsSwarmSystemを含むターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ85件を一括再実行し、併せて上記2ファイルの `<functional>` 除去可否を再判定する。(c) パラメータ監査で保存側に分類された93件のうち、同期ヘルパー経由のものを精査して移行可能集合を広げるか、所有型 `ArtifactFunction` への移行（move-only化の影響調査込み）かを判断する。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は呼び出し側の全数grepと文脈確認、差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 11 — 保存側93件の精査とtrackRangeチェーンの移行
+
+- **関連:** `ArtifactCore/include/Tracking/MotionTracker.ixx`、`src/Tracking/MotionTracker.cpp`（`trackRange`/`trackBackwardRange`/`trackAll`/`trackAllTrackers`）。精査明細は一時領域 `slice11_refined_audit.json`。
+- **確認できた事実:** (1) 保存/非同期93件へ引数受け先の追跡（深さ2）を適用したが、同期チェーンと証明できた候補はゼロだった（88件保存確定・5件キャプチャ）。ただし分類器には既知の弱点があり、boolチェック＋転送パターンは保存側に過大評価されていた。(2) 手作業監査で `MotionTracker` の進捗コールバックチェーン（上記4関数）は全て「boolチェック後に同期呼び出し、途中転送はチェーン内のみ」で、呼び出し側は本番の名前付きラムダ1件（`ArtifactCompositionRenderControllerTracking.cpp`）と引数省略のみ（テスト・内部）だった。空の `std::function` を渡す呼び出しは存在しない。(3) `IBackgroundTask::Execute` の `reportProgress` は仮想インタフェースのパラメータであり、移行には基底・全オーバーライド・ランタイム側呼び出しの全数監査が必要なため今回は見送った。`NccTracker::trackRange` と `ProgressCallback` 型別名（`void(double)`）も別系統として未着手。
+- **実施したこと:** 上記チェーン4関数の宣言・定義のパラメータ型を `ArtifactFunctionRef<bool(double progress)>` へ変更し、モジュールへ `import Core.ArtifactFunctionRef;` を追加。既定値 `= nullptr` はそのまま使えるため呼び出し側の変更は不要だった（引数省略・名前付きラムダとも従来通り）。保存側93件のうち移行したのはこのチェーンのみで、残りは所有登録として妥当と確認した。
+- **価値または懸念:** boolチェック付きパラメータは、既定がnullptr（無効なFunctionRef）と一致する限り安全に移行できる。一方で空の `std::function` 変数を渡す呼び出しが将来追加されると、チェックをすり抜けて例外がabortに変わるため、移行先では「nullptrと空関数は同義ではない」点に注意が要る。
+- **次に確認すべきこと:** (a) ビルド許可後に `MotionTracker` を含むターゲットとテストでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) `Execute` 家系（基底・オーバーライド全数・ランタイム呼び出し）の監査と移行判断。(c) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は呼び出し側の全数grepと文脈確認、差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
 
 - **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。
