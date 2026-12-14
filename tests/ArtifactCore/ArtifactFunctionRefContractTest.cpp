@@ -16,7 +16,12 @@ int& forwardReference(int& value) { return value; }
 }
 
 static_assert(std::is_default_constructible_v<ArtifactFunctionRef<int(int)>>);
-static_assert(!std::is_constructible_v<ArtifactFunctionRef<int(int)>, decltype([offset = 1](int value) { return value + offset; })>);
+// Temporary callables bind for synchronous invocation only (see the F&&
+// constructor in Core.ArtifactFunctionRef); the borrowed temporary dies
+// at the end of the full expression, so storing the reference is a bug.
+static_assert(std::is_constructible_v<ArtifactFunctionRef<int(int)>, decltype([offset = 1](int value) { return value + offset; })>);
+static_assert(std::is_constructible_v<ArtifactFunctionRef<int(int)>, decltype([offset = 1](int value) { return value + offset; })&>);
+static_assert(!std::is_constructible_v<ArtifactFunctionRef<int(int)>, int>);
 
 TEST(ArtifactFunctionRefContractTest, DefaultConstructionIsInvalid)
 {
@@ -280,4 +285,28 @@ TEST(ArtifactFunctionRefContractTest, CallableExceptionPropagatesToCaller)
     const ArtifactFunctionRef<void()> ref(callable);
 
     EXPECT_THROW(ref(), std::runtime_error);
+}
+
+TEST(ArtifactFunctionRefContractTest, TemporaryLambdaBindsForSynchronousCall)
+{
+    int total = 0;
+    auto run = [](ArtifactFunctionRef<void(int)> callback, int value) { callback(value); };
+
+    run([&total](int value) { total += value; }, 7);
+
+    EXPECT_EQ(total, 7);
+}
+
+TEST(ArtifactFunctionRefContractTest, TemporaryMutableLambdaKeepsStateDuringSynchronousCall)
+{
+    auto runTwice = [](ArtifactFunctionRef<int()> callback) {
+        return callback() + callback() * 10;
+    };
+
+    EXPECT_EQ(runTwice([count = 0]() mutable { return ++count; }), 21);
+}
+
+TEST(ArtifactFunctionRefContractTest, TemporaryFunctionPointerExpressionStillBinds)
+{
+    EXPECT_EQ(ArtifactFunctionRef<int(int)>(&addThree)(9), 12);
 }
