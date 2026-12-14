@@ -40,6 +40,7 @@
 
 #include "../ArtifactTestMcpServer.h"
 #include "../ArtifactTestWindowCapture.h"
+#include <string>
 
 #define WIN32_LEAN_AND_MEAN
 #define NOMINMAX

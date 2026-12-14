@@ -1691,3 +1691,12 @@
 - **価値または懸念:** 同期コールバックの借用型化により、これらのヘッダの利用者は `std::function` の所有コストと `<functional>` の型定義への依存を断てる。残余リスクは空関数を渡す将来の呼び出し側で `bad_function_call` 例外から `ArtifactFunctionRef::invoke` の `std::abort` へ挙動が変わる点（現行呼び出し側には該当なし）。
 - **次に確認すべきこと:** (a) ビルド許可後に `FallbackPolicyStandaloneTest`・`SpatialGridStandaloneTest` とBoidsSwarmSystemを含むターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ85件を一括再実行し、併せて上記2ファイルの `<functional>` 除去可否を再判定する。(c) パラメータ監査で保存側に分類された93件のうち、同期ヘルパー経由のものを精査して移行可能集合を広げるか、所有型 `ArtifactFunction` への移行（move-only化の影響調査込み）かを判断する。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は呼び出し側の全数grepと文脈確認、差分レビューのみ。
+
+## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
+
+- **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。
+- **確認できた事実:** (1) 作業中ブロッカー側ファイル（`ArtifactCompositionEditor.cpp`、`ArtifactTimelineWidget.cpp`、`ArtifactProjectService.cpp` 等）は依然作業中だったが、一部のブロッカーは「`module;` 無し」と誤判定されていた。実態はUTF-8 BOM付きの `module;`（`ArtifactPlaybackEngine.cpp` 等）と、モジュール宣言を持たない通常TU（テストファイル群）であり、どちらも正しい位置にincludeを挿入できる。(2) BOM付きファイルへのバイト単位挿入ではBOMと行末形式を保持できることを確認した。
+- **実施したこと:** 判定をBOM対応に修正して再監査し、新たに解消した10ヘッダのincludeを除去。借用側6ファイル（GMF方式4件＋先頭ブロック方式2件）へ対応するincludeを直接付与した。残りのブロックは `<functional>` 12件・`<vector>` 8件・`<string>` 20件・`<memory>` 37件の計77件で、理由は作業中ブロッカー側ファイルの残存。
+- **価値または懸念:** 判定方法の精度（BOMや通常TUの扱い）が掃除範囲を直接左右する。再監査のたびに判定側の盲点が解消対象を増やしており、今後も「ブロック理由の内訳」を種別に見ることが重要。
+- **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後に残り77件を再実行する（手順とスクリプトは一時領域に残存）。(c) 保存側93件の精査（同期ヘルパー経由分の切り分け／所有型移行の判断）。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は作業状態の確認、トークン走査、importグラフ到達性、BOM保持と挿入位置、差分形状の確認のみ。

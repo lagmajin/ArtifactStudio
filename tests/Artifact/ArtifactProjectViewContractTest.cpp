@@ -23,6 +23,7 @@
 #include <QSet>
 #include <QStringList>
 #include <QTemporaryDir>
+#include <memory>
 
 import Artifact.Project;
 import Artifact.Project.Items;
