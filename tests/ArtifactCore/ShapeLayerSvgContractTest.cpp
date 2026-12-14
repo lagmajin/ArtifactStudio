@@ -5,7 +5,6 @@
 #include <QRectF>
 #include <QString>
 
-#include <memory>
 
 import Shape.Layer;
 

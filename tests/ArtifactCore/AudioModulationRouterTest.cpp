@@ -2,7 +2,6 @@
 
 #include <cstdint>
 #include <limits>
-#include <memory>
 
 import Audio.Modulation.Router;
 import Audio.Modulation.Modulator;

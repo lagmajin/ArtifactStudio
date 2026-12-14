@@ -9,7 +9,6 @@
 #include <QString>
 #include <QVariant>
 
-#include <memory>
 #include <utility>
 
 import Artifact.Composition.Abstract;

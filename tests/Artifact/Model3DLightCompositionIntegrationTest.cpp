@@ -33,7 +33,6 @@
 #include <cstddef>
 #include <cstdio>
 #include <cwchar>
-#include <memory>
 #include <cmath>
 #include <limits>
 #include <thread>

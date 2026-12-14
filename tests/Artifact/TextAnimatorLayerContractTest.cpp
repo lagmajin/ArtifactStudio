@@ -10,7 +10,6 @@
 
 #include <algorithm>
 #include <limits>
-#include <memory>
 
 import Artifact.Layer.Text;
 import Image.ImageF32x4_RGBA;

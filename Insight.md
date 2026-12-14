@@ -1655,3 +1655,12 @@
 - **価値または懸念:** `<string>` は `<vector>`/`<functional>` と並ぶ基盤ヘッダで、未使用includeの除去はパースコストを下げる。型を宣言する側のヘッダは自ら `<string>` を必要とするため、トークン＋到達性の判定は妥当だが、マクロ展開経由の使用だけは静的には追えない点は従来Sliceと同一の残余リスク。
 - **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ファイルのコミット後に残置分（`<string>` 23件、`<vector>` 8件、`<functional>` 12件）を一括再実行する。(c) 残りの大物: `std::function` 実使用858箇所の移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化、`<memory>` 等の同型棚卸し。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、GMF内挿入位置、差分形状（付与+1行のみ/除去-string行のみ）の確認のみ。
+
+## 2026-12-15: Std置換Slice 6 — <memory> includeの棚卸しと掃除（496ファイル除去+借用側5件付与）
+
+- **関連:** `<memory>` をincludeしていた933ファイルのうちトークン（`unique_ptr/shared_ptr/weak_ptr/make_*/allocator/addressof/uninitialized_*/destroy*/construct_at` 系、裸名および配置new含む）皆無の584ファイル。借用側5ファイル（`MeshRenderer.cpp`、`ArtifactAudioScrubController.cpp`、`DifferenceKeyEffect.cpp`、`LumaKeyEffect.cpp`、`composition_codex_original.cppm`）。
+- **確認できた事実:** (1) 実装ファイル300件とヘッダ191件は下流借用側が無く即除去可能、5ヘッダは借用側がクリーンな実装のみで解消可能、42ヘッダは作業中ファイル（`ArtifactCompositionEditor.cpp`、`ArtifactTimelineTrackPainterView.cpp` 等）または `module;` 無しの借用側（`ArtifactPlaybackEngine.cpp`、一部テストTU）がブロッカーだった。(2) `<memory>` はinclude数が最大の基盤ヘッダ（933）で、未使用率は約63%だった。
+- **実施したこと:** 借用側5ファイルのGMFへ `#include <memory>` を付与し、実装300件＋安全ヘッダ191件＋借用解消5件の計496ファイルから `<memory>` を除去。ブロック42ヘッダと作業中・生成物の実装41件は残置。ベンダコピー（compressonator）は今回の候補には含まれなかった。
+- **価値または懸念:** `<memory>` は実質 `<functional>`/`<tuple>` 等を連れるため、未使用include除去の波及効果は大きい。型を宣言するヘッダは自ら `<memory>` を必要とするためトークン＋到達性判定で安全側に倒れるが、配置newや別名経由の使用はトークン走査の網羅に依存する（従来Sliceと同一の残余リスク）。
+- **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ファイルのコミット後に残置分（`<memory>` 42件、`<string>` 23件、`<vector>` 8件、`<functional>` 12件）を一括再実行する。(c) 残りの大物: `std::function` 実使用858箇所の移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、GMF内挿入位置、差分形状（付与+1行のみ/除去-memory行のみ）の確認のみ。

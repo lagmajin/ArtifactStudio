@@ -17,8 +17,6 @@
 #include <filesystem>
 #include <limits>
 #include <fstream>
-#include <memory>
-#include <memory>
 
 #include "DiligentVulkanTestDevice.hpp"
 

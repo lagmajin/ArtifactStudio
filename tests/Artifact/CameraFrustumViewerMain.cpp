@@ -31,7 +31,6 @@
 #include <array>
 #include <cstddef>
 #include <future>
-#include <memory>
 #include <thread>
 #include <utility>
 

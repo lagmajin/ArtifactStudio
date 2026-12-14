@@ -5,7 +5,6 @@
 #include <QVariant>
 
 #include <cmath>
-#include <memory>
 
 import Artifact.Layer.Camera;
 import Artifact.Layers.SolidImage;

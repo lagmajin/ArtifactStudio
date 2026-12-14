@@ -4,7 +4,6 @@
 #include <QJsonObject>
 #include <QString>
 
-#include <memory>
 
 import Core.Composition.FinalEffect;
 

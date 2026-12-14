@@ -8,7 +8,6 @@
 
 #include <cmath>
 #include <iostream>
-#include <memory>
 
 import Artifact.Composition.InitParams;
 import Artifact.Composition.Result;

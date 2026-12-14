@@ -1,7 +1,6 @@
 #include <gtest/gtest.h>
 
 #include <cstdint>
-#include <memory>
 
 import Audio.Modulation.Modulator;
 import Audio.Modulation.Router;

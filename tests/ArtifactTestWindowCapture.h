@@ -18,7 +18,6 @@
 #include <future>
 #include <iterator>
 #include <limits>
-#include <memory>
 #include <utility>
 
 #ifdef _WIN32

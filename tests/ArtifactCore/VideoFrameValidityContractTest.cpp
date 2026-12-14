@@ -1,6 +1,5 @@
 #include <gtest/gtest.h>
 
-#include <memory>
 
 import Memory.SharedPtr;
 import Video.VideoFrame;
