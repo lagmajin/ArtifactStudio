@@ -1,0 +1,185 @@
+{
+  "date": "2026-12-14",
+  "sha256": {
+    "Blur.hlsl": "babfdc12395b92a23236f10cccbe7a594c0cca118d043746f6f2db86bf7c5b44",
+    "generate.py": "4e69bcedbb5815b3f0fb3e978bba01284c1d0a8879cd4aec6f2332c01df815db",
+    "build.ps1": "41d13cbe0251c1ff402eccb9572b6b589bfdb85f58784c05a5a372e49a6f3984",
+    "measure.ps1": "4011abf99c09160cb50618c5c77e33b31fbadd5f84e13555d5e29651ffaf70ce",
+    "report.py": "184b9568c637ca24996c711896152a9f2cd3bf76a9b9bab56a48b2b9e6fb20b6",
+    "Reuse.hlsl": "f72055a68790bf7f4586fed236cb76b3ca7f978b66069182b8d953a1683437ed",
+    "reuse.ps1": "83df5abd95134d4d794cfdddffa0e11fa27a0799114c2f27e019e84113c33e18",
+    "3-0.dxil": "be03864ee3b7de6c4624f8cef7d25a0a38e02dd1dfecc3b553190d9b2f242a3a",
+    "3-2.dxil": "381785bb94559b3a250eb0b6c1a2bbfb52ab57d52e7250e9de416ae33e82fbe6",
+    "3-3.dxil": "caa48d0194cf124fa5206debba6401ba942d3b9b3d305b20f9278b7023604610",
+    "3-4.dxil": "bf92d00b99576daf3c0400dd3bf44dd94510b350a8dc199b848d4110d25fe7da",
+    "4-0.dxil": "b9da2e3d8e7d4dadac1d4446439b644ebdac23ef3dce5f3584a0ecab9b27d45a",
+    "4-2.dxil": "04b9ac508a302eca5e497273121e4835a8a6a16968965c04563887a9df55b715",
+    "4-3.dxil": "7d1547bd6d4b886ae5f32b38639c968f4336adb359497d5e139b42733f1d2bd8",
+    "4-4.dxil": "6e8c3f5454f9e51c80998dd67d653482c9210d210b1045b4a4869622f153b01f",
+    "probe.cpp": "5a4c949910411a6c5313444a597a4aec1ddaa6e70664e39ad044b47f582a0865",
+    "probe.exe": "4c22425cbce33b1274d7a0bd13a416a485a4c650a3be4be42d8646aa049722f6",
+    "257-3.txt": "02ae90eed9eea1da0f8eec30ef3489de0586fc10ed0907389032d40dcb6a31bd",
+    "257-4.txt": "02ae90eed9eea1da0f8eec30ef3489de0586fc10ed0907389032d40dcb6a31bd",
+    "3840-3.txt": "7312aa4df7fbf9a6ce7a956892d026ed9a4de643c5696139e77e5f0406f882e9",
+    "3840-4.txt": "997b8d22337d5da34b1108e1fb247bef8d3edcbf7904125e8baca2e6b2971815",
+    "7680-3.txt": "1d674c225dc9e087c810979935a918f2201e53629196084eacbb87242b6b0614",
+    "7680-4.txt": "e43f4c666b9efac9f0f766ab1eb6ea268840cdfd97e3ec059487844273e9b5d4"
+  },
+  "results": {
+    "257": {
+      "zoom": {
+        "matchedPixelsPerVariant": 33667
+      },
+      "tangent": {
+        "matchedPixelsPerVariant": 33667
+      }
+    },
+    "3840": {
+      "zoom": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              0.69578752,
+              0.93696
+            ],
+            "reuse": [
+              0.71038976,
+              1.071104
+            ],
+            "pair": [
+              0.66893824,
+              0.874496
+            ]
+          },
+          {
+            "expanded": [
+              0.63209472,
+              0.770048
+            ],
+            "reuse": [
+              0.66813952,
+              0.924672
+            ],
+            "pair": [
+              0.7025632,
+              0.912384
+            ]
+          }
+        ],
+        "candidates": []
+      },
+      "tangent": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              0.6337126399999999,
+              0.674816
+            ],
+            "reuse": [
+              0.66414592,
+              0.86016
+            ],
+            "pair": [
+              0.62017536,
+              0.62464
+            ]
+          },
+          {
+            "expanded": [
+              0.6482739200000001,
+              0.85504
+            ],
+            "reuse": [
+              0.64681984,
+              0.661504
+            ],
+            "pair": [
+              0.6419456,
+              0.852992
+            ]
+          }
+        ],
+        "candidates": [
+          "pair"
+        ]
+      }
+    },
+    "7680": {
+      "zoom": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.62371328,
+              3.152896
+            ],
+            "reuse": [
+              2.73301504,
+              3.167232
+            ],
+            "pair": [
+              2.56434176,
+              2.963456
+            ]
+          },
+          {
+            "expanded": [
+              2.58719744,
+              3.00544
+            ],
+            "reuse": [
+              2.72922624,
+              3.099648
+            ],
+            "pair": [
+              2.55625216,
+              2.98496
+            ]
+          }
+        ],
+        "candidates": [
+          "pair"
+        ]
+      },
+      "tangent": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.6261504,
+              3.035136
+            ],
+            "reuse": [
+              2.63847936,
+              3.01568
+            ],
+            "pair": [
+              2.5532416,
+              2.976768
+            ]
+          },
+          {
+            "expanded": [
+              2.58688768,
+              2.977792
+            ],
+            "reuse": [
+              2.67085824,
+              3.060736
+            ],
+            "pair": [
+              2.5197568,
+              2.927616
+            ]
+          }
+        ],
+        "candidates": [
+          "pair"
+        ]
+      }
+    }
+  },
+  "gpu": "gpu NVIDIA GeForce RTX 4070 Ti"
+}

@@ -1,0 +1,508 @@
+{
+  "date": "2026-12-14",
+  "sha256": {
+    "Blur.hlsl": "babfdc12395b92a23236f10cccbe7a594c0cca118d043746f6f2db86bf7c5b44",
+    "generate.py": "4e69bcedbb5815b3f0fb3e978bba01284c1d0a8879cd4aec6f2332c01df815db",
+    "build.ps1": "41d13cbe0251c1ff402eccb9572b6b589bfdb85f58784c05a5a372e49a6f3984",
+    "measure.ps1": "4011abf99c09160cb50618c5c77e33b31fbadd5f84e13555d5e29651ffaf70ce",
+    "report.py": "da0bf3c08f56454a5b0ba0bddeb060e08f1fdf082c4d92cc3146c645e985b756",
+    "0-0.dxil": "0055896f81d145762effff6b7416e020d5cef7cce3a366dba6ca3baa0399df29",
+    "0-2.dxil": "69967eb5b48e349b0f4334f7a76b7361b399b3952a463a4ea5e911a135b78b29",
+    "0-3.dxil": "c3c99bdcd9595d3196a68bacf56aecb600f157dbede2b741d3cc7cce7ee5ac6c",
+    "0-4.dxil": "0966f41a8e3b132f01fd071a61d2af34175569c1455810099c183853bb8c24aa",
+    "1-0.dxil": "0d5eae37abdf1041ed1fecb829eeeae30b23d4bf9c837bf90da86ac1abdbd7c2",
+    "1-2.dxil": "dc76bb912358d4fa4f2d4bb8214a014787a3d710afa1af3bf0f1d08ee9410a63",
+    "1-3.dxil": "00521dd010a4a9133a6481797e7116fc1774dcd7e533a08dfb8b8270de1ba8af",
+    "1-4.dxil": "1b37ebcd86265ab19f24032123b3d5dee203badab8a470da62cb05919c34661f",
+    "2-0.dxil": "3ecf9bca9da22bb6e99a89c6aedc52901909d963a924f96931b9ebd06850a67a",
+    "2-2.dxil": "8927c0cd91d442b098d218ec0bcb874986290a5c2fa4c0d70a5e677aea923fb9",
+    "2-3.dxil": "a67599f7384f86ff5fa2b9c4deb723fad8b5a8449d8d48799c16a121469ba2ea",
+    "2-4.dxil": "9b32bf0ba6083f6d282809a3d0a2f678efffa24811903edb63011d5bf855a87e",
+    "3-0.dxil": "be03864ee3b7de6c4624f8cef7d25a0a38e02dd1dfecc3b553190d9b2f242a3a",
+    "3-2.dxil": "381785bb94559b3a250eb0b6c1a2bbfb52ab57d52e7250e9de416ae33e82fbe6",
+    "3-3.dxil": "820221850b901a4e069fcb73c5b3e72422d1665faceb1c9abeb75ec86dcc3152",
+    "3-4.dxil": "bf92d00b99576daf3c0400dd3bf44dd94510b350a8dc199b848d4110d25fe7da",
+    "4-0.dxil": "b9da2e3d8e7d4dadac1d4446439b644ebdac23ef3dce5f3584a0ecab9b27d45a",
+    "4-2.dxil": "04b9ac508a302eca5e497273121e4835a8a6a16968965c04563887a9df55b715",
+    "4-3.dxil": "bed4866c1229c618ff6bd9b6ea95357484b559af919a2e0b52c7a6fbfd2af8e2",
+    "4-4.dxil": "6e8c3f5454f9e51c80998dd67d653482c9210d210b1045b4a4869622f153b01f",
+    "5-0.dxil": "e5d36afeb1e7741e81339993036464839e69a8aa6d4f48ac8067550630787167",
+    "5-1.dxil": "9547b11ba23aa5ae75401ffa84297a7e5035f6fd298763cc6c4d60ab1c4793b2",
+    "5-2.dxil": "e5d36afeb1e7741e81339993036464839e69a8aa6d4f48ac8067550630787167",
+    "5-3.dxil": "eb3b16da8d6ac3070f875241fc046e2697c2e8b2ccf85e923a56674df9840b11",
+    "5-4.dxil": "f71b504bbb748926818ab2f165ba34037b7b0592845e9b38d5db82527014be53",
+    "probe.cpp": "5a4c949910411a6c5313444a597a4aec1ddaa6e70664e39ad044b47f582a0865",
+    "probe.exe": "4c22425cbce33b1274d7a0bd13a416a485a4c650a3be4be42d8646aa049722f6",
+    "257-0.txt": "02ae90eed9eea1da0f8eec30ef3489de0586fc10ed0907389032d40dcb6a31bd",
+    "257-1.txt": "02ae90eed9eea1da0f8eec30ef3489de0586fc10ed0907389032d40dcb6a31bd",
+    "257-2.txt": "02ae90eed9eea1da0f8eec30ef3489de0586fc10ed0907389032d40dcb6a31bd",
+    "257-3.txt": "02ae90eed9eea1da0f8eec30ef3489de0586fc10ed0907389032d40dcb6a31bd",
+    "257-4.txt": "02ae90eed9eea1da0f8eec30ef3489de0586fc10ed0907389032d40dcb6a31bd",
+    "257-5.txt": "b6ff8bd06fffd09fe0132f3b06cd4732c5eace460f8d47d1a3aa369943da300b",
+    "3840-0.txt": "28cc59564f0cf812c0eeb725877a8f7a41e5a00986be81f534ad672eba9f0af5",
+    "3840-1.txt": "3a50532de1a3f7a2737e2554bc6a2875a27d0fa51c95de52c579e7d2fce82448",
+    "3840-2.txt": "f65a39ce1cfcff8f6d0193d277f1f270980209ab2bf36cdabfd25f955e19663b",
+    "3840-3.txt": "727339d2455704d26cd0955ec637508c4dd9dc12f411494c37434a69cff1b755",
+    "3840-4.txt": "36d97c5e48b1ae6497d15cb3d733357ae726f52027b1af0cb466ea5f20b1effd",
+    "3840-5.txt": "0a63a9518fd0992743029b2552e500f33df23fbee4de74e1aa4add9cd4f8a72e",
+    "7680-0.txt": "1927eaca08a3535a69e09546a60bb61f3378c79ac16a27f885d8fbb7dae64d7c",
+    "7680-1.txt": "570cdc5c5311c45c5cc74e4820274666139e0b7999c3b521365866abf08a2852",
+    "7680-2.txt": "5d9a9c6e84db2995d341b49ecf9c59ae6ec031d138268a31a124965de52de78c",
+    "7680-3.txt": "20017e066bed6881a1eb70f712908654cce820c459bd92bcb3bd1e416e92b6af",
+    "7680-4.txt": "4f42d57cec95b7a04c75f992ee25546b17ca478e7b6f918c12cf499fa9e88024",
+    "7680-5.txt": "f30efa88cfaf02c0b657f16d573ee16ba780b5e768c1c0dd6bb7fb8af9a8a6cd"
+  },
+  "results": {
+    "257": {
+      "horizontal": {
+        "matchedPixelsPerVariant": 33667
+      },
+      "diagonal": {
+        "matchedPixelsPerVariant": 33667
+      },
+      "trail": {
+        "matchedPixelsPerVariant": 33667
+      },
+      "zoom": {
+        "matchedPixelsPerVariant": 33667
+      },
+      "tangent": {
+        "matchedPixelsPerVariant": 33667
+      },
+      "gaussian": {
+        "matchedPixelsPerVariant": 33667
+      }
+    },
+    "3840": {
+      "horizontal": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              0.88100544,
+              1.635328
+            ],
+            "shared": [
+              0.86777856,
+              1.288192
+            ],
+            "pair": [
+              0.84041728,
+              1.238016
+            ]
+          },
+          {
+            "expanded": [
+              2.0168704,
+              3.388416
+            ],
+            "shared": [
+              1.32968448,
+              1.739776
+            ],
+            "pair": [
+              2.02784768,
+              3.282944
+            ]
+          }
+        ],
+        "candidates": [
+          "shared"
+        ]
+      },
+      "diagonal": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.30559744,
+              4.447232
+            ],
+            "shared": [
+              1.46655232,
+              2.379776
+            ],
+            "pair": [
+              2.3254016,
+              4.363264
+            ]
+          },
+          {
+            "expanded": [
+              11.47332608,
+              13.370368
+            ],
+            "shared": [
+              11.29232384,
+              12.576768
+            ],
+            "pair": [
+              11.46052608,
+              12.792832
+            ]
+          }
+        ],
+        "candidates": [
+          "shared"
+        ]
+      },
+      "trail": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.05928448,
+              4.091904
+            ],
+            "shared": [
+              1.28462848,
+              1.898496
+            ],
+            "pair": [
+              2.05129728,
+              3.818496
+            ]
+          },
+          {
+            "expanded": [
+              11.09643264,
+              12.480512
+            ],
+            "shared": [
+              10.91162112,
+              12.604416
+            ],
+            "pair": [
+              10.90762752,
+              12.530688
+            ]
+          }
+        ],
+        "candidates": []
+      },
+      "zoom": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              8.63070208,
+              12.24704
+            ],
+            "shared": [
+              8.58349568,
+              11.976704
+            ],
+            "pair": [
+              8.78659584,
+              12.003328
+            ]
+          },
+          {
+            "expanded": [
+              11.027722240000001,
+              15.387648
+            ],
+            "shared": [
+              10.92855808,
+              15.280128
+            ],
+            "pair": [
+              11.45749504,
+              17.214464
+            ]
+          }
+        ],
+        "candidates": [
+          "shared"
+        ]
+      },
+      "tangent": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              0.6376448,
+              0.777216
+            ],
+            "shared": [
+              0.61628416,
+              0.644096
+            ],
+            "pair": [
+              0.61335552,
+              0.627712
+            ]
+          },
+          {
+            "expanded": [
+              1.9196928,
+              2.422784
+            ],
+            "shared": [
+              1.77731584,
+              2.390016
+            ],
+            "pair": [
+              1.81172224,
+              2.34496
+            ]
+          }
+        ],
+        "candidates": [
+          "shared",
+          "pair"
+        ]
+      },
+      "gaussian": {
+        "matchedPixelsPerVariant": 8294400,
+        "runsMeanP95ms": [
+          {
+            "twoPass": [
+              2.02012672,
+              2.395136
+            ],
+            "rowsOnly": [
+              2.9327104,
+              3.422208
+            ],
+            "stripe": [
+              1.41885376,
+              2.435072
+            ]
+          },
+          {
+            "twoPass": [
+              1.71640832,
+              2.06336
+            ],
+            "rowsOnly": [
+              2.55805376,
+              2.988032
+            ],
+            "stripe": [
+              1.18990528,
+              1.513472
+            ]
+          }
+        ],
+        "candidates": []
+      }
+    },
+    "7680": {
+      "horizontal": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.67347392,
+              2.991104
+            ],
+            "shared": [
+              2.73663872,
+              3.033088
+            ],
+            "pair": [
+              2.61920768,
+              3.001344
+            ]
+          },
+          {
+            "expanded": [
+              2.67351872,
+              2.970624
+            ],
+            "shared": [
+              2.78177664,
+              3.912704
+            ],
+            "pair": [
+              2.71640576,
+              3.2768
+            ]
+          }
+        ],
+        "candidates": []
+      },
+      "diagonal": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.57265664,
+              2.844672
+            ],
+            "shared": [
+              2.54253056,
+              2.843648
+            ],
+            "pair": [
+              2.57021952,
+              2.924544
+            ]
+          },
+          {
+            "expanded": [
+              2.58789376,
+              2.951168
+            ],
+            "shared": [
+              2.51904,
+              2.794496
+            ],
+            "pair": [
+              2.56249856,
+              2.884608
+            ]
+          }
+        ],
+        "candidates": [
+          "shared"
+        ]
+      },
+      "trail": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.59895296,
+              2.9952
+            ],
+            "shared": [
+              2.52000256,
+              2.729984
+            ],
+            "pair": [
+              2.54468096,
+              2.80064
+            ]
+          },
+          {
+            "expanded": [
+              2.5517056,
+              2.809856
+            ],
+            "shared": [
+              2.5311846399999998,
+              2.812928
+            ],
+            "pair": [
+              2.5074688,
+              2.721792
+            ]
+          }
+        ],
+        "candidates": [
+          "pair"
+        ]
+      },
+      "zoom": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.66881024,
+              3.141632
+            ],
+            "shared": [
+              2.56048832,
+              3.04128
+            ],
+            "pair": [
+              2.70327808,
+              3.16416
+            ]
+          },
+          {
+            "expanded": [
+              2.66842112,
+              3.168256
+            ],
+            "shared": [
+              2.65801728,
+              3.373056
+            ],
+            "pair": [
+              2.61339136,
+              3.003392
+            ]
+          }
+        ],
+        "candidates": []
+      },
+      "tangent": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "expanded": [
+              2.72615424,
+              3.124224
+            ],
+            "shared": [
+              2.59192832,
+              3.050496
+            ],
+            "pair": [
+              2.62434816,
+              3.013632
+            ]
+          },
+          {
+            "expanded": [
+              2.77110784,
+              3.296256
+            ],
+            "shared": [
+              2.62453248,
+              3.21024
+            ],
+            "pair": [
+              2.64902656,
+              3.160064
+            ]
+          }
+        ],
+        "candidates": [
+          "shared",
+          "pair"
+        ]
+      },
+      "gaussian": {
+        "matchedPixelsPerVariant": 33177600,
+        "runsMeanP95ms": [
+          {
+            "twoPass": [
+              7.12507392,
+              7.891968
+            ],
+            "rowsOnly": [
+              10.53308928,
+              11.342848
+            ],
+            "stripe": [
+              4.82899968,
+              5.3504
+            ]
+          },
+          {
+            "twoPass": [
+              7.13125888,
+              7.657472
+            ],
+            "rowsOnly": [
+              10.52729344,
+              11.009024
+            ],
+            "stripe": [
+              4.89691136,
+              5.492736
+            ]
+          }
+        ],
+        "candidates": [
+          "stripe"
+        ]
+      }
+    }
+  },
+  "gpu": "gpu NVIDIA GeForce RTX 4070 Ti"
+}
