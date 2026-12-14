@@ -33,6 +33,7 @@ using ArtifactCore::TaskPriority;
 using ArtifactCore::TaskProgress;
 using ArtifactCore::TaskSnapshot;
 using ArtifactCore::TaskState;
+using ArtifactCore::ArtifactFunctionRef;
 
 class FunctionTask final : public IBackgroundTask {
 public:
@@ -46,7 +47,7 @@ public:
     auto GetOptions() const -> TaskOptions override { return options_; }
 
     auto Execute(CancelToken& token,
-                 std::function<void(TaskProgress)> reportProgress) -> void override
+                 ArtifactFunctionRef<void(TaskProgress)> reportProgress) -> void override
     {
         body_(token, std::move(reportProgress));
     }

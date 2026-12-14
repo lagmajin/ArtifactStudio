@@ -1701,6 +1701,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `MotionTracker` を含むターゲットとテストでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) `Execute` 家系（基底・オーバーライド全数・ランタイム呼び出し）の監査と移行判断。(c) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は呼び出し側の全数grepと文脈確認、差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 12 — IBackgroundTask::Execute家系の移行
+
+- **関連:** `ArtifactCore/include/Thread/BackgroundTaskRuntime.ixx`（基底）、`include/Thread/BackgroundTaskSamples.ixx`（オーバーライド4件）、`tests/ArtifactCore/BackgroundTaskWorkerPoolContractTest.cpp`（テストダブル）。ランタイム呼び出し側は `BackgroundTaskWorkerPool.ixx` の `ExecuteTask`。
+- **確認できた事実:** (1) `IBackgroundTask::Execute` のオーバーライドはサンプル4件とテストダブル1件のみで、いずれも `reportProgress` を実行中に同期呼び出しするだけだった（保存・boolチェックなし）。(2) ランタイム側は名前付きローカルラムダ変数を `Execute` へ渡しており、同フレーム生存のため借用可能だった。(3) テストダブルの本体型（`Body`）は引き続き `std::function<void(CancelToken&, std::function<void(TaskProgress)>)>` で保持され、`ArtifactFunctionRef` から `std::function` への変換で同期委譲できるため、テスト本体側のラムダは無変更で済んだ。`Artifact` 側の `reportProgress`（`void(double)`、別系統のプロキシ内部関数）は本家系とは無関係。
+- **実施したこと:** 基底とオーバーライド5件のシグネチャを `ArtifactFunctionRef<void(TaskProgress)>` へ変更し、サンプルモジュールへ `import Core.ArtifactFunctionRef;` を追加（基底モジュールはSlice 9で追加済み）。ランタイム呼び出し側・テスト本体は無変更。
+- **価値または懸念:** 仮想インタフェースのパラメータも全オーバーライドと呼び出し側を全数監査すれば安全に借用型化できることを確認した。残余リスクは将来のオーバーライド追加時に保存型実装が混ざる場合で、シグネチャ自体が借用型であるため保存実装はコンパイル時に気付きやすくなっている。
+- **次に確認すべきこと:** (a) ビルド許可後に `BackgroundTaskWorkerPoolContractTest` を含むターゲットでコンパイル・テスト確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りの保存側分類93件のうち同期ヘルパー経由分の精査と、所有型 `ArtifactFunction` 移行の判断。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証はオーバーライド・呼び出し側の全数grepと文脈確認、差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
 
 - **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。
