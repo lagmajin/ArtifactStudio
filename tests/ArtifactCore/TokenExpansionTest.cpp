@@ -3,7 +3,6 @@
 #include <QVariant>
 #include <QtGlobal>
 
-#include <functional>
 
 import EnvironmentVariable;
 import EnvironmentVariable.Expansion;

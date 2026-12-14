@@ -1619,3 +1619,12 @@
 - **価値または懸念:** 1:1置換はテンプレート種数を減らさない。本筋は「実装を非テンプレート1箇所に寄せる（shaderFmt方式）」「公開ヘッダから重い標準ヘッダを追い出す」の2軸。`<regex>`/`<format>` のような極端な偏りは1回の掃除で消える高ROI案件。懸念: `ArtifactHash` のバイトハッシュは要素にパディングを持つ型では等価性と壊れる可能性（文字列系前提と明記）、DSLParser の `matches` は互換構文範囲が狭まる。
 - **次に確認すべきこと:** (a) ビルド許可後に Clang プリセットで対象ターゲットのコンパイル確認（今回はユーザー指示でビルドなし・静的検証のみ）。(b) 残作業: 作業中21ファイルの `<regex>` 除去、残置2ファイルの確認、`std::function` 858箇所の `ArtifactFunctionRef`（同期コールバック）/ `ArtifactFunction`（所有コールバック）への移行設計（267シグネチャの棚卸しから）、`NamedVector<T>`（839行全inline）と `Array<T>::rebuildStorage<Builder>` の非テンプレート中核化（型消去ストレージベース＋薄いラッパ）、公開APIの `std::vector<T>&` を `ArtifactSpan<T>` へ寄せる棚卸し。(c) `ArtifactCallback` は `std::function` ラッパーのまま残存（Foundation経由の `<functional>` 転播源。importerはテストのみのため優先度低）。
 - **未検証:** ビルド・テスト全て（ユーザー指示により未実施）。検証は差分レビュー、シンボル使用grepの消去確認、全HashMap/Dict/NameMap/IdMap具体キー型のカバー確認、置換箇所数の一致（format 391）のみ。
+
+## 2026-12-15: Std置換Slice 2 — 未使用<functional> includeの除去（192ファイル）
+
+- **関連:** `<functional>` をincludeしていた489ファイル（ArtifactCore/Artifact/ArtifactWidgets/tests）。除去スクリプトの計画データは一時領域 `functional_sweep_plan.json`。
+- **確認できた事実:** (1) 489ファイル中221ファイルはコメント・文字列を除いたコード内に `std::function/bind/hash/equal_to/less/greater/invoke/mem_fn/placeholders` 等のトークンが皆無だった（`using namespace std` と裸の `invoke(` も非使用ファイルには無し）。(2) ヘッダについては、推移的include依存の実在を確認した: 自分では<functional>を使わずにincludeもしないのに、import先モジュールのGMF経由で `std::function` が見えているTUが存在する（例: `ArtifactTimelineWidget.cpp`、`ArtifactAbstractComposition.cpp`、`ArtifactProjectService.cpp` 経由で13ヘッダが該当）。
+- **実施したこと:** トークン皆無かつ作業中でなく、(ヘッダの場合は)モジュールimportグラフの下流に「トークン使用かつ自己include無し」のTUが到達不能な192ファイルから `<functional>` を除去（.cpp 140/.ixx 38/.cppm 13/.hpp 1）。推移依存で残置した13ヘッダ、Thrift生成物 `Artifact/Generated/Test_types.h`、作業中15ファイルは残置。合わせてSlice 1で安全側に残置した `MulitpleTag.cpp` と `ArtifactTextLayer.cpp` の `<regex>` も除去した（どちらも `<QRegularExpression>` を直接includeし `std::regex` 実使用なし。変数名が `regex` のためSlice 1の単純走査では残置されていた）。
+- **価値または懸念:** `<functional>` は `<tuple>/<memory>/<type_traits>` を連れてくる重いヘッダで、未使用includeの除去はAPI変更ゼロで全TUのパースコストを下げる。ヘッダ側の残置13件は、依存側TUへ `<functional>` を自己includeさせるのが正規の直し方（今回の範囲外）。
+- **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（今回は「ビルド一切禁止」の指示により未実施）。(b) 残作業: 残置13ヘッダの依存側への自己include付与、作業中ファイルの追随掃除、`std::function` 実使用側（267シグネチャ）から `ArtifactFunctionRef`/`ArtifactFunction` への移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化、`<vector>` include 641ファイルの同型棚卸し。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、差分が1行削除のみであることの確認のみ。

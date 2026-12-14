@@ -3,7 +3,6 @@
 #include <QDateTime>
 #include <QString>
 
-#include <functional>
 
 import Core.Diagnostics.FallbackPolicy;
 import Utils.Optional;
