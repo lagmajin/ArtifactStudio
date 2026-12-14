@@ -1,0 +1,16 @@
+{
+  "lab": "LightTransport2DLab",
+  "created": "2026-12-14",
+  "status": "Phase 1 着手: 理論整理とCPU参照実装の区間代数検証まで。GPU/HLSLは骨格のみ未検証",
+  "parent_repository_only": true,
+  "child_repositories_modified": false,
+  "evaluation_plan": "EVALUATION_PLAN.md",
+  "theory": "THEORY.md",
+  "references": [
+    {"id": 1, "title": "Holographic Radiance Cascades for 2D Global Illumination", "url": "https://arxiv.org/abs/2505.02041", "note": "課題提示の性能値 (RTX 3080 Laptop 512x512: 1.85ms, 1024x1024: 7.67ms) は未再現"},
+    {"id": 2, "title": "Radiance Cascades: A Novel Approach to Calculating Global Illumination", "url": "https://radiance.wiki/papers/sannikov-original"},
+    {"id": 3, "title": "Theory, Analysis and Applications of 2D Global Illumination", "url": "https://doi.org/10.1145/2231816.2231823"},
+    {"id": 4, "title": "Radiance Cascades: Multidimensional Non-LTE Radiative Transfer", "url": "https://doi.org/10.1093/rasti/rzae062"},
+    {"id": 5, "title": "Split Radiance Cascades (課題提示 arXiv:2607.20384)", "url": "https://arxiv.org/abs/2607.20384", "note": "書誌情報は原典で要確認"}
+  ]
+}
