@@ -1637,3 +1637,12 @@
 - **価値または懸念:** 借用側への直接include付与は、正規の自己完結化として今後のヘッダ掃除の前提条件を整える。`<vector>` は推移的に多くの標準機能（イテレータ等）を運ぶため、ヘッダ側は借用側の棚卸しなしには触れない。
 - **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中4ファイルがコミット済みになったら残置12ヘッダの掃除を再実行する（手順はSlice 2の計画スクリプトのdry-runに残っている）。(c) `<vector>` ヘッダ88件の借用側分析と掃除。(d) `std::function` 実使用858箇所の移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、GMF内挿入位置の確認、差分形状（付与は+1行のみ、除去は-1行のみ）の確認のみ。
+
+## 2026-12-15: Std置換Slice 4 — <vector>ヘッダ88件の棚卸しと掃除（71+8件）
+
+- **関連:** `<vector>` をincludeするがコード内に `std::vector`/`vector<` トークンの無いヘッダ系88件（.ixx 74/.cppm 12/.hpp 2）。借用側4ファイル（`DifferenceKeyEffect.cpp`、`IBKKeyerEffect.cpp`、`LumaKeyEffect.cpp`、`LayerPluginAdapter.cpp`）。
+- **確認できた事実:** (1) 88件のうち71件はモジュールimportグラフの下流に「vectorトークン使用かつ自己include無し」のTUが存在せず即除去可能、8件は借用側がクリーンな実装ファイルのみ（DirectCompute系7件の借用側はKeying系3ファイル、PluginCommonの借用側はLayerPluginAdapter）、8件は作業中ファイル（`ArtifactCompositionEditor.cpp` 等）または `module;` を持たない借用側（`ArtifactImageLayer.ixx` 等）がブロッカーだった。(2) `<functional>` 残置12件のブロッカー（`ArtifactProjectService.cpp`、`ArtifactTimelineWidget.cpp`、`ArtifactAbstractLayer.cpp`、`ArtifactExpressionCopilotWidget.cpp`）は依然作業中のため不変。
+- **実施したこと:** 借用側4ファイルのGMFへ `#include <vector>` を直接付与し、即除去可能71件と借用解消8件の計79ヘッダから `<vector>` を除去。ブロック8件は残置。`<functional>` 側はブロッカー解消待ちのため今回変更なし。
+- **価値または懸念:** `<vector>` はmap/unordered_map等の暗黙の前提になりやすく、ヘッダ掃除の成否は借用側の棚卸しの網羅性に依存する。今回はimportグラフの下流到達性を根拠にした。
+- **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ファイルのコミット後に残置の `<functional>` 12件・`<vector>` 8件を再実行する。(c) 残りの大物: `std::function` 実使用858箇所の移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化、`<string>`/`<memory>` 等の同型棚卸し。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、GMF内挿入位置、差分形状（付与+1行のみ/除去-vector行のみ）の確認のみ。
