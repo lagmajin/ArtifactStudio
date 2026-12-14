@@ -1,6 +1,6 @@
 # Milestones Backlog
 
-**最終更新:** 2026-12-11
+**最終更新:** 2026-12-14
 
 ### 2026-12-11: 次期3トラックの設計文書を起票（ASR字幕生成 / Gaussian Splat生成 / C5受入手順）
 
@@ -757,6 +757,12 @@ active milestone の重複名としては扱わない。
 - **Not Started（2026-09-02）**: 外部Debuggerの専用target、wire contract、semantic provenanceのruntime接続、実プロセスAttach、snapshot／RenderGraph表示は未着手。既存 `MILESTONE_MCP_AI_DEBUG_SYSTEM_2026-08-02.md` は基盤・tool vocabularyの先行成果として扱う。
 
 ## AI / Tooling
+
+### M-AI-APP-1 ArtifactStudio 内 AI エージェントアプリ — Phase 0 調査完了（2026-12-14）
+- 既存の会話 UI、local/cloud provider、WorkspaceAutomation／CommandIR、承認、Detached Task を統合し、会話・計画・確認・実行・結果を一つの体験にする。
+- 実装は会話ワークスペース → read-only project assistant → 確認付き編集 → background task → project-local knowledge の順に小分けする。
+- 既存 API／サービスを再利用し、認証情報と project 間の文脈を分離する。ビルド・テスト・GUI 操作は明示依頼まで行わない。
+- 詳細: `docs/planned/MILESTONE_AI_AGENT_APP_2026-12-14.md`
 
 ### M-AI-0 AI Tooling Expansion — read基盤実装完了・write/creative/runtime受入れ pending（2026-09-19）
 - AI の読み取り、提案、安全な write tool、自動化を一本化するマスター方針

@@ -1,0 +1,4 @@
+# 生成物・キャッシュはGit管理しない (AGENTS.md の生成物規則)
+captures/
+__pycache__/
+*.pyc
