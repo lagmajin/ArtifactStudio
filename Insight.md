@@ -1720,6 +1720,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に上記テスト群を実行できる状態で設計(1)の実装に着手する。(b) 作業中ブロッカーのコミット後にブロック中77件を再実行。(c) 保存側93件の精査（同期ヘルパー経由分の切り分け）。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は作業状態・トークン・到達性の再確認と差分レビューのみ。設計の等価性は未検証。
 
+## 2026-12-15: Std置換Slice 14 — 残存分類（OTHER/未呼び出し/キャプチャ）の手作業監査、移行対象なし
+
+- **関連:** Slice 8監査の OTHER 3件・NEVER-CALLED 15件・UNKNOWN 4件と、Slice 11精査のキャプチャOTHER 5件、計27件。
+- **確認できた事実:** (1) ブロック中ヘッダ77件のブロッカー側ファイルは全て依然作業中のため、再監査・掃除の対象はなし。(2) 手作業監査の結果、27件は「保存/非同期（実装で確認）」「パラメータでない誤検出」「死に宣言」のいずれかだった。保存確定の内訳は LambdaCommand/UndoManager の各コマンド（Implメンバへmove保存）、AudioMixerWidget/CompositionEmptyOverlay（ウィジェットメンバ）、`registerWorkspaceMethod`（登録レジストリ）、`subscribe*`（イベントバスへキャプチャ保存）、`addChangeListener`（QHash保存）、`asyncPostToObject`（silent_async捕捉＋QueuedConnection）、`requestCurrentFrameImageAsync`（非同期完了コールバック）、`ArtifactCallback`（保存ラッパ）。誤検出は `visit` ローカルラムダ変数3件（ProjectItemPresentation・AssetBrowserUndoCommands・LayerComponentSystem）と `IDescribable::toJsonDescription` の誤帰属1件。`DSL.h` の `setPropertyAccessor/setPropertyMutator` は実装も呼び出しも存在しない死に宣言だった。
+- **実施したこと:** 上記27件の手作業監査のみ。証明できる同期のみパラメータは残っておらず、移行は行っていない（コード変更は本記録のみ）。
+- **価値または懸念:** `std::function` パラメータの移行可能集合は Slice 8–12 でほぼ確定した（同期のみと証明できたものだけを移行済み）。残りの大半は所有登録であり、借用型化は本質的に不適。今後の軸は所有型 `ArtifactFunction` への移行可否（move-only化に伴うコピー使用の洗い出し）か、現行維持の判断になる。
+- **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionRef` 関連テストと移行済み関数のテストを実行する。(b) 作業中ブロッカーのコミット後にブロック中77件を再実行。(c) `ArtifactFunction` 移行の費用対効果判断（コピー使用箇所の棚卸し）。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。監査は実装の文脈確認のみで、分類器の残余誤判定の可能性は否定しない。
+
 ## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
 
 - **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。
