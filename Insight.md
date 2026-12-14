@@ -1628,3 +1628,12 @@
 - **価値または懸念:** `<functional>` は `<tuple>/<memory>/<type_traits>` を連れてくる重いヘッダで、未使用includeの除去はAPI変更ゼロで全TUのパースコストを下げる。ヘッダ側の残置13件は、依存側TUへ `<functional>` を自己includeさせるのが正規の直し方（今回の範囲外）。
 - **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（今回は「ビルド一切禁止」の指示により未実施）。(b) 残作業: 残置13ヘッダの依存側への自己include付与、作業中ファイルの追随掃除、`std::function` 実使用側（267シグネチャ）から `ArtifactFunctionRef`/`ArtifactFunction` への移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化、`<vector>` include 641ファイルの同型棚卸し。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、差分が1行削除のみであることの確認のみ。
+
+## 2026-12-15: Std置換Slice 3 — 推移依存の解消（部分）と未使用<vector>除去（実装134ファイル）
+
+- **関連:** Slice 2で残置した推移依存ヘッダ13件、`ArtifactCore/include/CLAP/CLAPHost.ixx`、借用側TU4件（`ArtifactAbstractComposition.cpp`、`ArtifactProject.cpp`、`FootageInterpretService.cpp`、`TransformGizmo.cpp`）、`<vector>` include 641ファイルのうちトークン皆無の実装ファイル134件。
+- **確認できた事実:** (1) 残置13ヘッダの下流で `std::function` 等を使いながら自己includeを持たないTU（借用側）は8ファイルのみで、そのうち4件は作業中（`ArtifactProjectService.cpp`、`ArtifactTimelineWidget.cpp`、`ArtifactAbstractLayer.cpp`、`ArtifactExpressionCopilotWidget.cpp`）だった。(2) `<vector>` は235ファイルが「includeするがコード内に `std::vector`/`vector<` トークン皆無」で、うち実装ファイル（.cpp/.cppm非export）は134件、ヘッダ系は88件（.ixx 74/.cppm 12/.hpp 2）。
+- **実施したこと:** (1) クリーンな借用側4ファイルのGMFへ `#include <functional>` を直接付与し（purviewには入れていない）、下流借用が解消した `CLAPHost.ixx` から除去。残り12ヘッダは作業中借用側4ファイルが解けるまで残置（ブロッカー対応表は上記(1)参照）。(2) トークン皆無の実装134ファイルから `<vector>` を除去。ヘッダ88件は借用側分析（下流でvectorトークンを使うが自己include無しのTUが多数存在する見込み）のため次回に回した。
+- **価値または懸念:** 借用側への直接include付与は、正規の自己完結化として今後のヘッダ掃除の前提条件を整える。`<vector>` は推移的に多くの標準機能（イテレータ等）を運ぶため、ヘッダ側は借用側の棚卸しなしには触れない。
+- **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中4ファイルがコミット済みになったら残置12ヘッダの掃除を再実行する（手順はSlice 2の計画スクリプトのdry-runに残っている）。(c) `<vector>` ヘッダ88件の借用側分析と掃除。(d) `std::function` 実使用858箇所の移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、GMF内挿入位置の確認、差分形状（付与は+1行のみ、除去は-1行のみ）の確認のみ。

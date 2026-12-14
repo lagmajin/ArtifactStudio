@@ -5,7 +5,6 @@ import Container.IdMap;
 #include <memory>
 #include <string>
 #include <unordered_map>
-#include <vector>
 
 using ArtifactCore::ContainerName;
 using ArtifactCore::IdMap;

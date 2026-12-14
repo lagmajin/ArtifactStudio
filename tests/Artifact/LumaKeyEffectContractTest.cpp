@@ -10,7 +10,6 @@
 #include <cmath>
 #include <cstddef>
 #include <limits>
-#include <vector>
 
 import ImageProcessing;
 import Graphics.SurfaceColorContract;

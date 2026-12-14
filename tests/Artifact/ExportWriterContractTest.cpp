@@ -20,7 +20,6 @@
 #include <algorithm>
 #include <string>
 #include <utility>
-#include <vector>
 
 import Artifact.Composition.InitParams;
 import Artifact.Export.GamefaceWriter;

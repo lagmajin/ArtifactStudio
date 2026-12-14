@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <memory>
 #include <variant>
-#include <vector>
 
 import Video.CpuFrameView;
 import Video.VideoFrame;

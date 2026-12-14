@@ -4,7 +4,6 @@
 #include <cstdint>
 #include <source_location>
 #include <type_traits>
-#include <vector>
 
 #include <QString>
 

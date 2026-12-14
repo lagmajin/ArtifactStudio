@@ -12,7 +12,6 @@
 #include <string>
 #include <unordered_map>
 #include <utility>
-#include <vector>
 
 import Data.DataPropertyBridge;
 import Data.ExpressionDataFunctions;

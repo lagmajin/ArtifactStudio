@@ -4,7 +4,6 @@ import Container.NameMap;
 
 #include <map>
 #include <memory>
-#include <vector>
 
 using ArtifactCore::ContainerName;
 using ArtifactCore::NameMap;
