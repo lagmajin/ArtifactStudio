@@ -1729,6 +1729,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionRef` 関連テストと移行済み関数のテストを実行する。(b) 作業中ブロッカーのコミット後にブロック中77件を再実行。(c) `ArtifactFunction` 移行の費用対効果判断（コピー使用箇所の棚卸し）。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。監査は実装の文脈確認のみで、分類器の残余誤判定の可能性は否定しない。
 
+## 2026-12-15: Std置換Slice 15 — ArtifactFunctionへの代入API追加とメンバ2件の移行
+
+- **関連:** `ArtifactCore/include/Core/ArtifactFunction.ixx`、`Artifact/include/Widgets/CompositionEmptyOverlay.ixx` + `src/Widgets/CompositionEmptyOverlay.cpp`、契約テスト `tests/ArtifactCore/ArtifactFunctionContractTest.cpp`。メンバ監査の明細は一時領域 `slice15_member_audit.json`。
+- **確認できた事実:** (1) メンバ寄り140件のコピー使用監査では、名前衝突の多い粗い走査のため旗なし候補は2件のみだった（大半は他クラスの同名メンバ使用を拾う）。(2) 手作業確認の結果、`TileRenderTask::renderFunc` はリポジトリ内に使用箇所ゼロのデッドメンバであり移行利得がないため見送った。`EmptyCompositionOverlayWidget` の `createRequested_`/`filesDropped_` は使用がコンストラクタ初期化（move）と boolチェック＋同期呼び出しのみで、呼び出し側は一時ラムダ2件のみ、ウィジェット基底のためオブジェクトコピーも発生しない。
+- **実施したこと:** `ArtifactFunction` へ nullptr_t コンストラクタ、nullptr代入、任意callableからのテンプレート代入を追加した（コピー削除・nothrow moveの既存契約は維持。契約テストへnullptr構築/代入・ラムダ代入・左辺値代入のケースを追加）。その上で `EmptyCompositionOverlayWidget` のコンストラクタ引数とメンバ2件を `ArtifactCore::ArtifactFunction` へ移行した（ヘッダの `<functional>` includeは借用側再判定のため残置）。
+- **価値または懸念:** 代入APIの追加により、所有型メンバの典型パターン（構築時move初期化、nullptrリセット、ラムダ差し替え）が過去のstd::function使用箇所と同じ形で書けるようになった。残る移行障壁はメンバ自体の値渡し/コピーと、std::function前提APIへの受け渡しで、名前衝突を排除した精密監査が次の前提条件になる。
+- **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionContractTest` と `EmptyCompositionOverlayWidget` 使用ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) メンバ監査の精密化（包含クラス単位の使用解析）により移行可能集合を広げるか判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は使用箇所の全数grepと文脈確認、差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
 
 - **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。

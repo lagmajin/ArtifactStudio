@@ -358,3 +358,49 @@ TEST(ArtifactFunctionContractTest, SelfSwapPreservesHeapCallableAndCaptureLifeti
     function = ArtifactFunction<int()>();
     EXPECT_TRUE(observed.expired());
 }
+
+TEST(ArtifactFunctionContractTest, NullptrConstructionIsEmpty)
+{
+    ArtifactFunction<int()> function(nullptr);
+    EXPECT_FALSE(function);
+    EXPECT_FALSE(static_cast<bool>(function));
+}
+
+TEST(ArtifactFunctionContractTest, NullptrAssignmentClearsCallable)
+{
+    int destroyCount = 0;
+    ArtifactFunction<int()> function{CountedCallable(destroyCount)};
+    ASSERT_TRUE(function);
+
+    function = nullptr;
+
+    EXPECT_FALSE(function);
+    EXPECT_EQ(destroyCount, 1);
+
+    function = [value = 5] { return value; };
+    ASSERT_TRUE(function);
+    EXPECT_EQ(function(), 5);
+}
+
+TEST(ArtifactFunctionContractTest, CallableAssignmentReplacesTarget)
+{
+    ArtifactFunction<int()> function;
+
+    function = [value = 11] { return value; };
+    ASSERT_TRUE(function);
+    EXPECT_EQ(function(), 11);
+
+    function = [value = 22] { return value; };
+    EXPECT_EQ(function(), 22);
+}
+
+TEST(ArtifactFunctionContractTest, CallableAssignmentFromLvalueCopiesCallable)
+{
+    auto callable = [value = 33] { return value; };
+    ArtifactFunction<int()> function;
+
+    function = callable;
+
+    ASSERT_TRUE(function);
+    EXPECT_EQ(function(), 33);
+}
