@@ -5,7 +5,6 @@
 #include <QString>
 #include <filesystem>
 #include <fstream>
-#include <string>
 
 import Artifact.Layer.Factory;
 import Artifact.Layer.InitParams;

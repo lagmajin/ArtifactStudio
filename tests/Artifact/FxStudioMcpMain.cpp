@@ -36,7 +36,6 @@
 #include <cmath>
 #include <cstdint>
 #include <cstdio>
-#include <string>
 #include <vector>
 
 #include "../ArtifactTestFxCueRenderer.h"

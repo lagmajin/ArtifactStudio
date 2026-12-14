@@ -18,7 +18,6 @@
 #include <QXmlStreamReader>
 
 #include <algorithm>
-#include <string>
 #include <utility>
 
 import Artifact.Composition.InitParams;

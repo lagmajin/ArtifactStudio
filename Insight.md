@@ -1646,3 +1646,12 @@
 - **価値または懸念:** `<vector>` はmap/unordered_map等の暗黙の前提になりやすく、ヘッダ掃除の成否は借用側の棚卸しの網羅性に依存する。今回はimportグラフの下流到達性を根拠にした。
 - **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ファイルのコミット後に残置の `<functional>` 12件・`<vector>` 8件を再実行する。(c) 残りの大物: `std::function` 実使用858箇所の移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化、`<string>`/`<memory>` 等の同型棚卸し。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、GMF内挿入位置、差分形状（付与+1行のみ/除去-vector行のみ）の確認のみ。
+
+## 2026-12-15: Std置換Slice 5 — <string> includeの棚卸しと掃除（256ファイル除去+借用側3件付与）
+
+- **関連:** `<string>` をincludeしていた599ファイルのうちトークン（`std::string/string_view/basic_string/u*string/char_traits/to_string/getline/st*` 系、裸名含む）皆無の310ファイル。借用側3ファイル（`LayerPluginAdapter.cpp`、`composition_codex_original.cppm`、`SoftwareRayTracer.Test.cpp`）。
+- **確認できた事実:** (1) 実装ファイル144件とヘッダ111件は下流借用側が無く即除去可能、3ヘッダは借用側がクリーンな実装3ファイルのみで解消可能、23ヘッダは作業中ファイル（`ArtifactCompositionEditor.cpp`、`ArtifactCompositionRenderController*.cpp`、`ArtifactExpressionCopilotWidget.cpp` 等）または `module;` 無しのテストTUがブロッカーだった。(2) `Artifact/shaders/compressonator/common_def.h`（AMD Compressonator SDKのベンダコピー、2箇所）は棚卸し上は候補だったが、ベンダファイルの編集を避けて除外した。
+- **実施したこと:** 借用側3ファイルのGMFへ `#include <string>` を付与し、実装144件＋安全ヘッダ111件＋借用解消3件の計258件からベンダ2件を除く256件の `<string>` を除去。ブロック23ヘッダと作業中・生成物の実装26件は残置。
+- **価値または懸念:** `<string>` は `<vector>`/`<functional>` と並ぶ基盤ヘッダで、未使用includeの除去はパースコストを下げる。型を宣言する側のヘッダは自ら `<string>` を必要とするため、トークン＋到達性の判定は妥当だが、マクロ展開経由の使用だけは静的には追えない点は従来Sliceと同一の残余リスク。
+- **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ファイルのコミット後に残置分（`<string>` 23件、`<vector>` 8件、`<functional>` 12件）を一括再実行する。(c) 残りの大物: `std::function` 実使用858箇所の移行設計、`NamedVector<T>`/`Array<T>` の中核非テンプレート化、`<memory>` 等の同型棚卸し。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証はトークン走査、importグラフ到達性、GMF内挿入位置、差分形状（付与+1行のみ/除去-string行のみ）の確認のみ。

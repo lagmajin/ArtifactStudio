@@ -2,7 +2,6 @@
 
 #include <cstdint>
 #include <limits>
-#include <string>
 
 import Graphics.RenderIndex;
 import Graphics.RenderPipelineFoundation;
