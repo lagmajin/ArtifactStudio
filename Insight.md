@@ -1747,6 +1747,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionContractTest` と LayerEditor系ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施。特にconst呼び出し演算子と既存の非const呼び出しの曖昧性が無いこと）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（精密候補の残りとコピー使用があるもの）の扱い判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査（構築・受け渡し・コピー有無の全数確認）と差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 19 — InputOperator/RenderQueue/CollabWebSocketメンバの移行
+
+- **関連:** `ArtifactCore/include/UI/InputOperator.ixx`、`src/Network/CollaborationWebSocket.cpp`、`Artifact/src/Widgets/Render/ArtifactRenderQueuePresentation.cpp`。
+- **確認できた事実:** (1) ブロック中ヘッダ77件のブロッカーは依然全て作業中のため解消なし。(2) `InputOperator::Action` のgetter呼び出しは内部2箇所のみ（参照束縛＋bool/呼び出し、getter経由のラムダ代入）で、getter結果のコピーは存在しなかった。クラスはQObject派生でコピー不可。セッタは `const std::function&` 引数のまま維持し、本文の代入をテンプレート代入で受ける形にした。(3) RenderQueuePresentationのウィジェット4種の公開メンバは外部からラムダ代入のみで使用され、boolチェック＋同期呼び出しだった。(4) CollaborationWebSocketのImpl内コールバック4件はセッタでのmove代入と同期呼び出しのみだった（`pendingQueue` のdeque要素は対象外として残置）。
+- **実施したこと:** 上記3家族のメンバ計10件（InputOperator 2件＋getter戻り型、CollabWebSocket 4件、RenderQueuePresentation 4件）を `ArtifactFunction` へ移行し、必要箇所へimportを追加した。InputOperatorのセッタシグネチャは公開API維持のため無変更。
+- **価値または懸念:** getter参照を返す既存APIでも、内部使用が参照束縛と代入と同期呼び出しに限れば所有型メンバへ安全に移行できることを確認した。残余リスクは将来getter結果をコピーする実装が追加された場合にコンパイル時検出される点で、これは防御でもある。
+- **次に確認すべきこと:** (a) ビルド許可後に該当ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（精密候補の残りとコピー使用を伴うもの）の扱い判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査と差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 18 — 残存メンバ家族の精密監査と移行（計16メンバ追加）
 
 - **関連:** `ArtifactCore/src/Collaborate/CollaborationSessionAdapter.cppm`、`include/EnvironmentVariable/TokenExpansion.ixx`、`include/Grid/ArtifactGridSystem.ixx`、`Artifact/src/Widgets/ArtifactAudioMixerControls.cpp`、`src/Widgets/Asset/ArtifactAssetBrowserPresentation.cpp`、`src/Widgets/Render/ArtifactViewOrientationWidget.cpp`、`include/Widgets/Render/ArtifactCompositionCleanup.ixx`+`src/Widgets/Render/ArtifactCompositionCleanup.cpp`、`include/Widgets/LayerEditorRenderScheduler.ixx`+`src/Widgets/LayerEditorRenderScheduler.cpp`、`src/Widgets/AudioMixerWidget.cpp`、`include/Widgets/PropertyEditor/ArtifactPropertyEditor.ixx`（import補完のみ）。
