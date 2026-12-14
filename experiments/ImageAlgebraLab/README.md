@@ -16,6 +16,12 @@
 
 [画像エフェクト合成理論 10〜12 — 候補探索、HLSL 生成、GPU 照合](proof_compiler/SearchGpu.md)
 
+[画像エフェクト合成理論 13 — Detail の近似表と HLSL 出力](proof_compiler/DetailEmit.md)
+
+[画像エフェクト合成理論 14 — 補間の丸めと表参照数の同時制約](proof_compiler/Lookup.md)
+
+[画像エフェクト合成理論 15〜17 — 指数による直接参照、誤差上限、HLSL 生成](proof_compiler/Direct.md)
+
 [実験75〜77 確定フレームのシェーダー特殊化](phase75/README.md)
 
 [実験71〜74 独立Compute Queueでの先読み](phase71/README.md)
