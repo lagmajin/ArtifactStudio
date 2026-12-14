@@ -1682,3 +1682,12 @@
 - **価値または懸念:** 監査の結論として、`std::function` パラメータの大半は借用型へ移せない所有登録であり、FunctionRef移行の実対象は小さい。所有型への移行（`ArtifactFunction`）はmove-only化に伴うコピー使用の洗い出しが前提で、費用対効果の見直しが必要。F&&コンストラクタは今後の同期パラメータ移行（まず同期のみ4件とその呼び出し側監査）の土台だが、保存して使うと寿命切れになる点はコメントとテストで明示したに留まり、型システムでは防げない。
 - **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionRefContractTest` を含む対象ターゲットでコンパイル・テスト確認（「ビルド一切禁止」の指示により未実施。特にF&&コンストラクタと関数ポインタコンストラクタの曖昧性が無いこと）。(b) 同期のみ4件の呼び出し側監査（一時ラムダで呼ばれるか、保存されないか）を通ればFunctionRefパラメータへの移行。(c) 作業中ブロッカーのコミット後にブロック中ヘッダ85件を一括再実行。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。新規テストは静的レビューのみ。パラメータ分類はヒューリスティックであり、個別サイトの確定判定ではない。
+
+## 2026-12-15: Std置換Slice 9 — 同期のみ4箇所をArtifactFunctionRefへ移行
+
+- **関連:** `ArtifactCore/include/Diagnostics/FallbackPolicy.ixx`（`tryFallbackPolicy` の resolver/fallback）、`include/Math/SpatialGrid.ixx`（`query`）、`include/Thread/BackgroundTaskRuntime.ixx`（`UpdateSnapshot`）。
+- **確認できた事実:** (1) 呼び出し側の全数監査の結果、`tryFallbackPolicy` はテスト8件のみが存在し全て一時ラムダを明示テンプレート引数付きで渡していた。`SpatialGrid::query` はテストヘルパーと `BoidsSwarmSystem.ixx` の一時ラムダ2件のみ。`UpdateSnapshot` は呼び出し側ゼロだった。いずれも nullptr や空の `std::function` を渡す呼び出しは無く、実装側も bool チェックや保存を行わない。(2) `FallbackPolicy.ixx` と `SpatialGrid.ixx` は移行後 `std::function` の使用がゼロになったが、`<functional>` include の除去は下流借用側の再判定が要るため今回は残置した（`BackgroundTaskRuntime.ixx` には別パラメータの `std::function` が残存）。
+- **実施したこと:** 上記4パラメータを `ArtifactFunctionRef<Sig>` へ変更し、各モジュールへ `import Core.ArtifactFunctionRef;` を追加。一時ラムダの呼び出し側はSlice 8のF&&コンストラクタによりそのまま束縛できるため、呼び出し側の変更は不要だった。
+- **価値または懸念:** 同期コールバックの借用型化により、これらのヘッダの利用者は `std::function` の所有コストと `<functional>` の型定義への依存を断てる。残余リスクは空関数を渡す将来の呼び出し側で `bad_function_call` 例外から `ArtifactFunctionRef::invoke` の `std::abort` へ挙動が変わる点（現行呼び出し側には該当なし）。
+- **次に確認すべきこと:** (a) ビルド許可後に `FallbackPolicyStandaloneTest`・`SpatialGridStandaloneTest` とBoidsSwarmSystemを含むターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ85件を一括再実行し、併せて上記2ファイルの `<functional>` 除去可否を再判定する。(c) パラメータ監査で保存側に分類された93件のうち、同期ヘルパー経由のものを精査して移行可能集合を広げるか、所有型 `ArtifactFunction` への移行（move-only化の影響調査込み）かを判断する。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は呼び出し側の全数grepと文脈確認、差分レビューのみ。
