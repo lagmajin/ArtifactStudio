@@ -1710,6 +1710,16 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `BackgroundTaskWorkerPoolContractTest` を含むターゲットでコンパイル・テスト確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りの保存側分類93件のうち同期ヘルパー経由分の精査と、所有型 `ArtifactFunction` 移行の判断。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証はオーバーライド・呼び出し側の全数grepと文脈確認、差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 13 — ブロック再判定（1件解消）とNamedVector/Array中核化の設計
+
+- **関連:** `ArtifactCore/include/Thread/BackgroundTaskSamples.ixx`、`include/Core/ArtifactArray.ixx`、`include/Container/NamedVector.ixx`、保護テスト `tests/ArtifactCore/ArtifactArrayContractTest.cpp`（845行）・`NamedVectorStandaloneTest.cpp`（374行）。
+- **確認できた事実:** (1) ブロック中77件の再判定では作業中ブロッカーが不変だったため大半は解消せず、Slice 12で `std::function` 使用がゼロになった `BackgroundTaskSamples.ixx` の `<functional>` が新たに安全となった（下流借用側なし）。残ブロックは `<functional>` 12・`<vector>` 8・`<string>` 20・`<memory>` 37。(2) `Array<T>` は全inlineで、`rebuildStorage<Builder>` の入れ子テンプレートが insert/remove/replace ごとにラムダと共にインスタンス化される。`NamedVector<T>` は839行全inlineで記録・デバッグ機構まで型ごとにインスタンス化される。(3) 保護テストは両者とも揃っており、`ArtifactString.cpp` のような `.cpp` module実装ユニット方式（`module;`＋`module Core.X;`）が既存の前例として存在する。
+- **実施したこと:** `BackgroundTaskSamples.ixx` から `<functional>` を除去。`NamedVector`/`Array` の中核化は下記の設計記録のみで、コード変更はしていない（ビルド禁止下では検証手段が無く、テンプレート部品の挙動等価性を担保できないため）。
+- **設計（次に実装するための確定事項）:** (1) `Array<T>` はレイアウト不変（`data_/size_/capacity_` のみ）で、非テンプレート中核を `.cpp` module実装ユニットへ切り出す。中核は確保・解放・容量計算・破棄範囲・移動/コピー構築範囲（例外時の構築済み掃除込み）・再確保・挿入/削除/置換を `void*`＋要素サイズ＋アライメント＋関数ポインタ表（破棄/移動構築/コピー構築の3サンク）で操作する。サンク表は型ごとに3つの1行サンクを生成する薄いテンプレートのみインスタンス化し、`nothrow move` フラグも表に持たせる。高速路（容量内append・要素アクセス・swap）はヘッダ内inlineのまま残す。例外安全性は現在の `rebuildStorage` の捕捉→掃除→再送出セマンティクスを中核側でそのまま再現する。(2) `NamedVector<T>` は非テンプレート基底（名前/ドメイン/所有者/カウンタ/最終変更記録/履歴8件リング/デバッグノート/要素サイズ/型名）を抽出し、記録・スナップショット・デバッグノート登録を基底メソッド化する。派生側は `Array<T>` 値と型付き操作、チェックポイント復元のみに縮小する。スナップショットは基底がサイズ/容量/要素サイズ/型名を受け取って組み立てる。(3) 順序は Array中核→NamedVector基底の順で、各段階で対応する契約テストを実行すること。モジュール分割（デバッグAPIの別モジュール化）は第二段階として計測後に判断する。
+- **価値または懸念:** 型ごとのインスタンス化コストが「薄いラッパ＋サンク表」に縮小し、コンパイルエラーも中核の非テンプレート部では発生しなくなる。懸念は再確保まわりの例外時掃除の等価性で、契約テストの網羅が前提条件になる。
+- **次に確認すべきこと:** (a) ビルド許可後に上記テスト群を実行できる状態で設計(1)の実装に着手する。(b) 作業中ブロッカーのコミット後にブロック中77件を再実行。(c) 保存側93件の精査（同期ヘルパー経由分の切り分け）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は作業状態・トークン・到達性の再確認と差分レビューのみ。設計の等価性は未検証。
+
 ## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
 
 - **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。
