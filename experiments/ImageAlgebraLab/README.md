@@ -12,6 +12,10 @@
 
 [画像エフェクト合成理論 08 — FMA と中間保存の丸め位置](proof_compiler/Mixed.md)
 
+[画像エフェクト合成理論 09 — Detail の非線形応答と近似誤差](proof_compiler/Nonlinear.md)
+
+[画像エフェクト合成理論 10〜12 — 候補探索、HLSL 生成、GPU 照合](proof_compiler/SearchGpu.md)
+
 [実験75〜77 確定フレームのシェーダー特殊化](phase75/README.md)
 
 [実験71〜74 独立Compute Queueでの先読み](phase71/README.md)
