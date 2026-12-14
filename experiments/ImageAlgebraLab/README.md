@@ -1,5 +1,17 @@
 # Image Algebra Engine • 研究ノート 2026-12-14
 
+[画像エフェクト合成理論 — 単一の分離核に還元できる必要十分条件と FoldCS の証明](CompositionTheory.md)
+
+[画像エフェクト合成理論 02 — Detail と Over の条件付き分解、反例、入力範囲](DetailTheory.md)
+
+[画像エフェクト合成理論 03 — 分岐と再合流の証明、Warm/Cool の単一核化](DagTheory.md)
+
+[画像エフェクト合成理論 04〜06 — 同値判定、近似誤差上限、有理数コンパイラ](proof_compiler/README.md)
+
+[画像エフェクト合成理論 07 — FP32 丸めを含む置換判定](proof_compiler/FP32.md)
+
+[画像エフェクト合成理論 08 — FMA と中間保存の丸め位置](proof_compiler/Mixed.md)
+
 [実験75〜77 確定フレームのシェーダー特殊化](phase75/README.md)
 
 [実験71〜74 独立Compute Queueでの先読み](phase71/README.md)
