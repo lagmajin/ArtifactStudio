@@ -1747,6 +1747,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionContractTest` と LayerEditor系ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施。特にconst呼び出し演算子と既存の非const呼び出しの曖昧性が無いこと）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（精密候補の残りとコピー使用があるもの）の扱い判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査（構築・受け渡し・コピー有無の全数確認）と差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 18 — 残存メンバ家族の精密監査と移行（計16メンバ追加）
+
+- **関連:** `ArtifactCore/src/Collaborate/CollaborationSessionAdapter.cppm`、`include/EnvironmentVariable/TokenExpansion.ixx`、`include/Grid/ArtifactGridSystem.ixx`、`Artifact/src/Widgets/ArtifactAudioMixerControls.cpp`、`src/Widgets/Asset/ArtifactAssetBrowserPresentation.cpp`、`src/Widgets/Render/ArtifactViewOrientationWidget.cpp`、`include/Widgets/Render/ArtifactCompositionCleanup.ixx`+`src/Widgets/Render/ArtifactCompositionCleanup.cpp`、`include/Widgets/LayerEditorRenderScheduler.ixx`+`src/Widgets/LayerEditorRenderScheduler.cpp`、`src/Widgets/AudioMixerWidget.cpp`、`include/Widgets/PropertyEditor/ArtifactPropertyEditor.ixx`（import補完のみ）。
+- **確認できた事実:** (1) ブロック中ヘッダ77件のブロッカーは依然全て作業中のため、再監査でも解消はなかった。(2) 包含クラス単位の精密監査で、CollaborationSessionAdapter（コピー削除明示＋セッタmove代入）、ExpansionContext（構築・const&受け渡し・テストでのラムダ代入のみ）、GridDescriptor（customGeneratorは代入サイト自体が存在せず無害）、AudioPanKnobWidget/AudioRoutingButton（セッタmove＋bool/同期呼び出し）、RecentFolderButton、ViewOrientationWidgetの2コールバック、ViewportLayoutButton、LayerEditorRenderScheduler（`execute_ = nullptr` を含む）は全て証明可能だった。一方で `snapshotSink_`（ロック下コピーアウト）、`PropertyLink`・`PieMenuItem`・`RenderJobRequest`（実コピーあり）、`ArtifactScriptCompositionApi`（コピー捕捉あり）、作業中ファイル内のサイトは引き続き除外した。(3) Slice 17で宣言側まで移行済みだった `ArtifactPropertyEditor.ixx` に `import Core.ArtifactFunction;` が欠けていたことを発見し補完した（ビルド未実施のため顕在化していなかった潜在的な不整合）。
+- **実施したこと:** 上記家族のメンバ計16件と対応するセッタ/コンストラクタ引数を `ArtifactFunction` へ移行し、各ファイルへimportを追加。作業中ファイルと混在する宣言側の不整合（PropertyEditorのimport欠落）も併せて是正した。
+- **価値または懸念:** ウィジェット/アダプタ系の「セッタmove代入＋boolチェック＋同期呼び出し」パターンは所有型へそのまま移行できることが広く確認できた。逆にコピーアウト・コピー捕捉・値コピーのパターンは型の見た目からは判別できず、サイトごとの文脈確認が引き続き前提になる。
+- **次に確認すべきこと:** (a) ビルド許可後に該当ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（InputOperatorのAction等、getter経由コピーの有無を確認したもの）の扱い判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査と差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 17 — メンバサイト精密監査の続き（4家族16メンバを移行）
 
 - **関連:** `Artifact/include/Widgets/AudioMixerWidget.ixx/.cpp` 程、`include/Widgets/PropertyEditor/ArtifactPropertyEditor.ixx/.cpp`、`include/Widgets/Render/TransformGizmo.ixx/.cpp`、`src/Tool/AIDSL/include/AIToolDSL/DSLTypes.ixx` + `src/DSLParser.cpp`。精密監査の明細は一時領域 `slice16_member_audit.json` と再走査出力。
