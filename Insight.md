@@ -1747,6 +1747,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionContractTest` と LayerEditor系ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施。特にconst呼び出し演算子と既存の非const呼び出しの曖昧性が無いこと）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（精密候補の残りとコピー使用があるもの）の扱い判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査（構築・受け渡し・コピー有無の全数確認）と差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 17 — メンバサイト精密監査の続き（4家族16メンバを移行）
+
+- **関連:** `Artifact/include/Widgets/AudioMixerWidget.ixx/.cpp` 程、`include/Widgets/PropertyEditor/ArtifactPropertyEditor.ixx/.cpp`、`include/Widgets/Render/TransformGizmo.ixx/.cpp`、`src/Tool/AIDSL/include/AIToolDSL/DSLTypes.ixx` + `src/DSLParser.cpp`。精密監査の明細は一時領域 `slice16_member_audit.json` と再走査出力。
+- **確認できた事実:** (1) 名前衝突でRISKに埋もれていたサイトを包含クラス単位で再監査した結果、AudioMixerWidget系（コンストラクタ初期化＋bool/同期呼び出し）、ArtifactPropertyEditorRowWidgetのハンドラ10件（セッタでmove代入＋同期呼び出し）、TransformGizmoの `gridSnapFunction_`（セッタ代入＋同期呼び出し、値コピーの使用なし）、AIDSLInterpreterの実行系2件（セッタでmove代入＋同期呼び出し、クラスはunique_ptrメンバ持ちでコピー不可）が証明可能な候補となった。(2) 一方 `BackgroundTaskWorkerPool::snapshotSink_` はロック下でメンバをコピーアウトしてから呼ぶパターン（再入回避）のため所有型化できない。`RenderJobRequest` はキューやマップへのコピー挿入が実在し、`PropertyLink` と `PieMenuItem` もコピーが実在する。`ArtifactScriptCompositionApi` は登録時にメンバをコピー捕捉する使用が多数ある。`ArtifactRenderQueueServiceImpl` 系は作業中ファイルのため対象外とした。
+- **実施したこと:** 上記4家族のメンバ計16件（コンストラクタ引数・セッタ引数を含む）とセッタ/コンストラクタ定義を `ArtifactCore::ArtifactFunction` へ移行し、各ヘッダへ `import Core.ArtifactFunction;` を追加した。作業中差分と混在する2ファイル（`ArtifactPropertyEditor.cpp`、`DSLParser.cpp`）は自分のハンクのみを選別してステージした。
+- **価値または懸念:** ウィジェットのハンドラメンバは「セッタでmove代入＋boolチェック＋同期呼び出し」という型が支配的で、所有型への移行がそのまま適用できる。逆にコピーアウトやコピー捕捉のパターンは所有型と相性が悪く、サイトごとの見分けが引き続き必要。
+- **次に確認すべきこと:** (a) ビルド許可後に該当ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（CollaborationSessionAdapterコールバック群、Widget系の残り、コピー使用を伴うものは現行維持の判断）。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査と差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
 
 - **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。
