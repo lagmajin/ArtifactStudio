@@ -1747,6 +1747,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionContractTest` と LayerEditor系ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施。特にconst呼び出し演算子と既存の非const呼び出しの曖昧性が無いこと）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（精密候補の残りとコピー使用があるもの）の扱い判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査（構築・受け渡し・コピー有無の全数確認）と差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 20 — 型別名経由家族の移行（MediaPlayback/スクリプト/Crash/EditSession/FrameCache）
+
+- **関連:** `ArtifactCore/include/Media/MediaPlaybackController.ixx` + `src/Media/MediaPlaybackController.cpp`、`include/Script/{CSharpScriptEngine,AngelScript/AngelScriptEngine,Python/PythonEngine}.ixx` + `src/Script/Python/PythonEngine.cpp`、`include/Diagnostics/CrashHandler.ixx`、`include/Command/EditSession.ixx`、`Artifact/include/Render/ArtifactFrameCache.ixx`、`src/Composition/ArtifactCompositionPlaybackController.cpp`。
+- **確認できた事実:** (1) ブロック中ヘッダ77件のブロッカーは依然全て作業中だった。(2) メンバサイトの残り家族は、型別名（`using XCallback = std::function<...>`）を経由するものが中心で、別名の差し替えによりセッタ・メンバ・呼び出し側を一括で所有型へ移せることを確認した。いずれもセッタはmove代入（MediaPlaybackとPythonEngineはコピー代入だったためmove化を併せて実施）、使用はboolチェック＋同期呼び出しのみ、セッタ呼び出し側はラムダ/関数ポインタ/空初期化のみだった。(3) `BackgroundTaskWorkerPool::snapshotSink_` はロック下でのコピーアウトが残るため対象外とした。`UndoManager` 系コマンドは実装ファイルが作業中のため見送り。
+- **実施したこと:** 上記家族の別名9件（MediaPlayback 4件、スクリプトエンジン共通別名3ファイル、CrashCallback、BroadcastCallback、RenderCallback）と `outputMonitorCallback_` メンバ1件を `ArtifactFunction` へ移行し、各所へimportを追加した。
+- **価値または懸念:** 型別名で間接化されたコールバックは、別名行の変更だけで全使用箇所を所有型へ寄せられる。逆に別名の利用側にコピーが混ざると影響範囲が広いため、移行時は別名の使用箇所全数の確認が引き続き必要。
+- **次に確認すべきこと:** (a) ビルド許可後に該当ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（Collaboration系の残り、コピーアウト/コピー捕捉パターンの継続監視）。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査と差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 19 — InputOperator/RenderQueue/CollabWebSocketメンバの移行
 
 - **関連:** `ArtifactCore/include/UI/InputOperator.ixx`、`src/Network/CollaborationWebSocket.cpp`、`Artifact/src/Widgets/Render/ArtifactRenderQueuePresentation.cpp`。
