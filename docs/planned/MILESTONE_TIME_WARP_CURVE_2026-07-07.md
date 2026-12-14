@@ -1,21 +1,25 @@
 # M-TWC-1 Time Warp Curve on Clips Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-07-07
 最終更新: 2026-08-15
 ステータス: TimeRemap／Curve Editor／Time Warp raster effect は部分実装、clip 単位 TimeWarpCurve と timeline overlay は未実装
 対象: `ArtifactCore/include/Time/TimeRemap.ixx`,
-      `ArtifactCore/src/Time/TimeRemap.cppm`,
+      `ArtifactCore/src/Time/TimeRemap.cpp`,
       `ArtifactCore/include/Animation/AnimatableValue.ixx`,
-      `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm`,
-      `Artifact/src/Widgets/ArtifactTimelineWidget.cppm`,
-      `Artifact/src/Widgets/ArtifactCurveEditorWidget.cppm`
+      `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`,
+      `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`,
+      `Artifact/src/Widgets/ArtifactCurveEditorWidget.cpp`
 位置づけ: Maya の Time Warp Curve / MotionBuilder の Retime を Artifact タイムラインに移植。
           クリップ単位で非破壊の時間歪曲カーブを適用し、Speed Ramp / 逆再生 / Freeze を実現。
 参照:
 - `ArtifactCore/include/Time/TimeRemap.ixx`（実装済み: `sourceTimeAt(outputTime)`）
-- `ArtifactCore/src/Time/TimeRemap.cppm`（実装済み）
+- `ArtifactCore/src/Time/TimeRemap.cpp`（実装済み）
 - `docs/planned/MILESTONE_TIMELINE_DESIGN_AUDIT_2026-07-04.md`（Time Warp Curve ❌, Speed Point ❌）
-- `Artifact/src/Widgets/ArtifactCurveEditorWidget.cppm`（speed/value graph 表示）
+- `Artifact/src/Widgets/ArtifactCurveEditorWidget.cpp`（speed/value graph 表示）
 
 ---
 
@@ -50,7 +54,7 @@
 
 | 資産 | ファイル | 内容 |
 |---|---|---|
-| `TimeRemap` | `ArtifactCore/src/Time/TimeRemap.cppm` | `sourceTimeAt(outputTime)` 評価。実装済み |
+| `TimeRemap` | `ArtifactCore/src/Time/TimeRemap.cpp` | `sourceTimeAt(outputTime)` 評価。実装済み |
 | `AnimatableValue<float>` | `ArtifactCore/include/Animation/AnimatableValue.ixx` | Time Warp Curve のキーフレームとして流用可能 |
 | `ArtifactCurveEditorWidget` | `ArtifactCurveEditorWidget.cppm` | speed/value graph 表示。`sampleSpeedGraph()` 実装済み |
 | `ArtifactTimelineTrackPainterView` | `ArtifactTimelineTrackPainterView.cppm` | owner-draw クリップ描画。クリップ上への追加描画可能 |

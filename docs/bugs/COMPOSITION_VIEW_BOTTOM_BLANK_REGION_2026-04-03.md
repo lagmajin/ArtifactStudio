@@ -1,5 +1,7 @@
 # コンポジションビュー下部が描画されない領域になる問題 (2026-04-03)
 
+**最終更新:** 2026-04-03
+
 ## 症状
 
 Composition Viewer の下側およそ 200px が、
@@ -117,10 +119,10 @@ const float origViewH = viewportH;
 
 ## 関連ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 
 ## 次の確認ポイント
 

@@ -1,5 +1,9 @@
 # MILESTONE: Effect Browser + Curve Editor Completion
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 **最終更新**: 2026-08-15
 **日付**: 2026-08-04
 **現状**: Effect Palette は検索付き一覧と D&D MIME 生成まで実装済みで、LayerPanel 側にも効果追加処理がある。ただしカテゴリツリー、ダブルクリック適用、履歴・お気に入り・プリセット表示は未実装で、効果 D&D の実操作経路は要確認。Curve Editor は専用ウィジェット、値/速度グラフ、キー・接線編集、プロパティ書き戻しと Undo 境界のコードが存在するが、ビルド・ランタイム検証は未実施。DopeSheet は `ArtifactTimelineKeyframeModel` でデータ収集・変形基盤がある一方、表示ウィジェットは非編集の QListWidget。
@@ -394,12 +398,12 @@ void ArtifactEffectPalette::showPresetsForEffect(const QString& effectId) {
 | P1 | 新規 `Artifact/src/Widgets/Effects/ArtifactEffectPalette.cppm` | パレットウィジェット本体 |
 | P1 | 新規 `Artifact/include/Widgets/Effects/ArtifactEffectPalette.ixx` | インターフェース |
 | P1 | `Artifact/src/Widgets/Layer/ArtifactLayerPanelWidget.cppm` | dropEvent 追加 (~5行) |
-| P1 | `Artifact/src/AppMain.cppm` | パレットを Dock に登録 |
+| P1 | `Artifact/src/AppMain.cpp` | パレットを Dock に登録 |
 | P2 | `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cppm` | CE コードのビルドデバッグ |
 | P2 | `Artifact/src/Widgets/Timeline/ArtifactCurveEditorWidget.cppm` | 接線・キー操作の Undo/Redo 修正 |
 | P3 | 新規 `Artifact/src/Widgets/Timeline/ArtifactDopeSheetEditor.cppm` | 編集可能 DopeSheet |
 | P3 | `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cppm` | unified モード切替 |
-| P4 | `Artifact/src/Service/ArtifactEffectService.cppm` | お気に入り・履歴管理 |
+| P4 | `Artifact/src/Service/ArtifactEffectService.cpp` | お気に入り・履歴管理 |
 | P4 | `Artifact/src/Widgets/Effects/ArtifactEffectPalette.cppm` | お気に入り・履歴・プリセット表示 |
 
 ## 優先度・工数

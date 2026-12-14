@@ -1,5 +1,7 @@
 # 画像レイヤー 1 枚が重い原因仮説 (2026-03-25)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 単純な画像 1 枚をコンポジットエディタに表示するだけで動作が重い。
@@ -180,10 +182,10 @@ GPU ブレンド不要の場合（画像 1 枚、opacity=1、Normal ブレンド
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Layer/ArtifactImageLayer.cppm` | 46-85 | loadFromPath (プリフェッチ) |
-| `Artifact/src/Layer/ArtifactImageLayer.cppm` | 154-199 | toQImage (キャッシュ取得) |
-| `Artifact/src/Layer/ArtifactImageLayer.cppm` | 135-152 | draw (描画呼び出し) |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 1261-1396 | drawSpriteTransformed |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 1272-1306 | テクスチャキャッシュ (問題箇所) |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 1362-1407 | GPU ブレンドパス |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 1410-1446 | フォールバックパス |
+| `Artifact/src/Layer/ArtifactImageLayer.cpp` | 46-85 | loadFromPath (プリフェッチ) |
+| `Artifact/src/Layer/ArtifactImageLayer.cpp` | 154-199 | toQImage (キャッシュ取得) |
+| `Artifact/src/Layer/ArtifactImageLayer.cpp` | 135-152 | draw (描画呼び出し) |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 1261-1396 | drawSpriteTransformed |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 1272-1306 | テクスチャキャッシュ (問題箇所) |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 1362-1407 | GPU ブレンドパス |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 1410-1446 | フォールバックパス |

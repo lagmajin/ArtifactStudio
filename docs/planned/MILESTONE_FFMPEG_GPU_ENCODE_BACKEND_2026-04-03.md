@@ -20,8 +20,8 @@ GPU surface からの直接エンコードを含む経路を指す。
 
 ## Scope
 
-- `ArtifactCore/src/Image/FFmpegEncoder.cppm` 拡張
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm` 設定追加
+- `ArtifactCore/src/Image/FFmpegEncoder.cpp` 拡張
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp` 設定追加
 - `Artifact/src/Widgets/Render/RenderQueueManagerWidget.cpp` UI 拡張
 - `ArtifactCore/src/Graphics` の texture / frame bridge
 - `Artifact/src/Service` の encode profile 管理

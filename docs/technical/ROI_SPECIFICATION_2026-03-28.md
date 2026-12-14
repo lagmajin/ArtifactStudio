@@ -1,5 +1,7 @@
 # ROI (Region of Interest) 仕様書
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 仕様確定  
 **関連コンポーネント:** RenderPipeline, EffectPipeline, CompositionRenderer

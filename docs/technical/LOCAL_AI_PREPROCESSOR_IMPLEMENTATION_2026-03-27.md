@@ -1,5 +1,7 @@
 # ローカル AI プリプロセッサー実装レポート (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 **作成日:** 2026-03-27  
 **ステータス:** 実装完了  
 **関連コンポーネント:** LlamaLocalAgent, AIClient, LocalAIAgent
@@ -130,7 +132,7 @@ public:
 
 ### 2.3 LlamaLocalAgent 実装
 
-**ファイル:** `ArtifactCore/src/AI/LlamaLocalAgent.cppm`
+**ファイル:** `ArtifactCore/src/AI/LlamaLocalAgent.cpp`
 
 #### 質問分類ロジック
 
@@ -212,7 +214,7 @@ if (match.hasMatch()) {
 
 ### 4.1 フィルタリングパターン
 
-**ファイル:** `ArtifactCore/src/AI/LlamaLocalAgent.cppm`
+**ファイル:** `ArtifactCore/src/AI/LlamaLocalAgent.cpp`
 
 ```cpp
 QString LlamaLocalAgent::filterSensitiveInfo(const QString& text) {
@@ -347,8 +349,8 @@ QString LlamaLocalAgent::filterSensitiveInfo(const QString& text) {
 ## 7. 関連ドキュメント
 
 - `ArtifactCore/include/AI/LocalAIAgent.ixx` - インターフェース定義
-- `ArtifactCore/src/AI/LlamaLocalAgent.cppm` - 実装
-- `Artifact/src/AI/AIClient.cppm` - クライアント
+- `ArtifactCore/src/AI/LlamaLocalAgent.cpp` - 実装
+- `Artifact/src/AI/AIClient.cpp` - クライアント
 - `Artifact/include/Widgets/AIChatWidget.ixx` - UI
 
 ---
@@ -358,8 +360,8 @@ QString LlamaLocalAgent::filterSensitiveInfo(const QString& text) {
 | ファイル | 変更行数 | 内容 |
 |---------|---------|------|
 | `ArtifactCore/include/AI/LocalAIAgent.ixx` | +40 行 | LocalAnalysisResult, 新規メソッド |
-| `ArtifactCore/src/AI/LlamaLocalAgent.cppm` | +200 行 | analyzeUserQuestion 実装 |
-| `Artifact/src/AI/AIClient.cppm` | +80 行 | プリプロセッサー連携 |
+| `ArtifactCore/src/AI/LlamaLocalAgent.cpp` | +200 行 | analyzeUserQuestion 実装 |
+| `Artifact/src/AI/AIClient.cpp` | +80 行 | プリプロセッサー連携 |
 
 ---
 

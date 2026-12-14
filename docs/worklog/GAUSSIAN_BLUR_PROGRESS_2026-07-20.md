@@ -1,5 +1,7 @@
 # Gaussian Blur Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 `glsl-fast-gaussian-blur` を参考に、separable Gaussian Blur の GPU compute shader 資産を追加した。

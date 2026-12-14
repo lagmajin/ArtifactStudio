@@ -128,7 +128,7 @@ Project View、Asset Browser、Inspector / Property Editor、Components、Effect
 - `docs/WIDGET_MAP.md`
 - `docs/planned/MILESTONE_TOP_LEVEL_WIDGET_ARCHITECTURE_2026-07-13.md`
 - `docs/planned/MILESTONE_WORKSPACE_MANAGER_2026-03-29.md`
-- `docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`
+- `docs/archived/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`
 
 ## 検証方針
 

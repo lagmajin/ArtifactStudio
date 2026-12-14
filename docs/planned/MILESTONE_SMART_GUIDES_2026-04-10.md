@@ -1,5 +1,7 @@
 # スマートガイドシステムの実装
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **マイルストーン**: M-CO-4 Smart Guides System
 **作成日**: 2026-04-10
@@ -50,7 +52,7 @@ After Effects のスマートガイド機能を再現し、レイヤー配置時
 - 高DPI対応
 
 ### 実装場所
-- `Artifact/src/Core/Guides/ArtifactSmartGuidesManager.cppm` (新規)
+- `Artifact/src/Core/Guides/ArtifactSmartGuidesManager.cpp` (新規)
 - UI統合: コンポジションエディタ
 
 ## 技術的考慮

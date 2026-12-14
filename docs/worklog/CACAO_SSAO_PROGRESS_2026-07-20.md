@@ -1,5 +1,7 @@
 # CACAO / SSAO Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 FidelityFX CACAO を参考に、depth＋normal 入力の軽量 screen-space AO pass を追加した。

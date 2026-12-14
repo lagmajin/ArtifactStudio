@@ -1,16 +1,18 @@
 # M-INTERACT-1 Pen / Touch / Joystick 入力 Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-06-16
 **最終更新:** 2026-08-15
 ステータス: Tablet の pressure／tilt 経路は実装済み、Touch／Multi-touch／Joystick は未実装
-対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
+対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`,
-      `Artifact/src/Tool/ArtifactToolManager.cppm`,
+      `Artifact/src/Tool/ArtifactToolManager.cpp`,
       `Artifact/src/Tool/ArtifactTool.cppm`,
-      `Artifact/src/Widgets/ArtifactMainWindow.cppm`,
+      `Artifact/src/Widgets/ArtifactMainWindow.cpp`,
       `Artifact/src/Input/*`,
-      `Artifact/src/Service/ApplicationService.cppm`
+      `Artifact/src/Service/ApplicationService.cpp`
 位置づけ: `REPORT_APP_PERF_BOTTLENECK_2026-06-16.md` で 0 hit だった **Tablet / Touch / Joystick** 入力に対応する。
 参照:
 - `docs/analysis/REPORT_APP_PERF_BOTTLENECK_2026-06-16.md`

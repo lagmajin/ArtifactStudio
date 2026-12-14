@@ -2,10 +2,12 @@
 
 # マイルストーン: Project Health Problem View Phase 2
 
+**最終更新:** 2026-11-10
+
 **作成日:** 2026-05-25  
 **ステータス:** 計画中  
 **優先度:** 高  
-**関連:** `docs/DIAGNOSTIC_SYSTEM_MILESTONE.md`, `docs/DIAGNOSTIC_SYSTEM_BACKLOG.md`, `Artifact\docs\MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md`
+**関連:** `docs/planned/DIAGNOSTIC_SYSTEM_MILESTONE.md`, `docs/planned/DIAGNOSTIC_SYSTEM_BACKLOG.md`, `Artifact\docs\MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md`
 
 ---
 

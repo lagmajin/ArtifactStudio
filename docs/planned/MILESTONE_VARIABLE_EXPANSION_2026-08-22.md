@@ -33,11 +33,11 @@
 | ファイル | 内容 |
 |---|---|
 | `ArtifactCore/include|src/EnvironmentVariable/*` | `EnvironmentVariableManager` に `QReadWriteLock` 追加（レンダースレッドからの読み取り安全化）＋ `revision()` 世代カウンタ（setVariable/clear/loadFromSystemEnvironment で increment、将来のキャッシュ無効化契機） |
-| `ArtifactCore/src/Property/AbstractProperty.cppm` | `evaluateValue` の式成功 return と通常値 return で、String 型＋マーカー含有時に `expandTokens` を通す。ガードは `$` 包含チェックのみ（ホットパス影響ゼロ）。外部オーバーライドは展開しない |
-| `Artifact/src/Layer/ArtifactImageLayer.cppm` | `loadFromPath` 入口で展開。**メンバにはテンプレートを保持**しファイル IO のみ展開結果（保存 JSON もテンプレート維持） |
-| `Artifact/src/Layer/ArtifactAudioLayer.cppm` | 同上 |
-| `Artifact/src/Layer/Artifact3DModelLayer.cppm` | 同上（`loadFromFile`） |
-| `Artifact/src/Project/ArtifactProjectImporter.cppm` | プロジェクトオープン時に `$PROJECT_DIR` / `$PROJECT_NAME` / `$PROJECT_FILE` を env マネージャへ登録 |
+| `ArtifactCore/src/Property/AbstractProperty.cpp` | `evaluateValue` の式成功 return と通常値 return で、String 型＋マーカー含有時に `expandTokens` を通す。ガードは `$` 包含チェックのみ（ホットパス影響ゼロ）。外部オーバーライドは展開しない |
+| `Artifact/src/Layer/ArtifactImageLayer.cpp` | `loadFromPath` 入口で展開。**メンバにはテンプレートを保持**しファイル IO のみ展開結果（保存 JSON もテンプレート維持） |
+| `Artifact/src/Layer/ArtifactAudioLayer.cpp` | 同上 |
+| `Artifact/src/Layer/Artifact3DModelLayer.cpp` | 同上（`loadFromFile`） |
+| `Artifact/src/Project/ArtifactProjectImporter.cpp` | プロジェクトオープン時に `$PROJECT_DIR` / `$PROJECT_NAME` / `$PROJECT_FILE` を env マネージャへ登録 |
 | `tests/ArtifactCore/CMakeLists.txt` | `ArtifactCoreTokenExpansionTest` 登録 |
 
 ### テスト

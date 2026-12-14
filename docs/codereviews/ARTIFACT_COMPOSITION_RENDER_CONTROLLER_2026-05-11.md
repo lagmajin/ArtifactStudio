@@ -5,9 +5,9 @@
 **Date:** 2026-05-11
 **Reviewer:** Kilo AI
 **Files Reviewed:**
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderWidget.ixx`
-- `docs/COMPOSITION_EDITOR_CONTRACT.md`
+- `docs/technical/COMPOSITION_EDITOR_CONTRACT.md`
 
 ## Summary
 

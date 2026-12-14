@@ -1,5 +1,7 @@
 # リグシステム UI 対応タスク一覧
 
+**最終更新:** 2026-08-03
+
 **日付**: 2026-08-01
 **前提**: `Rig2D.ixx` / `Rig2D.cppm` に SmartBoneController, SkinMesh, PoseSnapshot 実装済み
 

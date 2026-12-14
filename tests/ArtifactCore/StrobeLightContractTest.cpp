@@ -3,7 +3,8 @@
 #include <array>
 #include <limits>
 
-import ImageProcessing.StrobeLight;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

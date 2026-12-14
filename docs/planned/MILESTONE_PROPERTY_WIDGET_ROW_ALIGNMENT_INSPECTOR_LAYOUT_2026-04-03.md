@@ -25,8 +25,8 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
 - `Artifact/src/Widgets/PropertyEditor/*`
 - `Artifact/docs/PROPERTY_EDITOR_AUDIT_2026-03-11.md`
 - `docs/planned/MILESTONE_PROPERTY_WIDGET_UPDATE_CLEANUP_THEME_2026-04-02.md`
@@ -146,11 +146,11 @@
 
 ## First Targets
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
 - `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditorRowWidget.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/AppMain.cpp`
 
 ## Current Status
 

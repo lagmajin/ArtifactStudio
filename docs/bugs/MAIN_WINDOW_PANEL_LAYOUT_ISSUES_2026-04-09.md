@@ -1,8 +1,10 @@
 # Main Window Panel Layout Issues (2026-04-09)
 
+**最終更新:** 2026-04-09
+
 現在のメインウィンドウ周りで、レイアウトの余白配分に関する気になる点を 2 件まとめたメモ。
 
-対象の主戦場は `Artifact/src/Widgets/ArtifactMainWindow.cppm` と、その中央に載る各 dock / central panel。
+対象の主戦場は `Artifact/src/Widgets/ArtifactMainWindow.cpp` と、その中央に載る各 dock / central panel。
 
 ---
 

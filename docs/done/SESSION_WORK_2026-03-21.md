@@ -42,7 +42,7 @@
 - `#include <QMouseEvent>` 追加
 - `handleMousePress(const QPointF&)` → `handleMousePress(QMouseEvent*)` にシグネチャ変更
 
-#### `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+#### `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `import Artifact.Layers.Selection.Manager;` 追加
 - `handleMousePress` にレイヤー選択ロジック追加:
   - Gizmo ヒットテストを先に処理
@@ -51,7 +51,7 @@
   - ミスしたら `clearSelection()` で選択解除
   - Gizmo のターゲットレイヤーも連動更新
 
-#### `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+#### `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `controller_->handleMousePress(event->position())` → `controller_->handleMousePress(event)` に変更
 - Gizmo ドラッグ有無に関わらず `event->accept()` で確定
 
@@ -125,7 +125,7 @@
 描画ループは `isActiveAt(currentFrame)` でフィルタするが、ヒットテストはしていなかった。クリップ範囲外のレイヤーもヒット対象になっていた。
 
 ### 修正ファイル
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ### 変更内容
 - `isActiveAt(currentFrame)` フィルタ追加（描画ループと条件一致）
@@ -168,8 +168,8 @@ impl_->scroll->viewport()->installEventFilter(dragFilter);
 |---|---|
 | `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm` | zoom 同期修正 |
 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx` | handleMousePress シグネチャ変更 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | ヒットテスト選択 + isActiveAt |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | handleMousePress 呼び出し変更 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | ヒットテスト選択 + isActiveAt |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | handleMousePress 呼び出し変更 |
 | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx` | 18種シェーダ登録 + opacity CB |
 | `ArtifactCore/include/Graphics/Shader/HLSL/Blend/*.hlsl` (14新規) | ブレンドシェーダ |
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | D&D 修正 + ビューポート転送 |

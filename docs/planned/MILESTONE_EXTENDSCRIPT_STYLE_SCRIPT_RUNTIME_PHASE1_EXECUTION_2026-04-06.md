@@ -2,6 +2,10 @@
 
 # Milestone: ExtendScript-Style Script Runtime Phase 1 Execution
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 ## Static Audit (2026-07-25)
 
 Phase 1 の要求に対して、`ScriptRuntime` が host-facing facade として実装され、`ScriptHostSnapshot`（app/version/project/composition/working directory/selection）、文字列・ファイル実行、logger、success/error/位置情報を提供している。`ScriptContext` は変数表と AST cache を持ち、`BuiltinScriptVM` は context 付き評価と timeout 引数、エラー状態を公開する。
@@ -100,8 +104,8 @@ Acceptable outcome:
 - `ArtifactCore/include/Script/Engine/Context/ScriptContext.ixx`
 - `ArtifactCore/include/Script/Engine/BuiltinScriptVM.ixx`
 - `ArtifactCore/include/Script/Python/PythonEngine.ixx`
-- `Artifact/src/Script/ArtifactPythonHookManager.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cppm`
+- `Artifact/src/Script/ArtifactPythonHookManager.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cpp`
 
 ## Notes
 

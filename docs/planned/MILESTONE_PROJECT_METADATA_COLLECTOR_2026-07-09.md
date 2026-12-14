@@ -83,7 +83,7 @@ Phase 2 (Statistics Collector migration) and the Phase 3 asset/file integration 
 - `ArtifactCore/include/Project/MetadataCollector.ixx`（新規: Collector 契約 + MetadataReport）
 - `Artifact/include/Project/ArtifactProjectStatistics.ixx`（Collector 化）
 - `Artifact/include/Project/ArtifactProjectPackager.ixx`（getAllExternalFiles を Collector 化）
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`（usedAssets を基盤経由へ）
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`（usedAssets を基盤経由へ）
 - `Artifact/include/Project/ArtifactProjectCleanupTool.ixx`（collectUsed を基盤経由へ）
 - 連携: `MILESTONE_FONT_USAGE_REPORT_2026-07-09`（Font Collector として実装）
 
@@ -191,7 +191,7 @@ Packager / usedAssets / CleanupTool の収集を統合する。
 - `Artifact/include/Project/ArtifactProjectStatistics.ixx`
 - `Artifact/include/Project/ArtifactProjectPackager.ixx`
 - `Artifact/include/Project/ArtifactProjectCleanupTool.ixx`
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`（usedAssets）
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`（usedAssets）
 - `Artifact/include/Project/ArtifactProjectHealthChecker.ixx`（将来的な載せ替え候補）
 - `ArtifactCore/include/Project/ProjectVisitor.ixx`（新規）
 - `ArtifactCore/include/Project/MetadataCollector.ixx`（新規）

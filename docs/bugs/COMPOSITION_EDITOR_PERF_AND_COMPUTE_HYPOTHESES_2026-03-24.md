@@ -1,5 +1,7 @@
 # コンポジションエディタ重さ / CS 合成不全 調査メモ (2026-03-24)
 
+**最終更新:** 2026-03-25
+
 ## 対象
 
 - `ArtifactCompositionEditor`
@@ -32,7 +34,7 @@
 
 ### 1. GPU ブレンド前に CPU サーフェス化が入る
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `137`: `qImageToCvMat`
 - `155`: `effect->applyCPUOnly`
@@ -44,11 +46,11 @@ effect / mask がある場合は CPU 側で画像加工してから描画して�
 
 ### 2. 動画も最終的には `QImage` として扱われる
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `257`: `videoLayer->currentFrameToQImage()`
 
-`Artifact/src/Layer/ArtifactVideoLayer.cppm`
+`Artifact/src/Layer/ArtifactVideoLayer.cpp`
 
 - `388`: `decodeCurrentFrame()`
 - `437-438`: `QtConcurrent::run(... getVideoFrameAtFrameDirect(...))`
@@ -59,7 +61,7 @@ effect / mask がある場合は CPU 側で画像加工してから描画して�
 
 ### 3. transformed sprite は `QImage` の cacheKey 依存で GPU テクスチャを作る
 
-`Artifact/src/Render/PrimitiveRenderer2D.cppm`
+`Artifact/src/Render/PrimitiveRenderer2D.cpp`
 
 - `1233`: `drawSpriteTransformed(..., const QTransform&, const QImage&, ...)`
 - `1244`: `image.cacheKey()`
@@ -78,7 +80,7 @@ effect / mask がある場合は CPU 側で画像加工してから描画して�
 
 ### 4. Preview Quality は実レンダー解像度を下げていない
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `371`: `renderPipeline_.initialize(... cw, ch, RenderConfig::PipelineFormat)`
 - `576-586`: `setViewportSize()` は `previewDownsample_` を viewport にだけ反映
@@ -89,7 +91,7 @@ effect / mask がある場合は CPU 側で画像加工してから描画して�
 
 ### 5. 再描画トリガーが多い
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `434`: `projectChanged` で再同期
 - `452`, `673`: 各 layer の `changed` を購読
@@ -97,7 +99,7 @@ effect / mask がある場合は CPU 側で画像加工してから描画して�
 - `828`, `875`, `1001`: マスク編集中に `selectedLayer->changed()`
 - `1038`: hover 頂点検出でも `renderOneFrame()`
 
-`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 - `506`: `currentCompositionChanged`
 - `521`: `projectChanged`
@@ -107,7 +109,7 @@ Editor 本体と controller の両方で composition 追従をしており、`se
 
 ### 6. 毎フレーム明示的に `flush/present`
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `1134-1135`
 - `1409-1416`
@@ -181,7 +183,7 @@ upload と compute と present が混ざる現状ではボトルネックを悪�
 - `70-71`, `97-98`, ...: `SrcTex[id.xy]`, `DstTex[id.xy]`
 - `78`, `103`, `127`, ...: `OutTex[id.xy]`
 
-`ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+`ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`
 
 - `169`: `makeDispatchAttribs(64, 8, 1)`
 - `171-172`: `(Width + 7) / 8`, `(Height + 7) / 8`
@@ -196,12 +198,12 @@ composition size が 8 の倍数でない場合、範囲外アクセスで失敗
 
 有力。
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `1236`: `blendPipeline_->blend(...)`
 - `1244`: `renderPipeline_.swapAccumAndTemp()`
 
-`Artifact/src/Render/ArtifactRenderLayerPipeline.cppm`
+`Artifact/src/Render/ArtifactRenderLayerPipeline.cpp`
 
 - `222-224`: `std::swap(impl_->accum_, impl_->temp_)`
 
@@ -213,7 +215,7 @@ Diligent の内部状態追跡とズレる可能性がある。
 
 有力。
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `1173`: `const bool pipelineEnabled = renderPipeline_.ready() && blendPipelineReady_;`
 
@@ -222,7 +224,7 @@ Diligent の内部状態追跡とズレる可能性がある。
 
 ### 仮説 4: `blendDirect()` は壊れているが、現状本件の主因ではない
 
-`ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+`ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`
 
 - `179`: `blendDirect(...)`
 
@@ -298,7 +300,7 @@ Diligent の内部状態追跡とズレる可能性がある。
 
 #### 1. `CompositionRenderer` は composition space をほぼ `canvasSize` でしか持っていない
 
-`Artifact/src/Render/CompositionRenderer.cppm`
+`Artifact/src/Render/CompositionRenderer.cpp`
 
 - `12`: `SetCompositionSize(width, height)`
 - `22`: `ApplyCompositionSpace()`
@@ -312,7 +314,7 @@ Diligent の内部状態追跡とズレる可能性がある。
 
 #### 2. `previewDownsample_` は viewport だけを変え、composition RT サイズは変えていない
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `610-620`: `setViewportSize()`
 - `617-618`: `width / previewDownsample_`, `height / previewDownsample_`
@@ -327,7 +329,7 @@ composition 自体の基準サイズは常に `cw`, `ch` のまま扱ってい�
 
 #### 3. `CS` 経路の最後だけ、fallback と違う表示責務を持っている
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `1341`: `renderer_->drawSprite(0, 0, cw, ch, renderPipeline_.accumSRV())`
 
@@ -420,7 +422,7 @@ layer 単位の描画と viewport 反映が一続きで見え方を作ってい�
 
 ### gizmo 側で今回あわせて確認できたこと
 
-`ArtifactCore/src/Animation/AnimatableTransform3D.cppm`
+`ArtifactCore/src/Animation/AnimatableTransform3D.cpp`
 
 - `136`, `145`, `152`, `160`, ...: `FramePosition frame(time.rescaledTo(24));`
 
@@ -613,14 +615,14 @@ validation で以下が確認された。
 
 ### 変更済みの関連ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`
-- `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`
+- `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp`
 - `Artifact/include/Render/RenderConfig.ixx`
 - `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx`
-- `Artifact/src/Render/DiligentDeviceManager.cppm`
+- `Artifact/src/Render/DiligentDeviceManager.cpp`
 
 ### 次に見るべきポイント
 
@@ -803,7 +805,7 @@ After Effects 的に、
 
 ### 原因
 
-`COORDINATE_SYSTEMS.md` の変換式:
+`docs/archived/COORDINATE_SYSTEMS.md` の変換式:
 
 ```
 ndcPos = (viewPos / screenSize) * 2.0 - 1.0
@@ -862,7 +864,7 @@ CS on/off で同一の表示結果になる。
 
 ### 関連ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - CS パス (`pipelineEnabled` ブロック) にオフスクリーン座標系の保存・設定・復元を追加
 
 ## 2026-03-25 追加修正: GPU viewport クリッピングとレイヤー操作パフォーマンス
@@ -902,7 +904,7 @@ offscreen RT (1920×1080) に描画しても、GPU viewport はホストウィ�
 
 ### 変更ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - オフスクリーン描画前後に `ctx->SetViewports` (GPU viewport rect) を追加
 - `Artifact/src/Service/ArtifactProjectService.cpp`
   - `setLayerVisible/Locked/Solo` で `notifyProjectMutation` → `Q_EMIT layer->changed()`
@@ -961,7 +963,7 @@ offscreen RT (1920×1080) に描画しても、GPU viewport はホストウィ�
 
 関連ファイル:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ## 2026-03-25 追加対応: CS path のクロップ対策
 
@@ -982,4 +984,4 @@ offscreen RT (1920×1080) に描画しても、GPU viewport はホストウィ�
 
 関連ファイル:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`

@@ -1,14 +1,16 @@
 # M-AK-1 Auto-Keying + Keying Sets + Ghosting Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-07-07
 **最終更新:** 2026-08-15
 ステータス: In Progress（Auto-Key／Keying Set／Timeline Ghosting 実装済み、Motion Trail 等を継続）
 対象: `ArtifactCore/include/Animation/AnimatableValue.ixx`,
       `ArtifactCore/include/Animation/AnimatableTransform2D.ixx`,
       `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`,
-      `Artifact/src/Widgets/ArtifactTimelineWidget.cppm`,
-      `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
+      `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`,
+      `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
       `Artifact/src/Widgets/ArtifactPlaybackShortcuts.cppm`
 位置づけ: Maya の Auto-Keying / Keying Set / Ghosting を 2D モーションデザインに移植。
           アニメーション作業のループ効率を大幅に向上させる基盤機能群。
@@ -17,7 +19,7 @@
 - `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md` (Roving Keyframes / Motion Sketch)
 - `ArtifactCore/include/Animation/AnimatableValue.ixx`
 - `Artifact/src/Widgets/ArtifactPlaybackShortcuts.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` (Onion Skin 既存)
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` (Onion Skin 既存)
 
 ## 2026-08-15 現行コード監査
 
@@ -77,7 +79,7 @@ Key Selected（選択チャンネルのみ）と組み合わせて使う。
 
 Implementation note:
 
-- `Artifact/src/Service/ArtifactPlaybackShortcuts.cppm` では `J/K/L` が shuttle 系に割り当て済み
+- `Artifact/src/Service/ArtifactPlaybackShortcuts.cpp` では `J/K/L` が shuttle 系に割り当て済み
 - `ArtifactCore/include/UI/ShortcutBindings.ixx` には `AnimationGoToNextKeyframe` / `AnimationGoToPreviousKeyframe` が既にある
 - そのため Phase 4 の keyframe jump は、既存 shuttle を壊さない経路で追加するのが前提になる
 - Ghosting は `ArtifactCompositionRenderController.cppm` の onion-skin 経路が土台なので、timeline ghosting はそこから派生した表示面として実装する
@@ -128,11 +130,11 @@ Suggested first slice:
 
 Current implementation note:
 
-- `Artifact/src/Widgets/ArtifactPropertyWidgetShared.cppm` で auto-key と keying set のガードを property commit path に接続済み
-- `Artifact/src/Widgets/ArtifactTimelineWidget.cppm` で playhead key insertion / frame key editing も同じ keying set ルールに接続済み
-- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cppm` で Auto-Key toggle, Ghosting toggle, Ghosting frame count / opacity, `All Keyable / Transform Only / Custom` の設定面を追加済み
+- `Artifact/src/Widgets/ArtifactPropertyWidgetShared.cpp` で auto-key と keying set のガードを property commit path に接続済み
+- `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` で playhead key insertion / frame key editing も同じ keying set ルールに接続済み
+- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cpp` で Auto-Key toggle, Ghosting toggle, Ghosting frame count / opacity, `All Keyable / Transform Only / Custom` の設定面を追加済み
 - Custom keying set は `UI/Timeline/CustomKeyingSetPropertyPaths` に保存し、プロパティ名の allowlist として使う
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm` にプレイヘッド周辺の薄い ghost marker 表示を settings-driven で追加済み
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp` にプレイヘッド周辺の薄い ghost marker 表示を settings-driven で追加済み
 - ghosting の frame count / opacity は settings で調整可能になり、描画側はその値を直接参照する
 - 次の確認点は、`Transform Only` / `Custom` の実運用で抜け道がないかと、ghosting の描画面をどこまで既存 onion-skin から流用するかに絞る
 

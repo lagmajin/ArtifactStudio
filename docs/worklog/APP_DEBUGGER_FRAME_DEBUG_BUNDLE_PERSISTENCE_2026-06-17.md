@@ -1,5 +1,7 @@
 # App Debugger / Frame Debug Bundle Persistence Worklog - 2026-06-17
 
+**最終更新:** 2026-06-17
+
 ## Goal
 
 `App Debugger` の `Frame Debug` 系を、単発の snapshot 表示ではなく、再起動後も追える診断面に寄せる。
@@ -14,7 +16,7 @@
 
 ### App Debugger bundle persistence
 
-- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
   - `FrameDebugBundle` を `Temp/ArtifactStudio/frame-debug-bundle.json` に自動保存するようにした
   - `ARTIFACT_FRAME_DEBUG_BUNDLE_FILE` があれば保存先を上書きできるようにした
   - 起動時に bundle を復元するようにした
@@ -26,7 +28,7 @@
 
 ### Frame Debug view wording
 
-- `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cpp`
   - 冒頭に read-only inspector であることを明示した
   - tooltip で `App Debugger` に戻って比較・履歴を追う導線を補足した
 
@@ -51,5 +53,5 @@
 ## Related
 
 - `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_2026-04-20.md`
-- `docs/planned/MILESTONE_APP_DEBUGGER_REPORT_SHARE_BUNDLE_2026-04-24.md`
-- `docs/planned/MILESTONE_APP_DEBUGGER_SESSION_HISTORY_COMPARISON_2026-04-24.md`
+- `docs/archived/MILESTONE_APP_DEBUGGER_REPORT_SHARE_BUNDLE_2026-04-24.md`
+- `docs/archived/MILESTONE_APP_DEBUGGER_SESSION_HISTORY_COMPARISON_2026-04-24.md`

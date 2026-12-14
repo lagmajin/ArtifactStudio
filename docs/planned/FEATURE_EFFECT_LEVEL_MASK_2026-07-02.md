@@ -1,5 +1,9 @@
 # エフェクト単位の個別マスク設定
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-07-14
+
 **作成日:** 2026-07-02
 **状態:** 実装済み・実機未確認
 
@@ -81,8 +85,8 @@ class ArtifactAbstractEffect {
 
 ## 参考
 
-- 現在のレイヤーマスク実装: `Artifact/src/Mask/LayerMask.cppm`
-- 現在のエフェクトパイプライン: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` `buildRasterizedSurfaceBuffer()`
+- 現在のレイヤーマスク実装: `Artifact/src/Mask/LayerMask.cpp`
+- 現在のエフェクトパイプライン: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` `buildRasterizedSurfaceBuffer()`
 - エフェクト抽象: `Artifact/include/Effects/ArtifactAbstractEffect.ixx`
 
 ## 実装状況メモ (2026-07-13)

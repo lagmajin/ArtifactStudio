@@ -1,7 +1,7 @@
 # MILESTONE_EXTERNAL_CONTROL_MIDI_OSC_2026-07-25
 
 **ステータス:** Partial（MIDI/OSC 入力基盤 + Artifact 起動配線を実装済み。設定 UI、追加メッセージ型、非 Windows backend、runtime 検証は未完了）
-**対象:** `ArtifactCore/include/Control/MidiInput.ixx`, `ArtifactCore/src/Control/MidiInput.cppm`, `ArtifactCore/include/Control/OscInput.ixx`, `ArtifactCore/src/Control/OscInput.cppm`, `Artifact/src/Service/ArtifactProjectService.cppm`
+**対象:** `ArtifactCore/include/Control/MidiInput.ixx`, `ArtifactCore/src/Control/MidiInput.cpp`, `ArtifactCore/include/Control/OscInput.ixx`, `ArtifactCore/src/Control/OscInput.cpp`, `Artifact/src/Service/ArtifactProjectService.cpp`
 **位置づけ:** ExternalControlManager の MIDI/OSC 入力バックエンドを実装。
 **作成日:** 2026-07-25
 **最終更新:** 2026-08-21
@@ -48,9 +48,9 @@ ExternalControlManager はアドレスベースのマッピングと値変換パ
 | ファイル | 変更 |
 |----------|------|
 | `ArtifactCore/include/Control/MidiInput.ixx` | 新規 (~60行) |
-| `ArtifactCore/src/Control/MidiInput.cppm` | 新規 (~170行) |
+| `ArtifactCore/src/Control/MidiInput.cpp` | 新規 (~170行) |
 | `ArtifactCore/include/Control/OscInput.ixx` | 新規 (~50行) |
-| `ArtifactCore/src/Control/OscInput.cppm` | 新規 (~150行) |
+| `ArtifactCore/src/Control/OscInput.cpp` | 新規 (~150行) |
 
 ## 5. 統合パス
 

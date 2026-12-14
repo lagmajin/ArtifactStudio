@@ -1,5 +1,7 @@
 # Render Recovery & Layer Identity 実装レポート (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 **作成日:** 2026-03-27  
 **ステータス:** 実装完了  
 **関連コンポーネント:** ArtifactRenderQueueService, ArtifactLayerPanelWidget
@@ -267,7 +269,7 @@ else p.fillRect(4, y, width() - 4, rowH, (i % 2 == 0) ? QColor(42, 42, 42) : QCo
 | ファイル | 変更行数 | 内容 |
 |---------|---------|------|
 | `Artifact/include/Render/ArtifactRenderQueueService.ixx` | +12 行 | FailedFrameInfo 構造体と API 宣言 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | +80 行 | FailedFrameDetector クラスと実装 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | +80 行 | FailedFrameDetector クラスと実装 |
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | +40 行 | getLayerTypeColor 関数と paintEvent 修正 |
 
 ---

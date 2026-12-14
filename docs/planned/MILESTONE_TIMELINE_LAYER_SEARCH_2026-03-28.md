@@ -95,9 +95,9 @@ Phase 1〜2 相当は実装済み。`ArtifactLayerPanelWidget` は filter text �
 
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
-- `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cppm`
+- `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md`
 
 ---

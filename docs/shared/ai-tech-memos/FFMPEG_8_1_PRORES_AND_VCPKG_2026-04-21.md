@@ -1,5 +1,7 @@
 # FFmpeg 8.1 / ProRes / vcpkg
 
+**最終更新:** 2026-04-21
+
 > 2026-04-21
 
 ## Summary
@@ -15,7 +17,7 @@
 - `C:\vcpkg` の `ports/ffmpeg/vcpkg.json` は `version: 8.1`, `port-version: 2`
 - `avcodec_send_frame()` / `avcodec_receive_packet()` 系が現行の encode API
 - `ArtifactCore/include/Video/FFMpegEncoder.ixx` の設定は `videoCodec / container / preset / crf / profile / zerolatency` まで
-- `ArtifactCore/src/Image/FFmpegEncoder.cppm` は ProRes を `profile` 文字列から pix_fmt と profile 番号へ畳み込んでいる
+- `ArtifactCore/src/Image/FFmpegEncoder.cpp` は ProRes を `profile` 文字列から pix_fmt と profile 番号へ畳み込んでいる
 
 ## Risks
 

@@ -1,5 +1,7 @@
 # Milestone: Accessibility and Left-Handed UI Support (M-ACC-1)
 
+**ステータス:** In Progress
+
 **マイルストーンID**: M-ACC-1
 **作成日**: 2026-06-28
 **最終更新:** 2026-08-15
@@ -322,14 +324,14 @@ Phase 3 では、より広い範囲へ展開し、既存の操作習慣を壊さ
 
 | 区分 | ファイル | 変更内容 |
 |---|---|---|
-| **変更候補** | `Artifact/src/Widgets/ArtifactMainWindow.cppm` | 補助 UI の配置切替、メニュー出し位置の基点調整 |
-| **変更候補** | `Artifact/src/Widgets/ArtifactMenuBar.cppm` | メニュー重心の調整 |
-| **変更候補** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm` | ヒット領域や補助表示の調整 |
+| **変更候補** | `Artifact/src/Widgets/ArtifactMainWindow.cpp` | 補助 UI の配置切替、メニュー出し位置の基点調整 |
+| **変更候補** | `Artifact/src/Widgets/ArtifactMenuBar.cpp` | メニュー重心の調整 |
+| **変更候補** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp` | ヒット領域や補助表示の調整 |
 | **変更候補** | `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp` | ハンドル、操作領域、視認性の補助 |
-| **変更候補** | `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | 折りたたみ、操作密度、補助表示 |
-| **変更候補** | `Artifact/src/Service/ArtifactProjectService.cppm` | アクセシビリティ設定の永続化 |
+| **変更候補** | `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | 折りたたみ、操作密度、補助表示 |
+| **変更候補** | `Artifact/src/Service/ArtifactProjectService.cpp` | アクセシビリティ設定の永続化 |
 | **新規候補** | `Artifact/include/Settings/AccessibilitySettings.ixx` | 利き手・補助設定の共通定義 |
-| **新規候補** | `Artifact/src/Settings/AccessibilitySettings.cppm` | 設定実装 |
+| **新規候補** | `Artifact/src/Settings/AccessibilitySettings.cpp` | 設定実装 |
 
 ---
 

@@ -1,5 +1,7 @@
 # ニューラルテクスチャ圧縮 (NTC) 導入可能性調査
 
+**最終更新:** 2026-07-28
+
 - 日付: 2026-07-27
 - 種別: 技術調査 / 導入可否分析
 - 対象: NVIDIA RTX Neural Texture Compression SDK (RTXNTC) v0.9.2 BETA

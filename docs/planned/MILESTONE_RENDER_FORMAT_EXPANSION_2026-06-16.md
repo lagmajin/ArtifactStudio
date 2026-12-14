@@ -1,24 +1,28 @@
 # M-EXPORT-1 Render Format Expansion Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: format／preset／image sequence／audio-only の基盤実装済み、codec 網羅性と実機出力検証待ち
-対象: `ArtifactCore/src/Video/AbstractEncoder.cppm`,
+対象: `ArtifactCore/src/Video/AbstractEncoder.cpp`,
       `ArtifactCore/src/Video/FFMpegEncoder*`,
       `ArtifactCore/src/Video/EncoderSetting*`,
       `ArtifactCore/src/Video/FFMpegAudioEncoder*`,
       `Artifact/src/Service/ArtifactRenderQueueService.cppm`,
       `Artifact/src/Widgets/Render/RenderQueueManagerWidget.cppm`,
       `Artifact/src/Widgets/Render/ArtifactRenderOutputSettingDialog.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`
+      `Artifact/src/Project/ArtifactProjectManager.cpp`
 位置づけ: 既存の H.264 / MP4 中心の export を **Image sequence / ProRes / HAP / WebM / AV1 / OGG / Opus / FLAC / Audio-only** に拡張する foundation。
 参照:
 - `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md` §2.11
 - `docs/analysis/DESIRED_IMPORT_FORMATS_2026-04-19.md`
 - `docs/planned/RENDER_QUEUE_MANAGER_GAP_ANALYSIS_2026-04-13.md` (画像シーケンス / 音声 / テンプレ export)
 - `docs/planned/MILESTONE_RENDER_QUEUE_2026-03-22.md`
-- `docs/planned/MILESTONE_RENDER_QUEUE_ENCODING_2026-04-01.md`
-- `docs/planned/MILESTONE_RENDER_QUEUE_GPU_BACKEND_2026-04-03.md`
+- `docs/archived/MILESTONE_RENDER_QUEUE_ENCODING_2026-04-01.md`
+- `docs/archived/MILESTONE_RENDER_QUEUE_GPU_BACKEND_2026-04-03.md`
 - `docs/planned/MILESTONE_RENDER_FARM_DESIGN_2026-06-16.md` (Phase 1 で out-of-process encoder)
 - `docs/planned/MILESTONE_OCIO_INTEGRATION_2026-06-16.md` (export display role)
 
@@ -59,7 +63,7 @@
 
 ### 2.1 既存資産
 
-- `ArtifactCore/src/Video/AbstractEncoder.cppm` — encoder 抽象基底
+- `ArtifactCore/src/Video/AbstractEncoder.cpp` — encoder 抽象基底
 - `ArtifactCore/src/Video/FFMpegEncoder*` — FFmpeg 経由の encoder (H.264 / MP4 中心)
 - `ArtifactCore/src/Video/EncoderSetting*` — encoder 設定
 - `ArtifactCore/src/Video/FFMpegAudioEncoder*` — 音声 encoder
@@ -100,7 +104,7 @@
 
 ### 3.1 Encoder Kind 拡張
 
-`ArtifactCore/src/Video/AbstractEncoder.cppm` を拡張:
+`ArtifactCore/src/Video/AbstractEncoder.cpp` を拡張:
 
 ```cpp
 enum class EncoderKind {

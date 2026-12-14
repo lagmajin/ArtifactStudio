@@ -18,7 +18,7 @@
 - `ArtifactAbstractEffect` は `ComputeMode::CPU/GPU/AUTO` と GPU implementation fallback を持つが、creative effect 全体がこの bridge に接続されているわけではない
 - `CreativeEffectManager` は effect stack を順に `process()` する既存経路を維持しており、creative effect ID単位の parity 契約はまだない
 - `ShaderManager` / `Graphics.Compute` / `LayerBlendPipeline` は既に HLSL の実行基盤を持っている
-- `docs/EFFECT_SYSTEM_SPECIFICATION.md` には effect のカテゴリと将来の GPU 化方針があるが、backend 分離の実装計画はまだ薄い
+- `docs/spec/EFFECT_SYSTEM_SPECIFICATION.md` には effect のカテゴリと将来の GPU 化方針があるが、backend 分離の実装計画はまだ薄い
 
 ## 方針
 
@@ -103,12 +103,12 @@ HLSL 版は CPU の自動変換ではなく、同じ parameter schema を使う�
 
 ## 関連
 
-- [docs/EFFECT_SYSTEM_SPECIFICATION.md](/x:/Dev/ArtifactStudio/docs/EFFECT_SYSTEM_SPECIFICATION.md)
-- [ArtifactCore/src/Graphics/Effect/CreativeEffect.cppm](/x:/Dev/ArtifactStudio/ArtifactCore/src/Graphics/Effect/CreativeEffect.cppm)
-- [ArtifactCore/src/Graphics/Effect/CreativeEffectManager.cppm](/x:/Dev/ArtifactStudio/ArtifactCore/src/Graphics/Effect/CreativeEffectManager.cppm)
-- [ArtifactCore/src/Graphics/Effect/CreativeEffectFactory.cppm](/x:/Dev/ArtifactStudio/ArtifactCore/src/Graphics/Effect/CreativeEffectFactory.cppm)
-- [Artifact/src/Render/ShaderManager.cppm](/x:/Dev/ArtifactStudio/Artifact/src/Render/ShaderManager.cppm)
-- [ArtifactCore/src/Graphics/Compute.cppm](/x:/Dev/ArtifactStudio/ArtifactCore/src/Graphics/Compute.cppm)
+- [docs/spec/EFFECT_SYSTEM_SPECIFICATION.md](../spec/EFFECT_SYSTEM_SPECIFICATION.md)
+- [ArtifactCore/src/Graphics/Effect/CreativeEffect.cppm](../../ArtifactCore/src/Graphics/Effect/CreativeEffect.cpp)
+- [ArtifactCore/src/Graphics/Effect/CreativeEffectManager.cppm](../../ArtifactCore/src/Graphics/Effect/CreativeEffectManager.cpp)
+- [ArtifactCore/src/Graphics/Effect/CreativeEffectFactory.cppm](../../ArtifactCore/src/Graphics/Effect/CreativeEffectFactory.cpp)
+- [Artifact/src/Render/ShaderManager.cppm](../../Artifact/src/Render/ShaderManager.cpp)
+- [ArtifactCore/src/Graphics/Compute.cppm](../../ArtifactCore/src/Graphics/Compute.cpp)
 
 ## 2026-07-25 実装監査
 

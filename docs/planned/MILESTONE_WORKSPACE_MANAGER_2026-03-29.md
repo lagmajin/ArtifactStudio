@@ -1,5 +1,7 @@
 # Milestone: Workspace Manager (2026-03-29)
 
+**最終更新:** 2026-08-16
+
 **Status:** Implemented
 **Goal:** カスタムワークスペースレイアウトの保存/読込。
 用途別にパネル配置を切り替えられるようにする。
@@ -20,7 +22,7 @@
 ## 実装
 
 ### 1. WorkspaceManager
-- `Artifact/src/Core/ArtifactWorkspaceManager.cppm` に実装済み
+- `Artifact/src/Core/ArtifactWorkspaceManager.cpp` に実装済み
 - Qt ADS の `saveState()` / `restoreState()` と `QMainWindow` の状態を JSON で保存
 - `workspace_session.json` と `Presets/*.json` を使い分ける
 - 実際の workspace mode は `Default / Import / Layout / Animation / VFX / Compositing / Text / Export / Debug / Audio`
@@ -42,9 +44,9 @@
 
 ## 現在の実装メモ
 
-- 起動時の復元は [Artifact/src/AppMain.cppm](/X:/Dev/ArtifactStudio/Artifact/src/AppMain.cppm) で呼ばれている
-- メニュー統合は [Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm](/X:/Dev/ArtifactStudio/Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm)
-- 既存の `WorkspaceMode` は [Artifact/src/Widgets/ArtifactMainWindow.cppm](/X:/Dev/ArtifactStudio/Artifact/src/Widgets/ArtifactMainWindow.cppm) と [Artifact/src/Widgets/ArtifactToolBar.cppm](/X:/Dev/ArtifactStudio/Artifact/src/Widgets/ArtifactToolBar.cppm) が担当
+- 起動時の復元は [Artifact/src/AppMain.cppm](../../Artifact/src/AppMain.cpp) で呼ばれている
+- メニュー統合は [Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm](../../Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp)
+- 既存の `WorkspaceMode` は [Artifact/src/Widgets/ArtifactMainWindow.cppm](../../Artifact/src/Widgets/ArtifactMainWindow.cpp) と [Artifact/src/Widgets/ArtifactToolBar.cppm](../../Artifact/src/Widgets/ArtifactToolBar.cpp) が担当
 
 この文書は「未実装計画」ではなく、`ArtifactWorkspaceManager` の責務メモとして残すのが適切。
 
@@ -56,7 +58,7 @@
 
 ただし本ドキュメントの記述には差分がある。`ArtifactWorkspaceManager` 自身が保存する `UiLayoutState` は現在 geometry が中心で、コメントにもある通り `QMainWindow::saveState()` は使わず、dock 配置は `AppMain` の `main_window_layout.cbor` 保存系が担当する。さらに `restoreSession()` の呼び出しはメニュー操作に限られ、起動時に自動復元する呼び出しは確認できない。したがって「保存／読込の基盤は実装済み」だが、「WorkspaceManager が ADS 配置を JSON で一元管理し、起動時デフォルト／セッション復元まで完了」という当初記述は未達として整理する。
 
-確認範囲: `Artifact/src/Core/ArtifactWorkspaceManager.cppm`、`Artifact/src/AppMain.cppm`、`Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Core/ArtifactWorkspaceManager.cpp`、`Artifact/src/AppMain.cpp`、`Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`。ビルド・実機操作による動作確認は未実施。
 
 ## Update 2026-08-15
 

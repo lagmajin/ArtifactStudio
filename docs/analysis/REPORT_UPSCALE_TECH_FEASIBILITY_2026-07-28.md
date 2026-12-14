@@ -1,5 +1,7 @@
 # 調査メモ: アップスケール技術の導入可否 — 2026-07-28
 
+**最終更新:** 2026-07-28
+
 **作成日:** 2026-07-28
 **ステータス:** 調査メモ（実装未着手）
 **関連:** `docs/planned/PROPOSAL_RENDER_EXPORT_EFFICIENCY_2026-07-28.md`（書き出しパイプラインへの組込先）
@@ -29,7 +31,7 @@
 ### 2.2 ONNX Runtime + DirectML（導入済み）
 
 - `vcpkg.json` に `onnxruntime` (features: `directml`)、overlay port あり（`vcpkg-overlays/ports/onnxruntime/`）
-- `ArtifactCore/src/AI/OnnxDmlLocalAgent.cppm`（`Core.AI.OnnxDmlAgent`）に `Ort::Env` + DML provider の初期化実装が既にある（`ARTIFACT_HAS_ONNX_DML_BACKEND` ガード）
+- `ArtifactCore/src/AI/OnnxDmlLocalAgent.cpp`（`Core.AI.OnnxDmlAgent`）に `Ort::Env` + DML provider の初期化実装が既にある（`ARTIFACT_HAS_ONNX_DML_BACKEND` ガード）
 - → ML 超解像モデル（ONNX）を動かす実行基盤は**新規依存ゼロ**で使える
 
 ### 2.3 プレビュー動的解像度

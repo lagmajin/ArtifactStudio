@@ -4,7 +4,7 @@
 #include <cstddef>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.TimeDisplacement;
+import Artifact.Effect.Distort.TimeDisplacement;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

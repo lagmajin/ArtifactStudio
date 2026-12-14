@@ -1,5 +1,7 @@
 # Bug Fix: Composition Background & Clear Color (2026-04-10)
 
+**最終更新:** 2026-04-11
+
 ## 対象バグ
 
 1. **COMPOSITION_FILL_NOT_VISIBLE** — コンポジション領域が背景色で塗りつぶされない
@@ -54,7 +56,7 @@ PSO が null なら全ての solid rect 描画がサイレントに no-op にな
 
 ## 変更ファイル
 
-### `Artifact/src/Render/DiligentDeviceManager.cppm`
+### `Artifact/src/Render/DiligentDeviceManager.cpp`
 - **カスタムウィンドウクラス追加**: `RenderHwndProc` + `ensureRenderWindowClass()`
   - `WM_ERASEBKGND` → `return 1`
   - `WM_PAINT` → `BeginPaint/EndPaint` のみ
@@ -70,11 +72,11 @@ PSO が null なら全ての solid rect 描画がサイレントに no-op にな
 ### `Artifact/include/Render/ArtifactIRenderer.ixx`
 - `hasSwapChain()` アクセサ追加。
 
-### `Artifact/src/Render/ArtifactIRenderer.cppm`
+### `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `hasSwapChain()` 実装追加。
 - `recreateSwapChain()`: `!swapChain` 時に `createSwapChain()` へフォールバック。
 
-### `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+### `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `recreateSwapChain()`: `!hasSwapChain()` 時に `createSwapChain()` を呼ぶ。
 - `renderOneFrameImpl()`: スワップチェーン未作成時の早期リターンを追加。
 

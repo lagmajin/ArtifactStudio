@@ -1,5 +1,7 @@
 # 不具合調査記録: Diligent ビューア — レイヤー非表示＆不透明度が連動しない
 
+**最終更新:** 2026-03-20
+
 ## 報告
 
 メインウィンドウ中央のレイヤービューパネル（Diligent バックエンド `CompositionViewport`）の描画が、プロパティパネルで変更したレイヤーの **非表示 (visible)** と **不透明度 (opacity)** に連動しない。
@@ -26,7 +28,7 @@ PropertyWidget / LayerPanel
 
 ### 原因 1: `ArtifactSolidImageLayer::draw` — opacity 未使用 ★主因
 
-**ファイル:** `Artifact/src/Layer/ArtifactSolidImageLayer.cppm` (line 79–86)
+**ファイル:** `Artifact/src/Layer/ArtifactSolidImageLayer.cpp` (line 79–86)
 
 ```cpp
 // 修正前
@@ -38,7 +40,7 @@ renderer->drawSolidRect(pos, size, impl_->color_);
 
 ### 原因 2: `ArtifactTextLayer::draw` — opacity 未使用 ★主因
 
-**ファイル:** `Artifact/src/Layer/ArtifactTextLayer.cppm` (line 306)
+**ファイル:** `Artifact/src/Layer/ArtifactTextLayer.cpp` (line 306)
 
 ```cpp
 // 修正前
@@ -50,7 +52,7 @@ renderer->drawSprite(0, 0, w, h, impl_->renderedImage_);
 
 ### 原因 3: `ArtifactVideoLayer::draw` — opacity 未使用 ★主因
 
-**ファイル:** `Artifact/src/Layer/ArtifactVideoLayer.cppm` (line 603)
+**ファイル:** `Artifact/src/Layer/ArtifactVideoLayer.cpp` (line 603)
 
 ```cpp
 // 修正前
@@ -63,7 +65,7 @@ renderer->drawSprite(0, 0, w, h, impl_->currentQImage_);
 
 ### 原因 4: `setOpacity` — `changed()` の二重発火
 
-**ファイル:** `Artifact/src/Layer/ArtifactAbstractLayer.cppm` (line 1041–1049)
+**ファイル:** `Artifact/src/Layer/ArtifactAbstractLayer.cpp` (line 1041–1049)
 
 ```cpp
 // 修正前
@@ -77,7 +79,7 @@ Q_EMIT changed();                // ← 2回目の発火（冗長）
 
 ### 原因 5: 新規レイヤーのシグナル未接続
 
-**ファイル:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 `setComposition()` は呼び出し時点で存在するレイヤーにのみ `changed → renderOneFrame` を接続する。`setComposition()` 後に追加されたレイヤーは `changed()` シグナルが未接続のため、プロパティ変更が描画に反映されない。
 
@@ -101,11 +103,11 @@ Q_EMIT changed();                // ← 2回目の発火（冗長）
 
 | ファイル | 変更内容 |
 |---|---|
-| `Artifact/src/Layer/ArtifactSolidImageLayer.cppm` | `draw()` に `this->opacity()` を追加 |
-| `Artifact/src/Layer/ArtifactTextLayer.cppm` | `draw()` に `this->opacity()` を追加 |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | `draw()` に `this->opacity()` を追加 |
-| `Artifact/src/Layer/ArtifactAbstractLayer.cppm` | `setOpacity` の二重 `changed()` 発火を修正 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 新規レイヤーの `changed` シグナル自動接続を追加 |
+| `Artifact/src/Layer/ArtifactSolidImageLayer.cpp` | `draw()` に `this->opacity()` を追加 |
+| `Artifact/src/Layer/ArtifactTextLayer.cpp` | `draw()` に `this->opacity()` を追加 |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | `draw()` に `this->opacity()` を追加 |
+| `Artifact/src/Layer/ArtifactAbstractLayer.cpp` | `setOpacity` の二重 `changed()` 発火を修正 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 新規レイヤーの `changed` シグナル自動接続を追加 |
 
 ---
 

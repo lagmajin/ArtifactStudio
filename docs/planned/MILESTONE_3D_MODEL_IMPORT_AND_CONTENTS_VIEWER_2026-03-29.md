@@ -1,5 +1,7 @@
 # マイルストーン: 3D Model Import and Contents Viewer Integration
 
+**ステータス:** In Progress
+
 > 2026-03-29 作成
 
 **最終更新:** 2026-08-21
@@ -155,11 +157,11 @@ Project / Asset から 3D review までの導線を短くする。
 
 ## 連携先
 
-- `ArtifactCore/src/Geometry/MeshImporter.cppm`
-- `ArtifactCore/src/File/FileTypeDetector.cppm`
+- `ArtifactCore/src/Geometry/MeshImporter.cpp`
+- `ArtifactCore/src/File/FileTypeDetector.cpp`
 - `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp`
-- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cppm`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cpp`
+- `Artifact/src/AppMain.cpp`
 
 ---
 

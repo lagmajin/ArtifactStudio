@@ -21,7 +21,7 @@
 | WP-5 Color-Managed | ❌ 未着手 | `FFMpegVideoDecoder::makeCpuVideoFrameFromFrame()` が `meta.color` を一切埋めない。`AVFrame` の `color_range`/`colorspace`/`color_primaries`/`color_trc` を読むコードなし。`VideoFrameColorInfo` が decode 時に populate されない |
 | WP-7 QImage Retirement | ❌ 未達 | 上記 CPU fallback により「hot path が QImage を要しない」という検証項目が未達。`toQImage()` が active パスに残る |
 
-注: `docs/MILESTONE_ANALYSIS_FINAL_2026-04-27.md` の「NO IMPLEMENTATION YET」や 2026-04-27 ロードマップの「blocked」は**既に陳腐**。元マイルストンの `Current State`/`Progress Notes`（最終 2026-04-30、まだ `currentQImage_` に言及）もコードと乖離。本マイルストン完了時に元ドキュメントのステータスを `✅ Complete` へ更新すること。
+注: `docs/archived/MILESTONE_ANALYSIS_FINAL_2026-04-27.md` の「NO IMPLEMENTATION YET」や 2026-04-27 ロードマップの「blocked」は**既に陳腐**。元マイルストンの `Current State`/`Progress Notes`（最終 2026-04-30、まだ `currentQImage_` に言及）もコードと乖離。本マイルストン完了時に元ドキュメントのステータスを `✅ Complete` へ更新すること。
 
 ## アーキテクチャ決定
 
@@ -37,7 +37,7 @@
 - 完了条件: コンポジション描画・プレビュー双方の live パスで `QImage` 変換が消え、`toQImage()` は debug/export 用 shim のみに残る。
 
 ### P1: カラーメタの decode 時 populate（WP-5 の土台）
-- `ArtifactCore/src/Codec/FFMpegVideoDecoder.cppm` の `makeCpuVideoFrameFromFrame()` で `AVFrame` から `color_range` / `colorspace` / `color_primaries` / `color_trc` を読み `meta.color` を埋める。
+- `ArtifactCore/src/Codec/FFMpegVideoDecoder.cpp` の `makeCpuVideoFrameFromFrame()` で `AVFrame` から `color_range` / `colorspace` / `color_primaries` / `color_trc` を読み `meta.color` を埋める。
 - `DecodedVideoFrame` → `ImageF32x4_RGBA` 変換（`decodedVideoFrameToImageF32x4_RGBA`）時に `VideoFrameColorInfo` を伝搬し、フレームバッファに色メタを付随させる。
 - 完了条件: デコード直後にソースカラータグが `VideoFrameColorInfo` として存在し、以降の変換で落ちない。
 

@@ -1,13 +1,15 @@
 # GPU Direct Text Draw WP-1 Status - 2026-05-06
 
+**最終更新:** 2026-05-06
+
 WP-1 for GPU direct text draw is effectively in place: the CPU-side glyph atlas exists, is used by the 2D primitive renderer, and already provides the basic cache / upload boundary needed by later GPU text work.
 
 ## Implemented pieces
 
 - `ArtifactCore/include/Text/GlyphAtlas.ixx`
-- `ArtifactCore/src/Text/GlyphAtlas.cppm`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `Artifact/src/Render/DiligentImmediateSubmitter.cppm`
+- `ArtifactCore/src/Text/GlyphAtlas.cpp`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `Artifact/src/Render/DiligentImmediateSubmitter.cpp`
 
 ## What WP-1 provides
 

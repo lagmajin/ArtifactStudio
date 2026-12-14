@@ -6,17 +6,33 @@ if(ARTIFACT_BUILD_TESTS)
             MaterialContractTest.cpp
         LIBS
             ArtifactCore
+        GROUP ArtifactCoreContractTests
     )
     set_tests_properties(ArtifactCoreMaterialContractTest PROPERTIES
         LABELS "core;material;pbr;cpu;contract;standalone"
         TIMEOUT 30
     )
 
+    if(WIN32)
+        artifact_add_test(ArtifactCoreMFEncoderContractTest
+            SOURCES
+                MFEncoderContractTest.cpp
+            LIBS
+                ArtifactCore
+            GROUP ArtifactCoreContractTests
+        )
+        set_tests_properties(ArtifactCoreMFEncoderContractTest PROPERTIES
+            LABELS "core;media-foundation;encoder;contract;standalone"
+            TIMEOUT 60
+        )
+    endif()
+
     artifact_add_test(ArtifactCoreShaderGraphContractTest
         SOURCES
             ShaderGraphContractTest.cpp
         LIBS
             ArtifactCore
+        GROUP ArtifactCoreContractTests
     )
     set_tests_properties(ArtifactCoreShaderGraphContractTest PROPERTIES
         LABELS "core;shader-graph;cpu;contract;standalone"
@@ -28,6 +44,7 @@ if(ARTIFACT_BUILD_TESTS)
             GaussianSplatLoaderTest.cpp
         LIBS
             ArtifactCore
+        GROUP ArtifactCoreContractTests
     )
     set_tests_properties(ArtifactCoreGaussianSplatLoaderTest PROPERTIES
         LABELS "core;gaussian-splat;ply;cpu;contract;standalone"
@@ -39,6 +56,7 @@ if(ARTIFACT_BUILD_TESTS)
             RayTracingDenoiserContractTest.cpp
         LIBS
             ArtifactCore
+        GROUP ArtifactCoreContractTests
     )
     set_tests_properties(ArtifactCoreRayTracingDenoiserContractTest PROPERTIES
         LABELS "core;ray-tracing;denoiser;cpu;contract;standalone"
@@ -48,6 +66,7 @@ if(ARTIFACT_BUILD_TESTS)
     artifact_add_test(ArtifactCoreMeshShaderLodStandaloneTest
         SOURCES MeshShaderLodStandaloneTest.cpp
         LIBS ArtifactCore
+        GROUP ArtifactCoreContractTests
     )
     set_tests_properties(ArtifactCoreMeshShaderLodStandaloneTest PROPERTIES
         LABELS "core;mesh-shader;meshlet;lod;cpu;contract"
@@ -156,6 +175,7 @@ set_tests_properties(ArtifactCoreConfigLayerStandaloneTest PROPERTIES
 artifact_add_test(ArtifactCoreDepthMapStandaloneTest
     SOURCES DepthMapContractTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreDepthMapStandaloneTest PROPERTIES
     LABELS "core;image;depth-map;cpu;contract"
@@ -164,6 +184,7 @@ set_tests_properties(ArtifactCoreDepthMapStandaloneTest PROPERTIES
 artifact_add_test(ArtifactCoreFallbackPolicyStandaloneTest
     SOURCES FallbackPolicyStandaloneTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreFallbackPolicyStandaloneTest PROPERTIES
     LABELS "core;diagnostics;fallback-policy;cpu;contract"
@@ -172,6 +193,7 @@ set_tests_properties(ArtifactCoreFallbackPolicyStandaloneTest PROPERTIES
 artifact_add_test(ArtifactCoreFastSettingsStoreContractTest
     SOURCES FastSettingsStoreContractTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreFastSettingsStoreContractTest PROPERTIES
     LABELS "core;settings;persistence;cpu;contract"
@@ -204,6 +226,7 @@ set_tests_properties(ArtifactCoreFormantExtractorStandaloneTest PROPERTIES
 artifact_add_test(ArtifactCoreInterpolatorFactoryStandaloneTest
     SOURCES InterpolatorFactoryStandaloneTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreInterpolatorFactoryStandaloneTest PROPERTIES
     LABELS "core;math;interpolation;cpu;contract"
@@ -220,6 +243,7 @@ set_tests_properties(ArtifactCoreJsonLikeContractTest PROPERTIES
 artifact_add_test(ArtifactCoreMultiIndexContainerStandaloneTest
     SOURCES MultiIndexContainerStandaloneTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreMultiIndexContainerStandaloneTest PROPERTIES
     LABELS "container;multi-index;lookup;lifecycle;contract"
@@ -236,6 +260,7 @@ set_tests_properties(ArtifactCorePathUtilsContractTest PROPERTIES
 artifact_add_test(ArtifactCoreShapeVertexContractTest
     SOURCES ShapeVertexContractTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreShapeVertexContractTest PROPERTIES
     LABELS "core;shape-vertex;geometry;cpu;contract"
@@ -244,6 +269,7 @@ set_tests_properties(ArtifactCoreShapeVertexContractTest PROPERTIES
 artifact_add_test(ArtifactCoreSmokeEmitterStandaloneTest
     SOURCES SmokeEmitterStandaloneTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSmokeEmitterStandaloneTest PROPERTIES
     LABELS "core;physics;fluid;smoke"
@@ -268,6 +294,7 @@ set_tests_properties(ArtifactCoreTypeInferenceStandaloneTest PROPERTIES
 artifact_add_test(ArtifactCoreXYZColorStandaloneTest
     SOURCES XYZColorStandaloneTest.cpp
     LIBS ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreXYZColorStandaloneTest PROPERTIES
     LABELS "color;xyz-color;cpu;contract"
@@ -295,6 +322,7 @@ if(ARTIFACT_BUILD_TESTS)
     artifact_add_test(ArtifactCoreAnimationDynamicsStandaloneTest
         SOURCES AnimationDynamicsStandaloneTest.cpp
         LIBS ArtifactCore
+        GROUP ArtifactCoreContractTests
     )
     set_tests_properties(ArtifactCoreAnimationDynamicsStandaloneTest PROPERTIES
         LABELS "core;animation;dynamics;spring;cpu;contract"
@@ -308,6 +336,7 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_KEYING_VIDEO_TEST)
             KeyingVideoInputTest.cpp
         LIBS
             ArtifactCore
+        GROUP ArtifactCoreContractTests
     )
     set_tests_properties(ArtifactCoreKeyingVideoInputTest PROPERTIES
         LABELS "keying;video;cpu;core"
@@ -366,6 +395,7 @@ artifact_add_test(ArtifactCoreCompositionFinalEffectStackContractTest
         CompositionFinalEffectStackContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreCompositionFinalEffectStackContractTest PROPERTIES
     LABELS "composition;final-effects;serialization;contract;core"
@@ -398,6 +428,7 @@ artifact_add_test(ArtifactCoreAngelScriptTest
         AngelScriptEngineTest.cpp
         LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreArtifactScriptTest
@@ -419,6 +450,7 @@ artifact_add_test(ArtifactCoreArtifactScriptObjectTest
         ArtifactScriptObjectTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreArtifactScriptHostMethodTest
@@ -426,6 +458,7 @@ artifact_add_test(ArtifactCoreArtifactScriptHostMethodTest
         ArtifactScriptHostMethodTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreArtifactScriptHostApiTest
@@ -433,6 +466,7 @@ artifact_add_test(ArtifactCoreArtifactScriptHostApiTest
         ArtifactScriptHostApiTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreCSharpScriptEngineTest
@@ -440,6 +474,7 @@ artifact_add_test(ArtifactCoreCSharpScriptEngineTest
         CSharpScriptEngineTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreCreativeEffectTest
@@ -499,6 +534,7 @@ artifact_add_test(ArtifactCoreFrameTimeTest
         FrameTimeTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreTimeCodeRangeContractTest
@@ -516,6 +552,7 @@ artifact_add_test(ArtifactCorePlaybackClockContractTest
         PlaybackClockContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePlaybackClockContractTest PROPERTIES
     LABELS "playback;clock;state;time;cpu;contract"
@@ -541,6 +578,7 @@ artifact_add_test(ArtifactCoreSelectionManagerContractTest
         SelectionManagerContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSelectionManagerContractTest PROPERTIES
     LABELS "selection;event-bus;state;cpu;contract"
@@ -551,6 +589,7 @@ artifact_add_test(ArtifactCoreZoomScaleContractTest
         ZoomScaleContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreZoomScaleContractTest PROPERTIES
     LABELS "viewport;zoom;scale;cpu;contract"
@@ -561,6 +600,7 @@ artifact_add_test(ArtifactCoreInputSurfaceManagerContractTest
         InputSurfaceManagerContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreInputSurfaceManagerContractTest PROPERTIES
     LABELS "input;capture;state;event-bus;cpu;contract"
@@ -572,6 +612,7 @@ artifact_add_test(ArtifactCoreTransformHelperContractTest
         TransformHelperContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreTransformHelperContractTest PROPERTIES
     LABELS "transform;2d;3d;coordinates;cpu;contract"
@@ -603,6 +644,7 @@ artifact_add_test(ArtifactCoreInputBindingContractTest
         InputBindingContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreInputBindingContractTest PROPERTIES
     LABELS "input;key-binding;shortcuts;cpu;contract"
@@ -613,6 +655,7 @@ artifact_add_test(ArtifactCoreUiLayoutStateContractTest
         UiLayoutStateContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreUiLayoutStateContractTest PROPERTIES
     LABELS "ui-layout;serialization;settings;cpu;contract"
@@ -623,6 +666,7 @@ artifact_add_test(ArtifactCoreShortcutBindingsContractTest
         ShortcutBindingsContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreShortcutBindingsContractTest PROPERTIES
     LABELS "shortcuts;input;serialization;cpu;contract"
@@ -634,6 +678,7 @@ artifact_add_test(ArtifactCoreCameraContractTest
         CameraContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreCameraContractTest PROPERTIES
     LABELS "camera;transform;projection;cpu;contract"
@@ -644,6 +689,7 @@ artifact_add_test(ArtifactCoreViewOrientationNavigatorContractTest
         ViewOrientationNavigatorContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreViewOrientationNavigatorContractTest PROPERTIES
     LABELS "viewport;orientation;interaction;cpu;contract"
@@ -654,6 +700,7 @@ artifact_add_test(ArtifactCoreLightContractTest
         LightContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLightContractTest PROPERTIES
     LABELS "light;3d;parameters;cpu;contract"
@@ -678,6 +725,7 @@ artifact_add_test(ArtifactCoreActionManagerContractTest
         EventBusContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreActionManagerContractTest PROPERTIES
     LABELS "actions;input;event-bus;cpu;contract"
@@ -689,6 +737,7 @@ artifact_add_test(ArtifactCoreKeyMapContractTest
         KeyMapContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreKeyMapContractTest PROPERTIES
     LABELS "keymap;input;shortcuts;serialization;cpu;contract"
@@ -700,6 +749,7 @@ artifact_add_test(ArtifactCoreLayerLockManagerContractTest
         LayerLockManagerContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreBackgroundTaskWorkerPoolContractTest
@@ -707,6 +757,7 @@ artifact_add_test(ArtifactCoreBackgroundTaskWorkerPoolContractTest
         BackgroundTaskWorkerPoolContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreBackgroundTaskWorkerPoolContractTest PROPERTIES
     LABELS "threading;background-task;cpu;contract;core"
@@ -722,6 +773,7 @@ artifact_add_test(ArtifactCoreColorBridgeTest
         ColorBridgeTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreColorSpaceTest
@@ -729,6 +781,7 @@ artifact_add_test(ArtifactCoreColorSpaceTest
         ColorSpaceTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreColorSpaceTest PROPERTIES
     LABELS "color;color-space;cpu;unit"
@@ -739,6 +792,7 @@ artifact_add_test(ArtifactCoreLabColorContractTest
         LabColorContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLabColorContractTest PROPERTIES
     LABELS "color;lab;conversion;cpu;contract"
@@ -749,6 +803,7 @@ artifact_add_test(ArtifactCoreOCIOConfigContractTest
         OCIOConfigContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreOCIOConfigContractTest PROPERTIES
     LABELS "color;ocio;configuration;cpu;contract"
@@ -759,6 +814,7 @@ artifact_add_test(ArtifactCoreColorConversionTest
         ColorConversionTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreColorConversionTest PROPERTIES
     LABELS "color;cpu;contract"
@@ -769,6 +825,7 @@ artifact_add_test(ArtifactCoreFloatColorStandaloneTest
         FloatColorStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreFloatColorStandaloneTest PROPERTIES
     LABELS "color;standalone;cpu;contract"
@@ -779,6 +836,7 @@ artifact_add_test(ArtifactCoreColorLUTContractTest
         ColorLUTContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreColorLUTContractTest PROPERTIES
     LABELS "color;lut;cpu;contract"
@@ -789,6 +847,7 @@ artifact_add_test(ArtifactCoreLUTLoaderContractTest
         LUTLoaderContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLUTLoaderContractTest PROPERTIES
     LABELS "color;grading;lut;file-io;cpu;contract;core"
@@ -799,6 +858,7 @@ artifact_add_test(ArtifactCoreLUTWriterContractTest
         LUTWriterContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLUTWriterContractTest PROPERTIES
     LABELS "color;grading;lut;file-io;cpu;contract;core"
@@ -820,6 +880,7 @@ artifact_add_test(ArtifactCoreColorCurvesContractTest
         ColorCurvesContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreColorCurvesContractTest PROPERTIES
     LABELS "color;grading;curves;image;cpu;contract;core"
@@ -830,6 +891,7 @@ artifact_add_test(ArtifactCoreAutoColorMatcherContractTest
         AutoColorMatcherContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreAutoColorMatcherContractTest PROPERTIES
     LABELS "color;matching;image;cpu;contract;core"
@@ -851,6 +913,7 @@ artifact_add_test(ArtifactCoreColoramaProcessorContractTest
         ColoramaProcessorContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreColoramaProcessorContractTest PROPERTIES
     LABELS "color;effects;cpu;contract"
@@ -861,6 +924,7 @@ artifact_add_test(ArtifactCoreSurfacePixelConversionTest
         SurfacePixelConversionTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSurfacePixelConversionTest PROPERTIES
     LABELS "color;image;cpu;contract"
@@ -871,6 +935,7 @@ artifact_add_test(ArtifactCorePixelChannelOrderStandaloneTest
         PixelChannelOrderStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePixelChannelOrderStandaloneTest PROPERTIES
     LABELS "color;image;pixel-order;standalone;contract"
@@ -881,6 +946,7 @@ artifact_add_test(ArtifactCoreImageSurfaceViewTest
         ImageSurfaceViewTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreImageSurfaceViewTest PROPERTIES
     LABELS "image;surface;cpu;contract"
@@ -911,6 +977,7 @@ artifact_add_test(ArtifactCoreCryptomatteContractTest
         CryptomatteContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreCryptomatteContractTest PROPERTIES
     LABELS "image;cryptomatte;id;coverage;cpu;contract"
@@ -931,6 +998,7 @@ artifact_add_test(ArtifactCorePointwiseFusionGraphContractTest
         PointwiseFusionGraphContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePointwiseFusionGraphContractTest PROPERTIES
     LABELS "graphics;pointwise-fusion;shader-generation;cpu;contract"
@@ -941,6 +1009,7 @@ artifact_add_test(ArtifactCoreRawImageContractTest
         RawImageContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRawImageContractTest PROPERTIES
     LABELS "image;import;cpu;contract"
@@ -951,6 +1020,7 @@ artifact_add_test(ArtifactCoreAsyncFileWriterContractTest
         AsyncFileWriterContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreAsyncFileWriterContractTest PROPERTIES
     LABELS "io;async-file-writer;serialization;cpu;contract"
@@ -982,6 +1052,7 @@ artifact_add_test(ArtifactCoreStringConversionUnicodeContractTest
         StringConversionUnicodeContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreStringConversionUnicodeContractTest PROPERTIES
     LABELS "utils;string;unicode;cpu;contract;core"
@@ -1002,6 +1073,7 @@ artifact_add_test(ArtifactCorePropertyPathTest
         PropertyPathTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePropertyPathTest PROPERTIES
     LABELS "property;path;cpu;contract"
@@ -1013,6 +1085,7 @@ artifact_add_test(ArtifactCoreSchemaMigrationContractTest
         SchemaMigrationContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSchemaMigrationContractTest PROPERTIES
     LABELS "serialization;schema-migration;cpu;contract"
@@ -1023,6 +1096,7 @@ artifact_add_test(ArtifactCoreSerializationEnvelopeContractTest
         SerializationEnvelopeContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSerializationEnvelopeContractTest PROPERTIES
     LABELS "serialization;envelope;migration;cpu;contract"
@@ -1043,6 +1117,7 @@ artifact_add_test(ArtifactCoreProjectSerializerContractTest
         ProjectSerializerContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreProjectSerializerContractTest PROPERTIES
     LABELS "serialization;project-serializer;json;cbor;cpu;contract"
@@ -1053,6 +1128,7 @@ artifact_add_test(ArtifactCorePropertyRegistryReadOnlyAdapterContractTest
         PropertyRegistryReadOnlyAdapterContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePropertyRegistryReadOnlyAdapterContractTest PROPERTIES
     LABELS "property;registry;read-only;cpu;contract"
@@ -1063,6 +1139,7 @@ artifact_add_test(ArtifactCorePropertyLinkManagerContractTest
         PropertyLinkManagerContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePropertyLinkManagerContractTest PROPERTIES
     LABELS "property;links;mapping;cpu;contract"
@@ -1073,6 +1150,7 @@ artifact_add_test(ArtifactCoreLayeredConfigStoreContractTest
         LayeredConfigStoreContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLayeredConfigStoreContractTest PROPERTIES
     LABELS "configuration;layers;serialization;cpu;contract"
@@ -1299,6 +1377,7 @@ artifact_add_test(ArtifactCoreDiagnosticsContractTest
         CoreDiagnosticsContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreDiagnosticsContractTest PROPERTIES
     LABELS "diagnostics;cpu;contract"
@@ -1309,6 +1388,7 @@ artifact_add_test(ArtifactCoreArtifactFoundationTest
         ArtifactFoundationTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreArtifactExpectedTest
@@ -1316,6 +1396,7 @@ artifact_add_test(ArtifactCoreArtifactExpectedTest
         ArtifactExpectedTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreArtifactFunctionRefTest
@@ -1323,6 +1404,7 @@ artifact_add_test(ArtifactCoreArtifactFunctionRefTest
         ArtifactFunctionRefTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreArtifactSaturationTest
@@ -1330,6 +1412,7 @@ artifact_add_test(ArtifactCoreArtifactSaturationTest
         ArtifactSaturationTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreCollaborationSessionTest
@@ -1367,6 +1450,7 @@ artifact_add_test(ArtifactCorePhysicsDeterminismTest
         PhysicsDeterminismTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePhysicsDeterminismTest PROPERTIES
     LABELS "physics;cpu;contract;lod"
@@ -1406,6 +1490,18 @@ set_tests_properties(ArtifactCoreFracturePlaneImageTest PROPERTIES
     TIMEOUT 60
 )
 
+artifact_add_test(ArtifactCoreLiquidSurfaceImageTest
+    SOURCES
+        LiquidSurfaceImageTest.cpp
+    LIBS
+        ArtifactCore
+)
+set_tests_properties(ArtifactCoreLiquidSurfaceImageTest PROPERTIES
+    ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
+    LABELS "liquid;physics;cpu;contract;image"
+    TIMEOUT 120
+)
+
 artifact_add_test(ArtifactCoreMathVecTest
     SOURCES
         MathVecTest.cpp
@@ -1423,6 +1519,7 @@ artifact_add_test(ArtifactCoreRandomStreamContractTest
         RandomStreamStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRandomStreamContractTest PROPERTIES
     LABELS "math;random;determinism;cpu;contract;core"
@@ -1433,6 +1530,7 @@ artifact_add_test(ArtifactCoreSpatialGridContractTest
         SpatialGridStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSpatialGridContractTest PROPERTIES
     LABELS "math;spatial-grid;geometry;cpu;contract;core"
@@ -1443,6 +1541,7 @@ artifact_add_test(ArtifactCoreResolutionRemapContractTest
         ResolutionRemapStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreResolutionRemapContractTest PROPERTIES
     LABELS "geometry;resolution-remap;cpu;contract;core"
@@ -1453,6 +1552,7 @@ artifact_add_test(ArtifactCoreShapeExtrudeTest
         ShapeExtrudeTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreVectorExportContractTest
@@ -1470,6 +1570,7 @@ artifact_add_test(ArtifactCoreBezierPathSamplerContractTest
         BezierPathSamplerStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreBezierPathSamplerContractTest PROPERTIES
     LABELS "geometry;bezier;path-sampling;cpu;contract"
@@ -1480,6 +1581,7 @@ artifact_add_test(ArtifactCoreCameraGuideContractTest
         CameraGuideStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreCameraGuideContractTest PROPERTIES
     LABELS "geometry;camera-guide;cpu;contract"
@@ -1490,6 +1592,7 @@ artifact_add_test(ArtifactCoreLayerBoundsCalculatorContractTest
         LayerBoundsCalculatorStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLayerBoundsCalculatorContractTest PROPERTIES
     LABELS "geometry;layer-bounds;cpu;contract"
@@ -1500,6 +1603,7 @@ artifact_add_test(ArtifactCoreLayerAlignmentContractTest
         LayerAlignmentStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLayerAlignmentContractTest PROPERTIES
     LABELS "geometry;layer-alignment;cpu;contract"
@@ -1510,6 +1614,7 @@ artifact_add_test(ArtifactCoreQuaternionContractTest
         QuaternionStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreQuaternionContractTest PROPERTIES
     LABELS "math;quaternion;cpu;contract"
@@ -1520,6 +1625,7 @@ artifact_add_test(ArtifactCoreMatrix4x4ContractTest
         Matrix4x4StandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreMatrix4x4ContractTest PROPERTIES
     LABELS "math;matrix;cpu;contract"
@@ -1540,6 +1646,7 @@ artifact_add_test(ArtifactCoreRotationTurnsContractTest
         RotationTurnsStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRotationTurnsContractTest PROPERTIES
     LABELS "math;rotation;cpu;contract"
@@ -1550,6 +1657,7 @@ artifact_add_test(ArtifactCoreMcpBridgeStandaloneTest
         McpBridgeStandaloneTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreMcpBridgeStandaloneTest PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
@@ -1632,6 +1740,7 @@ artifact_add_test(ArtifactCoreMetadataCollectorContractTest
         MetadataCollectorContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreMetadataCollectorContractTest PROPERTIES
     LABELS "project;metadata;serialization;csv;cpu;contract;core"
@@ -1662,6 +1771,7 @@ artifact_add_test(ArtifactCoreImageTransformCVContractTest
         ImageTransformCVContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreImageTransformCVContractTest PROPERTIES
     LABELS "image;opencv;transform;conversion;cpu;contract;core"
@@ -1712,6 +1822,7 @@ artifact_add_test(ArtifactCoreBroadcastColorsContractTest
         BroadcastColorsContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreBroadcastColorsContractTest PROPERTIES
     LABELS "image;broadcast-colors;color;cpu;contract;core"
@@ -1722,6 +1833,7 @@ artifact_add_test(ArtifactCoreThresholdEffectContractTest
         ThresholdEffectContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreThresholdEffectContractTest PROPERTIES
     LABELS "image;threshold;pixel-processing;cpu;contract;core"
@@ -1732,6 +1844,7 @@ artifact_add_test(ArtifactCoreSimpleChokerContractTest
         SimpleChokerContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSimpleChokerContractTest PROPERTIES
     LABELS "image;alpha;choker;pixel-processing;cpu;contract;core"
@@ -1742,6 +1855,7 @@ artifact_add_test(ArtifactCoreScatterEffectContractTest
         ScatterEffectContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreScatterEffectContractTest PROPERTIES
     LABELS "image;scatter;determinism;pixel-processing;cpu;contract;core"
@@ -1752,6 +1866,7 @@ artifact_add_test(ArtifactCoreLeaveColorEffectContractTest
         LeaveColorEffectContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreLeaveColorEffectContractTest PROPERTIES
     LABELS "image;color;leave-color;pixel-processing;cpu;contract;core"
@@ -1762,6 +1877,7 @@ artifact_add_test(ArtifactCoreMotionTrailContractTest
         MotionTrailContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreMotionTrailContractTest PROPERTIES
     LABELS "image;temporal;motion-trail;pixel-processing;cpu;contract;core"
@@ -1772,6 +1888,7 @@ artifact_add_test(ArtifactCoreDuotoneEffectContractTest
         DuotoneEffectContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreDuotoneEffectContractTest PROPERTIES
     LABELS "image;color;duotone;pixel-processing;cpu;contract;core"
@@ -1782,6 +1899,7 @@ artifact_add_test(ArtifactCorePosterizeTimeContractTest
         PosterizeTimeContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCorePosterizeTimeContractTest PROPERTIES
     LABELS "image;temporal;posterize-time;pixel-processing;cpu;contract;core"
@@ -1792,6 +1910,7 @@ artifact_add_test(ArtifactCoreStrobeLightContractTest
         StrobeLightContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreStrobeLightContractTest PROPERTIES
     LABELS "image;temporal;strobe;pixel-processing;cpu;contract;core"
@@ -1802,6 +1921,7 @@ artifact_add_test(ArtifactCoreEmbossEffectContractTest
         EmbossEffectContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreEmbossEffectContractTest PROPERTIES
     LABELS "image;emboss;convolution;pixel-processing;cpu;contract;core"
@@ -1812,6 +1932,7 @@ artifact_add_test(ArtifactCoreMedianEffectContractTest
         MedianEffectContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreMedianEffectContractTest PROPERTIES
     LABELS "image;median;neighborhood;pixel-processing;cpu;contract;core"
@@ -1822,6 +1943,7 @@ artifact_add_test(ArtifactCoreChromaSpreadEffectContractTest
         ChromaSpreadEffectContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreChromaSpreadEffectContractTest PROPERTIES
     LABELS "image;chroma-spread;remap;opencv;cpu;contract;core"
@@ -1832,6 +1954,7 @@ artifact_add_test(ArtifactCoreAnamorphicFlareContractTest
         AnamorphicFlareContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreAnamorphicFlareContractTest PROPERTIES
     LABELS "image;flare;anamorphic;pixel-processing;cpu;contract;core"
@@ -1842,6 +1965,7 @@ artifact_add_test(ArtifactCoreChromaSpreadGlowContractTest
         ChromaSpreadGlowContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreChromaSpreadGlowContractTest PROPERTIES
     LABELS "image;chroma-spread;glow;pixel-processing;cpu;contract;core"
@@ -1852,6 +1976,7 @@ artifact_add_test(ArtifactCoreAeShapeOperatorsContractTest
         AeShapeOperatorsContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreAeShapeOperatorsContractTest PROPERTIES
     LABELS "shape;operators;geometry;cpu;contract;core"
@@ -1892,6 +2017,7 @@ artifact_add_test(ArtifactCoreTrimPathsContractTest
         TrimPathsContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreTrimPathsContractTest PROPERTIES
     LABELS "shape;trim-paths;animation;geometry;cpu;contract;core"
@@ -1902,6 +2028,7 @@ artifact_add_test(ArtifactCoreRepeaterContractTest
         RepeaterContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRepeaterContractTest PROPERTIES
     LABELS "shape;repeater;geometry;cpu;contract;core"
@@ -1924,6 +2051,7 @@ artifact_add_test(ArtifactCorePathTubeTrimTest
         PathTubeTrimTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 artifact_add_test(ArtifactCoreProcedural3DQualityLodTest
     SOURCES
@@ -1967,6 +2095,7 @@ artifact_add_test(ArtifactCoreMeshGeometryTest
         MeshGeometryTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 artifact_add_test(ArtifactCoreMeshLodContractTest
     SOURCES
@@ -1982,6 +2111,7 @@ artifact_add_test(ArtifactCoreBezierArcLengthTest
         BezierArcLengthTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 artifact_add_test(ArtifactCoreKeyframeSplineTest
     SOURCES
@@ -1989,6 +2119,7 @@ artifact_add_test(ArtifactCoreKeyframeSplineTest
         KeyframeContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreKeyframeSplineTest PROPERTIES
     LABELS "animation;keyframe;cpu;contract"
@@ -1998,6 +2129,7 @@ artifact_add_test(ArtifactCoreKeyframePatternGeneratorTest
         KeyframePatternGeneratorTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreKeyframePatternGeneratorTest PROPERTIES
     LABELS "animation;keyframe;cpu;contract"
@@ -2008,6 +2140,7 @@ artifact_add_test(ArtifactCoreTrajectoryKeyframeContractTest
         TrajectoryKeyframeContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreTrajectoryKeyframeContractTest PROPERTIES
     LABELS "animation;trajectory;keyframes;cpu;contract;core"
@@ -2019,6 +2152,7 @@ artifact_add_test(ArtifactCoreEasingFunctionsTest
         EasingContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreEasingFunctionsTest PROPERTIES
     LABELS "animation;easing;cpu;contract;core"
@@ -2028,6 +2162,7 @@ artifact_add_test(ArtifactCoreEasingLabCurveTest
         EasingLabCurveTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 artifact_add_test(ArtifactCoreMatteStackTest
     SOURCES
@@ -2040,6 +2175,7 @@ artifact_add_test(ArtifactCoreTaskSystemMattePoC
         TaskSystemMattePoCTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 
 artifact_add_test(ArtifactCoreThreadPoolContractTest
@@ -2047,6 +2183,7 @@ artifact_add_test(ArtifactCoreThreadPoolContractTest
         ThreadPoolContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreThreadPoolContractTest PROPERTIES
     LABELS "core;thread-pool;concurrency;cpu;contract"
@@ -2096,6 +2233,7 @@ artifact_add_test(ArtifactCoreRenderImageContractTest
         RenderImageContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderImageContractTest PROPERTIES
     LABELS "renderer;image;cpu;contract"
@@ -2106,6 +2244,7 @@ artifact_add_test(ArtifactCoreRenderPipelineContractTest
         RenderPipelineContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderPipelineContractTest PROPERTIES
     LABELS "renderer;pipeline;cpu;contract"
@@ -2126,6 +2265,7 @@ artifact_add_test(ArtifactCoreRenderJobModelContractTest
         RenderJobModelContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderJobModelContractTest PROPERTIES
     LABELS "render-manager;model;cpu;contract"
@@ -2136,6 +2276,7 @@ artifact_add_test(ArtifactCoreProgressAggregatorContractTest
         ProgressAggregatorContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreProgressAggregatorContractTest PROPERTIES
     LABELS "render-farm;progress;threading;cpu;contract;core"
@@ -2147,6 +2288,7 @@ artifact_add_test(ArtifactCoreCheckpointStoreContractTest
         CheckpointStoreContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreCheckpointStoreContractTest PROPERTIES
     LABELS "render-farm;checkpoint;filesystem;cpu;contract;core"
@@ -2169,6 +2311,7 @@ artifact_add_test(ArtifactCoreRenderFarmMasterRetryContractTest
         RenderFarmMasterRetryContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderFarmMasterRetryContractTest PROPERTIES
     LABELS "render-farm;retry;master;threading;cpu;contract;core"
@@ -2180,6 +2323,7 @@ artifact_add_test(ArtifactCoreRenderFarmMasterTemplateContractTest
         RenderFarmMasterTemplateContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderFarmMasterTemplateContractTest PROPERTIES
     LABELS "render-farm;templates;serialization;cpu;contract;core"
@@ -2202,6 +2346,7 @@ artifact_add_test(ArtifactCoreRenderFarmMasterPauseContractTest
         RenderFarmMasterPauseContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderFarmMasterPauseContractTest PROPERTIES
     LABELS "render-farm;pause;resume;concurrency;cpu;contract;core"
@@ -2213,6 +2358,7 @@ artifact_add_test(ArtifactCoreRenderFarmWorkerContractTest
         RenderFarmWorkerContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderFarmWorkerContractTest PROPERTIES
     LABELS "render-farm;worker;cancellation;threading;cpu;contract;core"
@@ -2270,6 +2416,7 @@ artifact_add_test(ArtifactCoreRenderGraphTest
         RenderGraphTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreRenderGraphTest PROPERTIES
     LABELS "graphics;render-graph;cpu;contract"
@@ -2280,6 +2427,7 @@ artifact_add_test(ArtifactCoreSoftBodyLodContractTest
         SoftBodyLodContractTest.cpp
     LIBS
         ArtifactCore
+    GROUP ArtifactCoreContractTests
 )
 set_tests_properties(ArtifactCoreSoftBodyLodContractTest PROPERTIES
     LABELS "physics;soft-body;lod;cpu;contract;core"
@@ -2483,4 +2631,54 @@ if(ARTIFACT_BUILD_TRANSITION_TEST)
         ENVIRONMENT "ARTIFACT_TRANSITION_CAPTURE_DIR=${CMAKE_BINARY_DIR}/artifacts/transitions/mcp"
         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin;PATH=path_list_prepend:${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin"
     )
+endif()
+
+# Build the grouped ArtifactCore contract-test executable before the
+# uniform-option passes below so it receives the same arch/std-ifc
+# options as every other target in this directory.
+artifact_finalize_test_group(ArtifactCoreContractTests ArtifactCoreContractTests)
+
+# Apply the unified MSVC module compile option set to every target defined in
+# this directory so consumer usage hashes match provider BMIs and CMake does
+# not generate compatibility (synth) rebuilds of imported modules.
+if(ARTIFACT_COMPILER_MSVC_CL)
+    get_property(_artifact_tests_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_tests_target IN LISTS _artifact_tests_dir_targets)
+        get_target_property(_artifact_tests_target_type ${_artifact_tests_target} TYPE)
+        get_target_property(_artifact_tests_target_alias ${_artifact_tests_target} ALIASED_TARGET)
+        if(NOT _artifact_tests_target_alias AND
+           _artifact_tests_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_tests_target} PRIVATE
+                /WX- /wd5050 /permissive- /EHsc
+                /std:c++latest /experimental:module
+                "/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h")
+        endif()
+    endforeach()
+endif()
+if(MSVC AND _artifact_std_ifc)
+    get_property(_artifact_tests_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_tests_target IN LISTS _artifact_tests_dir_targets)
+        get_target_property(_artifact_tests_target_type ${_artifact_tests_target} TYPE)
+        get_target_property(_artifact_tests_target_alias ${_artifact_tests_target} ALIASED_TARGET)
+        if(NOT _artifact_tests_target_alias AND
+           _artifact_tests_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_tests_target} PRIVATE
+                "/reference;std=${_artifact_std_ifc}")
+        endif()
+    endforeach()
+endif()
+if(ARTIFACT_COMPILER_CLANG_CL OR ARTIFACT_COMPILER_CLANG_GNU)
+    get_property(_artifact_tests_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_tests_target IN LISTS _artifact_tests_dir_targets)
+        get_target_property(_artifact_tests_target_type ${_artifact_tests_target} TYPE)
+        get_target_property(_artifact_tests_target_alias ${_artifact_tests_target} ALIASED_TARGET)
+        if(NOT _artifact_tests_target_alias AND
+           _artifact_tests_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_tests_target} PRIVATE
+                -mavx2 -mbmi -mpopcnt -mlzcnt -mf16c)
+            if(ARTIFACT_COMPILER_CLANG_CL)
+                target_compile_options(${_artifact_tests_target} PRIVATE /wd4324)
+            endif()
+        endif()
+    endforeach()
 endif()

@@ -15,7 +15,7 @@
 
 ## 取り組み対象
 
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderQueueManagerWidget.cpp`
 - `Artifact/docs/MILESTONE_RENDER_MANAGER_2026-03-17.md`
 

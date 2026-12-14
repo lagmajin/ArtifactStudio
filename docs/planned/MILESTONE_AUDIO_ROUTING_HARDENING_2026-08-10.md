@@ -192,9 +192,9 @@ UI を先に増やさず、layer bus の所有権と保存復元を先に固定�
 ## 実装開始時に確認するファイル
 
 - `ArtifactCore/include/Audio/AudioMixer.ixx`
-- `ArtifactCore/src/Audio/AudioMixer.cppm`
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`
-- `Artifact/src/Service/ArtifactAudioService.cppm`
-- `Artifact/src/Audio/ArtifactAudioMixer.cppm`
-- `Artifact/src/Widgets/AudioMixerWidget.cppm`
-- `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cppm`
+- `ArtifactCore/src/Audio/AudioMixer.cpp`
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`
+- `Artifact/src/Service/ArtifactAudioService.cpp`
+- `Artifact/src/Audio/ArtifactAudioMixer.cpp`
+- `Artifact/src/Widgets/AudioMixerWidget.cpp`
+- `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cpp`

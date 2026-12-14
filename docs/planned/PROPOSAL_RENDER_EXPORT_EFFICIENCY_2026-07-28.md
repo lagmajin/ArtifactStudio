@@ -4,7 +4,7 @@
 **作成日:** 2026-07-28
 **ステータス:** 提案（未実装・未承認）
 **関連:** `docs/analysis/REPORT_TBB_WORK_STEALING_CANDIDATES_2026-07-28.md` §2.2-(5)
-**対象:** `Artifact/src/Render/ArtifactRenderQueueService.cppm`、`ArtifactCore/src/Image/FFmpegEncoder.cppm`
+**対象:** `Artifact/src/Render/ArtifactRenderQueueService.cpp`、`ArtifactCore/src/Image/FFmpegEncoder.cpp`
 
 ---
 

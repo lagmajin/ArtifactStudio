@@ -1,5 +1,7 @@
 # MILESTONE: コアキーフレーム / プロパティ更新の堅牢化
 
+**最終更新:** 2026-07-12
+
 **ステータス:** Complete (static verification)
 
 **完了日:** 2026-07-12
@@ -62,7 +64,7 @@ ArtifactCore のキーフレーム・プロパティ評価・更新まわりの�
 ## Scope（想定する変更ファイル）
 
 - `ArtifactCore/include/Property/AbstractProperty.ixx`
-- `ArtifactCore/src/Property/AbstractProperty.cppm`
+- `ArtifactCore/src/Property/AbstractProperty.cpp`
 - `ArtifactCore/include/Animation/AnimatableValue.ixx`
 - `ArtifactCore/include/Core/KeyFrame.ixx`（整理 / 廃止検討）
 - `ArtifactCore/include/Animation/Animatable(deprecated).ixx`（廃止導線）

@@ -2,6 +2,10 @@
 
 # Milestone: Viewport Dynamic Resolution Switching (M-VP-5)
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 **マイルストーンID**: M-VP-5
 **作成日**: 2026-06-27
 **優先度**: Medium
@@ -48,11 +52,11 @@
 | 区分 | ファイル | 変更内容 |
 |---|---|---|
 | **変更** | `ArtifactCore/include/Transform/ViewportTransformer.ixx` | 解像度スケールフィールド追加 |
-| **変更** | `ArtifactCore/src/Transform/ViewportTransformer.cppm` | 解像度スケールロジック |
+| **変更** | `ArtifactCore/src/Transform/ViewportTransformer.cpp` | 解像度スケールロジック |
 | **変更** | `Artifact/include/Render/ArtifactIRenderer.ixx` | 解像度操作API追加 |
-| **変更** | `Artifact/src/Render/ArtifactIRenderer.cppm` | 解像度状態管理 |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 解像度制御 |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | UI統合 |
+| **変更** | `Artifact/src/Render/ArtifactIRenderer.cpp` | 解像度状態管理 |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 解像度制御 |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | UI統合 |
 | **変更** | `Artifact/src/Widgets/ArtifactViewMenu.cppm` | 解像度切替メニュー |
 | **新規** | `ArtifactCore/include/Event/ViewportResolutionChangedEvent.ixx` | 解像度変更イベント |
 
@@ -83,7 +87,7 @@ public:
 };
 ```
 
-**ファイル**: `ArtifactCore/src/Transform/ViewportTransformer.cppm`
+**ファイル**: `ArtifactCore/src/Transform/ViewportTransformer.cpp`
 
 ```cpp
 class ViewportTransformer::Impl {
@@ -168,7 +172,7 @@ public:
 };
 ```
 
-**ファイル**: `Artifact/src/Render/ArtifactIRenderer.cppm`
+**ファイル**: `Artifact/src/Render/ArtifactIRenderer.cpp`
 
 ```cpp
 // 定数定義
@@ -210,7 +214,7 @@ ResolutionPreset m_preset = ResolutionPreset::Full;
 
 ### 3. CompositionRenderController への統合
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ```cpp
 // 解像度操作をレンダラーに転送
@@ -250,7 +254,7 @@ void CompositionRenderController::restoreViewportState(const ViewportState& stat
 
 ### 4. CompositionEditor へのUI統合
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ```cpp
 //ホイールイベントに解像度変更操作追加
@@ -643,4 +647,4 @@ export struct ViewportResolutionChangedEvent : Event {
 
 現行コードでは `PreviewQualityPreset` の Full／Half／Quarter、controller の resolution scale、操作中 downsample、resize 時の DPR 更新、品質変更イベント経路とレンダーターゲット再作成を確認できる。一方、25〜200% の細粒度プリセット、Custom、Ctrl+wheel、負荷連動 Auto Scale、viewport状態の保存、runtime受入は未完了または未確認である。したがって本マイルストーンは「固定品質プリセットと操作中 downsample の部分実装」と判定する。
 
-確認範囲: `ArtifactCore/src/Transform/ViewportTransformer.cppm`、`ArtifactCore/src/Preview/PreviewSettings.cppm`、`Artifact/src/Render/ArtifactIRenderer.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `ArtifactCore/src/Transform/ViewportTransformer.cpp`、`ArtifactCore/src/Preview/PreviewSettings.cpp`、`Artifact/src/Render/ArtifactIRenderer.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`。ビルド・実機操作による動作確認は未実施。

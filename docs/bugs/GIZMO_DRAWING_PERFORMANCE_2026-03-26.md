@@ -1,5 +1,7 @@
 # ギズモ描画パフォーマンス問題 (2026-03-26)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 コンポジットエディタが重い。原因はレイヤー描画ではなくギズモ描画。
@@ -181,10 +183,10 @@ void drawCrosshair(...) {
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/Render/TransformGizmo.cppm` | 117-180 | draw() — ギズモ描画呼び出し |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 658 | drawThickLineLocal — ボトルネック本体 |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 609-655 | drawLineLocal — フル GPU サイクル |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 803-818 | drawBezierLocal — 16回の drawThickLineLocal |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 867-892 | drawCircle — filled で最悪 |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 894-905 | drawCrosshair — 4回の drawThickLineLocal |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 1042 | drawRectOutlineLocal — 4辺個別描画 |
+| `Artifact/src/Widgets/Render/TransformGizmo.cpp` | 117-180 | draw() — ギズモ描画呼び出し |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 658 | drawThickLineLocal — ボトルネック本体 |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 609-655 | drawLineLocal — フル GPU サイクル |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 803-818 | drawBezierLocal — 16回の drawThickLineLocal |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 867-892 | drawCircle — filled で最悪 |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 894-905 | drawCrosshair — 4回の drawThickLineLocal |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 1042 | drawRectOutlineLocal — 4辺個別描画 |

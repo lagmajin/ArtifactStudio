@@ -9,11 +9,11 @@
 
 ## 1. 背景（確認済み事実）
 
-- `ArtifactCore/src/Audio/Spatial/SpatialRenderer.cppm` は Direct path のみ。距離減衰・cone・`airAbsorption`（gain + 1pole LPF）・VBAP / 解析的バイノーラル（ITD + head-shadow）・spread・LFE send まで実装。room の概念はなし。
+- `ArtifactCore/src/Audio/Spatial/SpatialRenderer.cpp` は Direct path のみ。距離減衰・cone・`airAbsorption`（gain + 1pole LPF）・VBAP / 解析的バイノーラル（ITD + head-shadow）・spread・LFE send まで実装。room の概念はなし。
 - `airAbsorption` は `dist / maxDistance` 正規化の簡易式で、物理の dB/m 特性ではない。
 - 残響は2系統に分断:
-  - `Artifact/src/Audio/Effects/ReverbEffect.cppm`: DattorroPlate / 8-line FDN Hall / Hybrid の高機能版。`preDelay/decay/diffusion/damping/mod/size/ER` あり。バス Insert 用で Spatial Object とは未接続。
-  - `ArtifactCore/src/Audio/AudioReverb.cppm`: 簡易 4-comb。`size_` は保存されるが DSP で未使用、`allpassBuffer_` も未使用。Spatial 側から呼ばれていない。
+  - `Artifact/src/Audio/Effects/ReverbEffect.cpp`: DattorroPlate / 8-line FDN Hall / Hybrid の高機能版。`preDelay/decay/diffusion/damping/mod/size/ER` あり。バス Insert 用で Spatial Object とは未接続。
+  - `ArtifactCore/src/Audio/AudioReverb.cpp`: 簡易 4-comb。`size_` は保存されるが DSP で未使用、`allpassBuffer_` も未使用。Spatial 側から呼ばれていない。
 - `ArtifactSpatialAudioLayer::getAudio` は mono/stereo のみ、時刻評価・seek reset・gain 一重適用は接続済み。room send・tail 契約なし。
 
 ## 2. 非目標
@@ -61,8 +61,8 @@ R1 → R2 → R3。R1 の send 量算出と共有 FDN の固定化が最初の�
 
 - `ArtifactCore/include/Audio/Spatial/SpatialParams.ixx`: `roomSend` 追加 + sanitize。
 - `ArtifactCore/include+src/Audio/Spatial/` 新規: `RoomParams` / 共有 FDN（固定バッファ）。
-- `ArtifactCore/src/Audio/Spatial/SpatialRenderer.cppm`: send 量算出 + 共有 FDN への供給。
-- `Artifact/src/Layer/ArtifactSpatialAudioLayer.cppm` + `.ixx`: `spatial.roomSend` の JSON / Property / runtime 評価。
+- `ArtifactCore/src/Audio/Spatial/SpatialRenderer.cpp`: send 量算出 + 共有 FDN への供給。
+- `Artifact/src/Layer/ArtifactSpatialAudioLayer.cpp` + `.ixx`: `spatial.roomSend` の JSON / Property / runtime 評価。
 - `tests/ArtifactCore/`: room send 契約テスト（`roomSend=0` bit 一致、距離追従、seek 残留なし）。
 
 ビルド・テスト実行はユーザーの明示指示後に行う。本書更新では実行していない。

@@ -1,5 +1,7 @@
 # マイルストーン: Contents Viewer 拡充
 
+**最終更新:** 2026-08-16
+
 **ステータス:** Partial — image/video/audio/3D、metadata、compare、project/asset integration、playback/waveform foundation are implemented; screenshot/export polish and runtime verification remain pending.
 
 ## Update 2026-08-15
@@ -63,10 +65,10 @@
 ## 既存資産
 
 - `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp`
-- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cppm`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cpp`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ---
 

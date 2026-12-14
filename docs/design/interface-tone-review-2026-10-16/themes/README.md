@@ -28,9 +28,9 @@ Maya、After Effects、Modo を好むというユーザーの希望から、Arti
 
 `UI/ThemeName` のスキーマ既定値、取得時の未設定 fallback、現在テーマの初期値を Modo に揃え、設定画面の候補でも Modo を先頭にした。
 
-追加のユーザー指示により、起動時は保存済み設定より Modo を優先する。`Artifact/src/AppMain.cppm` の初回テーマ適用前に、既存の非永続 Session 層へ `UI/ThemeName=Modo`、`UI/ThemePresetPath` と `UI/AccentColor` は空文字を設定する。外部プリセットやアクセント指定が保存されていても、この起動では Modo の組み込み配色を使用する。永続設定は書き換えず、起動後は設定画面から変更可能。次回起動時は再び Modo を優先する。
+追加のユーザー指示により、起動時は保存済み設定より Modo を優先する。`Artifact/src/AppMain.cpp` の初回テーマ適用前に、既存の非永続 Session 層へ `UI/ThemeName=Modo`、`UI/ThemePresetPath` と `UI/AccentColor` は空文字を設定する。外部プリセットやアクセント指定が保存されていても、この起動では Modo の組み込み配色を使用する。永続設定は書き換えず、起動後は設定画面から変更可能。次回起動時は再び Modo を優先する。
 
-変更箇所は `ArtifactCore/include/Utils/WindowStyleCSS.ixx`、`ArtifactCore/src/Application/ArtifactAppSettings.cppm`、`Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`。新規依存・シグナル接続・QtCSS は追加していない。画像のレイアウトや文字サイズは実装対象外。ビルド、テスト、UIキャプチャ、コミットは行っていない。
+変更箇所は `ArtifactCore/include/Utils/WindowStyleCSS.ixx`、`ArtifactCore/src/Application/ArtifactAppSettings.cpp`、`Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`。新規依存・シグナル接続・QtCSS は追加していない。画像のレイアウトや文字サイズは実装対象外。ビルド、テスト、UIキャプチャ、コミットは行っていない。
 
 ## 生成プロンプト
 

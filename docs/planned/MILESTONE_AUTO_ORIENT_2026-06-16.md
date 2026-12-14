@@ -1,15 +1,19 @@
 # M-MO-1 Auto-Orient Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: 部分実装（Auto-Orient 評価・Property 基盤は実装、永続化／統合検証待ち、静的確認 2026-07-29）
-対象: `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
+対象: `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
       `Artifact/src/Layer/ArtifactAbstractLayer.ixx`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
       `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.ixx`,
       `Artifact/src/Widgets/Inspector/ArtifactInspectorWidget.cppm`,
       `Artifact/src/Composition/ArtifactCompositionSettings.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `Artifact/src/Undo/*`,
       `ArtifactCore/include/Transform/StaticTransform2D.ixx`,
       `ArtifactCore/include/Transform/Rotate.ixx`

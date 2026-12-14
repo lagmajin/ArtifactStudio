@@ -1,4 +1,6 @@
 # Undo/Redo 統合 実装レポート 段階 2
+
+**最終更新:** 2026-04-13
 **作成日:** 2026-04-13  
 **ステータス:** 段階 2 完了  
 **関連コンポーネント:** LayerPanel, PropertyWidget, UndoManager
@@ -16,7 +18,7 @@ Undo/Redo システムの統合 段階 2 を実装した。
 | ファイル | 追加行数 | 内容 |
 |---------|---------|------|
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | +25 | コマンド統合 (名前/移動) |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | +35 | 不透明度コマンド + シグナル接続 |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | +35 | 不透明度コマンド + シグナル接続 |
 
 ## 効果
 - ✅ レイヤー名編集/ドラッグ/不透明度変更 が Undo/Redo 対応

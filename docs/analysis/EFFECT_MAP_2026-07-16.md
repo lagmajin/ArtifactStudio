@@ -80,30 +80,30 @@ Composition `ArtifactEffectService` catalog. The bridge is incomplete.
 
 | Effect | Location | Fallback |
 |---|---|---|
-| Glitch | `Artifact/src/Effect/ArtifactCreativeEffects.cppm` | CPU reference implementation |
-| Halftone | `Artifact/src/Effect/ArtifactCreativeEffects.cppm` | CPU reference implementation |
-| Old TV | `Artifact/src/Effect/ArtifactCreativeEffects.cppm` | CPU reference implementation |
-| Gaussian Blur | `Artifact/src/Effects/Blur/GauusianBlur.cppm` | Dedicated resident separable path; CPU parity pending |
-| Vignette | `Artifact/src/Effects/Rasterizer/VignetteEffect.cppm` | CPU reference implementation |
-| Stripes | `Artifact/src/Effects/Rasterizer/StripesEffect.cppm` | CPU reference implementation |
-| Rasterizer Glow | `Artifact/src/Effects/Rasterizer/GlowEffect.cppm` | GPU-resident only for radius ≤ 4; CPU reference for larger kernels; parity pending |
-| Add Noise | `Artifact/src/Effects/AddNoise/AddNoiseEffect.cppm` | Generic resident HLSL; CPU parity pending |
-| Grayscale | `Artifact/src/Effects/ColorCorrection/GrayscaleEffect.cppm` | CPU reference implementation |
-| Linear Wipe | `Artifact/src/Effects/LinearWipe/LinearWipeEffect.cppm` | Generic resident HLSL; CPU parity pending |
-| Fill | `Artifact/src/Effects/ColorCorrection/FillEffect.cppm` | Generic resident HLSL mirrors the CPU fill and alpha equations; runtime parity pending |
-| Colorama | `Artifact/src/Effects/ColorCorrection/ColoramaEffect.cppm` | Generic resident HLSL mirrors the CPU palette, HSL, and luma-preservation operations; runtime parity pending |
-| Photo Filter | `Artifact/src/Effects/ColorCorrection/PhotoFilterEffect.cppm` | Generic resident HLSL mirrors the CPU correction order, HSL saturation, and luma preservation; runtime parity pending |
+| Glitch | `Artifact/src/Effect/ArtifactCreativeEffects.cpp` | CPU reference implementation |
+| Halftone | `Artifact/src/Effect/ArtifactCreativeEffects.cpp` | CPU reference implementation |
+| Old TV | `Artifact/src/Effect/ArtifactCreativeEffects.cpp` | CPU reference implementation |
+| Gaussian Blur | `Artifact/src/Effects/Blur/GauusianBlur.cpp` | Dedicated resident separable path; CPU parity pending |
+| Vignette | `Artifact/src/Effects/Rasterizer/VignetteEffect.cpp` | CPU reference implementation |
+| Stripes | `Artifact/src/Effects/Rasterizer/StripesEffect.cpp` | CPU reference implementation |
+| Rasterizer Glow | `Artifact/src/Effects/Rasterizer/GlowEffect.cpp` | GPU-resident only for radius ≤ 4; CPU reference for larger kernels; parity pending |
+| Add Noise | `Artifact/src/Effects/AddNoise/AddNoiseEffect.cpp` | Generic resident HLSL; CPU parity pending |
+| Grayscale | `Artifact/src/Effects/ColorCorrection/GrayscaleEffect.cpp` | CPU reference implementation |
+| Linear Wipe | `Artifact/src/Effects/LinearWipe/LinearWipeEffect.cpp` | Generic resident HLSL; CPU parity pending |
+| Fill | `Artifact/src/Effects/ColorCorrection/FillEffect.cpp` | Generic resident HLSL mirrors the CPU fill and alpha equations; runtime parity pending |
+| Colorama | `Artifact/src/Effects/ColorCorrection/ColoramaEffect.cpp` | Generic resident HLSL mirrors the CPU palette, HSL, and luma-preservation operations; runtime parity pending |
+| Photo Filter | `Artifact/src/Effects/ColorCorrection/PhotoFilterEffect.cpp` | Generic resident HLSL mirrors the CPU correction order, HSL saturation, and luma preservation; runtime parity pending |
 | Dithering | `Artifact/src/Effects/Dithering/DitheringEffect.cpp` | Resident and direct GPU HLSL cover Bayer 2×2/4×4; direct ordered threshold coordinates match the CPU reference; larger matrices and error diffusion use CPU fallback; runtime parity pending |
-| Difference Key | `Artifact/src/Effects/Keying/DifferenceKeyEffect.cppm` | Generic resident HLSL when choke and matte blur are disabled; those finishing operations retain CPU reference behavior |
-| Luma Key | `Artifact/src/Effects/Keying/LumaKeyEffect.cppm` | Generic resident HLSL when choke and matte blur are disabled; those finishing operations retain CPU reference behavior |
-| White Balance | `Artifact/src/Effects/WhiteBalanceEffect.cppm` | Generic resident HLSL now covers temperature, tint, and brightness; runtime parity pending |
-| Find Edges | `Artifact/src/Effects/FindEdges/FindEdgesEffect.cppm` | CPU reference implementation |
-| White Balance | `Artifact/src/Effects/WhiteBalanceEffect.cppm` | CPU reference implementation |
-| Gradient Ramp | `Artifact/src/Effects/ColorCorrection/GradientRampEffect.cppm` | CPU reference implementation |
-| Color Wheels (LGG / OGG) | `Artifact/src/Effects/ColorCorrection/ColorWheelsEffect.cppm` | CPU fallback for Three-way / Levels |
-| Lift / Gamma / Gain | `Artifact/src/Effects/LiftGammaGainEffect.cppm` | CPU reference implementation |
-| Radial Shadow | `Artifact/src/Effects/RadialShadow/RadialShadowEffect.cppm` | CPU reference implementation |
-| Directional Glow (built-in patterns) | `Artifact/src/Effects/DirectionalGlowEffect.cppm` | CPU fallback for Custom angles |
+| Difference Key | `Artifact/src/Effects/Keying/DifferenceKeyEffect.cpp` | Generic resident HLSL when choke and matte blur are disabled; those finishing operations retain CPU reference behavior |
+| Luma Key | `Artifact/src/Effects/Keying/LumaKeyEffect.cpp` | Generic resident HLSL when choke and matte blur are disabled; those finishing operations retain CPU reference behavior |
+| White Balance | `Artifact/src/Effects/WhiteBalanceEffect.cpp` | Generic resident HLSL now covers temperature, tint, and brightness; runtime parity pending |
+| Find Edges | `Artifact/src/Effects/FindEdges/FindEdgesEffect.cpp` | CPU reference implementation |
+| White Balance | `Artifact/src/Effects/WhiteBalanceEffect.cpp` | CPU reference implementation |
+| Gradient Ramp | `Artifact/src/Effects/ColorCorrection/GradientRampEffect.cpp` | CPU reference implementation |
+| Color Wheels (LGG / OGG) | `Artifact/src/Effects/ColorCorrection/ColorWheelsEffect.cpp` | CPU fallback for Three-way / Levels |
+| Lift / Gamma / Gain | `Artifact/src/Effects/LiftGammaGainEffect.cpp` | CPU reference implementation |
+| Radial Shadow | `Artifact/src/Effects/RadialShadow/RadialShadowEffect.cpp` | CPU reference implementation |
+| Directional Glow (built-in patterns) | `Artifact/src/Effects/DirectionalGlowEffect.cpp` | CPU fallback for Custom angles |
 
 `supportsGPU()` alone is not proof of a real shader path. The map must record
 the implementation and later runtime evidence separately.
@@ -392,7 +392,7 @@ compilation, resource binding, dispatch success, or CPU/GPU pixel parity.
 
 ## Related Documents
 
-- `docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
+- `docs/archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
 - `docs/planned/MILESTONE_CREATIVE_EFFECT_CPU_HLSL_DUAL_BACKEND_2026-03-25.md`
 - `ArtifactCore/docs/MILESTONES_CORE_BACKLOG.md`
 - `ArtifactCore/docs/CREATIVE_EFFECTS_MEMO.md`

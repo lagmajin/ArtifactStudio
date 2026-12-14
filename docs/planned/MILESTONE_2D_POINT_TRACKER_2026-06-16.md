@@ -1,14 +1,18 @@
 # M-2DTRACK-1 2D Point Tracker Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: Core／UI／レイヤー適用の主要経路を実装済み（静的確認済み、ビルド／ランタイム／性能確認待ち）
-対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
-      `Artifact/src/Layer/ArtifactNullLayer.cppm`,
+対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
+      `Artifact/src/Layer/ArtifactNullLayer.cpp`,
       `Artifact/src/Service/ArtifactLayerService.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `ArtifactCore/src/Math/Noise.ixx`,
       `ArtifactCore/src/Image/ImageF32x4_RGBA.ixx`,
       `ArtifactCore/src/Image/ImageUtils.ixx`
@@ -17,7 +21,7 @@
 - `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md` §2.6
 - `docs/analysis/MOTION_GRAPHICS_ARTIST_PAIN_POINTS_2026-04-19.md`
 - `docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md` (P1 2D Tracker)
-- `docs/planned/MILESTONE_2D_POINT_TRACKER_2026-06-02.md` (parent)
+- `docs/archived/MILESTONE_2D_POINT_TRACKER_2026-06-02.md` (parent)
 - `docs/planned/MILESTONE_MOTION_PATH_EDITING_2026-04-29.md` (motion path 編集)
 - `docs/planned/MILESTONE_TRACK_MATTE_DRAG_LINK_UX_2026-06-01.md`
 - `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md` (#1 Easy Ease など参考)
@@ -56,7 +60,7 @@
 - `ArtifactNullLayer` — null layer (parent 用)
 - `ArtifactCore/src/Image/ImageF32x4_RGBA.ixx` — image データ型
 - `ArtifactCore/src/Math/Noise.ixx` — 既存 Math
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` — composition editor
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` — composition editor
 - `Artifact/src/Service/ArtifactLayerService.cppm` — layer service
 
 ### 2.2 不足
@@ -131,7 +135,7 @@ public:
 
 ### 3.2 NCC 追跡アルゴリズム
 
-`ArtifactCore/src/Track/NccTracker.cppm` を新規追加:
+`ArtifactCore/src/Track/NccTracker.cpp` を新規追加:
 
 ```cpp
 class NccTracker {
@@ -300,7 +304,7 @@ public:
 
 ### Phase 2: NCC tracking algorithm (P0, 1〜2 セッション)
 
-- `ArtifactCore/src/Track/NccTracker.cppm` 実装
+- `ArtifactCore/src/Track/NccTracker.cpp` 実装
 - `trackOneFrame` の基本実装
 - sub-pixel 精度 (parabola fit)
 
@@ -407,7 +411,7 @@ public:
 
 - `ArtifactCore/include/Track/TrackerPoint.ixx` を新規追加
 - `ArtifactCore/src/Track/TrackerPoint.cppm` を新規追加
-- `ArtifactCore/src/Track/NccTracker.cppm` を新規追加
+- `ArtifactCore/src/Track/NccTracker.cpp` を新規追加
 - `ArtifactCore/src/Track/PlanarTracker.cppm` を新規追加
 - `Artifact/src/Track/ArtifactTrackerController.cppm` を新規追加
 - `ArtifactCore/CMakeLists.txt` に登録

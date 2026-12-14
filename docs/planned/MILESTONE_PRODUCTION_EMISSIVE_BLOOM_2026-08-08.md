@@ -1,5 +1,7 @@
 # Production Emissive + GPU Bloom Pipeline (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **状態:** Emissive入力とCPU／参照Bloomあり / GPU final post-process未接続
 
@@ -65,7 +67,7 @@ Setup → Base → Surface (→ Emissive RT 出力) → Mask → Composite
 
 ### 統合ポイント
 
-既存の `ArtifactFinalPostProcess` (`Artifact/src/Render/ArtifactFinalPostProcess.cppm`) がポストプロセスステージ。
+既存の `ArtifactFinalPostProcess` (`Artifact/src/Render/ArtifactFinalPostProcess.cpp`) がポストプロセスステージ。
 ここに Bloom を追加する。`ArtifactFinalPostProcess::Impl` はすでに Diligent の `IDeviceContext` + `ITextureView*` インターフェースで動作している。
 
 ```cpp
@@ -103,7 +105,7 @@ bool applyBloom(IDeviceContext* pCtx,
 **目的**: Emissive RT から多段ガウスブラーを GPU コンピュートで実行し、ブルーム画像を生成する。
 
 **既存資産の再利用**:
-- `EdgeBloomEffectCPUImpl` がすでに Diligent コンピュートシェーダーでガウスブラーを実装済み（`Artifact/src/Effects/Glow/EdgeBloomEffect.cppm`）。このパターンを踏襲
+- `EdgeBloomEffectCPUImpl` がすでに Diligent コンピュートシェーダーでガウスブラーを実装済み（`Artifact/src/Effects/Glow/EdgeBloomEffect.cpp`）。このパターンを踏襲
 - `Graphics.Compute` モジュール / `GpuContext` がコンピュートシェーダーの管理基盤
 
 **Bloom アルゴリズム** (Kawase / dual-filter 方式):
@@ -197,14 +199,14 @@ float3 srgb = LinearToSRGB(mapped);
 
 | ファイル | Phase |
 |----------|-------|
-| `Artifact/src/Render/ArtifactFinalPostProcess.cppm` | 1, 2, 3 |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 1 |
-| `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` | 1 |
+| `Artifact/src/Render/ArtifactFinalPostProcess.cpp` | 1, 2, 3 |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 1 |
+| `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` | 1 |
 | `Artifact/App/shaders/PBR_PS.hlsl`（既存改変） | 1 |
 | `Artifact/App/shaders/bloom_bright_pass.hlsl`（新規） | 2 |
 | `Artifact/App/shaders/bloom_downsample.hlsl`（新規） | 2 |
 | `Artifact/App/shaders/bloom_upsample.hlsl`（新規） | 2 |
 | `Artifact/App/shaders/bloom_composite.hlsl`（新規） | 3 |
 | `Artifact/include/Render/ArtifactHDRMonitor.ixx` | 4 |
-| `Artifact/src/Render/ArtifactHDRMonitor.cppm` | 4 |
-| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm` | 4 |
+| `Artifact/src/Render/ArtifactHDRMonitor.cpp` | 4 |
+| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp` | 4 |

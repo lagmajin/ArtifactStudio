@@ -119,7 +119,7 @@ Shape.Operator (各演算子)          → import Shape.Path
 ### タスク1: ShapePath::Impl 設計（4h）
 
 **担当**: 1人
-**成果物**: `ArtifactCore/src/Shape/ShapePath.cppm` 実装骨架
+**成果物**: `ArtifactCore/src/Shape/ShapePath.cpp` 実装骨架
 
 内容：
 - メンバー変数の決定：
@@ -136,7 +136,7 @@ Shape.Operator (各演算子)          → import Shape.Path
 ### タスク2: コアメソッド実装（12h）
 
 **担当**: 1-2人
-**ファイル**: `ArtifactCore/src/Shape/ShapePath.cppm`
+**ファイル**: `ArtifactCore/src/Shape/ShapePath.cpp`
 
 実装リスト：
 
@@ -164,7 +164,7 @@ Shape.Operator (各演算子)          → import Shape.Path
 ### タスク3: ShapeGroup リファクタリング（6h）
 
 **担当**: 1人
-**ファイル新規**: `ArtifactCore/src/Shape/ShapeGroup.cppm`
+**ファイル新規**: `ArtifactCore/src/Shape/ShapeGroup.cpp`
 
 内容：
 1. `ShapeGroup.ixx` から全実装関数を `.cppm` へ移動
@@ -181,7 +181,7 @@ Shape.Operator (各演算子)          → import Shape.Path
 ### タスク4: MaskPath 相互変換（8h）
 
 **担当**: 1人
-**ファイル**: `ArtifactCore/src/Shape/ShapePath.cppm` に追加実装
+**ファイル**: `ArtifactCore/src/Shape/ShapePath.cpp` に追加実装
 
 内容：
 - `MaskPath toMaskPath() const` 実装
@@ -345,9 +345,9 @@ ShapePath もこの MaskPath と同様の構成を目指す。
 
 | 完了条件 | 現行証拠 | 判定 |
 |---|---|---|
-| ShapePath core geometry | `ArtifactCore/src/Shape/ShapePath.cppm` にcommand、解析bounds、flatten、length、contains、transform、triangulate、Qt互換境界が存在 | 実装済み／runtime待ち |
-| ShapeGroup分離 | `ArtifactCore/include/Shape/ShapeGroup.ixx` と `ArtifactCore/src/Shape/ShapeGroup.cppm` が存在 | 実装済み／build待ち |
-| Native renderer接続 | `Artifact/src/Layer/ArtifactShapeLayer.cppm` が標準primitive、custom polygon、custom Bézier、operator結果を三角形／styled polylineとして直接描画 | 実装済み／描画比較待ち |
+| ShapePath core geometry | `ArtifactCore/src/Shape/ShapePath.cpp` にcommand、解析bounds、flatten、length、contains、transform、triangulate、Qt互換境界が存在 | 実装済み／runtime待ち |
+| ShapeGroup分離 | `ArtifactCore/include/Shape/ShapeGroup.ixx` と `ArtifactCore/src/Shape/ShapeGroup.cpp` が存在 | 実装済み／build待ち |
+| Native renderer接続 | `Artifact/src/Layer/ArtifactShapeLayer.cpp` が標準primitive、custom polygon、custom Bézier、operator結果を三角形／styled polylineとして直接描画 | 実装済み／描画比較待ち |
 | Qt境界縮小 | gradient fill、inside/outside stroke、taper／gradient stroke等だけを理由付きcompatibility fallbackへ限定 | 実装済み／runtime待ち |
 | MaskPath相互変換UI | `MaskPath::fromShapePath()`／`toShapePath()` とLayer Menuの双方向変換actionを実装。Cubic tangent、closed state、opacity、layer transformを保持 | 実装済み／runtime待ち |
 | 単体／統合／pixel parity | テスト資産および実行結果を未確認 | 未完了 |

@@ -1,5 +1,7 @@
 # M-CMD-1 Command IR / Automation Foundation
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-30
 作成日: 2026-06-28
 ステータス: 部分完了（Core contract、validation/vocabulary、App側CommandIRExecutor、WorkspaceAutomation経由のcommand facadeは実装済み。全commandのtransactional rollback、UI/automation経路統一、独立Resolver、preview/explain、runtime検証は未完了）
@@ -14,12 +16,12 @@
 - `MCP / DSL / AI Agent`
 
 参照:
-- `docs/FEATURE_DICTIONARY_2026-04-17.md`
-- `docs/AI_API_EXTENDED_REFERENCE.md`
-- `docs/DEBUG_MCP_PSEUDO_BREAKPOINT_PLAN_2026-06-04.md`
+- `docs/analysis/FEATURE_DICTIONARY_2026-04-17.md`
+- `docs/archived/AI_API_EXTENDED_REFERENCE.md`
+- `docs/planned/DEBUG_MCP_PSEUDO_BREAKPOINT_PLAN_2026-06-04.md`
 - `docs/planned/MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md`
 - `docs/planned/MILESTONE_SCRIPT_CONSOLE_2026-06-16.md`
-- `docs/planned/MILESTONE_SCRIPT_MENU_MACRO_ENTRY_EXECUTION_2026-05-31.md`
+- `docs/archived/MILESTONE_SCRIPT_MENU_MACRO_ENTRY_EXECUTION_2026-05-31.md`
 
 ---
 

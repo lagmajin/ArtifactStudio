@@ -1,5 +1,7 @@
 # AI Tech Memo Index
 
+**最終更新:** 2026-06-01
+
 - [README](README.md)
 
 ## Current Notes

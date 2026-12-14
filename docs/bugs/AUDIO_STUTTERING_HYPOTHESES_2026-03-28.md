@@ -1,5 +1,7 @@
 # オーディオ再生「ブツブツ」仮説 (2026-03-28)
 
+**最終更新:** 2026-03-29
+
 ## 症状
 
 オーディオレイヤーの再生は動作するが、音がブツブツ切れる（ stuttering ）。
@@ -157,12 +159,12 @@ if (audioRenderer_->bufferedFrames() >= audioTargetBufferedFrames_) {
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `ArtifactCore/src/Audio/WASAPIBackend.cppm` | 67-114 | renderLoop — 2ms ポーリングループ |
-| `ArtifactCore/src/Audio/WASAPIBackend.cppm` | 120-201 | open — Shared モード初期化 |
-| `ArtifactCore/src/Audio/AudioRingBuffer.cppm` | 59-81 | write — サンプル単位コピー |
-| `ArtifactCore/src/Audio/AudioRingBuffer.cppm` | 83-113 | read — アンダーラン時サイレンス返却 |
-| `ArtifactCore/src/Audio/AudioRenderer.cppm` | 55-99 | audioCallback — アンダーランカウント |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 245 | ワーカースレッド 4ms sleep |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 309-405 | updateAudio — デコードプロデューサ |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 394-398 | プリロール閾値 (0.5 秒) |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 408-432 | syncWithAudioClock — 50ms 閾値 |
+| `ArtifactCore/src/Audio/WASAPIBackend.cpp` | 67-114 | renderLoop — 2ms ポーリングループ |
+| `ArtifactCore/src/Audio/WASAPIBackend.cpp` | 120-201 | open — Shared モード初期化 |
+| `ArtifactCore/src/Audio/AudioRingBuffer.cpp` | 59-81 | write — サンプル単位コピー |
+| `ArtifactCore/src/Audio/AudioRingBuffer.cpp` | 83-113 | read — アンダーラン時サイレンス返却 |
+| `ArtifactCore/src/Audio/AudioRenderer.cpp` | 55-99 | audioCallback — アンダーランカウント |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 245 | ワーカースレッド 4ms sleep |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 309-405 | updateAudio — デコードプロデューサ |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 394-398 | プリロール閾値 (0.5 秒) |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 408-432 | syncWithAudioClock — 50ms 閾値 |

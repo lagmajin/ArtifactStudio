@@ -296,11 +296,11 @@ ADS restoreは全dock登録後にのみ呼ぶ。
 ## 変更対象候補
 
 - `Artifact/include/Widgets/ArtifactMainWindow.ixx`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 - `Artifact/include/Core/ArtifactWorkspaceManager.ixx`
-- `Artifact/src/Core/ArtifactWorkspaceManager.cppm`
-- `Artifact/src/AppMain.cppm`
-- `Artifact/src/Application/ArtifactProjectBundleIpc.cppm`
+- `Artifact/src/Core/ArtifactWorkspaceManager.cpp`
+- `Artifact/src/AppMain.cpp`
+- `Artifact/src/Application/ArtifactProjectBundleIpc.cpp`
 - workspace menu / preset呼び出し側
 
 新規 `.ixx` / `.cppm` はCMake再スキャン範囲を広げるため、M-TLW-1では追加しない。M-TLW-2で新規モジュールが必要かを確定し、既存実装ファイル内のprivate componentで代替可能か先に検討する。
@@ -341,5 +341,5 @@ ADS restoreは全dock登録後にのみ呼ぶ。
 
 - [`docs/WIDGET_MAP.md`](../WIDGET_MAP.md)
 - [`docs/planned/MILESTONE_WORKSPACE_MANAGER_2026-03-29.md`](MILESTONE_WORKSPACE_MANAGER_2026-03-29.md)
-- [`docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`](MILESTONE_WORKSPACE_PRESETS_2026-04-10.md)
+- [`docs/archived/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`](../archived/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md)
 - [`Artifact/docs/INVESTIGATION_QADS_UPSTREAM_COMPARISON_2026-06-23.md`](../../Artifact/docs/INVESTIGATION_QADS_UPSTREAM_COMPARISON_2026-06-23.md)

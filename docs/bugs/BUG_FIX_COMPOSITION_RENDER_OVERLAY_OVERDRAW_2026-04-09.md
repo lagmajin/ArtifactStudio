@@ -1,7 +1,9 @@
 # バグ修正レポート: コンポジション描画レイヤー非表示・外側グレー問題
 
+**最終更新:** 2026-04-10
+
 **調査・修正日**: 2026-04-09  
-**対象ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`  
+**対象ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`  
 **修正担当**: Copilot
 
 ---

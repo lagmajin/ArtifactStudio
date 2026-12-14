@@ -1,5 +1,7 @@
 # QADS floating mode で Composition Editor が白画面になる調査
 
+**最終更新:** 2026-07-05
+
 ## 現象
 
 - `Composition Editor` を floating dock で開くと、白いまま何も表示されないことがある。
@@ -10,7 +12,7 @@
 
 ### 1. AppMain の dock 生成
 
-`Artifact/src/AppMain.cppm` では `CompositionEditor` を同期生成し、`mw->show()` の時点で native HWND を持たせる意図がある。
+`Artifact/src/AppMain.cpp` では `CompositionEditor` を同期生成し、`mw->show()` の時点で native HWND を持たせる意図がある。
 
 ```cpp
 // Create the composition editor synchronously so its native HWND exists when
@@ -19,7 +21,7 @@
 ```
 
 関連箇所:
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `ArtifactMainWindow::addDockedWidgetFloating(...)`
 
 ### 2. QADS floating container の補正
@@ -43,7 +45,7 @@
 
 ### 3. Composition Editor 側の初期化
 
-`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` の `CompositionViewport::showEvent()` は、遅延初期化を行う。
+`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` の `CompositionViewport::showEvent()` は、遅延初期化を行う。
 
 現在の流れ:
 
@@ -55,7 +57,7 @@
 6. さらに 250ms 後に `syncPreferredComposition()` を試行
 
 関連箇所:
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `CompositionViewport::scheduleViewportInitializationRetry()`
 - `CompositionViewport::syncPreferredComposition()`
 
@@ -190,7 +192,7 @@
 
 ## 2026-05-16 Fix Applied
 
-`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` の
+`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` の
 `CompositionViewport::ensureViewportReady()` を、単なる
 `renderer->hasSwapChain()` 判定ではなく、次の host surface fingerprint を
 追跡する形へ更新した。
@@ -257,14 +259,14 @@ floating container 側は白いままに見える可能性がある。
 
 ## Related Planning
 
-- [MILESTONE_APP_SURFACE_COHESION_2026-05-13.md](../planned/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md)
+- [MILESTONE_APP_SURFACE_COHESION_2026-05-13.md](../archived/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md)
 - [MILESTONE_QADS_FLOATING_SURFACE_STABILIZATION_2026-05-16.md](../planned/MILESTONE_QADS_FLOATING_SURFACE_STABILIZATION_2026-05-16.md)
 
 ## 関連ファイル
 
-- `Artifact/src/AppMain.cppm`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Dock/DockStyleManager.cppm`
+- `Artifact/src/AppMain.cpp`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Dock/DockStyleManager.cpp`
 - `ArtifactWidgets/src/Dock/Pane.cpp`

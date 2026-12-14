@@ -15,7 +15,7 @@
 ### 確認できた PImpl の状態
 
 - `Artifact`／`ArtifactCore` に `Impl*` と `new Impl`／`delete impl_` の組み合わせが多数存在する。
-- `ArtifactCore/src/Utils/UniString.cppm`、`Tag.cppm`、`Path.cppm`、`Id.cppm`、`NameGenerator.cppm` など、値型に近い PImpl はコピー・代入時にも個別確保を行う。
+- `ArtifactCore/src/Utils/UniString.cpp`、`Tag.cppm`、`Path.cppm`、`Id.cppm`、`NameGenerator.cppm` など、値型に近い PImpl はコピー・代入時にも個別確保を行う。
 - `Artifact/src/Widgets/` 以下には Qt widget の PImpl が多数あり、QObject の親子所有、UI thread、シグナル接続を伴うため、最初の adapter 導入対象には適さない。
 - 既存の品質監査では、生 `Impl*` のコピー／ムーブ禁止不足と、デストラクタ欠落によるリーク候補が別問題として報告されている。allocator 導入と所有権修正を一括で行わない。
 

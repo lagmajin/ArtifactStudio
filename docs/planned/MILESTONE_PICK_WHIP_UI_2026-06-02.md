@@ -1,5 +1,7 @@
 # M-MOTION-4 Pick-Whip UI for Property Linking (2026-06-02)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 日付：2026-06-02

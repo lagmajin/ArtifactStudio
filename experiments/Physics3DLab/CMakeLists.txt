@@ -105,6 +105,18 @@ add_test(NAME Physics3DLab.CollisionFilterBlocked
 add_test(NAME Physics3DLab.SensorTrigger
     COMMAND Physics3DLabRunner --scenario sensor_trigger --hz 60 --collision-steps 2 --steps 60
         --output "${CMAKE_CURRENT_BINARY_DIR}/captures/sensor_trigger.csv")
+add_test(NAME Physics3DLab.FractureDrop
+    COMMAND Physics3DLabRunner --scenario fracture_drop --hz 60 --collision-steps 2 --steps 240
+        --fracture-seed 1 --fragments 27
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/fracture_drop.csv")
+add_test(NAME Physics3DLab.FractureBurst
+    COMMAND Physics3DLabRunner --scenario fracture_burst --hz 60 --collision-steps 2 --steps 240
+        --fracture-seed 1 --fragments 27 --burst-speed 3
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/fracture_burst.csv")
+add_test(NAME Physics3DLab.FractureStress
+    COMMAND Physics3DLabRunner --scenario fracture_drop --hz 60 --collision-steps 2 --steps 240
+        --fracture-seed 7 --fragments 125
+        --output "${CMAKE_CURRENT_BINARY_DIR}/captures/fracture_stress.csv")
 
 set_tests_properties(
     Physics3DLab.Drop
@@ -122,5 +134,8 @@ set_tests_properties(
     Physics3DLab.CollisionFilterAllowed
     Physics3DLab.CollisionFilterBlocked
     Physics3DLab.SensorTrigger
+    Physics3DLab.FractureDrop
+    Physics3DLab.FractureBurst
+    Physics3DLab.FractureStress
     PROPERTIES LABELS "physics;3d;headless" TIMEOUT 120
 )

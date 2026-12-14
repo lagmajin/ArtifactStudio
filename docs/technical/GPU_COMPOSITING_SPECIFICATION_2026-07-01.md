@@ -1,5 +1,7 @@
 # GPU Compositing Specification
 
+**最終更新:** 2026-11-10
+
 Date: 2026-07-01
 Status: Normative draft for the Composition Viewer GPU layer path
 Applies to: `Artifact`, `ArtifactCore`, preview, RAM preview, render/export paths
@@ -340,10 +342,10 @@ At minimum, fixed fixtures SHOULD include `Normal`, `Add`, `Multiply`, `Screen`,
 |---|---|
 | Blend-mode enum and names | `ArtifactCore/include/Layer/LayerBlend.ixx` |
 | Compute equations | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx` |
-| Pipeline creation/binding/dispatch | `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm` |
-| Viewer layer loop and fallback | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` |
-| Renderer bridge | `Artifact/src/Render/ArtifactIRenderer.cppm` |
-| CPU reference compositor | `Artifact/src/Render/Software/ArtifactSoftwareImageCompositor.cppm` and `ArtifactCore/src/Color/ColorBlendMode.cppm` |
+| Pipeline creation/binding/dispatch | `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp` |
+| Viewer layer loop and fallback | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` |
+| Renderer bridge | `Artifact/src/Render/ArtifactIRenderer.cpp` |
+| CPU reference compositor | `Artifact/src/Render/Software/ArtifactSoftwareImageCompositor.cpp` and `ArtifactCore/src/Color/ColorBlendMode.cpp` |
 
 Low-level Diligent backend code is not the default owner of application-level
 format, alpha, or blend inconsistencies. Before changing the backend, confirm

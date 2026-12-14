@@ -1,5 +1,7 @@
 # External Renderer Design Phase 1 Execution (2026-06-25)
 
+**最終更新:** 2026-07-09
+
 ## Goal
 
 Make `M-RE-1` actionable by defining the first thin slice of an external renderer workflow without replacing the built-in renderer.

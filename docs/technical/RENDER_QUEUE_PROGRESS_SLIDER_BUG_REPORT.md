@@ -52,9 +52,9 @@
 
 | コンポーネント | ファイル | 影響度 |
 |--------------|---------|--------|
-| RenderQueueService | `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 大 |
-| RenderQueueManager (Core) | `ArtifactCore/src/Render/RendererQueueManager.cppm` | 中 |
-| RenderJobModel | `ArtifactCore/src/Render/RenderJobModel.cppm` | 中 |
+| RenderQueueService | `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 大 |
+| RenderQueueManager (Core) | `ArtifactCore/src/Render/RendererQueueManager.cpp` | 中 |
+| RenderJobModel | `ArtifactCore/src/Render/RenderJobModel.cpp` | 中 |
 | RenderQueueManagerWidget | `ArtifactWidgets/include/Render/RenderQueueManagerWidget.ixx` | 小 |
 
 ### 2.2 影響を受けるユーザー操作

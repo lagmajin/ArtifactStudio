@@ -1,5 +1,7 @@
 # Blend / Mask Composition Contract
 
+**最終更新:** 2026-05-28
+
 **Date:** 2026-05-08
 **Phase:** Blend/Mask Smoke Harness Phase 1
 **Goal:** stop long-running "nothing visible" failures by making the blend/mask boundary observable without adding fixed visual test panels.

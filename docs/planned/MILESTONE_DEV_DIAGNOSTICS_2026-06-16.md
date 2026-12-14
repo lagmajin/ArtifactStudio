@@ -1,29 +1,33 @@
 # M-DEBUG-1 Dev Diagnostics Foundation Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: Frame／trace／crash／MCP 観測基盤は実装済み、専用 overlay／GPU profiler／memory tracker／RenderDoc は未完了
-対象: `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`,
-      `Artifact/src/Widgets/Diagnostics/DebugRenderHarnessWidget.cppm`,
-      `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cppm`,
-      `Artifact/src/Widgets/Diagnostics/FramePipelineViewWidget.cppm`,
-      `Artifact/src/Widgets/Diagnostics/FrameResourceInspectorWidget.cppm`,
-      `Artifact/src/Widgets/Diagnostics/FrameStateDiffWidget.cppm`,
-      `Artifact/src/Widgets/Diagnostics/TraceTimelineWidget.cppm`,
-      `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cppm`,
-      `Artifact/src/Widgets/ArtifactProblemViewWidget.cppm`,
-      `Artifact/src/Render/ArtifactIRenderer.cppm`,
-      `Artifact/src/Service/ArtifactPlaybackService.cppm`,
+対象: `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`,
+      `Artifact/src/Widgets/Diagnostics/DebugRenderHarnessWidget.cpp`,
+      `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cpp`,
+      `Artifact/src/Widgets/Diagnostics/FramePipelineViewWidget.cpp`,
+      `Artifact/src/Widgets/Diagnostics/FrameResourceInspectorWidget.cpp`,
+      `Artifact/src/Widgets/Diagnostics/FrameStateDiffWidget.cpp`,
+      `Artifact/src/Widgets/Diagnostics/TraceTimelineWidget.cpp`,
+      `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cpp`,
+      `Artifact/src/Widgets/ArtifactProblemViewWidget.cpp`,
+      `Artifact/src/Render/ArtifactIRenderer.cpp`,
+      `Artifact/src/Service/ArtifactPlaybackService.cpp`,
       `Artifact/src/Service/ArtifactRenderQueueService.cppm`,
-      `Artifact/src/Project/ArtifactProjectHealthChecker.cppm`
+      `Artifact/src/Project/ArtifactProjectHealthChecker.cpp`
 位置づけ: Diagnostics widget は完備済み (REPORT 確認)。本 milestone は **Performance overlay / GPU profiler / RenderDoc / qDebug 制御** の 4 機能を追加。
 参照:
 - `docs/analysis/REPORT_APP_PERF_BOTTLENECK_2026-06-16.md` §2.2
 - `docs/analysis/REPORT_CE_RENDER_ROI_2026-06-16.md` §5
-- `docs/planned/MILESTONE_APP_DEBUGGER_GOAL_FIRST_SUMMARY_2026-05-12.md`
-- `docs/planned/MILESTONE_FRAME_DEBUG_GOAL_FIRST_SUMMARY_2026-05-12.md`
+- `docs/archived/MILESTONE_APP_DEBUGGER_GOAL_FIRST_SUMMARY_2026-05-12.md`
+- `docs/archived/MILESTONE_FRAME_DEBUG_GOAL_FIRST_SUMMARY_2026-05-12.md`
 - `docs/planned/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-05-12.md`
-- `docs/planned/MILESTONE_PERF_HOTPATH_2026-06-16.md`
+- `docs/archived/MILESTONE_PERF_HOTPATH_2026-06-16.md`
 
 ---
 

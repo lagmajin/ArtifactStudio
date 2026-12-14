@@ -139,7 +139,7 @@
   `roi`（composition 座標）、`viewportROI`（ビューポート座標）、
   `scissorROI`（スクリーン座標）が既に分離して存在する。
   これは IRR 矩形の格納先として流用できる。
-- `ProgressiveRenderer`（`Artifact/src/Render/ArtifactFrameCache.cppm`）:
+- `ProgressiveRenderer`（`Artifact/src/Render/ArtifactFrameCache.cpp`）:
   `setQuality(RenderQuality)` / `setRenderCallback(callback)` /
   `setDraftQuality(downsampling)` / `setPreviewQuality(downsampling)` /
   `requestUpgrade()` / `cancelUpgrade()` / `forceFinalRender()` /
@@ -346,10 +346,10 @@
 - `docs/technical/HOT_PATH_RULES.md`
 - `Artifact/include/Render/ArtifactRenderROI.ixx`
 - `Artifact/include/Render/ArtifactRenderContext.ixx`
-- `Artifact/src/Render/ArtifactFrameCache.cppm`
+- `Artifact/src/Render/ArtifactFrameCache.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`
 - `ArtifactCore/include/UI/ShortcutBindings.ixx`
-- `ArtifactCore/src/UI/ShortcutBindings.cppm`
+- `ArtifactCore/src/UI/ShortcutBindings.cpp`

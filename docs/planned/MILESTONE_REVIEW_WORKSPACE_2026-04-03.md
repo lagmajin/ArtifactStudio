@@ -18,9 +18,9 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` (review mode 追加)
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` (review mode 追加)
 - `Artifact/src/Widgets/Render/ArtifactRenderController.cppm` (frame-accurate timing)
-- `Artifact/src/Render/ArtifactIRenderer.cppm` (LUT pipeline, wipe overlay)
+- `Artifact/src/Render/ArtifactIRenderer.cpp` (LUT pipeline, wipe overlay)
 - `ArtifactCore/src/Color` (OCIO integration, LUT application)
 - `Artifact/src/Service/ArtifactAnnotationService.cpp` (新規)
 - `Artifact/src/Widgets/Review/` (新規: ReviewWorkspace, ShotManager, CompareWidget)

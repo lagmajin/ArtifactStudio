@@ -3,7 +3,7 @@
 **最終更新:** 2026-10-09
 **ステータス:** Not Started
 **優先度:** Medium
-**関連:** `docs/planned/MILESTONE_ARTIFACTSCRIPT_LANGUAGE_EVOLUTION_2026-08-21.md`, `docs/planned/MILESTONE_ARTIFACTSCRIPT_ENGINE_2026-07-21.md`
+**関連:** `docs/planned/MILESTONE_ARTIFACTSCRIPT_LANGUAGE_EVOLUTION_2026-08-21.md`, `docs/done/MILESTONE_ARTIFACTSCRIPT_ENGINE_2026-07-21.md`
 
 ## 目的
 

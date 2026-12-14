@@ -34,14 +34,14 @@ P0 の UB／mutex 修正、`applySettings()` の cache invalidation、preset JSO
 
 | # | 優先度 | 項目 | ファイル | 内容 |
 |---|--------|------|----------|------|
-| 1 | ✅ P0 | GradingNode operator= UB | `Artifact/src/Color/ArtifactColorGradingEngine.cppm` | union active member の型不一致による未定義動作を修正。operator= で破棄→再構築の順序を修正、デストラクタで active member を明示破棄 |
-| 2 | ✅ P0 | ColorNodeGraph data race | `Artifact/src/Color/ArtifactColorNodeGraph.cppm` | `ensureOrder()` の遅延構築キャッシュに `mutable std::mutex orderMutex_` 追加、double-checked locking で保護 |
-| 3 | ✅ P0 | Saturation mutex 未使用 | `ArtifactCore/src/Color/Sarturation.cppm` | `setSaturation()` / `saturation()` に `std::lock_guard` 追加 |
-| 4 | ✅ P1 | applySettings() no-op | `Artifact/src/Color/ArtifactColorScienceManager.cppm` | `conversionCache_` クリア + `settingsChanged()`/`lutChanged()` signal 発行に変更 |
+| 1 | ✅ P0 | GradingNode operator= UB | `Artifact/src/Color/ArtifactColorGradingEngine.cpp` | union active member の型不一致による未定義動作を修正。operator= で破棄→再構築の順序を修正、デストラクタで active member を明示破棄 |
+| 2 | ✅ P0 | ColorNodeGraph data race | `Artifact/src/Color/ArtifactColorNodeGraph.cpp` | `ensureOrder()` の遅延構築キャッシュに `mutable std::mutex orderMutex_` 追加、double-checked locking で保護 |
+| 3 | ✅ P0 | Saturation mutex 未使用 | `ArtifactCore/src/Color/Sarturation.cpp` | `setSaturation()` / `saturation()` に `std::lock_guard` 追加 |
+| 4 | ✅ P1 | applySettings() no-op | `Artifact/src/Color/ArtifactColorScienceManager.cpp` | `conversionCache_` クリア + `settingsChanged()`/`lutChanged()` signal 発行に変更 |
 | 5 | ❌ P1 | GPU Curves 任意ポイント対応 | `ArtifactCore/include/Graphics/Shader/HLSL/ColorCorrectionShaders.ixx` | プリセット選択から任意 LUT テーブルアップロードに拡張 |
-| 6 | ✅ P1 | Preset save/load スタブ | `Artifact/src/Color/ArtifactColorGradingEngine.cppm` | GradingEngine の preset JSON 保存/読み込み/list を実装 |
-| 7 | ✅ P2 | FloatColor ヒープアロケーション | `ArtifactCore/src/Color/FloatColor.cppm` + `.ixx` | pimpl → inline 4-float メンバに変更。全メソッドをヒープアロケーション不要の inline 実装に |
-| 8 | ✅ P2 | ColorPaletteManager 精度 | `Artifact/src/Color/ColorPaletteManager.cppm` | 現在のコードは既に `colorToJsonObject()` で float → JSON double の保存パスを使用。旧来の `HexArgb` は読み込み専用のレガシーパス。問題解消済み |
+| 6 | ✅ P1 | Preset save/load スタブ | `Artifact/src/Color/ArtifactColorGradingEngine.cpp` | GradingEngine の preset JSON 保存/読み込み/list を実装 |
+| 7 | ✅ P2 | FloatColor ヒープアロケーション | `ArtifactCore/src/Color/FloatColor.cpp` + `.ixx` | pimpl → inline 4-float メンバに変更。全メソッドをヒープアロケーション不要の inline 実装に |
+| 8 | ✅ P2 | ColorPaletteManager 精度 | `Artifact/src/Color/ColorPaletteManager.cpp` | 現在のコードは既に `colorToJsonObject()` で float → JSON double の保存パスを使用。旧来の `HexArgb` は読み込み専用のレガシーパス。問題解消済み |
 
 ### 2026-07-22 implementation update
 
@@ -63,10 +63,10 @@ P0 の UB／mutex 修正、`applySettings()` の cache invalidation、preset JSO
 
 ## 関連
 
-- `docs/planned/MILESTONE_COLOR_CORRECTION_2026-03-27.md`
+- `docs/archived/MILESTONE_COLOR_CORRECTION_2026-03-27.md`
 - `docs/planned/MILESTONE_COLOR_GRADING_2026-03-29.md`
 - `docs/done/MILESTONE_ADVANCED_COLOR_SCIENCE_PIPELINE_2026-03-29.md`
 - `docs/done/MILESTONE_SOLID_COLOR_EFFECTS_2026-06-27.md`
-- `ae_maturity_additional_analysis_p2.md` (#32, #37)
-- `ae_maturity_additional_analysis_p4.md` (#13, #24, #25, #28)
-- `ae_maturity_additional_analysis_p5.md` (#41, #45)
+- `docs/analysis/ae_maturity_additional_analysis_p2.md` (#32, #37)
+- `docs/analysis/ae_maturity_additional_analysis_p4.md` (#13, #24, #25, #28)
+- `docs/analysis/ae_maturity_additional_analysis_p5.md` (#41, #45)

@@ -1,5 +1,7 @@
 # Debug Render Harness Smoke Checklist
 
+**最終更新:** 2026-06-04
+
 **Date:** 2026-04-30  
 **Purpose:** Manual verification checklist for the debug render harness presets.
 

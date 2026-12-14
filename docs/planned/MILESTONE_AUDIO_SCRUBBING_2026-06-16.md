@@ -1,5 +1,7 @@
 # M-AU-8 Audio Scrubbing Milestone
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 作成日: 2026-06-16
 ステータス: 実装済み（実機検証・運用上の磨き込み待ち、静的確認 2026-07-29）
@@ -7,12 +9,12 @@
       `ArtifactCore/include/Audio/AudioFrame.ixx`,
       `ArtifactCore/include/Audio/AudioSegment.ixx`,
       `ArtifactCore/include/Audio/AudioMixer.ixx`,
-      `Artifact/src/Service/ArtifactPlaybackService.cppm`,
-      `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cppm`,
+      `Artifact/src/Service/ArtifactPlaybackService.cpp`,
+      `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`,
-      `Artifact/src/Widgets/AudioMixerWidget.cppm`,
+      `Artifact/src/Widgets/AudioMixerWidget.cpp`,
       `Artifact/src/Audio/ArtifactAudioEngine*`,
-      `Artifact/src/Layer/ArtifactAudioLayer.cppm`
+      `Artifact/src/Layer/ArtifactAudioLayer.cpp`
 位置づけ: Timeline scrub / playhead 移動中に **短い遅延で音声プレビュー** を再生する foundation。AE の audio scrubbing 互換。
 参照:
 - `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md` (#20)
@@ -83,7 +85,7 @@ Timeline scrub 中の音声は本来、制作上の「ここ重要」ポイン�
 - `ArtifactCore/include/Audio/AudioSegment.ixx` — channel 別 `QVector<float>` の PCM 構造
 - `ArtifactCore/include/Audio/AudioMixer.ixx` — bus ベースの mixer
 - `Artifact/src/Service/ArtifactPlaybackService.cppm:488` — reason ログ
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cppm` — scrub bar
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cpp` — scrub bar
 - `Artifact/src/Widgets/AudioMixerWidget.cppm:122` — spectrum 表示
 - `MILESTONE_RAM_PREVIEW_CACHE_2026-03-26.md` — frame cache
 - `MILESTONE_AUDIO_PLAYBACK_STABILIZATION_2026-03-28.md` — playback 安定化
@@ -114,7 +116,7 @@ Timeline scrub 中の音声は本来、制作上の「ここ重要」ポイン�
 
 ### 3.1 AudioScrubController
 
-`Artifact/src/Audio/ArtifactAudioScrubController.cppm` を新規追加:
+`Artifact/src/Audio/ArtifactAudioScrubController.cpp` を新規追加:
 
 ```cpp
 class ArtifactAudioScrubController : public QObject {
@@ -224,7 +226,7 @@ scrub 速度を `dt / frameDelta` から算出し、volume を調整:
 
 ### Phase 1: AudioScrubController 骨格 (P0, 1〜2 セッション)
 
-- `Artifact/src/Audio/ArtifactAudioScrubController.cppm` 新規
+- `Artifact/src/Audio/ArtifactAudioScrubController.cpp` 新規
 - worker thread 内部構造
 - `startScrub / stopScrub / updateScrubPosition` 基礎
 - `AudioCache` 接続（既存 API 経由）
@@ -324,7 +326,7 @@ scrub 速度を `dt / frameDelta` から算出し、volume を調整:
 - `ArtifactCore/include/Audio/AudioCache.ixx` 既存 API 温存。新規メソッド追加は禁止
 - `Artifact/src/Audio/ArtifactAudioEngine*` には触らない
 - `ArtifactWidgets` は触らない
-- `Artifact/src/Audio/ArtifactAudioScrubController.cppm` を新規追加
+- `Artifact/src/Audio/ArtifactAudioScrubController.cpp` を新規追加
 - bump 手順は `.github/GIT_WORKFLOW_PARENT_CHILD.md` 準拠
 
 ---

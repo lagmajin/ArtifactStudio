@@ -3,7 +3,7 @@
 **最終更新:** 2026-10-31
 **ステータス:** In Progress（煙エミッタのCore API・Inspector設定・永続化・Brushによるビューポートstirringを実装。エミッタ数1〜64を追加。独立Core/runtime、D3D12 production、CPU/GPU Render Queueとheadless Composition View描画wrapperの同一frame画像比較は通過。Composition View wrapperとGPU Render Queue frameは画素完全一致。本番2D runtimeに独立flame-lifetime fieldを追加し、source-stop tail・煙密度ゼロ描画・checkpoint逆再生を独立runtime testで検証。production `ArtifactIRenderer`へbounded 2.5D GPU volume pathを接続し、runtime統合テストはD3D12 / Vulkanで通過。192²初期格子案は過去のCPUコスト／形状測定を根拠に撤回し、128²へ戻した。煙のbillow品質と自動画面解像度は未達で、live viewport順序・実時間予算・高解像度負荷・実アプリUI操作は未完了）
 **識別子:** M-FLUID-SMOKE-1
-**対象:** `Artifact/src/Layer/ArtifactLayerFluidRuntimeState.cppm`、`Artifact/include/Layer/ArtifactLayerFluidRuntimeState.ixx`、`Artifact/src/Tool/ArtifactBrushTool.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**対象:** `Artifact/src/Layer/ArtifactLayerFluidRuntimeState.cpp`、`Artifact/include/Layer/ArtifactLayerFluidRuntimeState.ixx`、`Artifact/src/Tool/ArtifactBrushTool.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 **関連:** `docs/planned/MILESTONE_VFX_PARTICLE_FLUID_2026-03-30.md`（SUPERSEDED）、`docs/planned/MILESTONE_PYRO_DOMAIN_LAYER_INTEGRATION_2026-09-27.md`
 
 ## 目的
@@ -63,7 +63,7 @@
 
 ### コアは存在し、動作している
 
-- `ArtifactCore/include/Physics/FluidSolver2D.ixx` / `ArtifactCore/src/Physics/FluidSolver2D.cppm`
+- `ArtifactCore/include/Physics/FluidSolver2D.ixx` / `ArtifactCore/src/Physics/FluidSolver2D.cpp`
   - `FluidSolver2D` — advect / diffuse / project / 渦拘束 / 浮力、snapshot・restore、`setResolution` リサンプル、非有限値ガード。
   - `ImageProcessing.FluidVisualizer` による CPU 屈折 pass も存在するが、**呼び出し元が 1 つもない孤立コード**（`import ImageProcessing.FluidVisualizer` する箇所も `render()` を呼ぶ箇所も grep でヒットなし）。現状の描画経路は使わない。
 - CMake 登録済み: `ArtifactCore/cmake/ArtifactCoreSources.cmake:570,1191`、`ArtifactCoreModuleReferences.cmake:319`。

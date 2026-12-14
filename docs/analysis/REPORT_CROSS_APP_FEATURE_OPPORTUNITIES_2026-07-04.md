@@ -1,5 +1,7 @@
 # 他アプリ横断 Artifact 機能機会レポート — 2026-07-04
 
+**最終更新:** 2026-11-10
+
 作成日: 2026-07-04  
 対象: Artifact / ArtifactCore の現行ソース、および `docs/analysis/` / `docs/planned/`  
 目的: 他アプリの機能をそのまま複製せず、Artifact の既存レイヤー・プロパティ・タイムライン・レンダー基盤へ自然に導入できる機能を選別する。
@@ -42,9 +44,9 @@ Artifact が次に狙うべき領域は、巨大な NLE / 3D DCC / ノードコ�
 | 受け皿 | 現状 |
 |---|---|
 | 外部コントローラー割当 | `ArtifactCore/src/Control/ArtifactExternalControlManager.cppm` に MIDI / OSC 形式の address と property の対応管理がある |
-| Parametric Composition | `ArtifactCore/src/Composition/ParametricComposition.cppm` に text / image / matte / bool 等の input binding と JSON 保存がある |
-| 音声解析 | `ArtifactCore/src/Audio/AudioAnalyzer.cppm` に spectrum と low / mid 等の解析経路がある |
-| Event 基盤 | `ArtifactCore/src/Event/EventBus.cppm` がある |
+| Parametric Composition | `ArtifactCore/src/Composition/ParametricComposition.cpp` に text / image / matte / bool 等の input binding と JSON 保存がある |
+| 音声解析 | `ArtifactCore/src/Audio/AudioAnalyzer.cpp` に spectrum と low / mid 等の解析経路がある |
+| Event 基盤 | `ArtifactCore/src/Event/EventBus.cpp` がある |
 | Generator / Field | `MILESTONE_GENERATOR_MODIFIER_FIELD_STACK_2026-07-01.md` と layer component pipeline 群が既に計画済み |
 | Responsive output | `MILESTONE_RESPONSIVE_LAYOUT_COMPOSITION_2026-06-05.md` が既に計画済み |
 | CSV / JSON variation | Ad Production Accelerator Phase 2 が既に計画済み |

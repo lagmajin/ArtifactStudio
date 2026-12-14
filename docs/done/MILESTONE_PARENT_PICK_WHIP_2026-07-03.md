@@ -1,12 +1,14 @@
 # M-LA-4 Parent Pick-Whip Milestone
 
+**最終更新:** 2026-07-29
+
 作成日: 2026-07-03
 ステータス: Completed for the implemented timeline drag-to-parent slice; runtime and cyclic-parent rejection verification remain pending.
-対象: `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`,
-      `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`,
-      `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cppm`,
-      `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cppm`,
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
+対象: `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`,
+      `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`,
+      `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`,
+      `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cpp`,
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
       `Artifact/src/Service/ArtifactLayerService.cppm`,
       `Artifact/src/Undo/*`
 位置づけ: `Parent Pick Whip` を layer parenting の操作導線として追加し、既存の `Select Parent Layer` メニューと layer parent データモデルの上に、AE 風の drag-to-parent workflow を載せる。
@@ -174,4 +176,4 @@ drop 前に次を拒否する:
 2. In/Out Slide
 3. Parent Pick-Whip
 
-`Keyframe Copy & Paste` は既に `docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16.md` に完了記録があるため、新規実装対象からは外す。
+`Keyframe Copy & Paste` は既に `docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16_DONE.md` に完了記録があるため、新規実装対象からは外す。

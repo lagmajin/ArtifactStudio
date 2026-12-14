@@ -2,6 +2,10 @@
 
 # AI Workspace Automation Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 **進捗状態:** Phase 1〜3 は実装済み。schema／mutation／confirmation の static 検証済み、runtime 実行確認待ち。
 
 ### 実装状況（2026-07-25 確認）

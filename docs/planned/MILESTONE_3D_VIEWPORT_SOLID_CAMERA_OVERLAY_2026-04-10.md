@@ -2,6 +2,10 @@
 
 # 3D Viewport Stabilization: Solid / Camera / Overlay
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 `primitive 3D` と `3D gizmo` はもうある程度描けるが、`Artifact` の 3D 表示はまだ
 「検証用の簡易 3D surface」に近い。  
 この milestone は、`solid shading`、`camera`、`overlay` を分けて整理し、
@@ -37,16 +41,16 @@
 
 ## Scope
 
-- `Artifact/src/Layer/Artifact3DModelLayer.cppm`
-- `Artifact/src/Render/PrimitiveRenderer3D.cppm`
+- `Artifact/src/Layer/Artifact3DModelLayer.cpp`
+- `Artifact/src/Render/PrimitiveRenderer3D.cpp`
 - `Artifact/include/Render/PrimitiveRenderer3D.ixx`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
 - `Artifact/src/Widgets/Render/ArtifactDiligentEngineRenderWindow.cpp`
-- `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm`
-- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cppm`
+- `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp`
+- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cpp`
 - 必要に応じて `Artifact/docs/MILESTONE_PRIMITIVE3D_RENDER_PATH_2026-03-21.md`
 - 必要に応じて `Artifact/docs/MILESTONE_3D_GIZMO_IMPLEMENTATION_2026-03-25.md`
 

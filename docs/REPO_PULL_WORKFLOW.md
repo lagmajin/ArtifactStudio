@@ -1,5 +1,7 @@
 # Repository Pull Workflow
 
+**最終更新:** 2026-03-29
+
 このリポジトリは、親リポジトリと複数の submodule を含む。  
 他 PC でも安全に最新化するには、`git pull` だけで済ませず、親と submodule の整合を確認しながら更新する必要がある。
 

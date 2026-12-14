@@ -7,9 +7,13 @@
 #include <vector>
 
 import Shape.AeOperators;
+import Shape.Path;
+import Shape.Operator;
+import Shape.Types;
 
 namespace {
 
+using ArtifactCore::HandDrawnWobble;
 using ArtifactCore::MergePaths;
 using ArtifactCore::OffsetPaths;
 using ArtifactCore::RoundedCorners;

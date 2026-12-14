@@ -1,5 +1,7 @@
 # マイルストーン: Lightweight Tracer / Frame Timeline
 
+**ステータス:** In Progress
+
 > 2026-04-21 作成
 
 **最終更新:** 2026-08-15
@@ -129,10 +131,10 @@ ArtifactStudio に、超軽量のトレーシング基盤を組み込む。
 
 ### App Trace Surface
 
-- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cppm`
-- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cppm`
-- `Artifact/src/Widgets/Diagnostics/EventBusDebuggerWidget.cppm`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cpp`
+- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cpp`
+- `Artifact/src/Widgets/Diagnostics/EventBusDebuggerWidget.cpp`
+- `Artifact/src/AppMain.cpp`
 
 ## Suggested Execution Order
 
@@ -143,8 +145,8 @@ ArtifactStudio に、超軽量のトレーシング基盤を組み込む。
 
 ## Related Docs
 
-- [`docs/planned/MILESTONES_BACKLOG.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONES_BACKLOG.md)
-- [`docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md`](X:/Dev/ArtifactStudio/docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md)
+- [`docs/planned/MILESTONES_BACKLOG.md`](MILESTONES_BACKLOG.md)
+- [`docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md`](../analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md)
 - Phase 1-3 の実行メモは本書へ統合済み
 
 ---

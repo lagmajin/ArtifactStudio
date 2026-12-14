@@ -350,7 +350,7 @@ queued packet を submit するようにした。先行 packet が同じ resourc
 
 1. **共有 immediate context の利用者が多い**
    `acquireSharedRenderDeviceForCurrentBackend` は複数の GPU Effect
-   （`Artifact/src/Effects/**`, `Artifact/src/Effect/ArtifactCreativeEffects.cppm`）と
+   （`Artifact/src/Effects/**`, `Artifact/src/Effect/ArtifactCreativeEffects.cpp`）と
    `ArtifactDiligentEngineRenderWindow` から呼ばれ、同じ shared immediate context を返す。
    一方 `ArtifactDiligentTimelineRenderWindow` は `createIndependentRenderDevice()` を使うため、
    この shared context の利用者として数えない。`ArtifactRenderQueueService` など renderer 経由の
@@ -717,7 +717,7 @@ frame body の worker 化や GUI 非ブロッキングは証明しない。`LNK1
 
 ## 12. 参考ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   （`:16772`, `:18785`, `:19486`, `:19518`, `:19598`, `:19621`, `:19723`, `:20080`,
   `:42329-49391`, `:42400`, `:42548`, `:48570-48630`）
 - `ArtifactCore/src/Thread/PreciseTicker.cppm:21,113`

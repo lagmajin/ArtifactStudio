@@ -1,5 +1,7 @@
 # 調査・修正レポート: GPU TEXT TEST 表示問題 & コンポジション作成スレッド洪水
 
+**最終更新:** 2026-04-19
+
 **日付**: 2026-04-19  
 **対象**: GPU TEXT TEST オーバーレイ非表示問題、コンポジション作成時スレッド過多問題
 
@@ -185,4 +187,4 @@ TBB ウォームアップタスクはその後も発生しない。起動ウォ�
 
 | ファイル | 変更内容 |
 |---------|---------|
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | `drawGpuTextDebugOverlay()` 追加; `renderOneFrameImpl` オーバーレイセクション復元; `drawViewportGhostOverlay` から GPU テキストコードを分離 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | `drawGpuTextDebugOverlay()` 追加; `renderOneFrameImpl` オーバーレイセクション復元; `drawViewportGhostOverlay` から GPU テキストコードを分離 |

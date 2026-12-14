@@ -1,5 +1,7 @@
 # マイルストーン: 操作感改善 / Responsiveness Refinement
 
+**ステータス:** In Progress
+
 > 2026-03-25 作成
 
 **最終更新:** 2026-08-15
@@ -245,7 +247,7 @@ Widget は「状態の正」ではなく「結果の表示」に寄せる。
 ## 関連文書
 
 - `docs/planned/MILESTONE_EVENT_SYSTEM_MIGRATION_2026-03-25.md`
-- `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
+- `docs/archived/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
 - `docs/planned/MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md`
 - `docs/planned/MILESTONE_MOTION_TRACKING_SYSTEM_2026-03-25.md`
 - `docs/planned/MILESTONE_M12_POLISH_AND_STABILITY_2026-03-17.md`

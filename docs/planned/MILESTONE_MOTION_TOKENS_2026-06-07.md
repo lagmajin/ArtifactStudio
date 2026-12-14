@@ -1,5 +1,7 @@
 # MILESTONE: Motion Tokens
 
+**ステータス:** Not Started
+
 日付: 2026-06-07
 
 **最終更新:** 2026-08-15

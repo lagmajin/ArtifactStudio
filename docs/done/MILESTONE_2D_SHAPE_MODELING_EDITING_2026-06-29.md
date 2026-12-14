@@ -54,11 +54,11 @@ ID: `M-LE-3`
 
 ## Scope
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-- `Artifact/src/Layer/ArtifactShapeLayer.cppm`
+- `Artifact/src/Layer/ArtifactShapeLayer.cpp`
 - `Artifact/include/Layer/ArtifactShapeLayer.ixx`
 - 必要なら `docs/WIDGET_MAP.md`
 
@@ -229,8 +229,8 @@ Blender / Illustrator / Spine の「編集対象としてのパス」に近い�
 
 - `docs/done/MILESTONE_LAYER_EDIT_2026-04-25.md`
 - `docs/done/MILESTONE_COMPOSITION_EDITOR_MASK_ROTO_EDITING_2026-03-28.md`
-- `docs/COMPOSITION_EDITOR_CONTRACT.md`
-- `docs/planned/SHAPE_LAYER_ANALYSIS_2026-04-17.md`
+- `docs/technical/COMPOSITION_EDITOR_CONTRACT.md`
+- `docs/analysis/SHAPE_LAYER_ANALYSIS_2026-04-17.md`
 - `docs/done/MILESTONE_SHAPE_LAYER_ENHANCEMENT_2026-04-28.md`
 - `docs/planned/MILESTONE_VECTOR_LAYER_IMPORT_2026-03-25.md`
 - `Artifact/docs/MILESTONE_SHAPE_PATH_CORE_IMPLEMENTATION_2026-04-16.md`

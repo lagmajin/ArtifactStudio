@@ -1,5 +1,7 @@
 # マイルストーン: Project Interprocess Copy
 
+**ステータス:** In Progress
+
 > 2026-06-05 作成
 
 **最終更新:** 2026-08-15
@@ -49,11 +51,11 @@ After Effects の「別プロジェクトから素材だけ持ってくる」感
 ### In Scope
 
 - `Artifact/src/Service/ArtifactClipboardService.cpp`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm`
-- 必要に応じて `Artifact/src/Project/ArtifactProjectManager.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp`
+- 必要に応じて `Artifact/src/Project/ArtifactProjectManager.cpp`
 - 必要に応じて `Artifact/src/Service/ArtifactProjectService.cpp`
 
 ### Out Of Scope
@@ -253,11 +255,11 @@ Done when:
 ## First Files
 
 1. `Artifact/src/Service/ArtifactClipboardService.cpp`
-2. `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm`
-3. `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-4. `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
-5. `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-6. `Artifact/src/Project/ArtifactProjectManager.cppm`
+2. `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp`
+3. `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+4. `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
+5. `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+6. `Artifact/src/Project/ArtifactProjectManager.cpp`
 
 ---
 
@@ -272,9 +274,9 @@ Done when:
 
 ## Related Docs
 
-- [MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md)
-- [MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md)
-- [MILESTONE_ADVANCED_COPY_PASTE_2026-03-28.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_ADVANCED_COPY_PASTE_2026-03-28.md)
+- [MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md](MILESTONE_PROJECT_VIEW_TILE_MODE_2026-06-05.md)
+- [MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md](MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md)
+- [MILESTONE_ADVANCED_COPY_PASTE_2026-03-28.md](MILESTONE_ADVANCED_COPY_PASTE_2026-03-28.md)
 
 ## Static Audit (2026-08-15)
 

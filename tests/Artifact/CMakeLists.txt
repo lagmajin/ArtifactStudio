@@ -300,6 +300,7 @@ artifact_add_test(ArtifactLODManagerContractTest
         LODManagerContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactLODManagerContractTest PROPERTIES
     LABELS "render;lod;zoom;cpu;contract"
@@ -404,6 +405,7 @@ artifact_add_test(ArtifactRenderContextLodContractTest
         RenderContextLodContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactRenderContextLodContractTest PROPERTIES
     LABELS "render;lod;resolution;cpu;contract"
@@ -460,6 +462,7 @@ artifact_add_test(ArtifactGlobalIlluminationLodContractTest
         GlobalIlluminationLodContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactGlobalIlluminationLodContractTest PROPERTIES
     LABELS "render;global-illumination;lod;resolution;cpu;contract"
@@ -470,6 +473,8 @@ artifact_add_test(ArtifactEffectParameterLodContractTest
         EffectParameterLodContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    # Not grouped: uses removed Artifact::RasterizerGlowEffect API
+    # (pre-existing; solo build fails identically).
 )
 set_tests_properties(ArtifactEffectParameterLodContractTest PROPERTIES
     LABELS "effect;gpu-spatial;lod;resolution;cpu;contract"
@@ -480,6 +485,7 @@ artifact_add_test(ArtifactPhysicsLodBridgeContractTest
         PhysicsLodBridgeContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactPhysicsLodBridgeContractTest PROPERTIES
     ENVIRONMENT_MODIFICATION
@@ -497,7 +503,7 @@ set_tests_properties(ArtifactCompositionPhysics2DContractTest PROPERTIES
     ENVIRONMENT "QT_QPA_PLATFORM=offscreen"
     ENVIRONMENT_MODIFICATION
         "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
-    LABELS "physics;2d;composition;timeline;cpu;contract"
+    LABELS "physics;2d;composition;timeline;cpu;contract;audio;acoustic"
     TIMEOUT 60
     RUN_SERIAL TRUE
 )
@@ -521,6 +527,7 @@ artifact_add_test(ArtifactVideoProxyQualityLodContractTest
         VideoProxyQualityLodContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 
 artifact_add_test(ArtifactFxStudioPreviewQualityLodContractTest
@@ -528,6 +535,7 @@ artifact_add_test(ArtifactFxStudioPreviewQualityLodContractTest
         FxStudioPreviewQualityLodContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactFxStudioPreviewQualityLodContractTest PROPERTIES
     LABELS "fx-studio;preview;lod;serialization;cpu;contract"
@@ -934,6 +942,7 @@ artifact_add_test(ArtifactImageMorphEffectContractTest
         ImageMorphEffectContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactImageMorphEffectContractTest PROPERTIES
     LABELS "effect;image-morph;cpu;contract"
@@ -964,6 +973,7 @@ artifact_add_test(ArtifactVHSTapeEffectContractTest
         VHSTapeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactVHSTapeEffectContractTest PROPERTIES
     LABELS "effect;vhs;lofi;cpu;contract"
@@ -1016,6 +1026,7 @@ artifact_add_test(ArtifactVignetteEffectContractTest
         VignetteEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactVignetteEffectContractTest PROPERTIES
     LABELS "effect;vignette;cpu;contract"
@@ -1026,6 +1037,7 @@ artifact_add_test(ArtifactSharpenEffectContractTest
         SharpenEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactSharpenEffectContractTest PROPERTIES
     LABELS "effect;sharpen;cpu;contract"
@@ -1036,6 +1048,7 @@ artifact_add_test(ArtifactChromaticAberrationEffectContractTest
         ChromaticAberrationEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactChromaticAberrationEffectContractTest PROPERTIES
     LABELS "effect;chromatic-aberration;cpu;contract"
@@ -1107,6 +1120,7 @@ artifact_add_test(ArtifactAtmosphericDepthEffectContractTest
         AtmosphericDepthEffectContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactAtmosphericDepthEffectContractTest PROPERTIES
     LABELS "effect;atmospheric-depth;fog;cpu;contract"
@@ -1128,6 +1142,7 @@ artifact_add_test(ArtifactEdgeEffectsContractTest
         EdgeEffectsContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactEdgeEffectsContractTest PROPERTIES
     LABELS "effect;edge;rim-light;cpu;contract"
@@ -1138,6 +1153,7 @@ artifact_add_test(ArtifactChromaticReliefEffectContractTest
         ChromaticReliefEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactChromaticReliefEffectContractTest PROPERTIES
     LABELS "effect;chromatic-relief;cpu;contract"
@@ -1148,6 +1164,7 @@ artifact_add_test(ArtifactDropShadowEffectContractTest
         DropShadowEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactDropShadowEffectContractTest PROPERTIES
     LABELS "effect;drop-shadow;cpu;contract"
@@ -1158,6 +1175,7 @@ artifact_add_test(ArtifactBricksEffectContractTest
         BricksEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactBricksEffectContractTest PROPERTIES
     LABELS "effect;bricks;cpu;contract"
@@ -1168,6 +1186,7 @@ artifact_add_test(ArtifactHexGridEffectContractTest
         HexGridEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactHexGridEffectContractTest PROPERTIES
     LABELS "effect;hex-grid;cpu;contract"
@@ -1189,6 +1208,7 @@ artifact_add_test(ArtifactOldTvEffectContractTest
         OldTvEffectContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactOldTvEffectContractTest PROPERTIES
     LABELS "effect;old-tv;cpu;contract"
@@ -1199,6 +1219,7 @@ artifact_add_test(ArtifactStripesEffectContractTest
         StripesEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactStripesEffectContractTest PROPERTIES
     LABELS "effect;stripes;cpu;contract"
@@ -1209,6 +1230,7 @@ artifact_add_test(ArtifactStrobeEffectContractTest
         StrobeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactStrobeEffectContractTest PROPERTIES
     LABELS "effect;strobe;temporal;cpu;contract"
@@ -1219,6 +1241,7 @@ artifact_add_test(ArtifactVoronoiEffectContractTest
         VoronoiEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactVoronoiEffectContractTest PROPERTIES
     LABELS "effect;voronoi;cpu;contract"
@@ -1229,6 +1252,7 @@ artifact_add_test(ArtifactFreezeFrameEffectContractTest
         FreezeFrameEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactFreezeFrameEffectContractTest PROPERTIES
     LABELS "effect;freeze-frame;temporal;cpu;contract"
@@ -1239,6 +1263,7 @@ artifact_add_test(ArtifactRadialBlurEffectContractTest
         RadialBlurEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactRadialBlurEffectContractTest PROPERTIES
     LABELS "effect;radial-blur;cpu;contract"
@@ -1249,6 +1274,7 @@ artifact_add_test(ArtifactFilmDamageEffectContractTest
         FilmDamageEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactFilmDamageEffectContractTest PROPERTIES
     LABELS "effect;film-damage;lofi;cpu;contract"
@@ -1259,6 +1285,7 @@ artifact_add_test(ArtifactSatinEffectContractTest
         SatinEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactSatinEffectContractTest PROPERTIES
     LABELS "effect;satin;cpu;contract"
@@ -1269,6 +1296,7 @@ artifact_add_test(ArtifactPixelSortProEffectContractTest
         PixelSortProEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactPixelSortProEffectContractTest PROPERTIES
     LABELS "effect;pixel-sort;cpu;contract"
@@ -1279,6 +1307,7 @@ artifact_add_test(ArtifactDeBlinkEffectContractTest
         DeBlinkEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactDeBlinkEffectContractTest PROPERTIES
     LABELS "effect;de-blink;temporal;cpu;contract"
@@ -1288,6 +1317,7 @@ artifact_add_test(ArtifactDeflickerEffectContractTest
         DeflickerEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactDeflickerEffectContractTest PROPERTIES
     LABELS "effect;deflicker;temporal;cpu;contract"
@@ -1298,6 +1328,7 @@ artifact_add_test(ArtifactInnerShadowEffectContractTest
         InnerShadowEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactInnerShadowEffectContractTest PROPERTIES
     LABELS "effect;inner-shadow;cpu;contract"
@@ -1307,6 +1338,7 @@ artifact_add_test(ArtifactStrokeEffectContractTest
         StrokeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactStrokeEffectContractTest PROPERTIES
     LABELS "effect;stroke;cpu;contract"
@@ -1316,6 +1348,7 @@ artifact_add_test(ArtifactDifferenceMatteEffectContractTest
         DifferenceMatteEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactDifferenceMatteEffectContractTest PROPERTIES
     LABELS "effect;difference-matte;temporal;cpu;contract"
@@ -1325,6 +1358,7 @@ artifact_add_test(ArtifactTemporalMedianEffectContractTest
         TemporalMedianEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactTemporalMedianEffectContractTest PROPERTIES
     LABELS "effect;temporal-median;temporal;cpu;contract"
@@ -1344,6 +1378,7 @@ artifact_add_test(ArtifactEchoEffectContractTest
         EchoEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactEchoEffectContractTest PROPERTIES
     LABELS "effect;echo;temporal;cpu;contract"
@@ -1353,6 +1388,7 @@ artifact_add_test(ArtifactFrameBlendEffectContractTest
         FrameBlendEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactFrameBlendEffectContractTest PROPERTIES
     LABELS "effect;frame-blend;temporal;cpu;contract"
@@ -1362,6 +1398,7 @@ artifact_add_test(ArtifactGhostEffectContractTest
         GhostEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactGhostEffectContractTest PROPERTIES
     LABELS "effect;ghost;temporal;cpu;contract"
@@ -1371,6 +1408,7 @@ artifact_add_test(ArtifactFrameAverageEffectContractTest
         FrameAverageEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactFrameAverageEffectContractTest PROPERTIES
     LABELS "effect;frame-average;temporal;cpu;contract"
@@ -1380,6 +1418,7 @@ artifact_add_test(ArtifactFrameAccumulationEffectContractTest
         FrameAccumulationEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactFrameAccumulationEffectContractTest PROPERTIES
     LABELS "effect;frame-accumulation;temporal;cpu;contract"
@@ -1389,6 +1428,7 @@ artifact_add_test(ArtifactTemporalDenoiseEffectContractTest
         TemporalDenoiseEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactTemporalDenoiseEffectContractTest PROPERTIES
     LABELS "effect;temporal-denoise;temporal;cpu;contract"
@@ -1398,6 +1438,7 @@ artifact_add_test(ArtifactSlitScanEffectContractTest
         SlitScanEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactSlitScanEffectContractTest PROPERTIES
     LABELS "effect;slit-scan;temporal;cpu;contract"
@@ -1407,6 +1448,7 @@ artifact_add_test(ArtifactTimeWarpEffectContractTest
         TimeWarpEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactTimeWarpEffectContractTest PROPERTIES
     LABELS "effect;time-warp;temporal;cpu;contract"
@@ -1416,6 +1458,7 @@ artifact_add_test(ArtifactPosterizeTimeEffectContractTest
         PosterizeTimeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactPosterizeTimeEffectContractTest PROPERTIES
     LABELS "effect;posterize-time;temporal;cpu;contract"
@@ -1425,6 +1468,7 @@ artifact_add_test(ArtifactFeedbackEffectContractTest
         FeedbackEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactFeedbackEffectContractTest PROPERTIES
     LABELS "effect;feedback;temporal;cpu;contract"
@@ -1434,6 +1478,7 @@ artifact_add_test(ArtifactDataMoshEffectContractTest
         DataMoshEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactDataMoshEffectContractTest PROPERTIES
     LABELS "effect;data-mosh;temporal;cpu;contract"
@@ -1443,6 +1488,7 @@ artifact_add_test(ArtifactVectorFlowGlitchEffectContractTest
         VectorFlowGlitchEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactVectorFlowGlitchEffectContractTest PROPERTIES
     LABELS "effect;vector-flow-glitch;cpu;contract"
@@ -1452,6 +1498,7 @@ artifact_add_test(ArtifactTimeBlurEffectContractTest
         TimeBlurEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactTimeBlurEffectContractTest PROPERTIES
     LABELS "effect;time-blur;temporal;cpu;contract"
@@ -1461,6 +1508,7 @@ artifact_add_test(ArtifactVectorBlurEffectContractTest
         VectorBlurEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactVectorBlurEffectContractTest PROPERTIES
     LABELS "effect;vector-blur;temporal;cpu;contract"
@@ -1470,6 +1518,7 @@ artifact_add_test(ArtifactTemporalSmearEffectContractTest
         TemporalSmearEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactTemporalSmearEffectContractTest PROPERTIES
     LABELS "effect;temporal-smear;temporal;cpu;contract"
@@ -1479,6 +1528,7 @@ artifact_add_test(ArtifactTrailFadeEffectContractTest
         TrailFadeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactTrailFadeEffectContractTest PROPERTIES
     LABELS "effect;trail-fade;temporal;cpu;contract"
@@ -1488,6 +1538,7 @@ artifact_add_test(ArtifactOpticalFlowBlurEffectContractTest
         OpticalFlowBlurEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactOpticalFlowBlurEffectContractTest PROPERTIES
     LABELS "effect;optical-flow-blur;temporal;cpu;contract"
@@ -1497,6 +1548,7 @@ artifact_add_test(ArtifactMotionTrailEffectContractTest
         MotionTrailEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactMotionTrailEffectContractTest PROPERTIES
     LABELS "effect;motion-trail;temporal;cpu;contract"
@@ -1506,6 +1558,7 @@ artifact_add_test(ArtifactLightTrailsEffectContractTest
         LightTrailsEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactLightTrailsEffectContractTest PROPERTIES
     LABELS "effect;light-trails;temporal;cpu;contract"
@@ -1515,6 +1568,7 @@ artifact_add_test(ArtifactScreenShakeEffectContractTest
         ScreenShakeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactScreenShakeEffectContractTest PROPERTIES
     LABELS "effect;screen-shake;cpu;contract"
@@ -1524,6 +1578,9 @@ artifact_add_test(ArtifactDecalEffectContractTest
         DecalEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    # Not grouped: DecalEffect module is owned by ArtifactAppRuntime,
+    # whose build is currently blocked by in-progress Layer/AppMain work;
+    # linking it here would block the whole Rasterizer group exe.
 )
 set_tests_properties(ArtifactDecalEffectContractTest PROPERTIES
     LABELS "effect;decal;property;contract"
@@ -1533,6 +1590,8 @@ artifact_add_test(ArtifactPixelSortEffectContractTest
         PixelSortEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    # Not grouped: pre-existing EffectContext::sampler API drift in the
+    # test source (solo build fails identically).
 )
 set_tests_properties(ArtifactPixelSortEffectContractTest PROPERTIES
     LABELS "effect;pixel-sort;temporal;cpu;contract"
@@ -1542,6 +1601,8 @@ artifact_add_test(ArtifactRasterizerGlowEffectContractTest
         RasterizerGlowEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    # Not grouped: uses removed Artifact::RasterizerGlowEffect API
+    # (pre-existing; solo build fails identically).
 )
 set_tests_properties(ArtifactRasterizerGlowEffectContractTest PROPERTIES
     LABELS "effect;rasterizer-glow;cpu;contract"
@@ -1551,6 +1612,7 @@ artifact_add_test(ArtifactAnisotropicFlowBlurEffectContractTest
         AnisotropicFlowBlurEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactAnisotropicFlowBlurEffectContractTest PROPERTIES
     LABELS "effect;anisotropic-flow-blur;cpu;contract"
@@ -1560,6 +1622,7 @@ artifact_add_test(ArtifactFindEdgesEffectContractTest
         FindEdgesEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactFindEdgesEffectContractTest PROPERTIES
     LABELS "effect;find-edges;cpu;contract"
@@ -1578,6 +1641,7 @@ artifact_add_test(ArtifactAutoMosaicEffectContractTest
         AutoMosaicEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactAutoMosaicEffectContractTest PROPERTIES
     LABELS "effect;auto-mosaic;image;cpu;contract"
@@ -1605,6 +1669,7 @@ artifact_add_test(ArtifactNoiseLayerContractTest
         NoiseLayerContractTest.cpp
     LIBS
         ArtifactAppRuntime
+    GROUP ArtifactAppRuntimeTests
 )
 set_tests_properties(ArtifactNoiseLayerContractTest PROPERTIES
     LABELS "noise;layer;procedural-texture;cpu;contract"
@@ -1623,6 +1688,7 @@ artifact_add_test(ArtifactLinearWipeEffectContractTest
         LinearWipeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactLinearWipeEffectContractTest PROPERTIES
     LABELS "effect;linear-wipe;cpu;contract"
@@ -1632,6 +1698,7 @@ artifact_add_test(ArtifactOpticsCompensationEffectContractTest
         OpticsCompensationEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactOpticsCompensationEffectContractTest PROPERTIES
     LABELS "effect;optics-compensation;property;cpu;contract"
@@ -1641,6 +1708,7 @@ artifact_add_test(ArtifactRadioWavesEffectContractTest
         RadioWavesEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactRadioWavesEffectContractTest PROPERTIES
     LABELS "effect;radio-waves;generator;cpu;contract"
@@ -1650,6 +1718,7 @@ artifact_add_test(ArtifactWaveEffectContractTest
         WaveEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactWaveEffectContractTest PROPERTIES
     LABELS "effect;wave;distortion;cpu;contract"
@@ -1659,6 +1728,7 @@ artifact_add_test(ArtifactReactionDiffusionBlurEffectContractTest
         ReactionDiffusionBlurEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactReactionDiffusionBlurEffectContractTest PROPERTIES
     LABELS "effect;reaction-diffusion-blur;cpu;contract"
@@ -1668,6 +1738,7 @@ artifact_add_test(ArtifactLiquifyEffectContractTest
         LiquifyEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactLiquifyEffectContractTest PROPERTIES
     LABELS "effect;liquify;distortion;cpu;contract"
@@ -1677,6 +1748,7 @@ artifact_add_test(ArtifactTimeDisplacementEffectContractTest
         TimeDisplacementEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactTimeDisplacementEffectContractTest PROPERTIES
     LABELS "effect;time-displacement;temporal;cpu;contract"
@@ -1686,6 +1758,7 @@ artifact_add_test(ArtifactPinchBulgeEffectContractTest
         PinchBulgeEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactPinchBulgeEffectContractTest PROPERTIES
     LABELS "effect;pinch-bulge;distortion;cpu;contract"
@@ -1759,6 +1832,7 @@ artifact_add_test(ArtifactDisplacementMapEffectContractTest
         DisplacementMapEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactDisplacementMapEffectContractTest PROPERTIES
     LABELS "effect;displacement-map;distortion;cpu;contract"
@@ -1768,6 +1842,7 @@ artifact_add_test(ArtifactMosaicEffectContractTest
         MosaicEffectContractTest.cpp
     LIBS
         ArtifactEffectsRasterizer
+    GROUP ArtifactEffectsRasterizerTests
 )
 set_tests_properties(ArtifactMosaicEffectContractTest PROPERTIES
     LABELS "effect;mosaic;cpu;contract"
@@ -1858,6 +1933,7 @@ set_tests_properties(ArtifactMosaicEffectContractTest PROPERTIES
             TwistTransformEffectContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactImageEffectsRuntimeContractTests PROPERTIES
         LABELS "effect;image-effect;runtime;cpu;contract"
@@ -2649,12 +2725,22 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
     add_test(NAME ArtifactPipelineIntegrationTest
         COMMAND ArtifactPipelineIntegrationTest --self-check
     )
-    set_tests_properties(ArtifactPipelineIntegrationTest PROPERTIES
-        LABELS "pipeline;image;layer;transform;animation;render-queue;renderer;gpu;headless;integration"
+    # Run the CPU physics capture independently of the GPU pipeline smoke test.
+    add_test(NAME ArtifactCompositionPhysics2DCaptureTest
+        COMMAND ArtifactPipelineIntegrationTest --scenario physics2d
+    )
+    set_tests_properties(ArtifactPipelineIntegrationTest ArtifactCompositionPhysics2DCaptureTest PROPERTIES
         TIMEOUT 300
         RUN_SERIAL TRUE
-        ENVIRONMENT "ARTIFACT_PIPELINE_CAPTURE_DIR=${CMAKE_BINARY_DIR}/artifacts/pipeline"
         ENVIRONMENT_MODIFICATION "PATH=path_list_prepend:${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/debug/bin;PATH=path_list_prepend:${VCPKG_INSTALLED_DIR}/${VCPKG_TARGET_TRIPLET}/bin;PATH=path_list_prepend:${CMAKE_BINARY_DIR}/bin/$<CONFIG>"
+    )
+    set_tests_properties(ArtifactPipelineIntegrationTest PROPERTIES
+        LABELS "pipeline;image;layer;transform;animation;render-queue;renderer;gpu;headless;integration"
+        ENVIRONMENT "ARTIFACT_PIPELINE_CAPTURE_DIR=${CMAKE_BINARY_DIR}/artifacts/pipeline"
+    )
+    set_tests_properties(ArtifactCompositionPhysics2DCaptureTest PROPERTIES
+        LABELS "physics;2d;composition;cpu;headless;image;integration"
+        ENVIRONMENT "QT_QPA_PLATFORM=offscreen;ARTIFACT_PIPELINE_CAPTURE_DIR=${CMAKE_BINARY_DIR}/artifacts/physics2d"
     )
 endif()
 
@@ -2730,6 +2816,7 @@ if(ARTIFACT_BUILD_TESTS)
             CreativeEffectAdapterContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactCreativeEffectAdapterContractTest PROPERTIES
         LABELS "effect;creative;adapter;cpu;contract"
@@ -2741,6 +2828,7 @@ if(ARTIFACT_BUILD_TESTS)
             InpaintEffectContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactInpaintEffectContractTest PROPERTIES
         LABELS "effect;inpaint;cpu;contract"
@@ -2752,6 +2840,7 @@ if(ARTIFACT_BUILD_TESTS)
             CreativeImageCleanupEffectContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactCreativeImageCleanupEffectContractTest PROPERTIES
         LABELS "effect;creative;image-cleanup;cpu;contract"
@@ -2763,6 +2852,7 @@ if(ARTIFACT_BUILD_TESTS)
             LofiEffectContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactLofiEffectContractTest PROPERTIES
         LABELS "effect;lofi;film-grunge;glitch;old-tv;cpu;contract"
@@ -2783,6 +2873,7 @@ if(ARTIFACT_BUILD_TESTS)
             CompositionFinalEffectStackContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactCompositionFinalEffectStackContractTest PROPERTIES
         LABELS "composition;final-effect;stack;cpu;contract"
@@ -3248,6 +3339,7 @@ if(ARTIFACT_BUILD_TESTS)
             InOutPointsContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactInOutPointsContractTest PROPERTIES
         LABELS "playback;range;cpu;contract"
@@ -3272,6 +3364,7 @@ if(ARTIFACT_BUILD_TESTS)
             UndoManagerContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactUndoManagerContractTest PROPERTIES
         LABELS "undo;cpu;contract"
@@ -3284,6 +3377,7 @@ if(ARTIFACT_BUILD_TESTS)
             CompositionNodeStoreContractTest.cpp
         LIBS
             ArtifactAppRuntime
+        GROUP ArtifactAppRuntimeTests
     )
     set_tests_properties(ArtifactCompositionNodeStoreContractTest PROPERTIES
         LABELS "composition;container;cpu;contract"
@@ -3826,4 +3920,55 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_LAYER_TEST
             RUN_SERIAL TRUE
         )
     endif()
+endif()
+
+# Build the grouped test executables before the uniform-option passes
+# below so they receive the same arch/std-ifc options as every other
+# target in this directory.
+artifact_finalize_test_group(ArtifactEffectsRasterizerTests ArtifactEffectsRasterizerTests)
+artifact_finalize_test_group(ArtifactAppRuntimeTests ArtifactAppRuntimeTests)
+
+# Apply the unified MSVC module compile option set to every target defined in
+# this directory so consumer usage hashes match provider BMIs and CMake does
+# not generate compatibility (synth) rebuilds of imported modules.
+if(ARTIFACT_COMPILER_MSVC_CL)
+    get_property(_artifact_tests_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_tests_target IN LISTS _artifact_tests_dir_targets)
+        get_target_property(_artifact_tests_target_type ${_artifact_tests_target} TYPE)
+        get_target_property(_artifact_tests_target_alias ${_artifact_tests_target} ALIASED_TARGET)
+        if(NOT _artifact_tests_target_alias AND
+           _artifact_tests_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_tests_target} PRIVATE
+                /WX- /wd5050 /permissive- /EHsc
+                /std:c++latest /experimental:module
+                "/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h")
+        endif()
+    endforeach()
+endif()
+if(MSVC AND _artifact_std_ifc)
+    get_property(_artifact_tests_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_tests_target IN LISTS _artifact_tests_dir_targets)
+        get_target_property(_artifact_tests_target_type ${_artifact_tests_target} TYPE)
+        get_target_property(_artifact_tests_target_alias ${_artifact_tests_target} ALIASED_TARGET)
+        if(NOT _artifact_tests_target_alias AND
+           _artifact_tests_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_tests_target} PRIVATE
+                "/reference;std=${_artifact_std_ifc}")
+        endif()
+    endforeach()
+endif()
+if(ARTIFACT_COMPILER_CLANG_CL OR ARTIFACT_COMPILER_CLANG_GNU)
+    get_property(_artifact_tests_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_tests_target IN LISTS _artifact_tests_dir_targets)
+        get_target_property(_artifact_tests_target_type ${_artifact_tests_target} TYPE)
+        get_target_property(_artifact_tests_target_alias ${_artifact_tests_target} ALIASED_TARGET)
+        if(NOT _artifact_tests_target_alias AND
+           _artifact_tests_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_tests_target} PRIVATE
+                -mavx2 -mbmi -mpopcnt -mlzcnt -mf16c)
+            if(ARTIFACT_COMPILER_CLANG_CL)
+                target_compile_options(${_artifact_tests_target} PRIVATE /wd4324)
+            endif()
+        endif()
+    endforeach()
 endif()

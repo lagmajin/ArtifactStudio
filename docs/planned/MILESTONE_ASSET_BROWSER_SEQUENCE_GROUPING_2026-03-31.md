@@ -1,5 +1,7 @@
 # マイルストーン: Asset Browser Sequence Grouping
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 ステータス: Phase 1〜2 と基本的な Phase 3 接続は実装済み（runtime 一貫性・欠落 frame・render queue 連携の検証待ち）
 

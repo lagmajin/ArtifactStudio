@@ -1,5 +1,7 @@
 # マイルストーン: Host / Context / ROI / Property Core
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -36,17 +38,17 @@ ArtifactStudio のレンダリング・エフェクト・プロパティ基盤�
 今のコードベースには、完全ではないが既に近い土台がある。
 
 - `RenderContext` / `RenderROI`
-  - [`Artifact/include/Render/ArtifactRenderContext.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Render/ArtifactRenderContext.ixx)
-  - [`Artifact/include/Render/ArtifactRenderROI.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Render/ArtifactRenderROI.ixx)
+  - [`Artifact/include/Render/ArtifactRenderContext.ixx`](../../Artifact/include/Render/ArtifactRenderContext.ixx)
+  - [`Artifact/include/Render/ArtifactRenderROI.ixx`](../../Artifact/include/Render/ArtifactRenderROI.ixx)
 - `AbstractProperty` / `PropertyGroup` / expression
-  - [`ArtifactCore/include/Property/AbstractProperty.ixx`](X:/Dev/ArtifactStudio/ArtifactCore/include/Property/AbstractProperty.ixx)
-  - [`ArtifactCore/include/Property/PropertyGroup.ixx`](X:/Dev/ArtifactStudio/ArtifactCore/include/Property/PropertyGroup.ixx)
-  - [`ArtifactCore/src/Property/AbstractProperty.cppm`](X:/Dev/ArtifactStudio/ArtifactCore/src/Property/AbstractProperty.cppm)
+  - [`ArtifactCore/include/Property/AbstractProperty.ixx`](../../ArtifactCore/include/Property/AbstractProperty.ixx)
+  - [`ArtifactCore/include/Property/PropertyGroup.ixx`](../../ArtifactCore/include/Property/PropertyGroup.ixx)
+  - [`ArtifactCore/src/Property/AbstractProperty.cpp`](../../ArtifactCore/src/Property/AbstractProperty.cpp)
 - effect 基盤
   - [`Artifact/include/Effetcs/ArtifactAbstractEffect.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Effetcs/ArtifactAbstractEffect.ixx)
   - [`Artifact/include/Effetcs/EffectContext.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Effetcs/EffectContext.ixx)
 - render queue / export
-  - [`Artifact/src/Render/ArtifactRenderQueueService.cppm`](X:/Dev/ArtifactStudio/Artifact/src/Render/ArtifactRenderQueueService.cppm)
+  - [`Artifact/src/Render/ArtifactRenderQueueService.cpp`](../../Artifact/src/Render/ArtifactRenderQueueService.cpp)
 
 不足しているのは「概念そのもの」より、ホスト契約としての一貫性と、非 UI / 非 direct-call の入口である。
 
@@ -364,14 +366,14 @@ metadata 導入だけなら比較的安全。
 
 ## 関連ファイル
 
-- [`Artifact/include/Render/ArtifactRenderContext.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Render/ArtifactRenderContext.ixx)
-- [`Artifact/include/Render/ArtifactRenderROI.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Render/ArtifactRenderROI.ixx)
+- [`Artifact/include/Render/ArtifactRenderContext.ixx`](../../Artifact/include/Render/ArtifactRenderContext.ixx)
+- [`Artifact/include/Render/ArtifactRenderROI.ixx`](../../Artifact/include/Render/ArtifactRenderROI.ixx)
 - [`Artifact/include/Effetcs/ArtifactAbstractEffect.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Effetcs/ArtifactAbstractEffect.ixx)
 - [`Artifact/include/Effetcs/EffectContext.ixx`](X:/Dev/ArtifactStudio/Artifact/include/Effetcs/EffectContext.ixx)
-- [`ArtifactCore/include/Property/AbstractProperty.ixx`](X:/Dev/ArtifactStudio/ArtifactCore/include/Property/AbstractProperty.ixx)
-- [`ArtifactCore/include/Property/PropertyGroup.ixx`](X:/Dev/ArtifactStudio/ArtifactCore/include/Property/PropertyGroup.ixx)
-- [`ArtifactCore/src/Property/AbstractProperty.cppm`](X:/Dev/ArtifactStudio/ArtifactCore/src/Property/AbstractProperty.cppm)
-- [`ArtifactCore/NetworkRPCServer.ixx`](X:/Dev/ArtifactStudio/ArtifactCore/NetworkRPCServer.ixx)
+- [`ArtifactCore/include/Property/AbstractProperty.ixx`](../../ArtifactCore/include/Property/AbstractProperty.ixx)
+- [`ArtifactCore/include/Property/PropertyGroup.ixx`](../../ArtifactCore/include/Property/PropertyGroup.ixx)
+- [`ArtifactCore/src/Property/AbstractProperty.cpp`](../../ArtifactCore/src/Property/AbstractProperty.cpp)
+- [`ArtifactCore/NetworkRPCServer.ixx`](../../ArtifactCore/NetworkRPCServer.ixx)
 
 ## Follow-up Notes
 

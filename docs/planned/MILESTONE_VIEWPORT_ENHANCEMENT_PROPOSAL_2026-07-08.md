@@ -2,6 +2,10 @@
 
 # ビューポート強化案 (Viewport Enhancement Proposal)
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-11-10
+
 > 作成: 2026-07-08 / 状態: Draft（提案・未着手）
 > スコープ: Composition Editor ビューポート（`ArtifactCompositionRenderController` + `ArtifactIRenderer` + `DiligentViewportWidget`）
 > 目的: 既存の `MILESTONE_VIEWPORT_DESIGN_AUDIT_2026-07-04.md` の不足リストと M-VP 系計画を**再列挙せず**、そこから優先順位を絞り込み、アーキテクチャに根ざした強化ロードマップと基盤リファクタ案を提示する。
@@ -30,7 +34,7 @@
 
 | コンポーネント | 責務 | ファイル |
 |---|---|---|
-| `CompositionRenderController` | ビューポートの単一エントリ。ズーム/パン/回転、オーバーレイ、ギズモ、チャンネル表示、比較モード、オニオンスキン等を集約。4500+ 行。 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` |
+| `CompositionRenderController` | ビューポートの単一エントリ。ズーム/パン/回転、オーバーレイ、ギズモ、チャンネル表示、比較モード、オニオンスキン等を集約。4500+ 行。 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` |
 | `ArtifactIRenderer` | Diligent/D3D12 バックエンド抽象。描画プリミティブ・マルチチャンネル・オフスクリーン RT・GPU ブレンド。 | `Artifact/include/Render/ArtifactIRenderer.ixx` |
 | `ViewportTransformer` | キャンバス↔ビューポート座標変換・フィット/フィル・ズーム。 | `ArtifactCore/include/Transform/ViewportTransformer.ixx` |
 | `ViewOrientationNavigator` | 3D 視点（hotspot/quaternion）管理。 | `UI.View.Orientation.Navigator` |
@@ -439,4 +443,4 @@ enum class CompositionCompareMode {
 
 また、A-1 DisplayFilter の統合、ROI の実用的な部分再レンダー、カスタム HUD 設定、Wipe 比較、2D／3D 共通 Navigator は提案段階で、現行の個別機能をもって完了とは判定できない。したがって本提案は「既存機能の棚卸しとW0〜W4の設計案は存在、基盤リファクタと各Waveの実装は未着手」と整理する。
 
-確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm`、`ArtifactCore/src/Transform/ViewportTransformer.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp`、`ArtifactCore/src/Transform/ViewportTransformer.cpp`。ビルド・実機操作による動作確認は未実施。

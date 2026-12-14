@@ -1,5 +1,7 @@
 # OpenAssetIO Integration Implementation Note
 
+**最終更新:** 2026-07-20
+
 **Date:** 2026-07-20  
 **Status:** Foundation complete / Manager selection pending
 

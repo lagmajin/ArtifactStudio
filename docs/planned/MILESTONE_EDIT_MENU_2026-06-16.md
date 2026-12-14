@@ -1,14 +1,18 @@
 # M-EDIT-1 Edit Menu Foundation Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: Edit menu／clipboard／multi-selection／Undo 基盤は実装済み、Find／Group command／selection persistence は未完了
-対象: `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm`,
-      `Artifact/src/Widgets/Menu/ArtifactFileMenu.cppm`,
-      `Artifact/src/Service/ArtifactClipboardService.cppm`,
+対象: `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp`,
+      `Artifact/src/Widgets/Menu/ArtifactFileMenu.cpp`,
+      `Artifact/src/Service/ArtifactClipboardService.cpp`,
       `Artifact/src/Service/ArtifactLayerService.cppm`,
       `Artifact/src/Service/ArtifactApplicationService.cppm`,
-      `Artifact/src/Widgets/ArtifactMainWindow.cppm`,
+      `Artifact/src/Widgets/ArtifactMainWindow.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`,
       `Artifact/src/Widgets/Inspector/ArtifactInspectorWidget.cppm`,
       `Artifact/src/Undo/*`
@@ -21,9 +25,9 @@
 参照:
 - `docs/analysis/REPORT_APP_PERF_BOTTLENECK_2026-06-16.md`
 - `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_2026-04-21.md`
-- `docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16.md`
+- `docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16_DONE.md`
 - `docs/planned/MILESTONE_ADVANCED_COPY_PASTE_2026-03-28.md`
-- `docs/planned/MILESTONE_EASING_LAB_2026-04-21.md`
+- `docs/archived/MILESTONE_EASING_LAB_2026-04-21.md`
 - `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md`
 
 ---
@@ -70,7 +74,7 @@ EditMenu は **1 hit のみ**で、layer / property / asset の統合的な **�
 
 ### 3.1 ArtifactEditMenu 再設計
 
-`Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm` を再設計:
+`Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp` を再設計:
 
 ```cpp
 class ArtifactEditMenu : public QMenu {

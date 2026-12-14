@@ -1,5 +1,7 @@
 # Particle Layer Invisible Investigation Report
 
+**最終更新:** 2026-06-15
+
 **Date:** 2026-06-14  
 **Issue:** Particle layers not visible in composition editor
 
@@ -11,10 +13,10 @@ There are **two separate ParticleSystem implementations** in the codebase:
 
 | Implementation | Location | Usage |
 |---------------|----------|-------|
-| `ArtifactCore::ParticleSystem` | `ArtifactCore/src/Particle/ParticleSystem.cppm` | Used by core simulation |
-| `Artifact::ParticleSystem` | `Artifact/src/Generator/ArtifactParticleGenerator.cppm` | Qt-integrated version used by `ArtifactParticleLayer` |
+| `ArtifactCore::ParticleSystem` | `ArtifactCore/src/Particle/ParticleSystem.cpp` | Used by core simulation |
+| `Artifact::ParticleSystem` | `Artifact/src/Generator/ArtifactParticleGenerator.cpp` | Qt-integrated version used by `ArtifactParticleLayer` |
 
-The `ArtifactParticleLayer` (in `Artifact/src/Layer/ArtifactParticleLayer.cppm`) uses the **Qt-integrated `Artifact::ParticleSystem`** which has:
+The `ArtifactParticleLayer` (in `Artifact/src/Layer/ArtifactParticleLayer.cpp`) uses the **Qt-integrated `Artifact::ParticleSystem`** which has:
 - `goToFrame(int64_t frame, double fps)` - deterministic simulation to target frame
 - `captureRenderData()` - captures particles for rendering
 - `emitterCount()` - returns number of emitters
@@ -239,12 +241,12 @@ case EmissionMode::Continuous: {
 
 | File | Lines | Purpose |
 |------|-------|---------|
-| `Artifact/src/Layer/ArtifactParticleLayer.cppm` | 194-268 | Layer draw implementation |
-| `Artifact/src/Generator/ArtifactParticleGenerator.cppm` | 602-688 | ParticleSystem goToFrame/simulateStep |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 688-786 | drawParticles implementation |
-| `Artifact/src/Render/DiligentImmediateSubmitter.cppm` | 677-716 | submitParticles with logging |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 202-208 | currentRTV() logic |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 7577-7640 | Layer render loop with RTV handling |
+| `Artifact/src/Layer/ArtifactParticleLayer.cpp` | 194-268 | Layer draw implementation |
+| `Artifact/src/Generator/ArtifactParticleGenerator.cpp` | 602-688 | ParticleSystem goToFrame/simulateStep |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 688-786 | drawParticles implementation |
+| `Artifact/src/Render/DiligentImmediateSubmitter.cpp` | 677-716 | submitParticles with logging |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 202-208 | currentRTV() logic |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 7577-7640 | Layer render loop with RTV handling |
 
 ---
 

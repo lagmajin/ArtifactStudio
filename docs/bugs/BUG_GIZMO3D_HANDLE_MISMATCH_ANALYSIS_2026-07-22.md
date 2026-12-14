@@ -1,5 +1,7 @@
 # Bug Analysis: 3Dギズモとハンドル（当たり判定）が一致しない問題 (2026-07-22)
 
+**最終更新:** 2026-07-24
+
 > 状態: 分析完了（修正・ビルド・実機確認は未実施）
 > 対象症状: 3Dギズモの見た目のハンドル位置と、ホバー／クリック判定の位置が一致しない
 > 関連: `docs/technical/GIZMO_2D_3D_CAMERA_COORDINATE_CONTRACT_2026-07-16.md`、`docs/bugs/GIZMO3D_COUNTERMEASURES_2026-03-26.md`
@@ -94,12 +96,12 @@
 
 ## 5. 関連ファイル
 
-- `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm`
+- `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp`
   （draw :566 / hitTest :270 / scaleAxisHandleEndFor :227 / currentScale 更新 :575）
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   （createPickingRay :17130 / press hitTest :17910 / hover hitTest :19217 /
   描画サイト :24229, :27743 / カメラペアキャッシュ :21724）
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`（externalViewMatrix_ :217）
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`（externalViewMatrix_ :217）
 
 ## 6. 未確認事項
 

@@ -1,5 +1,7 @@
 # Timeline Search / Keyframe Integration Milestone
 
+**最終更新:** 2026-07-09
+
 **Status**: Completed
 **Source**: moved from `docs/planned/MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md`
 
@@ -19,9 +21,9 @@
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
-- `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cppm`
+- `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineScene.cppm`
-- 必要に応じて `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- 必要に応じて `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 
 ## Non-Goals
 

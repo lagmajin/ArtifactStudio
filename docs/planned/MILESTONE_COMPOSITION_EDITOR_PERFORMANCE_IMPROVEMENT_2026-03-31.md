@@ -5,8 +5,8 @@
 
 ## 2026-10-02 現行コード再監査
 
-- `Artifact/src/Render/CompositionChangeDetector.cppm` に変更 layer ID の保持、full redraw 判定、reset API が存在することを確認。
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` は `CompositionChangeDetector::markLayerChanged` を呼び出すが、同 detector の `needsFullRedraw`／変更 ID を実レンダー判断に使う経路は確認できない。
+- `../../Artifact/src/Render/CompositionChangeDetector.cpp` に変更 layer ID の保持、full redraw 判定、reset API が存在することを確認。
+- `../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` は `CompositionChangeDetector::markLayerChanged` を呼び出すが、同 detector の `needsFullRedraw`／変更 ID を実レンダー判断に使う経路は確認できない。
 - 実際の差分再合成は別の `RenderDamageTracker` 経路で確認できる。レイヤー無効化領域を追跡し、対応可能なレイヤー／合成条件に絞って部分 GPU 再合成を実行し、描画・表示成功後に領域を消費する。非対応条件では全体再描画へ戻す。
 - bounded tile plan と readback/presentation 成功後の damage 消費も実装されている。コード上の経路確認であり、性能効果・画質・runtime受入は未検証。
 - SRV/UAV batch binding、compute dispatch 最適化、応答性の計測、および GPU runtime 検証も今回確認していない。未実装／未検証として保持する。
@@ -48,9 +48,9 @@ Composition Editor のUI応答性を向上させ、レイヤー操作時のパ�
 - **全体パフォーマンス**: Composition Editor の快適な操作性を実現
 
 ## 🔗 関連ドキュメント
-- [Composition Editor Performance Hypotheses](docs/bugs/COMPOSITION_EDITOR_PERF_AND_COMPUTE_HYPOTHESES_2026-03-24.md)
-- [LayerBlendPipeline](ArtifactCore/include/Graphics/Shader/Compute/LayerBlendPipeline.ixx)
-- [Composition Editor Playback Feel Refinement](docs/planned/MILESTONE_COMPOSITION_EDITOR_PLAYBACK_FEEL_REFINEMENT_2026-04-23.md)
+- [Composition Editor Performance Hypotheses](../bugs/COMPOSITION_EDITOR_PERF_AND_COMPUTE_HYPOTHESES_2026-03-24.md)
+- [LayerBlendPipeline](../../ArtifactCore/include/Graphics/Shader/Compute/LayerBlendPipeline.ixx)
+- [Composition Editor Playback Feel Refinement](MILESTONE_COMPOSITION_EDITOR_PLAYBACK_FEEL_REFINEMENT_2026-04-23.md)
 
 ## 📅 実装スケジュール
 - **Phase 1**: 2026-03-31 - 2026-04-02 (差分レンダリング)

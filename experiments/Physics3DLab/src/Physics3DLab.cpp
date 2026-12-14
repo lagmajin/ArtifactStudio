@@ -6,6 +6,7 @@
 #include <Jolt/Core/TempAllocator.h>
 #include <Jolt/Physics/Body/BodyCreationSettings.h>
 #include <Jolt/Physics/Collision/Shape/BoxShape.h>
+#include <Jolt/Physics/Collision/Shape/ConvexHullShape.h>
 #include <Jolt/Physics/Collision/Shape/ConvexShape.h>
 #include <Jolt/Physics/Collision/Shape/SphereShape.h>
 #include <Jolt/Physics/Collision/ContactListener.h>
@@ -28,6 +29,8 @@
 #include <string>
 #include <string_view>
 #include <vector>
+
+#include "Fracture3DGenerator.hpp"
 
 namespace {
 
@@ -259,6 +262,9 @@ struct Options {
   bool ccd = false;
   bool expectTunnel = false;
   bool filterPair = false;
+  std::uint64_t fractureSeed = 1;
+  int fragmentCount = 27;
+  float burstSpeed = 0.0f;
   std::filesystem::path output;
 };
 
@@ -297,12 +303,26 @@ float parseFloat(std::string_view value, const char* name) {
   }
 }
 
+std::uint64_t parseUInt64(std::string_view value, const char* name) {
+  try {
+    std::size_t consumed = 0;
+    const unsigned long long result = std::stoull(std::string(value), &consumed);
+    if (consumed != value.size()) {
+      throw std::invalid_argument("trailing characters");
+    }
+    return static_cast<std::uint64_t>(result);
+  } catch (const std::exception&) {
+    throw std::runtime_error(std::string("invalid ") + name + ": " +
+                             std::string(value));
+  }
+}
+
 Options parseOptions(int argc, char** argv) {
   Options options;
   for (int index = 1; index < argc; ++index) {
     const std::string_view key(argv[index]);
     if (key == "--help") {
-      std::cout << "Physics3DLabRunner --scenario freefall|drop|stack|ccd|stress|body_modes|material_slide|material_bounce|collision_filter|sensor_trigger "
+      std::cout << "Physics3DLabRunner --scenario freefall|drop|stack|ccd|stress|body_modes|material_slide|material_bounce|collision_filter|sensor_trigger|fracture_drop|fracture_burst "
                    "--hz N --collision-steps N --velocity-steps N "
                    "--position-steps N --bodies N --steps N "
                    "--friction 0..1 --restitution 0..1 "
@@ -310,6 +330,7 @@ Options parseOptions(int argc, char** argv) {
                    "--angular-damping 0..10 --gravity-factor 0..10 --ccd on|off "
                    "--expect-tunnel on|off "
                    "--filter-pair on|off "
+                   "--fracture-seed N --fragments 1..256 --burst-speed 0..20 "
                    "--recreate-count N "
                    "--output path.csv\n";
       std::exit(0);
@@ -372,6 +393,12 @@ Options parseOptions(int argc, char** argv) {
         throw std::runtime_error("invalid filter pair mode: " +
                                  std::string(value));
       }
+    } else if (key == "--fracture-seed") {
+      options.fractureSeed = parseUInt64(value, "fracture seed");
+    } else if (key == "--fragments") {
+      options.fragmentCount = parseInt(value, "fragment count");
+    } else if (key == "--burst-speed") {
+      options.burstSpeed = parseFloat(value, "burst speed");
     } else if (key == "--output") {
       options.output = value;
     } else {
@@ -387,7 +414,9 @@ Options parseOptions(int argc, char** argv) {
       options.scenario != "collision_filter" &&
       options.scenario != "sensor_trigger" &&
       options.scenario != "damping" &&
-      options.scenario != "density_impact") {
+      options.scenario != "density_impact" &&
+      options.scenario != "fracture_drop" &&
+      options.scenario != "fracture_burst") {
     throw std::runtime_error("unknown scenario: " + options.scenario);
   }
   if (options.hz < 15 || options.hz > 240 || options.collisionSteps < 1 ||
@@ -401,7 +430,9 @@ Options parseOptions(int argc, char** argv) {
       options.density < 0.01f || options.density > 100000.0f ||
       options.linearDamping < 0.0f || options.linearDamping > 10.0f ||
       options.angularDamping < 0.0f || options.angularDamping > 10.0f ||
-      options.gravityFactor < 0.0f || options.gravityFactor > 10.0f) {
+      options.gravityFactor < 0.0f || options.gravityFactor > 10.0f ||
+      options.fragmentCount < 1 || options.fragmentCount > 256 ||
+      options.burstSpeed < 0.0f || options.burstSpeed > 20.0f) {
     throw std::runtime_error("trial parameters are outside the bounded range");
   }
   if (options.output.empty()) {
@@ -577,6 +608,9 @@ public:
       kinematicBody_ = createBody(kinematicSettings);
       samples_.push_back({kinematicBody_, "box", 0.25f, "kinematic"});
       samples_.push_back({wall, "box", 0.1f, "static"});
+    } else if (options.scenario == "fracture_drop" ||
+               options.scenario == "fracture_burst") {
+      buildFracture(options);
     } else if (options.scenario == "material_slide") {
       addBody(new JPH::BoxShape(JPH::Vec3(0.5f, 0.5f, 0.5f)),
               JPH::RVec3(0.0f, 0.5f, 0.0f), "box", 0.5f, false,
@@ -611,7 +645,9 @@ public:
                 options.scenario == "damping" ||
         options.scenario == "density_impact" ||
                 options.scenario == "collision_filter" ||
-                options.scenario == "sensor_trigger"
+                options.scenario == "sensor_trigger" ||
+                options.scenario == "fracture_drop" ||
+                options.scenario == "fracture_burst"
             ? 1
             : std::max(1, options.steps / 48);
     openCapture(options);
@@ -709,6 +745,13 @@ public:
               << (samples_.size() > 1
                       ? bodies.GetLinearVelocity(samples_[1].id).GetX()
                       : 0.0f)
+              << ",\"fracture_seed\":" << options.fractureSeed
+              << ",\"burst_speed\":" << options.burstSpeed
+              << ",\"fragments_requested\":" << fractureRequested_
+              << ",\"fragments_created\":" << fractureCreated_
+              << ",\"fragments_dropped\":" << fractureDropped_
+              << ",\"fragment_volume\":" << fractureVolume_
+              << ",\"expected_volume\":" << fractureExpectedVolume_
               << "}\n";
   }
 
@@ -810,6 +853,41 @@ public:
              contactCounter_.sensorContactAdded() > 0 &&
              contactCounter_.contactRemoved() > 0;
     }
+    if (options.scenario == "fracture_drop" ||
+        options.scenario == "fracture_burst") {
+      if (fractureCreated_ < 1 || fractureDropped_ != 0 ||
+          fractureCreated_ != fractureRequested_ ||
+          !(fractureExpectedVolume_ > 0.0)) {
+        return false;
+      }
+      const double volumeError =
+          std::abs(fractureVolume_ - fractureExpectedVolume_) /
+          fractureExpectedVolume_;
+      if (volumeError > 0.02) {
+        return false;
+      }
+      float maximumSpeed = 0.0f;
+      float minimumX = std::numeric_limits<float>::max();
+      float maximumX = -std::numeric_limits<float>::max();
+      for (const auto& sample : samples_) {
+        const JPH::Vec3 velocity = bodies.GetLinearVelocity(sample.id);
+        maximumSpeed = std::max(maximumSpeed, velocity.Length());
+        const JPH::RVec3 position =
+            bodies.GetCenterOfMassPosition(sample.id);
+        minimumX = std::min(minimumX, static_cast<float>(position.GetX()));
+        maximumX = std::max(maximumX, static_cast<float>(position.GetX()));
+      }
+      const float speedLimit =
+          options.scenario == "fracture_drop" ? 1.0f : 2.0f;
+      if (maximumSpeed > speedLimit) {
+        return false;
+      }
+      if (options.scenario == "fracture_burst" &&
+          maximumX - minimumX < 1.0f) {
+        return false;
+      }
+      return true;
+    }
     return true;
   }
 
@@ -821,6 +899,87 @@ private:
         floorShape.GetPtr(), JPH::RVec3(0.0f, -0.5f, 0.0f),
         JPH::Quat::sIdentity(), JPH::EMotionType::Static, Layers::Static);
     floor_ = createBody(floorSettings);
+  }
+
+  void buildFracture(const Options& options) {
+    FractureLab::FractureSettings settings;
+    settings.seed = options.fractureSeed;
+    settings.fragmentCount = options.fragmentCount;
+    settings.halfExtentX = 0.5;
+    settings.halfExtentY = 0.5;
+    settings.halfExtentZ = 0.5;
+    FractureLab::FractureResult result;
+    std::string error;
+    if (!FractureLab::generateFracture3D(settings, result, error)) {
+      throw std::runtime_error("fracture generation failed: " + error);
+    }
+    fractureRequested_ = options.fragmentCount;
+    fractureDropped_ = result.droppedFragments;
+    fractureVolume_ = result.totalVolume;
+    fractureExpectedVolume_ = result.expectedVolume;
+    const JPH::RVec3 center(0.0f, 3.0f, 0.0f);
+    const bool burst = options.scenario == "fracture_burst";
+    for (std::size_t index = 0; index < result.fragments.size(); ++index) {
+      const FractureLab::Fragment3D& fragment = result.fragments[index];
+      std::vector<JPH::Vec3> points;
+      points.reserve(fragment.points.size());
+      for (const FractureLab::Vec3& point : fragment.points) {
+        points.emplace_back(static_cast<float>(point.x),
+                            static_cast<float>(point.y),
+                            static_cast<float>(point.z));
+      }
+      JPH::ConvexHullShapeSettings shapeSettings(
+          points.data(), static_cast<int>(points.size()), 0.02f);
+      shapeSettings.mDensity = density_;
+      JPH::ShapeSettings::ShapeResult shapeResult = shapeSettings.Create();
+      if (shapeResult.HasError()) {
+        const JPH::String& hullError = shapeResult.GetError();
+        throw std::runtime_error(
+            "Jolt convex hull creation failed: " +
+            std::string(hullError.begin(), hullError.end()));
+      }
+      JPH::ShapeRefC shape(shapeResult.Get());
+      const float radius = static_cast<float>(std::cbrt(
+          3.0 * fragment.volume / (4.0 * 3.141592653589793)));
+      JPH::Vec3 velocity = JPH::Vec3::sZero();
+      if (burst && options.burstSpeed > 0.0f) {
+        FractureLab::Vec3 direction = fragment.centroid;
+        const double length = direction.length();
+        if (length < 1e-9) {
+          const double angle = static_cast<double>(index) * 2.399963229728653;
+          direction = {std::sin(angle), 0.5 * std::cos(angle * 1.7),
+                       std::cos(angle)};
+        } else {
+          direction = direction * (1.0 / length);
+        }
+        velocity = JPH::Vec3(static_cast<float>(direction.x),
+                             static_cast<float>(direction.y),
+                             static_cast<float>(direction.z)) *
+                   options.burstSpeed;
+      }
+      // addBody takes ownership of a raw shape pointer (as with the `new`
+      // shapes elsewhere); the local ShapeRefC releases its reference when
+      // addBody's own ShapeRefC takes over.
+      // Bypass addBody(): its dynamic_cast<ConvexShape*> crashes on
+      // library-constructed ConvexHullShape objects in this toolchain
+      // ("Access violation - no RTTI data!"). Density is set through the
+      // shape settings above instead, mirroring addBody's other fields.
+      JPH::BodyCreationSettings bodySettings(
+          shape.GetPtr(), center, JPH::Quat::sIdentity(),
+          JPH::EMotionType::Dynamic, Layers::Moving);
+      bodySettings.mFriction = friction_;
+      bodySettings.mRestitution = restitution_;
+      bodySettings.mLinearDamping = linearDamping_;
+      bodySettings.mAngularDamping = angularDamping_;
+      bodySettings.mGravityFactor = gravityFactor_;
+      const JPH::BodyID bodyId = createBody(bodySettings);
+      physics_.GetBodyInterface().SetLinearVelocity(bodyId, velocity);
+      samples_.push_back({bodyId, "convex", radius});
+    }
+    fractureCreated_ = static_cast<int>(result.fragments.size());
+    if (fractureCreated_ < 1) {
+      throw std::runtime_error("fracture produced no bodies");
+    }
   }
 
   JPH::BodyID createBody(const JPH::BodyCreationSettings& settings) {
@@ -912,6 +1071,11 @@ private:
   std::vector<JPH::BodyID> extraStatics_;
   std::ofstream capture_;
   double elapsedMilliseconds_ = 0.0;
+  int fractureRequested_ = 0;
+  int fractureCreated_ = 0;
+  int fractureDropped_ = 0;
+  double fractureVolume_ = 0.0;
+  double fractureExpectedVolume_ = 0.0;
   std::uint64_t stepAllocationCount_ = 0;
   std::uint64_t stepReallocationCount_ = 0;
   std::uint64_t stepAllocatedBytes_ = 0;

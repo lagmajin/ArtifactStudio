@@ -1,5 +1,7 @@
 # Project View / Asset Browser Design References
 
+**最終更新:** 2026-07-12
+
 Generated design references for the July 12, 2026 Project View and Asset Browser refinement pass.
 
 - `project-view-list-and-asset-browser.png`: combined Asset Browser and tree/list Project View direction

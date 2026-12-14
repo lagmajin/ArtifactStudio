@@ -1,5 +1,7 @@
 # Standard Library Replacement Priority Guide
 
+**最終更新:** 2026-06-19
+
 作成日: 2026-06-19  
 対象: `ArtifactCore/include/Utils/*`, `ArtifactCore/include/Result/*`, `Artifact/include/Result/*`, `Artifact/include/Composition/*`, `Artifact/include/Asset/*`, `Artifact/include/Layer/*`, `Artifact/include/Project/*`
 
@@ -129,6 +131,6 @@
 
 ## 7. 関連
 
-- [M-AR-4 Standard Library Replacement Scale-Out](/X:/Dev/ArtifactStudio/docs/planned/MILESTONE_STD_REPLACEMENT_LIBRARY_SCALEOUT_2026-06-19.md)
-- [M-AR-2 import std Rollout](/X:/Dev/ArtifactStudio/docs/planned/MILESTONES_BACKLOG.md)
+- [M-AR-4 Standard Library Replacement Scale-Out](../planned/MILESTONE_STD_REPLACEMENT_LIBRARY_SCALEOUT_2026-06-19.md)
+- [M-AR-2 import std Rollout](../planned/MILESTONES_BACKLOG.md)
 

@@ -1,5 +1,7 @@
 # Milestone M-LE-1: Layer Solo View 編集機能強化（平面・シェイプ）
 
+**最終更新:** 2026-11-10
+
 **Status:** Phase 1✅・2✅・3✅・4✅・5✅  
 **Goal:** レイヤーソロビュー（`ArtifactRenderLayerWidgetv2`）における平面レイヤーとシェイプレイヤーの編集体験を段階的に強化する。現状は変形ギズモと多角形の頂点編集まで実装済みだが、形状固有のビューポートハンドル・グラデーション・ストロークスタイルが未対応。
 
@@ -161,8 +163,8 @@ void setDashPattern(const std::vector<DashPattern>& pattern);  // 空=実線
 
 **対象ファイル**
 - `Artifact/include/Layer/ArtifactShapeLayer.ixx`
-- `Artifact/src/Layer/ArtifactShapeLayer.cppm`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
+- `Artifact/src/Layer/ArtifactShapeLayer.cpp`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
 
 ### 見積: 6-10h
 
@@ -215,7 +217,7 @@ QRectF transformDragBounds_;   // 現在のレイヤー境界（ビューポー�
 
 **対象ファイル**
 - `Artifact/include/Layer/ArtifactShapeLayer.ixx`（CustomPathVertex 追加）
-- `Artifact/src/Layer/ArtifactShapeLayer.cppm`（JSON互換維持）
+- `Artifact/src/Layer/ArtifactShapeLayer.cpp`（JSON互換維持）
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`（ハンドル描画・ドラッグ）
 
 ### 見積: 12-18h（設計含む）
@@ -228,10 +230,10 @@ QRectF transformDragBounds_;   // 現在のレイヤー境界（ビューポー�
 |---------|-------|
 | `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm` | 1, 4, 5 |
 | `Artifact/include/Layer/ArtifactShapeLayer.ixx` | 2, 3, 5 |
-| `Artifact/src/Layer/ArtifactShapeLayer.cppm` | 2, 3, 5 |
+| `Artifact/src/Layer/ArtifactShapeLayer.cpp` | 2, 3, 5 |
 | `Artifact/include/Layer/ArtifactSolid2DLayer.ixx` | 2 |
 | `Artifact/src/Layer/ArtifactSolid2DLayer.cppm` | 2 |
-| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` | 2, 3 |
+| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` | 2, 3 |
 | `Artifact/include/Widgets/Render/TransformGizmo.ixx` | 4 |
 
 ---

@@ -13,7 +13,7 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cpp`
 - `Artifact/include/Widgets/Diagnostics/ArtifactDebugConsoleWidget.ixx`
 
 ## Goals

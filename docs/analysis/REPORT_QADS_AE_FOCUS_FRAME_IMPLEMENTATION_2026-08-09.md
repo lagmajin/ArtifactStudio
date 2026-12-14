@@ -17,9 +17,9 @@
 
 | 役割 | 実装 | 内容 |
 |---|---|---|
-| フォーカス状態の追跡 | `Artifact/src/Widgets/Dock/DockStyleManager.cppm` | QADS の `focusedDockWidgetChanged`、`QApplication::focusChanged`、Dock 関連イベントを監視 |
+| フォーカス状態の追跡 | `Artifact/src/Widgets/Dock/DockStyleManager.cpp` | QADS の `focusedDockWidgetChanged`、`QApplication::focusChanged`、Dock 関連イベントを監視 |
 | 状態の反映 | `DockStyleManager::refreshDockDecorations()` | `artifactActiveDock` / `artifactActiveTab` プロパティを更新し、対象を再ポリッシュ |
-| 枠の描画 | `Artifact/src/Widgets/Dock/DockGlowStyle.cppm` | `QProxyStyle::drawControl`、`drawPrimitive`、`drawComplexControl` の標準描画後に装飾を追加 |
+| 枠の描画 | `Artifact/src/Widgets/Dock/DockGlowStyle.cpp` | `QProxyStyle::drawControl`、`drawPrimitive`、`drawComplexControl` の標準描画後に装飾を追加 |
 | コンテンツ枠 | `DockGlowStyle::drawDockWidgetGlow()` | アクティブタブ部分を上辺から除外し、左右・下辺・残りの上辺を描画 |
 | タブ枠 | `DockGlowStyle::drawDockTabGlow()` | タブの上・左・右辺を描画し、下辺を背景色で消して継ぎ目を抑制 |
 

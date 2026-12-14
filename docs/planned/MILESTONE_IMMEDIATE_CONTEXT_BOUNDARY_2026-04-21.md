@@ -1,5 +1,7 @@
 # M-IR-8 ImmediateContext Boundary / De-direct
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -82,18 +84,18 @@
 ## Target Files
 
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `Artifact/include/Render/DiligentImmediateSubmitter.ixx`
-- `Artifact/src/Render/DiligentImmediateSubmitter.cppm`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `Artifact/src/Render/PrimitiveRenderer3D.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm`
+- `Artifact/src/Render/DiligentImmediateSubmitter.cpp`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `Artifact/src/Render/PrimitiveRenderer3D.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp`
 
 ## Related
 
 - `Artifact/docs/MILESTONE_ARTIFACT_IRENDER_2026-03-12.md`
-- `docs/planned/ARTIFACT_IRENDERER_ANALYSIS_2026-04-17.md`
+- `docs/analysis/ARTIFACT_IRENDERER_ANALYSIS_2026-04-17.md`
 - `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_2026-04-20.md`
 - `docs/planned/MILESTONE_LIVE_FRAME_PIPELINE_RESOURCE_DIFF_2026-04-21.md`
 - `docs/planned/MILESTONE_IRENDERER_2D_PRIMITIVE_EXPANSION_2026-05-31.md`

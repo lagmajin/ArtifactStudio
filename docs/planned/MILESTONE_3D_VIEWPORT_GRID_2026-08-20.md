@@ -1,5 +1,7 @@
 # M-GRID-3D-1 DCC風3D Viewport Grid
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-11-30
 ステータス: In Progress（共通Grid and Snap設定と3D数値ラベルを実装。作業面選択とruntime受入確認が未完了）
 

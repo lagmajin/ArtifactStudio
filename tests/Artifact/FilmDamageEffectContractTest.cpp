@@ -247,7 +247,7 @@ TEST(FilmDamageEffectContractTest,
     constexpr std::array<float, 8> expectedValues{
         0.0f, 1.0f, 0.1f, 20.0f, 0.08f, 0.0f, 0.0f, -99.0f};
     for (std::size_t index = 0; index < properties.size(); ++index) {
-        EXPECT_EQ(properties[index].name(), QString::fromLatin1(expectedNames[index]))
+        EXPECT_EQ(properties[index].getName(), QString::fromLatin1(expectedNames[index]))
             << "property=" << index;
         EXPECT_FLOAT_EQ(properties[index].getValue().toFloat(), expectedValues[index])
             << "property=" << expectedNames[index];

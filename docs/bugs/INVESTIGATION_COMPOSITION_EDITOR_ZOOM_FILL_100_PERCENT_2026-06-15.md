@@ -1,5 +1,7 @@
 # Investigation Report - Composition Editor Zoom / Fill / 100% Misposition
 
+**最終更新:** 2026-06-16
+
 > **Date**: 2026-06-15
 > **Source bug report**: [BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md](./BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md)
 > **Scope**: 静的コード検証のみ（ビルド・実機確認なし）
@@ -20,7 +22,7 @@
 
 ## 仮説 1: `Fill` は cover 動作（Confirmed）
 
-**対象**: `ArtifactCore/src/Transform/ViewportTransformer.cppm`
+**対象**: `ArtifactCore/src/Transform/ViewportTransformer.cpp`
 
 ### `FillCanvasToViewport()` — L140-163
 
@@ -48,7 +50,7 @@ impl_->zoom = std::max(zoomW, zoomH);   // L152
 
 ## 仮説 2: `100%` の単位混在バグ（Confirmed / 報告より重大）
 
-**対象**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**対象**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ### `zoom100()` — L4971-4981
 
@@ -81,7 +83,7 @@ DPR 2.0 では `hostWidth_` だけ倍化し、`lastCanvasWidth_` は倍化しな
 
 ## 仮説 3: 初期 `Fill` × resize debounce のタイミング（Confirmed / 緩和あり）
 
-**対象**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**対象**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ### `scheduleInitialFit()` — L2823-2852
 
@@ -101,7 +103,7 @@ DPR 2.0 では `hostWidth_` だけ倍化し、`lastCanvasWidth_` は倍化しな
 
 ## 副次発見: 命名・ラベル・接続先の三者不一致
 
-**対象**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**対象**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ```cpp
 // L4251-4252
@@ -142,6 +144,6 @@ QObject::connect(impl_->zoomFitAction_, &QAction::triggered, this,
 ## 関連ファイル
 
 - [BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md](./BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md) — 元 BUG レポート（仮説段階）
-- `ArtifactCore/src/Transform/ViewportTransformer.cppm` — 仮説 1
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — 仮説 2
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` — 仮説 3, 副次発見
+- `ArtifactCore/src/Transform/ViewportTransformer.cpp` — 仮説 1
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — 仮説 2
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` — 仮説 3, 副次発見

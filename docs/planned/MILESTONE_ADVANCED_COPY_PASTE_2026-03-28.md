@@ -208,9 +208,9 @@ ArtifactClipboardManager (新規シングルトン)
 |---------|------|
 | `ArtifactCore/include/Clipboard/ClipboardManager.ixx` (新規) | クリップボードマネージャ |
 | `ArtifactCore/src/Clipboard/ClipboardManager.cppm` (新規) | 実装 |
-| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm` (拡張) | メニュー項目追加 |
+| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp` (拡張) | メニュー項目追加 |
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` (拡張) | コンテキストメニュー |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` (拡張) | プロパティ右クリックメニュー |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` (拡張) | プロパティ右クリックメニュー |
 
 ---
 
@@ -231,11 +231,11 @@ ArtifactClipboardManager (新規シングルトン)
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm` | - | Edit メニュー |
+| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp` | - | Edit メニュー |
 | `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` | - | タイムライン |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | - | プロパティ |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | - | プロパティ |
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | - | レイヤーパネル |
-| `Artifact/src/Composition/ArtifactAbstractComposition.cppm` | - | コンポジション |
+| `Artifact/src/Composition/ArtifactAbstractComposition.cpp` | - | コンポジション |
 | `ArtifactCore/include/Serialization/ArtifactProjectExporter.ixx` | - | JSON シリアライズパターン |
 # 2026-07-10 Progress
 

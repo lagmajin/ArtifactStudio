@@ -1,5 +1,7 @@
 # After Effects Parity P0 Preview Cache Target Files
 
+**最終更新:** 2026-06-01
+
 > 2026-05-31
 
 ## Purpose
@@ -8,22 +10,22 @@
 
 ## Primary Files
 
-- [Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm)
+- [Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm](../../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp)
   - preview state の見え方
   - cache / playback / scrub の接点
   - `requested / ready / failed` の UI 反映
-- [Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm)
+- [Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm](../../../Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp)
   - viewport 更新
   - `Fill` / `100%` の初期化
   - resize / initial fit のタイミング
-- [ArtifactCore/src/Transform/ViewportTransformer.cppm](X:/Dev/ArtifactStudio/ArtifactCore/src/Transform/ViewportTransformer.cppm)
+- [ArtifactCore/src/Transform/ViewportTransformer.cppm](../../../ArtifactCore/src/Transform/ViewportTransformer.cpp)
   - `fit` と `cover`
   - `FillCanvasToViewport()` / `FitCanvasToViewport()`
   - zoom / pan の基礎計算
 
 ## Related Files
 
-- [X:/Dev/ArtifactStudio/docs/bugs/BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md](X:/Dev/ArtifactStudio/docs/bugs/BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md)
+- [X:/Dev/ArtifactStudio/docs/bugs/BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md](../../bugs/BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md)
   - `Fill / 100%` のズレの調査メモ
 - `Artifact/src/Widgets/Render/ArtifactPlaybackService.cppm`
   - preview / playback の状態管理があるなら最初に確認する候補

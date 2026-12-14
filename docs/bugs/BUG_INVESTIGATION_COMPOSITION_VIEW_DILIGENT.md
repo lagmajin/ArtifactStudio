@@ -1,5 +1,7 @@
 # 不具合調査記録: Composition View (Diligent) が描画されない
 
+**最終更新:** 2026-03-20
+
 ## 対象
 
 `Composition Viewer` のうち、`Diligent` バックエンド側の表示問題のみを扱う。
@@ -18,13 +20,13 @@
 
 ## 関連ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-- `Artifact/src/Render/CompositionRenderer.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `Artifact/src/Render/ShaderManager.cppm`
+- `Artifact/src/Render/CompositionRenderer.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `Artifact/src/Render/ShaderManager.cpp`
 
 ---
 
@@ -127,8 +129,8 @@ widget / renderer / swap chain / composition の順序が崩れると、最初�
 
 該当箇所:
 
-- `Artifact/src/Composition/ArtifactCompositionInitParams.cppm`
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`
+- `Artifact/src/Composition/ArtifactCompositionInitParams.cpp`
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`
 
 確認ポイント:
 
@@ -146,11 +148,11 @@ widget / renderer / swap chain / composition の順序が崩れると、最初�
 
 該当箇所:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/src/Layer/ArtifactSolid2DLayer.cppm`
-- `Artifact/src/Layer/ArtifactImageLayer.cppm`
-- `Artifact/src/Layer/ArtifactTextLayer.cppm`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+- `Artifact/src/Layer/ArtifactImageLayer.cpp`
+- `Artifact/src/Layer/ArtifactTextLayer.cpp`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
 
 確認ポイント:
 
@@ -168,7 +170,7 @@ widget / renderer / swap chain / composition の順序が崩れると、最初�
 
 該当箇所:
 
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 確認ポイント:
 
@@ -184,8 +186,8 @@ widget / renderer / swap chain / composition の順序が崩れると、最初�
 
 該当箇所:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp`
 
 確認ポイント:
 
@@ -231,25 +233,25 @@ widget / renderer / swap chain / composition の順序が崩れると、最初�
 
 1. Composition 初期背景色の引き継ぎ修正
 - `ArtifactAbstractComposition` 生成時に `params.backgroundColor()` を反映するよう修正。
-- 対象: `Artifact/src/Composition/ArtifactAbstractComposition.cppm`
+- 対象: `Artifact/src/Composition/ArtifactAbstractComposition.cpp`
 
 2. レイヤー `sourceSize_` 未初期化の修正
 - `ArtifactAbstractLayer::Impl` で `sourceSize_ = Size_2D(1920, 1080)` を初期化。
-- 対象: `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- 対象: `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 3. Composition View で transform-aware 描画に変更
 - `CompositionRenderController` に `drawLayerForCompositionView()` を追加し、`getGlobalTransform().mapRect()` の world rect で描画。
 - `Solid2D` / `SolidImage` / `Image` / `Video` は controller 側で直接描画、未対応型は `layer->draw()` にフォールバック。
-- 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 4. Composition View 初期化順を見直し
 - `showEvent` で `initialize -> recreateSwapChain -> setViewportSize -> setComposition -> zoomFit -> start` の順に調整。
-- 対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- 対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 5. same-composition 再セット時の再適用漏れを修正
 - `setComposition()` の early-return 経路でも composition size / space を再適用するよう変更。
 - Composition の `changed` も購読し、背景色やサイズ変更時に再描画。
-- 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 6. Text レイヤーを Composition View の direct path に追加
 - `ArtifactTextLayer` に `toQImage()` を追加し、`drawLayerForCompositionView()` から world rect ベースで描画するよう修正。
@@ -257,8 +259,8 @@ widget / renderer / swap chain / composition の順序が崩れると、最初�
 - あわせて fallback に落ちたレイヤー型をログへ出すようにした。
 - 対象:
   - `Artifact/include/Layer/ArtifactTextLayer.ixx`
-  - `Artifact/src/Layer/ArtifactTextLayer.cppm`
-  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+  - `Artifact/src/Layer/ArtifactTextLayer.cpp`
+  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 7. `ArtifactRenderLayerWidgetv2.cppm` の構文崩れを復旧
 - `renderOneFrame()` 内の中括弧不足により `recreateSwapChain()` 以降が巻き込まれていたため、`}` を 1 つ補って構文エラー連鎖を解消。
@@ -270,14 +272,14 @@ widget / renderer / swap chain / composition の順序が崩れると、最初�
 - `drawLayerForCompositionView()` に `layer geometry` / `draw solid2d` / `draw solid-image` / `draw image` / `draw video` / `draw text` を追加。
 - `sourceSize`、`worldRect`、viewport 変換後矩形、サーフェスサイズ、solid color を追えるようにした。
 - 対象:
-  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 9. Viewer のコンポ追従元を `ActiveContext` / `Playback` 優先に変更
 - `CompositionEditor` と `CompositionRenderController` で、参照元を `ProjectService` 固定から `ActiveContext -> PlaybackService -> ProjectService` に変更。
 - `Timeline` 側が更新している active/playback composition と Viewer の参照先を揃える目的。
 - 対象:
-  - `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+  - `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ### ログ運用の変更
 
@@ -293,9 +295,9 @@ Composition 調査専用として、以下を追加:
 - レイヤーごとの `draw` / `skip` 理由
 
 対象:
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ### ここまでの考察 (最新版)
 

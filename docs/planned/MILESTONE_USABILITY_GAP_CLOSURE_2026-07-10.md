@@ -1,5 +1,9 @@
 # MILESTONE: AE ユーザビリティ・ギャップの実コード検証クロージャ
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-07-25
+
 > 2026-07-10 作成（ブランチ: codex/2026-07-10）
 > 親: main @ 912dbbf
 
@@ -61,7 +65,7 @@ outPoint へ、またプリコンポ内の子レイヤーへ、双方向に伝�
 
 ### 現状コード
 
-- `ArtifactCore/src/Composition/PreCompose.cppm`
+- `ArtifactCore/src/Composition/PreCompose.cpp`
   - `NestedTimeUtils::parentToChildTime(parentTime, precompLayerId)`（~301）: `Q_UNUSED` + `return parentTime;`（恒等スタブ、TODO あり）
   - `childToParentTime(childTime, precompLayerId)`（~312）: 同上スタブ
   - `getRemappedTime(...)`: 同上スタブ
@@ -102,7 +106,7 @@ outPoint へ、またプリコンポ内の子レイヤーへ、双方向に伝�
 
 - `ArtifactCore/include/Utils/AssetManager.ixx`: `class AssetManager` — コン
   ストラクタ/デストラクタ/削除済コピーのみ。メソッドなし
-- `ArtifactCore/src/Asset/AssetManager.cppm`: `Impl` は空。`acquire`/`release`/
+- `ArtifactCore/src/Asset/AssetManager.cpp`: `Impl` は空。`acquire`/`release`/
   キャッシュ/refcount なし
 - `ArtifactCore/include/Asset/AssetInstance.ixx`: 存在しない（計画のみ）
 - `Artifact/src/Render/DiligentDeviceManager.cppm:75`: `refCount` は GPU デバイ
@@ -133,7 +137,7 @@ AE の F9（Easy Ease）のように、選択キーフレームの前後キー�
 
 ### 現状コード
 
-- `Artifact/src/Widgets/ArtifactTimelineWidget.cppm`
+- `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
   - `keyframeEaseInButton_`/`keyframeEaseOutButton_`/`keyframeEaseInOutButton_`（~4217）
   - `applyInterpolationToSelectedKeyframes(InterpolationType)`（~5696 接続）
   - `applyInterpolationToSelectedKeyframesImpl`（~2608）: Bezier 時に
@@ -157,7 +161,7 @@ AE の F9（Easy Ease）のように、選択キーフレームの前後キー�
 
 - `ArtifactCore/src/Property/AbstractProperty.cppm:278`: 式評価（`setExpression`/
   `evaluateValue`）実装済み
-- `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cppm`: エディタ・オート
+- `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cpp`: エディタ・オート
   コンプ・バリデーション実装済み（`thisComp`/`thisLayer` サジェスト）
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` の `pickWhip*`:
   親子リンク用のみ（式とは無関係）
@@ -195,8 +199,8 @@ AE の F9（Easy Ease）のように、選択キーフレームの前後キー�
 ### 現状コード
 
 - `Artifact/include/Proxy/ProxyService.ixx`: `ArtifactProxyManager` の動画生成・パス・バッチ API を実装済み
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`: `generateProxy()` と decode controller の proxy 切替をサービス経由に接続済み
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`: 動画はサービス、画像は JPG サムネイル経路に分岐。動画の `Full/Half/Quarter` はサービス enum と生成倍率を一致させている
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`: `generateProxy()` と decode controller の proxy 切替をサービス経由に接続済み
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`: 動画はサービス、画像は JPG サムネイル経路に分岐。動画の `Full/Half/Quarter` はサービス enum と生成倍率を一致させている
 
 ### 完了条件
 

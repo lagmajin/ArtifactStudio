@@ -33,7 +33,6 @@ import Artifact.Effect.GauusianBlur;
 import Artifact.Effect.Rasterizer.Sharpen;
 import Artifact.Effect.Rasterizer.TurbulentDisplace;
 import Artifact.Effect.Rasterizer.Voronoi;
-import Artifact.Effect.Rasterizer.Glow;
 import Artifact.Effect.DirectionalGlow;
 import ColorBalanceEffect;
 import ColorWheelsEffect;

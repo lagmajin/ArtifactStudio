@@ -44,19 +44,19 @@ ArtifactTextLayer
 |---|---|---|
 | `TextStyle` / `ParagraphStyle` | ✅ 完成 | `ArtifactCore/include/Text/TextStyle.ixx` |
 | `FontManager` (QFont ラップ) | ✅ 完成 | `ArtifactCore/include/Font/FreeFont.ixx` |
-| `ArtifactTextLayer` (QPainter レンダリング) | ✅ 完成 | `Artifact/src/Layer/ArtifactTextLayer.cppm` |
+| `ArtifactTextLayer` (QPainter レンダリング) | ✅ 完成 | `Artifact/src/Layer/ArtifactTextLayer.cpp` |
 | `GlyphItem` 構造体 | ✅ 宣言のみ | `ArtifactCore/include/Text/GlyphLayout.ixx` |
 | `TextLayoutEngine::layout()` | ⚠️ ヘッダーのみ、実装なし | `GlyphLayout.ixx` |
-| `TextAnimatorEngine` (weight計算) | ✅ 完成（Core側） | `ArtifactCore/src/Text/TextAnimator.cppm` |
+| `TextAnimatorEngine` (weight計算) | ✅ 完成（Core側） | `ArtifactCore/src/Text/TextAnimator.cpp` |
 | `RangeSelector` (6形状) | ✅ 完成 | `ArtifactCore/include/Text/TextAnimator.ixx` |
 | `WigglySelector` | ✅ 完成 | `ArtifactCore/include/Text/TextAnimator.ixx` |
 | `AnimatorProperties` (pos/scale/rot/opacity) | ✅ 完成 | `ArtifactCore/include/Text/TextAnimator.ixx` |
-| `TextGizmo` (レンジ編集UI) | ✅ 実装済み（runtime未確認） | `Artifact/src/Widgets/Render/ArtifactTextGizmo.cppm` |
+| `TextGizmo` (レンジ編集UI) | ✅ 実装済み（runtime未確認） | `Artifact/src/Widgets/Render/ArtifactTextGizmo.cpp` |
 | テキストプロパティパネル | ✅ 18項目 | `ArtifactTextLayer.cppm:173-217` |
 
 ## 2026-08-15 現行コード照合
 
-- ✅ `ArtifactCore/src/Text/GlyphLayout.cppm` に `TextLayoutEngine::layout()`／`layoutOnPath()` があり、`QTextLayout` から glyph index、cluster、line、advance、bounds を生成する。
+- ✅ `ArtifactCore/src/Text/GlyphLayout.cpp` に `TextLayoutEngine::layout()`／`layoutOnPath()` があり、`QTextLayout` から glyph index、cluster、line、advance、bounds を生成する。
 - ✅ `ArtifactTextLayer` は animator state／glyph 配列を保持し、`TextAnimatorEngine::applyAnimatorStack()` を評価経路へ接続している。
 - ✅ position／scale／rotation／opacity／skew／tracking／color／stroke／blur と Range／Wiggly selector の値が JSON と persistent property path に保存される。
 - ✅ `drawAnimatedGlyphRun()` による per-glyph 描画と、アニメータなしの通常テキスト描画経路が共存している。テキストパス描画、CJK／RTL／emoji 等の既存 shaping 基盤も確認できる。
@@ -83,7 +83,7 @@ ArtifactTextLayer
 - `TextLayoutEngine::layout()` はヘッダーのみ、**`.cppm` 実装ファイルが存在しない**
 
 ### Implementation
-1. `ArtifactCore/src/Text/GlyphLayout.cppm` を新規作成
+1. `ArtifactCore/src/Text/GlyphLayout.cpp` を新規作成
 2. `TextLayoutEngine::layout()` を実装:
    - `QFontMetrics` で各グリフの幅・高さ・ベアリング取得
    - `tracking` (文字間隔) を加味してグリフ位置計算
@@ -324,11 +324,11 @@ ArtifactTextLayer
 
 | ファイル | 内容 | マイルストーン |
 |---|---|---|
-| `ArtifactCore/src/Text/GlyphLayout.cppm` (新規) | グリフレイアウトエンジン | M1 |
-| `Artifact/src/Layer/ArtifactTextLayer.cppm` (拡張) | GlyphItem[] / Animator 接続 | M2 |
+| `ArtifactCore/src/Text/GlyphLayout.cpp` (新規) | グリフレイアウトエンジン | M1 |
+| `Artifact/src/Layer/ArtifactTextLayer.cpp` (拡張) | GlyphItem[] / Animator 接続 | M2 |
 | `GlyphLayout.ixx` (拡張) | GlyphItem に color/blur/skew 追加 | M2 |
-| `Artifact/src/Widgets/Render/ArtifactTextGizmo.cppm` (改修) | インタラクティブ化 | M4 |
-| `Artifact/src/Widgets/ArtifactInspectorWidget.cppm` (拡張) | Text Animator UI | M5 |
+| `Artifact/src/Widgets/Render/ArtifactTextGizmo.cpp` (改修) | インタラクティブ化 | M4 |
+| `Artifact/src/Widgets/ArtifactInspectorWidget.cpp` (拡張) | Text Animator UI | M5 |
 | `Artifact/src/Widgets/ArtifactTimelineScene.cppm` (拡張) | アニメータレーン | M6 |
 
 ---
@@ -356,8 +356,8 @@ ArtifactTextLayer
 | `ArtifactCore/include/Text/TextStyle.ixx` | 25-56 | TextStyle / ParagraphStyle |
 | `ArtifactCore/include/Text/GlyphLayout.ixx` | 17-100 | GlyphItem / TextLayoutEngine 宣言 |
 | `ArtifactCore/include/Text/TextAnimator.ixx` | 14-91 | RangeSelector / WigglySelector / AnimatorProperties |
-| `ArtifactCore/src/Text/TextAnimator.cppm` | 13-88 | weight 計算 / applyAnimator() |
-| `Artifact/src/Layer/ArtifactTextLayer.cppm` | 74-665 | テキストレイヤー実装 |
-| `Artifact/src/Layer/ArtifactTextLayer.cppm` | 514-665 | updateImage() (QTextDocument レンダリング) |
-| `Artifact/src/Widgets/Render/ArtifactTextGizmo.cppm` | 23-104 | TextGizmo スタブ |
+| `ArtifactCore/src/Text/TextAnimator.cpp` | 13-88 | weight 計算 / applyAnimator() |
+| `Artifact/src/Layer/ArtifactTextLayer.cpp` | 74-665 | テキストレイヤー実装 |
+| `Artifact/src/Layer/ArtifactTextLayer.cpp` | 514-665 | updateImage() (QTextDocument レンダリング) |
+| `Artifact/src/Widgets/Render/ArtifactTextGizmo.cpp` | 23-104 | TextGizmo スタブ |
 | `ArtifactCore/include/Font/FreeFont.ixx` | 17-100 | FontManager |

@@ -1,5 +1,7 @@
 # 🔴 プレビューレンダリング パフォーマンス要修正レポート
 
+**最終更新:** 2026-08-03
+
 **調査日:** 2026-07-30
 **対象:** 画像レイヤー / シェイプレイヤー / 音声レイヤー（プレビュー表示時）
 **深刻度:** 🔴 Critical — プレビュー操作の体感遅延に直結
@@ -45,7 +47,7 @@
 
 ### #1: エフェクト適用時の CPU ラウンドトリップ
 
-- **ファイル:** `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm`（ラスタライザーエフェクトパス）
+- **ファイル:** `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp`（ラスタライザーエフェクトパス）
 - **現象:**
   ```
   QImage → cv::Mat（8bitコピー）→ convertTo(CV_32FC4)（float変換）
@@ -63,7 +65,7 @@
 
 ### #4: シェイプレイヤー三角分割キャッシュ不在
 
-- **ファイル:** `Artifact/src/Layer/ArtifactShapeLayer.cppm`
+- **ファイル:** `Artifact/src/Layer/ArtifactShapeLayer.cpp`
 - **現象:** GPU ネイティブ描画パスを使っているにも関わらず、`path.triangulate(0.25/renderScale)` と `path.flattenSubpaths(0.25/renderScale)` が毎フレーム CPU 上で実行される。複雑な Shape ほど負荷が線形増加。
 - **修正方針:** 三角分割結果をレイヤーのレンダーキャッシュに保存し、パス変更時のみ再計算。
 - **関連マイルストーン:** `Artifact/docs/MILESTONE_SHAPE_PATH_NATIVE_RENDER_PIPELINE_2026-07-27.md`
@@ -98,7 +100,7 @@
 
 ### ダーティフラグの粒度不足
 
-- **ファイル:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`（約 27,000 行）
+- **ファイル:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`（約 27,000 行）
 - **現象:** `markRenderDirty()` がバイナリフラグ。プロパティ変更があると常に全レイヤー全再描画。`LayerDirtyFlag` は存在するが、一部の軽量変更（Transform/Property のみ）でキャッシュスキップするパスがあるのみで、真の部分更新は未実装。
 - **修正方針:** ダーティ分類（Content/Effect/Mask/Transform/Opacity/OverlayOnly）に応じた部分再合成（`MILESTONE_INTERACTIVE_RENDER_PERFORMANCE` RP-3 相当）。
 

@@ -1,5 +1,7 @@
 # MILESTONE: Text Animator Completion & Inline Editing
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-04
 **最終更新:** 2026-08-15
 **現状**: Coreの設計シミュレーション122件、ArtifactCoreの実テキストスモーク、DX12 GPUの通常文字・日本語描画を確認済み。絵文字grapheme metadataはshapingからglyphへ伝播済みで、DirectWriteのカラーrun取得・alpha texture化・RGBA合成まで診断スモークで確認済み。カラー／ZWJ絵文字のGPU atlas描画は未完了。統合Artifactビルドには既存の壊れたIFC参照が残る。
@@ -396,7 +398,7 @@ void populateStableTokenIds(GlyphItem* glyphs, int oldCount, int newCount,
 
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
-| P1 | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | Text tool→レイヤー作成導線 |
+| P1 | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | Text tool→レイヤー作成導線 |
 | P1 | 新規 `Artifact/src/Widgets/Text/InlineTextEditor.cppm` | ビューポート QTextEdit オーバーレイ |
 | P1 | `Artifact/src/Widgets/Render/ArtifactCompositionView.cppm` | IME イベント処理 |
 | P2 | `ArtifactCore/src/Text/TextAnimatorEngine.cppm` | `createOrderMap()` 呼出追加 |
@@ -404,8 +406,8 @@ void populateStableTokenIds(GlyphItem* glyphs, int oldCount, int newCount,
 | P3 | `ArtifactCore/src/Expression/ExpressionEvaluator.cppm` | `textIndex`/`textTotal` 変数追加 |
 | P3 | `Artifact/src/Widgets/PropertyEditor/` | Expression Selector UI |
 | P4 | `Artifact/src/Widgets/Render/TextGizmo.cppm` | Range selector ハンドル描画+ドラッグ |
-| P5 | `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm` | Animator トラック表示 |
-| P5 | `ArtifactCore/src/Text/TextShapingBackend.cppm` | stableTokenId ポピュレーション |
+| P5 | `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp` | Animator トラック表示 |
+| P5 | `ArtifactCore/src/Text/TextShapingBackend.cpp` | stableTokenId ポピュレーション |
 
 ## 優先度・工数
 

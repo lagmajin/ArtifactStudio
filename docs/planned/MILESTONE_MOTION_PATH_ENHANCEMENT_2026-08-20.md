@@ -45,7 +45,7 @@
 
 ## 3. 実装対象ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
 - `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`
 

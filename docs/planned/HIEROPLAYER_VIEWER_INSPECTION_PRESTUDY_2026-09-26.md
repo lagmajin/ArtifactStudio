@@ -55,7 +55,7 @@ HieroPlayer 由来の未実装候補 4 件について、**実装を始める前
 **表示側は既に実装済み。** 文書が「Not Started」と書いているため未着手に見えるが、
 実コードは 4 スコープすべてを持つ。
 
-- `ArtifactColorSciencePanel`（`Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm`）は
+- `ArtifactColorSciencePanel`（`Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cpp`）は
   既に **4 スコープ（Histogram / Waveform / Vectorscope / Parade）を 2×2 ダッシュボードで保持**し、
   180ms タイマーで `captureCurrentFrameImage()` から更新する。View > Utility Panels > Color Science で開く。
 - `ArtifactCompositionEditor.cppm` にも独立したスコープ dialog があり、4 スコープをタブ表示する。
@@ -66,7 +66,7 @@ HieroPlayer 由来の未実装候補 4 件について、**実装を始める前
 **GPU 版はソースだけ存在し、ビルド除外。**
 
 - `ArtifactCore/include/Graphics/Compute/ScopeComputer.ixx` と
-  `ArtifactCore/src/Graphics/Compute/ScopeComputer.cppm`（Vectorscope / Waveform / Parade compute）が
+  `ArtifactCore/src/Graphics/Compute/ScopeComputer.cpp`（Vectorscope / Waveform / Parade compute）が
   完全実装だが、`ArtifactCoreSources.cmake` には **`.ixx` のみが登録**され、`.cppm` は
   ビルド対象から外れている（`ArtifactCore/cmake/ArtifactCoreSources.cmake:281`）。
 - `ArtifactCore/include/Graphics/Compute/Histogram.ixx` も同様で `.cppm` は未登録。
@@ -125,8 +125,8 @@ ROI 有効時だけ `frame.copy(x, y, w, h)` で切り出して 4 widget に渡�
 
 - `vcpkg.json` に `opencolorio`。`ArtifactCore/CMakeLists.txt:4349-4353` で
   `find_package(OpenColorIO CONFIG REQUIRED)`、`target_link_libraries(ArtifactCore PUBLIC ...)`。
-- `ArtifactCore/src/Color/OCIOConfig.cppm` が `OCIO::Config::CreateFromFile` で実 `.ocio` を読み、
-  `Artifact/src/Color/ArtifactOCIOManager.cppm` が `OCIO::ConstProcessorRcPtr` を apply する。
+- `ArtifactCore/src/Color/OCIOConfig.cpp` が `OCIO::Config::CreateFromFile` で実 `.ocio` を読み、
+  `Artifact/src/Color/ArtifactOCIOManager.cpp` が `OCIO::ConstProcessorRcPtr` を apply する。
 - `docs/memo/OCIO_MISSING_FEATURES_2026-08-01.md:10-20`（実 OCIO 未統合という記述）と
   `:59-70`（TransferFunction は 4 種のみ）は**いずれも古い**。TransferFunction は
   17 種（sRGB / Rec709 / Rec2020 / PQ / HLG / ACEScc / S-Log3 / CanonLog を含む）。

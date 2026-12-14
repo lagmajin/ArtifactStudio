@@ -1,5 +1,7 @@
 # Harness Engineering Principles
 
+**最終更新:** 2026-05-13
+
 This note defines the working rules for harness engineering in Artifact.
 
 The goal is not to add more debug UI. The goal is to make implementation loops shorter, safer, and easier to compare.

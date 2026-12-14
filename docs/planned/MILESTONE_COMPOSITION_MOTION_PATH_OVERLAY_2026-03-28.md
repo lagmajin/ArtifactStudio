@@ -72,11 +72,11 @@
 
 ## 対象候補
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 - `Artifact/include/Render/PrimitiveRenderer2D.ixx`
 - `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`
 - 必要に応じて `ArtifactCore/include/Animation/AnimatableTransform2D.ixx`

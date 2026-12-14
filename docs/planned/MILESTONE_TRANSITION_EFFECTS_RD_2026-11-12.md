@@ -12,7 +12,7 @@
 
 既存のトランジション実装を、再現可能な入力・進行条件・出力キャプチャで比較し、視覚品質、時間的一貫性、alpha／色の扱い、実行コストを評価できる R&D スイートとして整える。製品機能やアルゴリズムを追加する前に、各経路の実際の契約と限界を把握する。
 
-このスイートは主に `ArtifactCore` の `Video.Transitions.*` を対象とする。`Artifact` の `TransitionManager`、NLE transition model、ArtifactPr timeline は別の経路として記録し、同一実装・同一品質だと仮定しない。既存の統合計画は [transition-effects-expansion-2026-07-09.md](../../plans/transition-effects-expansion-2026-07-09.md) を参照する。
+このスイートは主に `ArtifactCore` の `Video.Transitions.*` を対象とする。`Artifact` の `TransitionManager`、NLE transition model、ArtifactPr timeline は別の経路として記録し、同一実装・同一品質だと仮定しない。既存の統合計画は [transition-effects-expansion-2026-07-09.md](../../docs/planned/transition-effects-expansion-2026-07-09.md) を参照する。
 
 ## 既存資産と初期所見
 

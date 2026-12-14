@@ -1,5 +1,7 @@
 # M-MOTION Motion Designer Feature Milestones (2026-06-02)
 
+**最終更新:** 2026-11-10
+
 日付：2026-06-02
 目的：モーションデザイナー視点で不足している高度な編集機能を段階的に実装するマイルストーン一覧。
 
@@ -28,7 +30,7 @@ Priority 3（差別化）
 
 ## 作成したマイルストーンファイル
 
-1. `docs/planned/MILESTONE_2D_POINT_TRACKER_2026-06-02.md`
+1. `docs/archived/MILESTONE_2D_POINT_TRACKER_2026-06-02.md`
 2. `docs/planned/MILESTONE_PUPPET_PIN_DEFORMATION_2026-06-02.md`
 3. `docs/planned/MILESTONE_EXPRESSION_LOOPOUT_RUNTIME_2026-06-02.md`
 4. `docs/planned/MILESTONE_PICK_WHIP_UI_2026-06-02.md`

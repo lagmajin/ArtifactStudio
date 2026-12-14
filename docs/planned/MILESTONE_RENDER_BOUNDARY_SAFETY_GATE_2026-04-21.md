@@ -58,9 +58,9 @@
 
 確認対象:
 
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `ArtifactCore/include/Frame/FrameDebug.ixx`
 - `ArtifactCore/include/Diagnostics/Trace.ixx`
 

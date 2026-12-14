@@ -1,5 +1,7 @@
 # Milestone: Proxy Quality Toggle in Preview UI
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード照合（Update 2026-08-15）
@@ -90,9 +92,9 @@ Composition Viewer と Playback Control から proxy / draft / full の
 ## 関連ファイル（影響）
 
 - `Artifact/src/Widgets/Playback/ArtifactPlaybackControlWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/src/Widgets/Render/ArtifactCompositionViewerFooter.cpp`
 
 ## 現行コード監査 (2026-08-15)

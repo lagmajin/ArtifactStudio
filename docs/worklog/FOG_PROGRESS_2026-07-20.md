@@ -1,5 +1,7 @@
 # Fog Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 既存の `Render.AtmosphereFog` CPU renderer と volumetric cloud 用 `fogHF.hlsli` を確認した上で、一般的な composition/postprocess 用の GPU height fog pass を追加した。

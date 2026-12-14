@@ -1,5 +1,9 @@
 # MILESTONE: After Effects Parity & Gap Analysis - 2026-05-28
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-05-28  
 最終更新: 2026-08-15
 対象: ArtifactStudio 現行リポジトリ  
@@ -29,17 +33,17 @@
 
 ## 参照元
 
-- [`docs/planned/MILESTONE_AE_PARITY_EXECUTION_2026-04-29.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AE_PARITY_EXECUTION_2026-04-29.md)
-- [`Artifact/docs/MILESTONE_RAM_PREVIEW_SYSTEM_2026-05-01.md`](X:/Dev/ArtifactStudio/Artifact/docs/MILESTONE_RAM_PREVIEW_SYSTEM_2026-05-01.md)
-- [`docs/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md`](X:/Dev/ArtifactStudio/docs/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md)
-- [`docs/planned/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md)
-- [`docs/done/MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md`](X:/Dev/ArtifactStudio/docs/done/MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md)
-- [`docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md`](X:/Dev/ArtifactStudio/docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md)
-- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md`](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md)
-- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md`](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md)
-- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md`](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md)
-- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md`](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md)
-- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md`](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md)
+- [`docs/archived/MILESTONE_AE_PARITY_EXECUTION_2026-04-29.md`](../archived/MILESTONE_AE_PARITY_EXECUTION_2026-04-29.md)
+- [`Artifact/docs/MILESTONE_RAM_PREVIEW_SYSTEM_2026-05-01.md`](../../Artifact/docs/MILESTONE_RAM_PREVIEW_SYSTEM_2026-05-01.md)
+- [`docs/archived/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md`](../archived/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md)
+- [`docs/archived/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md`](../archived/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md)
+- [`docs/done/MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md`](../done/MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md)
+- [`docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md`](../analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md)
+- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md`](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md)
+- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md`](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md)
+- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md`](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md)
+- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md`](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md)
+- [`docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md`](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md)
 
 ---
 
@@ -70,7 +74,7 @@
 | 領域 | 現在の状態 | まだ残るギャップ | 優先度 |
 |---|---|---|---|
 | Preview / Cache / Playback | `ArtifactPlaybackService` が RAM preview 状態を持ち、timeline 側にも cache 表示がある。`ArtifactTimelineWidget` と `ArtifactCompositionRenderController` にも関連導線がある。 | authoritative な preview build queue、final image readiness の厳密化、playback fallback policy の明文化。 | P0 |
-| Text Animator | `ArtifactCore/src/Text/TextAnimator.cppm` の `TextAnimatorEngine` が存在し、`ArtifactTextLayer` 側への統合も進んでいる。 | timeline トラック UI、専用 preset / reuse flow、effect との編集文法統一。 | P0 / P1 |
+| Text Animator | `ArtifactCore/src/Text/TextAnimator.cpp` の `TextAnimatorEngine` が存在し、`ArtifactTextLayer` 側への統合も進んでいる。 | timeline トラック UI、専用 preset / reuse flow、effect との編集文法統一。 | P0 / P1 |
 | Keyframe / Graph Editor | timeline 右パネルで selection / multi-drag / summary の改善が進んでいる。 | speed graph / value graph の完全な切替、bezier handle、roving / hold / tangent の深い編集。 | P1 |
 | Track Matte / Mask / Blend | render controller に track matte 評価経路があり、mask / blend の基盤もある。 | alpha / premultiplied alpha / order の例外処理、stack correctness、UI 上の説明不足。 | P0 / P1 |
 | Parent / Precompose / Adjustment | precompose 呼び出し経路と adjustment layer の土台がある。 | nested workflow、transform propagation、編集導線の整理。 | P1 / P2 |
@@ -166,12 +170,12 @@ Core のエンジンはあるが、AE っぽい編集体験はまだ途中。
 
 - この文書は 2026-04-08 版の代替ではなく、現行 repo に合わせた再評価版。
 - 古い gap analysis は履歴として残すが、優先順位の判断はこの版を基準にする。
-- 外部AI の要約メモは [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](X:/Dev/ArtifactStudio/docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md) を比較参照として使う。
-- 比較の入口は [AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md) にもある。
-- ざっと見るなら [AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md) を使う。
-- 再開点を固定したいなら [AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md) を使う。
-- 未解決の論点を洗うなら [AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md) を使う。
-- まず全体像を掴むなら [AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md) を使う。
+- 外部AI の要約メモは [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](../analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md) を比較参照として使う。
+- 比較の入口は [AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md) にもある。
+- ざっと見るなら [AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md) を使う。
+- 再開点を固定したいなら [AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md) を使う。
+- 未解決の論点を洗うなら [AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_OPEN_QUESTIONS_2026-05-30.md) を使う。
+- まず全体像を掴むなら [AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md) を使う。
 - ビルドやテストは実施していない。
 
 ---

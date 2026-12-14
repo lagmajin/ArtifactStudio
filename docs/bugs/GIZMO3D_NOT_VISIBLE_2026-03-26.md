@@ -1,5 +1,7 @@
 # 3D ギズモが表示されない原因 (2026-03-26)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 平面レイヤー選択時に 3D ギズモ（Move/Rotate/Scale 軸）が表示されない。
@@ -103,12 +105,12 @@ renderer_->set3DCameraMatrices(view, proj);
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 596-597 | setViewMatrix — 2D renderer にのみセット |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 752-755 | draw3DArrow — 3D renderer を使用 |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 126 | set3DCameraMatrices — 既存 API |
-| `Artifact/src/Render/PrimitiveRenderer3D.cppm` | 508-528 | 独自の viewMatrix_/projMatrix_ |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 2143-2164 | gizmo3D_->draw 呼び出し |
-| `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm` | 323-325 | setViewMatrix/setProjectionMatrix を呼ぶが 2D にしかセットされない |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 596-597 | setViewMatrix — 2D renderer にのみセット |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 752-755 | draw3DArrow — 3D renderer を使用 |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 126 | set3DCameraMatrices — 既存 API |
+| `Artifact/src/Render/PrimitiveRenderer3D.cpp` | 508-528 | 独自の viewMatrix_/projMatrix_ |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 2143-2164 | gizmo3D_->draw 呼び出し |
+| `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp` | 323-325 | setViewMatrix/setProjectionMatrix を呼ぶが 2D にしかセットされない |
 
 ## 原因: View/Projection マトリクスが Identity のまま
 
@@ -205,10 +207,10 @@ if (gizmo3D_) {
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 2143-2145 | gizmo3D_->draw 呼び出し（マトリクス未セット） |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 637-668 | syncGizmo3DFromLayer |
-| `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm` | 313-355 | draw() — setViewMatrix/setProjectionMatrix を呼ぶが引数が Identity |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 94-95 | externalViewMatrix_ / externalProjMatrix_ デフォルト Identity |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 325-326 | setViewMatrix / setProjectionMatrix（未使用） |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 1417-1418 | draw3DLineLocal の MVP 計算 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | 127-257 | マウスイベント（ビューポート操作、pan/zoom 管理） |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 2143-2145 | gizmo3D_->draw 呼び出し（マトリクス未セット） |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 637-668 | syncGizmo3DFromLayer |
+| `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp` | 313-355 | draw() — setViewMatrix/setProjectionMatrix を呼ぶが引数が Identity |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 94-95 | externalViewMatrix_ / externalProjMatrix_ デフォルト Identity |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 325-326 | setViewMatrix / setProjectionMatrix（未使用） |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 1417-1418 | draw3DLineLocal の MVP 計算 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | 127-257 | マウスイベント（ビューポート操作、pan/zoom 管理） |

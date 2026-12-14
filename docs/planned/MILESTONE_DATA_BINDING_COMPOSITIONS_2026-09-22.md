@@ -62,5 +62,5 @@ CSV / JSON project assets を、再現可能な読み取り専用データとし
 ## 関連
 
 - `docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md`
-- `docs/planned/MILESTONE_DATA_DRIVEN_ENGINE_2026-04-21.md` (superseded)
+- `docs/archived/MILESTONE_DATA_DRIVEN_ENGINE_2026-04-21.md` (superseded)
 

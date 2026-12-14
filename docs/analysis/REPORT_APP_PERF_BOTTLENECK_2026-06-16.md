@@ -1,5 +1,7 @@
 # App-only 追加ギャップ & パフォーマンスボトルネック レポート — 2026-06-16
 
+**最終更新:** 2026-06-18
+
 作成日: 2026-06-16
 目的: `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md` と同スコープ (`Artifact/src`) をさらに **App のみ** に絞り、未提案の機能を追加。加えて、ソース上の **パフォーマンスボトルネック候補** を列挙。
 調査範囲: `Artifact/src / Artifact/include` のみ。`ArtifactCore / ArtifactWidgets / third_party / libs` は除外。

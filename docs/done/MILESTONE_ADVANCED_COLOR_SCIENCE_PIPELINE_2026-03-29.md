@@ -1,5 +1,7 @@
 # Milestone: Advanced Color Science Pipeline (2026-03-29)
 
+**最終更新:** 2026-11-10
+
 **Status:** Partial — color-management foundation and initial UI integration implemented; production integration/runtime verification pending
 **Goal:** 映画レベルの色管理とHDRワークフローでプロフェッショナルな色調整を実現
 **関連コンポーネント:** ColorACES, ColorLUT, ColorSpace, Rendering Pipeline
@@ -36,9 +38,9 @@
 
 ### 実装ファイル
 - `Artifact/include/Color/ArtifactColorScienceManager.ixx`
-- `Artifact/src/Color/ArtifactColorScienceManager.cppm`
+- `Artifact/src/Color/ArtifactColorScienceManager.cpp`
 - `Artifact/include/Widgets/Color/ArtifactColorSciencePanel.ixx`
-- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm`
+- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cpp`
 
 ### 見積: 8h → **実装済み**
 
@@ -55,7 +57,7 @@
 
 ### 実装ファイル
 - `Artifact/include/Color/ArtifactColorScienceManager.ixx` (拡張)
-- `Artifact/src/Color/ArtifactColorScienceManager.cppm` (拡張)
+- `Artifact/src/Color/ArtifactColorScienceManager.cpp` (拡張)
 
 ### 見積: 6h → **実装済み**
 
@@ -74,7 +76,7 @@
 
 ### 実装ファイル
 - `Artifact/include/Render/ArtifactHDRMonitor.ixx`
-- `Artifact/src/Render/ArtifactHDRMonitor.cppm`
+- `Artifact/src/Render/ArtifactHDRMonitor.cpp`
 
 ### 見積: 8h → **実装済み**
 
@@ -93,7 +95,7 @@
 
 ### 実装ファイル
 - `Artifact/include/Color/ArtifactColorGradingEngine.ixx`
-- `Artifact/src/Color/ArtifactColorGradingEngine.cppm`
+- `Artifact/src/Color/ArtifactColorGradingEngine.cpp`
 
 ### 見積: 10h → **実装済み**
 

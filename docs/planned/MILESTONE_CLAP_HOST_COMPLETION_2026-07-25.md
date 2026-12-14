@@ -2,7 +2,7 @@
 
 **最終更新:** 2026-10-21
 **ステータス:** In Progress — loader、params、GUI、state stream API、複数バス／sidechain音声処理、thread-check host extension、要求元別host request callbackとmain-thread callback dispatch、AudioMixer結合スモークを実装。restart/process要求の実サービス処理と実プラグイン互換を含むruntime受入が残る。
-**対象:** `ArtifactCore/include/CLAP/CLAPHost.ixx`, `ArtifactCore/src/CLAP/CLAPHost.cppm`
+**対象:** `ArtifactCore/include/CLAP/CLAPHost.ixx`, `ArtifactCore/src/CLAP/CLAPHost.cpp`
 **位置づけ:** CLAP (CLever Audio Plugin) ホストのインスタンス生成を実装。
 **作成日:** 2026-07-25
 
@@ -100,7 +100,7 @@ CLAP DLL は `const clap_plugin_entry* clap_entry` をエクスポートする�
 | ファイル | 変更 |
 |----------|------|
 | `ArtifactCore/include/CLAP/CLAPHost.ixx` | GMF に4つのC API型追加。PluginEntryProc 削除。PluginInstance 宣言追加 (~120行) |
-| `ArtifactCore/src/CLAP/CLAPHost.cppm` | PluginLibrary 全面書き換え。PluginInstance 実装。Host::loadPlugin/unloadPlugin 修正 (~280行) |
+| `ArtifactCore/src/CLAP/CLAPHost.cpp` | PluginLibrary 全面書き換え。PluginInstance 実装。Host::loadPlugin/unloadPlugin 修正 (~280行) |
 
 ## 5. 残タスク
 

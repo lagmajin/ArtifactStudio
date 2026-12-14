@@ -117,9 +117,9 @@
 
 | ファイル | 内容 |
 |---------|------|
-| `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | メイン実装 (2543行) |
-| `Artifact/src/Asset/AssetDirectoryModel.cppm` | ディレクトリツリーモデル |
-| `Artifact/src/Asset/AssetMenuModel.cppm` | ファイルリストモデル |
+| `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | メイン実装 (2543行) |
+| `Artifact/src/Asset/AssetDirectoryModel.cpp` | ディレクトリツリーモデル |
+| `Artifact/src/Asset/AssetMenuModel.cpp` | ファイルリストモデル |
 
 ## 2026-07-25 実装監査
 

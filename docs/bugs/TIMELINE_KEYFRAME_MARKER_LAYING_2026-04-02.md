@@ -1,5 +1,7 @@
 # 不具合調査記録: タイムライン keyframe marker 表示の階層化欠如
 
+**最終更新:** 2026-04-02
+
 ## 対象
 タイムライン上での keyframe marker 表示において、プロパティごとの subdivision（sub-lane）が固定化されておらず、複数プロパティの keyframe が同一レイヤー内で識別しづらい状態。
 

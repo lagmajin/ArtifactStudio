@@ -1,5 +1,7 @@
 # Terminal Shell / Command Surface Milestone
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## Static Audit (2026-08-15)
@@ -29,9 +31,9 @@ Artifact に、今のデバッグコンソールとは別の、`cmd` / `PowerShe
 ## Scope
 
 - `Artifact/include/Widgets/PowerShellWidget.ixx`
-- `Artifact/src/Widgets/PowerShellWidget.cppm`
+- `Artifact/src/Widgets/PowerShellWidget.cpp`
 - `Artifact/src/Widgets/Diagnostics/ArtifactConsoleWidget.cppm`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `Artifact/src/Widgets` 配下の menu / dock / layout 連携
 
 ## Non-Goals
@@ -97,7 +99,7 @@ Artifact に、今のデバッグコンソールとは別の、`cmd` / `PowerShe
 
 ## Current Status
 
-- `Artifact/src/Widgets/PowerShellWidget.cppm` が既にある
+- `Artifact/src/Widgets/PowerShellWidget.cpp` が既にある
 - ただしまだ debug console と分離された「本格 terminal surface」としては未整理
 - まずは Phase 1 の UI / 状態表示を固めるのが自然
 

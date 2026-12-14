@@ -2,6 +2,8 @@
 
 # Milestone: QSS Exorcism / Property Theme Ownership (2026-04-02)
 
+**最終更新:** 2026-11-10
+
 **Status:** 部分完了（2026-08-15 現行コード監査、統合先は UI Theme Migration）
 **Goal:** `QSS` 依存を property / inspector / core surface から段階的に追い出し、theme token と owner-draw に寄せる。
 
@@ -21,12 +23,12 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
 - `Artifact/src/Widgets/Dock/*`
 - `Artifact/src/Widgets/Render/ArtifactRenderQueueManagerWidget.cpp`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `Artifact/src/Widgets/PropertyEditor/*`
 
 ---
@@ -100,7 +102,7 @@
 
 ## Related
 
-- `docs/planned/MILESTONE_QSS_REDUCTION_2026-03-31.md`
+- `docs/archived/MILESTONE_QSS_REDUCTION_2026-03-31.md`
 - `docs/planned/MILESTONE_UI_THEME_SYSTEM_2026-03-30.md`
 - `docs/planned/MILESTONE_PROPERTY_WIDGET_UPDATE_CLEANUP_THEME_2026-04-02.md`
 
@@ -121,8 +123,8 @@ Property／Inspector 系は QSS 依存をかなり外し、`currentDCCTheme()` �
 
 確認対象:
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditorShared.cppm`
-- `Artifact/src/Widgets/CommonStyle.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditorShared.cpp`
+- `Artifact/src/Widgets/CommonStyle.cpp`

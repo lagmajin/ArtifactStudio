@@ -15,7 +15,7 @@
 - `Artifact/src/Audio/ArtifactAudioWaveform.cpp:405-435`: FFT による時間スライス実装が存在。
 - `Artifact/include/Widgets/AudioPreviewWidget.ixx:56-92`: `AudioWaveformWidget` は 1 次元のサンプルピーク／位置のみを描き、`computeSpectrogram()` を呼ばない（本番呼び出しゼロ）。
 - `docs/planned/MILESTONE_AUDIO_WAVEFORM_2026-03-29.md:28-30` は現在フレームのスペクトラム重ね合わせで、時間−周波数面ではない。
-- `docs/DIAGNOSTIC_SYSTEM_BACKLOG.md:6,23-24` はタスク診断用 GPU `AcousticSpectrogramPass` で、編集 UI ではない。
+- `docs/planned/DIAGNOSTIC_SYSTEM_BACKLOG.md:6,23-24` はタスク診断用 GPU `AcousticSpectrogramPass` で、編集 UI ではない。
 
 ## 3. スコープ
 

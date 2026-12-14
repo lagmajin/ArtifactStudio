@@ -31,7 +31,7 @@
 - 目標: `viewMatrix()` に揺れオフセットを差し込める最小基盤を作る。
 - 対象:
   - `Artifact/include/Layer/ArtifactCameraLayer.ixx`
-  - `Artifact/src/Layer/ArtifactCameraLayer.cppm`（`Impl` に `shakeOffset_` / `shakeRotation_` / `shakeSeed_` 追加）
+  - `Artifact/src/Layer/ArtifactCameraLayer.cpp`（`Impl` に `shakeOffset_` / `shakeRotation_` / `shakeSeed_` 追加）
 - 完了条件:
   - `viewMatrix()` = `getGlobalTransform4x4().inverted()` にシェイクオフセット（位置+回転）を加算し、zero のときは既存と完全に一致
   - 階層 transform（`transform3D()` / `getGlobalTransform4x4()`）は変更しない
@@ -73,8 +73,8 @@
   - オフセット生成: `ArtifactCore/src/ImageProcessing/Distortion.cpp` の `makeOffset` を利用
 - 完了条件:
   - `applyConfigured(src, dst)` で `ImageF32x4RGBAWithCache` をオフセット変換
-  - `EffectPipelineStage::Rasterizer` として `buildRasterizedSurfaceBuffer`（`Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`）のチェーンに乗る
-  - エフェクト登録: `Artifact/src/Service/ArtifactEffectService.cppm` + `Artifact/src/Widgets/ArtifactInspectorWidget.cppm` カタログ
+  - `EffectPipelineStage::Rasterizer` として `buildRasterizedSurfaceBuffer`（`Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`）のチェーンに乗る
+  - エフェクト登録: `Artifact/src/Service/ArtifactEffectService.cpp` + `Artifact/src/Widgets/ArtifactInspectorWidget.cpp` カタログ
 
 ### M-CS-B2: 2D シェイク用パラメータ
 
@@ -92,9 +92,9 @@
 
 ## 依存・未確認事項
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` の `renderOneFrameImpl()` で `activeCamera` を解決している箇所（`viewMatrix()` を呼ぶ位置）を特定し、A のオフセットがそこに反映されることを確認すること。
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` の `renderOneFrameImpl()` で `activeCamera` を解決している箇所（`viewMatrix()` を呼ぶ位置）を特定し、A のオフセットがそこに反映されることを確認すること。
 - 3D シェイクの減衰更新をどのクロックで回すか（preview playback clock / 専用タイマー）は別途確定。
-- 2D エフェクトは `Rasterizer` ステージのみ対象。最終合成段 (`Artifact/src/Render/ArtifactFinalPostProcess.cppm`) への昇格は別マイルストーン。
+- 2D エフェクトは `Rasterizer` ステージのみ対象。最終合成段 (`Artifact/src/Render/ArtifactFinalPostProcess.cpp`) への昇格は別マイルストーン。
 - `LayerComponentSystem` 経由は今回採用しない（上記判断による）。将来的に sim コンポーネント化する場合も、カメラ projection 系とは別モジュールとする。
 
 ## 次のステップ

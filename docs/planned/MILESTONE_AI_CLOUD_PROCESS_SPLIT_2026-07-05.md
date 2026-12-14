@@ -2,6 +2,8 @@
 
 # Milestone: AI Cloud Process Split (2026-07-05)
 
+**最終更新:** 2026-11-10
+
 **Status:** Draft  
 **Goal:** `ArtifactAICloudWidget` を UI シェルとして薄く保ち、クラウド AI の通信・tool 実行・MCP・永続化を別プロセスへ分離する。
 
@@ -272,9 +274,9 @@ UI 側に listener を作らずに済み、起動/終了の責務も見えやす
 
 この分割は新規の巨大基盤ではなく、既存の process / IPC 方式を再利用する。
 
-- `Artifact/src/Application/ArtifactProjectBundleIpc.cppm`
+- `Artifact/src/Application/ArtifactProjectBundleIpc.cpp`
   - 既に response timeout と JSON ベースの IPC 失敗処理がある
-- `Artifact/src/Plugin/PluginSandbox.cppm`
+- `Artifact/src/Plugin/PluginSandbox.cpp`
   - `QProcess` ベースの外部実行と stdout/stderr 分離の実例がある
 - `docs/planned/MILESTONE_EXTERNAL_RENDERER_DESIGN_2026-04-22.md`
   - 別プロセス実行の考え方と progress/bridge の分離指針がある
@@ -468,35 +470,35 @@ struct AICloudError {
 
 ### UI 側
 
-- [Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx](X:/Dev/ArtifactStudio/Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx)
+- [Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx](../../Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx)
   - 既存 widget の shell 宣言
-- [Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm)
+- [Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm](../../Artifact/src/Widgets/AI/ArtifactAICloudWidget.cpp)
   - shell の実装
-- [Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx](X:/Dev/ArtifactStudio/Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx)
+- [Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx](../../Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx)
   - provider / key / url の設定 UI
-- [Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cppm)
+- [Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cppm](../../Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cpp)
   - settings widget 実装
 
 ### Controller / client 側
 
-- [Artifact/include/AI/Cloud/AICloudSessionController.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudSessionController.ixx)
+- [Artifact/include/AI/Cloud/AICloudSessionController.ixx](../../Artifact/include/AI/Cloud/AICloudSessionController.ixx)
   - UI から worker への最初の変換点
-- [Artifact/src/AI/Cloud/AICloudSessionController.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudSessionController.cppm)
+- [Artifact/src/AI/Cloud/AICloudSessionController.cppm](../../Artifact/include/AI/Cloud/AICloudSessionController.ixx)
   - request assembly と session state 管理
-- [Artifact/include/AI/Cloud/AICloudWorkerClient.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudWorkerClient.ixx)
+- Artifact/include/AI/Cloud/AICloudWorkerClient.ixx
   - process 管理と protocol bridge
-- [Artifact/src/AI/Cloud/AICloudWorkerClient.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudWorkerClient.cppm)
+- Artifact/src/AI/Cloud/AICloudWorkerClient.cppm
   - QProcess / IPC 実装
 
 ### Worker 側
 
-- [Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx)
+- [Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx](../../Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx)
   - request / event / error schema
-- [Artifact/src/AI/Cloud/AICloudWorkerProtocol.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudWorkerProtocol.cppm)
+- [Artifact/src/AI/Cloud/AICloudWorkerProtocol.cppm](../../Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx)
   - JSON encode/decode helpers
-- [Artifact/include/AI/Cloud/AICloudWorkerBackend.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudWorkerBackend.ixx)
+- Artifact/include/AI/Cloud/AICloudWorkerBackend.ixx
   - provider 実行の backend contract
-- [Artifact/src/AI/Cloud/AICloudWorkerBackend.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudWorkerBackend.cppm)
+- Artifact/src/AI/Cloud/AICloudWorkerBackend.cppm
   - provider / tool / MCP 実行
 
 ### 置き場所の方針
@@ -659,21 +661,21 @@ model 候補の取得は worker に寄せ、UI はフィルタと選択表示だ
 
 ### 3.1 既存ファイルを残すもの
 
-- [Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx](X:/Dev/ArtifactStudio/Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx)
-- [Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm)
-- [Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx](X:/Dev/ArtifactStudio/Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx)
-- [Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cppm)
+- [Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx](../../Artifact/include/Widgets/AI/ArtifactAICloudWidget.ixx)
+- [Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm](../../Artifact/src/Widgets/AI/ArtifactAICloudWidget.cpp)
+- [Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx](../../Artifact/include/Widgets/AI/ArtifactAICloudSettingsWidget.ixx)
+- [Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cppm](../../Artifact/src/Widgets/AI/ArtifactAICloudSettingsWidget.cpp)
 
 ### 3.2 新規追加候補
 
-- [Artifact/include/AI/Cloud/AICloudSessionController.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudSessionController.ixx)
-- [Artifact/src/AI/Cloud/AICloudSessionController.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudSessionController.cppm)
-- [Artifact/include/AI/Cloud/AICloudWorkerClient.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudWorkerClient.ixx)
-- [Artifact/src/AI/Cloud/AICloudWorkerClient.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudWorkerClient.cppm)
-- [Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx)
-- [Artifact/src/AI/Cloud/AICloudWorkerProtocol.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudWorkerProtocol.cppm)
-- [Artifact/include/AI/Cloud/AICloudWorkerBackend.ixx](X:/Dev/ArtifactStudio/Artifact/include/AI/Cloud/AICloudWorkerBackend.ixx)
-- [Artifact/src/AI/Cloud/AICloudWorkerBackend.cppm](X:/Dev/ArtifactStudio/Artifact/src/AI/Cloud/AICloudWorkerBackend.cppm)
+- [Artifact/include/AI/Cloud/AICloudSessionController.ixx](../../Artifact/include/AI/Cloud/AICloudSessionController.ixx)
+- [Artifact/src/AI/Cloud/AICloudSessionController.cppm](../../Artifact/include/AI/Cloud/AICloudSessionController.ixx)
+- Artifact/include/AI/Cloud/AICloudWorkerClient.ixx
+- Artifact/src/AI/Cloud/AICloudWorkerClient.cppm
+- [Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx](../../Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx)
+- [Artifact/src/AI/Cloud/AICloudWorkerProtocol.cppm](../../Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx)
+- Artifact/include/AI/Cloud/AICloudWorkerBackend.ixx
+- Artifact/src/AI/Cloud/AICloudWorkerBackend.cppm
 
 ### 3.3 ファイルごとの役割
 
@@ -904,10 +906,10 @@ void ArtifactAICloudWidget::startChatRequest(
 
 ## 参照
 
-- [docs/WIDGET_MAP.md](X:/Dev/ArtifactStudio/docs/WIDGET_MAP.md)
-- [docs/planned/MILESTONE_AI_CLOUD_WIDGET_DESIGN_AUDIT_2026-07-04.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AI_CLOUD_WIDGET_DESIGN_AUDIT_2026-07-04.md)
-- [Artifact/docs/MILESTONE_AI_CLOUD_WIDGET_HARDENING_2026-04-09.md](X:/Dev/ArtifactStudio/Artifact/docs/MILESTONE_AI_CLOUD_WIDGET_HARDENING_2026-04-09.md)
-- [docs/planned/MILESTONE_LOCAL_AI_SEPARATION_UI_ONLY_2026-04-23.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_LOCAL_AI_SEPARATION_UI_ONLY_2026-04-23.md)
+- [docs/WIDGET_MAP.md](../WIDGET_MAP.md)
+- [docs/archived/MILESTONE_AI_CLOUD_WIDGET_DESIGN_AUDIT_2026-07-04.md](../archived/MILESTONE_AI_CLOUD_WIDGET_DESIGN_AUDIT_2026-07-04.md)
+- [Artifact/docs/MILESTONE_AI_CLOUD_WIDGET_HARDENING_2026-04-09.md](../../Artifact/docs/MILESTONE_AI_CLOUD_WIDGET_HARDENING_2026-04-09.md)
+- [docs/planned/MILESTONE_LOCAL_AI_SEPARATION_UI_ONLY_2026-04-23.md](MILESTONE_LOCAL_AI_SEPARATION_UI_ONLY_2026-04-23.md)
 
 ## 2026-07-25 実装監査
 

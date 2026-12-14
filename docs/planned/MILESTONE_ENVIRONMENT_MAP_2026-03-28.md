@@ -200,7 +200,7 @@ IBL パイプライン:
 
 | ファイル | 内容 |
 |---------|------|
-| `Artifact/src/Layer/ArtifactEnvironmentMapLayer.cppm` (新規) | 環境マップレイヤー |
+| `Artifact/src/Layer/ArtifactEnvironmentMapLayer.cpp` (新規) | 環境マップレイヤー |
 | `Artifact/include/Layer/ArtifactEnvironmentMapLayer.ixx` (新規) | ヘッダー |
 | `Artifact/shaders/SkyboxVS.hlsl` (新規) | Skybox 頂点シェーダー |
 | `Artifact/shaders/SkyboxPS.hlsl` (新規) | Skybox ピクセルシェーダー |
@@ -227,8 +227,8 @@ IBL パイプライン:
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Layer/ArtifactLightLayer.cppm` | - | 3D ライトレイヤー (参考) |
-| `Artifact/src/Layer/ArtifactCameraLayer.cppm` | - | 3D カメラレイヤー (参考) |
+| `Artifact/src/Layer/ArtifactLightLayer.cpp` | - | 3D ライトレイヤー (参考) |
+| `Artifact/src/Layer/ArtifactCameraLayer.cpp` | - | 3D カメラレイヤー (参考) |
 | `ArtifactCore/include/Color/ColorACES.ixx` | - | ACES カラーマネージャ (HDRI の色空間変換に使用) |
 | `Artifact/shaders/ShaderInterop_BVH.h` | - | Wicked Engine キューブマップ構造体 (参考) |
 

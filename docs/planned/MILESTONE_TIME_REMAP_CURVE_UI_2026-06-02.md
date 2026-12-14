@@ -1,5 +1,7 @@
 # M-MOTION-7 Time Remap Curve UI (2026-06-02)
 
+**ステータス:** In Progress
+
 日付：2026-06-02
 **最終更新:** 2026-08-15
 目標：タイムリマップ（可変速再生）のカーブ編集 UI を実装。特定部分をスローにしたり早送りしたりする速度ランプを直感的に編集可能にする。
@@ -71,7 +73,7 @@
 
 ## 2026-07-25 現状確認
 
-Phase 1 の Core モデル相当は存在する。`ArtifactCore/src/Time/TimeRemap.cppm` に `TimeRemapProcessor` があり、時間→ソース時間の補間、逆マッピング、Bezier/Ease/Constant 系の補間、`getSpeedAtTime()`、constant speed／ramp／hold／reverse の生成補助を提供している。
+Phase 1 の Core モデル相当は存在する。`ArtifactCore/src/Time/TimeRemap.cpp` に `TimeRemapProcessor` があり、時間→ソース時間の補間、逆マッピング、Bezier/Ease/Constant 系の補間、`getSpeedAtTime()`、constant speed／ramp／hold／reverse の生成補助を提供している。
 
 一方、現行 `Artifact/src` の Timeline／Curve Editor 統合では TimeRemap 専用トラック、Value／Speed グラフへの TimeRemap 追加、レイヤーコンテキストメニューの有効化、Inspector 表示を確認できない。したがって本 UI マイルストーンは「Core の TimeRemap 基盤のみ部分実装、UI 統合 Phase 2〜3 は未着手」と整理する。
 

@@ -1,3 +1,5 @@
+**最終更新:** 2026-03-20
+
 ﻿# 修正履歴とデバイス初期化設計: Diligent (Vulkan/D3D12) 共有化
 
 ## 背景
@@ -34,7 +36,7 @@ Composition Viewer と Layer View が別々に Diligent device を生成して�
 - Composition Viewer 側は `renderer->isInitialized()` を確認して早期 return。
 
 対象:
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
 
 ### 2) Vulkan 多重 device 生成の回避
@@ -44,7 +46,7 @@ Composition Viewer と Layer View が別々に Diligent device を生成して�
 
 対象:
 - `Artifact/include/Render/DiligentDeviceManager.ixx`
-- `Artifact/src/Render/DiligentDeviceManager.cppm`
+- `Artifact/src/Render/DiligentDeviceManager.cpp`
 
 ### 3) 直接初期化経路の削除
 
@@ -80,7 +82,7 @@ Composition Viewer と Layer View が別々に Diligent device を生成して�
 - `auto` は D3D12 -> Vulkan の順に試す。
 
 実装:
-- `Artifact/src/Render/DiligentDeviceManager.cppm`
+- `Artifact/src/Render/DiligentDeviceManager.cpp`
 
 ### 2) ビューの初期化
 
@@ -104,8 +106,8 @@ Vulkan 指定時は D3D12 へフォールバックするため破綻は回避で
 将来的に Vulkan headless を同時利用するなら共有化が必要。
 
 対象:
-- `Artifact/src/Render/DiligentDeviceManager.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/DiligentDeviceManager.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 
 ---
 

@@ -1,5 +1,7 @@
 # 2D / 3D Gizmo Camera Coordinate Contract
 
+**最終更新:** 2026-07-16
+
 > 2026-07-16
 >
 > **Status:** Active implementation contract
@@ -62,8 +64,8 @@ camera-matrix change.
 
 ## Related Files
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `Artifact/src/Render/PrimitiveRenderer3D.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `Artifact/src/Render/PrimitiveRenderer3D.cpp`
 - `docs/bugs/GIZMO3D_COUNTERMEASURES_2026-03-26.md`

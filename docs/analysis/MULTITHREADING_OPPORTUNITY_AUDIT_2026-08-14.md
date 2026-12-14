@@ -37,14 +37,14 @@
 
 ### CPU並列
 
-- `ArtifactCore::Parallel::For` は `ArtifactCore/src/Core/Parallel.cppm` でTBB `parallel_for`へ接続されている
+- `ArtifactCore::Parallel::For` は `ArtifactCore/src/Core/Parallel.cpp` でTBB `parallel_for`へ接続されている
 - `Artifact`／`ArtifactCore` 内で `Parallel::For` の利用箇所が多数存在する
 - 色処理、OpenCV、エフェクト、mask、volume、particle、画像変換などは既に部分的に並列化されている
 - 新しいCPUデータ並列処理は、QtConcurrentより先にこの抽象化を検討する
 
 ### 非同期処理
 
-- `ArtifactCore/src/Thread/ThreadHelper.cppm` に共有 `QThreadPool` がある
+- `ArtifactCore/src/Thread/ThreadHelper.cpp` に共有 `QThreadPool` がある
 - 共有プールは最大4スレッドに制限されている
 - Asset import、画像・音声サムネイル、プロジェクト処理、readbackなどにQtConcurrent／watcher経路が存在する
 - 既存のキャンセル、generation、owner-thread publishを再利用する
@@ -76,18 +76,18 @@
 
 次の領域は既に`ArtifactCore::Parallel::For`を使っているため、単純な追加並列化ではなく、効率と安全性の監査対象とする。
 
-- `Artifact/src/Effect/ArtifactMotionBlur.cppm`
-- `Artifact/src/Effect/ArtifactTransition.cppm`
-- `Artifact/src/Effect/ArtifactFilmEffects.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Effect/ArtifactMotionBlur.cpp`
+- `Artifact/src/Effect/ArtifactTransition.cpp`
+- `Artifact/src/Effect/ArtifactFilmEffects.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `ArtifactCore/src/ImageProcessing/*`
 - `ArtifactCore/src/ImageProcessing/OpenCV/*`
-- `ArtifactCore/src/Mask/RotoMask.cppm`
-- `ArtifactCore/src/Simulation/PyroSimulation.cppm`
-- `ArtifactCore/src/Render/VolumeModifier.cppm`
-- `ArtifactCore/src/Video/Stabilizer.cppm`
-- `ArtifactCore/src/Color/AutoColorMatch.cppm`
-- `ArtifactCore/src/Geometry/Procedural3DGenerators.cppm`
+- `ArtifactCore/src/Mask/RotoMask.cpp`
+- `ArtifactCore/src/Simulation/PyroSimulation.cpp`
+- `ArtifactCore/src/Render/VolumeModifier.cpp`
+- `ArtifactCore/src/Video/Stabilizer.cpp`
+- `ArtifactCore/src/Color/AutoColorMatch.cpp`
+- `ArtifactCore/src/Geometry/Procedural3DGenerators.cpp`
 
 各候補で確認すべき事項は、入力のread-only性、出力partition、row／tile境界、乱数seed、OpenCV内部並列化との二重実行、呼び出し元が既にTBB worker上かどうかである。
 
@@ -176,7 +176,7 @@ P-core／E-core差はNUMAとは別問題なので、Alder Lake以降の単一NUM
 
 ## RenderSchedulerの現状制約
 
-`Artifact/src/Render/ArtifactRenderScheduler.cppm` の `Impl` には `taskExecutor_` があるが、公開ヘッダに設定APIはなく、現行コードの検索範囲では実際のcomposition／frame rendererを接続する経路を確認できない。
+`Artifact/src/Render/ArtifactRenderScheduler.cpp` の `Impl` には `taskExecutor_` があるが、公開ヘッダに設定APIはなく、現行コードの検索範囲では実際のcomposition／frame rendererを接続する経路を確認できない。
 したがって、現在の `FrameParallel` は「登録されたRenderTaskを並列に実行できる」ことを意味するだけで、フレームレンダリングが自動的に並列化されることを意味しない。
 
 Tile／Layer strategyを実装するには、次の契約を先に定義する必要がある。

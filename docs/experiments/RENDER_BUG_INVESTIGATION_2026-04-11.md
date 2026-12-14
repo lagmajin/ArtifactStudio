@@ -1,5 +1,7 @@
 # レンダリングバグ調査レポート — 2026-04-11
 
+**最終更新:** 2026-04-13
+
 ## 対象バグ
 
 1. コンポジットエディタに表示される **水色の謎の矩形**
@@ -16,7 +18,7 @@
 
 ### 根本原因
 
-`Artifact/src/Widgets/Render/TransformGizmo.cppm` line 621 の定数:
+`Artifact/src/Widgets/Render/TransformGizmo.cpp` line 621 の定数:
 
 ```cpp
 static constexpr double GIZMO_OFFSET = 15.0;
@@ -79,7 +81,7 @@ showEvent()
 
 ### 根本原因 B — D3D12 GPU ビューポートが共有コンテキストで汚染される
 
-**ファイル**: `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+**ファイル**: `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 
 `ArtifactIRenderer` / `PrimitiveRenderer2D` は `SharedRenderDeviceState`（静的シングルトン）を通じて
 D3D12 デバイスおよび immediateContext を全インスタンスで共有する。
@@ -150,9 +152,9 @@ void PrimitiveRenderer2D::clear(const FloatColor& color)
 
 | ファイル | 修正内容 |
 |---|---|
-| `Artifact/src/Widgets/Render/TransformGizmo.cppm` | `GIZMO_OFFSET` 15.0 → 0.0 |
+| `Artifact/src/Widgets/Render/TransformGizmo.cpp` | `GIZMO_OFFSET` 15.0 → 0.0 |
 | `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm` | `initializeSwapChain` に `setViewportSize` 追加 |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | `clear()` に `SetViewports` 追加 |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | `clear()` に `SetViewports` 追加 |
 
 ---
 
@@ -161,5 +163,5 @@ void PrimitiveRenderer2D::clear(const FloatColor& color)
 | ファイル | 修正内容 |
 |---|---|
 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderWidget.ixx` | `enterEvent(QEnterEvent*)` 宣言追加 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm` | `enterEvent` 実装（リサイズ後カーソルがリセットされない問題） |
-| `Artifact/src/Render/ShaderManager.cppm` | `createShaders()` を TBB `task_group` で並列化 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp` | `enterEvent` 実装（リサイズ後カーソルがリセットされない問題） |
+| `Artifact/src/Render/ShaderManager.cpp` | `createShaders()` を TBB `task_group` で並列化 |

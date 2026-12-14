@@ -21,8 +21,8 @@
 
 | 領域 | 実装 | 状態 |
 |---|---|---|
-| Revision 台帳・保存・復元・diff | `Artifact/src/Project/ArtifactRevisionService.cppm` | 動作 |
-| Snapshot 比較 UI | `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cppm` | 動作 |
+| Revision 台帳・保存・復元・diff | `Artifact/src/Project/ArtifactRevisionService.cpp` | 動作 |
+| Snapshot 比較 UI | `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cpp` | 動作 |
 | Undo 永続化 | `Artifact/include/Undo/UndoManager.ixx` の `canSerialize()` / `serialize()` / `deserialize()` | 全コマンドに枠組みあり |
 | 共同編集 operation | `ArtifactCore/src/Collaborate/CollabOperations.cppm` に 34 種の型付き operation | 動作 |
 | WebSocket 同期・ロック | `ArtifactCore/src/Network/CollaborationWebSocket.ixx` | 動作 |
@@ -48,7 +48,7 @@
 
 二者の完成度は対等ではない。実測:
 
-- `buildCollaborationOperation()` の実装は `Artifact/src/Undo/UndoManager.cppm` に **17 件**
+- `buildCollaborationOperation()` の実装は `Artifact/src/Undo/UndoManager.cpp` に **17 件**
 - `canSerialize()` の実装は `Artifact/include/Undo/UndoManager.ixx` に **74 件**
 
 つまり **wire IR のほうが永続化より壊れている**。
@@ -174,7 +174,7 @@ branch は `"branch"` という**タグ文字列に退避するだけ**
 
 ### Phase 1: diff を ID 照合へ（2026-10-01 実装）
 
-**変更ファイル:** `Artifact/src/Project/ArtifactRevisionService.cppm`
+**変更ファイル:** `Artifact/src/Project/ArtifactRevisionService.cpp`
 
 - `appendDiffIdentityAware()` を追加（`:127`）
 - `appendDiffRecursive()` の配列分岐を位置比較から ID 照合へ差し替え
@@ -209,7 +209,7 @@ GMF に `QHash`（`:10`）と `QStringList`（`:17`）の include を追加済�
 
 ### Phase 2: ledger の追記化（D1）— 2026-10-01 実装
 
-**変更ファイル:** `Artifact/src/Project/ArtifactRevisionService.cppm`
+**変更ファイル:** `Artifact/src/Project/ArtifactRevisionService.cpp`
 
 head ポインタはコミットと復元のたびに変わるため全量書き直しが避けられない。
 そこで **履歴と head を分離**し、履歴側だけを追記専用にした。
@@ -263,7 +263,7 @@ head ポインタはコミットと復元のたびに変わるため全量書き
 
 **変更ファイル:**
 - `Artifact/include/Undo/UndoManager.ixx`（宣言）
-- `Artifact/src/Undo/UndoManager.cppm`（実装）
+- `Artifact/src/Undo/UndoManager.cpp`（実装）
 
 **追加した 5 つ**（Phase 0 で「AppMain が文字列分岐していた」5 つの内、
 `ClonerTransformStackSnapshotCommand` は既に実装済みのため対象外）:
@@ -296,7 +296,7 @@ keyframe の payload は `serialize()` と**同一のエンコードでなけれ
 
 ### Phase 3 完了: AppMain の一本化（2026-10-01）
 
-**変更ファイル:** `Artifact/src/AppMain.cppm`（`-106 行` 程度）
+**変更ファイル:** `Artifact/src/AppMain.cpp`（`-106 行` 程度）
 
 単発の編集は `buildCollaborationOperation()` の戻り値だけを使う形になり、
 `AppMain` に command type の文字列比較が残らなくなった。
@@ -351,7 +351,7 @@ merge の合成アルゴリズムと conflict 解決 UI は次フェーズに残
 
 **変更ファイル:**
 - `Artifact/include/Project/ArtifactRevisionService.ixx`
-- `Artifact/src/Project/ArtifactRevisionService.cppm`
+- `Artifact/src/Project/ArtifactRevisionService.cpp`
 
 **データモデル**
 
@@ -422,9 +422,9 @@ branch 導入前に作られたプロジェクトでも API が壊れないよ�
 
 **変更ファイル:**
 - `Artifact/include/Project/ArtifactRevisionService.ixx`
-- `Artifact/src/Project/ArtifactRevisionService.cppm`
+- `Artifact/src/Project/ArtifactRevisionService.cpp`
 - `Artifact/include/Widgets/ArtifactSnapshotCompareWidget.ixx`
-- `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cppm`
+- `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cpp`
 
 **レイヤー順序が意味を持つという前提**
 
@@ -507,8 +507,8 @@ delete/modify と order は人的判断のままにした。理由は、
 
 **変更ファイル:**
 - `Artifact/include/Project/ArtifactRevisionService.ixx`
-- `Artifact/src/Project/ArtifactRevisionService.cppm`
-- `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cppm`
+- `Artifact/src/Project/ArtifactRevisionService.cpp`
+- `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cpp`
 
 **heuristic（`autoResolveConflictValue()` :293）**
 
@@ -559,7 +559,7 @@ delete/modify と order は人的判断のままにした。理由は、
 | クラス総数 | 59 | `Artifact/include/Undo/UndoManager.ixx` |
 | `commandType()` 実装 | 55 | 未実装 4 個は後述 |
 | `canSerialize()` 実装 | 55 | 同上 |
-| `buildCollaborationOperation()` 宣言 | 17 | すべて `Artifact/src/Undo/UndoManager.cppm` に実装あり |
+| `buildCollaborationOperation()` 宣言 | 17 | すべて `Artifact/src/Undo/UndoManager.cpp` に実装あり |
 
 `canSerialize()` を実装していない **4 個**は以下。
 
@@ -652,7 +652,7 @@ delete/modify と order は人的判断のままにした。理由は、
 - `docs/analysis/COLLABORATION_IMPLEMENTATION_AUDIT_2026-08-22.md`
 - `docs/technical/INTERNAL_VCS_ARCHITECTURE.md`（要訂正）
 - `docs/planned/MILESTONE_CRASH_SAFE_SAVE_2026-06-16.md`
-- `Artifact/src/Project/ArtifactRevisionService.cppm`
+- `Artifact/src/Project/ArtifactRevisionService.cpp`
 - `Artifact/include/Undo/UndoManager.ixx`
 - `ArtifactCore/src/Collaborate/CollabOperations.cppm`
 - `ArtifactCore/include/Utils/Id.ixx`

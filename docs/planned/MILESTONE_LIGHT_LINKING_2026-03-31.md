@@ -1,5 +1,7 @@
 # MILESTONE: Light Linking System
 
+**ステータス:** In Progress
+
 > 2026-03-31 作成
 
 **進捗状態:** Phase 1〜3 は実装済み、Phase 4 は基礎 UI まで実装済み。Phase 5 と runtime 検証が未完了。
@@ -132,9 +134,9 @@ Light linking を視覚的に管理する。
 
 ## 連携先
 
-- `Artifact/src/Layer/ArtifactLightLayer.cppm`
-- `Artifact/src/Layer/Artifact3DModelLayer.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Layer/ArtifactLightLayer.cpp`
+- `Artifact/src/Layer/Artifact3DModelLayer.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Layer/ArtifactLightLayer.ixx`
 - `Artifact/include/Layer/Artifact3DModelLayer.ixx`
 

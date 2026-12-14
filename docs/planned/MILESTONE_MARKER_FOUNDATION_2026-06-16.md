@@ -1,15 +1,19 @@
 # M-MARKER-1 Marker Foundation Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 対象: `Artifact/include/Composition/ArtifactInOutPoints.ixx`,
       `ArtifactCore/include/Frame/*`,
-      `Artifact/src/Composition/ArtifactInOutPoints.cppm`,
+      `Artifact/src/Composition/ArtifactInOutPoints.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`,
       `Artifact/src/Widgets/ArtifactCompositionEditor.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 位置づけ: 既存 `ArtifactInOutPoints` 内の `ArtifactMarker` を、Timeline / Inspector / Playback / 永続化に繋ぐ。AE 互換の "マーカー" の **foundation** に絞り、コメントスレッドや協調編集は別 milestone。
 参照:
 - `docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md` (P0)
@@ -251,7 +255,7 @@ AE 互換の Marker は次の 3 つを担うが、現状どれも動いていな
 | `MILESTONE_TIMELINE_INDEX_2026-04-22.md` | timeline 全体の索引。本 milestone は timeline に marker 帯を 1 行追加するだけ。timeline 本体挙動は触らない。 |
 | `MILESTONE_TIMELINE_RIGHT_PANE_KEYFRAME_EDIT_REFINEMENT_2026-05-23.md` | right-pane の keyframe 編集体験。marker はルーラ上の縦線と inspector list で別 surface なので干渉しない。 |
 | `MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-05-12.md` | diagnostics 文法。本 milestone Phase 4 が contribution する。 |
-| `MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md` | 別 topic。 |
+| `docs/planned/MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md` | 別 topic。 |
 | `MILESTONE_RENDER_BOUNDARY_SAFETY_GATE_2026-04-21.md` | `CompositionRenderController` に low-level call site を増やさない方針。marker 描画は Timeline 側で完結し、controller を触らない。 |
 | `MILESTONE_BLEND_MODE_DESIGN_2026-06-16.md` | 別 topic。 |
 

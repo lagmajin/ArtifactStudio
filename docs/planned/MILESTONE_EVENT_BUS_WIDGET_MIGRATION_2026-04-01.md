@@ -1,5 +1,7 @@
 # マイルストーン: EventBus Widget Migration Matrix
 
+**ステータス:** In Progress
+
 > 2026-04-01 作成
 
 **最終更新:** 2026-08-15

@@ -1,5 +1,7 @@
 # Critical Render / Media Smoke Checklist
 
+**最終更新:** 2026-07-09
+
 **Date:** 2026-04-30  
 **Related Milestone:** [`../done/MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md`](../done/MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md)
 

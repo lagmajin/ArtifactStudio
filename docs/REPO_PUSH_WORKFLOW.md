@@ -1,5 +1,7 @@
 # Repository Push Workflow
 
+**最終更新:** 2026-03-27
+
 このリポジトリは、親リポジトリ 1 つと複数の submodule で構成されている。  
 push の基本方針は **「submodule を先に確定し、最後に親リポジトリを push する」**。
 

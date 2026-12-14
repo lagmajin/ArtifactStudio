@@ -1,5 +1,7 @@
 # Project View Scroll Stability Milestone
 
+**最終更新:** 2026-07-29
+
 **作成日:** 2026-06-07  
 **ステータス:** Completed
 **関連コンポーネント:** ArtifactProjectManagerWidget, Asset Browser, Project Service

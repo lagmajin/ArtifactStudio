@@ -1,5 +1,7 @@
 # Milestone: Timeline Overscroll Toggle Worknote
 
+**最終更新:** 2026-06-25
+
 > 2026-06-02 作成 / 2026-06-24 完了（実装済み確認）
 
 ## 目的

@@ -1,5 +1,7 @@
 # Asset System
 
+**最終更新:** 2026-07-07
+
 **Date**: 2026-03-12
 **Status**: Completed
 **Parent**: `ArtifactProjectManagerWidget` / `ArtifactAssetBrowser`
@@ -8,8 +10,8 @@
 
 ## Evidence
 
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 - `Artifact/docs/MILESTONE_ASSET_SYSTEM_2026-03-12.md`
 
 ## Result

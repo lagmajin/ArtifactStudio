@@ -1,5 +1,7 @@
 # M-AI-SETTINGS-1 AI Agent Settings API
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-20
 ステータス: In Progress（viewport設定のdescribe・読み取り・validate・patch・preview・restore APIを追加、実機受入は未完了）
 

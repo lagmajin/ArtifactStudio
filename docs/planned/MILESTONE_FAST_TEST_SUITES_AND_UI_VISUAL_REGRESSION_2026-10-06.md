@@ -1,5 +1,7 @@
 # Artifact.exe 非依存テストスイートと UI ビジュアル回帰計画
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-10-31
 
 ## 進捗 2026-10-15 — ArtifactScript / Layer integration fixture
@@ -2295,7 +2297,7 @@ ctest --test-dir build-independent-tests -C Debug --output-on-failure -R "Artifa
 
 ### 1. Text Animator Contract
 
-主に `ArtifactCore/src/Text/TextAnimator.cppm` とテキストレイヤーの公開評価契約を対象にする。既存の GPU Text Animator fixture 案を Smoke / Contract / Stress に分け、各 fixture に再現可能な seed と期待値を持たせる。
+主に `ArtifactCore/src/Text/TextAnimator.cpp` とテキストレイヤーの公開評価契約を対象にする。既存の GPU Text Animator fixture 案を Smoke / Contract / Stress に分け、各 fixture に再現可能な seed と期待値を持たせる。
 
 - Selector: Percentage / Index / Cluster / Line / Tag、各 shape、各 order、Start/End の一致・逆転、Offset の範囲外。
 - Animator 合成: 単体・複数 animator、Selector combine mode、重複適用、全アニメーション可能な値、開始／中間／終了および境界の直前・直後。

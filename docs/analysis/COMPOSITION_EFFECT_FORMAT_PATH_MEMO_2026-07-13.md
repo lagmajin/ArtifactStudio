@@ -1,5 +1,7 @@
 # Composition / Effect Format Path Memo — 2026-07-13
 
+**最終更新:** 2026-07-14
+
 **Status:** Source-derived current-state memo  
 **Scope:** Composition Viewer、layer-local rasterizer effect、mask / track matte、GPU blend、presentation / export boundary
 
@@ -226,9 +228,9 @@ true RGBA float linear premult buffer
 - `docs/technical/IMAGE_FORMAT_CONVENTIONS.md`
 - `docs/technical/MATTE_BLEND_COMPOSITING_ORDER_2026-07-03.md`
 - `docs/bugs/BUG_RASTERIZER_EFFECT_MASK_PIPELINE_ORDER_2026-07-02.md`
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm`
-- `Artifact/src/Render/GPUTextureCacheManager.cppm`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp`
+- `Artifact/src/Render/GPUTextureCacheManager.cpp`
 - `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx`
-- `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+- `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`

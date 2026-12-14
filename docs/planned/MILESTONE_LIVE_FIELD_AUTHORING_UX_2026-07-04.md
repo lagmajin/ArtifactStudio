@@ -5,13 +5,13 @@
 **ステータス:** In Progress
 
 作成日: 2026-07-04  
-対象: `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cppm`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`, `Artifact/src/Layer/ArtifactAbstractLayer.cppm`, `Artifact/src/Composition/ArtifactAbstractComposition.cppm`, `Artifact/include/Composition/ArtifactAbstractComposition.ixx`  
+対象: `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cpp`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`, `Artifact/src/Layer/ArtifactAbstractLayer.cpp`, `Artifact/src/Composition/ArtifactAbstractComposition.cpp`, `Artifact/include/Composition/ArtifactAbstractComposition.ixx`  
 位置づけ: `docs/planned/MILESTONE_GENERATOR_MODIFIER_FIELD_STACK_2026-07-01.md` の field authoring を、既存 layer transform に対する lightweight な live field として先行実装する。  
 参照:
 - `docs/analysis/REPORT_CROSS_APP_FEATURE_OPPORTUNITIES_2026-07-04.md`
 - `docs/planned/MILESTONE_GENERATOR_MODIFIER_FIELD_STACK_2026-07-01.md`
 - `docs/planned/MILESTONE_INLINE_INTERACTION_SURFACES_2026-03-31.md`
-- `docs/COMPOSITION_EDITOR_CONTRACT.md`
+- `docs/technical/COMPOSITION_EDITOR_CONTRACT.md`
 
 ---
 

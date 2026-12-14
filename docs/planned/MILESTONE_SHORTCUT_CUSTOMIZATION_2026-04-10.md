@@ -1,5 +1,7 @@
 # キーボードショートカットカスタマイズUIの実装
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-07
 **マイルストーン**: M-SC-1 Keyboard Shortcuts Customization UI
 **作成日**: 2026-04-10

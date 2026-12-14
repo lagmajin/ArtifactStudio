@@ -1,5 +1,9 @@
 # MILESTONE_APPLICATION_SETTINGS_APP_INTEGRATION_2026-04-19
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 ステータス: Settings model／Preferences／主要 UI 反映基盤実装済み（startup order・全設定 live sync・runtime 検証待ち、静的確認 2026-07-29）
 最終更新: 2026-08-15
 
@@ -14,16 +18,16 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
 - `Artifact/include/Widgets/Dialog/ApplicationSettingDialog.ixx`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 - `Artifact/include/Widgets/ArtifactMainWindow.ixx`
-- `Artifact/src/AppMain.cppm`
-- `ArtifactCore/src/Application/ArtifactAppSettings.cppm`
+- `Artifact/src/AppMain.cpp`
+- `ArtifactCore/src/Application/ArtifactAppSettings.cpp`
 - `ArtifactCore/include/Application/ArtifactAppSettings.ixx`
-- `Artifact/src/Widgets/ArtifactMenuBar.cppm`
+- `Artifact/src/Widgets/ArtifactMenuBar.cpp`
 - `Artifact/include/Widgets/Menu/ArtifactMenuBar.ixx`
-- `Artifact/src/Widgets/Dock/DockStyleManager.cppm`
+- `Artifact/src/Widgets/Dock/DockStyleManager.cpp`
 
 ## What This Milestone Covers
 

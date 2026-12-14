@@ -1,5 +1,7 @@
 # Expression Engine Audit & Completion (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-21
 **状態:** コア評価・Copilot基本UIは実装済み。2026-08-21 に index 注入(部分)、posterizeTime、seedRandom を追加。レイヤー描画パスへの index 配線、レイヤー実値参照の通常評価への注入、Pick Whip の PropertyEditor 連携、座標変換関数、runtime受入れが未完了。
 
@@ -95,7 +97,7 @@ sin, cos, tan, degToRad, radToDeg, sqrt, pow, abs, floor, ceil, round, min, max,
 
 **修正**: `buildLayerObject()` に `transform` サブオブジェクトを追加。position.x/y、rotation、scale.x/y、opacity を現在時刻の値として埋め込む。
 
-**ファイル**: `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cppm`
+**ファイル**: `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cpp`
 **コスト**: 中
 
 ---
@@ -122,7 +124,7 @@ AE のマーカーはコンポジションとレイヤーの両方に存在す�
 
 **修正**: `buildCompositionObject()` と `buildLayerObject()` に `marker` 配列追加。マーカーオブジェクト構造: `{ time, index, duration, comment, chapter }`。`key(n)` / `nearestKey(t)` メソッドは Evaluator の MethodCall 分岐で実装。
 
-**ファイル**: `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cppm`
+**ファイル**: `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cpp`
 **コスト**: 低
 
 ---
@@ -139,7 +141,7 @@ AE のマーカーはコンポジションとレイヤーの両方に存在す�
 - エラーハイライト: `QPlainTextEdit::ExtraSelection` でエラー位置に赤波線。100ms デバウンスでリアルタイム検証
 - 新規組込関数: 6〜8関数。Evaluator に追加（50行程度）
 
-**ファイル**: `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cppm`、`ExpressionEvaluator.cppm`
+**ファイル**: `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cpp`、`ExpressionEvaluator.cppm`
 **コスト**: 中
 
 **2026-08-21 部分解消**: `posterizeTime`(時間のフレーム単位量子化)と `seedRandom`(`randomSeeded` の AE 互換エイリアス)を追加済み。残りは `toComp/fromWorld/lookAt` 座標変換系(レイヤー空間情報の注入が前提)とピックウィップの PropertyEditor 連携。
@@ -161,9 +163,9 @@ Phase 1+2 で AE 互換のエクスプレッション基本機能が完成。Pha
 
 | ファイル | Phase | 変更量 |
 |----------|-------|--------|
-| `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cppm` | 1, 3, 4 | 中〜大 |
-| `ArtifactCore/src/Property/AbstractProperty.cppm` | 2 | 1行 |
-| `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cppm` | 3 | 50行（新規関数） |
+| `Artifact/src/Widgets/ArtifactExpressionCopilotWidget.cpp` | 1, 3, 4 | 中〜大 |
+| `ArtifactCore/src/Property/AbstractProperty.cpp` | 2 | 1行 |
+| `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cpp` | 3 | 50行（新規関数） |
 | `ArtifactCore/include/Script/Expression/ExpressionEvaluator.ixx` | 3 | 10行（宣言追加） |
 
 ## 結論

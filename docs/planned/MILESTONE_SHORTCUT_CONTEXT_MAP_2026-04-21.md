@@ -1,4 +1,6 @@
 # M-SC-2 Shortcut Context Map / Blender-Like Keymap Routing
+
+**ステータス:** In Progress
 **作成日:** 2026-04-21  
 **最終更新:** 2026-09-07
 **目的:** Blender 風の「場所とモードで意味が変わる」ショートカット構造を、Artifact の主要 surface に対して明文化し、`InputOperator` の widget-specific keymap と preset system の上に載せる。
@@ -372,8 +374,8 @@
 ## 参照
 
 - `ArtifactCore/include/UI/InputOperator.ixx`
-- `ArtifactCore/src/UI/InputOperator.cppm`
+- `ArtifactCore/src/UI/InputOperator.cpp`
 - `ArtifactCore/include/UI/ShortcutBindings.ixx`
-- `ArtifactCore/src/UI/ShortcutBindings.cppm`
+- `ArtifactCore/src/UI/ShortcutBindings.cpp`
 - `docs/technical/BLENDER_STYLE_SHORTCUT_SYSTEM_ANALYSIS_2026-03-28.md`
 - `docs/planned/MILESTONE_SHORTCUT_CUSTOMIZATION_2026-04-10.md`

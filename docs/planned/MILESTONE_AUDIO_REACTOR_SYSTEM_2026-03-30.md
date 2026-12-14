@@ -1,5 +1,7 @@
 # Milestone: Audio Reactor System (M-AU-6)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 ステータス: FFT／Audio Reactive binding 基盤実装済み（専用サービス化・実運用検証待ち、静的確認 2026-07-29）
 

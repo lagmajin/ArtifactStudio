@@ -14,22 +14,26 @@
 #include <QTemporaryDir>
 #include <QVariant>
 
+import Artifact.Composition.Abstract;
 import Artifact.Composition.InitParams;
 import Artifact.Composition.Result;
 import Artifact.Layer.Abstract;
 import Artifact.Layer.InitParams;
 import Artifact.Layer.Matte;
 import Artifact.Layer.Result;
+import Artifact.Layers.Selection.Manager;
 import Artifact.Mask.LayerMask;
 import Artifact.Mask.Path;
 import Artifact.Project.Exporter;
 import Artifact.Project.Health;
 import Artifact.Project.Importer;
 import Artifact.Project.Manager;
+import Artifact.Service.Project;
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Keying.IBKKeyer;
 import BrightnessEffect;
 import Color.Float;
+import Frame.Position;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import InvertEffect;
@@ -515,6 +519,124 @@ TEST(ArtifactProjectRoundTripTest, SaveLoadGuardsRejectBadInput)
     EXPECT_EQ(historyProbe, 1);
     undo->redo();
     EXPECT_EQ(historyProbe, 2);
+}
+
+TEST(ArtifactProjectRoundTripTest, SplitSelectedLayersRedoKeepsTheCutAndRightLayerIdentities)
+{
+    using ArtifactCore::FramePosition;
+
+    QTemporaryDir dir;
+    ASSERT_TRUE(dir.isValid());
+    isolateProjectRoot(dir);
+
+    auto& projects = Artifact::ArtifactProjectManager::getInstance();
+    ProjectCleanup cleanup{projects};
+    projects.closeCurrentProject();
+    projects.suppressDefaultCreate(true);
+    projects.createProject(QStringLiteral("SplitLayerProbe"), true);
+    ASSERT_TRUE(projects.isProjectCreated());
+
+    const auto created = projects.createComposition(
+        makeCompParams(QStringLiteral("Split Composition"), 320, 180));
+    ASSERT_TRUE(created.success);
+    const auto composition = projects.findComposition(created.id).ptr.lock();
+    ASSERT_TRUE(composition);
+
+    Artifact::ArtifactLayerInitParams params(QStringLiteral("Source"),
+                                             Artifact::LayerType::Solid);
+    const auto added = projects.addLayerToComposition(created.id, params);
+    ASSERT_TRUE(added.success);
+    ASSERT_TRUE(added.layer);
+    const auto leftId = added.layer->id();
+    added.layer->setInPoint(FramePosition(4));
+    added.layer->setOutPoint(FramePosition(40));
+    added.layer->setStartTime(FramePosition(8));
+
+    Artifact::ArtifactLayerInitParams secondParams(QStringLiteral("Second"),
+                                                   Artifact::LayerType::Solid);
+    const auto second = projects.addLayerToComposition(created.id, secondParams);
+    ASSERT_TRUE(second.success);
+    ASSERT_TRUE(second.layer);
+    second.layer->setOutPoint(FramePosition(40));
+
+    Artifact::ArtifactLayerInitParams lockedParams(QStringLiteral("Locked"),
+                                                   Artifact::LayerType::Solid);
+    const auto locked = projects.addLayerToComposition(created.id, lockedParams);
+    ASSERT_TRUE(locked.success);
+    ASSERT_TRUE(locked.layer);
+    locked.layer->setOutPoint(FramePosition(40));
+    locked.layer->setTimingLocked(true);
+
+    auto* service = Artifact::ArtifactProjectService::instance();
+    auto* selection = Artifact::ArtifactLayerSelectionManager::instance();
+    ASSERT_NE(selection, nullptr);
+    selection->setActiveComposition(composition);
+    selection->clearSelection();
+    selection->selectLayer(added.layer);
+    selection->addToSelection(second.layer);
+    selection->addToSelection(locked.layer);
+    struct SelectionCleanup {
+        Artifact::ArtifactLayerSelectionManager* manager;
+        ~SelectionCleanup()
+        {
+            manager->clearSelection();
+            manager->setActiveComposition({});
+        }
+    } selectionCleanup{selection};
+
+    auto* undo = Artifact::UndoManager::instance();
+    undo->clearHistory();
+    struct SplitHistoryCleanup {
+        Artifact::UndoManager* manager;
+        ~SplitHistoryCleanup() { manager->clearHistory(); }
+    } historyCleanup{undo};
+
+    composition->goToFrame(16);
+    ASSERT_TRUE(service->splitSelectedLayersWithUndo(created.id));
+    EXPECT_EQ(undo->undoCount(), 1u);
+
+    const auto layers = composition->allLayer();
+    ASSERT_EQ(layers.size(), 5);
+    const auto leftIndex = layers.indexOf(added.layer);
+    const auto secondIndex = layers.indexOf(second.layer);
+    ASSERT_GE(leftIndex, 0);
+    ASSERT_GE(secondIndex, 0);
+    ASSERT_LT(leftIndex + 1, layers.size());
+    ASSERT_LT(secondIndex + 1, layers.size());
+    const auto right = layers[leftIndex + 1];
+    const auto secondRight = layers[secondIndex + 1];
+    ASSERT_TRUE(right);
+    ASSERT_TRUE(secondRight);
+    const auto rightId = right->id();
+    const auto secondRightId = secondRight->id();
+    EXPECT_EQ(second.layer->outPoint().framePosition(), 16);
+    EXPECT_EQ(secondRight->inPoint().framePosition(), 16);
+    EXPECT_EQ(locked.layer->outPoint().framePosition(), 40);
+    EXPECT_EQ(added.layer->outPoint().framePosition(), 16);
+    EXPECT_EQ(right->inPoint().framePosition(), 16);
+    EXPECT_EQ(right->startTime().framePosition(), 20);
+    EXPECT_EQ(right->outPoint().framePosition(), 40);
+
+    undo->undo();
+    EXPECT_EQ(added.layer->outPoint().framePosition(), 40);
+    EXPECT_FALSE(composition->containsLayerById(rightId));
+    EXPECT_FALSE(composition->containsLayerById(secondRightId));
+    EXPECT_EQ(second.layer->outPoint().framePosition(), 40);
+    EXPECT_EQ(composition->allLayer().size(), 3);
+
+    composition->goToFrame(24);
+    undo->redo();
+    const auto restored = composition->layerById(rightId);
+    ASSERT_TRUE(restored);
+    const auto restoredSecond = composition->layerById(secondRightId);
+    ASSERT_TRUE(restoredSecond);
+    EXPECT_EQ(restoredSecond->inPoint().framePosition(), 16);
+    EXPECT_EQ(locked.layer->outPoint().framePosition(), 40);
+    EXPECT_EQ(composition->allLayer(), layers);
+    EXPECT_EQ(added.layer->outPoint().framePosition(), 16);
+    EXPECT_EQ(restored->inPoint().framePosition(), 16);
+    EXPECT_EQ(restored->outPoint().framePosition(), 40);
+    EXPECT_EQ(restored->startTime().framePosition(), 20);
 }
 
 TEST(ArtifactProjectRoundTripTest, DuplicateLayerCreatesIndependentIdAndCopiesProperties)

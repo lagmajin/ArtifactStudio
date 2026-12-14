@@ -1,5 +1,7 @@
 # LOD システム実現可能性分析レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 調査完了  
 **関連コンポーネント:** PrimitiveRenderer2D, ArtifactIRenderer, ViewportTransformer
@@ -20,7 +22,7 @@ LOD（Level of Detail）システムの実現可能性を、既存のレンダ�
 
 #### 1. **ズームレベル検出**
 
-**場所:** `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+**場所:** `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 
 ```cpp
 const float zoom = std::max(viewportCB.zoom, 0.001f);
@@ -33,7 +35,7 @@ const float zoom = std::max(viewportCB.zoom, 0.001f);
 
 #### 2. **ビューポート/キャンバスサイズ管理**
 
-**場所:** `ArtifactCore/src/Transform/ViewportTransformer.cppm`
+**場所:** `ArtifactCore/src/Transform/ViewportTransformer.cpp`
 
 ```cpp
 void ViewportTransformer::SetViewportSize(float w, float h);
@@ -74,7 +76,7 @@ inline float get_lod(in uint2 dim, in float2 uv_dx, in float2 uv_dy)
 
 #### 4. **サンプラー LOD 設定**
 
-**場所:** `Artifact/src/Render/ShaderManager.cppm`
+**場所:** `Artifact/src/Render/ShaderManager.cpp`
 
 ```cpp
 spriteSamplerDesc.MipLODBias = 0.0f;

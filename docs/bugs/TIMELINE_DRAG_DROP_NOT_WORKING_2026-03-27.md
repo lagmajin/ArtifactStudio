@@ -1,5 +1,7 @@
 # レイヤーパネル ドラッグ＆ドロップ非機能バグ仮説 (2026-03-27)
 
+**最終更新:** 2026-04-06
+
 ## 症状
 
 タイムライン左ペイン（レイヤーパネル）でレイヤーの順番をドラッグ＆ドロップで変更できない。
@@ -129,9 +131,9 @@ Qt::DropActions supportedDropActions() const override { return Qt::MoveAction; }
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/Timeline/ArtifactLayerHierarchyWidget.cppm` | 91-108 | QHeaderView に setDragDropMode が誤ってセット |
-| `Artifact/src/Widgets/Timeline/ArtifactLayerHierarchyWidget.cppm` | 134-148 | QTreeView にドラッグ＆ドロップ設定なし |
-| `Artifact/src/Layer/ArtifactHierarchyModel.cppm` | 51-121 | モデルがスタブ状態 |
+| `Artifact/src/Widgets/Timeline/ArtifactLayerHierarchyWidget.cpp` | 91-108 | QHeaderView に setDragDropMode が誤ってセット |
+| `Artifact/src/Widgets/Timeline/ArtifactLayerHierarchyWidget.cpp` | 134-148 | QTreeView にドラッグ＆ドロップ設定なし |
+| `Artifact/src/Layer/ArtifactHierarchyModel.cpp` | 51-121 | モデルがスタブ状態 |
 | `Artifact/include/Layer/ArtifactHierarchyModel.ixx` | 48-66 | flags/mimeData/dropMimeData 未定義 |
 
 ---

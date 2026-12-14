@@ -1,5 +1,7 @@
 # Timeline: 4 Issue Bug Report (2026-04-19)
 
+**最終更新:** 2026-04-21
+
 ## Overview
 
 Four persistent timeline bugs investigated and fixed.
@@ -26,7 +28,7 @@ Two compounding sources:
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`: removed `svc->changeCurrentComposition(id)` from
   `setComposition()` — the composition lookup (`svc->findComposition`) is still done; only the redundant
   re-notification is dropped.
-- `Artifact/src/AppMain.cppm`: after `pool->setMaxThreadCount(configuredRenderThreads)`, submit
+- `Artifact/src/AppMain.cpp`: after `pool->setMaxThreadCount(configuredRenderThreads)`, submit
   `configuredRenderThreads` no-op lambdas via `QtConcurrent::run` to pre-warm all threads at startup,
   before any UI becomes visible.
 
@@ -116,7 +118,7 @@ Two separate bugs combined:
 | File | Changes |
 |------|---------|
 | `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` | Issue 1: remove redundant `changeCurrentComposition`; Issue 4: use actual row height |
-| `Artifact/src/AppMain.cppm` | Issue 1: pre-warm thread pool at startup |
+| `Artifact/src/AppMain.cpp` | Issue 1: pre-warm thread pool at startup |
 | `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp` | Issue 2: dirty rect margin ±4→±10; Issue 3: theme accent colour |
-| `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cppm` | Issue 3: theme accent + text colours |
+| `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cpp` | Issue 3: theme accent + text colours |
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | Issue 4: emit `visibleRowsChanged()` signal |

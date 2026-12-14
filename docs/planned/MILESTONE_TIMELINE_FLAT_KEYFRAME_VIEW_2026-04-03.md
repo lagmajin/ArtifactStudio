@@ -1,5 +1,9 @@
 # Timeline Flat Keyframe View / U-Key Style Filter
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 `ArtifactTimelineWidget` の keyframe 表示を、After Effects の `U` キーに近い思想で再編する milestone です。
 
 現在の timeline は `Layer` / `Transform` / `Physics` のような property group 階層をそのまま見せているため、編集対象が増えるとノイズが大きくなります。  
@@ -25,10 +29,10 @@
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineScene.cppm`
 - `ArtifactCore/src/Property/*`
-- 必要なら `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- 必要なら `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 ## Non-Goals
 

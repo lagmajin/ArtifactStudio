@@ -1,5 +1,7 @@
 # oneTBB ワークスティーリング適用候補 調査書 — 2026-07-28
 
+**最終更新:** 2026-07-28
+
 **作成日:** 2026-07-28
 **目的:** oneTBB（work-stealing scheduler）による CPU 効率化の余地がある箇所を棚卸しし、優先度・並列化パターン・注意点を整理する。
 **調査方法:** vcpkg 依存確認、`tbb::` / `Core.Parallel` / `QtConcurrent` の全リポジトリ走査、Search エージェントによる 10 領域のソース検証、候補箇所の直接コード確認。docs のみの言及は対象外。
@@ -32,14 +34,14 @@ TBB は vcpkg 依存済み（`vcpkg.json` L25）で、既にかなり広く使�
 ### 2.1 効果: 高
 
 #### (1) `AudioSpectrum::computeFFT` — 素朴 DFT の O(n·k) シリアルループ
-- **場所:** `ArtifactCore/src/Audio/AudioSpectrum.cppm` L19-32
+- **場所:** `ArtifactCore/src/Audio/AudioSpectrum.cpp` L19-32
 - **現状:** 出力ビン k × 入力サンプル n の二重ループが完全シリアル。コメント自体が「簡易DFT」と明記
 - **案:** 外側の k ループを `Parallel::For`（ビン間は完全独立、書き込み先も独立）
 - **注意:** そもそも O(n log n) の実 FFT への置換が本筋。並列化はその前後どちらでも安全
 - **効果:** 高（スペクトラム表示が毎フレーム走る場合、n=2048/k=64 でも約 13 万回の三角関数呼び出し）
 
 #### (2) `FluidConstraint::resolve` — パーティクル O(n²) 近接排斥
-- **場所:** `ArtifactCore/src/Particle/ParticleSystem.cppm` L545-583
+- **場所:** `ArtifactCore/src/Particle/ParticleSystem.cpp` L545-583
 - **現状:** 全ペア総当たりのシリアル二重ループ。i/j 両方の position/velocity を対称に書き換える
 - **案:** ①空間ハッシュ（グリッド）導入で O(n) 化 → ②セル単位の `parallel_for`。対称書き込みがあるため、色分け（checkerboard）または「i 側のみ書き込み・2 パス」方式が必要
 - **注意:** 単純な `parallel_for` 化は**データレース確定**（j 側書き込み）。アルゴリズム改修とセットでないと危険
@@ -55,7 +57,7 @@ TBB は vcpkg 依存済み（`vcpkg.json` L25）で、既にかなり広く使�
 - **効果:** 高（力場×粒子数の積が支配的。falloff 計算は独立）
 
 #### (4) `MpmSolver2D` — MPM ソルバー全段シリアル
-- **場所:** `ArtifactCore/src/Physics/MpmSolver2D.cppm`（tbb include なし）
+- **場所:** `ArtifactCore/src/Physics/MpmSolver2D.cpp`（tbb include なし）
 - **現状:** P2G（粒子→グリッド散布）、グリッド更新、G2P（グリッド→粒子）ともシリアル
 - **案:** G2P とグリッド更新は素直に `parallel_for`。P2G は散布書き込みが衝突するため、グリッドの行ブロック色分けか、スレッドローカルグリッド + `parallel_reduce` 統合
 - **注意:** FluidSolver2D と同水準の並列化が可能な構造。ただし P2G の reduce 統合は浮動小数の加算順が変わり微小差が出る（ゴールデンテスト側に許容差が必要）
@@ -64,28 +66,28 @@ TBB は vcpkg 依存済み（`vcpkg.json` L25）で、既にかなり広く使�
 ### 2.2 効果: 中
 
 #### (5) レンダーキューの書き出しパイプライン化
-- **場所:** `Artifact/src/Render/ArtifactRenderQueueService.cppm` L4941-5073（consumer ループ）
+- **場所:** `Artifact/src/Render/ArtifactRenderQueueService.cpp` L4941-5073（consumer ループ）
 - **現状:** レンダーは worker 群（std::thread + outputBuffer + cv）で並列済みだが、consumer 側の「QImage 変換 → プレビュー縮小 → エンコード/ImageExporter 書き込み」がフレーム毎シリアル
 - **案:** `tbb::parallel_pipeline` で `serial_in_order`（フレーム取得）→ `parallel`（RGBA 変換・プレビュー縮小・EXR 圧縮）→ `serial_in_order`（encoder.addFrame / ファイル書き込み）の 3 段構成。FFmpeg エンコーダはフレーム順序必須なので最終段は serial_in_order が必然
 - **注意:** 既存の worker/buffer 機構と二重にしない。既存機構を pipeline に置換するか、consumer 内の変換だけ `task_group` で先行実行するかの設計判断が必要。EXR zip 圧縮（マルチチャンネル時）は 1 フレームでも重く、並列段に置く価値が高い
 - **効果:** 中〜高（image sequence 書き出しでは I/O 以外の変換コストを隠蔽できる）
 
 #### (6) `ShapePath::triangulate` / `flattenSubpaths` — サブパス単位の並列化
-- **場所:** `ArtifactCore/src/Shape/ShapePath.cppm`（tbb なし、07-27 native 化直後）
+- **場所:** `ArtifactCore/src/Shape/ShapePath.cpp`（tbb なし、07-27 native 化直後）
 - **現状:** flatten・ear-clipping・輪郭内外判定ともシリアル
 - **案:** サブパス（輪郭）単位の `task_group` または `Parallel::For`。flatten は輪郭独立。ear-clipping は穴ブリッジ統合後の単一輪郭処理なので内部並列は不向き、輪郭分類（filled 判定）の総当たり部分が並列向き
 - **注意:** 通常のシェイプはサブパス数が少なく（1〜数個）閾値未満。効くのはテキストのアウトライン化や複雑な MergePaths 結果など多輪郭時のみ。**三角形列の出力順は決定論を維持**すること（描画・キャッシュキーに影響）
 - **効果:** 中（複雑シェイプ限定。native 化直後で回帰検証が必要な時期なので、品質検証完了後に着手が安全）
 
 #### (7) Animation Layer bake のフレームサンプリング
-- **場所:** `Artifact/src/Layer/ArtifactAbstractLayer.cppm` L3860-3888
+- **場所:** `Artifact/src/Layer/ArtifactAbstractLayer.cpp` L3860-3888
 - **現状:** `stack.evaluateWithBase()` をフレーム毎にシリアル呼び出しして samples を構築
 - **案:** サンプル収集を `parallel_for`（各フレーム評価は読み取りのみ・独立）、`addKeyFrame` 反映はシリアルのまま。プロパティスタック毎の bake も `task_group` で並走可
 - **注意:** `evaluateWithBase` が本当に const/再入安全か要確認（AnimatableValueT 内部にキャッシュがあれば不可）。bake は対話頻度が低いので優先度は範囲長次第
 - **効果:** 中（長尺 work area の bake で体感差）
 
 #### (8) `AudioWaveform::process` — RMS ビン抽出
-- **場所:** `ArtifactCore/src/Audio/AudioWaveform.cppm` L28-41
+- **場所:** `ArtifactCore/src/Audio/AudioWaveform.cpp` L28-41
 - **現状:** resolution ビンのシリアルループ。ビン間独立
 - **案:** `Parallel::For(0, resolution_, frames*channels, ...)`（workItems 付きで小バッファはシリアル維持）
 - **効果:** 低〜中（resolution 既定が小さければ効果薄。長尺の波形キャッシュ一括生成時に効く）

@@ -1,5 +1,7 @@
 # Professional Monitoring Scopes Expansion (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **状態:** 一部実装（Phase 1a Histogram 統合済み、残作業あり）
 
@@ -15,11 +17,11 @@ ArtifactStudio のカラーグレーディング・ポストプロダクショ�
 
 | ツール | ファイル | 状態 |
 |--------|---------|------|
-| WaveformScopeWidget | `ArtifactWidgets/src/Color/WaveformScopeWidget.cppm` | ✅ Luma/RGB/YCbCr。非同期コンピュート (`QtConcurrent::run`)。IRE graticule |
-| VectorScopeWidget | `ArtifactWidgets/src/Color/VectorScopeWidget.cppm` | ✅ Standard/HLS/Skin。スキントーンインジケーター |
-| ParadeScopeWidget | `ArtifactWidgets/src/Color/ParadeScopeWidget.cppm` | ✅ RGB/YCbCr/YRGB |
-| Histogram widget (`HistogramWidget`, legacy alias: `HistgramWidget`) | `ArtifactWidgets/src/Color/HistgramWidget.cppm` | ✅ Luma/RGB/Parade/Combined。対数スケール。Composition Editor のスコープダイアログに統合済み |
-| ArtifactHDRMonitor | `Artifact/src/Render/ArtifactHDRMonitor.cppm` | ✅ FalseColor / Waveform / Vectorscope / GamutWarning。`analyzeFrame()` が clip/gamut stats を計算 |
+| WaveformScopeWidget | `ArtifactWidgets/src/Color/WaveformScopeWidget.cpp` | ✅ Luma/RGB/YCbCr。非同期コンピュート (`QtConcurrent::run`)。IRE graticule |
+| VectorScopeWidget | `ArtifactWidgets/src/Color/VectorScopeWidget.cpp` | ✅ Standard/HLS/Skin。スキントーンインジケーター |
+| ParadeScopeWidget | `ArtifactWidgets/src/Color/ParadeScopeWidget.cpp` | ✅ RGB/YCbCr/YRGB |
+| Histogram widget (`HistogramWidget`, legacy alias: `HistgramWidget`) | `ArtifactWidgets/src/Color/HistgramWidget.cpp` | ✅ Luma/RGB/Parade/Combined。対数スケール。Composition Editor のスコープダイアログに統合済み |
+| ArtifactHDRMonitor | `Artifact/src/Render/ArtifactHDRMonitor.cpp` | ✅ FalseColor / Waveform / Vectorscope / GamutWarning。`analyzeFrame()` が clip/gamut stats を計算 |
 | スコープダイアログ | `ArtifactCompositionEditor.cppm` | ⚠️ 非ドックウィンドウ。VectorScope+Waveform+Parade の3タブのみ。150ms タイマー更新 |
 | QCデータ (内部) | `HDRMonitor::analyzeFrame()` | ⚠️ clip, gamut violation の数値あり。UI 表示なし |
 
@@ -197,14 +199,14 @@ Phase 1 だけで Histogram + CIE 色度図が追加され、即座に価値が�
 
 | ファイル | Phase |
 |----------|-------|
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | 1, 2 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | 1, 2 |
 | `ArtifactWidgets/include/Color/CIEChromaticityWidget.ixx` (新規) | 1 |
 | `ArtifactWidgets/src/Color/CIEChromaticityWidget.cppm` (新規) | 1 |
 | `Artifact/include/Widgets/ScopePanelWidget.ixx` (新規) | 2 |
 | `Artifact/src/Widgets/ScopePanelWidget.cppm` (新規) | 2, 3 |
-| `Artifact/src/Widgets/ArtifactMainWindow.cppm` | 2 |
-| `ArtifactWidgets/src/Color/WaveformScopeWidget.cppm` | 3 |
-| `Artifact/src/Render/ArtifactHDRMonitor.cppm` | 4 |
+| `Artifact/src/Widgets/ArtifactMainWindow.cpp` | 2 |
+| `ArtifactWidgets/src/Color/WaveformScopeWidget.cpp` | 3 |
+| `Artifact/src/Render/ArtifactHDRMonitor.cpp` | 4 |
 | `Artifact/App/shaders/scope_*.hlsl`（3本・新規） | 4 |
 
 ## Update 2026-08-15

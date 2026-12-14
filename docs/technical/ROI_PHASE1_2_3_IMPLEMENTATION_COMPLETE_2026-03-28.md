@@ -1,5 +1,7 @@
 # ROI 実装 段階 1-3 完了レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 段階 1-3 完了  
 **次の段階:** 4 (scissor 適用)
@@ -13,7 +15,7 @@
 **変更ファイル:**
 - `Artifact/include/Render/ArtifactRenderROI.ixx`（新規）
 - `Artifact/include/Render/ArtifactRenderContext.ixx`（新規）
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`（インポート追加）
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`（インポート追加）
 
 **追加構造:**
 - `RenderROI` - ROI 矩形構造体
@@ -28,7 +30,7 @@
 ### ✅ 段階 2: Layer 単位の初期 ROI 計算
 
 **変更ファイル:**
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 **変更箇所:**
 ```cpp
@@ -58,7 +60,7 @@ for (const auto& layer : layers) {
 ### ✅ 段階 3: 空 ROI スキップ
 
 **変更ファイル:**
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 **変更箇所:**
 ```cpp
@@ -91,7 +93,7 @@ for (const auto& layer : layers) {
 
 **変更ファイル:**
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 **追加 API:**
 ```cpp
@@ -149,9 +151,9 @@ controller->renderOneFrame();
 
 | ファイル | 追加行数 | 内容 |
 |---------|---------|------|
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | +30 | ROI 計算・スキップ・デバッグ表示 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | +30 | ROI 計算・スキップ・デバッグ表示 |
 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx` | +4 | デバッグ API |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | +8 | デバッグ API 実装 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | +8 | デバッグ API 実装 |
 
 **合計:** 572 行（新規 530 行、変更 42 行）
 

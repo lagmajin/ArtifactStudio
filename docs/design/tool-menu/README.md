@@ -8,10 +8,10 @@
 
 ## 実装
 
-- `Artifact/src/Widgets/ArtifactToolBar.cppm`: 固定高44pxの上段。左に固定幅148pxの選択ツール表示、中央に操作・作成ツール、右に表示操作とワークスペース。アクセシビリティ倍率を適用。
+- `Artifact/src/Widgets/ArtifactToolBar.cpp`: 固定高44pxの上段。左に固定幅148pxの選択ツール表示、中央に操作・作成ツール、右に表示操作とワークスペース。アクセシビリティ倍率を適用。
 - シェイプ・ブラシ・カメラの派生ツールは既存QActionのドロップダウン。派生ツール選択後はそのグループの既定ボタンを更新。その他の道具は追加ツールメニュー。既存ショートカットと実行経路を維持。
 - Full表示は高さを変えない横ラベル方式。Compactが初期表示。
-- `Artifact/src/Widgets/ArtifactToolOptionsBar.cppm` と `ArtifactMainWindow.cppm`: 既存オプションを固定高の下段に配置。設定本体40px、ホスト60pxで横スクロール分も確保し、切替時のキャンバス移動を防ぐ。
+- `Artifact/src/Widgets/ArtifactToolOptionsBar.cpp` と `ArtifactMainWindow.cppm`: 既存オプションを固定高の下段に配置。設定本体40px、ホスト60pxで横スクロール分も確保し、切替時のキャンバス移動を防ぐ。
 - `Artifact/App/Icon/Studio/toolbar_*.svg`: 28点を24px viewBoxの太い白基調SVGに更新。選択背景・現在のツール名はシアン。File Menuアイコンは対象外。
 - 新規signal/slot接続、QtCSS、CMake変更なし。既存の別作業差分を維持。
 

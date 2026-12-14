@@ -1,5 +1,7 @@
 # Composition Editor Mask / Roto Editing Milestone (2026-03-28)
 
+**最終更新:** 2026-07-29
+
 **Status:** Partial — mask/roto entry, path editing, Bezier tangent editing, and undo/redo are implemented; detailed inspector presentation and runtime verification remain pending.
 
 `Composition Editor` で layer mask / roto を直接編集できるようにするためのマイルストーン。
@@ -15,15 +17,15 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `ArtifactCore/src/UI/RotoMaskEditor.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `ArtifactCore/src/UI/RotoMaskEditor.cpp`
 - `ArtifactCore/include/UI/RotoMaskEditor.ixx`
 - `Artifact/src/Mask`
 - `ArtifactCore/src/Mask`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 ## Non-Goals
 

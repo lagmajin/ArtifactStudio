@@ -1,5 +1,7 @@
 # Milestone: Asset Browser Relink Workflow (M-AB-10)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-10-02
 **マイルストーンID**: M-AB-10
 **作成日**: 2026-06-28
@@ -57,7 +59,7 @@
 | **新規** | `Artifact/include/Widgets/Asset/AssetRelinkDialog.ixx` | ヘッダー |
 | **新規** | `Artifact/src/Widgets/Asset/ReferencesPanel.cppm` | 参照パネルウィジェット |
 | **新規** | `Artifact/include/Widgets/Asset/ReferencesPanel.ixx` | ヘッダー |
-| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | コンテキストメニュー追加、再リンクロジック |
+| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | コンテキストメニュー追加、再リンクロジック |
 | **変更** | `Artifact/include/Widgets/ArtifactAssetBrowser.ixx` | シグナル/スロット追加 |
 | **変更** | `Artifact/src/Asset/AssetMenuModel.ixx` | ステータス情報拡張 |
 | **新規** | `ArtifactCore/include/Event/AssetRelinkedEvent.ixx` | 再リンクイベント |
@@ -857,7 +859,7 @@ void ReferencesPanel::refresh() {
 
 ### 4. ArtifactAssetBrowser への統合
 
-**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 ```cpp
 // Impl クラスにフィールド追加
@@ -1426,9 +1428,9 @@ struct MissingAssetsDetectedEvent : Event {
 
 ## 関連文書
 
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` - 統合先メインファイル
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` - 統合先メインファイル
 - `Artifact/src/Asset/AssetMenuModel.ixx` - アイテム構造
-- `Artifact/src/Project/ArtifactProjectManager.cppm` - プロジェクト管理
+- `Artifact/src/Project/ArtifactProjectManager.cpp` - プロジェクト管理
 - `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT_2026-04-01.md` - 元のロードマップ
 - `docs/planned/MILESTONES_BACKLOG.md` - マイルストーンバックログ
 

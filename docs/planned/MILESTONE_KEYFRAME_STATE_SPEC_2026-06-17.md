@@ -1,5 +1,7 @@
 # Keyframe State Spec
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -11,12 +13,12 @@ Keyframe の編集・意味データは実装が進んでいます。`ArtifactTi
 右ペインの proportional editing は、marker／area の time move・time scale、radius、preview guide、snapshot Undo、selection更新まで実装済みである。value方向やCurve／Graph Editorとの共通化は未実装・未検証として残す。
 
 作成日: 2026-06-17  
-対象: `Artifact/src/Timeline/ArtifactTimelineIconModel.cppm`, `Artifact/include/Timeline/ArtifactTimelineIconModel.ixx`,
-`Artifact/src/Widgets/Timeline/ArtifactTimelineLabel.cppm`,
-`Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cppm`,
+対象: `Artifact/src/Timeline/ArtifactTimelineIconModel.cpp`, `Artifact/include/Timeline/ArtifactTimelineIconModel.ixx`,
+`Artifact/src/Widgets/Timeline/ArtifactTimelineLabel.cpp`,
+`Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cpp`,
 `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`,
 `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`,
-`Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cppm`
+`Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cpp`
 
 位置づけ: キーフレームの見た目、編集可否、意味状態を分離して扱うための仕様書。
 

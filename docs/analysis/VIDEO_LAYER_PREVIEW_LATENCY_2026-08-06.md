@@ -4,7 +4,7 @@
 
 **結論: デコードがワーカースレッドで間に合わないとき、レンダースレッドがデコードを同期で待ってしまうのが遅延の根幹。**
 
-調査対象: `Artifact/src/Layer/ArtifactVideoLayer.cppm` (3,082行)、`ArtifactCore/src/Media/MediaPlaybackController.cppm` (1,621行)、`ArtifactCore/src/Media/MediaImageFrameDecoder.cppm`。
+調査対象: `Artifact/src/Layer/ArtifactVideoLayer.cpp` (3,082行)、`ArtifactCore/src/Media/MediaPlaybackController.cpp` (1,621行)、`ArtifactCore/src/Media/MediaImageFrameDecoder.cpp`。
 
 ## 再生パイプラインの構造
 

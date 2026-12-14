@@ -1,8 +1,10 @@
 # Render Preflight / Output Safety Check - Phase 1 Execution
 
+**最終更新:** 2026-07-09
+
 **Date**: 2026-06-02
 
-**Source**: [`MILESTONE_RENDER_PREFLIGHT_2026-06-02.md`](./MILESTONE_RENDER_PREFLIGHT_2026-06-02.md)
+**Source**: [`MILESTONE_RENDER_PREFLIGHT_2026-06-02.md`](../archived/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md)
 
 **Status**: Completed
 
@@ -46,11 +48,11 @@
 ## First Files
 
 1. `Artifact/src/Widgets/Render/ArtifactRenderQueueManagerWidget.cpp`
-2. `Artifact/src/Widgets/Dialog/ArtifactRenderOutputSettingDialog.cppm`
-3. `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
-4. `Artifact/src/Widgets/ArtifactProblemViewWidget.cppm`
-5. `Artifact/src/Diagnostics/AppValidationRules.cppm`
-6. `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+2. `Artifact/src/Widgets/Dialog/ArtifactRenderOutputSettingDialog.cpp`
+3. `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
+4. `Artifact/src/Widgets/ArtifactProblemViewWidget.cpp`
+5. `Artifact/src/Diagnostics/AppValidationRules.cpp`
+6. `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 
 ---
 

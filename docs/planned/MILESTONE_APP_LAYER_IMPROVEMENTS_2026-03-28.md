@@ -20,9 +20,9 @@
 ### ✅ Undo/Redo 統合 段階 1
 
 **実装場所:** 
-- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm`
+- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp`
 - `Artifact/include/Undo/UndoManager.ixx`
-- `Artifact/src/Undo/UndoManager.cppm`
+- `Artifact/src/Undo/UndoManager.cpp`
 
 **実装内容:**
 - Edit メニューの UI 状態同期
@@ -45,9 +45,9 @@
 
 **実装場所:**
 - `ArtifactCore/include/Audio/ASIOBackendStub.ixx`
-- `ArtifactCore/src/Audio/ASIOBackendStub.cppm`
+- `ArtifactCore/src/Audio/ASIOBackendStub.cpp`
 - `ArtifactCore/include/Audio/AudioRenderer.ixx`
-- `ArtifactCore/src/Audio/AudioRenderer.cppm`
+- `ArtifactCore/src/Audio/AudioRenderer.cpp`
 
 **実装内容:**
 - `ASIOBackendStub` クラス（WASAPI 委譲）
@@ -62,7 +62,7 @@
 
 ### ✅ 問題 1: WebUI ブリッジの実装整理（静的実装済み）
 
-**場所:** `Artifact/src/Widgets/WebUI/ArtifactWebBridge.cppm`
+**場所:** `Artifact/src/Widgets/WebUI/ArtifactWebBridge.cpp`
 
 **旧 TODO 一覧（現行コードで解消済み）:**
 ```cpp
@@ -100,7 +100,7 @@ runtime の WebUI 接続確認と仕様差分の将来拡張は別検証とし�
 
 ### ✅ 問題 3: プロジェクト管理（静的実装済み）
 
-**場所:** `Artifact/src/Project/ArtifactProject.cppm`
+**場所:** `Artifact/src/Project/ArtifactProject.cpp`
 
 **旧 TODO 一覧（現行コードで解消済み）:**
 ```cpp
@@ -137,7 +137,7 @@ runtime の WebUI 接続確認と仕様差分の将来拡張は別検証とし�
 
 ### ✅ 問題 4: インスペクターの機能不足（静的実装済み）
 
-**場所:** `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+**場所:** `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
 
 **旧 TODO／残件:**
 ```cpp
@@ -156,7 +156,7 @@ runtime の WebUI 接続確認と仕様差分の将来拡張は別検証とし�
 
 ### ✅ 問題 5: プロジェクトインポーター（静的実装済み）
 
-**場所:** `Artifact/src/Project/ArtifactProjectImporter.cppm`
+**場所:** `Artifact/src/Project/ArtifactProjectImporter.cpp`
 
 **現状:** JSON の open／parse エラー、必須フィールド検証、format version／minimum version、color pipeline version の互換性検査、非同期 import と validation diagnostics が実装済み。進行状況の実機表示と大規模ファイルの runtime 検証は残る。
 
@@ -166,7 +166,7 @@ runtime の WebUI 接続確認と仕様差分の将来拡張は別検証とし�
 
 ### ✅ 問題 6: プロジェクトパッケージャー（静的実装済み）
 
-**場所:** `Artifact/src/Project/ArtifactProjectPackager.cppm`
+**場所:** `Artifact/src/Project/ArtifactProjectPackager.cpp`
 
 **旧 TODO:**
 ```cpp
@@ -182,7 +182,7 @@ runtime の WebUI 接続確認と仕様差分の将来拡張は別検証とし�
 
 ### ✅ 問題 7: レイヤー追加コマンド（静的実装済み）
 
-**場所:** `Artifact/src/Project/ArtifactProjectManager.cppm`
+**場所:** `Artifact/src/Project/ArtifactProjectManager.cpp`
 
 **関連:** `MILESTONE_APP_LAYER_COMPLETENESS.md`
 

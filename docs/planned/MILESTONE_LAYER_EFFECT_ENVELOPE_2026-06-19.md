@@ -389,11 +389,11 @@ Effect preset と同じ文法に寄せるが、用途は `Entry / Exit Motion` �
 設計確認時にまず読む場所:
 
 - `ArtifactCore/include/Property/AbstractProperty.ixx`
-- `ArtifactCore/src/Property/AbstractProperty.cppm`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `ArtifactCore/src/Property/AbstractProperty.cpp`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 - `Artifact/include/Widgets/Timeline/ArtifactTimelineKeyframeModel.ixx`
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cppm`
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cpp`
 - `Artifact/include/Effects/ArtifactAbstractEffect.ixx`
 - `Artifact/include/Effects/EffectHostContract.ixx`
 

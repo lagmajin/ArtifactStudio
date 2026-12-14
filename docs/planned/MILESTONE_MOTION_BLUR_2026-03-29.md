@@ -2,6 +2,8 @@
 
 # Milestone: Motion Blur (2026-03-29)
 
+**最終更新:** 2026-11-10
+
 **Status:** Partial (CPU effect、3D velocity/AOV、GPU MotionBlurPass、global toggle、composition 適用起点を実装。layer transform multi-sample、2D velocity規約、runtime出力検証は未完了)
 **Goal:** レイヤーにモーションブラーを適用。高速移動オブジェクトの残像効果。
 
@@ -91,8 +93,8 @@ for each layer with motionBlur enabled:
 | ファイル | 行 | 内容 |
 |---|---|---|
 | `ArtifactCore/include/Transform/AnimatableTransform3D.ixx` | - | Transform データ |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 1207 | drawSpriteTransformed |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 1362 | レンダーループ |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 1207 | drawSpriteTransformed |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 1362 | レンダーループ |
 
 ## 2026-07-25 実装監査
 

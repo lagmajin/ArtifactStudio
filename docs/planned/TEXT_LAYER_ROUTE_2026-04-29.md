@@ -1,5 +1,9 @@
 # Text Layer Route Note - 2026-04-29
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-04-30
+
 ## 現状
 
 `ArtifactTextLayer` は描画・保存・プロパティ公開・Animator の入口まで持っている。

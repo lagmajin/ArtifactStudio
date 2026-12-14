@@ -1,5 +1,7 @@
 # マイルストーン: ビューポート（Composition Editor）デザイン監査 (2026-07-04)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-22
 
 > 作成: 2026-07-04 / 更新: 2026-08-15 (現行コード再確認 + 実装済み項目反映)
@@ -521,7 +523,7 @@ tumble pivot のカーソル下設定、Maya の isolate 状態復元が未導�
 
 ## 関連文書
 
-- `docs/COMPOSITION_EDITOR_CONTRACT.md` — Editor/Controller/Renderer 責務境界
+- `docs/technical/COMPOSITION_EDITOR_CONTRACT.md` — Editor/Controller/Renderer 責務境界
 - `docs/reports/PERF_COMPOSITION_EDITOR_DILIGENT_INVESTIGATION_2026-06-16.md` — パフォーマンス分析
 - `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md` — モーションデザイン機能監査
 - `docs/planned/MILESTONE_3D_VIEWPORT_ORBIT_PAN_PREVIEW_MODE_2026-06-07.md` — 3D 視点操作の統一計画
@@ -530,8 +532,8 @@ tumble pivot のカーソル下設定、Maya の isolate 状態復元が未導�
 - `docs/planned/MILESTONE_LIVE_FIELD_AUTHORING_UX_2026-07-04.md` — Live Field Authoring UX (M-LC-3)
 - `docs/worklog/MOTION_PATH_EDITING_WORKLOG_2026-04-29.md` — Motion Path 編集作業記録
 - `docs/planned/FEATURE_EFFECT_LEVEL_MASK_2026-07-02.md` — エフェクトレベルマスク
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` — Editor Shell (~4,500行)
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — Render Controller (~7,700行)
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` — Editor Shell (~4,500行)
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — Render Controller (~7,700行)
 - `docs/WIDGET_MAP.md` — ウィジェット責務マップ
 
 ---
@@ -551,4 +553,4 @@ tumble pivot のカーソル下設定、Maya の isolate 状態復元が未導�
 
 現時点でも、チャンネル分離の拡張、X-Ray、Interactive Render Region、Display Tags、Isolation、Construction Plane、Viewport Visualizers、Composition Viewport 内 Wipe、Roving Keyframes、Auto-Orient、Track Matte Drag などは完全な実装根拠が不足している。Puppet / Motion Sketch はファイルと導線の存在だけでは完了とせず、runtime を未確認として扱う。本監査は「基礎viewport機能は大幅に実装済み、DCC比較で列挙された高度機能は未完了または未検証」と更新する。
 
-確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm`、関連する M-VP / 3D milestone 文書。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp`、関連する M-VP / 3D milestone 文書。ビルド・実機操作による動作確認は未実施。

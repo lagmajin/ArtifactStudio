@@ -4,7 +4,7 @@
 #include <cstddef>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Glow;
+import Artifact.Effect.Glow;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -28,7 +28,7 @@ TEST(RasterizerGlowEffectContractTest, ZeroIntensityPreservesAllChannels)
         0.3f, 0.2f, 0.1f, 1.0f, 0.9f, 0.1f, 0.4f, 0.3f, 0.7f, 0.6f, 0.5f, 0.4f,
         0.5f, 0.5f, 0.5f, 0.5f, 0.2f, 0.3f, 0.4f, 0.6f, 0.8f, 0.7f, 0.6f, 0.2f,
     };
-    Artifact::RasterizerGlowEffect effect;
+    Artifact::GlowEffect effect;
     effect.setComputeMode(Artifact::ComputeMode::CPU);
     effect.setIntensity(0.0f);
     ArtifactCore::ImageF32x4RGBAWithCache output;
@@ -53,7 +53,7 @@ TEST(RasterizerGlowEffectContractTest, BrightPointAddsRgbWithoutChangingAlpha)
     pixels[center + 1] = 1.0f;
     pixels[center + 2] = 1.0f;
 
-    Artifact::RasterizerGlowEffect effect;
+    Artifact::GlowEffect effect;
     effect.setComputeMode(Artifact::ComputeMode::CPU);
     effect.setThreshold(0.1f);
     effect.setRadius(1.0f);

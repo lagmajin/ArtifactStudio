@@ -1,5 +1,7 @@
 # 調査報告書: コンポジットエディタのギズモゴースト現象
 
+**最終更新:** 2026-05-08
+
 **調査日**: 2026-04-25  
 **対象**: コンポジットエディタでオブジェクト選択時の左上に表示されるゴーストギズモ  
 **重大度**: 🟡 中（視覚的バグ、機能への影響軽微）
@@ -223,9 +225,9 @@ if (viewportW > 0.0f && viewportH > 0.0f) {
 
 | ファイル | 役割 |
 |---------|------|
-| `Artifact/src/Widgets/Render/TransformGizmo.cppm` | 2Dギズモ実装（キャッシュバグあり） |
-| `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm` | 3Dギズモ実装 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | レンダリング制御・ギズモ描画呼び出し |
+| `Artifact/src/Widgets/Render/TransformGizmo.cpp` | 2Dギズモ実装（キャッシュバグあり） |
+| `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp` | 3Dギズモ実装 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | レンダリング制御・ギズモ描画呼び出し |
 | `docs/bugs/BUG_TRANSFORM_GIZMO_CACHE_DISABLED_2026-04-19.md` | 既知の2Dギズモキャッシュバグ |
 | `Artifact/include/Widgets/Render/TransformGizmo.ixx` | 2Dギズモヘッダ |
 | `Artifact/include/Widgets/Render/Artifact3DGizmo.ixx` | 3Dギズモヘッダ |

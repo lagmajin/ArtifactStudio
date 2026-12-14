@@ -1,5 +1,7 @@
 # プレーナートラッカー 実装マイルストーン
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-09
 **日付**: 2026-08-01
 **ベース**: Mocha Pro / Nuke PlanarTracker / AE 3D Camera Tracker
@@ -42,7 +44,7 @@ Mocha の Planar Tracker:
 ### Step 1.1 — 特徴点検出 + マッチング
 既存の `MotionTracker` に Planar モードの実装を追加。
 
-**変更**: `ArtifactCore/src/Tracking/MotionTracker.cppm`
+**変更**: `ArtifactCore/src/Tracking/MotionTracker.cpp`
 
 ```
 PlanarTracker::track() の流れ:
@@ -190,7 +192,7 @@ std::vector<std::vector<QPointF>> autoDetectPlanes(
 | フェーズ | ファイル | 新規/変更 | 内容 |
 |---------|----------|----------|------|
 | P1 | `ArtifactCore/include/Tracking/PlanarTracker.ixx` | 新規 | PlanarTracker インターフェース |
-| P1 | `ArtifactCore/src/Tracking/PlanarTracker.cppm` | 新規 | コア追跡アルゴリズム |
+| P1 | `ArtifactCore/src/Tracking/PlanarTracker.cpp` | 新規 | コア追跡アルゴリズム |
 | P1 | `ArtifactCore/Tracking/MotionTracker.cppm` | 変更 | Planar モード実装追加 |
 | P2 | `Artifact/include/Effects/PlanarTrackEffect.ixx` | 新規 | トラック→CornerPin エフェクト |
 | P2 | `Artifact/src/Effects/PlanarTrackEffect.cppm` | 新規 | 実装 |

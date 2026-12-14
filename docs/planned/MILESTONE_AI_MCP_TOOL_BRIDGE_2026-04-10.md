@@ -1,5 +1,9 @@
 # MILESTONE: AI MCP Tool Bridge
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 > 2026-04-10 作成
 > 2026-08-15 現行コード監査
 

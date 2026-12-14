@@ -1,5 +1,7 @@
 # M-DIAG-5 Startup Thread Churn / Worker Burst Trace
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## Update 2026-08-15
@@ -24,19 +26,19 @@
 
 ## Primary Suspects
 
-- `ArtifactCore/src/Thread/ThreadHelper.cppm`
+- `ArtifactCore/src/Thread/ThreadHelper.cpp`
   - `sharedBackgroundThreadPool()`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
   - `openFuture_`, `decodeFuture_`, `publishVideoLayerModifiedAsync`
-- `Artifact/src/Layer/ArtifactImageLayer.cppm`
+- `Artifact/src/Layer/ArtifactImageLayer.cpp`
   - prefetch future
-- `Artifact/src/Layer/ArtifactSvgLayer.cppm`
+- `Artifact/src/Layer/ArtifactSvgLayer.cpp`
   - prefetch future
-- `Artifact/src/Render/ArtifactRenderScheduler.cppm`
+- `Artifact/src/Render/ArtifactRenderScheduler.cpp`
   - dedicated `QThreadPool`
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
   - playback worker `QThread`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - lazy pipeline init / background jobs
 
 ## Phases

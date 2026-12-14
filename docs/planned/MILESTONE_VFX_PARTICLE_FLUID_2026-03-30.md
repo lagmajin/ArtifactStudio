@@ -39,7 +39,7 @@
 - パーティクルとオーディオを連動させることで、没入感の高いオーディオビジュアライザーを実現。
 
 ## 🔗 関連マイルストーン
-- [M-FX-5 GPU Effect Parity](MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)
+- [M-FX-5 GPU Effect Parity](../archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)
 - [M-AU-3 Audio Visualization](MILESTONE_AUDIO_REACTOR_SYSTEM_2026-03-30.md) (オーディオ連携との相乗効果)
 
 ## 2026-07-25 実装監査

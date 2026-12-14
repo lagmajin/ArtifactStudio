@@ -15,4 +15,4 @@
 
 ## 実装状況
 
-Version 1 の二列構成を `Artifact/src/Widgets/Dialog/QuickLayerCreationDialog.cppm` に反映済み。Source / Size、Mask / Placement、Envelope の既存入力・設定保存・作成オプションは維持している。
+Version 1 の二列構成を `Artifact/src/Widgets/Dialog/QuickLayerCreationDialog.cpp` に反映済み。Source / Size、Mask / Placement、Envelope の既存入力・設定保存・作成オプションは維持している。

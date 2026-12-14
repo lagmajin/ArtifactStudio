@@ -5,10 +5,10 @@
 **優先度:** High
 **関連:**
 - `docs/planned/MILESTONE_ARTIFACTSCRIPT_LANGUAGE_EVOLUTION_2026-08-21.md`（全体計画。本書は Phase 2 残 / Phase 3 の具体的スライス）
-- `docs/planned/MILESTONE_ARTIFACTSCRIPT_ENGINE_2026-07-21.md`（完了済みコア）
+- `docs/done/MILESTONE_ARTIFACTSCRIPT_ENGINE_2026-07-21.md`（完了済みコア）
 - `docs/planned/MILESTONE_AUTOMATED_TESTING_FOUNDATION_2026-08-21.md`（テスト基盤）
 - `MILESTONE_ARTIFACTSCRIPT_LANGUAGE_EVOLUTION_2026-08-21.md` 6 受入条件: ① 文法(C++/C# 風) ② クラス ③ C++ ホストバインディング ④ 簡単編集→実行 ⑤ Unity 風シリアライズ ⑥ ホットリロード
-- 関連ソース: `ArtifactCore/src/Script/ArtifactScript/ArtifactScript.cppm`, `ArtifactCore/include/Script/ArtifactScript/ArtifactScript.ixx`
+- 関連ソース: `ArtifactCore/src/Script/ArtifactScript/ArtifactScript.cpp`, `ArtifactCore/include/Script/ArtifactScript/ArtifactScript.ixx`
 
 ## 目的
 
@@ -64,7 +64,7 @@ Phase A に続いて、プロパティ参照・キーフレーム書込み・キ
 - **スライス1（参照・判定）**: `hasProperty` / `getPropertyNames` / `isAnimatable` / `hasKeyframes` / `getKeyframeCount` / `hasKeyframeAt(layer, path, frame)` / `getValueAtFrame(layer, path, frame)` を `ArtifactScriptCompositionApi` の任意コールバックとして追加。未設定なら登録されないため既存ホスト互換を維持。
 - **スライス2（キー書込み）**: `addKeyframe(layer, path, frame[, value[, interp]])` / `removeKeyframe(layer, path, frame)` / `clearKeyframes(layer, path)`。frame は生のコンポフレーム番号で、時刻は必ず `layer->keyframeTimeAtFrame()` 経由（Insight 2026-09-17 のレイヤー・キー時刻ドメイン規約に従う）。interp 名は `WorkspaceAutomation::setKeyframe` の別名表と同一（constant/step/smooth/easein/easeout/easeinout/bezier、未知は Linear）。値省略時は現在値。追加時は Timeline 同様 `setAnimatable(true)` で昇格し `layer->changed()` を通知する。`remove`／`clear` の対象キー欠落は成功扱い（false はレイヤー／パス未解決のみ）。
 - **スライス3（列挙）**: `getKeyframes(layer, path)` → クラス名 `Keyframe` の ObjectInstance 行配列（`frame`: int64、`value`、`interp`: 文字列）。frame は `keyframeTimeScale()` へ `toFrameCount()` で戻す。
-- **Artifact 側配線**: `Artifact/src/Composition/ArtifactAbstractComposition.cppm` の `installCompositionScriptApi()` に実注入。ターゲット解決は既存 `getProperty` と同一規約（`""`/`self`/`this`/レイヤー名/`Comp/Layer`）。
+- **Artifact 側配線**: `Artifact/src/Composition/ArtifactAbstractComposition.cpp` の `installCompositionScriptApi()` に実注入。ターゲット解決は既存 `getProperty` と同一規約（`""`/`self`/`this`/レイヤー名/`Comp/Layer`）。
 - **テスト**: `tests/ArtifactCore/ArtifactScriptHostApiTest.cpp` に 4 ケース追加（登録・引数検証、不正引数の診断メッセージ、スクリプトエントリポイントからの `addKeyframe`/`hasKeyframes` 呼び出し）。
 - **未検証**: ビルド・ctest 未実行（AGENTS 制約）。キー書込みは Undo 履歴に登録しない（既存スクリプト `setProperty` と同じ直接経路）。`getKeyframes` 行の `rows[i].frame` のような Index→FieldAccess 連鎖アクセスはパーサ未検証。
 

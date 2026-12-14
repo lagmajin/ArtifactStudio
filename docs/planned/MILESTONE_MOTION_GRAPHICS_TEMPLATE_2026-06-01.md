@@ -112,7 +112,7 @@ AE Essential Graphics のモーショングラフィクステンプレート（`
 ## 関連ファイル（新規/変更）
 
 - `Artifact/include/Template/ArtifactTemplateDocument.ixx` (新規)
-- `Artifact/src/Template/ArtifactTemplateDocument.cppm` (新規)
+- `Artifact/src/Template/ArtifactTemplateDocument.cpp` (新規)
 - `Artifact/src/Template/ArtifactTemplateManager.cppm` (新規)
 - `Artifact/src/Widgets/Template/ArtifactTemplateBrowser.cppm` (新規)
 - `Artifact/src/File/ArtifactProjectPackager.cppm` ( Templates/ フォルダ追加)

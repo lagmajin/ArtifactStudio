@@ -1,10 +1,12 @@
 # Gizmo Implementation Status (2026-04-10)
 
+**最終更新:** 2026-04-11
+
 ## 対象
 
-- 2D transform gizmo: `Artifact/src/Widgets/Render/TransformGizmo.cppm`
+- 2D transform gizmo: `Artifact/src/Widgets/Render/TransformGizmo.cpp`
 - public interface: `Artifact/include/Widgets/Render/TransformGizmo.ixx`
-- composition editor host: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- composition editor host: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ## 現状サマリ
 
@@ -79,4 +81,4 @@
 
 - Scale は「現状維持ベースでノイズ削減」がよい
 - Rotate は「部分修正」ではなく見た目と hit test をまとめて再設計した方が安全
-- ImGuizmo 参照メモとして `docs/ImGuizmo_Gizmo_Structure_Analysis.md` を併読対象にする
+- ImGuizmo 参照メモとして `docs/analysis/ImGuizmo_Gizmo_Structure_Analysis.md` を併読対象にする

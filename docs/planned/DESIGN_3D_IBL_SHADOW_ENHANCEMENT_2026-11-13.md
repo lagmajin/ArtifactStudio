@@ -17,8 +17,8 @@ Phase 1 推奨（IBL → シャドウマップ → デフォーマ）を再精�
 | 分析文書の参照 | 実体（2026-11-13 確認） |
 | --- | --- |
 | `Artifact/App/shaders/PBR_PS.hlsl` | **存在しない**。3D レイヤー PBR PS は `ArtifactCore/src/Graphics/MeshRenderer.cpp` 内のインライン HLSL（`MeshPSSource`、L1490–3038）。`Artifact/App/shaders/` は paint 用ラスタライザ系で別統 |
-| `ArtifactCore/src/Transform/Light.cppm` | 実体は `ArtifactCore/src/Transform/Light.cpp`（.cppm ではない）。契約は `ArtifactCore/include/Transform/Light.ixx` |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 実体は `Artifact/src/Render/ArtifactIRenderer.cpp` + `Artifact/include/Render/ArtifactIRenderer.ixx` |
+| `ArtifactCore/src/Transform/Light.cpp` | 実体は `ArtifactCore/src/Transform/Light.cpp`（.cppm ではない）。契約は `ArtifactCore/include/Transform/Light.ixx` |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 実体は `Artifact/src/Render/ArtifactIRenderer.cpp` + `Artifact/include/Render/ArtifactIRenderer.ixx` |
 
 **既に存在する実装（設計の土台）:**
 

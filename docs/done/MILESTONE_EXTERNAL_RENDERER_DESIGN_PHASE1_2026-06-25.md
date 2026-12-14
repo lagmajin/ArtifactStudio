@@ -1,11 +1,13 @@
 # External Renderer Design Phase 1 Completion Note (2026-06-25)
 
+**最終更新:** 2026-07-09
+
 `ArtifactRenderQueueService` already contains the thin Phase 1 boundary needed for an external renderer handoff.
 
 ## What exists now
 
 - queue job JSON serialization via `toJson()` / `fromJson()`
-- external renderer job JSON generation in `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+- external renderer job JSON generation in `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 - `--job <file>` launch flow for the child renderer process
 - stdout / stderr / exit code based status handling
 - summary and cancel sidecar files for the handoff boundary

@@ -1,5 +1,7 @@
 # 性能調査・コンポジット塗りつぶし手法変更レポート
 
+**最終更新:** 2026-04-11
+
 **調査日**: 2026-04-10  
 **対象**: コンポジションエディタ性能 / ソロビュー性能 / コンポジット領域塗りつぶし / レンダーキューマネージャー性能  
 **担当**: Copilot (静的解析)
@@ -193,7 +195,7 @@ void drawCompositionBackgroundViewportSpace(...) {
 
 ### 3-3. 推奨手法変更：Composition Space 直接指定（シェーダー委譲）
 
-**座標ルール根拠（`docs/done/COORDINATE_SYSTEMS.md`）:**
+**座標ルール根拠（`docs/archived/COORDINATE_SYSTEMS.md`）:**
 
 ```
 // 描画順序

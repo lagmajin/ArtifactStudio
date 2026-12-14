@@ -1,5 +1,7 @@
 # After Effects Parity Open Questions
 
+**最終更新:** 2026-06-01
+
 > 2026-05-30
 
 ## Purpose
@@ -44,7 +46,7 @@ AE parity 調査を続けるときに、まだ答えが揃っていない論点�
 - [After Effects Parity Comparison Notes](AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md)
 - [After Effects Parity Checklist](AFTER_EFFECTS_PARITY_CHECKLIST_2026-05-30.md)
 - [After Effects Parity Handoff](AFTER_EFFECTS_PARITY_HANDOFF_2026-05-30.md)
-- [Composition Editor Zoom / Fill Misposition Bug Report](X:/Dev/ArtifactStudio/docs/bugs/BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md)
+- [Composition Editor Zoom / Fill Misposition Bug Report](../../bugs/BUG_COMPOSITION_EDITOR_ZOOM_FILL_100_PERCENT_MISPOSITION_2026-05-30.md)
 
 ## Next Step
 

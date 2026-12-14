@@ -1,5 +1,7 @@
 # マイルストーン: プロジェクトマネージャ 機能監査 (2026-07-04)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 > 作成: 2026-07-04
@@ -205,7 +207,7 @@
 - `docs/planned/MILESTONE_MULTI_PROJECT_EDITING_2026-03-27.md` — マルチプロジェクト編集
 - `docs/planned/MILESTONE_LAYER_GROUP_SYSTEM_2026-03-27.md` — レイヤーグループ
 - `docs/planned/MILESTONE_PROJECT_TEMPLATE_GALLERY_2026-06-16.md` — プロジェクトテンプレート
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm` — メイン実装 (4,272行)
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp` — メイン実装 (4,272行)
 - `Artifact/include/Widgets/ArtifactProjectManagerWidget.ixx` — インターフェース
 - `docs/WIDGET_MAP.md` — ウィジェット責務
 

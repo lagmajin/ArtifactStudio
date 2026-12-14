@@ -1540,6 +1540,14 @@
 - **次に確認すべきこと:** (a) vcpkg onnxruntime修復後に既存ツリーで再configure・ビルドが通ること。(b) synth_0候補策（PUBLIC include追加）のgraph再計数と検証ビルド。(c) MSVCレーンでのsynth数（/Zf・/MP・/experimental:module・/FI の扱いが別途必要）。(d) Artifact.exe フルビルドのwall timeとピークRAM。(e) テストexe 406本の EXCLUDE_FROM_ALL 化／feature単位統合、RenderController系142imports最小化、ハブ `.ixx` の実装逃がし（残存の大きい方から）。
 - **未検証:** Artifact.exe フルビルド、synth_0解消策、MSVCレーンgraph、-j8ピークRAM。UiTest 39失敗の根本原因カテゴリは「直接include/import不足の既存ソース問題」と特定できたが、個別TUの修正要否はユーザー作業中のため未実施。
 
+## 2026-12-15: スキャンキャッシュでconfigureを短縮、git repack完了（synthゼロ・J空き271GB）
+
+- **関連:** `Artifact/CMakeLists.txt`（partition/source-only分類とimpl分類をmtimeキャッシュ化）、`ArtifactCore/CMakeLists.txt`（GPU/Mpm importスキャンをキャッシュ化）、`docs/analysis/REPORT_BUILD_TIME_OPTIMIZATION_2026-12-11.md` §15-16。
+- **確認できた事実:** (1) configureプロファイル549万イベントの内訳は FetchContent（新規時のみ約32秒）・generate約30秒・find_package約42秒・execute_process約42秒（大半はFetchContent）・file() 約17秒・if約15秒（うちArtifactCoreのper-file全変数列挙2箇所が120万回）。(2) file(STRINGS)スキャン3系統（partition/source-only約800件、impl分類約780件×最大3regex、GPU/Mpm約501件×最大3regex）を「path+mtime」キーのバイナリ側キャッシュへ置換。Configuring 27.0秒→21.4秒（暖キャッシュ）、build.ninja全15,958 edgesが置換前と完全一致（振る舞い同一を実証）。削減幅はTIMESTAMP取得とリスト検索のオーバーヘッドのため数秒に留まる。(3) /Zi vs /Z7 の単一TU実測では差なし（clang-clでは実質同一）。(4) git repack完了: メイン44.29GB pack+loose 2,762個、branch-review pack 182MB+loose 0、mainコピーpack 44.29GB+loose 2,762個。ハードリンク共有loose約71GB（実体）はコピー毎パック合計約89GBとなり単体では増えたが、到達不能分のpruneと旧ツリー削除でJ:空きは271GBまで回復。(5) MotionPath剪定は前提PCM（Impl）のSLoc枯渇で検証不能のまま（2.14GB/99%使用）。対象TU群は全て作業中のため未着手。
+- **価値または懸念:** configureの残りはgenerate（graph規模）とfind_package（Qt設定の再評価）が支配的で、テスト統合以外に大きな伸びしろは薄い。キャッシュ方式はmtime粒度（1秒）のため、configure直前の同一秒内編集を取りこぼす余地はあるが、実害は次回configureで自己回復する。
+- **次に確認すべきこと:** (a) テストexeのfeature単位統合（406→数十）によるgenerate/リンク時間の削減。(b) §12のTU分割完了後にRenderController系imports最小化を再開。(c) 残存判断材料（Agent-MSVC 148GB、mainコピー約49GB、StabilityMatrix 48GB）はユーザーの利用状況判断待ち。
+- **未検証:** Artifact.exe フルビルド（SLoc TU残存でブロック中）、MSVCレーンgraph、-j8ピークRAM、テスト統合時の衝突有無。
+
 ## 2026-12-11: Media Foundation 保守的整備 — 死骸スタブ削除とCOM解放バグ修正
 
 - **関連:** `ArtifactCore/include/Codec/MFFrameExtractor.ixx`、`src/Codec/MFFrameExtractor.cpp`、削除した `include/Codec/MFEncoder.ixx` / `src/Codec/MFEncoder.cpp`、`cmake/ArtifactCoreSources.cmake`、`cmake/ArtifactCoreModuleReferences.cmake`、ルート `CMakeLists.txt`。利用側は `ArtifactCore/src/Media/MediaPlaybackController.cpp`（MFバックエンド）と `Artifact/src/Worker/ArtifactProxyWorker.cpp` の独立MFトランスコード。
@@ -1791,3 +1799,36 @@
 - **価値または懸念:** 判定方法の精度（BOMや通常TUの扱い）が掃除範囲を直接左右する。再監査のたびに判定側の盲点が解消対象を増やしており、今後も「ブロック理由の内訳」を種別に見ることが重要。
 - **次に確認すべきこと:** (a) ビルド許可後のコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後に残り77件を再実行する（手順とスクリプトは一時領域に残存）。(c) 保存側93件の精査（同期ヘルパー経由分の切り分け／所有型移行の判断）。(d) `NamedVector<T>`/`Array<T>` の中核非テンプレート化の設計。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は作業状態の確認、トークン走査、importグラフ到達性、BOM保持と挿入位置、差分形状の確認のみ。
+
+## 2026-12-15: テスト統合トライアル（ArtifactCore系153件→1exe）— 機構は正しく、失敗は既存ツリー破損が原因
+
+- **関連:** `tests/CMakeLists.txt`（artifact_add_test の GROUP オプション＋artifact_finalize_test_group）、`tests/ArtifactCore/CMakeLists.txt`（153件へ GROUP 指定、末尾でfinalize）、`docs/analysis/REPORT_BUILD_TIME_OPTIMIZATION_2026-12-11.md` §17。
+- **確認できた事実:** (1) buildPreset の `targets` フィールドがCMake 4.4.4で利用可能であることを最小実験で実証（指定ターゲットのみビルド）。(2) GROUP化した153件について、configure成功・ctest総件数530件で個別エントリ名保持（-Rで確認）・alias経由のビルド名互換を確認。graphはexeリンクedges 402→255、総edges 15,958→15,217。(3) グループ内 Suite.Case の重複登録は0件（158ソース走査）。(4) グループexeのビルドは既存破損（Core側3TU失敗＋PCM cascade）で完走せず、グループ外の単体テストも同一3件で失敗することを対照確認したため、失敗は統合起因ではない。リンク時のシンボル衝突は未検証（リンク未到達）。
+- **価値または懸念:** テスト一括ビルド時のリンクは153本分→1本になる一方、個別テストの初回ビルドはグループ全体（158 TU）のコンパイルを伴う。Rasterizer群（59件）・AppRuntime群（48件）への展開は同機構で可能だが、リンク検証が済んでから行うべき。
+- **次に確認すべきこと:** ツリーが再びビルド可能になった時点でグループexeのリンクを検証し、衝突があれば該当ファイルをGROUPから外す。MotionPath等のimport剪定はImpl PCM生成の回復が前提（SLoc分割の進展待ち）。
+- **未検証:** グループexeのリンク・実行（既存破損で未到達）。Artifact.exe フルビルド。MSVCレーンでの統合動作（機構は共通だが未検証）。
+
+## 2026-12-15: グループ統合トライアル第2ラウンド — 前提3件を修正、残存は作業中リファクタの既存破損のみ
+
+- **関連:** `tests/CMakeLists.txt`（GROUP機構）、`tests/ArtifactCore/CMakeLists.txt`（153件グループ化+finalize）、`ArtifactCore/CMakeLists.txt`（ArtifactFunction所有権をEnvironment側へ）、`ArtifactCore/src/ImageProcessing/{EdgeEcho,MotionTrail}.cpp`（`<memory>`追加）、レポート§17.4。
+- **確認できた事実:** (1) グループビルド失敗57件の内訳は「split所有モジュール未検出」33件＋「既存ソースエラー」24件で、グループ固有のエラーは0件（対照の単体ビルドでも同一のCore依存失敗を再現）。(2) グループexeへ全ArtifactCore split libをリンクするようfinalizeを変更したところ、失敗は21件まで減少（残りはImageProcessing partitionへのdot形式import 13件、作業中split側2件、テストソース側API漂移5件、全て単体でも失敗する既存破損）。(3) 前提修正として TokenExpansion のモジュール解決（所有権移動で循環解消、単体ビルド成功確認）と `<memory>` 不足2件を修正した。(4) リンク到達には至らずシンボル衝突の有無は未検証。Suite.Case重複は0件を事前確認済み。
+- **価値または懸念:** 統合機構自体（configure・ctest登録・alias・graph削減 −147リンクedges）は検証済みで、残る検証は「ツリー復旧後の初回リンク」のみ。ImageProcessing系テストのdot形式importはpartition宣言との不整合で、モジュール再構成側の修正が必要（テスト側か宣言側かはリファクタ方針次第）。
+- **次に確認すべきこと:** ツリーがビルド可能になった時点でグループexeをリンク・実行し、衝突があれば該当ファイルをGROUPから外す。Rasterizer/AppRuntime群への展開はその後。MotionPath等のimport剪定はImpl PCM生成の回復が前提。
+- **未検証:** グループexeのリンク・実行、Artifact.exeフルビルド、MSVCレーンでのGROUP動作。
+
+
+## 2026-12-15: テスト統合の本格適用と検証（Core群リンク成功、Rasterizer/AppRuntime群を展開）
+
+- **関連:** 	ests/CMakeLists.txt（GROUP機構）、	ests/ArtifactCore/CMakeLists.txt（153件→123件グループ化+finalize）、	ests/Artifact/CMakeLists.txt（Rasterizer 59件+AppRuntimeクリーン20件をグループ化）、ArtifactCore/CMakeLists.txt（ArtifactFunction所有権移動）、ArtifactCore/cmake/ArtifactCoreSources.cmake（未使用スタブShapePath.ixx除外、AnamorphicFlare.cpp未登録分の登録）、レポート§17-18。
+- **確認できた事実:** (1) グループexe（123件分・82MB）のリンクが成功し重複シンボル無し。実行もTimeCodeTest.*で12/13通過（残1件は既存失敗）、ctestサンプル3件通過。リンク時間はグループ1回18秒（単体再リンク7秒×150本相当と比較して大幅短縮）。(2) ThreadPoolContractTestのハングは単体化しても再現する既存破損と確定（GROUP指定は復旧済み）。(3) Rasterizer群はモジュール再構成に伴う既存のimport不整合（partitionへのdot形式import等）で失敗し、単体でも同一失敗を確認。AppRuntime群はImpl SLoc枯渇でビルド検証不能。(4) 前提修正としてTokenExpansionの循環解消（所有権移動）と<memory>不足2件、テスト側import修正18件を適用。
+- **価値または懸念:** 統合の恩恵（リンクedges 402→205、Testsビルド時のリンク時間短縮）は確定したが、残存失敗の一部（実行時失敗）は単体対照が未実施のものがあり、統合による静的初期化影響の可能性を完全には排除できない。ツリー復旧後の初回Testsビルドで最終確認が要る。
+- **次に確認すべきこと:** ツリー復旧後に ArtifactAllTests 全体をビルド・ctestし、失敗が単体時と同一集合かを確認。MotionPath等のimport剪定はImpl PCM生成の回復が前提。
+- **未検証:** Rasterizer/AppRuntimeグループexeのリンク・実行（既存破損とSLocで未到達）。MSVCレーンでのGROUP動作。
+
+## 2026-12-15: MSVCレーンでRasterizerグループexeのリンク成功（AppRuntimeはユーザー作業中3TUで停止）
+
+- **関連:** `ArtifactCore/CMakeLists.txt`（Core.ArtifactFunction所有権をEnvironment側へ＋loop1/loop2 provider分岐＋未スキャン実装10件への明示参照ブロック＋ハンド分岐3件）、`tests/CMakeLists.txt`（finalizeのEffects closure拡張）、`tests/Artifact/CMakeLists.txt`（PixelSort/Decal/Glow系のグループ除外）、テストソース修正11ファイル、レポート§19。
+- **確認できた事実:** (1) MSVCスクラッチで Rasterizerグループexe（85.9MB）のリンクが成功し重複シンボルなし。ctestはグループ48エントリ中23合格/25実行時失敗（主にtemporal系の数値アサーション）。(2) AppRuntimeグループはテストTU全てコンパイル可になったが、リンクはユーザー編集中の3製品TU（AppMain.cpp/ArtifactAbstractLayerImpl.cpp/RenderControllerImpl.cpp）の失敗で停止。(3) ArtifactFunction所有権移動はClang新規ツリーでもスポットビルド成功し、両レーンで安全。(4) MSVCでは WinPixEventRuntime.dll が exe隣へコピーされず PATH前置が必要（単体でも同一の既存環境問題とみられる）。
+- **価値または懸念:** テスト統合はMSVCレーンでもリンク検証まで到達した。Rasterizerの実行時失敗25件は、モジュール移行で単体ビルド自体が不可能だったテスト側の期待値陳腐化の可能性が高く、製品側の意図確認なしにテストを直すべきではない。
+- **次に確認すべきこと:** ユーザー作業中の3TU復旧後にAppRuntimeグループをリンク・実行。ClangレーンでのRasterizerグループ再検証（closure拡張はレーン共通だが未確認）。
+- **未検証:** AppRuntimeグループexeのリンク・実行、ClangレーンでのRasterizerグループリンク、ArtifactAllTests全体ビルド（ユーザーWIPに依存）。

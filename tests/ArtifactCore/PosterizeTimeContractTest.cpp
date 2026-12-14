@@ -4,7 +4,8 @@
 #include <limits>
 #include <type_traits>
 
-import ImageProcessing.PosterizeTime;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

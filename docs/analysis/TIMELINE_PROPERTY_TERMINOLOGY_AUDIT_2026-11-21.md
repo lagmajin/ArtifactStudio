@@ -61,7 +61,7 @@ Timeline のキー状態・選択概要が非表示であることを維持し�
 ## 根拠ファイル
 
 - `docs/WIDGET_MAP.md`
-- `docs/planned/REPO_WIDE_UI_CONSISTENCY_AUDIT_2026-06-11.md`
+- `docs/archived/REPO_WIDE_UI_CONSISTENCY_AUDIT_2026-06-11.md`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`

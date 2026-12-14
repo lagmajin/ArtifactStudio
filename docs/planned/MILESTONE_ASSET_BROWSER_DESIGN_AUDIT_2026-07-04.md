@@ -1,5 +1,7 @@
 # マイルストーン: アセットブラウザー デザイン監査 (2026-07-04)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 > 作成: 2026-07-04
 > 元依頼: 「アセットブラウザーのデザインをもっと見やすくできるか、問題点は？」
@@ -31,7 +33,7 @@
 - Phase 6「メタデータ表示を owner-draw 化」は完了とあるが、File Details は依然 QLabel。依存関係グラフ等は不在。
 
 ### 参照
-- `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` Phase 0, Phase 6
+- `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` Phase 0, Phase 6
 
 ---
 
@@ -45,7 +47,7 @@
 - **ホバープレビューが粗い**: 300ms遅延 popup は実装済みだが、`generateThumbnail()` 直呼びで重い。キャッシュ最適化未了。動画/音声プレビュー未対応。
 
 ### 参照
-- `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` Phase 1, Phase 2, Phase 3
+- `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` Phase 1, Phase 2, Phase 3
 - `docs/planned/MILESTONE_ASSET_BROWSER_HOVER_PREVIEW_2026-06-28.md` — Next Slice に軽量化タスク記載
 
 ---
@@ -104,7 +106,7 @@
 
 ## 関連文書
 
-- `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` — Phase 0〜6 の全体計画
+- `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` — Phase 0〜6 の全体計画
 - `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT_2026-04-01.md` — Phase 1〜3 の詳細計画
 - `docs/planned/MILESTONE_ASSET_BROWSER_LEFT_PANE_HUB_2026-04-23.md` — 左ペイン Hub 構想
 - `docs/planned/MILESTONE_ASSET_BROWSER_HOVER_PREVIEW_2026-06-28.md` — ホバープレビュー (M-AB-4)
@@ -114,9 +116,9 @@
 - `docs/planned/MILESTONE_ASSET_BROWSER_RELINK_WORKFLOW_2026-06-28.md` — 再リンク (M-AB-10)
 - `docs/planned/MILESTONE_ASSET_BROWSER_SEQUENCE_GROUPING_2026-03-31.md` — シーケンス (M-AB-2)
 - `docs/planned/MILESTONES_BACKLOG.md` — 全体バックログ
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` — メイン実装 (3,500行)
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` — メイン実装 (3,500行)
 - `Artifact/include/Widgets/ArtifactAssetBrowser.ixx` — インターフェース
-- `Artifact/src/Asset/AssetMenuModel.cppm` — アイテムモデル
+- `Artifact/src/Asset/AssetMenuModel.cpp` — アイテムモデル
 - `docs/WIDGET_MAP.md` — ウィジェット責務マップ
 
 ---

@@ -1,5 +1,7 @@
 # Matte / Blend Compositing Evaluation Order
 
+**最終更新:** 2026-07-05
+
 **作成日:** 2026-07-03
 **対象:** `ArtifactCompositionRenderController.cppm` (GPU path), `ArtifactCompositionViewDrawing.cppm` (CPU path)
 

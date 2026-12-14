@@ -1,5 +1,7 @@
 # FFmpeg 音声動画同時出力 設計書
 
+**最終更新:** 2026-04-19
+
 作成日: 2026-04-18
 推定工数: 4時間
 影響範囲: `ArtifactRenderQueueService.cppm`

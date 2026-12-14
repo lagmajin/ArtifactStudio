@@ -1,5 +1,7 @@
 # Project File Validation / Spell Check Milestone
 
+**ステータス:** In Progress
+
 `ArtifactProject` が持つ project data に対して、名前の typo や表記ゆれ、禁止語、参照切れを検出するための validation milestone.
 
 **最終更新:** 2026-08-15
@@ -24,11 +26,11 @@
 
 ## Scope
 
-- `Artifact/src/Project/ArtifactProjectHealthChecker.cppm`
-- `Artifact/src/Widgets/ArtifactProjectHealthDashboard.cppm`
-- `Artifact/src/Project/ArtifactProject.cppm`
-- `Artifact/src/Project/ArtifactProjectManager.cppm`
-- `Artifact/src/Project/ArtifactProjectImporter.cppm`
+- `Artifact/src/Project/ArtifactProjectHealthChecker.cpp`
+- `Artifact/src/Widgets/ArtifactProjectHealthDashboard.cpp`
+- `Artifact/src/Project/ArtifactProject.cpp`
+- `Artifact/src/Project/ArtifactProjectManager.cpp`
+- `Artifact/src/Project/ArtifactProjectImporter.cpp`
 
 ## Non-Goals
 

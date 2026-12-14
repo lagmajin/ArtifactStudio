@@ -1,5 +1,7 @@
 # コンポジションのネスト表示改善
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **マイルストーン**: M-CO-2 Composition Nesting Display Enhancement
 **作成日**: 2026-04-10

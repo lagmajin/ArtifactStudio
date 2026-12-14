@@ -1,5 +1,9 @@
 # Random / Noise Helper Proposal (ArtifactCore) — 2026-06-16
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-06-17
+
 **Author**: CommandCode (dev/commandcode-2026-06-16 worktree)
 **Status**: Proposal (未着手)
 **Target**: `ArtifactCore/include/Math/**`, `ArtifactCore/include/Particle/**`, `ArtifactCore/include/Script/Expression/**`
@@ -502,8 +506,8 @@ public:
 - 既存: `ArtifactCore/include/ImageProcessing/OpenCV/Noise.ixx` (Gaussian/Uniform/Salt&Pepper/Perlin/FilmGrain)
 - 既存: `ArtifactCore/include/Utils/Id.ixx` (boost::uuids v4 のみ)
 - 既存: `ArtifactCore/include/Particle/ParticleSystem.ixx` (mt19937 + rand() 混在)
-- 既存: `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cppm` (random/noise/wiggle のみ、gaussRandom なし)
+- 既存: `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cpp` (random/noise/wiggle のみ、gaussRandom なし)
 - 既存 GPU: `ArtifactCore/include/Graphics/Shader/Compute/HLSL/ProceduralTexture.ixx` (splitmix32)
-- 既存 GPU: `ArtifactCore/src/Graphics/ParticleCompute.cppm` (iq hash33)
+- 既存 GPU: `ArtifactCore/src/Graphics/ParticleCompute.cpp` (iq hash33)
 - 既存テスト: `tests/ArtifactCore/UtilsTest.cpp` (乱数テストなし)
 - 既存 CMake: `ArtifactCore/CMakeLists.txt` (GLOB_RECURSE 自動収集)

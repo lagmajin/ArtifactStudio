@@ -1,15 +1,17 @@
 # M-RIG-2 IK/FK Switch + Pole Vector Viewport Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-07-07
 **最終更新:** 2026-08-15
 ステータス: Rig core／骨表示・選択・FK相当ドラッグは実装済み、IK/FK切替とPole Vector UIが未完了
 対象: `ArtifactCore/include/Rig/Rig2D.ixx`,
-      `ArtifactCore/src/Rig/Rig2D.cppm`,
+      `ArtifactCore/src/Rig/Rig2D.cpp`,
       `ArtifactCore/include/Rig/RigController2D.ixx` (計画),
       `ArtifactCore/src/Rig/RigController2D.cppm` (計画),
-      `Artifact/src/Layer/ArtifactAbstract2DLayer.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
-      `Artifact/src/Widgets/Render/TransformGizmo.cppm`
+      `Artifact/src/Layer/ArtifactAbstract2DLayer.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
+      `Artifact/src/Widgets/Render/TransformGizmo.cpp`
 位置づけ: 既存の `Rig2D`（Bone2D 階層 + TwoBoneIK + CCD IK）をビューポート直接操作に接続し、
           Maya 風の IK/FK 切替とポールベクトルハンドル編集を実現する。
 参照:
@@ -17,7 +19,7 @@
 - `ArtifactCore/docs/MILESTONE_2D_RIG_SYSTEM_2026-04-15.md`（Phase 1-5 設計）
 - `docs/planned/2D_RIG_CORE_CONTRACT_2026-04-29.md`（ID ベース骨操作 API, JSON 保存復元済み）
 - `ArtifactCore/include/ImageProcessing/OpenCV/OpenCVPuppetEngine.ixx`
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`（ギズモ描画パターン）
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`（ギズモ描画パターン）
 - `docs/planned/MILESTONE_VIEWPORT_DESIGN_AUDIT_2026-07-04.md`（Puppet Tool ⚠️）
 
 ---
@@ -61,7 +63,7 @@ CCD IK (`solveCCDIK()`)、制約（Parent, MapRange, Aim, TwoBoneIK）、
 | `TwoBoneIKConstraint2D` | `Rig2D.ixx:339` | upper/lower/effector/target bone + poleAngle |
 | `RigControl2D` | `Rig2D.ixx:102` | Slider, Point, Angle コントロール |
 | `RigController2D` | `MILESTONE_2D_RIG_SYSTEM` Phase 2 設計 | Joystick 'n Sliders 相当。未実装 |
-| `TransformGizmo` | `Artifact/src/Widgets/Render/TransformGizmo.cppm` | 2D 変形ギズモ。ドラッグハンドル描画パターン |
+| `TransformGizmo` | `Artifact/src/Widgets/Render/TransformGizmo.cpp` | 2D 変形ギズモ。ドラッグハンドル描画パターン |
 | `Bone2D::evaluate(time)` | `Rig2D.ixx:83` | 評価入口。現時点では静的ローカル変換を返す |
 
 ### 2.2 不足

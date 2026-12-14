@@ -1,5 +1,7 @@
 # Timeline Right Pane Keyframe Edit Refinement
 
+**最終更新:** 2026-07-09
+
 **Date**: 2026-05-23
 **Status**: Completed
 **Window**: Next 1-2 weeks
@@ -44,11 +46,11 @@ Progress note:
 - `Artifact/include/Widgets/ArtifactTimelineWidget.ixx`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 - `Artifact/include/Widgets/Timeline/ArtifactTimelineTrackPainterView.ixx`
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cppm`
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cpp`
 - `Artifact/include/Widgets/Timeline/ArtifactTimelineKeyframeModel.ixx`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - 必要に応じて `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 
 ## Out Of Scope
@@ -204,9 +206,9 @@ Done when:
 
 1. `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 2. `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
-3. `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cppm`
-4. `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
-5. `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cppm`
+3. `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cpp`
+4. `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
+5. `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cpp`
 
 ### Recommended Order
 
@@ -230,8 +232,8 @@ Done when:
 
 ## Related Docs
 
-- [MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md)
-- [MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md)
-- [MILESTONE_TIMELINE_TRANSFORM_KEYFRAME_EDITING_2026-04-12.md](/x:/Dev/ArtifactStudio/Artifact/docs/MILESTONE_TIMELINE_TRANSFORM_KEYFRAME_EDITING_2026-04-12.md)
-- [MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03.md)
-- [MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md](/x:/Dev/ArtifactStudio/docs/done/MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md)
+- [MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md](MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md)
+- [MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md](MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md)
+- [MILESTONE_TIMELINE_TRANSFORM_KEYFRAME_EDITING_2026-04-12.md](../../Artifact/docs/archived/MILESTONE_TIMELINE_TRANSFORM_KEYFRAME_EDITING_2026-04-12.md)
+- [MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03.md](../planned/MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03.md)
+- [MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md](MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md)

@@ -1,5 +1,7 @@
 # Opacity Property UI Update Issue
 
+**最終更新:** 2026-04-05
+
 **Issue ID**: `LAYER_OPACITY_UI_UPDATE_20260405`  
 **Severity**: Medium  
 **Status**: Investigating  

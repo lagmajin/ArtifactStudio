@@ -1,5 +1,7 @@
 # UI Theme System / Studio Skin Milestone (2026-03-30)
 
+**最終更新:** 2026-06-27
+
 `QSS` に責務を寄せすぎず、`Artifact` 全体の見た目を意味ベースのテーマ値で管理するためのマイルストーン。
 `Maya / Blender / Modo / DaVinci Resolve` のような制作ツールにある「暗めの作業面」「明確な選択状態」「大きめの情報面」という方向性を参考にしつつ、
 アプリ独自の配色・余白・階層を持つ `studio skin` を作る。

@@ -139,13 +139,13 @@ MFR を安全に使えるようにする。
 
 ## Related
 
-- `docs/planned/MILESTONE_RENDER_QUEUE_GPU_BACKEND_2026-04-03.md`
-- `docs/planned/MILESTONE_INTEGRATED_RENDERING_ENGINE_2026-03-28.md`
-- `docs/planned/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md`
+- `docs/archived/MILESTONE_RENDER_QUEUE_GPU_BACKEND_2026-04-03.md`
+- `docs/archived/MILESTONE_INTEGRATED_RENDERING_ENGINE_2026-03-28.md`
+- `docs/archived/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md`
 - `docs/planned/MILESTONE_RENDERING_PERFORMANCE_2026-03-28.md`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `ArtifactCore/src/Image/FFmpegEncoder.cppm`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `ArtifactCore/src/Image/FFmpegEncoder.cpp`
 
 ## Current Status
 

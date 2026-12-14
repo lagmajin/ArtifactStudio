@@ -1,5 +1,9 @@
 # String Helper Proposal (ArtifactCore) — 2026-06-16
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-06-17
+
 **Author**: CommandCode (dev/commandcode-2026-06-16 worktree)
 **Status**: Proposal (未着手)
 **Target**: `ArtifactCore/include/Utils/**` 配下

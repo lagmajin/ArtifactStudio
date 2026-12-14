@@ -1,5 +1,7 @@
 # Blender 風ショートカットシステム 調査レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 調査完了  
 **関連コンポーネント:** InputOperator, ActionManager, KeyMap, InputBinding
@@ -567,7 +569,7 @@ inputOp->addKeyMap("Macro", "Global")->addBinding(
 ## 関連ドキュメント
 
 - `ArtifactCore/include/UI/InputOperator.ixx` - コア定義
-- `ArtifactCore/src/UI/InputOperator.cppm` - 実装
+- `ArtifactCore/src/UI/InputOperator.cpp` - 実装
 - `ArtifactCore/include/UI/StandardActions.ixx` - 標準アクション
 - `docs/planned/MILESTONE_MENU_APP_INTEGRATION_2026-03-27.md` - メニュー統合
 

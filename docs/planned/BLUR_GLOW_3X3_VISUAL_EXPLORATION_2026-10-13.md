@@ -1,5 +1,7 @@
 # Blur and Glow 3×3 Visual Exploration Implementation Plan
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-11-24
 
 > 2026-10-13 時点の未実装案。旧開発ブランチの設計意図を保存するために収録した。実装パス、既存 API、評価手順は着手時に現行ツリーで確認する。
@@ -14,11 +16,11 @@
 
 ## Findings and implementation constraints
 
-- Blur’s public effect is declared in `Artifact/include/Effects/Blur/BlurEffect.ixx`; its implementation is `Artifact/src/Effects/Blur/BlurEffect.cppm`. Tunable user-facing properties include `Radius` (0.1–2048 px, soft range 0.1–128), `Strength` (0–1), `Iterations` (1–16), `Mode` (Gaussian/Edge Preserving), `Edge Threshold` (0–1), and `Premultiplied Alpha`. Radius is the best first axis; optionally pair Radius with Strength. Preserve the effect’s exact property names and use typed property metadata/ranges.
+- Blur’s public effect is declared in `Artifact/include/Effects/Blur/BlurEffect.ixx`; its implementation is `Artifact/src/Effects/Blur/BlurEffect.cpp`. Tunable user-facing properties include `Radius` (0.1–2048 px, soft range 0.1–128), `Strength` (0–1), `Iterations` (1–16), `Mode` (Gaussian/Edge Preserving), `Edge Threshold` (0–1), and `Premultiplied Alpha`. Radius is the best first axis; optionally pair Radius with Strength. Preserve the effect’s exact property names and use typed property metadata/ranges.
 - Blur has a legacy GPU implementation with `Flush()`/`WaitForIdle()` readback code and explicit comments warning against widening its supported resident-GPU path. GPU routing is restricted to premultiplied Gaussian blur, full strength, sigma < 3, and capacity-limited passes. **Do not implement candidate previews by calling the legacy GPU effect per tile.** Use bounded CPU preview evaluation initially or a validated existing resident render route; keep expensive renders off the GUI thread and cancel stale work.
-- Glow’s property contract is in `Artifact/src/Effects/Glow/GlowEffect.cppm`. `baseSigma` is displayed as “Radius” (0.1–128 px); other useful axes are `glowGain`/“Intensity” (0–10), `layerCount` (1–16), `sigmaGrowth` (0.1–4), `baseAlpha`, and `alphaFalloff`. Glow CPU preview computation is OpenCV Gaussian blur over each layer; its legacy GPU path also performs blocking readback. Keep candidates bounded and use CPU preview rendering for initial support.
-- `ArtifactEffectService::setEffectProperty` in `Artifact/src/Service/ArtifactEffectService.cppm` validates properties, pushes individual undo commands, marks the layer Effect-dirty, and publishes change events. Calling it nine times while generating candidates would mutate the project and pollute undo history. Add a batch apply service operation that validates every field first, stores all old values, applies atomically/rolls back on error, and records **one** undo command for the full chosen candidate. Reuse existing dirty/event semantics once after successful apply.
-- Property UI lives in `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` (declaration `Artifact/include/Widgets/ArtifactPropertyWidget.ixx`). The composition preview/render controller is `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` (`markRenderDirty()` and render tick). Prefer a dedicated dialog/widget launched from the focused effect property group; do not embed the 3×3 lifecycle in the monolithic composition render controller.
+- Glow’s property contract is in `Artifact/src/Effects/Glow/GlowEffect.cpp`. `baseSigma` is displayed as “Radius” (0.1–128 px); other useful axes are `glowGain`/“Intensity” (0–10), `layerCount` (1–16), `sigmaGrowth` (0.1–4), `baseAlpha`, and `alphaFalloff`. Glow CPU preview computation is OpenCV Gaussian blur over each layer; its legacy GPU path also performs blocking readback. Keep candidates bounded and use CPU preview rendering for initial support.
+- `ArtifactEffectService::setEffectProperty` in `Artifact/src/Service/ArtifactEffectService.cpp` validates properties, pushes individual undo commands, marks the layer Effect-dirty, and publishes change events. Calling it nine times while generating candidates would mutate the project and pollute undo history. Add a batch apply service operation that validates every field first, stores all old values, applies atomically/rolls back on error, and records **one** undo command for the full chosen candidate. Reuse existing dirty/event semantics once after successful apply.
+- Property UI lives in `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` (declaration `Artifact/include/Widgets/ArtifactPropertyWidget.ixx`). The composition preview/render controller is `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` (`markRenderDirty()` and render tick). Prefer a dedicated dialog/widget launched from the focused effect property group; do not embed the 3×3 lifecycle in the monolithic composition render controller.
 - Existing tests include `tests/Artifact/SpatialImageEffectContractTest.cpp` and CMake registration in `Artifact/CMakeLists.txt`/`tests/Artifact/CMakeLists.txt`; the focused image-effect harness is `tests/ImageEffects/CMakeLists.txt`, but it currently registers a fixed set and no direct Blur/Glow contract test. Standard test setup is `cmake --build <build> --target <test>` and `ctest --test-dir <build> -R <test> --output-on-failure`. `out/build/x64-Debug-Agent` exists but cache has `ARTIFACT_BUILD_TESTS=OFF` and `ARTIFACT_ENABLE_IMAGE_EFFECT_TESTS=OFF`; inspect/configure an isolated test build before relying on it.
 - Repository already contains `plans/` with milestone documents; use `plans/` rather than the skill-default `.hermes/plans/` to match project convention. The repository had pre-existing local modifications at inspection time; implementation must preserve them and limit edits to the feature/test files below.
 
@@ -43,8 +45,8 @@
 - `tests/Artifact/BlurEffectContractTest.cpp` and `tests/Artifact/GlowEffectContractTest.cpp` — CPU effect behavior/property contracts if coverage is not added to existing spatial test.
 
 ### Likely modifications
-- `Artifact/include/Widgets/ArtifactPropertyWidget.ixx`, `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` — expose Explore action only for Blur/Glow effect groups; pass stable layer/effect identity and editor context.
-- `Artifact/include/Service/ArtifactEffectService.ixx`, `Artifact/src/Service/ArtifactEffectService.cppm` — atomic batch validation/apply API and undo behavior, or keep service API in a new focused service.
+- `Artifact/include/Widgets/ArtifactPropertyWidget.ixx`, `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` — expose Explore action only for Blur/Glow effect groups; pass stable layer/effect identity and editor context.
+- `Artifact/include/Service/ArtifactEffectService.ixx`, `Artifact/src/Service/ArtifactEffectService.cpp` — atomic batch validation/apply API and undo behavior, or keep service API in a new focused service.
 - `Artifact/CMakeLists.txt` — add module sources to the correct source manifest/target ownership and ensure Qt Widgets links are present.
 - `tests/Artifact/CMakeLists.txt` — register the new contract target(s), test labels.
 - `tests/ImageEffects/CMakeLists.txt` — register standalone Blur/Glow CPU contract tests in the focused harness if they can link without app startup.
@@ -86,7 +88,7 @@
 **Objective:** Apply the selected set of candidate values as one validated undoable edit.
 
 **Files:**
-- Modify: `Artifact/include/Service/ArtifactEffectService.ixx`, `Artifact/src/Service/ArtifactEffectService.cppm`, or add a focused batch command implementation.
+- Modify: `Artifact/include/Service/ArtifactEffectService.ixx`, `Artifact/src/Service/ArtifactEffectService.cpp`, or add a focused batch command implementation.
 - Test: service/undo contract test under `tests/Artifact/`.
 
 **Steps:**
@@ -101,7 +103,7 @@
 
 **Files:**
 - Create: `Artifact/include/Widgets/EffectVariationExplorer.ixx`, `Artifact/src/Widgets/EffectVariationExplorer.cppm`.
-- Modify: `Artifact/include/Widgets/ArtifactPropertyWidget.ixx`, `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`, `Artifact/CMakeLists.txt`.
+- Modify: `Artifact/include/Widgets/ArtifactPropertyWidget.ixx`, `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`, `Artifact/CMakeLists.txt`.
 
 **Steps:**
 1. Add a 3×3 accessible grid, candidate value labels, loading/error placeholders, selected-state indication, selected parameter/range controls, and buttons for Refine, Apply, Cancel.

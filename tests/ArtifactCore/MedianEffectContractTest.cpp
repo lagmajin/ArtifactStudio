@@ -4,7 +4,8 @@
 #include <array>
 #include <cstddef>
 
-import ImageProcessing.Median;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

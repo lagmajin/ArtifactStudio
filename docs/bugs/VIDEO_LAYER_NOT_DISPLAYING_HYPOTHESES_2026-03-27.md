@@ -1,5 +1,7 @@
 # ArtifactVideoLayer 表示されない問題 仮説レポート (2026-03-27)
 
+**最終更新:** 2026-03-28
+
 **作成日:** 2026-03-27  
 **ステータス:** 調査中  
 **関連コンポーネント:** ArtifactVideoLayer, MediaPlaybackController, CompositionRenderController
@@ -323,11 +325,11 @@ if (decoded.isNull()) {
 
 | ファイル | 行 | 内容 |
 |---------|-----|------|
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 256-320 | `loadFromPath()` |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 400-470 | `decodeCurrentFrame()` |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 746-780 | `draw()` |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 537-559 | VideoLayer 描画 |
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | 730-735 | `getVideoFrameAtFrameDirect()` |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 256-320 | `loadFromPath()` |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 400-470 | `decodeCurrentFrame()` |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 746-780 | `draw()` |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 537-559 | VideoLayer 描画 |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | 730-735 | `getVideoFrameAtFrameDirect()` |
 
 ---
 

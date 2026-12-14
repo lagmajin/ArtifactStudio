@@ -1,11 +1,13 @@
 # M-XR-1 VR / XR Support Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-06-16
 **最終更新:** 2026-08-15
 ステータス: Cameraのstereo preview基盤は部分実装、OpenXR／HMD／6DoF controllerは未実装
-対象: `Artifact/src/Widgets/Render/Artifact3DModelViewer.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
-      `Artifact/src/Render/ArtifactIRenderer.cppm`,
+対象: `Artifact/src/Widgets/Render/Artifact3DModelViewer.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
+      `Artifact/src/Render/ArtifactIRenderer.cpp`,
       `Artifact/src/Composition/ArtifactCameraLayer.cppm`,
       `ArtifactCore/include/Transform/Camera.ixx`,
       `ArtifactCore/src/Transform/Camera.ixx`,

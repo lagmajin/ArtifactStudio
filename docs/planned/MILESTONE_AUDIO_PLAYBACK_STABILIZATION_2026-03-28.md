@@ -1,5 +1,7 @@
 # マイルストーン: Audio Playback Stabilization
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 ステータス: Phase 1〜2／4 基盤実装済み、Phase 3 sample rate 正規化・Phase 4 診断スナップショット静的実装済み（channel 契約・実機検証待ち）
 
@@ -51,13 +53,13 @@ Audio playback を、素材や再生開始タイミングの差に対してよ�
 
 ## 既存資産
 
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
-- `ArtifactCore/src/Audio/AudioRenderer.cppm`
-- `ArtifactCore/src/Audio/AudioRingBuffer.cppm`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
+- `ArtifactCore/src/Audio/AudioRenderer.cpp`
+- `ArtifactCore/src/Audio/AudioRingBuffer.cpp`
 - `ArtifactCore/src/Audio/QtAudioBackend.cppm`
 - `ArtifactCore/src/Audio/WASAPIDevice.cppm`
-- `Artifact/src/Layer/ArtifactAudioLayer.cppm`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+- `Artifact/src/Layer/ArtifactAudioLayer.cpp`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
 - `Artifact/docs/MILESTONE_AUDIO_ENGINE_2026-03.md`
 - `docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md`
 

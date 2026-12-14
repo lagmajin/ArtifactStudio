@@ -7,7 +7,7 @@
 ## 背景 (コード確認済み)
 
 - 連鎖の実態はCPU画像渡し: `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm:222-251` の `applyRasterizerEffects` が QImage→cv::Mat→CPU画像→段毎 `applyConfigured(current, next)` →QImage に戻す。GPU対応段も内部で都度アップロード＋読み戻す。
-- 読み戻しの正体: `CopyTexture → Flush → WaitForIdle → Map` (`Artifact/src/Effects/Blur/BlurEffect.cppm:146-174`, 共有ヘルパー `Artifact/src/Effect/ArtifactCreativeEffects.cppm` の readback 部も同型)。毎フレームのパイプライン停止になる。
+- 読み戻しの正体: `CopyTexture → Flush → WaitForIdle → Map` (`Artifact/src/Effects/Blur/BlurEffect.cppm:146-174`, 共有ヘルパー `Artifact/src/Effect/ArtifactCreativeEffects.cpp` の readback 部も同型)。毎フレームのパイプライン停止になる。
 - 器は対応済み・利用ゼロ: `ImageF32x4RGBAWithCache` は GPU テクスチャ内蔵＋SRV/UAV口＋CPU/GPU同期関数を持つ (`ArtifactCore/src/Image/ImageF32x4_With_Cache.cppm:53-152`) が、利用者は存在しない。
 - 切替の重さの正体: トグル自体は軽い (`ArtifactPropertyWidget.cppm:1820` のサービス呼び出しのみ)。重いのは直後の `scheduleRebuild(0)`＋ソフトウェア再描画のUIスレッド同期実行で、キャッシュ切替目の全面再計算が固まる。
 - 世代カウンタの前例あり: `ArtifactPlaybackService.cppm` に generation＋破棄判定 (`:214`, `:655`, `:679`) とワーカースレッド (`previewDiskWriterThread_:219`) の実績がある。流用する。

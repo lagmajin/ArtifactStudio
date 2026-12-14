@@ -1,5 +1,7 @@
 # Billboard Render Path Note
 
+**最終更新:** 2026-06-25
+
 Observed during investigation on 2026-06-25:
 
 - Billboard rendering can disappear even when the particle list is non-empty.

@@ -59,7 +59,7 @@ struct IBKBuffers {
 ```
 
 ### Step 1.2 — コアアルゴリズム実装
-**新規**: `ArtifactCore/src/ImageProcessing/Keying/IBKKeyer.cppm`
+**新規**: `ArtifactCore/src/ImageProcessing/Keying/IBKKeyer.cpp`
 
 ```
 1. スクリーン補正
@@ -96,7 +96,7 @@ struct IBKBuffers {
 ```
 
 ### Step 1.3 — エフェクトラッパー
-**新規**: `Artifact/include/Effects/Keying/IBKKeyerEffect.ixx` + `Artifact/src/Effects/Keying/IBKKeyerEffect.cppm`
+**新規**: `Artifact/include/Effects/Keying/IBKKeyerEffect.ixx` + `Artifact/src/Effects/Keying/IBKKeyerEffect.cpp`
 
 既存の `ChromaKeyEffect` の隣に配置。`ArtifactAbstractEffect` を継承し、プロパティとして `IBKParams` の各パラメータを露出。
 
@@ -149,9 +149,9 @@ void autoGenerateCleanPlate(
 | ファイル | 新規/変更 | 内容 |
 |----------|----------|------|
 | `ArtifactCore/include/ImageProcessing/Keying/IBKKeyer.ixx` | 新規 | IBK 構造体・インターフェース |
-| `ArtifactCore/src/ImageProcessing/Keying/IBKKeyer.cppm` | 新規 | CPU 実装 |
+| `ArtifactCore/src/ImageProcessing/Keying/IBKKeyer.cpp` | 新規 | CPU 実装 |
 | `Artifact/include/Effects/Keying/IBKKeyerEffect.ixx` | 新規 | エフェクトラッパー |
-| `Artifact/src/Effects/Keying/IBKKeyerEffect.cppm` | 新規 | エフェクトラッパー実装 |
+| `Artifact/src/Effects/Keying/IBKKeyerEffect.cpp` | 新規 | エフェクトラッパー実装 |
 | `ArtifactCore/include/Graphics/Shader/Compute/HLSL/IBKKeyer.ixx` | 新規 | HLSL 宣言 |
 | `shaders/IBKKeyer.hlsl` | 新規 | GPU シェーダー |
 | `ArtifactCore/include/Graphics/Shader/Compute/IBKKeyerPipeline.ixx` | 新規 | GPU パイプライン |

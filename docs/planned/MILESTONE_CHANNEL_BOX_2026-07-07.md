@@ -1,5 +1,7 @@
 # M-CBOX-1 Channel Box + Maya-Style Property Editor Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-07-07
 ステータス: In Progress（Inspector内の基本Channel Boxを実装、操作拡張を継続）
 **最終更新:** 2026-08-20

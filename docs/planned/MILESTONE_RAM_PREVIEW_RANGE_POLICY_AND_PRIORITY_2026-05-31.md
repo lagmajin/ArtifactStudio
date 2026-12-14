@@ -1,5 +1,7 @@
 # Milestone: RAM Preview Range Policy and Priority
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 > 2026-05-31
@@ -12,7 +14,7 @@
 
 ## Why This Exists
 
-- [MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md) で state wording は揃え始めたが、`次にどの frame を作るか` の規則はまだ surface の外に散っている
+- [MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md](MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md) で state wording は揃え始めたが、`次にどの frame を作るか` の規則はまだ surface の外に散っている
 - [MILESTONE_RAM_PREVIEW_CACHE_PARITY_2026-05-31.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_RAM_PREVIEW_CACHE_PARITY_2026-05-31.md) で `requested / ready / failed` は追いやすくなったが、request order が曖昧なままだと体感品質が安定しない
 - AE parity の観点でも、`playhead 近傍がすぐ出る`、`再生方向に先回りする`、`停止時は編集周辺を厚くする` という priority policy がないと、cache が存在していても制作感が弱い
 
@@ -106,17 +108,17 @@
 
 ## Likely Touch Points
 
-- [ArtifactPlaybackService.cppm](X:/Dev/ArtifactStudio/Artifact/src/Service/ArtifactPlaybackService.cppm)
-- [ArtifactCompositionRenderController.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm)
-- [ArtifactTimelineWidget.cpp](X:/Dev/ArtifactStudio/Artifact/src/Widgets/ArtifactTimelineWidget.cpp)
-- [AppDebuggerWidget.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm)
+- [ArtifactPlaybackService.cppm](../../Artifact/src/Service/ArtifactPlaybackService.cpp)
+- [ArtifactCompositionRenderController.cppm](../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp)
+- [ArtifactTimelineWidget.cpp](../../Artifact/src/Widgets/ArtifactTimelineWidget.cpp)
+- [AppDebuggerWidget.cppm](../../Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp)
 
 ## Related
 
-- [MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md)
+- [MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md](MILESTONE_PLAYBACK_STATE_CONTRACT_AND_TRANSPORT_COHESION_2026-05-31.md)
 - [MILESTONE_RAM_PREVIEW_CACHE_PARITY_2026-05-31.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_RAM_PREVIEW_CACHE_PARITY_2026-05-31.md)
 - Phase 1 は本書へ統合済み
-- [AFTER_EFFECTS_PARITY_EXECUTION_ROADMAP_2026-05-31.md](X:/Dev/ArtifactStudio/docs/shared/ai-tech-memos/AFTER_EFFECTS_PARITY_EXECUTION_ROADMAP_2026-05-31.md)
+- [AFTER_EFFECTS_PARITY_EXECUTION_ROADMAP_2026-05-31.md](../shared/ai-tech-memos/AFTER_EFFECTS_PARITY_EXECUTION_ROADMAP_2026-05-31.md)
 
 ## Static Audit (2026-07-25)
 
@@ -127,9 +129,9 @@ Phase 1〜4 の policy 部分はサービス実装に具体化されている。
 確認対象:
 
 - `Artifact/include/Service/ArtifactPlaybackService.ixx`
-- `Artifact/src/Service/ArtifactPlaybackService.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cppm`
+- `Artifact/src/Service/ArtifactPlaybackService.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cpp`
 
 ## 現行コード監査 (2026-08-15)
 

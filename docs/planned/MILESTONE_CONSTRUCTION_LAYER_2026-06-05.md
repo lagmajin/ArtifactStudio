@@ -1,5 +1,7 @@
 # マイルストーン: Construction Layer
 
+**ステータス:** In Progress
+
 **作成日**: 2026-06-05  
 **状態**: 部分完了（Construction Layerの基盤・保存・表示・UI導線を実装、拡張construction itemと専用animation/runtime検証は未完了）
 **最終更新:** 2026-09-05
@@ -297,7 +299,7 @@ Construction Layer は parent / child を持てます。
 - ビルド・テスト・実機確認は未実行。Inspectorの編集・Undo・保存復元・親子transform・スナップと最終出力ON/OFFの実機検証が残る。項目固有のアニメーション、楕円、寸法線、下絵画像は今回の対象外。
 
 - `docs/WIDGET_MAP.md`
-- `ae_maturity_additional_analysis.md`
+- `docs/analysis/ae_maturity_additional_analysis.md`
 - `docs/planned/MILESTONE_COMPOSITION_MOTION_PATH_OVERLAY_2026-03-28.md`
 - `docs/planned/MILESTONE_REVIEW_COMPARE_ANNOTATION_2026-03-28.md`
 - `docs/planned/MILESTONE_AD_PRODUCTION_ACCELERATOR_2026-05-28.md`

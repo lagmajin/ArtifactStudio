@@ -1,5 +1,7 @@
 # Plane Layer + GPU Blend ON Investigation
 
+**最終更新:** 2026-05-28
+
 **Date:** 2026-05-16  
 **Status:** Investigation / mitigation planning
 
@@ -28,11 +30,11 @@
 
 関連境界:
 
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
   - `layerUsesGpuTextureCacheForCompositionView()` に `ArtifactSolid2DLayer` / `ArtifactSolidImageLayer` が含まれる
-- `Artifact/src/Render/GPUTextureCacheManager.cppm`
+- `Artifact/src/Render/GPUTextureCacheManager.cpp`
   - GPU texture cache への upload を担当
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - `layerRTV -> blendPipeline -> accum/temp` の合成を担当
 - `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx`
   - compute blend shader の alpha / RGB contract を定義
@@ -214,12 +216,12 @@ format / alpha contract を明示する方向へ切り替えた。
 
 変更点:
 
-1. `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm`
+1. `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp`
    - `RenderPipeline.Layer` は graphics PSO 互換のため
      `RenderConfig::MainRTVFormat` (`RGBA8_sRGB`) のまま維持
    - compute blend 入力用に `RenderPipeline.LayerFloat`
      (`RGBA32F`, SRV/UAV) を追加
-2. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+2. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
    - 各 layer を `Layer(RGBA8_sRGB)` に rasterize した後、
      `LayerFloat(RGBA32F)` へ compute conversion してから
      `blendPipeline` へ渡す
@@ -229,7 +231,7 @@ format / alpha contract を明示する方向へ切り替えた。
    - `layerToFloatShaderText` を追加
    - layer RT 上の premultiplied RGB を alpha で unpremultiply し、
      blend shader の `straight source / premult accum` contract に合わせる
-4. `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+4. `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`
    - layer-to-float conversion executor を追加
 
 狙い:

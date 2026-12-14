@@ -2,6 +2,8 @@
 
 # Milestone: QSS Decommission / CommonStyle Path to QCommonStyle (2026-04-03)
 
+**最終更新:** 2026-11-10
+
 **Status:** Draft  
 **Goal:** `QSS` を UI の主責務から外し、最終的に `QCommonStyle` を土台にした共通スタイル基盤へ移行する。
 
@@ -18,16 +20,16 @@
 
 ## Scope
 
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `Artifact/src/Widgets/Dock/*`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `Artifact/src/Widgets/PropertyEditor/*`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderQueueManagerWidget.cpp`
 - `Artifact/src/Widgets/Timeline/*`
 - `Artifact/src/Widgets/Menu/*`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 - `ArtifactWidgets/src`
 
 ---
@@ -121,8 +123,8 @@
 ## Relationship To Existing Milestones
 
 - `docs/planned/MILESTONE_UI_THEME_SYSTEM_2026-03-30.md`
-- `docs/planned/MILESTONE_QSS_REDUCTION_2026-03-31.md`
-- `docs/planned/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md`
+- `docs/archived/MILESTONE_QSS_REDUCTION_2026-03-31.md`
+- `docs/archived/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md`
 - `docs/planned/MILESTONE_QSS_EXORCISM_PROPERTY_THEME_2026-04-02.md`
 - `docs/planned/MILESTONE_PROPERTY_WIDGET_UPDATE_CLEANUP_THEME_2026-04-02.md`
 
@@ -146,8 +148,8 @@ Phase 1〜2 の基盤は進行中。`ArtifactCommonStyle` が `QProxyStyle` と 
 
 確認対象:
 
-- `Artifact/src/Widgets/CommonStyle.cppm`
+- `Artifact/src/Widgets/CommonStyle.cpp`
 - `Artifact/include/Widgets/CommonStyle.ixx`
-- `Artifact/src/AppMain.cppm`
-- `Artifact/src/Widgets/Dock/DockStyleManager.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+- `Artifact/src/AppMain.cpp`
+- `Artifact/src/Widgets/Dock/DockStyleManager.cpp`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`

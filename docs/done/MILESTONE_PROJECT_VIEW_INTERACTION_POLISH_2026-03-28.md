@@ -1,5 +1,7 @@
 # Project View Interaction Polish
 
+**最終更新:** 2026-07-29
+
 **Status**: Completed
 
 > 2026-03-28 作成

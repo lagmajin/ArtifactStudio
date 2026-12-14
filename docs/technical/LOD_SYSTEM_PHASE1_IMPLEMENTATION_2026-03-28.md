@@ -1,5 +1,7 @@
 # LOD システム第 1 段階 実装レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 実装完了  
 **工数:** 2 時間  
@@ -33,7 +35,7 @@ enum class DetailLevel {
 
 **ファイル:** 
 - `Artifact/include/LOD/ArtifactLODManager.ixx`（新規作成）
-- `Artifact/src/LOD/ArtifactLODManager.cppm`（新規作成）
+- `Artifact/src/LOD/ArtifactLODManager.cpp`（新規作成）
 
 #### ヘッダー
 
@@ -100,7 +102,7 @@ float LODManager::calculateLODFactor(float zoom) const
 
 **ファイル:** 
 - `Artifact/include/Layer/ArtifactAbstractLayer.ixx`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 #### インターフェース追加
 
@@ -129,7 +131,7 @@ void ArtifactAbstractLayer::drawLOD(ArtifactIRenderer* renderer, DetailLevel lod
 
 ### 4. CompositionRenderController に LOD 統合
 
-**ファイル:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 #### Impl メンバー追加
 
@@ -159,11 +161,11 @@ bool isLODEnabled() const;
 | ファイル | 追加行数 | 内容 |
 |---------|---------|------|
 | `Artifact/include/Layer/ArtifactAbstractLayer.ixx` | +7 | DetailLevel 列挙型・drawLOD 宣言 |
-| `Artifact/src/Layer/ArtifactAbstractLayer.cppm` | +10 | drawLOD 実装 |
+| `Artifact/src/Layer/ArtifactAbstractLayer.cpp` | +10 | drawLOD 実装 |
 | `Artifact/include/LOD/ArtifactLODManager.ixx` | +70 | LODManager 宣言（新規） |
-| `Artifact/src/LOD/ArtifactLODManager.cppm` | +70 | LODManager 実装（新規） |
+| `Artifact/src/LOD/ArtifactLODManager.cpp` | +70 | LODManager 実装（新規） |
 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx` | +8 | LOD API 宣言 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | +5 | LOD メンバー追加 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | +5 | LOD メンバー追加 |
 
 **合計:** 170 行（新規 140 行）
 

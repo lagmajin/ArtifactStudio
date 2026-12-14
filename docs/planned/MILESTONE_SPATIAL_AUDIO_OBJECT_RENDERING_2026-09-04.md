@@ -200,7 +200,7 @@
 - [SOFA Files](https://www.sofaconventions.org/mediawiki/index.php/Files) — HRTF候補の所在。データセットごとの利用条件を別途確認する。
 - `docs/planned/MILESTONE_3D_SPATIAL_AUDIO_HIGHPERF_2026-08-23.md` — 旧高性能設計。
 - `docs/planned/MILESTONES_BACKLOG.md` — M-AU-1 / M-AU-4 / M-AU-5 / M-AU-9。
-- `Artifact/src/Layer/ArtifactSpatialAudioLayer.cppm`
-- `ArtifactCore/src/Audio/Spatial/SpatialRenderer.cppm`
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
-- `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cppm`
+- `Artifact/src/Layer/ArtifactSpatialAudioLayer.cpp`
+- `ArtifactCore/src/Audio/Spatial/SpatialRenderer.cpp`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
+- `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cpp`

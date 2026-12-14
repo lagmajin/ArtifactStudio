@@ -91,7 +91,7 @@ AudioRenderer
 **目標:** Renderer が任意チャンネル数の AudioSegment を受け取れるようにする。
 
 **変更ファイル:**
-- `ArtifactCore/src/Audio/AudioRenderer.cppm`
+- `ArtifactCore/src/Audio/AudioRenderer.cpp`
 - `ArtifactCore/include/Audio/AudioRenderer.ixx`
 
 **変更内容:**
@@ -133,9 +133,9 @@ bool openDevice(int channelCount = 2, const QString& deviceName = "");
 **ステータス: ✅ 完了
 
 **変更ファイル:**
-- `ArtifactCore/src/Audio/AudioMixer.cppm`
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
+- `ArtifactCore/src/Audio/AudioMixer.cpp`
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
 
 **変更内容:**
 
@@ -165,7 +165,7 @@ bool openDevice(int channelCount = 2, const QString& deviceName = "");
 **ステータス: ✅ 完了**
 
 **変更ファイル:**
-- `Artifact/src/Layer/ArtifactAudioLayer.cppm`
+- `Artifact/src/Layer/ArtifactAudioLayer.cpp`
 
 **変更内容:**
 
@@ -187,7 +187,7 @@ bool openDevice(int channelCount = 2, const QString& deviceName = "");
 **目標:** 7.1ch 対応と自動ダウンミックスパスの完成。
 
 **変更ファイル:**
-- `ArtifactCore/src/Audio/AudioDownMixer.cppm`
+- `ArtifactCore/src/Audio/AudioDownMixer.cpp`
 - `ArtifactCore/include/Audio/AudioDownMixer.ixx`
 
 **変更内容:**
@@ -216,8 +216,8 @@ bool openDevice(int channelCount = 2, const QString& deviceName = "");
 **目標:** `ArtifactAudioMixerWidget` の操作が `AudioMixer` / `AudioBus` に反映される。
 
 **変更ファイル:**
-- `Artifact/src/Audio/ArtifactAudioMixer.cppm`
-- `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cppm`
+- `Artifact/src/Audio/ArtifactAudioMixer.cpp`
+- `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cpp`
 
 **変更内容:**
 

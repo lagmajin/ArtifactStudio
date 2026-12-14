@@ -1,5 +1,7 @@
 # Text Workstream Index
 
+**最終更新:** 2026-07-16
+
 **Date**: 2026-04-30
 
 Text 系の次フェーズをまとめた索引。
@@ -11,7 +13,7 @@ Text 系の次フェーズをまとめた索引。
 
 ## 1. Text Animator Next Gen
 
-- Plan: [`MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md`](./MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md)
+- Plan: [`MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md`](../archived/MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md)
 - Execution: 親文書へ統合済み
 - Focus: UI / selector / preset / timeline
 - Note: execution / phase docs are slices of the same parent milestone, not separate workstreams.

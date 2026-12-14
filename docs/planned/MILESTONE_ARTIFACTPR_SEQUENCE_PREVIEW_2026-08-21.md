@@ -76,10 +76,10 @@ ArtifactPr の Program Monitor を「クリップ単体再生(QMediaPlayer)」�
 ### 変更
 
 - `ArtifactPr/include/ArtifactPrEditorEngine.ixx`: `DemoClip` に `opacity` 追加。`rebuildLegacySnapshotFromNLE()` で NLE Clip の opacity を転記
-- `ArtifactPr/src/ArtifactPrMainWindow.cppm`:
+- `ArtifactPr/src/ArtifactPrMainWindow.cpp`:
   - ProgramMonitorPanel を書き換え。`SequenceCanvasWidget`(新規内部クラス、signal なし)へ合成フレームを表示。legacy `DemoSequence` を走査し表示範囲のクリップを収集 → generation 付き decode 要求 → 全フレーム揃い次第 z-order 順に合成 → 表示
   - SourceMonitorPanel の Insert/Overwrite が静止画(png/jpg/jpeg/bmp/tif/tiff/webp)を video track へ張れるように拡張(静止画はワークエリア長で張る)
-- `ArtifactPr/src/MediaPanel.cppm`: インポートフィルタに静止画拡張子を追加。media type `"image"` を登録
+- `ArtifactPr/src/MediaPanel.cpp`: インポートフィルタに静止画拡張子を追加。media type `"image"` を登録
 - `ArtifactCore/include/Image/ImageF32x4_RGBA.ixx` + `src/ImageF32x4_RGBA.cppm`: **ムーブ演算の修正**。`= default` ムーブは生ポインタ `impl_` の浅いコピーでダブルデリートを起こすため、所有権移転型(moved-from は新しい空 Impl を持つ)に変更。既存のコピー動作は不変
 - `ArtifactPr/CMakeLists.txt`: 新規 2 モジュール(.ixx/.cppm)登録
 

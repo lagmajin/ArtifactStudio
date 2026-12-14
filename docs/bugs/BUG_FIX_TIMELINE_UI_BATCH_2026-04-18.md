@@ -1,5 +1,7 @@
 # Bug Fix Report — Timeline UI Batch (2026-04-18)
 
+**最終更新:** 2026-11-10
+
 6 issues reported from screenshot review (batch 1) and follow-up review (batch 2).
 All fixes are surgical; no QSS added, no new signals/slots.
 
@@ -14,7 +16,7 @@ Panel tab labels (e.g. "Comp 1") rendered at the system default font size (~8–
 `DockStyleManager::applyTabLabelColors()` iterated the QLabel children of each tab and applied palette + bold/normal font weight, but never set an explicit point size.
 
 **Fix** *(corrected in batch 2)*  
-`Artifact/src/Widgets/Dock/DockStyleManager.cppm` — `applyTabLabelColors()`  
+`Artifact/src/Widgets/Dock/DockStyleManager.cpp` — `applyTabLabelColors()`  
 Set `font.setPointSize(12)` (initial batch 1 attempt used 10 pt, which was still too small; corrected to 12 pt in batch 2).
 
 ---
@@ -28,7 +30,7 @@ Set `font.setPointSize(12)` (initial batch 1 attempt used 10 pt, which was still
 The widget set its own `QPalette::Window` to `secondaryBackgroundColor`, which differed from the parent container's inherited theme background.
 
 **Fix** *(corrected in batch 2)*  
-`Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cppm` — constructor  
+`Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cpp` — constructor  
 Removed `setAutoFillBackground(true)` and the explicit `QPalette::Window` palette override from the widget entirely.  Set `setAutoFillBackground(false)` so the widget is fully transparent and inherits the container's background.  Label text colours (WindowText/Text) are still applied; only the background overrides were removed.
 
 ---
@@ -42,7 +44,7 @@ The display showed "00:00:00:00 0f" on a single row.
 `ArtifactTimeCodeWidget` used a `QHBoxLayout`.
 
 **Fix** *(batch 1)*  
-`Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cppm` — constructor  
+`Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cpp` — constructor  
 Replaced `QHBoxLayout` with `QVBoxLayout`.  Frame font reduced to 10 pt non-bold.  Fixed height set to 54 px.
 
 ---
@@ -96,7 +98,7 @@ Tab labels were still hard to read at 12 pt (set in batch 2).
 12 pt is still below comfortable reading size for the panel header style.
 
 **Fix**  
-`Artifact/src/Widgets/Dock/DockStyleManager.cppm` — `applyTabLabelColors()`  
+`Artifact/src/Widgets/Dock/DockStyleManager.cpp` — `applyTabLabelColors()`  
 Changed `font.setPointSize(12)` → `font.setPointSize(16)`.
 
 ---
@@ -110,7 +112,7 @@ Menu bar and popup menu item text inherited the application default font size, w
 `ArtifactMenuBar` constructor did not set an explicit font size; it relied entirely on the inherited app font.
 
 **Fix**  
-`Artifact/src/Widgets/ArtifactMenuBar.cppm` — constructor body  
+`Artifact/src/Widgets/ArtifactMenuBar.cpp` — constructor body  
 After construction, reads `font()` (inherited app font), scales `pointSizeF` × 1.2, and applies via `setFont(f)` plus iterates `findChildren<QMenu*>()` to propagate to all popup menus.  No QSS used.
 
 ---
@@ -126,7 +128,7 @@ When `addDockedWidget("Composition Viewer", CenterDockWidgetArea, compositionEdi
 Depending on the QADS version, this may not fire a `showEvent` on the newly added child widget.  Even when `showEvent` was invoked, the `!isVisible()` guard in `CompositionViewport::showEvent` (backed by a 16 ms timer) could evaluate while the dock was still processing its layout pass, causing the Diligent renderer never to initialize.
 
 **Fix**  
-`Artifact/src/AppMain.cppm`  
+`Artifact/src/AppMain.cpp`  
 Moved `new ArtifactCompositionEditor(mw)` and its `addDockedWidget` / `connect` calls to execute **synchronously** before the `QTimer::singleShot(0, …)` block — i.e. before `mw->show()`.  
 The singleShot lambda still handles all other dock widgets and workspace-restore steps (layout settings, `setDockVisible`, `activateDock`), which correctly remain deferred.
 
@@ -143,7 +145,7 @@ This caused the **render timer callback** to block mid-frame, producing visible 
 Additionally, `QtConcurrent::run` calls for MayaGradient warmup and layer prefetch fire simultaneously with the timer-deferred dock setup, creating a burst of 4+ background threads at startup.
 
 **Fix**  
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`  
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`  
 - In `initialize()`, added `QTimer::singleShot(1500, this, [this]() { … })` to initialize `GpuContext` and `LayerBlendPipeline` completely off the render path, 1.5 s after Diligent init.  
 - Removed the entire lazy-init block from `renderOneFrameImpl()` (the `startupTimer_.elapsed() >= 1200` branch).  
 - The render path now reads only the already-set `blendPipelineReady_` flag — zero blocking cost per frame.
@@ -151,7 +153,7 @@ Additionally, `QtConcurrent::run` calls for MayaGradient warmup and layer prefet
 Secondary issue: for 1-channel (grayscale) images the channel order `{0,1,2,3}` attempted to read channels 1–3 from a 1-channel image, producing garbage colour.
 
 **Fix**  
-`Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` — `loadImageThumbnailViaOIIO()`
+`Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` — `loadImageThumbnailViaOIIO()`
 - Changed `QImage::Format_ARGB32_Premultiplied` → `QImage::Format_RGBA8888` (expects RGBA byte order, straight alpha — matches OIIO output).
 - For the 1-channel grayscale case: changed `channelOrder` to `{0, 0, 0, -1}` with `channelValues[3] = 1.0f` so the single channel is replicated into R, G, and B; alpha is set to opaque.
 
@@ -168,7 +170,7 @@ Selecting an audio file in the content viewer spawned many worker threads all at
 2. It held `directDecodeMutex_` for the duration of a **spin-wait loop** (up to 500 iterations × 1 ms sleep = up to 125 ms) waiting for an audio packet.  This blocked the UI/audio-pump thread.
 
 **Fix**  
-`ArtifactCore/src/Media/MediaPlaybackController.cppm` — `getNextAudioFrame()`
+`ArtifactCore/src/Media/MediaPlaybackController.cpp` — `getNextAudioFrame()`
 - Removed `impl_->mediaReader_->start()` from inside `getNextAudioFrame()`.  The reader is already started by `play()`.
 - Removed the spin-wait loop entirely; replaced with a single non-blocking `try_pop` on the audio queue.
 - If no packet is available (reader hasn't produced one yet), the method returns an empty `QByteArray`.  The audio pump timer (16 ms) retries on the next tick with no extra cost.
@@ -179,11 +181,11 @@ Selecting an audio file in the content viewer spawned many worker threads all at
 
 | File | Change |
 |---|---|
-| `Artifact/src/Widgets/Dock/DockStyleManager.cppm` | Issue 1 — 12 pt font in `applyTabLabelColors()` |
-| `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cppm` | Issues 2 & 3 — transparent bg (no autoFill), VBox layout, font/height |
+| `Artifact/src/Widgets/Dock/DockStyleManager.cpp` | Issue 1 — 12 pt font in `applyTabLabelColors()` |
+| `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cpp` | Issues 2 & 3 — transparent bg (no autoFill), VBox layout, font/height |
 | `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` | Issue 4 — dual `parent->update` + `overlay->update` in `syncPlayheadOverlay()` |
-| `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | Issue 5 — RGBA8888 format, grayscale channel fix |
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | Issue 6 — non-blocking `getNextAudioFrame()`, removed TBB re-spawn |
+| `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | Issue 5 — RGBA8888 format, grayscale channel fix |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | Issue 6 — non-blocking `getNextAudioFrame()`, removed TBB re-spawn |
 
 
 ---
@@ -200,10 +202,13 @@ Selecting an audio file in the content viewer spawned many worker threads all at
 QADS tab labels displayed at the small system default font on startup; after clicking a tab (activating it), the 16 pt font appeared correctly.
 
 **Root Cause**  
-efreshDockDecorations() called pplyTabLabelColors() only inside the if (tabChanged) block. On first startup, epolishWidget(tab) (called to set palette) sends StyleChange to the tab, which Qt propagates to child QLabel widgets via QEvent::FontChange. This async propagation can reset the label's explicitly-set font back to the style default AFTER pplyTabLabelColors() returns. On the next focus/click event that triggers a refresh, 	abChanged = false (properties already set), so pplyTabLabelColors() is skipped and the corrected font is never re-applied until the user activates the tab (triggering a state change).
+
+efreshDockDecorations() called pplyTabLabelColors() only inside the if (tabChanged) block. On first startup, 
+epolishWidget(tab) (called to set palette) sends StyleChange to the tab, which Qt propagates to child QLabel widgets via QEvent::FontChange. This async propagation can reset the label's explicitly-set font back to the style default AFTER pplyTabLabelColors() returns. On the next focus/click event that triggers a refresh, 	abChanged = false (properties already set), so pplyTabLabelColors() is skipped and the corrected font is never re-applied until the user activates the tab (triggering a state change).
 
 **Fix**  
-Artifact/src/Widgets/Dock/DockStyleManager.cppm — efreshDockDecorations()  
+Artifact/src/Widgets/Dock/DockStyleManager.cppm — 
+efreshDockDecorations()  
 Moved pplyTabLabelColors() outside the if (tabChanged) guard. It is now called unconditionally for every tab on every refresh. The overhead is negligible (iterates 1–2 QLabel children per tab, fired only on focus/input events).
 
 ---
@@ -225,11 +230,13 @@ Changed multiplier from 1.2 to 1.32 (i.e., ×1.2 × ×1.1).
 Switching focus away from the Composition Editor and back caused the viewport zoom to snap back to the default (fill/fit), losing any manual zoom the user had set.
 
 **Root Cause**  
-CompositionViewport::showEvent fires on every QADS panel show/activate cycle. When the controller was already initialized, showEvent called syncPreferredComposition(). syncPreferredComposition() always called equestInitialFit() regardless of whether the composition had actually changed, triggering controller_->zoomFill() and resetting the zoom.
+CompositionViewport::showEvent fires on every QADS panel show/activate cycle. When the controller was already initialized, showEvent called syncPreferredComposition(). syncPreferredComposition() always called 
+equestInitialFit() regardless of whether the composition had actually changed, triggering controller_->zoomFill() and resetting the zoom.
 
 **Fix**  
 Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm — syncPreferredComposition()  
-Added a compositionChanged = (controller_->composition() != comp) check **before** setComposition(). equestInitialFit() (and utoStartPending_) is now only set when the composition pointer actually changes. Re-focus events that find the same composition already loaded are a no-op for zoom.
+Added a compositionChanged = (controller_->composition() != comp) check **before** setComposition(). 
+equestInitialFit() (and utoStartPending_) is now only set when the composition pointer actually changes. Re-focus events that find the same composition already loaded are a no-op for zoom.
 
 ---
 
@@ -281,11 +288,13 @@ Style chain: CDockWidgetTab.style() = DockGlowStyle(base=ArtifactCommonStyle) �
 Selecting a 2D layer in the composition editor caused large X/Y/Z axis arrows to appear overlaid on the layer, overlapping the 2D gizmo's move handles. The artifacts moved with the layer and changed color on selection.
 
 **Root Cause**  
-enderOneFrameImpl() called gizmo3D_->draw() for **all** selected layers regardless of layer->is3D(). For a 2D layer with z=0, Artifact3DGizmo::draw() calculated s = max(|viewPos.z| * 0.63, 126) = 126 canvas units and drew full X/Y/Z axis arrows at the layer center. These overlapped the 2D gizmo arrows, producing the "garbage" visual.  
+
+enderOneFrameImpl() called gizmo3D_->draw() for **all** selected layers regardless of layer->is3D(). For a 2D layer with z=0, Artifact3DGizmo::draw() calculated s = max(|viewPos.z| * 0.63, 126) = 126 canvas units and drew full X/Y/Z axis arrows at the layer center. These overlapped the 2D gizmo arrows, producing the "garbage" visual.  
 Artifact3DGizmo::draw() itself correctly resets setUseExternalMatrices(false) at the end of every call, so there was no secondary matrix state leak.
 
 **Fix**  
-Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm — enderOneFrameImpl() line ~3891:  
+Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm — 
+enderOneFrameImpl() line ~3891:  
 Changed guard from if (gizmo3D_) to if (gizmo3D_ && selectedLayer->is3D()).  
 The selectedLayer pointer is guaranteed non-null at this point (guarded by the enclosing if (selectedLayer && selectedLayer->isVisible()) block).
 
@@ -303,13 +312,13 @@ After batch 6b, the header area and name-row of `CreateCompositionDialog` showed
 `WA_TranslucentBackground` on the top-level dialog makes the entire HWND use DWM per-pixel alpha. Child `QWidget` containers (header bar, name row) have no explicit background fill at the Qt paint level, so their areas render as fully transparent (alpha=0) against the DWM compositing buffer → checkerboard.
 
 **Fix (Batch 6c)**
-`Artifact/src/Widgets/CommonStyle.cppm` — `RoundedWindowMaskFilter`:
+`Artifact/src/Widgets/CommonStyle.cpp` — `RoundedWindowMaskFilter`:
 - Added `bool onlyIfFrameless` constructor parameter (default `false`).
 - At `QEvent::Show`/`QEvent::Resize` time, if `onlyIfFrameless_` is true, checks `Qt::FramelessWindowHint` before applying mask. Dialogs that are NOT frameless receive no mask.
 - `polish()` now installs the filter on every `QDialog` with property guard `artifactDialogMaskInstalled`.
 
-`Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cppm` — constructor:
-`Artifact/src/Widgets/Dialog/CreatePlaneLayerDialog.cppm` — `buildDialogChrome()`:
+`Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cpp` — constructor:
+`Artifact/src/Widgets/Dialog/CreatePlaneLayerDialog.cpp` — `buildDialogChrome()`:
 - Removed `setAttribute(WA_TranslucentBackground, true)` and `setAttribute(WA_NoSystemBackground, true)`.
 
 The dialog window is now opaque (no per-pixel alpha). The mask clips corners at the OS level, giving rounded appearance without any child-widget transparency.
@@ -327,7 +336,7 @@ In `handleMousePress()` and `handleMouseMove()`, the 3D gizmo hit-test/interacti
 - `handleMouseMove()` line ~2786: `if (impl_->gizmo3D_->isDragging())` — because `beginDrag()` was called at press time for 2D layers, `isDragging()` returned true during drag. `updateDrag()` ran and returned early before the 2D gizmo could process the move.
 
 **Fix (Batch 6c)**
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`:
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`:
 - `handleMousePress()`: Changed guard to `if (selectedLayer && impl_->gizmo3D_ && selectedLayer->is3D())`.
 - `handleMouseMove()`: Wrapped the entire 3D gizmo block inside `if (sel3DLayer && sel3DLayer->is3D())`, fetching the selected layer via `selectedLayerId_`.
 
@@ -345,7 +354,7 @@ QMenu corner areas outside the rounded rect appeared as opaque background color 
 On Windows, Qt::Popup windows use the `CS_DROPSHADOW` window class which is registered once and shared. `NoDropShadowWindowHint` cannot change a window class already registered. Even with the flag, DWM per-pixel alpha compositing does not reliably work for popup windows with system drop shadows.
 
 **Fix (revised)**
-`Artifact/src/Widgets/CommonStyle.cppm`:
+`Artifact/src/Widgets/CommonStyle.cpp`:
 - Removed `NoDropShadowWindowHint`, `WA_TranslucentBackground`, `WA_NoSystemBackground` from the QMenu block in `polish()`.
 - Added `RoundedWindowMaskFilter` (QObject event filter, anonymous namespace): intercepts `QEvent::Show` and `QEvent::Resize`, generates a QBitmap with antialiased rounded corners, calls `widget->setMask()`.
 - Installs the filter on each QMenu once (property guard `artifactMenuMaskInstalled`).
@@ -379,7 +388,7 @@ After the batch 6 bounding-box fix, the selection outline was visible in Mode::N
 `TransformGizmo::allowsHandle()` had no case for `Mode::None`, falling through to `return false`. All handles were rejected, so `hitTest()` never returned a valid handle and `handleMousePress()` never started a drag.
 
 **Fix**
-`Artifact/src/Widgets/Render/TransformGizmo.cppm` — `allowsHandle()`:
+`Artifact/src/Widgets/Render/TransformGizmo.cpp` — `allowsHandle()`:
 Added `case Mode::None: return handle == HandleType::Move;`
 
 Result: In Mode::None, clicking inside the layer bounding box returns `HandleType::Move`, enabling layer repositioning by drag. Scale and rotate handles remain non-interactive, consistent with selection-tool semantics.
@@ -402,7 +411,7 @@ QMenu and QDialog rounded corners appeared jagged (ギザギザ). The outline wa
 `RoundedWindowMaskFilter` uses a `QBitmap` (1-bit depth) as the window mask. `QPainter::Antialiasing` has **zero effect** on 1-bit bitmaps — each pixel is either on (color1) or off (color0). There is no partial transparency to smooth the curve. This is a fundamental limitation of the `setMask()` approach.
 
 **Fix**
-`Artifact/src/Widgets/CommonStyle.cppm` — `RoundedWindowMaskFilter`:
+`Artifact/src/Widgets/CommonStyle.cpp` — `RoundedWindowMaskFilter`:
 - On Windows 11 (Build 22000+), the filter now uses **DWM native rounded corners** via `DwmSetWindowAttribute(DWMWA_WINDOW_CORNER_PREFERENCE = 33, DWMWCP_ROUNDSMALL = 3)`.
 - DWM compositing applies sub-pixel anti-aliasing at the compositor level, producing perfectly smooth corners.
 - `dwmapi.dll` is loaded dynamically (`LoadLibraryW` + `GetProcAddress`) — same pattern already used in `ArtifactMainWindow.cppm` and `NativeHelper.cpp`.
@@ -422,7 +431,7 @@ The selection notification flow is: `addLayerToCurrentComposition()` → `select
 The existing `QTimer::singleShot(0)` deferred retry sometimes fails because the layer is not yet fully wired into the composition's layer map at the next event-loop tick (particularly when the dialog close event, undo command push, and layer creation all happen in rapid succession within the same event-loop frame).
 
 **Fix**
-`Artifact/src/AppMain.cppm` — `syncPropertyPanelLayer` lambda:
+`Artifact/src/AppMain.cpp` — `syncPropertyPanelLayer` lambda:
 - Refactored into a `deferredResolve` closure that accepts a retry delay parameter.
 - The initial `QTimer::singleShot(0)` invokes `deferredResolve(100)`.
 - If the first resolution attempt fails and a retry delay was specified (100 ms), a secondary `QTimer::singleShot(100ms)` fires and reattempts `resolveLayerForUi()`.
@@ -448,7 +457,7 @@ if (!comp || event.compositionId.isEmpty() ||
 When `event.compositionId` is empty, this guard returned early — the render was **silently skipped**.
 
 **Fix**
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — `LayerChangedEvent` handler:
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — `LayerChangedEvent` handler:
 - Changed the guard to:
 ```cpp
 if (!comp) return;
@@ -476,7 +485,7 @@ if (ret < 0) { break; }  // treated ALL errors as fatal
 Additionally, when `av_read_frame()` returned `AVERROR_EOF`, the remaining buffered frames in the decoder were never flushed (the loop simply broke without draining).
 
 **Fix**
-`ArtifactCore/src/Media/MediaPlaybackController.cppm` — `decodeVideoFrameDirectAtFrame()`:
+`ArtifactCore/src/Media/MediaPlaybackController.cpp` — `decodeVideoFrameDirectAtFrame()`:
 1. Extracted frame-draining logic into a `drainFrames` lambda for reuse.
 2. `AVERROR(EAGAIN)` from `sendPacket`: drain frames first, then continue the read loop (packet data was already consumed/unref'd).
 3. `AVERROR_EOF` from `av_read_frame`: flush the decoder with `sendPacket(nullptr)` + `drainFrames()` to retrieve remaining buffered frames.
@@ -489,7 +498,7 @@ Additionally, when `av_read_frame()` returned `AVERROR_EOF`, the remaining buffe
 
 | File | Change |
 |---|---|
-| `Artifact/src/Widgets/CommonStyle.cppm` | Issue 1 — DWM native rounded corners on Win11+, fallback to QBitmap mask |
-| `Artifact/src/AppMain.cppm` | Issue 2 — Two-tier deferred retry (0ms + 100ms) for property panel layer resolution |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | Issue 3 — Accept LayerChangedEvent with empty compositionId for current composition |
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | Issue 4 — Handle EAGAIN from sendPacket, flush decoder on EOF |
+| `Artifact/src/Widgets/CommonStyle.cpp` | Issue 1 — DWM native rounded corners on Win11+, fallback to QBitmap mask |
+| `Artifact/src/AppMain.cpp` | Issue 2 — Two-tier deferred retry (0ms + 100ms) for property panel layer resolution |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | Issue 3 — Accept LayerChangedEvent with empty compositionId for current composition |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | Issue 4 — Handle EAGAIN from sendPacket, flush decoder on EOF |

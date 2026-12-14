@@ -1,5 +1,7 @@
 # 平面レイヤー描画順序逆転問題 (2026-04-03)
 
+**最終更新:** 2026-04-05
+
 ## 症状
 
 コンポジションに平面レイヤー（Solid/Image等）を2つ以上配置した際、タイムラインのレイヤーリストで上に表示されているレイヤーが、コンポジションビューでは**奥**（下）に描画され、**リストの順序と描画順序が逆転しているように見える**。
@@ -123,8 +125,8 @@ QVector<ArtifactAbstractLayerPtr> ArtifactAbstractComposition::Impl::allLayer() 
 
 ## 関連ファイル
 
-- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm` (描画ループ)
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm` (`allLayer()` 実装)
+- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp` (描画ループ)
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp` (`allLayer()` 実装)
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` (UI 側のモデル)
 
 ## 注記

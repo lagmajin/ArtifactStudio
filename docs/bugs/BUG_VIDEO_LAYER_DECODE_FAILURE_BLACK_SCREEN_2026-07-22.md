@@ -1,5 +1,7 @@
 # Bug Report: VideoLayer デコード失敗・黒画面の調査 (2026-07-22)
 
+**最終更新:** 2026-07-24
+
 > 状態: ソース修正済み（ビルド・実機確認は未実施）
 > 対象症状: VideoLayer（FFmpeg 間接利用）がデコードに失敗し、プレビューが黒い画面になる
 > 関連: `docs/bugs/BUG_VIDEO_LAYER_BLACK_AND_PLAYBACK_STOP_INVESTIGATION_2026-07-08.md`
@@ -85,9 +87,9 @@ ArtifactVideoLayer::draw() (:2436)
 
 ## 4. 関連ファイル
 
-- `ArtifactCore/src/Media/MediaImageFrameDecoder.cppm`（今回の修正箇所 :110 / デコーダ本体）
-- `ArtifactCore/src/Media/MediaPlaybackController.cppm`（直接デコードパス :260-435 / fps 補完 :464-476）
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`（draw :2436 / decodeCurrentFrame :1559 / currentFrameImageBuffer :1891）
+- `ArtifactCore/src/Media/MediaImageFrameDecoder.cpp`（今回の修正箇所 :110 / デコーダ本体）
+- `ArtifactCore/src/Media/MediaPlaybackController.cpp`（直接デコードパス :260-435 / fps 補完 :464-476）
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`（draw :2436 / decodeCurrentFrame :1559 / currentFrameImageBuffer :1891）
 - 関連コミット: `f0bb855`（シグネチャ変更元）、`8316238`、`f1bca2b`、`71521cc`
 
 ## 5. 未確認事項

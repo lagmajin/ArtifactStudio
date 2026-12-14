@@ -1,6 +1,6 @@
 # ドキュメントライフサイクルルール
 
-**最終更新:** 2026-08-05
+**最終更新:** 2026-12-13
 
 ## 最終更新日の記録
 
@@ -36,6 +36,23 @@ python tools/docs/audit_document_dates.py docs --as-of 2026-08-05 --max-age-days
 | `docs/bugs/` | バグレポート・分析 | 修正確認後も参照用に残す |
 | `docs/shared/` | AI 共有メモ | 新しい AI セッションのための引継ぎ |
 | `docs/worklog/` | 作業ログ | 作業完了後も履歴として残す |
+| `docs/archived/` | 完了後6ヶ月経過した `done/` 文書と旧稿の保管先 | 保管のみ（現行計画から参照しない） |
+| `docs/design/` | UI モックアップと画面別 README | 画面単位で追加・更新 |
+| `docs/spec/` | 仕様メモ | 仕様の置場として追加（上表の `technical/` とは別に既存） |
+| `docs/memo/` | 個別メモ | 主題単位で追加 |
+| `docs/arch/` | アーキテクチャメモ | 主題単位で追加 |
+| `docs/perf/` | 性能メモ | 主題単位で追加 |
+| `docs/drafts/` | 草稿 | 成熟したら正規の区分へ移す |
+| `docs/experiments/` | 実験に関するメモ | 実験成果物は `experiments/<Lab>/`、ここは文書のみ |
+| `docs/ref/` | 参考資料 | 参照用に残す |
+| `docs/reports/` | 報告 | 報告単位で追加 |
+| `docs/verification/` | 検証記録 | 検証単位で追加 |
+| `docs/codereviews/` | コードレビュー記録 | レビュー単位で追加 |
+| `docs/personas/` | ペルソナ資料 | 参照用に残す |
+| `docs/theme-presets/` | テーマプリセット資料 | プリセット単位で追加 |
+| `docs/trash/` | 不要候補の仮置場 | 整理判断後に削除または `archived/` へ |
+
+（2026-12-13 に実在ディレクトリを確認して定義を追加した。整理の経緯は `docs/analysis/DOC_ORGANIZATION_AUDIT_2026-12-13.md` を参照）
 
 ## ステータス行のルール
 

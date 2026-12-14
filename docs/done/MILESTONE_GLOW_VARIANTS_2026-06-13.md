@@ -35,11 +35,11 @@ Current implementation:
 ## Existing Signals
 
 - `Artifact/src/Effects/Glow/GlowEffect.cpp` に標準的な glow effect がある
-- `Artifact/src/Effects/DirectionalGlowEffect.cppm` に方向性のある streak 系がある
+- `Artifact/src/Effects/DirectionalGlowEffect.cpp` に方向性のある streak 系がある
 - `ArtifactCore/include/ImageProcessing/ChromaSpreadGlow.ixx` と `src/ImageProcessing/ChromaSpreadGlow.cppm` に色散り込み型の glow がある
 - `ArtifactCore/include/ImageProcessing/Halation.ixx` にフィルム的な滲みと残光がある
 - `ArtifactCore/src/ImageProcessing/OpenCV/Glow.cpp` に複数の OpenCV glow path がある
-- `ArtifactCore/src/ImageProcessing/OpenCV/SpectralGlowCV.cppm` にスペクトル寄りの glow 実装がある
+- `ArtifactCore/src/ImageProcessing/OpenCV/SpectralGlowCV.cpp` にスペクトル寄りの glow 実装がある
 - `Artifact\App\shaders\bloomseparateCS.hlsl` に bloom 分離系のシェーダ資産がある
 
 ## Core Idea
@@ -130,16 +130,16 @@ Current implementation:
 
 ## Likely Touch Points
 
-- [Artifact/src/Effects/Glow/GlowEffect.cpp](X:/Dev/ArtifactStudio/Artifact/src/Effects/Glow/GlowEffect.cpp)
-- [Artifact/src/Effects/DirectionalGlowEffect.cppm](X:/Dev/ArtifactStudio/Artifact/src/Effects/DirectionalGlowEffect.cppm)
-- [ArtifactCore/include/ImageProcessing/ChromaSpreadGlow.ixx](X:/Dev/ArtifactStudio/ArtifactCore/include/ImageProcessing/ChromaSpreadGlow.ixx)
-- [ArtifactCore/src/ImageProcessing/ChromaSpreadGlow.cppm](X:/Dev/ArtifactStudio/ArtifactCore/src/ImageProcessing/ChromaSpreadGlow.cppm)
-- [ArtifactCore/include/ImageProcessing/Halation.ixx](X:/Dev/ArtifactStudio/ArtifactCore/include/ImageProcessing/Halation.ixx)
-- [ArtifactCore/src/ImageProcessing/OpenCV/Glow.cpp](X:/Dev/ArtifactStudio/ArtifactCore/src/ImageProcessing/OpenCV/Glow.cpp)
-- [ArtifactCore/src/ImageProcessing/OpenCV/SpectralGlowCV.cppm](X:/Dev/ArtifactStudio/ArtifactCore/src/ImageProcessing/OpenCV/SpectralGlowCV.cppm)
-- [Artifact/App/shaders/bloomseparateCS.hlsl](X:/Dev/ArtifactStudio/Artifact/App/shaders/bloomseparateCS.hlsl)
+- [Artifact/src/Effects/Glow/GlowEffect.cpp](../../Artifact/src/Effects/Glow/GlowEffect.cpp)
+- [Artifact/src/Effects/DirectionalGlowEffect.cppm](../../Artifact/src/Effects/DirectionalGlowEffect.cpp)
+- [ArtifactCore/include/ImageProcessing/ChromaSpreadGlow.ixx](../../ArtifactCore/include/ImageProcessing/ChromaSpreadGlow.ixx)
+- [ArtifactCore/src/ImageProcessing/ChromaSpreadGlow.cppm](../../ArtifactCore/src/ImageProcessing/ChromaSpreadGlow.cpp)
+- [ArtifactCore/include/ImageProcessing/Halation.ixx](../../ArtifactCore/include/ImageProcessing/Halation.ixx)
+- [ArtifactCore/src/ImageProcessing/OpenCV/Glow.cpp](../../ArtifactCore/src/ImageProcessing/OpenCV/Glow.cpp)
+- [ArtifactCore/src/ImageProcessing/OpenCV/SpectralGlowCV.cppm](../../ArtifactCore/src/ImageProcessing/OpenCV/SpectralGlowCV.cpp)
+- [Artifact/App/shaders/bloomseparateCS.hlsl](../../Artifact/App/shaders/bloomseparateCS.hlsl)
 
 ## Related
 
-- [docs/planned/MILESTONE_LUMINESCENCE_CAUSTICS_2026-06-13.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_LUMINESCENCE_CAUSTICS_2026-06-13.md)
-- [docs/planned/MILESTONE_APERTURE_SHAPE_BLUR_2026-06-13.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_APERTURE_SHAPE_BLUR_2026-06-13.md)
+- [docs/archived/MILESTONE_LUMINESCENCE_CAUSTICS_2026-06-13.md](../archived/MILESTONE_LUMINESCENCE_CAUSTICS_2026-06-13.md)
+- [docs/archived/MILESTONE_APERTURE_SHAPE_BLUR_2026-06-13.md](../archived/MILESTONE_APERTURE_SHAPE_BLUR_2026-06-13.md)

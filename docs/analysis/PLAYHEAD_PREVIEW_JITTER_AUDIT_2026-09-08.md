@@ -85,10 +85,10 @@ PlaybackEngine worker
 ## 10. 証拠索引
 
 - 制約: `AGENTS.md`, `docs/DOC_LIFECYCLE.md`
-- 再生producer: `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` — `runPlaybackLoop`, `updateFrame`
-- GUI境界: `Artifact/src/Service/ArtifactPlaybackService.cppm` — `syncCurrentCompositionFrame`, `frameChanged` connection
-- playhead consumer: `Artifact/src/Widgets/ArtifactTimelineWidget.cppm` — `updateSmoothPlaybackPlayhead`, `FrameChangedEvent` subscriber, `setCurrentFrameForAll`, `updateCacheVisuals`
-- cache display: `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cppm` — `setFrameStateBitmaps`
+- 再生producer: `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` — `runPlaybackLoop`, `updateFrame`
+- GUI境界: `Artifact/src/Service/ArtifactPlaybackService.cpp` — `syncCurrentCompositionFrame`, `frameChanged` connection
+- playhead consumer: `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` — `updateSmoothPlaybackPlayhead`, `FrameChangedEvent` subscriber, `setCurrentFrameForAll`, `updateCacheVisuals`
+- cache display: `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cpp` — `setFrameStateBitmaps`
 - known-risk plan: `docs/planned/MILESTONE_VP_TIMELINE_HOTPATH_STABILITY_2026-08-30.md`
 - diagnostic availability: `docs/planned/MILESTONE_PLAYBACK_DIAGNOSTIC_LOGGING_2026-08-08.md`
 - focused playback/playhead runtime test: リポジトリ検索では確認できず。`ArtifactPlaybackControlTestWidget` は存在するが自動テストである根拠は未確認。

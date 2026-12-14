@@ -1,5 +1,7 @@
 # M-LE-2: Layer Transform からの Crop / Pan 導線と Source Reframe 透明化
 
+**最終更新:** 2026-06-27
+
 **Status:** Completed
 **Goal:** NLE ライクな `Crop / Pan` 導線を `Layer Transform` 直下に追加し、既存の `Source Reframe` を再利用しながら、crop 外側を透明として扱う。
 
@@ -51,7 +53,7 @@ Inspector 側には既に `Source Reframe` セクションがあり、`ArtifactV
 
 ## Related Files
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Layer/ArtifactImageLayer.cppm`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
-- `Artifact/src/Layer/ArtifactSourceCrop.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Layer/ArtifactImageLayer.cpp`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
+- `Artifact/src/Layer/ArtifactSourceCrop.cpp`

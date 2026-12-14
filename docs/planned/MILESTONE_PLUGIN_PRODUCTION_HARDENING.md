@@ -1,5 +1,9 @@
 # MILESTONE: Plugin System Production Hardening
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 **日付**: 2026-08-04
 **現状**: 3 つの並行プラグインシステム（ネイティブ ABI / VST+CLAP / OFX）の骨格が存在。しかし実際に動作するサードパーティプラグインはゼロ。サンプル・SDK・ドキュメント不在。
 **目標**: 1 つのネイティブレイヤープラグインを完全にエンドツーエンドで動作させ、CLAP と OFX を実プラグインで検証する。
@@ -168,8 +172,8 @@ ARTIFACT_PLUGIN_EXPORT ArtifactLayerPluginVTable ArtifactPlugin_GetLayerVTable()
 
 **変更対象ファイル:**
 - `Artifact/src/Widgets/Layer/ArtifactLayerMenu.cppm`（レイヤー作成メニュー）
-- `Artifact/src/Plugin/PluginLayerFactory.cppm`（createLayer 確認）
-- `Artifact/src/Layer/ArtifactLayerFactory.cppm`（プラグインレイヤー登録）
+- `Artifact/src/Plugin/PluginLayerFactory.cpp`（createLayer 確認）
+- `Artifact/src/Layer/ArtifactLayerFactory.cpp`（プラグインレイヤー登録）
 
 ### 1.3 drawContent レンダリング検証
 
@@ -449,11 +453,11 @@ public:
 |-------|---------|---------|
 | P1 | `tests/plugins/minimal_layer_plugin/MinimalLayerPlugin.cpp` | スタブ→機能実装 |
 | P1 | `Artifact/src/Widgets/Layer/ArtifactLayerMenu.cppm` | プラグインレイヤーメニュー追加 |
-| P1 | `Artifact/src/Layer/ArtifactLayerFactory.cppm` | プラグインレイヤー登録 |
-| P1 | `Artifact/src/Plugin/PluginLayerFactory.cppm` | createLayer 実装確認・修正 |
-| P2 | `ArtifactCore/src/CLAP/CLAPHost.cppm` | ホストコールバック実装 |
+| P1 | `Artifact/src/Layer/ArtifactLayerFactory.cpp` | プラグインレイヤー登録 |
+| P1 | `Artifact/src/Plugin/PluginLayerFactory.cpp` | createLayer 実装確認・修正 |
+| P2 | `ArtifactCore/src/CLAP/CLAPHost.cpp` | ホストコールバック実装 |
 | P2 | 新規 `tests/clap_validation.cpp` | CLAP プラグイン検証テスト |
-| P3 | `Artifact/src/Effects/Ofx/ArtifactOfxHost.cppm` | GPU texture suite、keyframe 対応 |
+| P3 | `Artifact/src/Effects/Ofx/ArtifactOfxHost.cpp` | GPU texture suite、keyframe 対応 |
 | P3 | 新規 `tests/ofx_validation.cpp` | OFX プラグイン検証テスト |
 | P4 | 新規 `tools/artifact-plugin-sdk/` | SDK パッケージ一式 |
 | P5 | `ArtifactCore/include/VST3/VST3Interfaces.ixx` | Steinberg SDK 置き換え |

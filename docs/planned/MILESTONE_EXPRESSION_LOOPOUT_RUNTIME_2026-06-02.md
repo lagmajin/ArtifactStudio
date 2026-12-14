@@ -1,5 +1,7 @@
 # M-MOTION-3 Expression loopOut / loopIn Runtime (2026-06-02)
 
+**ステータス:** In Progress
+
 日付：2026-06-02
 **最終更新:** 2026-08-15
 目標：Expression エディタの Copilot で提案される `loopOut("cycle")` などループ関数を、ExpressionEvaluator で実際に実行可能にする。
@@ -68,7 +70,7 @@ void registerLoopFunctions(ExpressionEvaluator& evaluator);
 
 ### Phase 2: ExpressionEvaluator 統合
 
-**ファイル**: `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cppm`
+**ファイル**: `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cpp`
 
 **完了条件**:
 - [ ] `ExpressionEvaluator::registerBuiltins()` でループ関数を登録

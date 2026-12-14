@@ -1,5 +1,7 @@
 # Critical Render / Project Health Worklog - 2026-06-04
 
+**最終更新:** 2026-07-09
+
 ## Goal
 
 `Critical Render / Media Stability Program` と `Project Health / Problem View Wiring` を並走で進めた内容を、後からそのまま再開できる形で記録する。
@@ -26,7 +28,7 @@
 
 ### Render preflight
 
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
   - render 開始前の preflight を共通化
   - `formatPreflightSummary()`
   - `formatPreflightDetails()`
@@ -36,12 +38,12 @@
   - `QStringList` と上記 formatter API を宣言追加
 
 - `Artifact/src/Widgets/Render/ArtifactRenderQueueManagerWidget.cpp`
-- `Artifact/src/Widgets/Menu/ArtifactRenderMenu.cppm`
+- `Artifact/src/Widgets/Menu/ArtifactRenderMenu.cpp`
   - preflight の表示を共通 formatter に差し替え
 
 ### Problem View / Health Dashboard
 
-- `Artifact/src/Widgets/ArtifactProblemViewWidget.cppm`
+- `Artifact/src/Widgets/ArtifactProblemViewWidget.cpp`
   - `currentProjectDiagnostics()` を読むように変更
   - `ProjectChangedEvent` / `CurrentCompositionChangedEvent` / `LayerChangedEvent` を購読して自動更新
   - `showEvent()` で再スキャン
@@ -49,24 +51,24 @@
 - `Artifact/include/Widgets/ArtifactProblemViewWidget.ixx`
   - `showEvent()` 宣言追加
 
-- `Artifact/src/Widgets/ArtifactProjectHealthDashboard.cppm`
+- `Artifact/src/Widgets/ArtifactProjectHealthDashboard.cpp`
   - diagnostics ベースで状態判定
   - 同じイベントで自動更新
   - `showEvent()` で再評価
 
 ### App Debugger / Project Manager
 
-- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
   - `currentProjectHealthStateToken()`
   - `currentProjectHealthSummaryText()`
   - health 表示をサービス側へ寄せた
 
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
   - `projectHealthText()` をサービス要約へ差し替え
 
 ### Render blocking
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - render preflight の blocking 判定を diagnostics ベースへ寄せた
 
 ## Notes
@@ -92,10 +94,10 @@
 
 ## Related Documents
 
-- `docs/MILESTONE_ROADMAP_CURRENT.md`
+- `docs/planned/MILESTONE_ROADMAP_CURRENT.md`
 - `docs/done/MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md`
 - `docs/planned/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12.md`
-- `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md`
+- `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02_DONE.md`
 
 ---
 
@@ -116,7 +118,7 @@
 
 ### worklog 内の参照パスの訂正
 
-- 旧 worklog 本文に `ArtifactProjectService.cpp` と書かれているが、実装は `Artifact/src/Service/ArtifactProjectService.cppm` に存在する（`.cpp` ではない）。
+- 旧 worklog 本文に `ArtifactProjectService.cpp` と書かれているが、実装は `Artifact/src/Service/ArtifactProjectService.cpp` に存在する（`.cpp` ではない）。
 - 同じ .cppm 化は `ArtifactAudioService.cpp` / `ArtifactClipboardService.cpp` / `ArtifactEffectService.cpp` にも波及しているが、本 worklog の Resume Checklist 対象は ProjectService のみなので、ここでは ProjectService のみ訂正扱いとする。
 
 ### 周辺バックログの実装状態（2026-06-15 時点）
@@ -129,10 +131,10 @@
   - `ArtifactCore/include/Shape/Repeater.ixx`（完全実装）
   - `ArtifactCore/include/Shape/AeOperators.ixx`（MergePaths / OffsetPaths / PuckerBloat / Twist / RoundedCorners / WigglePaths / ZigZag / HandDrawnWobble が完全実装）
   - `Artifact/include/Layer/ArtifactShapeLayer.ixx` に `addShapeOperator(ShapeOperatorType)` / `clearShapeOperators()` / `shapeOperatorCount()` / `shapeOperatorTypeAt()` の API 宣言あり。
-  - `Artifact/src/Layer/ArtifactShapeLayer.cppm` に 9 種のファクトリ + `applyShapeOperators()` + `buildProcessedPainterPaths()` の配線済み。
+  - `Artifact/src/Layer/ArtifactShapeLayer.cpp` に 9 種のファクトリ + `applyShapeOperators()` + `buildProcessedPainterPaths()` の配線済み。
   - `out/build/x64-Debug` および `x64-Release` 配下に ifc / ddi / modmap が出力されている。
   - backlog 記述のアップデートが必要。Phase 4 残作業は「UI から addShapeOperator を呼ぶ経路」ではなく、UI 側の取り回し確認レベルに縮退している可能性が高い。
-- **M-UI-6 / M-UI-7 / M-FE-9 / M-IR-8**: `docs/REPO_BACKLOG_TRIAGE_2026-06-15.md` と `docs/MILESTONE_ROADMAP_CURRENT.md` で ID だけ登場するが、説明文書が `docs/planned/` / `docs/archived/` / `docs/MILESTONE_*_2026-04-27.md` 配下のどこにも残っていない。要件が文書化されていない状態。
+- **M-UI-6 / M-UI-7 / M-FE-9 / M-IR-8**: `docs/REPO_BACKLOG_TRIAGE_2026-06-15.md` と `docs/planned/MILESTONE_ROADMAP_CURRENT.md` で ID だけ登場するが、説明文書が `docs/planned/` / `docs/archived/` / `docs/MILESTONE_*_2026-04-27.md` 配下のどこにも残っていない。要件が文書化されていない状態。
 
 ### 次のセッションで再開するときに確認すべき点
 

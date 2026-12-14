@@ -1,5 +1,7 @@
 # Composition Export to Game UI Middleware (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-09
 **最終監査:** 2026-08-15
 **状態:** 初期実装済み。Writer／共通 session／pre-render の静的導線は成立、各ランタイム受入れと atlas 最適化は未完了。
@@ -279,13 +281,13 @@ ArtifactExportSession
 
 | ファイル | Phase |
 |----------|-------|
-| `Artifact/src/Export/ArtifactExportSession.cppm`（新規） | E-1 |
+| `Artifact/src/Export/ArtifactExportSession.cpp`（新規） | E-1 |
 | `Artifact/include/Export/ArtifactExportSession.ixx`（新規） | E-1 |
-| `Artifact/src/Export/ArtifactExportLottieWriter.cppm`（新規） | E-2 |
-| `Artifact/src/Export/ArtifactExportRmlUiWriter.cppm`（新規） | E-3 |
-| `Artifact/src/Export/ArtifactExportGamefaceWriter.cppm`（新規） | E-4 |
-| `Artifact/src/Export/ArtifactExportUnityUxmlWriter.cppm`（新規） | E-5 |
-| `Artifact/src/Export/ArtifactExportNoesisXamlWriter.cppm`（新規） | E-6 |
-| `Artifact/src/Export/ArtifactExportPreRenderPipeline.cppm`（新規） | E-7 |
-| `Artifact/src/Widgets/Menu/ArtifactFileMenu.cppm` | E-1（メニュー項目追加） |
-| `Artifact/src/Export/ArtifactExportDialog.cppm`（新規） | E-1 |
+| `Artifact/src/Export/ArtifactExportLottieWriter.cpp`（新規） | E-2 |
+| `Artifact/src/Export/ArtifactExportRmlUiWriter.cpp`（新規） | E-3 |
+| `Artifact/src/Export/ArtifactExportGamefaceWriter.cpp`（新規） | E-4 |
+| `Artifact/src/Export/ArtifactExportUnityUxmlWriter.cpp`（新規） | E-5 |
+| `Artifact/src/Export/ArtifactExportNoesisXamlWriter.cpp`（新規） | E-6 |
+| `Artifact/src/Export/ArtifactExportPreRenderPipeline.cpp`（新規） | E-7 |
+| `Artifact/src/Widgets/Menu/ArtifactFileMenu.cpp` | E-1（メニュー項目追加） |
+| `Artifact/src/Export/ArtifactExportDialog.cpp`（新規） | E-1 |

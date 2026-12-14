@@ -30,7 +30,7 @@
 
 ### ★★ 問題 1: プロキシ生成が同期実行
 
-**場所:** `Artifact/src/Layer/ArtifactVideoLayer.cppm` の `ArtifactProxyManager::generateProxy()`
+**場所:** `Artifact/src/Layer/ArtifactVideoLayer.cpp` の `ArtifactProxyManager::generateProxy()`
 
 ```cpp
 bool ArtifactVideoLayer::generateProxy(ProxyQuality quality)
@@ -96,7 +96,7 @@ class ProxyManager;  // ← 前方宣言のみで実体がない
 
 ### ★★ 問題 4: プロキシ生成 UI の不足
 
-**場所:** `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+**場所:** `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 
 **現状:**
 - 「Generate Proxies」ボタンは存在

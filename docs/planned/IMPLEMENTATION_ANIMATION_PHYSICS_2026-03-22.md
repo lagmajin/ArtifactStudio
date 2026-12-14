@@ -1,5 +1,7 @@
 # Animation-Style Physics for Layer Transforms — Implementation Proposal
 
+**最終更新:** 2026-03-22
+
 **Date:** 2026-03-22
 **Status:** Proposal
 **Author:** AI-assisted analysis
@@ -42,10 +44,10 @@ Transform ArtifactStudio's layer transform system from direct keyframe interpola
 |-----------|------|------|
 | `InterpolationType` enum | `ArtifactCore/include/Geometry/Interpolate.ixx` | 46-101 |
 | `AnimatableValueT::at()` | `ArtifactCore/include/Animation/AnimatableValue.ixx` | 97-136 |
-| `AnimatableTransform3D::Impl` | `ArtifactCore/src/Animation/AnimatableTransform3D.cppm` | 49-79 |
-| `AnimatableTransform3D::getAllMatrixAt()` | `ArtifactCore/src/Animation/AnimatableTransform3D.cppm` | 374-414 |
-| Layer parent-child | `Artifact/src/Layer/ArtifactAbstractLayer.cppm` | 307-404 |
-| Composition update loop | `Artifact/src/Composition/ArtifactAbstractComposition.cppm` | goToFrame |
+| `AnimatableTransform3D::Impl` | `ArtifactCore/src/Animation/AnimatableTransform3D.cpp` | 49-79 |
+| `AnimatableTransform3D::getAllMatrixAt()` | `ArtifactCore/src/Animation/AnimatableTransform3D.cpp` | 374-414 |
+| Layer parent-child | `Artifact/src/Layer/ArtifactAbstractLayer.cpp` | 307-404 |
+| Composition update loop | `Artifact/src/Composition/ArtifactAbstractComposition.cpp` | goToFrame |
 | CloneData / Effectors | `Artifact/include/Effets/Clone/CloneCore.ixx` | - |
 
 ---
@@ -134,7 +136,7 @@ The keyframe defines the "target path", the spring defines how the value chases 
 ### Phase 3: Spring Physics on AnimatableTransform3D
 **Files:**
 - `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`
-- `ArtifactCore/src/Animation/AnimatableTransform3D.cppm`
+- `ArtifactCore/src/Animation/AnimatableTransform3D.cpp`
 
 Add per-channel spring configuration and runtime state:
 
@@ -178,8 +180,8 @@ float2 getSpringVelocity() const;  // for follow-through cascade
 
 ### Phase 4: Update Loop Integration
 **Files:**
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`
 
 Current flow:
 ```
@@ -218,7 +220,7 @@ dt = `1.0 / frameRate` from the existing playback controller tick.
 ### Phase 5: Follow-Through / Overlapping Action (Cascade)
 **Files:**
 - `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 Follow-through = parent stops, child keeps moving then settles.
 Overlapping Action = different channels have different spring parameters.
@@ -305,9 +307,9 @@ UI additions:
 | `ArtifactCore/include/Geometry/Interpolate.ixx` | Add `evaluateEasing()` for all InterpolationType values | 1 |
 | `ArtifactCore/include/Animation/AnimatableValue.ixx` | Add `SpringState`, `atSpring()`, velocity tracking | 2 |
 | `ArtifactCore/include/Animation/AnimatableTransform3D.ixx` | Add spring API: setSpringEnabled, updateSpring, setSpringConfig | 3 |
-| `ArtifactCore/src/Animation/AnimatableTransform3D.cppm` | Implement spring integration per channel | 3 |
-| `Artifact/src/Layer/ArtifactAbstractLayer.cppm` | Add updatePhysics(dt), parent velocity injection | 4, 5 |
-| `Artifact/src/Composition/ArtifactAbstractComposition.cppm` | Add physics update pass before render | 4 |
+| `ArtifactCore/src/Animation/AnimatableTransform3D.cpp` | Implement spring integration per channel | 3 |
+| `Artifact/src/Layer/ArtifactAbstractLayer.cpp` | Add updatePhysics(dt), parent velocity injection | 4, 5 |
+| `Artifact/src/Composition/ArtifactAbstractComposition.cpp` | Add physics update pass before render | 4 |
 | `Artifact/include/Effets/Clone/SpringEffector.ixx` (new) | Staggered spring effector for clones | 6 |
 | `ArtifactCore/include/Physics/AnimationPhysicsPresets.ixx` (new) | Preset configurations | 7 |
 | `Artifact/include/Widgets/Menu/ArtifactAnimationMenu.ixx` | Spring physics menu items | 7 |

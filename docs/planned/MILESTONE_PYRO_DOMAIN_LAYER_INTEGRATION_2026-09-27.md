@@ -47,7 +47,7 @@
   - `PyroFieldMask { None, Density, Temperature, Fuel, Pressure, Divergence, Velocity, Color, All }` — `:27`
   - `PyroColliderType { Box, Sphere }` — `:172`
   - `PyroFieldSet` / `PyroSimulation` / `PyroFieldSnapshot` / `PyroMemoryEstimate` と checkpoint / snapshot / seek を持つ。
-- 実装 `ArtifactCore/src/Simulation/PyroSimulation.cppm`
+- 実装 `ArtifactCore/src/Simulation/PyroSimulation.cpp`
   - `applyColliders` / `applyCombustion` / `applyVorticityConfinement` / `integrateStep` / `computeDivergence` / `solvePressure` / `projectVelocity` / `storeCheckpoint` / `saveCheckpointSnapshot` / `loadCheckpointSnapshot` を実装済み。
 - ビルド登録
   - `ArtifactCore/cmake/ArtifactCoreModuleReferences.cmake:370`
@@ -126,7 +126,7 @@
 - `Artifact/src/Layer/ArtifactAbstractLayerPropertyGroups.cppm:1101-1131` に `PropertyGroup("Pyro")` を追加し、24 項目をすべて登録。**これは既存 fluid で発生している欠陥（setter と descriptor と JSON は揃っているが `getComponentPropertyGroups` には `component.fluid.enabled` しか登録されていない）を pyro では再現しないための措置。**
 - `Artifact/src/Widgets/ArtifactPropertyWidgetShared.cppm:215` に `component.pyro.enabled` を `isComponentActivationProperty` の有効化プロパティに追加。
 - `Artifact/src/Widgets/ArtifactInspectorWidget.cppm:2090-2092` に `componentInspectorFilter("Pyro")` を追加。
-- `Artifact/src/Layer/ArtifactAbstractLayerPersistence.cppm` の保存（`:507-541`）と復元（`:1259-1361`）に 24 項目を追加。復元は各項目に既定値と `std::clamp` があり、未知値・欠損キーでも既定で破綻しない。`components` キー自体が無い場合の無効化リセット（`:1019`）にも `pyroComponentEnabled_ = false` を追加。
+- `Artifact/src/Layer/ArtifactAbstractLayerPersistence.cpp` の保存（`:507-541`）と復元（`:1259-1361`）に 24 項目を追加。復元は各項目に既定値と `std::clamp` があり、未知値・欠損キーでも既定で破綻しない。`components` キー自体が無い場合の無効化リセット（`:1019`）にも `pyroComponentEnabled_ = false` を追加。
 
 未実施（この Phase のスコープ外）:
 

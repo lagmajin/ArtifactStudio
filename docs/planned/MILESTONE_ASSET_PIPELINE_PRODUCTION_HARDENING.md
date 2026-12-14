@@ -1,5 +1,7 @@
 # MILESTONE: Asset Pipeline Production Hardening
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-04
 **最終更新:** 2026-10-22
 **現状**: AssetDatabase／AssetManager／AssetBrowser に加え、AssetConverter、AssetMetaFile、ImageAssetFile、AssetImportSettings、基本的な VectorImport、プロキシ生成の主要経路も実装済み。ただし本番品質の形式正規化・型付きベクター編集・統合検証は未完了。
@@ -27,13 +29,13 @@
 
 | コンポーネント | ファイル | 行数 | 状態 |
 |---------------|---------|------|------|
-| AssetDatabase | `ArtifactCore/src/Asset/AssetDatabase.cppm` | 181 | ✅ 機能 |
-| AssetManager | `ArtifactCore/src/Asset/AssetManager.cppm` | 385 | ✅ 機能 |
-| AssetImporter | `ArtifactCore/src/Asset/AssetImporter.cppm` | 68 | ✅ 基本機能（単一ファイル） |
+| AssetDatabase | `ArtifactCore/src/Asset/AssetDatabase.cpp` | 181 | ✅ 機能 |
+| AssetManager | `ArtifactCore/src/Asset/AssetManager.cpp` | 385 | ✅ 機能 |
+| AssetImporter | `ArtifactCore/src/Asset/AssetImporter.cpp` | 68 | ✅ 基本機能（単一ファイル） |
 | AbstractAssetFile | `ArtifactCore/src/Asset/AbstractAssetFile.cpp` | 237 | ✅ PIMPL 基底クラス |
 | DataAssetFile | `ArtifactCore/include/Asset/DataAssetFile.ixx` | 100 | ✅ CSV のみ |
 | AssetSequence | `ArtifactCore/include/Asset/AssetSequence.ixx` | 250 | ✅ フレームトークン検出 |
-| AssetBrowser | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | 3,500 | ✅ 全機能 |
+| AssetBrowser | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | 3,500 | ✅ 全機能 |
 | **AssetConverter** | `ArtifactCore/include/Asset/AssetConverter.ixx` | **10** | ❌ **空スタブ** |
 | **AssetMetaFile** | `ArtifactCore/include/Asset/AssetMetaFile.ixx` | **10** | ❌ **空スタブ** |
 | **ImageAsset** | `ArtifactCore/include/Asset/ImageAsset.ixx` | **12** | ❌ **空スタブ** |
@@ -70,7 +72,7 @@ public:
 
 実装ステップ:
 1. `ArtifactCore/include/Asset/ImageAsset.ixx` を空から埋める
-2. `ArtifactCore/src/Asset/ImageAsset.cppm` を作成
+2. `ArtifactCore/src/Asset/ImageAsset.cpp` を作成
 3. `AssetImporter::importFile()` 内で `ImageAssetFile` を生成し `AssetDatabase` に登録
 4. メタデータ読み取り: OIIO の `ImageInput::open()` → `ImageSpec` から width/height/channels/format/compression を取得
 5. `generateProxy()`: OIIO で指定サイズにリサイズし JPEG 出力。プロキシは `project.proxies/` に保存
@@ -101,7 +103,7 @@ public:
 
 `ArtifactImageLayer`、`ArtifactVideoLayer`、`ArtifactAudioLayer` がロード時に抽出しているメタデータ（解像度、フレームレート、サンプルレート等）を `AbstractAssetFile::setMeta()` 経由で AssetDatabase に書き戻す。
 
-**変更対象**: `Artifact/src/Layer/ArtifactImageLayer.cppm`、`ArtifactVideoLayer.cppm`、`ArtifactAudioLayer.cppm` に `load()` 成功時に `AssetDatabase::instance()->findByPath(path)->setMeta(key, value)` の呼び出しを追加。
+**変更対象**: `Artifact/src/Layer/ArtifactImageLayer.cpp`、`ArtifactVideoLayer.cppm`、`ArtifactAudioLayer.cppm` に `load()` 成功時に `AssetDatabase::instance()->findByPath(path)->setMeta(key, value)` の呼び出しを追加。
 
 ### 1.4 完了条件
 
@@ -488,18 +490,18 @@ private:
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
 | P1 | `ArtifactCore/include/Asset/ImageAsset.ixx` | 空→具象クラス実装 |
-| P1 | 新規 `ArtifactCore/src/Asset/ImageAsset.cppm` | メタデータ読み取り、プロキシ生成 |
+| P1 | 新規 `ArtifactCore/src/Asset/ImageAsset.cpp` | メタデータ読み取り、プロキシ生成 |
 | P1 | `ArtifactCore/include/Asset/VectorImport.ixx` | VectorAssetFile 追加 |
-| P1 | `Artifact/src/Layer/ArtifactImageLayer.cppm` | メタデータ書き戻し追加 |
+| P1 | `Artifact/src/Layer/ArtifactImageLayer.cpp` | メタデータ書き戻し追加 |
 | P2 | `ArtifactCore/include/Asset/AssetConverter.ixx` | 空→変換パイプライン実装 |
-| P2 | 新規 `ArtifactCore/src/Asset/AssetConverter.cppm` | OIIO 変換、プロキシ、バッチ |
+| P2 | 新規 `ArtifactCore/src/Asset/AssetConverter.cpp` | OIIO 変換、プロキシ、バッチ |
 | P2 | `ArtifactCore/include/Asset/AssetImportSetting.ixx` | 空→インポート設定実装 |
 | P3 | `ArtifactCore/src/Asset/VectorImport.cppm` | 新規: SVG パーサ実装 |
 | P3 | 新規 `ArtifactCore/src/Asset/PdfImporter.cppm` | PDF パーサ |
 | P4 | `ArtifactCore/include/Asset/AssetMetaFile.ixx` | 空→実装 |
-| P4 | `ArtifactCore/src/Asset/AssetMetaFile.cppm` | JSON 読み書き |
+| P4 | `ArtifactCore/src/Asset/AssetMetaFile.cpp` | JSON 読み書き |
 | P5 | 新規 `ArtifactCore/include/Asset/AssetReferenceTracker.ixx` | 参照グラフ |
-| P5 | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | バッチリリンクダイアログ追加 |
+| P5 | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | バッチリリンクダイアログ追加 |
 
 ## 優先度・工数
 

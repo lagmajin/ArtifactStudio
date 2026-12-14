@@ -141,7 +141,7 @@ class VST3Loader {
 | ファイル | 内容 |
 |---------|------|
 | `ArtifactCore/include/CLAP/CLAPHost.ixx` | ✅ CLAP 型定義 + Host クラス |
-| `ArtifactCore/src/CLAP/CLAPHost.cppm` | ✅ 動的ローダー + スキャナー |
+| `ArtifactCore/src/CLAP/CLAPHost.cpp` | ✅ 動的ローダー + スキャナー |
 
 ### 共用できる基盤
 
@@ -193,7 +193,7 @@ class VST3Loader {
 
 ただし、VST3 SDK の実インターフェース／ABIではなくプロジェクト内の骨格型であり、`VSTHost` の実処理は既存の簡易プラグイン状態・バッファ処理に留まる。実際の `IPluginFactory::createInstance()`、`IAudioProcessor::setupProcessing/process()`、`IEditController` パラメータ接続、VST3 エディタ埋め込み、Undo/Redo 対応、CLAP の実インスタンス生成・処理統合は確認できない。したがって本マイルストーンは「VST3 ローダー／型の試作は存在、実ホスト統合と CLAP 完成は未達」と判定する。
 
-確認範囲: `ArtifactCore/include/VST3/VST3Interfaces.ixx`、`ArtifactCore/src/VST3/VST3Loader.cppm`、`Artifact/src/VST/VSTHost.cppm`、`Artifact/src/VST/VSTEffect.cppm`、`ArtifactCore/include/CLAP/CLAPHost.ixx`、`ArtifactCore/src/CLAP/CLAPHost.cppm`。ビルド・実プラグインによる動作確認は未実施。
+確認範囲: `ArtifactCore/include/VST3/VST3Interfaces.ixx`、`ArtifactCore/src/VST3/VST3Loader.cpp`、`Artifact/src/VST/VSTHost.cpp`、`Artifact/src/VST/VSTEffect.cpp`、`ArtifactCore/include/CLAP/CLAPHost.ixx`、`ArtifactCore/src/CLAP/CLAPHost.cpp`。ビルド・実プラグインによる動作確認は未実施。
 
 ## 現行コード監査 (2026-08-15)
 

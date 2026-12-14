@@ -1,5 +1,7 @@
 # Composition Render: Three Bug Fixes (2026-04-19)
 
+**最終更新:** 2026-04-19
+
 ## 1. Grid pan/zoom drift (root cause + fix)
 
 ### 症状
@@ -34,7 +36,7 @@ float2 grid = fmod(canvas_pos, spacing);
 
 ### 変更ファイル
 - `Artifact/include/Render/ViewerHelperShaders.ixx`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm` (`drawGrid`)
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp` (`drawGrid`)
 
 ---
 
@@ -63,7 +65,7 @@ const float effectiveThickness = std::max(thickness, 1.0f / zoom);
 ```
 
 ### 変更ファイル
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm` (`drawThickLineLocal`, `drawGrid`)
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp` (`drawThickLineLocal`, `drawGrid`)
 
 ---
 
@@ -84,7 +86,7 @@ font.setPointSizeF(std::max(14.0, static_cast<double>(font.pointSizeF())));
 ```
 
 ### 変更ファイル
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` (`drawGpuTextDebugOverlay`)
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` (`drawGpuTextDebugOverlay`)
 
 ---
 

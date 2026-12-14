@@ -1,9 +1,15 @@
 # コンポジションの2D剛体物理
 
-**最終更新:** 2026-12-11
+**最終更新:** 2026-12-12
 **ステータス:** In Progress
 
 ## 進捗
+
+- 2026-12-12: Composition統合シナリオに静的アンカー付きヒンジパネルを追加し、実回転、支点ドリフト、Bake／Undo／Redoのジョイント状態、Bake再読込後の姿勢・画像を検証するよう拡張した。初期アンカーはレイヤーboundsとglobal transformから一致させる。現行fixture実行で回転は確認できたが、初期支点が17.6 pxずれていることも見つかったため配置計算を修正した。修正後の再ビルドは、作業ツリーにある既存`ArtifactCompositionMenu.cpp`の`resolveIconPath`未宣言と`ArtifactCompositionMenuSettings.cpp`の`currentDCCTheme`未宣言でArtifact runtimeが失敗し、今回のテストを再実行できていない。修正後シナリオは未検証。
+
+- 2026-12-12追記: `x64-Debug-Tests-MSVC` で不正アンカーを含むComposition契約7件とCPU Render Queueのキャプチャが通過した。赤い剛体の重心Yはフレーム1の40.5 pxからフレーム12の119.5 pxに移動し、フレーム12の連番と単独出力は全画素が一致した。320×180のPNG 13枚は `out/build/x64-Debug-Agent/artifacts/physics2d/physics2d-BPYLAR/` に保存した。Render Queueでは、浮動小数点出力が実際に設定された場合のみ、その画像を通常の出力より優先するよう修正した。
+
+- 2026-12-12: 共有Clang 24テストツリーの既存バイナリで、Coreの破片落下・堆積とHinge／Wheel／Weldをヘッドレス撮影した。2ケースと画像判定10項目が通過。破片の重心Yは57.44、89.55、135.77、138.96 pxと推移し、Weldの重心は全4フレームで同じだった。PNGと判定JSONはローカルの `output/physics2d-visual/run-20261212T015715.749257Z/` に保存した。Composition側は不正アンカーを含むsidecarの拒否とキャッシュ保持の契約を追加済みで、ビルド・実行とCompositionのキャプチャは未実施。
 
 - 2026-12-10: 2D rigid snapshotは巻き戻し時の表示用として扱い、復元点から前進を再開する最初の評価ではコンポジション範囲開始から直前フレームまで剛体シミュレーションを再構築してから進める。snapshotに含まれないBox2Dの接触solver状態を復元したつもりで継続しない。sidecarには接触イベントのphase・順序付きlayer identityを反映する64-bit rolling fingerprintと累積件数を保持し、旧sidecarでは両項目の欠落を許容する。床と上下2体のDynamic bodyを使い、直接forward seek・逐次評価・キャッシュ巻き戻し後の再生について、各frameの全body snapshotとframe 12時点のlive worldを比較するComposition契約を追加した。接触イベントfingerprintもframe列で比較する。テストは未ビルド・未実行で合否未確認。fingerprintは衝突しうるため、生イベント列の保存や異なるビルド間の一致を保証しない。
 - 2026-12-10: 2D剛体のPhysics groupにImpulse X/Yのanimatable propertyを追加した。固定ステップが同じframeのキー値だけを読み、Dynamic bodyとcloneへworld-space one-shot impulseを適用する。片方の軸にキーがなければ0として扱う。キー値取得はCoreのソート済みtrackをbinary searchし、frameごとのキー配列複製を避ける。authoring値と曲線を`physics` JSONへ保存し、変更は既存layer mutation経路で剛体履歴を無効化する。保存往復・再生順序・viewport結果は静的確認のみで未検証。

@@ -1,5 +1,7 @@
 # MILESTONE: Internationalization (i18n) Implementation
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-04
 **最終更新:** 2026-08-15
 

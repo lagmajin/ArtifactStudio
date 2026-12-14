@@ -22,10 +22,10 @@
 - **内容:** 現在 `ArtifactLayerPanelWidget` (Alt+Drag) のみで実装されている
   Track Matte リンクを、Composition Editor 上の layer 上で直接ドラッグで設定
 - **既存経路:**
-  - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cppm` の
+  - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` の
     Alt+Drag 実装 (Track Matte badge 表示と循環参照拒否確認済み)
-  - `Artifact/src/Service/ArtifactProjectService.cppm` の matte 関連 API
-- **着手箇所:** `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+  - `Artifact/src/Service/ArtifactProjectService.cpp` の matte 関連 API
+- **着手箇所:** `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
   に `mousePressEvent` / `mouseMoveEvent` で Alt+Drag 検出を追加
 - **依存:** Alt+LMB orbit (`isAltOrbiting_`) との modifier 競合解決。
   `Mask mode` / `Modal.Mask` context との routing 競合解決
@@ -39,11 +39,11 @@
 - **内容:** `ArtifactLayerEditorWidget` (旧 `ArtifactRenderLayerWidgetv2`) に
   画像 / 平面レイヤー専用の編集ハンドル (Rect 角丸 / Star 内径に相当) を追加
 - **既存経路:**
-  - `Artifact/src/Widgets/Render/ArtifactLayerEditorWidget.cppm` の
+  - `Artifact/src/Widgets/Render/ArtifactLayerEditorWidget.cpp` の
     `ShapeParameterController` (Rect 角丸 / Star 内径ハンドル実装済み)
   - `MILESTONE_LAYER_SOLO_VIEW_DILIGENT_2026-03-26.md` Phase 1 実装完了、
     Phase 3 以降未未
-- **着手箇所:** `Artifact/src/Widgets/Render/ArtifactLayerEditorWidget.cppm` に
+- **着手箇所:** `Artifact/src/Widgets/Render/ArtifactLayerEditorWidget.cpp` に
   `ImageParameterController` / `Solid2DParameterController` を追加。
   Shape と並列の編集コントローラ構成
 - **依存:** `MILESTONE_LONG_MODULE_SPLIT_2026-08-31.md` の
@@ -99,7 +99,7 @@
   - 既存 `TransformGizmo.cppm` 全体を LF 統一してから着手
   - `isTextLayer` のみ除外、 Shape / 3D は `shape.size` の canonical geometry
     ではないので、ラベル位置 / 色を調整
-- **着手箇所:** `Artifact/src/Widgets/Render/TransformGizmo.cppm` の `showBBox` ブロック
+- **着手箇所:** `Artifact/src/Widgets/Render/TransformGizmo.cpp` の `showBBox` ブロック
 - **確認:** Scale / None モード時に BBox 上辺に `"WxH"` ラベルが出る
 - **優先度:** 低（情報追加で Phase 1-2 のノイズ削減と方向性が異なる）
 
@@ -107,7 +107,7 @@
 
 - **状態:** 実装予定・未着手（2026-09-17 ユーザー依頼で記録）。矩形指定の部分プレビューを優先し、本項目は後続とする。
 - **内容:** 下絵用の参照画像を移動・拡縮し、不透明度を調整できるようにする。初期値へ戻す操作も用意する。
-- **既存経路:** `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` の参照画像読み込みと、`ArtifactCompositionRenderController.cppm` の `setReferenceOverlayImage`／参照画像描画。現行ソースでは中央フィット・不透明度 `0.38` 固定。
+- **既存経路:** `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` の参照画像読み込みと、`ArtifactCompositionRenderController.cppm` の `setReferenceOverlayImage`／参照画像描画。現行ソースでは中央フィット・不透明度 `0.38` 固定。
 - **制約:** レイヤーの transform や出力画像を変更しない表示補助とする。既存の GPU 描画・入力経路を再利用し、操作のフォーカスとローカルバインドを守る。表示状態の保存先は着手時に決める。
 - **確認:** pan／zoom／リサイズ後も指定した配置を保つこと、表示解除・初期化、編集対象レイヤーとの入力競合がないこと、出力結果に参照画像が混入しないこと。
 - **優先度／規模:** 中／小〜中。実機検証は未実施。
@@ -144,7 +144,7 @@
 - `docs/planned/MILESTONE_LAYER_SOLO_VIEW_DILIGENT_2026-03-26.md` (Layer Solo View)
 - `docs/planned/MILESTONE_VIEWPORT_ENHANCEMENT_PROPOSAL_2026-07-08.md` (A-1 / B-1)
 - `docs/planned/MILESTONE_LONG_MODULE_SPLIT_2026-08-31.md` (モジュール分割計画)
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactLayerEditorWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactLayerEditorWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`

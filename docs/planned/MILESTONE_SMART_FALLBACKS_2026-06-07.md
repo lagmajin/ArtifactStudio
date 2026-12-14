@@ -1,5 +1,7 @@
 # MILESTONE: Smart Fallbacks
 
+**ステータス:** In Progress
+
 日付: 2026-06-07
 
 **最終更新:** 2026-10-02
@@ -124,16 +126,16 @@
 | ファイル | モジュール |
 |---|---|
 | `ArtifactCore/include/Diagnostics/FallbackPolicy.ixx` | `Core.Diagnostics.FallbackPolicy` |
-| `ArtifactCore/src/Diagnostics/FallbackPolicy.cppm` | (実装) |
+| `ArtifactCore/src/Diagnostics/FallbackPolicy.cpp` | (実装) |
 | `ArtifactCore/include/Font/FreeFont.ixx` | `Font.FreeFont` (変更) |
 | `ArtifactCore/include/Graphics/Effect/CreativeEffectFactory.ixx` | `Graphics.Effect.Creative.Factory` (変更) |
-| `Artifact/src/Color/ColorPaletteManager.cppm` | `Artifact.Color.Palette` (変更) |
+| `Artifact/src/Color/ColorPaletteManager.cpp` | `Artifact.Color.Palette` (変更) |
 
 ### 追加実装
 - **Image layer fallback** (`Artifact.Layer.Image`): `loadFromPath()` と `toQImage()` のフォールバックパスで FallbackTracker に記録
 - **FallbackDiagnosticsPanel** (`Artifact.Widgets.Diagnostics.FallbackPanel`): フォールバックイベントを TreeWidget で一覧表示、カテゴリフィルター、クリア機能
   - `Artifact/include/Widgets/Diagnostics/FallbackDiagnosticsPanel.ixx`
-  - `Artifact/src/Widgets/Diagnostics/FallbackDiagnosticsPanel.cppm`
+  - `Artifact/src/Widgets/Diagnostics/FallbackDiagnosticsPanel.cpp`
 
 ### 未着手
 - Asset loading 経路への FallbackPolicy 導入

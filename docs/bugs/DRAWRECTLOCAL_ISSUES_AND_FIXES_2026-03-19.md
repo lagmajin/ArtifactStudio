@@ -1,10 +1,12 @@
 # drawRectLocal 調査・修正記録 (2026-03-19)
 
+**最終更新:** 2026-03-20
+
 ## 対象
 
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cppm`
-- `ArtifactCore/src/Transform/ViewportTransformer.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cpp`
+- `ArtifactCore/src/Transform/ViewportTransformer.cpp`
 
 ---
 
@@ -18,8 +20,8 @@
 
 関連:
 
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm` (`drawRectLocal`)
-- `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cppm` (`drawSolidRectVSSource`)
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp` (`drawRectLocal`)
+- `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cpp` (`drawSolidRectVSSource`)
 
 ### 問題 2: ズーム反映の参照先ミスマッチ
 
@@ -29,8 +31,8 @@
 
 関連:
 
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `ArtifactCore/src/Transform/ViewportTransformer.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `ArtifactCore/src/Transform/ViewportTransformer.cpp`
 
 ---
 
@@ -39,11 +41,11 @@
 ### 修正 1: SolidRect VS を座標仕様書の式に合わせた
 
 - `drawSolidRectVSSource` を `pos = input.pos * scale + offset` に変更。
-- `COORDINATE_SYSTEMS.md` の `View = Composition * Zoom + Pan` と一致する式へ統一。
+- `docs/archived/COORDINATE_SYSTEMS.md` の `View = Composition * Zoom + Pan` と一致する式へ統一。
 
 修正ファイル:
 
-- `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cppm`
+- `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cpp`
 
 ### 修正 2: `drawRectLocal()` の TransformCB 設定を仕様準拠に変更
 
@@ -53,7 +55,7 @@
 
 修正ファイル:
 
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 
 ### 修正 3: 他の Primitive 描画 API も同じ変換規約へ統一
 
@@ -64,7 +66,7 @@
 
 修正ファイル:
 
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 
 ---
 

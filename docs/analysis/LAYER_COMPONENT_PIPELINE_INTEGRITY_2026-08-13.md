@@ -13,8 +13,8 @@
 ## 対象ファイル
 
 - `Artifact/include/Layer/ArtifactLayerComponentSystem.ixx`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`
 - `Artifact/include/Layer/ArtifactCloneEffectSupport.ixx`
 - `Artifact/src/Generator/` / `Artifact/src/Physics/`
 - `ArtifactCore/src/Physics/` / `ArtifactCore/src/Particle/` / `ArtifactCore/src/Crowd/`

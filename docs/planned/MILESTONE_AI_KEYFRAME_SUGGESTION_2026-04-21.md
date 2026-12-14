@@ -1,5 +1,7 @@
 # MILESTONE: AI Keyframe Suggestion
 
+**最終更新:** 2026-08-16
+
 作成日: 2026-04-21
 最終更新: 2026-08-15
 
@@ -70,7 +72,7 @@
 - `KeyframeSuggestionCandidate`
 
 ### Related
-- `docs/planned/MILESTONE_AI_ASSISTED_KEYFRAME_GENERATION_2026-04-11.md`
+- `docs/archived/MILESTONE_AI_ASSISTED_KEYFRAME_GENERATION_2026-04-11.md`
 
 ---
 
@@ -91,7 +93,7 @@
 - apply 前に差分が分かる
 
 ### Related
-- `Artifact/src/Widgets/Timeline/EasingLabWidget.cppm`
+- `Artifact/src/Widgets/Timeline/EasingLabWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 
 ---

@@ -3,7 +3,8 @@
 #include <algorithm>
 #include <array>
 
-import ImageProcessing.BroadcastColors;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

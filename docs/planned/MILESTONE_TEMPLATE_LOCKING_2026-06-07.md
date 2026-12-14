@@ -1,5 +1,7 @@
 # MILESTONE: Template Locking
 
+**ステータス:** In Progress
+
 日付: 2026-06-07
 
 **最終更新:** 2026-08-15
@@ -115,9 +117,9 @@
 | ファイル | モジュール |
 |---|---|
 | `ArtifactCore/include/Composition/TemplateLock.ixx` | `Composition.TemplateLock` |
-| `ArtifactCore/src/Composition/TemplateLock.cppm` | (実装) |
+| `ArtifactCore/src/Composition/TemplateLock.cpp` | (実装) |
 | `ArtifactCore/include/Composition/TemplateSlot.ixx` | `Composition.TemplateSlot` (変更) |
-| `ArtifactCore/src/Composition/TemplateSlot.cppm` | (変更) |
+| `ArtifactCore/src/Composition/TemplateSlot.cpp` | (変更) |
 
 ### 追加実装
 - **TemplateEditGuard** (`Composition.TemplateLock`): `canEditField()`、`canModifyParameter()`、`lockReason()`、`getAccessibleFields()`
@@ -126,7 +128,7 @@
   - 編集可能フィールド (EditableField) の追加/削除/表示
   - JSON エクスポート/インポート
   - `Artifact/include/Widgets/TemplateLockEditorWidget.ixx`
-  - `Artifact/src/Widgets/TemplateLockEditorWidget.cppm`
+  - `Artifact/src/Widgets/TemplateLockEditorWidget.cpp`
 - **Export preflight チェック** (`Artifact.Render.Queue.Service`): `appendTemplateLockDiagnostics()` で protected region の警告と editable fields の情報を preflight 結果に追加
 
 ### 未着手

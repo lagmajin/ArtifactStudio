@@ -12,7 +12,7 @@
 
 - `+`によるパネル追加・再表示、Recent／Favorite（IDベース）、default state復元は実装済み（runtime検証pending）。
 - 一方、全ドックclose時はガイドがなく、初心者は復旧導線に辿り着けない。
-- 前例として `Artifact.Widgets.CompositionEmptyOverlay`（`Artifact/src/Widgets/CompositionEmptyOverlay.cppm`）、`ArtifactWelcomeWidget`、`docs/design/composition-empty-state/README.md` の言語（外枠なし・単一主操作・Project View配色／密度）がある。これを流用し、新規デザイン言語は作らない。
+- 前例として `Artifact.Widgets.CompositionEmptyOverlay`（`Artifact/src/Widgets/CompositionEmptyOverlay.cpp`）、`ArtifactWelcomeWidget`、`docs/design/composition-empty-state/README.md` の言語（外枠なし・単一主操作・Project View配色／密度）がある。これを流用し、新規デザイン言語は作らない。
 
 ## スコープ
 

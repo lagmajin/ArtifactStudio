@@ -1,5 +1,7 @@
 # Timeline Inline F-Curve Editing
 
+**最終更新:** 2026-07-07
+
 **Date**: 2026-07-06
 **Status**: Completed
 **Window**: Current dev branch
@@ -9,9 +11,9 @@
 
 ## Evidence
 
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm`
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 - `Artifact/include/Widgets/Timeline/ArtifactTimelineTrackPainterView.ixx`
-- `Artifact/src/Widgets/ArtifactCurveEditorWidget.cppm`
+- `Artifact/src/Widgets/ArtifactCurveEditorWidget.cpp`
 - `Artifact/include/Widgets/ArtifactCurveEditorWidget.ixx`
 
 ## Result

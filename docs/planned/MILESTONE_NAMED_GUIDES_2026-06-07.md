@@ -1,5 +1,7 @@
 # MILESTONE: Named Guides
 
+**ステータス:** In Progress
+
 日付: 2026-06-07
 
 **最終更新:** 2026-08-15

@@ -2,6 +2,8 @@
 
 # Milestone: Property Widget Update / Cleanup / Theme Ownership (2026-04-02)
 
+**最終更新:** 2026-11-10
+
 **Status:** 部分完了（2026-08-15 現行コード監査）
 **Goal:** `ArtifactPropertyWidget` 周辺の残骸整理、`PropertyEditor` の責務分離、そして property UI のテーマ所有権を整理して、見た目と構造を長期保守しやすい形へ寄せる。
 
@@ -23,12 +25,12 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `Artifact/src/Widgets/PropertyEditor/*`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
 - `Artifact/src/Widgets/Dock/*`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `ArtifactWidgets/include/Knob/*` は原則 legacy 扱い
 
 ---
@@ -136,18 +138,18 @@
 ## Related
 
 - `Artifact/docs/PROPERTY_EDITOR_AUDIT_2026-03-11.md`
-- `docs/planned/MILESTONE_QSS_REDUCTION_2026-03-31.md`
+- `docs/archived/MILESTONE_QSS_REDUCTION_2026-03-31.md`
 - `docs/planned/MILESTONE_UI_THEME_SYSTEM_2026-03-30.md`
 - `docs/planned/MILESTONE_INLINE_INTERACTION_SURFACES_2026-03-31.md`
 - `docs/planned/MILESTONE_CONSOLE_WIDGET_ENHANCEMENT_2026-03-31.md`
 
 ## First Targets
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
 - `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditorRowWidget.cppm`
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
-- `Artifact/src/Widgets/Dock/DockStyleManager.cppm`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
+- `Artifact/src/Widgets/Dock/DockStyleManager.cpp`
 
 ## Current Status
 

@@ -159,8 +159,8 @@ GitHub Releases API:
 |---------|------|
 | `ArtifactCore/include/Update/UpdateManager.ixx` (新規) | アップデートマネージャ |
 | `ArtifactCore/src/Update/UpdateManager.cppm` (新規) | GitHub API + バージョン比較 |
-| `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cppm` (拡張) | チェック項目追加 |
-| `Artifact/src/Service/ApplicationService.cppm` (修正) | バージョン定数使用 |
+| `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cpp` (拡張) | チェック項目追加 |
+| `Artifact/src/Service/ApplicationService.cpp` (修正) | バージョン定数使用 |
 | `Artifact/CMakeLists.txt` (修正) | バージョン定数 |
 
 ---

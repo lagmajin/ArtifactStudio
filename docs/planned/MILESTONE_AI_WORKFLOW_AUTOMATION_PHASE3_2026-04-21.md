@@ -2,6 +2,10 @@
 
 # MILESTONE: AI Workflow Automation - Phase 3 Execution
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 作成日: 2026-04-21
 
 **進捗状態:** Queue snapshot／control／explanation の API と schema 検査は実装済み。実 UI／render service 接続の runtime 検証待ち。
@@ -20,8 +24,8 @@
 
 - `Artifact/include/AI/WorkspaceAutomation.ixx`
 - `Artifact/include/Render/ArtifactRenderQueueService.ixx`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
-- `Artifact/src/Test/ArtifactTestAIToolBridge.cppm`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
+- `Artifact/src/Test/ArtifactTestAIToolBridge.cpp`
 - `docs/planned/MILESTONE_AI_WORKFLOW_AUTOMATION_2026-04-21.md`
 
 ---
@@ -67,7 +71,7 @@
 
 ## File Tickets
 
-- [`docs/planned/MILESTONE_AI_WORKFLOW_AUTOMATION_PHASE3_2026-04-21.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AI_WORKFLOW_AUTOMATION_PHASE3_2026-04-21.md)
+- [`docs/planned/MILESTONE_AI_WORKFLOW_AUTOMATION_PHASE3_2026-04-21.md`](MILESTONE_AI_WORKFLOW_AUTOMATION_PHASE3_2026-04-21.md)
 - `renderQueueSnapshot`
 - `listRenderQueueJobs`
 - `startRenderQueueAt`

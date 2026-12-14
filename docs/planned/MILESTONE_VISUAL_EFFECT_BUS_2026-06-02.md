@@ -1,10 +1,14 @@
 # MILESTONE: Visual Effect Bus
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-08-16
+
 **Date**: 2026-06-02  
 **最終更新**: 2026-08-15
 **Status**: Proposed  
 **Priority**: Medium  
-**Related**: `docs/MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md`, `docs/MILESTONE_EFFECT_SYSTEM_BRIDGE_2026-05-25.md`, `ArtifactCore/include/Audio/AudioBus.ixx`, `ArtifactCore/include/Composition/CompositionFinalEffect.ixx`, `Artifact/include/Engine/DAG/LayerGraphBuilder.ixx`
+**Related**: `docs/planned/MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md`, `docs/MILESTONE_EFFECT_SYSTEM_BRIDGE_2026-05-25.md`, `ArtifactCore/include/Audio/AudioBus.ixx`, `ArtifactCore/include/Composition/CompositionFinalEffect.ixx`, `Artifact/include/Engine/DAG/LayerGraphBuilder.ixx`
 
 ---
 

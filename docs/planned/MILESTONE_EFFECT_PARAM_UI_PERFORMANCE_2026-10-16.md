@@ -2,6 +2,8 @@
 
 # Effect Parameter UI Performance — Phase 0 / Phase 1 Implementation Plan
 
+**ステータス:** Not Started
+
 対象: Inspector のエフェクトパラメータ（スライダ／数値）ドラッグ時に
 ArtifactStudio 全体が重くなる問題に対する、計測（Phase 0）と低リスク改善（Phase 1）
 の具体実装計画。本ドキュメントは仕様であり、実装は未着手。
@@ -177,12 +179,12 @@ per-node 世代、レンダラスレッド分離）は本ドキュメントの�
 
 ## 8. 参照ファイル
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`（effect 行 `:3555-3726`, preview `:565-597`,
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`（effect 行 `:3555-3726`, preview `:565-597`,
   layer 編集セッション `:2705`, `:2739`, `:2775`, `:2989`）
-- `Artifact/src/Widgets/ArtifactPropertyWidgetShared.cppm`（`createPropertyRow:1270`,
+- `Artifact/src/Widgets/ArtifactPropertyWidgetShared.cpp`（`createPropertyRow:1270`,
   `addRowsFromProperties:429`, `notify*:1003-1020`）
 - `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditorNumeric.cppm:69`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   （`:16700`, `:16806`, `:18408`, `:18497`, `:19146-19162`, `:19518`, `:20422`）
 - `Artifact/src/Layer/ArtifactAbstractLayer.cppm:2718`
 - `Artifact/src/Effects/ArtifactAbstractEffect.cppm:876,881`

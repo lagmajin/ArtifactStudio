@@ -1,5 +1,9 @@
 # Milestone M-WEBEXPORT-1: SVG + CSS Keyframes + HTML Player Export
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-08-16
+
 | 項目 | 値 |
 |---|---|
 | Status | proposed |
@@ -27,10 +31,10 @@
 | ファイル | 状態 |
 |---|---|
 | `ArtifactCore/include/IO/VectorExport.ixx` | ✅ API 定義済み |
-| `ArtifactCore/src/IO/VectorExport.cppm` | ⚠️ 233 行実装。ただし `CssAnimationExporter::extractAnimationData` は **スタブ** (`addProperty("transform")` のみ) |
+| `ArtifactCore/src/IO/VectorExport.cpp` | ⚠️ 233 行実装。ただし `CssAnimationExporter::extractAnimationData` は **スタブ** (`addProperty("transform")` のみ) |
 | `ArtifactCore/src/Shape/ShapeLayer.cppm:687` | ✅ `ShapeLayer::toSvg()` / `fromSvg()` 完全実装 |
-| `ArtifactCore/src/Shape/ShapeGroup.cppm` | ⚠️ `toSvg()` 実装あり、ただし **shape operator (TrimPaths / Repeater) 非対応** |
-| `ArtifactCore/src/Shape/ShapePath.cppm` | ✅ `toPath() / fromPainterPath / toJson` 実装 |
+| `ArtifactCore/src/Shape/ShapeGroup.cpp` | ⚠️ `toSvg()` 実装あり、ただし **shape operator (TrimPaths / Repeater) 非対応** |
+| `ArtifactCore/src/Shape/ShapePath.cpp` | ✅ `toPath() / fromPainterPath / toJson` 実装 |
 | `AnimatableValueT / AnimatableValueF` (15 hit) | ✅ animatable property 値を取り出せる |
 | `ArtifactWebUIHost` (`Artifact/src/Widgets/WebUI/`) | ✅ Web UI 基盤あり (WebSocket live preview で活用可能) |
 
@@ -152,9 +156,9 @@ struct CssKeyframeProperty {
 
 **触るファイル**:
 - `ArtifactCore/include/IO/VectorExport.ixx` (API 拡張)
-- `ArtifactCore/src/IO/VectorExport.cppm` (extractAnimationData 本体)
-- `ArtifactCore/src/Shape/ShapeGroup.cppm` (operator 適用)
-- `ArtifactCore/src/Shape/ShapePath.cppm` (必要なら追加)
+- `ArtifactCore/src/IO/VectorExport.cpp` (extractAnimationData 本体)
+- `ArtifactCore/src/Shape/ShapeGroup.cpp` (operator 適用)
+- `ArtifactCore/src/Shape/ShapePath.cpp` (必要なら追加)
 - 新規 `ArtifactCore/test/VectorExportTest.cpp`
 
 ### 4.2 Phase 2: Mask / Effect / Blend 拡張 (C-EX-2) — 4〜6 day
@@ -169,7 +173,7 @@ struct CssKeyframeProperty {
 
 **触るファイル**:
 - `ArtifactCore/include/IO/VectorExport.ixx` (新クラス / 新メソッド)
-- `ArtifactCore/src/IO/VectorExport.cppm` (MaskExporter / EffectExporter)
+- `ArtifactCore/src/IO/VectorExport.cpp` (MaskExporter / EffectExporter)
 - 新規 `ArtifactCore/include/IO/SvgEffectBridge.ixx`
 - 新規 `ArtifactCore/src/IO/SvgEffectBridge.cppm`
 - `ArtifactCore/src/Mask/MaskPath.cppm` (getMaskPathData() 追加)
@@ -198,7 +202,7 @@ struct CssKeyframeProperty {
 | 設定保存 (`WebExportConfig.json`) | App | 既定値を永続化 |
 
 **触るファイル**:
-- `ArtifactPr/src/ExportDialog.cppm` (preset 追加)
+- `ArtifactPr/src/ExportDialog.cpp` (preset 追加)
 - `Artifact/src/Dialogs/ExportDialog.cppm` (preset 追加)
 - `Artifact/App/Config/WebExportConfig.json` (新規)
 
@@ -307,10 +311,10 @@ struct CssKeyframeProperty {
 ### 9.2 変更
 
 - `ArtifactCore/include/IO/VectorExport.ixx` (API 拡張、互換維持)
-- `ArtifactCore/src/IO/VectorExport.cppm` (extractAnimationData 本体、operator 適用)
-- `ArtifactCore/src/Shape/ShapeGroup.cppm` (operator export)
+- `ArtifactCore/src/IO/VectorExport.cpp` (extractAnimationData 本体、operator 適用)
+- `ArtifactCore/src/Shape/ShapeGroup.cpp` (operator export)
 - `ArtifactCore/src/Mask/MaskPath.cppm` (getMaskPathData 追加)
-- `ArtifactPr/src/ExportDialog.cppm` (preset 追加)
+- `ArtifactPr/src/ExportDialog.cpp` (preset 追加)
 - `Artifact/src/Dialogs/ExportDialog.cppm` (preset 追加)
 
 ### 9.3 触らない
@@ -346,4 +350,4 @@ struct CssKeyframeProperty {
 
 一方、`CssAnimationExporter::extractAnimationData()` は実質的に `transform` の空プロパティを追加するだけで、フレーム値・keyframe の抽出は未実装。現行 HTML player は self-contained な SVG/CSS アニメーションではなく、外部 PNG フレーム列を参照する形式で、Shape operator、Mask / Effect / Blend / Track Matte の SVG 変換、Web Animation プリセット、設定ファイル、ブラウザ／サイズ／CI 検証も確認できない。よって本マイルストーンは「ラスター HTML player と SVG/CSS の骨格あり、仕様上のベクター Web export は未完了」と判定する。
 
-確認範囲: `ArtifactCore/include/IO/VectorExport.ixx`、`ArtifactCore/src/IO/VectorExport.cppm`、`ArtifactCore/src/Shape/ShapeLayer.cppm`、`Artifact/src/Render/ArtifactRenderQueueService.cppm`。ビルド・ブラウザ実行による動作確認は未実施。
+確認範囲: `ArtifactCore/include/IO/VectorExport.ixx`、`ArtifactCore/src/IO/VectorExport.cpp`、`ArtifactCore/src/Shape/ShapeLayer.cpp`、`Artifact/src/Render/ArtifactRenderQueueService.cpp`。ビルド・ブラウザ実行による動作確認は未実施。

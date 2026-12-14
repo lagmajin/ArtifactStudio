@@ -1,5 +1,7 @@
 # MILESTONE: Media Engine Production Hardening
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-15
 **最終更新:** 2026-08-15
 **現状**: 動画デコード・シーク・カラーパイプライン・フレームキャッシュ・プロキシが独立して存在するが、いずれも決定的なボトルネックを抱えている。
@@ -676,21 +678,21 @@ for (auto& override : proxyOverrides_) {
 
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
-| P1 | `ArtifactCore/src/Media/MediaImageFrameDecoder.cppm` | `directVulkanVideoFramesEnabled()` 解除、timeline semaphore wait |
-| P1 | `ArtifactCore/src/Graphics/GPUTextureCacheManager.cppm` | Vulkan semaphore wait 追加 |
+| P1 | `ArtifactCore/src/Media/MediaImageFrameDecoder.cpp` | `directVulkanVideoFramesEnabled()` 解除、timeline semaphore wait |
+| P1 | `ArtifactCore/src/Graphics/GPUTextureCacheManager.cpp` | Vulkan semaphore wait 追加 |
 | P1 | `Artifact/src/Playback/ArtifactPlaybackController.cppm` | `DecodeBackend` 拡張 |
 | P2 | `ArtifactCore/include/Media/MediaSource.ixx` | `KeyframeIndex` 構造体、`buildKeyframeIndex()` |
-| P2 | `ArtifactCore/src/Media/MediaSource.cppm` | インデックス構築・キャッシュ実装 |
+| P2 | `ArtifactCore/src/Media/MediaSource.cpp` | インデックス構築・キャッシュ実装 |
 | P2 | `Artifact/src/Playback/ArtifactPlaybackController.cppm` | seek 最適化 |
-| P3 | `ArtifactCore/src/Codec/FFmpegVideoDecoder.cppm` | `sws_getContext` 色空間引数 |
-| P3 | `Artifact/src/Layer/ArtifactVideoLayer.cppm` | `cpuVideoFrameSurfaceDescriptor()` に colorInfo 反映 |
+| P3 | `ArtifactCore/src/Codec/FFmpegVideoDecoder.cpp` | `sws_getContext` 色空間引数 |
+| P3 | `Artifact/src/Layer/ArtifactVideoLayer.cpp` | `cpuVideoFrameSurfaceDescriptor()` に colorInfo 反映 |
 | P3 | `ArtifactCore/src/Image/SurfacePixelConversion.cppm` | 二重 sRGB 変換防止 |
 | P4 | `Artifact/src/Playback/ArtifactPlaybackService.cppm` | Global FrameCache 再有効化 |
 | P4 | `ArtifactCore/include/Media/PacketCache.ixx` | 新規: Encoded Packet Cache |
 | P4 | `Artifact/src/Playback/ArtifactPlaybackController.cppm` | ScrubPredictor、先読み |
 | P5 | 新規 `ArtifactCore/src/Media/FFmpegProxyEncoder.cppm` | Linked libs プロキシエンコーダ |
-| P5 | `Artifact/src/Proxy/ProxyService.cppm` | 非同期生成 + BackgroundTask |
-| P5 | `Artifact/src/Render/ArtifactRenderQueueService.cppm` | エクスポート時 proxy override |
+| P5 | `Artifact/src/Proxy/ProxyService.cpp` | 非同期生成 + BackgroundTask |
+| P5 | `Artifact/src/Render/ArtifactRenderQueueService.cpp` | エクスポート時 proxy override |
 
 ## 優先度・工数
 

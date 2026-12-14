@@ -1,5 +1,7 @@
 # EventBus Debugger
 
+**最終更新:** 2026-07-07
+
 **Date**: 2026-04-15
 **Status**: Completed
 **Parent**: `EventBusDebugger` / `EventBusDebuggerWidget`
@@ -11,7 +13,7 @@ publish hook、type registry、log / subscriber / frequency snapshot の監視�
 
 - `docs/planned/MILESTONES_BACKLOG.md`
 - `ArtifactCore/include/Event/EventBusDebugger.ixx`
-- `Artifact/src/Widgets/Diagnostics/EventBusDebuggerWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/EventBusDebuggerWidget.cpp`
 
 ## Result
 

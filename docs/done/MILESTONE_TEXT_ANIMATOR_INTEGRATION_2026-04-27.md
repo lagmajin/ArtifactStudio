@@ -29,8 +29,8 @@ Phase 1-4 の完了により、property panel 編集・timeline keyframe アニ�
 | コンポーネント | ファイル | 状態 |
 |---|---|---|
 | `ArtifactTextLayer` animator state | `Artifact/include/Layer/ArtifactTextLayer.ixx` | ✅ 追加/削除/個数管理 API 接続済み |
-| animator state / serialization | `Artifact/src/Layer/ArtifactTextLayer.cppm` | ✅ JSON 保存復元・property path 接続済み |
-| glyph-aware fallback rendering | `Artifact/src/Layer/ArtifactTextLayer.cppm` | ✅ animator 設定が raster fallback 描画に反映 |
+| animator state / serialization | `Artifact/src/Layer/ArtifactTextLayer.cpp` | ✅ JSON 保存復元・property path 接続済み |
+| glyph-aware fallback rendering | `Artifact/src/Layer/ArtifactTextLayer.cpp` | ✅ animator 設定が raster fallback 描画に反映 |
 | プロパティパネル | Inspector | ✅ `text.animatorCount` + `text.animators.N.*` 全プロパティ公開済み |
 | アニメーター追加 UI | Inspector | ✅ Add/Remove 直接操作可能 |
 | セレクター範囲 UI | Inspector | ✅ Start/End/Offset/Shape/Units を property 経由で編集可能 |

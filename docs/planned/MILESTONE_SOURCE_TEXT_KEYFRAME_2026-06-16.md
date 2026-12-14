@@ -1,26 +1,28 @@
 # M-TXT-3 Source Text Keyframe Milestone
 
+**ステータス:** In Progress
+
 > **Supporting slice:** [`MILESTONE_TEXT_LAYER_GPU_EDIT_ANIMATION_2026-07-16.md`](./MILESTONE_TEXT_LAYER_GPU_EDIT_ANIMATION_2026-07-16.md) の WP-4。Source Text の個別仕様と履歴を保持する。
 
 作成日: 2026-06-16
 **最終更新:** 2026-08-15
 ステータス: Source Text keyframe の core／編集／保存／描画評価は実装済み、専用 UI／diagnostics と runtime 検証が未完了
-対象: `Artifact/src/Layer/ArtifactTextLayer.cppm`,
+対象: `Artifact/src/Layer/ArtifactTextLayer.cpp`,
       `Artifact/src/Widgets/Inspector/ArtifactTextLayerPanel.cppm`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`,
-      `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cppm`,
+      `Artifact/src/Widgets/Timeline/ArtifactTimelineKeyframeModel.cpp`,
       `Artifact/src/Undo/*`,
-      `ArtifactCore/src/Text/TextAnimator.cppm`,
+      `ArtifactCore/src/Text/TextAnimator.cpp`,
       `ArtifactCore/include/Text/TextAnimator.ixx`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`
+      `Artifact/src/Project/ArtifactProjectManager.cpp`
 位置づけ: 既存 `Text Animator` (glyph 単位) に対して **layer 単位** の source text 時間変化を追加。AE の "Source Text" キーフレーム互換の foundation。
 参照:
 - `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md` (#18)
 - `docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md` (P0)
 - `docs/analysis/WORKFLOW_GAP_DEEP_DIVE_2026-06-16.md` §5
 - `docs/planned/MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md`
-- `docs/planned/MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md`
+- `docs/archived/MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md`
 - `docs/planned/MILESTONE_TEXT_LAYER_INLINE_EDIT_2026-03-27.md`
 - `docs/planned/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md`
 
@@ -71,7 +73,7 @@ AE では「**Source Text**」プロパティに **時間変化する文字列**
 
 これが **ない** ことで、テロップ差し替えを動画リテラルでしか行えず、広告量産時の差し替え工程が破綻する。
 
-> 重要: 既存 `Text Animator` (`ArtifactCore/src/Text/TextAnimator.cppm`) は **glyph 単位**（位置 / 透明度 / scale 等の glyph-level アニメ）。本 milestone は **layer 単位** の source text 時間で、責務が直交する。
+> 重要: 既存 `Text Animator` (`ArtifactCore/src/Text/TextAnimator.cpp`) は **glyph 単位**（位置 / 透明度 / scale 等の glyph-level アニメ）。本 milestone は **layer 単位** の source text 時間で、責務が直交する。
 
 > 重要: `ArtifactCore` 配下のみを書き、UI 露出は `Artifact/.../Widgets/` 側に閉じる。サブモジュール（`ArtifactWidgets`）は触らない。
 
@@ -81,11 +83,11 @@ AE では「**Source Text**」プロパティに **時間変化する文字列**
 
 ### 2.1 既存資産
 
-- `ArtifactCore/src/Text/TextAnimator.cppm` — `TextAnimatorEngine` が glyph-level で `RangeSelector` / `WigglySelector` / `AnimatorProperties` を扱う
+- `ArtifactCore/src/Text/TextAnimator.cpp` — `TextAnimatorEngine` が glyph-level で `RangeSelector` / `WigglySelector` / `AnimatorProperties` を扱う
 - `ArtifactCore/include/Text/TextAnimator.ixx` — 構造体 + 関数
-- `Artifact/src/Layer/ArtifactTextLayer.cppm` — text layer 本体
+- `Artifact/src/Layer/ArtifactTextLayer.cpp` — text layer 本体
 - `MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md` — Text Animator の timeline 統合
-- `MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` — Text Animator engine と layer 統合
+- `docs/archived/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` — Text Animator engine と layer 統合
 
 ### 2.2 不足
 
@@ -148,7 +150,7 @@ public:
 
 ### 3.2 ArtifactTextLayer への組み込み
 
-`Artifact/src/Layer/ArtifactTextLayer.cppm` に:
+`Artifact/src/Layer/ArtifactTextLayer.cpp` に:
 
 - `SourceTextKeyframeTrack sourceTextKeyframes_` 追加
 - API:
@@ -247,7 +249,7 @@ public:
 ### Phase 1: Core data + ArtifactTextLayer API (P0, 1〜2 セッション)
 
 - `ArtifactCore/include/Text/SourceTextKeyframe.ixx` 新規
-- `Artifact/src/Layer/ArtifactTextLayer.cppm` に `sourceTextKeyframes_` 追加
+- `Artifact/src/Layer/ArtifactTextLayer.cpp` に `sourceTextKeyframes_` 追加
 - `setSourceText / sourceText / defaultText / setDefaultText` 実装
 - 既存 `text` プロパティは `defaultText_` として alias 維持
 
@@ -317,7 +319,7 @@ public:
 | `MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md` | Text Animator (glyph 単位)。本 milestone は layer 単位で直交。 |
 | `MILESTONE_TEXT_LAYER_INLINE_EDIT_2026-03-27.md` | text インライン編集。本 milestone は inline editor を source text に流用。 |
 | `MILESTONE_TEXT_EFFECT_WORKFLOW_BRIDGE_2026-05-25.md` | text / effect workflow。並走。 |
-| `MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` | engine 統合。 |
+| `docs/archived/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` | engine 統合。 |
 | `MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-05-12.md` | diagnostics 文法。 |
 | `MILESTONE_MARKER_FOUNDATION_2026-06-16.md` | 別 topic。Timeline 上で並走。 |
 

@@ -27,7 +27,7 @@ CompositionEditor の GPU レンダーパスに ComputeShader ベースのレイ
 | コンポーネント | 状態 | 場所 |
 |---|---|---|
 | `BlendMode` enum (18種) | ✅ 定義済 | `ArtifactCore/include/Layer/LayerBlend.ixx` |
-| CPU ブレンド実装 (18種全数) | ✅ 完了 | `ArtifactCore/src/Color/ColorBlendMode.cppm` |
+| CPU ブレンド実装 (18種全数) | ✅ 完了 | `ArtifactCore/src/Color/ColorBlendMode.cpp` |
 | `ComputeExecutor` (汎用Compute実行器) | ✅ 完了 | `ArtifactCore/include/Graphics/Shader/Compute/Compute.ixx` |
 | GPUブレンドシェーダ (Normal) | ✅ HLSLファイル有 | `ArtifactCore/include/Graphics/Shader/HLSL/Blend/CS_BlendNormal.hlsl` |
 | GPUブレンドシェーダ (Add) | ✅ HLSLファイル有 | `ArtifactCore/include/Graphics/Shader/HLSL/Blend/CS_BlendAdd.hlsl` |
@@ -36,7 +36,7 @@ CompositionEditor の GPU レンダーパスに ComputeShader ベースのレイ
 | GPUブレンドシェーダ (SoftLight) | ✅ HLSLファイル有 | `ArtifactCore/include/Graphics/Shader/HLSL/Blend/CS_BlendSoftlight.hlsl` |
 | インラインシェーダ文字列 (4種) | ✅ | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx` |
 | ブレンドUI (18種コンボボックス) | ✅ | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` |
-| レイヤーの `blendMode_` フィールド | ✅ シリアライズ対応 | `Artifact/src/Layer/ArtifactAbstractLayer.cppm` |
+| レイヤーの `blendMode_` フィールド | ✅ シリアライズ対応 | `Artifact/src/Layer/ArtifactAbstractLayer.cpp` |
 
 ### 未実装 / 不完全
 
@@ -154,7 +154,7 @@ class LayerBlendPipeline {
 
 **対象新規ファイル:**
 - `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendPipeline.ixx`
-- `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+- `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`
 
 **見積:** 2日
 
@@ -169,7 +169,7 @@ class LayerBlendPipeline {
 | 300 | `DispatchCompute` の復活 |
 | 247-258 | `ShaderResourceVariableDesc` 追加 (SrcTex, DstTex, OutTex) |
 
-**対象:** `Artifact/src/Render/ArtifactOffscreenRenderer2D.cppm`
+**対象:** `Artifact/src/Render/ArtifactOffscreenRenderer2D.cpp`
 **見積:** 1日
 
 ---
@@ -235,7 +235,7 @@ ConstantBuffer<BlendParams> : register(b0) {
 - 合成結果テクスチャを最終描画で.blit
 - 選択ギズモは合成後にオーバーレイ描画 (従来通り)
 
-**対象:** `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm`
+**対象:** `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp`
 **見積:** 1.5日
 
 ### 4-2. `CompositionRenderController` への統合
@@ -244,7 +244,7 @@ ConstantBuffer<BlendParams> : register(b0) {
 - ブレンドモード変更時の PSO 再選択
 - テクスチャリサイズ対サイズ対応
 
-**対象:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**対象:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 **見積:** 1日
 
 ---
@@ -255,7 +255,7 @@ ConstantBuffer<BlendParams> : register(b0) {
 
 GPU 未対応環境向けに `ColorBlendMode::blend()` (CPU) へのフォールバックパスを用意。
 
-**対象:** `ArtifactCore/src/Color/ColorBlendMode.cppm` (既存)
+**対象:** `ArtifactCore/src/Color/ColorBlendMode.cpp` (既存)
 **見積:** 0.5日
 
 ### 5-2. パフォーマンス最適化
@@ -314,17 +314,17 @@ GPU 未対応環境向けに `ColorBlendMode::blend()` (CPU) へのフォール�
 | `ArtifactCore/include/Graphics/Shader/HLSL/Blend/CS_BlendColor.hlsl` | Color シェーダ |
 | `ArtifactCore/include/Graphics/Shader/HLSL/Blend/CS_BlendLuminosity.hlsl` | Luminosity シェーダ |
 | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendPipeline.ixx` | ブレンドパイプライン定義 |
-| `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm` | ブレンドパイプライン実装 |
+| `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp` | ブレンドパイプライン実装 |
 
 ### 変更
 
 | ファイル | 変更内容 |
 |---|---|
 | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx` | 18種シェーダ登録 + CB 追加 |
-| `Artifact/src/Render/ArtifactOffscreenRenderer2D.cppm` | PSO/Dispatch コメント解除 |
+| `Artifact/src/Render/ArtifactOffscreenRenderer2D.cpp` | PSO/Dispatch コメント解除 |
 | `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` | 空スタブを実装化 |
-| `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm` | 描画パス置換 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | パイプライン統合 |
+| `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp` | 描画パス置換 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | パイプライン統合 |
 
 ---
 
@@ -366,7 +366,7 @@ GPU 未対応環境向けに `ColorBlendMode::blend()` (CPU) へのフォール�
 
 - `LayerBlendPipeline` は `BlendShaders` に登録された各 mode の executor、constant buffer、opacity 付き dispatch、テクスチャ契約検査を実装している。Blend shader 群も当初の 5 種から大幅に増え、classic／dissolve／stencil／silhouette 系を含む構成になっている。
 - 同じ pipeline に track matte compute、layer-to-float、channel display、pointwise effect fusion の補助経路があり、`ArtifactIRenderer` と `CompositionRenderController` から生成・初期化できる。Composition 側には device 待ち、再試行回数、失敗状態の診断もある。
-- `Artifact/src/Test.cppm` には全 `BlendMode` 値を走査して dispatch、readback、有限値、出力書き込み、Normal／Add／Multiply 等の基準値を確認する GPU smoke test がある。ただしこの作業ではビルド・実行していないため、runtime 成功の証拠にはしていない。
+- `Artifact/src/Test.cpp` には全 `BlendMode` 値を走査して dispatch、readback、有限値、出力書き込み、Normal／Add／Multiply 等の基準値を確認する GPU smoke test がある。ただしこの作業ではビルド・実行していないため、runtime 成功の証拠にはしていない。
 - `RenderPipeline::renderComposition()` は現在も output を clear するだけで、`layers` と `currentFrame` を実際には使用していない。通常の CompositionEditor の layer draw／blend loop の全面置換、GPU failure 時の `ColorBlendMode` への明示的 CPU fallback、ping-pong の実フレーム parity、性能最適化と中間結果可視化は未完了・未検証。
 
 判定: **GPU レイヤーブレンドの実行基盤は Phase 1–3 相当まで大きく進展。track matte／pointwise を含む GPU 補助経路も実装済み。ただし通常 composition 統合、CPU fallback 契約、実機での全 mode／alpha／色空間 parity は pending。**

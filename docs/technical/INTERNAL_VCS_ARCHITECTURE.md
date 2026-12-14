@@ -30,10 +30,10 @@
 
 | モジュール | 状態 | 備考 |
 |---|---|---|
-| [`Artifact/src/Project/ArtifactRevisionService.cppm`] | ✅ 100% 完成 | コアVCS実装 |
-| [`Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cppm`] | ✅ 90% 完成 | スナップショット比較UI |
+| [`Artifact/src/Project/ArtifactRevisionService.cpp`] | ✅ 100% 完成 | コアVCS実装 |
+| [`Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cpp`] | ✅ 90% 完成 | スナップショット比較UI |
 | [`ArtifactCore/include/Command/EditSession.ixx`] | ✅ 100% 完成 | コマンド履歴 / UndoStack |
-| [`Artifact/src/Undo/UndoManager.cppm`] | ✅ 100% 完成 | グローバルUndo管理 |
+| [`Artifact/src/Undo/UndoManager.cpp`] | ✅ 100% 完成 | グローバルUndo管理 |
 
 ---
 

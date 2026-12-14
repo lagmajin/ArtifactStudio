@@ -1,5 +1,7 @@
 # マイルストーン: VP Motion Path Overlay Fixes (2026-08-30)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-30
 
 > 2026-08-30 作成

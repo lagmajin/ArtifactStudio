@@ -1,5 +1,7 @@
 # 物理ベース・レンズフレア実装 手順書
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-08-13
 **元記事:** [Physically-Based Real-Time Lens Flare Rendering (Hullin et al. 2011) の実装解説](https://qiita.com/AngularSpectrumMTD/items/aeea1046c0ec5d4dd1d5)
 **対象:** ArtifactStudio（DiligentEngine / DX12 / Vulkan / C++20 modules）
@@ -15,7 +17,7 @@
 | 記事の要求 | ArtifactStudio の既存資産 | 状態 |
 |---|---|---|
 | DX12 レンダラ | `DiligentDeviceManager`（DX12/Vulkan デュアル） | ✅ 実装済み |
-| コンピュートシェーダでのポストエフェクト | `EdgeBloomEffect`（`Artifact/src/Effects/Glow/EdgeBloomEffect.cppm`）が `GpuContext` + `ComputeExecutor` + HLSL 埋め込み + `applyGPU` の完全なテンプレート | ✅ 実装済み・流用可 |
+| コンピュートシェーダでのポストエフェクト | `EdgeBloomEffect`（`Artifact/src/Effects/Glow/EdgeBloomEffect.cpp`）が `GpuContext` + `ComputeExecutor` + HLSL 埋め込み + `applyGPU` の完全なテンプレート | ✅ 実装済み・流用可 |
 | 絞り羽根の多角形形状生成 | `ApertureShapeBlurEffect::makeBuiltInPsf`（`Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cppm:29-69`）が 5/6 枚羽根・回転・エッジ輝度を生成済み | ✅ 実装済み・流用可 |
 | FFT 畳み込み（回折パターン） | `ApertureShapeBlurEffect::fftConvolve`（同 `:91-110`）が OpenCV DFT ベースで実装済み | ✅ 実装済み・流用可 |
 | レンズフレア用シェーダ | `Artifact/shaders/lensFlareVS.hlsl` / `lensFlarePS.hlsl` が既に存在（ただし C++ から未登録） | ⚠️ 資産のみ・要配線 |
@@ -52,10 +54,10 @@
 |---|---|---|
 | エフェクト抽象 | `Artifact/include/Effects/ArtifactAbstractEffect.ixx` | 継承元。`apply` / `getProperties` / `setPropertyValue` / `supportsGPU` |
 | エフェクト実装ベース | `Artifact/include/Effects/ArtifactEffectImplBase.ixx` | `applyCPU` / `applyGPU` を持つ Impl |
-| GPU コンピュートテンプレート | `Artifact/src/Effects/Glow/EdgeBloomEffect.cppm` | `GpuContext` + `ComputeExecutor` + HLSL 埋め込み + `createTextureFromImage` + `readbackTexture` の完全パターン |
+| GPU コンピュートテンプレート | `Artifact/src/Effects/Glow/EdgeBloomEffect.cpp` | `GpuContext` + `ComputeExecutor` + HLSL 埋め込み + `createTextureFromImage` + `readbackTexture` の完全パターン |
 | 絞り羽根生成 | `Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cppm:29-69` | `makeBuiltInPsf`（多角形 + 回転 + エッジ） |
 | FFT 畳み込み | `Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cppm:91-110` | `fftConvolve`（OpenCV DFT） |
-| エフェクトファクトリ | `Artifact/src/Service/ArtifactEffectService.cppm` | `createEffect` に ID → インスタンスを追加 |
+| エフェクトファクトリ | `Artifact/src/Service/ArtifactEffectService.cpp` | `createEffect` に ID → インスタンスを追加 |
 | エフェクト登録 | `Artifact/CMakeLists.txt`（`APP_MODULES` / `APP_IMPL`） | 新規 `.ixx` / `.cppm` を追加 |
 | レンズフレアシェーダ（既存・未配線） | `Artifact/shaders/lensFlareVS.hlsl` / `lensFlarePS.hlsl` | Phase 2 で活用検討 |
 
@@ -206,7 +208,7 @@ void main(uint3 dtid : SV_DispatchThreadID) {
 
 ### 4.7 ファクトリ登録
 
-`Artifact/src/Service/ArtifactEffectService.cppm` の `createEffect` に追加:
+`Artifact/src/Service/ArtifactEffectService.cpp` の `createEffect` に追加:
 
 ```cpp
 if (effectId == QStringLiteral("physical_lens_flare") ||

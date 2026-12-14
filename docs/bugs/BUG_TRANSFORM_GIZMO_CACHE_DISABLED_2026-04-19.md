@@ -1,7 +1,9 @@
 # 調査報告書: TransformGizmo キャッシュ完全無効化バグ
 
+**最終更新:** 2026-04-19
+
 **調査日**: 2026-04-19
-**対象ファイル**: `Artifact/src/Widgets/Render/TransformGizmo.cppm`
+**対象ファイル**: `Artifact/src/Widgets/Render/TransformGizmo.cpp`
 **重大度**: 🟥 致命的
 
 ---

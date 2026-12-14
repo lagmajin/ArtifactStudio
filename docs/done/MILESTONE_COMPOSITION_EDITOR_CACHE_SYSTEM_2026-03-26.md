@@ -1,5 +1,7 @@
 # Composition Editor Cache System
 
+**最終更新:** 2026-07-07
+
 **Date**: 2026-03-26
 **Status**: Completed
 **Parent**: `ArtifactCompositionRenderController`
@@ -8,7 +10,7 @@
 
 ## Evidence
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Render/ArtifactRenderROI.ixx`
 - `Artifact/include/Render/ArtifactRenderContext.ixx`
 

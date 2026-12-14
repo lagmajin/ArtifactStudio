@@ -1,7 +1,9 @@
 # 調査報告書: コンポジション作成時 スレッド洪水問題
 
+**最終更新:** 2026-04-19
+
 **調査日**: 2026-04-18
-**対象ファイル**: `Artifact/src/Render/ArtifactRenderScheduler.cppm`
+**対象ファイル**: `Artifact/src/Render/ArtifactRenderScheduler.cpp`
 **重大度**: 🟥 致命的
 
 ---

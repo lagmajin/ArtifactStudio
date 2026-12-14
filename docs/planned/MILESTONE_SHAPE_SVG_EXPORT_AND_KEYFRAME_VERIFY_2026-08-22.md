@@ -194,11 +194,11 @@
 
 ### 関連ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` (28214 行)
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm` (1827 行)
-- `Artifact/src/Layer/ArtifactShapeLayer.cppm` (3380 行)
-- `Artifact/src/Tool/ArtifactToolManager.cppm` (2171 行)
-- `Artifact/src/Widgets/ArtifactToolBar.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` (28214 行)
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp` (1827 行)
+- `Artifact/src/Layer/ArtifactShapeLayer.cpp` (3380 行)
+- `Artifact/src/Tool/ArtifactToolManager.cpp` (2171 行)
+- `Artifact/src/Widgets/ArtifactToolBar.cpp`
 - `Artifact/src/Widgets/ArtifactCompositionEditor.cppm`
 - 既存シェイプモジュール（流用元）: `Artifact.Widgets.LayerEditor.{ShapeOverlay, ShapeEditSession, ShapeDragController, ShapeHoverController, ShapeParameterController, ShapeInputController, ShapeMoveController, ShapePressController, ShapePressInteractionController, ContextMenu, ModalTransformController, KeyInputController, ViewMoveController}`
 

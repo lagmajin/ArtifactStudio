@@ -1,5 +1,7 @@
 # Blender 風ショートカットシステム 実装レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 実装完了  
 **工数:** 2 時間  
@@ -261,7 +263,7 @@ for (const auto& preset : presets) {
 | ファイル | 追加行数 | 内容 |
 |---------|---------|------|
 | `ArtifactCore/include/UI/InputOperator.ixx` | +15 行 | API 宣言 |
-| `ArtifactCore/src/UI/InputOperator.cppm` | +190 行 | 実装 |
+| `ArtifactCore/src/UI/InputOperator.cpp` | +190 行 | 実装 |
 
 **合計:** 205 行
 
@@ -403,7 +405,7 @@ for (const auto& preset : presets) {
 
 - `docs/technical/BLENDER_STYLE_SHORTCUT_SYSTEM_ANALYSIS_2026-03-28.md` - 調査レポート
 - `ArtifactCore/include/UI/InputOperator.ixx` - コア定義
-- `ArtifactCore/src/UI/InputOperator.cppm` - 実装
+- `ArtifactCore/src/UI/InputOperator.cpp` - 実装
 
 ---
 

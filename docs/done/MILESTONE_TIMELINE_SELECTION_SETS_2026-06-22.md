@@ -1,5 +1,7 @@
 # MILESTONE: Timeline Selection Sets
 
+**最終更新:** 2026-07-10
+
 > 2026-06-22 作成 / 2026-06-24 完了（実装済み確認）
 
 ## Goal

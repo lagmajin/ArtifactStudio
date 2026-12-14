@@ -1,5 +1,7 @@
 # コア機能 不足分析レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 分析完了  
 **対象:** ArtifactCore / Artifact
@@ -40,7 +42,7 @@ bool ArtifactVideoLayer::generateProxy(ProxyQuality quality)
 
 #### 2. WebUI ブリッジの未実装機能
 
-**場所:** `Artifact/src/Widgets/WebUI/ArtifactWebBridge.cppm`
+**場所:** `Artifact/src/Widgets/WebUI/ArtifactWebBridge.cpp`
 
 **TODO 一覧:**
 ```cpp
@@ -61,7 +63,7 @@ bool ArtifactVideoLayer::generateProxy(ProxyQuality quality)
 
 #### 3. プロジェクト管理の未実装機能
 
-**場所:** `Artifact/src/Project/ArtifactProject.cppm`
+**場所:** `Artifact/src/Project/ArtifactProject.cpp`
 
 **TODO 一覧:**
 ```cpp

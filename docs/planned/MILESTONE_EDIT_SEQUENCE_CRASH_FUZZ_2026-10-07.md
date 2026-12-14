@@ -17,7 +17,7 @@ Layer の追加・削除、Keyframe 挿入、Precompose によるネスト、Und
 
 ### Phase 1 調査結果（2026-10-07）
 
-- `ArtifactProjectService` は `Artifact/src/Service/ArtifactProjectService.cppm` に実装され、`Artifact/cmake/ArtifactSources.cmake` のアプリ実装ソースとして `Artifact` 実行ファイルへ入る。現在の `tests/Artifact` の契約テストは同サービスをリンクする runtime target を持たない。
+- `ArtifactProjectService` は `Artifact/src/Service/ArtifactProjectService.cpp` に実装され、`Artifact/cmake/ArtifactSources.cmake` のアプリ実装ソースとして `Artifact` 実行ファイルへ入る。現在の `tests/Artifact` の契約テストは同サービスをリンクする runtime target を持たない。
 - `ArtifactProjectService::instance()` は静的 singleton。constructor は file watcher、external-control input、event bus subscriptions、selection bridge を設定する。GUI を起動しない単体 fixture として直接生成できるかは未検証。
 - Artifact の built-in test runner は `QApplication` 作成後、MainWindow / renderer 構築前に `ARTIFACT_RUN_BUILTIN_TESTS` で起動できる。既存 `runAllTests()` にテストを加えれば、通常 GoogleTest の runtime target 境界を避けてアプリ実サービスを使う候補になる。
 - `UndoManager` は singleton で、stack depth と `clearHistory()` を公開する。Keyframe は `SetLayerPropertyKeyframesCommand`、ネストは `ArtifactProjectService::precomposeLayersWithUndo()` の既存 surface を使える。
@@ -113,7 +113,7 @@ exit $fuzzExitCode
 #### 2026-10-08 ビルド確認
 
 - ユーザー指示に基づき既存 `out/build/x64-Debug` を CMake 再生成後に `Artifact` target でビルドした。CMake の glob 再確認により 7,157 build steps が再評価された。
-- ビルドは `ArtifactCore/src/Analyze/ImageAnalyzer.cppm` の `import Image.ImageSurfaceView;` で停止し、MSVC C2230 `could not find module 'Image.ImageSurfaceView'` を報告した。生成コマンドには `Image.ImageSurfaceView.ifc` の `/reference` がなく、後続の未定義型エラーも同じ欠落に起因する。
+- ビルドは `ArtifactCore/src/Analyze/ImageAnalyzer.cpp` の `import Image.ImageSurfaceView;` で停止し、MSVC C2230 `could not find module 'Image.ImageSurfaceView'` を報告した。生成コマンドには `Image.ImageSurfaceView.ifc` の `/reference` がなく、後続の未定義型エラーも同じ欠落に起因する。
 - fuzz module / `Artifact.exe` の最新ソースはビルド・実行されていない。ArtifactCore は別の submodule 作業ツリーであり、この fuzz 作業では変更していない。詳細ログ: `temp/edit_sequence_fuzz_build_2026-10-08.log`。
 - 2026-10-08 に `ARTIFACT_ENABLE_EDIT_SEQUENCE_FUZZ_TEST=ON` を追加して CMake を再生成し、`ctest -N -R '^ArtifactEditSequenceFuzzTest$'` が専用ケースを1件登録することを確認した。Artifact build は再生成により 6,912 steps を再評価し、同じ `ImageAnalyzer.cppm` の `Image.ImageSurfaceView` module reference / 未定義型エラーで停止した。fuzz module は今回もコンパイル・実行されていない。詳細ログ: `temp/edit_sequence_fuzz_build_2026-10-08_ctest.log`。
 - 親 CMake に限った一時的な MSVC module-reference / object-order 補正で上記 Analyze エラーを解消した。Artifact 全体は `ArtifactPropertyEditorNumeric.cppm(622)` の `QPushButton::setAction`（C2039）で停止するため、無関係な UI ソースは変更していない。

@@ -13,7 +13,7 @@ Element 3D 相当の機能のうち、(1) Shape/Text 輪郭からの Extrude + B
 
 1. `Geometry.ShapeExtrude` モジュール（ArtifactCore）
    - `ArtifactCore/include/Geometry/ShapeExtrude.ixx`
-   - `ArtifactCore/src/Geometry/ShapeExtrude.cppm`（非 export 実装ユニット、force list 不要）
+   - `ArtifactCore/src/Geometry/ShapeExtrude.cpp`（非 export 実装ユニット、force list 不要）
    - `extrudeContourMesh(contours, params, outMesh)`: 閉輪郭群（even-odd で穴分類）から
      `ArtifactCore::Mesh` を生成。外周=CCW / 穴=CW に回転方向を正規化し、
      ear clipping キャップ（穴内部三角形は重心判定で除去）+ 四分円ベベルリング +
@@ -49,7 +49,7 @@ Element 3D 相当の機能のうち、(1) Shape/Text 輪郭からの Extrude + B
 
 ## 対象ファイル
 
-- `ArtifactCore/include/Geometry/ShapeExtrude.ixx` / `ArtifactCore/src/Geometry/ShapeExtrude.cppm`
+- `ArtifactCore/include/Geometry/ShapeExtrude.ixx` / `ArtifactCore/src/Geometry/ShapeExtrude.cpp`
 
 ## 制作受入の追加契約（2026-11-21）
 

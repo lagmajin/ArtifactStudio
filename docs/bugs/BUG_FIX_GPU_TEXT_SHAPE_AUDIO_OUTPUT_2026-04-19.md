@@ -1,5 +1,7 @@
 # 実装レポート: GPUテキスト描画修正 & 音声出力実装
 
+**最終更新:** 2026-04-19
+
 **日付**: 2026-04-19  
 **対象**: GPU テキスト/シェイプ描画、レンダーキュー音声出力
 
@@ -134,11 +136,11 @@ Format: MP4 | Codec: H.264 | Encode: auto | Render: auto | Audio: aac@128kbps
 | ファイル | 変更内容 |
 |---------|---------|
 | `Artifact/include/Widgets/Dialog/ArtifactRenderOutputSettingDialog.ixx` | 音声メソッド追加 |
-| `Artifact/src/Widgets/Dialog/ArtifactRenderOutputSettingDialog.cppm` | 音声 UI + getter/setter 実装 |
+| `Artifact/src/Widgets/Dialog/ArtifactRenderOutputSettingDialog.cpp` | 音声 UI + getter/setter 実装 |
 | `Artifact/src/Widgets/Render/ArtifactRenderQueueManagerWidget.cpp` | 音声設定の読み書き接続 + サマリー更新 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | preset パスの音声自動有効化追加 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | テキストレイヤー GPU パス接続 |
-| `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm` | テキストレイヤー GPU パス接続 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | preset パスの音声自動有効化追加 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | テキストレイヤー GPU パス接続 |
+| `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp` | テキストレイヤー GPU パス接続 |
 | `Artifact/include/Render/ThickLineShaders.ixx` *(事前)* | `g_2DSpriteTransformColorVS` HLSL 追加 |
-| `Artifact/src/Render/ShaderManager.cppm` *(事前)* | `glyphQuadTransformPsoAndSrb_` PSO 追加 |
-| `Artifact/src/Render/DiligentImmediateSubmitter.cppm` *(事前)* | `submitGlyphTextTransformed` バッファ修正 |
+| `Artifact/src/Render/ShaderManager.cpp` *(事前)* | `glyphQuadTransformPsoAndSrb_` PSO 追加 |
+| `Artifact/src/Render/DiligentImmediateSubmitter.cpp` *(事前)* | `submitGlyphTextTransformed` バッファ修正 |

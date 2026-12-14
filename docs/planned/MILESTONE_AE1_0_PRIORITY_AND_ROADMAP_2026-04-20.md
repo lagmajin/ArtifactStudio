@@ -1,5 +1,7 @@
 # MILESTONE_PRODUCTION_1_0_PRIORITY_AND_ROADMAP_2026-04-20
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 制作アプリ 1.0 に向けた優先順位と 6 か月ロードマップ
@@ -28,7 +30,7 @@ ArtifactStudio を実務投入できる制作ツールへ寄せるための整�
 - RenderContext / ROI / Property Registry をホスト共通の契約にする
 - effect / layer / render queue を UI から切り離して読めるようにする
 - dependency declaration の入口を用意する
-- 参照: [`docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md)
+- 参照: [`docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md`](MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md)
 
 ### 1-2 Timeline / Selection / Service Boundary Hardening
 - selection の二重経路をなくす
@@ -39,7 +41,7 @@ ArtifactStudio を実務投入できる制作ツールへ寄せるための整�
 ### 1-3 Render Queue End-to-End
 - 登録 -> 実行 -> 完了/失敗理由表示まで通す
 - export / dummy output / recovery を安定化する
-- 参照: [`Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md`](X:/Dev/ArtifactStudio/Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md)
+- 参照: [`Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md`](../../Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md)
 
 ### 1-4 Recovery / Diagnostics
 - crash / failure / render job の切り分けを一本化する
@@ -50,7 +52,7 @@ ArtifactStudio を実務投入できる制作ツールへ寄せるための整�
 - track matte の表現力を実務レベルに近づける
 - mask / roto / shape path を同じ編集基盤に寄せる
 - shape layer を「表示できる」だけでなく「編集できる」側に寄せる
-- 参照: [`docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
+- 参照: [`docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md`](MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
 
 ### 1-6 Keyframe Interpolation / Easing Graph
 - 線形補間だけの状態から抜ける
@@ -189,11 +191,11 @@ ArtifactStudio を実務投入できる制作ツールへ寄せるための整�
 
 ## 6. 参照
 
-- [`docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
-- [`docs/planned/MILESTONE_PRODUCTION_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md)
-- [`docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
-- [`Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md`](X:/Dev/ArtifactStudio/Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md)
-- [`docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md)
+- [`docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md`](MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
+- [`docs/planned/MILESTONE_PRODUCTION_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`](../archived/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md)
+- [`docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md`](MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
+- [`Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md`](../../Artifact/docs/MILESTONE_V1_0_PRODUCTION_READINESS_2026-03-11.md)
+- [`docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md`](MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md)
 
 ---
 

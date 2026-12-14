@@ -27,7 +27,7 @@
 
 ### 非対象
 
-- サンドボックスプロトコル自体の再設計（`docs/PLUGIN_ARCHITECTURE.md:153` の TBD の範囲）
+- サンドボックスプロトコル自体の再設計（`docs/spec/PLUGIN_ARCHITECTURE.md:153` の TBD の範囲）
 - プラグインのホットリロード
 
 ## 4. 実装フェーズ

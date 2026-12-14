@@ -1,5 +1,7 @@
 # レイヤータイムラインウィンドウ 性能改善仮説レポート (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 **作成日:** 2026-03-27  
 **ステータス:** 調査完了・仮説立案  
 **関連コンポーネント:** TimelineTrackView, ArtifactLayerPanelWidget, TimelineScene, ClipItem
@@ -466,7 +468,7 @@ private:
 | `Artifact/include/Widgets/Timeline/ArtifactLayerPanelWidget.ixx` | 左ペイン |
 | `Artifact/include/Widgets/Timeline/ArtifactTimelineObjects.ixx` | ClipItem |
 | `Artifact/src/Widgets/ArtifactTimelineScene.cppm` | TimelineScene |
-| `Artifact/src/Widgets/Timeline/ArtifactLayerHierarchyWidget.cppm` | 階層ビュー |
+| `Artifact/src/Widgets/Timeline/ArtifactLayerHierarchyWidget.cpp` | 階層ビュー |
 
 ---
 

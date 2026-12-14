@@ -1,9 +1,11 @@
 # MILESTONE: Effect System Bridge
 
+**最終更新:** 2026-07-29
+
 **Date**: 2026-05-25
 **Status**: Completed for the defined bridge scope; future effect-set reapply UX remains optional.
 **Priority**: High
-**Related**: `docs/EFFECT_SYSTEM_SPECIFICATION.md`, `Artifact/src/Widgets/Menu/ArtifactEffectMenu.cppm`, `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cppm`, `Artifact/docs/MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md`
+**Related**: `docs/spec/EFFECT_SYSTEM_SPECIFICATION.md`, `Artifact/src/Widgets/Menu/ArtifactEffectMenu.cpp`, `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cpp`, `Artifact/docs/planned/MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md`
 
 ---
 

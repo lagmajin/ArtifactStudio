@@ -1,5 +1,7 @@
 # Milestone: Asset Browser Tag System (M-AB-12)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-10-02
 **マイルストーンID**: M-AB-12
 **作成日**: 2026-06-28
@@ -64,8 +66,8 @@
 | **新規** | `Artifact/src/Widgets/Asset/TagManagementDialog.cppm` | タグ管理ダイアログ |
 | **新規** | `Artifact/include/Widgets/Asset/TagManagementDialog.ixx` | ヘッダー |
 | **変更** | `Artifact/include/Asset/AssetMenuModel.ixx` | タグフィールド追加 |
-| **変更** | `Artifact/src/Asset/AssetMenuModel.cppm` | タグ統合 |
-| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | タグUI統合 |
+| **変更** | `Artifact/src/Asset/AssetMenuModel.cpp` | タグ統合 |
+| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | タグUI統合 |
 | **新規** | `ArtifactCore/include/Event/AssetTagsChangedEvent.ixx` | タグ変更イベント |
 
 ---
@@ -1040,7 +1042,7 @@ export struct AssetMenuItem {
 };
 ```
 
-**ファイル**: `Artifact/src/Asset/AssetMenuModel.cppm`
+**ファイル**: `Artifact/src/Asset/AssetMenuModel.cpp`
 
 ```cpp
 // Impl クラスにタグ管理追加
@@ -1084,7 +1086,7 @@ void AssetMenuModel::applyTagFilter(const QStringList& tagIds,
 
 ### 9. ArtifactAssetBrowser への統合
 
-**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 ```cpp
 // Impl クラスにタグUI追加
@@ -1544,7 +1546,7 @@ struct TagManagerUpdatedEvent : Event {
 
 ## 2026-08-15 現行コード監査
 
-- `ArtifactCore/src/Asset/AssetMetaFile.cppm` の `tags()` / `addTag()` / `removeTag()` は metadata file 単位のタグ保存を提供する。
+- `ArtifactCore/src/Asset/AssetMetaFile.cpp` の `tags()` / `addTag()` / `removeTag()` は metadata file 単位のタグ保存を提供する。
 - `ArtifactCore` の `MultipleTag` は複数タグ、any/all 判定、union/intersection/subtract を提供するが、Asset Browser の model/filter から利用されている証拠はない。
 - `ArtifactAssetBrowser.cppm` には tag editor、tag filter、tag cloud、tag group、tag persistence/import/export の導線がなく、現行 status filter と混同しない方がよい。
 - よって本 milestone は共通タグ基盤の部分的な再利用候補はあるものの、Asset Browser 機能としては未実装。ビルド・runtime 確認は未実施。
@@ -1566,8 +1568,8 @@ struct TagManagerUpdatedEvent : Event {
 
 ## 関連文書
 
-- `Artifact/src/Asset/AssetMenuModel.cppm` - アイテムモデル
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` - Asset Browser
+- `Artifact/src/Asset/AssetMenuModel.cpp` - アイテムモデル
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` - Asset Browser
 - `Artifact/include/Asset/AssetMenuModel.ixx` - アイテム構造
 - `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT_2026-04-01.md` - 元のロードマップ
 - `docs/planned/MILESTONES_BACKLOG.md` - マイルストーンバックログ

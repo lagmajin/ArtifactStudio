@@ -107,6 +107,6 @@ AI Expression Copilot／AI client／ObjectDetector API／ColorGrading 基盤と�
 
 | ファイル | 内容 |
 |---------|------|
-| `ArtifactCore/src/AI/ObjectDetector.cppm` | オブジェクト検出 |
-| `Artifact/src/AI/AIClient.cppm` | AI クライアント |
+| `ArtifactCore/src/AI/ObjectDetector.cpp` | オブジェクト検出 |
+| `Artifact/src/AI/AIClient.cpp` | AI クライアント |
 | `ArtifactCore/include/AI/ObjectDetector.ixx` | 検出 API |

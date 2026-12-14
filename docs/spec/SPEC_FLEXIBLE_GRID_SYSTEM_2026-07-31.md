@@ -1,5 +1,7 @@
 # Maya-style Flexible Grid System 設計
 
+**最終更新:** 2026-08-03
+
 **日付**: 2026-07-31
 **現状**: `ArtifactCore/include/Grid/ArtifactGridSystem.ixx` に基本的な `GridSystem` + `GridSettings` が実装済み
 **目標**: 単一グリッドを超えて、複数グリッド・複数タイプ・領域別・レイヤー別・ズーム連動を可能にする

@@ -10,10 +10,10 @@
 
 ## 現状の根拠
 
-- `ArtifactCore/src/Geometry/Fracture.cppm` に破片生成と衝撃適用がある。
-- `ArtifactCore/src/Physics/FractureEngine.cppm` にポリゴン分割とVoronoi破砕がある。
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm` に `fracture.enabled`、`fracture.triggerFrame`、破片数、減衰、重力、衝撃感度、事前生成の設定と描画同期がある。
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm` に衝撃イベントから破砕を発火する経路がある。
+- `ArtifactCore/src/Geometry/Fracture.cpp` に破片生成と衝撃適用がある。
+- `ArtifactCore/src/Physics/FractureEngine.cpp` にポリゴン分割とVoronoi破砕がある。
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp` に `fracture.enabled`、`fracture.triggerFrame`、破片数、減衰、重力、衝撃感度、事前生成の設定と描画同期がある。
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp` に衝撃イベントから破砕を発火する経路がある。
 - 現状は `builtin.fracture` descriptor と `fracture.*` の実プロパティパスが併存しており、正式なcomponent設定面としての統一が必要。
 
 ## 第1段階の受け入れ条件

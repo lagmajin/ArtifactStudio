@@ -168,7 +168,7 @@ AE は wght / wdth / slnt / ital / opsz を animator プロパティとして提
 - `docs/planned/MILESTONE_TEXT_GLYPH_SUBMITTER_2026-08-14.md`
 - `docs/planned/MILESTONE_TEXT_GPU_RUNTIME_2026-08-14.md`
 - `docs/planned/MILESTONE_ELEMENT3D_EXTRUDE_AND_AOV_2026-08-25.md`
-- `docs/planned/MILESTONE_TEXT_VIEWPORT_EDIT_MODE_FEASIBILITY_2026-06-25.md`
+- `docs/archived/MILESTONE_TEXT_VIEWPORT_EDIT_MODE_FEASIBILITY_2026-06-25.md`
 - `docs/spec/SPEC_TEXT_TOOL_REQUIREMENTS_2026-07-31.md`
 - `docs/analysis/REPORT_DCC_GAP_3D_TEXT_2026-08-18.md`
 - `Insight.md`（2026-11-17 / 2026-11-22 のテキスト・VP 関連項目）

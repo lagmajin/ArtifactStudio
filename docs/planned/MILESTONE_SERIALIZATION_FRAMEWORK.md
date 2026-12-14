@@ -1,5 +1,7 @@
 # MILESTONE: Unified Serialization Framework
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-04
 **最終更新:** 2026-08-05
 **今回の移行:** 既存の Frame / NLE / Coordinate / Template / Parametric Composition / Export Matrix 系は JSON adapter と Registry 経由の typed envelope を利用する状態を維持。`UiLayoutState` と `ArtifactEffectPreset` を `ISerializable` / Registry へ移行し、それぞれ migration 登録を追加。新規対象を推測で追加せず、復元 API が存在する型から段階移行する方針を明記。

@@ -1,5 +1,7 @@
 # パーティクルビルボード描画が機能しない原因 (2026-03-26)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 パーティクルレイヤーのビルボード描画が全く表示されない。
@@ -131,13 +133,13 @@ Out.Pos = worldPos / float4(screenSize * 0.5, 1.0, 1.0) - 1.0;
 
 関連ファイル:
 
-- [`Artifact/src/Layer/ArtifactParticleLayer.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Layer/ArtifactParticleLayer.cppm)
-- [`Artifact/src/Render/ArtifactIRenderer.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Render/ArtifactIRenderer.cppm)
-- [`ArtifactCore/src/Graphics/ParticleRenderer.cppm`](x:/Dev/ArtifactStudio/ArtifactCore/src/Graphics/ParticleRenderer.cppm)
+- [`Artifact/src/Layer/ArtifactParticleLayer.cpp`](../../Artifact/src/Layer/ArtifactParticleLayer.cpp)
+- [`Artifact/src/Render/ArtifactIRenderer.cpp`](../../Artifact/src/Render/ArtifactIRenderer.cpp)
+- [`ArtifactCore/src/Graphics/ParticleRenderer.cpp`](../../ArtifactCore/src/Graphics/ParticleRenderer.cpp)
 
 現在の状態整理はこちら:
 
-- [`docs/bugs/PARTICLE_LAYER_STATUS_AND_ISSUES_2026-03-27.md`](x:/Dev/ArtifactStudio/docs/bugs/PARTICLE_LAYER_STATUS_AND_ISSUES_2026-03-27.md)
+- [`docs/bugs/PARTICLE_LAYER_STATUS_AND_ISSUES_2026-03-27.md`](PARTICLE_LAYER_STATUS_AND_ISSUES_2026-03-27.md)
 
 ---
 
@@ -145,10 +147,10 @@ Out.Pos = worldPos / float4(screenSize * 0.5, 1.0, 1.0) - 1.0;
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 186-207 | drawParticles — Identity マトリクスを渡す |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 201-202 | setViewMatrix/setProjectionMatrix 呼び出し |
-| `ArtifactCore/src/Graphics/ParticleRenderer.cppm` | 51-75 | VS — ViewMatrix / ProjMatrix を使用 |
-| `ArtifactCore/src/Graphics/ParticleRenderer.cppm` | 206-212 | setViewMatrix/setProjectionMatrix |
-| `Artifact/src/Layer/ArtifactParticleLayer.cppm` | 110-133 | GPU パス — drawParticles を呼び出し |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 313-320 | setPan/setZoom — ViewportTransformer |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 325-326 | setViewMatrix — externalViewMatrix_ にセット |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 186-207 | drawParticles — Identity マトリクスを渡す |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 201-202 | setViewMatrix/setProjectionMatrix 呼び出し |
+| `ArtifactCore/src/Graphics/ParticleRenderer.cpp` | 51-75 | VS — ViewMatrix / ProjMatrix を使用 |
+| `ArtifactCore/src/Graphics/ParticleRenderer.cpp` | 206-212 | setViewMatrix/setProjectionMatrix |
+| `Artifact/src/Layer/ArtifactParticleLayer.cpp` | 110-133 | GPU パス — drawParticles を呼び出し |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 313-320 | setPan/setZoom — ViewportTransformer |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 325-326 | setViewMatrix — externalViewMatrix_ にセット |

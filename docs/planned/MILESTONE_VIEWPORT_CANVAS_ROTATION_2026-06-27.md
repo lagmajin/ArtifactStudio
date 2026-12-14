@@ -2,6 +2,10 @@
 
 # Milestone: Viewport Canvas Rotation System (M-VP-4)
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 **マイルストーンID**: M-VP-4
 **作成日**: 2026-06-27
 **優先度**: Medium
@@ -50,11 +54,11 @@ After Effects風のキャンバス回転機能を実装する。ユーザーは�
 | 区分 | ファイル | 変更内容 |
 |---|---|---|
 | **変更** | `ArtifactCore/include/Transform/ViewportTransformer.ixx` | 回転フィールドとメソッド追加 |
-| **変更** | `ArtifactCore/src/Transform/ViewportTransformer.cppm` | 回転変換ロジック実装 |
+| **変更** | `ArtifactCore/src/Transform/ViewportTransformer.cpp` | 回転変換ロジック実装 |
 | **変更** | `Artifact/include/Render/ArtifactIRenderer.ixx` | 回転操作API追加 |
-| **変更** | `Artifact/src/Render/ArtifactIRenderer.cppm` | 回転状態管理 |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 回転操作ハンドリング |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | UI統合・ショートカット |
+| **変更** | `Artifact/src/Render/ArtifactIRenderer.cpp` | 回転状態管理 |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 回転操作ハンドリング |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | UI統合・ショートカット |
 | **新規** | `ArtifactCore/include/Event/ViewportRotationChangedEvent.ixx` | 回転状態変更イベント |
 
 ---
@@ -89,7 +93,7 @@ public:
 };
 ```
 
-**ファイル**: `ArtifactCore/src/Transform/ViewportTransformer.cppm`
+**ファイル**: `ArtifactCore/src/Transform/ViewportTransformer.cpp`
 
 ```cpp
 class ViewportTransformer::Impl {
@@ -189,7 +193,7 @@ public:
 };
 ```
 
-**ファイル**: `Artifact/src/Render/ArtifactIRenderer.cppm`
+**ファイル**: `Artifact/src/Render/ArtifactIRenderer.cpp`
 
 ```cpp
 // Impl クラスに追加
@@ -208,7 +212,7 @@ float m_rotation = 0.0f;  // 回転角度（度）
 
 ### 3. CompositionRenderController への統合
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ```cpp
 // 回転操作をレンダラーに転送
@@ -244,7 +248,7 @@ void CompositionRenderController::restoreViewportState(const ViewportState& stat
 
 ### 4. CompositionEditor へのUI統合
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ```cpp
 // マウスイベントハンドラーに回転操作追加
@@ -568,7 +572,7 @@ void CompositionRenderController::setRotation(float degrees) {
 
 - `docs/analysis/REPORT_CE_RENDER_ROI_2026-06-16.md` - 現在のビューポート機能分析
 - `docs/planned/IMPLEMENTATION_PLAN_MULTI_VIEWPORT_2026-06-02.md` - マルチビューポート計画
-- `ArtifactCore/src/Transform/ViewportTransformer.cppm` - 中核実装
+- `ArtifactCore/src/Transform/ViewportTransformer.cpp` - 中核実装
 
 ---
 
@@ -587,4 +591,4 @@ void CompositionRenderController::setRotation(float degrees) {
 
 既存の layer transform、3D camera / view-cube、effect の rotation は別責務である。本マイルストーンは「基盤実装済み、保存・ショートカット・runtime受入待ち」と判定する。
 
-確認範囲: `ArtifactCore/src/Transform/ViewportTransformer.cppm`、`Artifact/src/Render/ArtifactIRenderer.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `ArtifactCore/src/Transform/ViewportTransformer.cpp`、`Artifact/src/Render/ArtifactIRenderer.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`。ビルド・実機操作による動作確認は未実施。

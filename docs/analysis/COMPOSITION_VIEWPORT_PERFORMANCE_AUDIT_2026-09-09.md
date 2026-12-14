@@ -10,10 +10,10 @@ Composition Viewport（VP）の描画、入力、キャッシュ、GPU 合成経
 
 対象の中心は以下。
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 本メモは静的解析に基づく候補整理であり、ボトルネックの最終確定には実機計測が必要である。
 
@@ -301,7 +301,7 @@ render tick は常時描画ではなく、dirty がなく interaction 中でも�
 
 ### 3. 非3Dレイヤーの scene light lift
 
-- 対象は `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`（Render Queue / offline 経路）。
+- 対象は `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`（Render Queue / offline 経路）。
   対話VPは Controller モジュール内の同名ローカル実装（21引数）を使っており、そちらには非3Dライトの lift が存在しない。
   このため本修正は VP のフレーム時間ではなく Render Queue 側のコストに効く（VP 側のパリティ差は `Insight.md` に記録）。
 - lift を毎フレーム全画素で再計算していたのを、surface/GPU キャッシュへ書き込む時点で一度だけ焼き込む形へ変更した。
@@ -330,7 +330,7 @@ render tick は常時描画ではなく、dirty がなく interaction 中でも�
 
 ## 現在の working tree について
 
-調査時点の未コミット `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` の差分は Light 作成ダイアログへの接続であり、確認した範囲では VP の毎フレーム描画性能を悪化させる変更ではない。
+調査時点の未コミット `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` の差分は Light 作成ダイアログへの接続であり、確認した範囲では VP の毎フレーム描画性能を悪化させる変更ではない。
 
 既存の未コミット変更には触れておらず、本メモ以外の実装変更は行っていない。
 

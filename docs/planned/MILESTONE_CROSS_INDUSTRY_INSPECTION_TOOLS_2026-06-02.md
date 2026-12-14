@@ -1,10 +1,12 @@
 # MILESTONE: Cross-Industry Inspection Tools
 
+**ステータス:** In Progress
+
 **Date**: 2026-06-02  
 **最終更新:** 2026-08-15
 **Status**: 部分実装（Frame Debug／Problem View／Snapshot Compare／Scopes／Waveform は存在。Motion Ghost、統合 inspection workflow、runtime受入は未完了）
 **Priority**: High  
-**Related**: `docs/WIDGET_MAP.md`, `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_2026-04-20.md`, `docs/planned/MILESTONE_APP_DIAGNOSTIC_COHESION_2026-05-13.md`, `docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md`, `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md`
+**Related**: `docs/WIDGET_MAP.md`, `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_2026-04-20.md`, `docs/planned/MILESTONE_APP_DIAGNOSTIC_COHESION_2026-05-13.md`, `docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md`, `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02_DONE.md`
 
 ## 現行コード監査 (2026-08-15)
 

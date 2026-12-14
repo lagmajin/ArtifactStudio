@@ -95,7 +95,7 @@
 - #13 Track Matte source削除caseに第2のsourceと参照を追加。1 source削除後に生存sourceへの参照が残ることと、target/参照ID/opacity/invertがProject save/load後も保持されることを検査する。
 - #14 still-image replacement caseに同寸法・別pathの第3画像を追加。寸法変化のない置換でもpixel/sourcePathが更新され、opacity/positionは維持されることを確認する。
 - #15 欠番sequence fixtureへ第2の連続欠番frameを追加。先の欠番復旧後に次frameが依然欠番の場合、復旧pixelがstale表示されずplaceholderになる契約を確認する。
-- #27 個別target buildは既存`x64-Debug-Agent`構成で実行したが、603段階のArtifactCore依存build中、`ArtifactCore/src/Codec/MFEncoder.cppm`と`ArtifactCore/src/Animation/AnimatableTransform3D.cppm`のmodule compile errorsにより185/603で停止。対象gtestは起動していない。CMake再構成なし。
+- #27 個別target buildは既存`x64-Debug-Agent`構成で実行したが、603段階のArtifactCore依存build中、`ArtifactCore/src/Codec/MFEncoder.cpp`と`ArtifactCore/src/Animation/AnimatableTransform3D.cpp`のmodule compile errorsにより185/603で停止。対象gtestは起動していない。CMake再構成なし。
 - #1に負の線形傾きとトラック両端外で速度が0へクランプされる契約を追加。既存の正の傾き・定数区間ケースと重複しない。
 - #23 の前回記録「feature flagをcache keyへ代入していない」は現状態と不一致だったため撤回。現在の`ArtifactCore/include/Graphics/RenderPipelineFoundation.ixx`では3 flagのkeyへの代入、`RenderCacheKey::stableHash()`での混入、既存契約テストの差分assertを静的に確認した。実行未確認。
 - Playback stress harness にComposition連続巡回操作を追加。各遷移でPlayback Serviceの対象・再生状態とフレーム進行をまとめて返す。GPU/GUI環境での実行は未実施。

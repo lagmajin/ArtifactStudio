@@ -14,8 +14,8 @@
 
 ## 現状
 
-[`ArtifactCore/include/Scene/SceneNode.ixx`](X:/Dev/ArtifactStudio/ArtifactCore/include/Scene/SceneNode.ixx)
-[`ArtifactCore/src/Scene/SceneNode.cppm`](X:/Dev/ArtifactStudio/ArtifactCore/src/Scene/SceneNode.cppm)
+[`ArtifactCore/include/Scene/SceneNode.ixx`](../../ArtifactCore/include/Scene/SceneNode.ixx)
+[`ArtifactCore/src/Scene/SceneNode.cpp`](../../ArtifactCore/src/Scene/SceneNode.cpp)
 
 | カテゴリ | 既存機能 |
 |---|---|
@@ -215,12 +215,12 @@
 
 ## 関連マイルストーン
 
-- [`M-CP-1 Camera Projection`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_CAMERA_PROJECTION_2026-03-31.md) — CameraNode と連携
-- [`M-CP-2 3D Viewport Stabilization`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_3D_VIEWPORT_SOLID_CAMERA_OVERLAY_2026-04-10.md) — シーングラフ統合で安定化
-- [`M-LL-1 Light Linking System`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_LIGHT_LINKING_2026-03-31.md) — LightNode が前提
-- [`M-MAT-1 3D Material System`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_3D_MATERIAL_SYSTEM_2026-03-31.md) — MeshNode と連携
-- [`M-UI-9 3D Model Review`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_3D_MODEL_REVIEW_IN_CONTENTS_VIEWER_2026-03-28.md) — シーングラフ表示に利用
-- [`M-CE-GZ-1 ImGuizmo Direct Code Port`](X:/Dev/ArtifactStudio/Artifact/docs/MILESTONE_IMGUIZMO_DIRECT_CODE_2026-04-09.md) — SceneNode 変換操作と連携
+- [`M-CP-1 Camera Projection`](MILESTONE_CAMERA_PROJECTION_2026-03-31.md) — CameraNode と連携
+- [`M-CP-2 3D Viewport Stabilization`](MILESTONE_3D_VIEWPORT_SOLID_CAMERA_OVERLAY_2026-04-10.md) — シーングラフ統合で安定化
+- [`M-LL-1 Light Linking System`](MILESTONE_LIGHT_LINKING_2026-03-31.md) — LightNode が前提
+- [`M-MAT-1 3D Material System`](MILESTONE_3D_MATERIAL_SYSTEM_2026-03-31.md) — MeshNode と連携
+- [`M-UI-9 3D Model Review`](../archived/MILESTONE_3D_MODEL_REVIEW_IN_CONTENTS_VIEWER_2026-03-28.md) — シーングラフ表示に利用
+- [`M-CE-GZ-1 ImGuizmo Direct Code Port`](../../Artifact/docs/MILESTONE_IMGUIZMO_DIRECT_CODE_2026-04-09.md) — SceneNode 変換操作と連携
 
 ---
 

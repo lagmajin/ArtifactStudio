@@ -1,5 +1,7 @@
 # nvpro Ray Tracing Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 nvpro-samples の最小 ray tracing tutorial 構成を参考に、既存 Diligent backend から独立した shader 契約を追加した。

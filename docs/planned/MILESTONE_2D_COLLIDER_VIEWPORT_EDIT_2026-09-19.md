@@ -1,5 +1,7 @@
 # M-COLLIDER-VP-1: 2D Collider Viewport Edit
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-12-10
 
 **状態:** Phase 0の値DTOと、Phase 1／2のBox/Circle直接編集、Viewport overlay、modal drag、数値readout、単一Undo command、Components surfaceからの開始ボタンを現行`Artifact/`へ追加した。build・実機受入は未確認。Polygon authoring（Phase 3）は別途設計判断。2026-12-08以前の履歴記述は現行コードの完了根拠にしない。

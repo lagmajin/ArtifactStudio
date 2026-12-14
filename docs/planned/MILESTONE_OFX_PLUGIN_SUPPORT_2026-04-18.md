@@ -30,7 +30,7 @@ OpenFX (OFX) 標準プラグイン規格のサポートを実装し、Nuke / DaV
 
 **2026-04-18 時点の実装進捗**
 
-- ✅ OFX ヘッダー統合: `Artifact/include/ofx` を前提にホスト側実装へ接続済み
+- ✅ OFX ヘッダー統合: `../../Artifact/include/ofx` を前提にホスト側実装へ接続済み
 - ✅ プラグインローダー: `.ofx` / `.dll` / `.so` / `.dylib` の走査と動的ロードを実装
 - ✅ ホストインターフェース: `OfxHost` の `fetchSuite` を返せるように実装
 - ✅ プロパティスイート: 最小実装を追加
@@ -109,7 +109,7 @@ OpenFX (OFX) 標準プラグイン規格のサポートを実装し、Nuke / DaV
 - `paramGetIntegral` を Simpson 積分で実装。キーフレーム境界で区間を分割するので Hold や Step 区間が平滑化されない。キーフレームなしは `値 × 区間幅` の厳密解。符号は `time1 → time2` の向きで、仕様書に符号規約の記載がないため本実装の規約を採った
 - `paramCopy` をキー列コピーとして実装。`frameRange` の `[0,0]` は仕様書上の「全キー」番兵として扱い、null も全キーとして解釈。オフセットは秒から整数フレームへ変換し、8 引数版 `addKeyFrame` で補間種別・Bezier ハンドル・roving を保持。アンカーとカラーラベルも `setKeyFrameAnchorAt` / `setKeyFrameColorLabelAt` で引き継ぐ
 
-**クラッシュ隔離とブラックリストを実装した。** 調査の結果、既存の `PluginSandbox` は OFX プラグインを supervise できないことが判明した。理由は (1) runner が `ArtifactPlugin_GetAPIVersion` / `ArtifactPlugin_GetPluginCount` という自作 ABI の 2 シンボルを前提にしており、サードパーティの OFX DLL はエクスポートしない。(2) さらに pong 応答のフィールド名が一致せず（`PluginSandbox.cppm:88-89` は `cmd` を待ち、`artifacts-plugin-runner/src/main.cpp:95` は `event` を返す）、监督対象が常にクラッシュ扱いになってリスタートループする。この 2 点とも本作業の前に存在する問題であり、OFX 側は一切利用していない。GPU テクスチャ共有の判断に合わせて、PluginSandbox の再利用は中止した。代わりに以下を実装した。
+**クラッシュ隔離とブラックリストを実装した。** 調査の結果、既存の `PluginSandbox` は OFX プラグインを supervise できないことが判明した。理由は (1) runner が `ArtifactPlugin_GetAPIVersion` / `ArtifactPlugin_GetPluginCount` という自作 ABI の 2 シンボルを前提にしており、サードパーティの OFX DLL はエクスポートしない。(2) さらに pong 応答のフィールド名が一致せず（`PluginSandbox.cppm:88-89` は `cmd` を待ち、`../../artifacts-plugin-runner/src/main.cpp:95` は `event` を返す）、监督対象が常にクラッシュ扱いになってリスタートループする。この 2 点とも本作業の前に存在する問題であり、OFX 側は一切利用していない。GPU テクスチャ共有の判断に合わせて、PluginSandbox の再利用は中止した。代わりに以下を実装した。
 
 - SEH ガード（`callPluginEntryPoint`）。`__try/__except` でアクセス違反を失敗ステータスに変換し、プラグインがホストを巻き込んで落ちるのを防ぐ。SEH と C++ アンワインディングは同一関数内で共存できないため、ガード関数は POD ローカルしか持たない
 - 全 10 箇所の `mainEntry` 呼び出しを `dispatchAction` 経由に変更。直接呼び出しは残っていない
@@ -260,9 +260,9 @@ cmake/FindOFX.cmake
 
 ## 関連ドキュメント
 
-- [`docs/planned/MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md`](docs/planned/MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md)
-- [`plans/AFTER_EFFECTS_GAP_ANALYSIS.md`](plans/AFTER_EFFECTS_GAP_ANALYSIS.md)
-- [`docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`](docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)
+- [`MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md`](../analysis/MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md)
+- [`../analysis/AFTER_EFFECTS_GAP_ANALYSIS.md`](../analysis/AFTER_EFFECTS_GAP_ANALYSIS.md)
+- [`MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`](../archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)
 
 ## 2026-08-15 現行コード監査
 

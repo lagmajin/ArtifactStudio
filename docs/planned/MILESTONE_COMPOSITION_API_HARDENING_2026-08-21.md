@@ -3,7 +3,7 @@
 **最終更新:** 2026-08-21
 **ステータス:** Not Started
 **優先度:** High
-**関連:** `docs/CORE_MODULE_QUALITY_AUDIT_2026-08-06.md`, `docs/planned/MILESTONE_EXTERNAL_CONTROL_MIDI_OSC_2026-07-25.md`, `docs/planned/MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md`, `docs/planned/MILESTONE_HIERARCHICAL_CACHE_SYSTEM_2026-07-21.md`, `docs/planned/MILESTONE_EXPRESSION_ENGINE_COMPLETION_2026-08-08.md`
+**関連:** `docs/analysis/CORE_MODULE_QUALITY_AUDIT_2026-08-06.md`, `docs/planned/MILESTONE_EXTERNAL_CONTROL_MIDI_OSC_2026-07-25.md`, `docs/planned/MILESTONE_COMPOSITION_FINAL_EFFECT_2026-04-14.md`, `docs/planned/MILESTONE_HIERARCHICAL_CACHE_SYSTEM_2026-07-21.md`, `docs/planned/MILESTONE_EXPRESSION_ENGINE_COMPLETION_2026-08-08.md`
 
 ## 目的
 
@@ -80,7 +80,7 @@
 
 ## 対象外
 
-- Group Layer(別計画 `docs/group-layer-plan.md`)
+- Group Layer(別計画 `docs/planned/group-layer-plan.md`)
 - Mask/Roto 編集のモーダル責務整理(COMPOSITION_EDITOR_CONTRACT の Next Step)
 - macOS/Linux の MIDI バックエンド
 

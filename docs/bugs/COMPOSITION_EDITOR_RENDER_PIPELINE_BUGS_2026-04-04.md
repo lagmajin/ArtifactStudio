@@ -1,5 +1,7 @@
 # コンポジションエディター レンダリングパイプライン バグ報告
 
+**最終更新:** 2026-04-05
+
 **対象ファイル:** `ArtifactCompositionRenderController.cppm`, `ArtifactCompositionEditor.cppm`
 
 ---
@@ -117,14 +119,14 @@ if (blendPerformed) {
 
 | ファイル | 変更内容 |
 |---|---|
-| `Artifact/src/Render/PrimitiveRenderer3D.cppm` | Bug D: drawGizmoTorus 追加、Bug E: drawGizmoCube 追加 |
+| `Artifact/src/Render/PrimitiveRenderer3D.cpp` | Bug D: drawGizmoTorus 追加、Bug E: drawGizmoCube 追加 |
 | `Artifact/include/Render/PrimitiveRenderer3D.ixx` | Bug D/E: draw3DTorus, draw3DCube 宣言追加 |
 | `Artifact/include/Render/ArtifactIRenderer.ixx` | Bug D/E: drawGizmoTorus, drawGizmoCube 宣言追加 |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | Bug D/E: float3→QVector3D ブリッジ実装追加 |
-| `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm` | Bug D: Rotate モードのトーラス化、Bug E: Scale モードのキューブ先端化 |
-| `Artifact/src/Audio/ArtifactAudioMixer.cppm` | Bug F: refreshPlaybackLevels 拡張、updatePlaybackLevels 追加 |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | Bug D/E: float3→QVector3D ブリッジ実装追加 |
+| `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp` | Bug D: Rotate モードのトーラス化、Bug E: Scale モードのキューブ先端化 |
+| `Artifact/src/Audio/ArtifactAudioMixer.cpp` | Bug F: refreshPlaybackLevels 拡張、updatePlaybackLevels 追加 |
 | `Artifact/include/Audio/ArtifactAudioMixer.ixx` | Bug F: updatePlaybackLevels 宣言追加 |
-| `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cppm` | Bug F: audioLevelChanged ハンドラ変更 |
+| `Artifact/src/Widgets/ArtifactCompositionAudioMixerWidget.cpp` | Bug F: audioLevelChanged ハンドラ変更 |
 
 ## Bug 2: コンポジションエディター下部/右部に約200pxの描画空白領域がある
 
@@ -179,9 +181,9 @@ Bug 1 の修正（`blendPerformed` フラグによるバリア保護）によっ
 
 | ファイル | 変更内容 |
 |---|---|
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | Bug 1: blendPerformed フラグ追加・バリア保護。Bug 2: devicePixelRatio_ 追加、全座標系変換。Bug A: bgColor 早期描画。Bug B: fitToViewport(0.0f)・zoom100 センタリング |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | Bug 2: updateViewportCursor の直接ギズモ呼び出しに physPos スケール追加 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm` | Bug B: zoomFit margin 0 化・zoom100 センタリング追加 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | Bug 1: blendPerformed フラグ追加・バリア保護。Bug 2: devicePixelRatio_ 追加、全座標系変換。Bug A: bgColor 早期描画。Bug B: fitToViewport(0.0f)・zoom100 センタリング |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | Bug 2: updateViewportCursor の直接ギズモ呼び出しに physPos スケール追加 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp` | Bug B: zoomFit margin 0 化・zoom100 センタリング追加 |
 | `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` | Bug C: frameChanged 時に painterTrackView_->update() 追加 |
 
 ---

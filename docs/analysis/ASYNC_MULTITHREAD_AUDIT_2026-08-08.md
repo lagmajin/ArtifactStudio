@@ -27,7 +27,7 @@ ArtifactStudio の既存マルチスレッド/非同期基盤の評価と、ブ�
 
 ### 🔴 問題1: AssetReadSchedule の `waitForResult` がメインスレッドをブロック
 
-**ファイル**: `Artifact/src/Layer/ArtifactImageLayer.cppm`
+**ファイル**: `Artifact/src/Layer/ArtifactImageLayer.cpp`
 **箇所**: `loadImagePairViaAsyncReader()` (Line 697-738)
 
 ```cpp
@@ -52,7 +52,7 @@ scheduler.waitForResult(ticket, readResult);      // ★同じく停止
 
 ### 🔴 問題2: FFmpeg エンコードが `QProcess::waitForFinished()` でメインスレッドをブロック
 
-**ファイル**: `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+**ファイル**: `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 **箇所**: FFmpeg bridge のプロセス起動と終了待ち (Line 1907, 1978-1983)
 
 ```cpp
@@ -77,7 +77,7 @@ process_->waitForFinished(30000);                 // ★最大30秒ブロッキ�
 
 ### 🟡 問題3: バッチレンダリングが全フレーム逐次処理
 
-**ファイル**: `Artifact/src/Render/ArtifactBatchRenderer.cppm`, `ArtifactOffscreenCompositionRenderer.cppm`
+**ファイル**: `Artifact/src/Render/ArtifactBatchRenderer.cpp`, `ArtifactOffscreenCompositionRenderer.cppm`
 **箇所**: `renderFrame()` + `saveFrame()` が同期的
 
 ```cpp
@@ -102,7 +102,7 @@ for each frame:
 
 ### 🟡 問題4: 画像プリフェッチが完了しないとレイヤー描画が止まる
 
-**ファイル**: `Artifact/src/Layer/ArtifactImageLayer.cppm`
+**ファイル**: `Artifact/src/Layer/ArtifactImageLayer.cpp`
 **箇所**: `draw()` 内の画像参照 (Line 2189-2225)
 
 ```cpp
@@ -130,7 +130,7 @@ if (isMainThread) {
 
 ### 🟡 問題5: AudioAnalyzer の FFT がメインスレッドで毎フレーム実行
 
-**ファイル**: `ArtifactCore/src/Audio/AudioAnalyzer.cppm`
+**ファイル**: `ArtifactCore/src/Audio/AudioAnalyzer.cpp`
 **箇所**: `analyze()` (Line 98-140)
 
 ```cpp
@@ -188,11 +188,11 @@ QImage renderFrame(const FramePosition& position) {
 
 | ファイル | 優先度 |
 |----------|--------|
-| `Artifact/src/Layer/ArtifactImageLayer.cppm` | 1, 4 |
-| `Artifact/src/IO/AsyncAssetReadScheduler.cppm` | 1 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 2 |
-| `Artifact/src/Render/ArtifactBatchRenderer.cppm` | 3 |
-| `Artifact/src/Render/ArtifactOffscreenCompositionRenderer.cppm` | 3 |
-| `ArtifactCore/src/Audio/AudioAnalyzer.cppm` | 5 |
-| `ArtifactCore/src/Audio/AudioSpectrum.cppm` | 5 |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 6 |
+| `Artifact/src/Layer/ArtifactImageLayer.cpp` | 1, 4 |
+| `Artifact/src/IO/AsyncAssetReadScheduler.cpp` | 1 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 2 |
+| `Artifact/src/Render/ArtifactBatchRenderer.cpp` | 3 |
+| `Artifact/src/Render/ArtifactOffscreenCompositionRenderer.cpp` | 3 |
+| `ArtifactCore/src/Audio/AudioAnalyzer.cpp` | 5 |
+| `ArtifactCore/src/Audio/AudioSpectrum.cpp` | 5 |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 6 |

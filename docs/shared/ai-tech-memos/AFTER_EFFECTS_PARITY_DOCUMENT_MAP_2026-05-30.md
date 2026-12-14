@@ -1,5 +1,7 @@
 # After Effects Parity Document Map
 
+**最終更新:** 2026-06-01
+
 > 2026-05-30
 
 ## Purpose
@@ -32,10 +34,10 @@ After Effects parity 関連のメモ群を、次の AI が迷わず辿れるよ�
 - [AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md](AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md)
   - まず読む 1 枚の総括
   - 読む順番を固定するための最上位入口
-- [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](X:/Dev/ArtifactStudio/docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md)
+- [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](../../analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md)
   - 原本メモ
   - 現行コード基準での不足感を短くまとめたもの
-- [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
+- [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](../../planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md)
   - planned 側の再整理
   - 優先度と実装順の基準
 - [AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md](AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md)
@@ -95,7 +97,7 @@ After Effects parity 関連のメモ群を、次の AI が迷わず辿れるよ�
 
 - `Fill` と `100%` の挙動は AE parity とは別の UI contract 問題として扱う
 - 数字の未実装率は参考値として読む
-- 実装優先度は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
+- 実装優先度は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](../../planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
 - 迷ったら master summary に戻る
 - 実行順に迷ったら roadmap に戻る
 - P0 に戻るなら starter に戻る

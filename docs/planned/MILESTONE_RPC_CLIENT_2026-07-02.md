@@ -9,9 +9,9 @@
 
 参照:
 - `ArtifactCore/NetworkRPCServer.ixx` — 既存サーバ。`register / heartbeat / assignJob / status / frameCompleted / frameFailed` を扱う
-- `ArtifactCore/src/Network/NetworkRPCServer.cppm` — 既存サーバ実装
+- `ArtifactCore/src/Network/NetworkRPCServer.cpp` — 既存サーバ実装
 - `ArtifactCore/include/Render/RenderFarmMaster.ixx` — `startRpcServer()` でサーバ起動側
-- `ArtifactCore/src/Render/RenderFarmMaster.cppm` — 既存 master 実装
+- `ArtifactCore/src/Render/RenderFarmMaster.cpp` — 既存 master 実装
 - `ArtifactCore/include/Render/RenderFarmTypes.ixx` — `RenderFrameRange` 等の契約
 - `ArtifactCore/include/Render/RenderFarmWorker.ixx` / `RenderFarmWorker.cppm` — in-process worker (別系統)
 - `ArtifactRenderer/src/main.cpp` — 既存 CLI (single `--job` モード)
@@ -67,7 +67,7 @@
 ### 3.1 含む
 
 - `ArtifactCore/include/Network/NetworkRPCClient.ixx` — `Network.RPCClient` 公開 API
-- `ArtifactCore/src/Network/NetworkRPCClient.cppm` — 実装本体
+- `ArtifactCore/src/Network/NetworkRPCClient.cpp` — 実装本体
 - 既存 `NetworkRPCServer` との 1:1 対応メソッド:
 
 ## 4. 公開 API 概要 (ixx 側)
@@ -191,7 +191,7 @@ private:
 
 ## Static Audit (2026-07-25)
 
-現行ソースでは `ArtifactCore/src/Network/NetworkRPCClient.cppm` と `Artifact/src/Worker/FarmWorkerMain.cppm` が存在し、TCP 接続、register、heartbeat timer、改行区切り JSON-RPC、assignJob callback、frameCompleted/frameFailed、切断 callback の主要経路は追加されている。worker CLI も `--host` / `--port` / `--worker-id` で client を起動する入口を持つ。
+現行ソースでは `ArtifactCore/src/Network/NetworkRPCClient.cpp` と `Artifact/src/Worker/FarmWorkerMain.cpp` が存在し、TCP 接続、register、heartbeat timer、改行区切り JSON-RPC、assignJob callback、frameCompleted/frameFailed、切断 callback の主要経路は追加されている。worker CLI も `--host` / `--port` / `--worker-id` で client を起動する入口を持つ。
 
 ただし、公開側の `ArtifactCore/include/Network/NetworkRPCClient.ixx` は現行 workspace では確認できず、実装の公開宣言・CMake登録・API契約の整合性を証明できない。capability payload、status 応答、cancel 通知、最大512件の送信 queue、再接続（3秒待機・3回）、不正JSONの error 通知、認証、ArtifactRenderer との farm-client 統合も未確認である。実際の master/client 結合と外部 process の assignJob 完了も runtime 未検証。
 

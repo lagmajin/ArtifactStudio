@@ -1,5 +1,7 @@
 # Anime4K Preview Upscale Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 ## 初期実装

@@ -1,5 +1,7 @@
 # MILESTONE: Undo Framework Hardening
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-04
 **最終更新:** 2026-08-31
 **実装状況:** `UndoCommand::estimatedMemoryBytes()`、UndoBudget（件数・総メモリ・単一エントリ上限）、古いエントリからの予算エビクション、全コマンドカテゴリ（JSON／KeyFrame／LayerMask／画像／Composition／コールバック）のサイズ見積もり、optional serialization 契約、version／サイズ／JSON形状を検証する履歴 JSON 保存／Factory ロード API、layer／project item／playback／resolution remap／modulationを含む主要なserializable command群、Effect／Layer／Composition／InOutPoints resolver、対応コマンドの `OffloadedUndoCommand` によるディスク退避・Undo/Redo 時復元、履歴クリア時の生成ファイル cleanup を追加した。現在、`commandType()` とfactoryの静的対応は42組である。callbackやselection snapshotなどsession境界へ持ち込むと外部状態を欠落させるコマンドは明示的に永続化対象外とし、runtime／session受入は未完了である。
@@ -369,10 +371,10 @@ public:
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
 | P1 | `Artifact/include/Undo/UndoManager.ixx` | `UndoBudget`, `estimatedMemoryBytes()` 追加 |
-| P1 | `Artifact/src/Undo/UndoManager.cppm` | 予算強制、サイズ見積もり実装 |
+| P1 | `Artifact/src/Undo/UndoManager.cpp` | 予算強制、サイズ見積もり実装 |
 | P2 | `Artifact/src/Undo/UndoOffload.cppm` | 新規: ディスクオフロード実装 |
 | P2 | `Artifact/include/Undo/OffloadedUndoCommand.ixx` | 新規: オフロードスタブ |
-| P3 | `Artifact/src/Undo/UndoManager.cppm` | `saveSessionHistory()` / `loadSessionHistory()` |
+| P3 | `Artifact/src/Undo/UndoManager.cpp` | `saveSessionHistory()` / `loadSessionHistory()` |
 | P4 | `ArtifactCore/include/Command/SerializableCommand.ixx` | `ISerializable`／コラボ用契約への接続 |
 | P4 | `ArtifactCore/include/Command/EditSessionManager.ixx` | 責務分離・文書化 |
 

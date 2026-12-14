@@ -50,10 +50,10 @@ This milestone covers the "pick-whip" style workflow where one property can be l
 
 ## Cross References
 
-- [Property / Keyframe Integration Plan](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md)
-- [Expression System](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_EXPRESSION_SYSTEM_2026-03-29.md)
-- [Inline Interaction Surfaces](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_INLINE_INTERACTION_SURFACES_2026-03-31.md)
-- [Timeline Flat Keyframe View](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03.md)
+- [Property / Keyframe Integration Plan](MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md)
+- [Expression System](MILESTONE_EXPRESSION_SYSTEM_2026-03-29.md)
+- [Inline Interaction Surfaces](MILESTONE_INLINE_INTERACTION_SURFACES_2026-03-31.md)
+- [Timeline Flat Keyframe View](MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03.md)
 
 ## Next Step
 

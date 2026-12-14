@@ -1,5 +1,7 @@
 # Alembic対応準備メモ
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-09-06
 
 **状態:** 準備・設計のみ。依存追加、実装、ビルド、テストは未実施。
@@ -18,8 +20,8 @@ Alembicは既存の3Dモデル取り込み経路へ接続できる見込みが�
 
 ### 形式認識とAsset登録
 
-- `ArtifactCore/src/File/FileTypeDetector.cppm` は `.abc` を `FileType::Model3D` として認識する。
-- `ArtifactCore/src/Asset/AssetImporter.cppm` の対応拡張子にも `abc` が含まれる。
+- `ArtifactCore/src/File/FileTypeDetector.cpp` は `.abc` を `FileType::Model3D` として認識する。
+- `ArtifactCore/src/Asset/AssetImporter.cpp` の対応拡張子にも `abc` が含まれる。
 - したがって、ファイル選択・Asset分類の入口はすでに存在する。
 - ただし、拡張子認識はimport成功を意味しない。現状は「recognized」であって「importable」ではない。
 
@@ -32,7 +34,7 @@ Alembicは既存の3Dモデル取り込み経路へ接続できる見込みが�
 
 ### 3Dレイヤー
 
-- `Artifact/src/Layer/Artifact3DModelLayer.cppm` は `Mesh mesh_` と `sourcePath_` を保持する。
+- `Artifact/src/Layer/Artifact3DModelLayer.cpp` は `Mesh mesh_` と `sourcePath_` を保持する。
 - 読み込み成功後、必要に応じてスキニングを適用し、メッシュをレイヤーへコピーする。
 - 現在のモデルは「時刻ごとに評価するソース」ではなく、「読み込み済みMesh」を中心にした設計である。
 - Alembicの時間変形をそのまま接続すると、レイヤー側に時間評価とメッシュ更新の責務が漏れる可能性がある。
@@ -92,15 +94,15 @@ Alembicは既存の3Dモデル取り込み経路へ接続できる見込みが�
 ### 初期準備・状態表示
 
 - `ArtifactCore/include/Geometry/MeshImporter.ixx`
-- `ArtifactCore/src/Geometry/MeshImporter.cppm`
-- `ArtifactCore/src/File/FileTypeDetector.cppm`
-- `ArtifactCore/src/Asset/AssetImporter.cppm`
-- `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cppm`
+- `ArtifactCore/src/Geometry/MeshImporter.cpp`
+- `ArtifactCore/src/File/FileTypeDetector.cpp`
+- `ArtifactCore/src/Asset/AssetImporter.cpp`
+- `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp`
 
 ### 静的レベル1の実装候補
 
-- `ArtifactCore/src/Geometry/MeshImporter.cppm`
-- `Artifact/src/Layer/Artifact3DModelLayer.cppm`
+- `ArtifactCore/src/Geometry/MeshImporter.cpp`
+- `Artifact/src/Layer/Artifact3DModelLayer.cpp`
 - 必要に応じて依存登録を行うArtifactCore／Artifact側CMake
 
 依存追加やCMake変更は、ライブラリの採用決定後に限定する。新規モジュール追加より、既存 `MeshImporter` の実装側へ閉じる方針を優先する。

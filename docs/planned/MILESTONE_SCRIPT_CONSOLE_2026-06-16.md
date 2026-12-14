@@ -1,11 +1,13 @@
 # M-SCRIPT-1 Script Console (REPL) Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-06-16
 **最終更新:** 2026-08-15
 ステータス: 部分実装（PythonEngine/HookManager、Expression evaluator、macro/command基盤とExpression Copilot補完あり、専用REPL widget・履歴/補完統合・sandbox付きPython REPL・macro replay・runtime検証未完了）
-対象: `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cppm`,
+対象: `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cpp`,
       `Artifact/src/Widgets/Menu/ArtifactWindowMenu.cppm`,
-      `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`,
+      `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`,
       `Artifact/src/Script/*`,
       `Artifact/src/Service/ArtifactPythonHookManager.cppm`,
       `ArtifactCore/src/Script/*`,
@@ -135,7 +137,7 @@ signals:
 };
 ```
 
-- 既存 `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cppm` 経由
+- 既存 `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cpp` 経由
 - 既存 stdlib (`thisComp / thisLayer / wiggle` 等) すべて使用可能
 - 結果は `QVariant` で表現 (int / float / vec / color / string)
 

@@ -1,5 +1,7 @@
 # WIP Snapshot Sync Memo (2026-03-25)
 
+**最終更新:** 2026-03-25
+
 2026-03-25 時点の作業中変更は、`master` へ直接入れず、以下の snapshot branch へ退避済み。
 
 ## Snapshot Branches
@@ -39,8 +41,8 @@
 
 次に寄せやすいもの:
 
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 
 理由:
 
@@ -55,8 +57,8 @@
 
 後で分離して扱うもの:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
 
 理由:

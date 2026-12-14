@@ -44,9 +44,9 @@
 
 ### In Scope
 
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 - `Artifact/include/Widgets/ArtifactProjectManagerWidget.ixx`
-- 必要に応じて `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- 必要に応じて `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 - 必要に応じて `Artifact/src/Widgets/Project/` 周辺の presentation helper
 
 ### Out Of Scope
@@ -241,9 +241,9 @@ Done when:
 
 ## Related Docs
 
-- [MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03.md)
-- [MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md)
-- [MILESTONE_ASSET_BROWSER_NAVIGATOR_SEARCH_PRESENTATION_2026-04-03.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_ASSET_BROWSER_NAVIGATOR_SEARCH_PRESENTATION_2026-04-03.md)
+- [MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03.md](MILESTONE_PROJECT_VIEW_SEARCH_FILTER_PRESENTATION_2026-04-03.md)
+- [MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md](MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md)
+- [MILESTONE_ASSET_BROWSER_NAVIGATOR_SEARCH_PRESENTATION_2026-04-03.md](MILESTONE_ASSET_BROWSER_NAVIGATOR_SEARCH_PRESENTATION_2026-04-03.md)
 
 ## Static Audit (2026-08-15)
 

@@ -1,5 +1,9 @@
 # MILESTONE: AI Safe Write Tools
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-04-21
 最終更新: 2026-08-15
 
@@ -97,7 +101,7 @@ AI 用の write tool を、既存サービスに対して明確に対応付け�
 - `Artifact/include/Service/ArtifactProjectService.ixx`
 - `Artifact/include/Service/ArtifactEffectService.ixx`
 - `Artifact/include/Render/ArtifactRenderQueueService.ixx`
-- `docs/planned/MILESTONE_AI_SAFE_WRITE_TOOLS_PHASE1_2026-04-21.md`
+- `docs/archived/MILESTONE_AI_SAFE_WRITE_TOOLS_PHASE1_2026-04-21.md`
 
 ---
 

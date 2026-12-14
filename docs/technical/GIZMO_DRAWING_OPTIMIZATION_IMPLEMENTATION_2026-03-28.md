@@ -1,5 +1,7 @@
 # ギズモ描画最適化 実装レポート (2026-03-28)
 
+**最終更新:** 2026-03-29
+
 **作成日:** 2026-03-28  
 **ステータス:** 実装完了  
 **関連コンポーネント:** PrimitiveRenderer2D, TransformGizmo
@@ -288,7 +290,7 @@ void TransformGizmo::drawOptimized(ArtifactIRenderer* renderer)
 
 | ファイル | 変更行数 | 内容 |
 |---------|---------|------|
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | +95 行 | `drawSolidCircle()` 実装 |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | +95 行 | `drawSolidCircle()` 実装 |
 | `Artifact/include/Render/PrimitiveRenderer2D.ixx` | +1 行 | 関数宣言追加 |
 
 ---

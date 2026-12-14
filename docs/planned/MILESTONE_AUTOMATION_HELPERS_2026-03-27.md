@@ -1,5 +1,7 @@
 # Automation Helpers (2026-03-27)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ### 2026-08-15 follow-up

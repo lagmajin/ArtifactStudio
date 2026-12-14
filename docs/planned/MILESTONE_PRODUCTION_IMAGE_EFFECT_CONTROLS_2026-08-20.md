@@ -85,7 +85,7 @@
 
 ## 依存・関連
 
-- [GPU Effect Parity](MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)
+- [GPU Effect Parity](../archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)
 - [Color Grading](MILESTONE_COLOR_GRADING_2026-03-29.md)
 - [Effect-level Mask](FEATURE_EFFECT_LEVEL_MASK_2026-07-02.md)
 - [Color / Alpha Contract](MILESTONE_COLOR_ALPHA_CONTRACT_UNIFICATION_2026-07-18.md)

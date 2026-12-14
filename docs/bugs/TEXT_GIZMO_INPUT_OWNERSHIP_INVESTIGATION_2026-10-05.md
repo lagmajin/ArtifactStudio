@@ -12,7 +12,7 @@
 
 ## 根拠と経路
 
-対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`。
+対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`。
 
 1. `drawViewportOverlayPass` はテキストに TextGizmo を描画し（50363–50390）、3D ギズモ表示からテキストを除外する（50446）。
 2. `handleMousePress` の投影フレーム分岐（29224–29228）は、`selectedGroupUsesProjectedFrame || viewportOrientationMatricesValid_` で入る。**`!layerUsesTextGizmo(selectedLayer)` がない。**

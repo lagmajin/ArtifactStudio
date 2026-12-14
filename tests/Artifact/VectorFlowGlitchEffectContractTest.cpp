@@ -10,6 +10,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Rasterizer.VectorFlowGlitch;
+import Property.Abstract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import Utils.String.UniString;

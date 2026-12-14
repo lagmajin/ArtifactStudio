@@ -1,5 +1,7 @@
 # マイルストーン: Performance Stability Program
 
+**ステータス:** In Progress
+
 > 2026-04-28 作成
 
 **最終更新:** 2026-08-15
@@ -28,12 +30,12 @@ ArtifactStudio 全体のパフォーマンス問題を、個別のバグ修正�
 
 ## Scope
 
-- `Artifact/src/AppMain.cppm`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/ArtifactToolBar.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/AppMain.cpp`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/ArtifactToolBar.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `ArtifactCore/src/Graphics/*`
 - `ArtifactCore/src/Image/*`
 - `ArtifactCore/src/Playback/*`

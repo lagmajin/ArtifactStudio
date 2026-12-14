@@ -1,5 +1,7 @@
 # M-BEYOND-AE After Effects にない Artifact だけの差別化機能 (2026-06-02)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 2026-08-15 現行コード照合

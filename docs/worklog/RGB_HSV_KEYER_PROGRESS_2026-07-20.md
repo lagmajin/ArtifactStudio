@@ -1,5 +1,7 @@
 # RGB / HSV Keyer Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 OpenToonz の RGB/HSV Key の考え方を参考に、GPU key mask pass を追加した。

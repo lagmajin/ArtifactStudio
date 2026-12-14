@@ -7,7 +7,7 @@
 
 import Graphics.SurfaceColorContract;
 import Image.ImageF32x4_RGBA;
-import ImageProcessing.ChromaSpreadGlow;
+import ImageProcessing;
 
 using namespace ArtifactCore;
 

@@ -281,9 +281,9 @@ layer.inPoint;     layer.outPoint;
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` | 1044-1047 | 「=」ボタン (スタブ) |
-| `ArtifactCore/src/Text/TextAnimator.cppm` | 13-88 | 式ベース weight 計算 (参考) |
-| `ArtifactCore/src/Time/TimeRemap.cppm` | 152 | getSpeedAtTime (参考) |
+| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` | 1044-1047 | 「=」ボタン (スタブ) |
+| `ArtifactCore/src/Text/TextAnimator.cpp` | 13-88 | 式ベース weight 計算 (参考) |
+| `ArtifactCore/src/Time/TimeRemap.cpp` | 152 | getSpeedAtTime (参考) |
 
 
 ---

@@ -16,9 +16,9 @@
 
 | ファイル | 役割 |
 |----------|------|
-| `Artifact/src/Service/ArtifactPlaybackService.cppm` | キャッシュ全般: 要求受付、状態管理、RAM/ディスク保存、読み出し |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 再生ワーカースレッド。フレーム計算と frameChanged シグナル発行 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 実レンダリングと非同期 readback によるキャッシュ投入 |
+| `Artifact/src/Service/ArtifactPlaybackService.cpp` | キャッシュ全般: 要求受付、状態管理、RAM/ディスク保存、読み出し |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 再生ワーカースレッド。フレーム計算と frameChanged シグナル発行 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 実レンダリングと非同期 readback によるキャッシュ投入 |
 
 ## キャッシュデータ構造
 

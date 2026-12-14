@@ -860,7 +860,7 @@ Phase 1の未実施項目だった「既存`AtmosphereFogRenderer`とのコー�
 ## 参照資料
 
 - `docs/worklog/FOG_PROGRESS_2026-07-20.md` — 既存height fog試作と未対応事項。
-- `docs/REFERENCE_REPOSITORIES.md` — Wronski/Frostbite froxel資料、各種大気散乱参照先の既存棚卸し。
+- `docs/ref/REFERENCE_REPOSITORIES.md` — Wronski/Frostbite froxel資料、各種大気散乱参照先の既存棚卸し。
 - `docs/technical/HOT_PATH_RULES.md` — render hot pathのallocation、resource再生成、診断規則。
 - [Precomputed Atmospheric Scattering (Bruneton & Neyret, Eurographics 2008)](https://onlinelibrary.wiley.com/doi/abs/10.1111/j.1467-8659.2008.01245.x) — spherical atmosphere、Rayleigh/Mie、multiple scatteringのprecompute方式。今回のCPU参照で使う地球大気スケールと位相関数の初期条件も参照。
 - [A Scalable and Production Ready Sky and Atmosphere Rendering Technique (Hillaire, Eurographics 2020)](https://sebh.github.io/publications/egsr2020.pdf) — transmittance、sky-view、aerial-perspective、multiple-scattering LUTを分ける方式と、single-scattering shadowingのコスト境界。

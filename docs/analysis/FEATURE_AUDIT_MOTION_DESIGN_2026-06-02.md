@@ -1,5 +1,7 @@
 # Motion Design Feature Audit — 2026-06-02
 
+**最終更新:** 2026-08-04
+
 対象: `Artifact/`, `ArtifactCore/` （third_party, libs 含まず）
 手法: grep + 該当ファイル読み込み
 プロンプト元: モーションデザイナー視点 30 项目的な仕分け
@@ -18,11 +20,11 @@
 
 | # | 機能 | エビデンス |
 |---|---|---|
-| 7 | Pre-compose | `Artifact/src/Service/ArtifactProjectService.cpp:1298` `precomposeLayersInCurrentComposition`, `Artifact/src/Widgets/Dialog/PrecomposeDialog.cppm`, `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cppm:877` |
-| 8 | Adjustment Layer | `Artifact/include/Layer/ArtifactAdjustableLayer.ixx`, `Artifact/src/Layer/ArtifactAdjustableLayer.cppm`, `Artifact/src/Test/ArtifactTestAdjustmentLayer.cppm`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm:6287` |
-| 13 | Time Remap | `ArtifactCore/src/Time/TimeRemap.cppm`, `Artifact/include/Layer/ArtifactAbstractLayer.ixx:216-219`, `Artifact/src/Layer/ArtifactAbstractLayer.cppm:1054-1106`, menu `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cppm:404` |
+| 7 | Pre-compose | `Artifact/src/Service/ArtifactProjectService.cpp:1298` `precomposeLayersInCurrentComposition`, `Artifact/src/Widgets/Dialog/PrecomposeDialog.cpp`, `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cppm:877` |
+| 8 | Adjustment Layer | `Artifact/include/Layer/ArtifactAdjustableLayer.ixx`, `Artifact/src/Layer/ArtifactAdjustableLayer.cpp`, `Artifact/src/Test/ArtifactTestAdjustmentLayer.cpp`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm:6287` |
+| 13 | Time Remap | `ArtifactCore/src/Time/TimeRemap.cpp`, `Artifact/include/Layer/ArtifactAbstractLayer.ixx:216-219`, `Artifact/src/Layer/ArtifactAbstractLayer.cppm:1054-1106`, menu `Artifact/src/Widgets/Menu/ArtifactAnimationMenu.cppm:404` |
 | 19 | Audio Waveform on Timeline | `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp:1528-1569` `waveformPeaks`/`waveformRms` drawing, `Artifact/src/Widgets/ArtifactTimelineWidget.cpp:270` `buildAudioWaveformForLayer` |
-| 21 | VU Meter / Spectrum Analyzer | `Artifact/include/Widgets/SpectrumAnalyzerWidget.ixx`, `Artifact/src/Widgets/SpectrumAnalyzerWidget.cppm`, `Artifact/src/Widgets/AudioMixerWidget.cppm:122` |
+| 21 | VU Meter / Spectrum Analyzer | `Artifact/include/Widgets/SpectrumAnalyzerWidget.ixx`, `Artifact/src/Widgets/SpectrumAnalyzerWidget.cpp`, `Artifact/src/Widgets/AudioMixerWidget.cppm:122` |
 | 25 | Proxy/Draft/Full Toggle in Preview UI | `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm:81,193-240` (Draft toggle), `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm:3889` (Fast Draft), `Artifact/src/Layer/ArtifactVideoLayer.ixx:74-75` (`ProxyQuality` enum) |
 
 **備考:** 以上の 5 件は UI + データモデル + レンダリング導線の全てが繋がっている。
@@ -43,9 +45,9 @@
 | 11 | Puppet Tool | toolbar アイコン (`Artifact/src/Widgets/ArtifactToolBar.cppm:45`) のみ | mesh deformer / pin / warp 実装はなし |
 | 14 | Motion Blur | `Artifact/include/Effect/ArtifactMotionBlur.ixx` (`MotionBlurEffect`, `setShutterAngle`), `Artifact/src/Effect/ArtifactMotionBlur.cppm:323` global switch は `Artifact/src/Widgets/ArtifactTimelineGlobalSwitches.cppm:92` | shutter angle/samples を Inspect from timeline する高レベル UX 未確認 |
 | 15 | Echo/Afterimage | `EchoEffect` が実装済み | GPU 経路と実機受入れ確認が残る |
-| 16 | Text Animator | `ArtifactCore/include/Text/TextAnimator.ixx` + `TextAnimator.cppm` でエンジンあり | timeline トラック UI と Inspector 入力導線が部分的または未接続 (`docs/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` が ongoing) |
+| 16 | Text Animator | `ArtifactCore/include/Text/TextAnimator.ixx` + `TextAnimator.cppm` でエンジンあり | timeline トラック UI と Inspector 入力導線が部分的または未接続 (`docs/archived/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md` が ongoing) |
 | 17 | Range Selector + Wiggly | `ArtifactCore/include/Text/TextAnimator.ixx:54-65` (`RangeSelector`, `WigglySelector`) 構造体あり | UI（Inspector/Timeline）から操作する導線は未検出 |
-| 20 | Audio Scrubbing | `Artifact/include/Audio/ArtifactAudioScrubController.ixx`, `Artifact/src/Audio/ArtifactAudioScrubController.cppm` | 設定・低遅延再生・音量制御・出力デバイス診断まで実装済み。実機受入れのみ未確認 |
+| 20 | Audio Scrubbing | `Artifact/include/Audio/ArtifactAudioScrubController.ixx`, `Artifact/src/Audio/ArtifactAudioScrubController.cpp` | 設定・低遅延再生・音量制御・出力デバイス診断まで実装済み。実機受入れのみ未確認 |
 | 22 | Color Profile Embed | `ArtifactCore/src/AI/DataAssetDescriptions.cppm:132` に `colorProfile` field が1つある | ICC 読み書き / 埋め込み export ロジックは見当たらない |
 | 23 | LUT Browser/Picker | `Artifact/src/Color/ArtifactColorScienceManager.cppm:144-150` でディレクトリ走査、`Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm:34,159-212` で LUT load/clear あり | ブラウザ UI (.cube/.3dl 一覧＋プレビュー) としては部分 |
 | 24 | Scopes | ParadeScope (`Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp:968`), Vectorscope (`Artifact/src/Render/ArtifactHDRMonitor.cppm:153-190`), Waveform は未確認 | 全体の Scope パネルは部分的 |
@@ -53,7 +55,7 @@
 | 27 | RAM Preview queue | `Artifact/src/Service/ArtifactPlaybackService.cppm:488` reason ログ存在、milestone doc `MILESTONE_RAM_PREVIEW_SYSTEM_2026-05-01.md` あり | スタンドアロン queue UI は見当たらない |
 | 28 | Render Farm | `FarmWorkerMain.cppm` の外部レンダラー実行、リトライ、出力検証、`RenderFarmMaster.cppm` のジョブ管理が実装済み | 実機の分散受入れ確認が残る |
 | 29 | Render Queue auto-restart | `detectFailedFrames()`、`rerenderFailedFrames()`、`rerenderAllDetectedFailedFrames()`、`resetJobForRerun()`、キュー JSON 永続化が実装済み | UI からの自動再投入ボタンと実機受入れ確認が残る |
-| 30 | A/B / Wipe | `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cppm` に A/B source routing、Wipe/Split/Difference、ドラッグ式 wipe handle、slider、状態保存を実装済み | 実機受入れ確認が残る |
+| 30 | A/B / Wipe | `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp` に A/B source routing、Wipe/Split/Difference、ドラッグ式 wipe handle、slider、状態保存を実装済み | 実機受入れ確認が残る |
 
 ---
 

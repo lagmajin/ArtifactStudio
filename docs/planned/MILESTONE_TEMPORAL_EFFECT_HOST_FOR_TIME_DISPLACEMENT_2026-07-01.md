@@ -1,5 +1,7 @@
 # Temporal Effect Host for Time Displacement (2026-07-01)
 
+**最終更新:** 2026-07-01
+
 `Time Displacement` を `Layer Component` ではなく `Raster Effect` として実装するための、
 effect host / context / temporal sampling contract の長期設計。
 
@@ -38,7 +40,7 @@ effect host / context / temporal sampling contract の長期設計。
   - `EffectCapabilityDescriptor`
   - `EffectDependencyDescriptor`
   - `LegacyEffectAdapter`
-- `Artifact/src/Effects/DisplacementMap/DisplacementMapEffect.cppm`
+- `Artifact/src/Effects/DisplacementMap/DisplacementMapEffect.cpp`
   - 単フレーム raster effect として成立している
 
 ただし現状の問題は次のとおり。
@@ -337,13 +339,13 @@ host 側 cache がないと実用速度に届きにくい。
   - legacy adapter 更新
 - `Artifact/include/Effects/ArtifactAbstractEffect.ixx`
   - bundle-aware render hook を追加するか検討
-- `Artifact/src/Effects/ArtifactAbstractEffect.cppm`
+- `Artifact/src/Effects/ArtifactAbstractEffect.cpp`
   - bundle / legacy 両対応の dispatch
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
   - effect host への context / bundle 供給
-- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm`
+- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp`
   - preview 用 temporal cache 接続
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - render / playback 経路の host 接続
 
 `Time Displacement` 実体の候補:
@@ -432,12 +434,12 @@ host 側 cache がないと実用速度に届きにくい。
 ## Related Files
 
 - `Artifact/include/Effects/ArtifactAbstractEffect.ixx`
-- `Artifact/src/Effects/ArtifactAbstractEffect.cppm`
+- `Artifact/src/Effects/ArtifactAbstractEffect.cpp`
 - `Artifact/include/Effects/EffectContext.ixx`
 - `Artifact/include/Effects/EffectHostContract.ixx`
-- `Artifact/src/Effects/DisplacementMap/DisplacementMapEffect.cppm`
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
-- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `docs/EFFECT_SYSTEM_SPECIFICATION.md`
+- `Artifact/src/Effects/DisplacementMap/DisplacementMapEffect.cpp`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
+- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `docs/spec/EFFECT_SYSTEM_SPECIFICATION.md`
 - `docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md`

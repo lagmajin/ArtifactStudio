@@ -1,5 +1,7 @@
 # AIDAW MIDI AI MVP
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-09-09
 **状態:** 設計中
 
@@ -19,7 +21,7 @@ AIDAWを、自然言語からMIDI素材を提案できるクラウドAI中心の
 ### AI通信
 
 - `Artifact/include/AI/AIClient.ixx`
-- `Artifact/src/AI/AIClient.cppm`
+- `Artifact/src/AI/AIClient.cpp`
 - `Artifact/include/AI/Cloud/AICloudSessionController.ixx`
 - `Artifact/include/AI/Cloud/AICloudWorkerProtocol.ixx`
 

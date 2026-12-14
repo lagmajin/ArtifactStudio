@@ -1,5 +1,7 @@
 # AE ギャップ最新実装状況レポート — 2026-07-03
 
+**最終更新:** 2026-07-09
+
 **作成日:** 2026-07-03  
 **目的:** 2026-05-28〜06-16 時点の各 AE ギャップ分析文書に対し、その後の実装進捗を反映した最新スナップショットを提供する。  
 **参照元:**
@@ -172,8 +174,8 @@ ArtifactCore 側に motiontracker_ncc_tracking として初期コア追加。UI 
 
 | 完了日 | マイルストーン | 参照 |
 |--------|--------------|------|
-| 2026-06-02 | Render Preflight ✅ | docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md |
-| 2026-06-16 | Keyframe Copy & Paste ✅ | docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16.md |
+| 2026-06-02 | Render Preflight ✅ | docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02_DONE.md |
+| 2026-06-16 | Keyframe Copy & Paste ✅ | docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16_DONE.md |
 | 2026-06-22 | Timeline Selection Sets ✅ | docs/done/MILESTONE_TIMELINE_SELECTION_SETS_2026-06-22.md |
 | 2026-06-25 | Text Layer Inline Edit Phase 1 ✅ | docs/done/MILESTONE_TEXT_LAYER_INLINE_EDIT_PHASE1_2026-06-25.md |
 | 2026-06-25 | VideoLayer Playback Stability ✅ | docs/done/MILESTONE_VIDEO_LAYER_PLAYBACK_STABILITY_2026-06-25.md |
@@ -229,8 +231,8 @@ ArtifactCore 側に motiontracker_ncc_tracking として初期コア追加。UI 
 
 | 機能 | ソース根拠 | 訂正内容 |
 |------|-----------|----------|
-| Graph Editor（Curve Editor） | `Artifact/src/Widgets/ArtifactTimelineWidget.cppm`（CurveEditorWidget、Value/Speed モード切替、ベジエハンドル編集、キー移動/削除の Undo 連携） | 「未着手」→ ✅ 完了。Value/Speed グラフ・ハンドル編集・キー操作 UI は実装済み |
-| Blend Mode | `ArtifactCore/include/Layer/LayerBlend.ixx`（enum 33 モード）、`ArtifactCore/src/Color/ColorBlendMode.cppm` | 「18/38」→ 33 モード実装済み。Dissolve / DancingDissolve / Stencil / Silhouette 系を含む。AE 標準セットはほぼ完了 |
+| Graph Editor（Curve Editor） | `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`（CurveEditorWidget、Value/Speed モード切替、ベジエハンドル編集、キー移動/削除の Undo 連携） | 「未着手」→ ✅ 完了。Value/Speed グラフ・ハンドル編集・キー操作 UI は実装済み |
+| Blend Mode | `ArtifactCore/include/Layer/LayerBlend.ixx`（enum 33 モード）、`ArtifactCore/src/Color/ColorBlendMode.cpp` | 「18/38」→ 33 モード実装済み。Dissolve / DancingDissolve / Stencil / Silhouette 系を含む。AE 標準セットはほぼ完了 |
 | Expression 標準関数 | `ArtifactCore/src/Script/Expression/ExpressionEvaluator.cppm:514-528`（wiggle / valueAtTime / loopIn / loopOut / loopInDuration / loopOutDuration）、`ScriptRuntime.cppm`（thisComp / thisLayer） | wiggle / loopIn / loopOut / valueAtTime / thisComp は実装済み。「不足」は誤り（pick whip UI のみ未完） |
 
 ### 8.2 影響と再優先順位

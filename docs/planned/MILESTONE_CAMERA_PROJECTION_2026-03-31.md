@@ -129,9 +129,9 @@ Viewport size と projection を同期する。
 
 ## 連携先
 
-- `Artifact/src/Layer/ArtifactCameraLayer.cppm`
+- `Artifact/src/Layer/ArtifactCameraLayer.cpp`
 - `Artifact/include/Layer/ArtifactCameraLayer.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
 
 ## Recommended Order
@@ -181,4 +181,4 @@ ProjectionMode と camera property の基盤整理は完了しているため、
 
 したがって Phase 1〜3 の主要基盤は実装済みと判定する。一方、viewport resize 時の全経路での aspect／projection 同期、複数viewportへのカメラ割当、gizmo と camera projection のruntime一致は未検証で、Phase 4〜5を完全達成した根拠は不足している。
 
-確認範囲: `Artifact/src/Layer/ArtifactCameraLayer.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Render/ArtifactIRenderer.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Layer/ArtifactCameraLayer.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Render/ArtifactIRenderer.cpp`。ビルド・実機操作による動作確認は未実施。

@@ -1,5 +1,7 @@
 # プレビュー再生診断ログ自動出力 & デバッグ基盤整備 (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 **状態:** Phase 1〜4 とレンダー／エンコード診断の静的実装済み（実動作確認待ち）。再生要求から Paused / Stopped / 開始拒否まで、およびレンダーキュー開始からエンコーダ終了までを常時保存し、終了理由と自動診断を付与する。
@@ -68,7 +70,7 @@ UI押下 → togglePlaybackPreview()
 
 **目的**: 再生開始〜停止までの全ログを、再生ボタンを押すたびに自動的にファイル保存する。
 
-**変更箇所**: `ArtifactPlaybackService::Impl` (`Artifact/src/Service/ArtifactPlaybackService.cppm`)
+**変更箇所**: `ArtifactPlaybackService::Impl` (`Artifact/src/Service/ArtifactPlaybackService.cpp`)
 
 既存の `beginPlaybackErrorCapture()` / `finishPlaybackErrorCapture()` を以下のように拡張:
 
@@ -153,7 +155,7 @@ QObject::connect(engine_, &ArtifactPlaybackEngine::playbackStateChanged, owner_,
 
 #### 2-1. PlaybackEngine ワーカースレッド
 
-**ファイル**: `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
+**ファイル**: `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
 
 `runPlaybackLoop()` 内に以下のログを追加:
 
@@ -181,7 +183,7 @@ qDebug() << "[PlaybackEngine][Loop] exit"
 
 #### 2-2. PlaybackService フレーム同期
 
-**ファイル**: `Artifact/src/Service/ArtifactPlaybackService.cppm`
+**ファイル**: `Artifact/src/Service/ArtifactPlaybackService.cpp`
 
 ```cpp
 // syncCurrentCompositionFrame 内
@@ -199,7 +201,7 @@ qDebug() << "[PlaybackService][PublishFrame]"
 
 #### 2-3. CompositionRenderController RAMプレビュー参照
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 `renderFrame()` またはフレーム描画パス内（RAMプレビュー参照箇所、line 27419〜27452付近）:
 
@@ -218,7 +220,7 @@ qCDebug(compositionViewLog)
 
 #### 2-4. togglePlaybackPreview エントリポイント
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ```cpp
 qDebug() << "[PlaybackUI] togglePlaybackPreview"
@@ -320,10 +322,10 @@ if (auto* controller = /* CompositionRenderController のシングルトン取�
 
 | ファイル | 変更内容 |
 |----------|---------|
-| `Artifact/src/Service/ArtifactPlaybackService.cppm` | Phase 1, 2-2, 3, 4 |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | Phase 2-1 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | Phase 2-3 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | Phase 2-4 |
+| `Artifact/src/Service/ArtifactPlaybackService.cpp` | Phase 1, 2-2, 3, 4 |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | Phase 2-1 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | Phase 2-3 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | Phase 2-4 |
 
 新規ファイル: なし（既存ファイルの編集のみ）
 

@@ -1,5 +1,7 @@
 # マイルストーン: Application Cross-Cutting Improvement
 
+**ステータス:** In Progress
+
 > 2026-03-27 作成
 
 **最終更新:** 2026-08-15
@@ -31,17 +33,17 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/ArtifactMenuBar.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/ArtifactMenuBar.cpp`
 - `Artifact/src/Widgets/Menu/*.cppm`
-- `Artifact/src/Widgets/ArtifactToolBar.cppm`
+- `Artifact/src/Widgets/ArtifactToolBar.cpp`
 - `Artifact/src/Widgets/ArtifactStatusBar.cpp`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 - `Artifact/src/Widgets/ArtifactAssetBrowser.cppm`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
 - `Artifact/src/Widgets/ArtifactContentsViewer.cpp`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ## Non-Goals
 
@@ -293,7 +295,7 @@ Phase 2 は、selection / current / active / solo / lock の正本を panel ご�
 - `docs/planned/MILESTONE_APPLICATION_SETTINGS_APP_INTEGRATION_2026-04-19.md`
 - `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_2026-04-21.md`
 - `docs/planned/MILESTONE_CONTENTS_VIEWER_EXPANSION_2026-03-27.md`
-- `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
+- `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
 - `docs/planned/MILESTONE_TIMELINE_TRACKVIEW_OWNER_DRAW_MIGRATION_2026-03-27.md`
 - `docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md`
 - `docs/planned/MILESTONE_LAYER_SOLO_VIEW_DILIGENT_2026-03-26.md`

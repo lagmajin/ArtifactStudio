@@ -258,17 +258,17 @@
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | 72-418 | CompositionViewport (入力処理) |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 770-804 | panBy, zoomInAt, zoomOutAt, zoomFit |
-| `Artifact/src/Widgets/Render/TransformGizmo.cppm` | 112-346 | ギズモ描画・ヒットテスト・ドラッグ |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | 72-418 | CompositionViewport (入力処理) |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 770-804 | panBy, zoomInAt, zoomOutAt, zoomFit |
+| `Artifact/src/Widgets/Render/TransformGizmo.cpp` | 112-346 | ギズモ描画・ヒットテスト・ドラッグ |
 | `Artifact/include/Widgets/Render/TransformGizmo.ixx` | 17-60 | HandleType, TransformGizmo 宣言 |
 | `Artifact/include/Tool/ArtifactToolManager.ixx` | 10-40 | ToolType, ArtifactToolManager |
 | `ArtifactCore/include/Tool/ToolMode.ixx` | 6 | ToolMode enum (未接続) |
 | `ArtifactCore/include/Transform/ViewportTransformer.ixx` | 52-106 | ViewportTransformer (pan/zoom/NDC) |
 | `Artifact/include/Render/ArtifactIRenderer.ixx` | 69-81 | レンダラーのビューメソッド |
-| `Artifact/src/Widgets/ArtifactToolBar.cppm` | 128-182 | ツールショートカット定義 |
-| `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm` | 108-118 | スナップメニュー (未接続) |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm` | 192 | snapValue ヘルパー |
+| `Artifact/src/Widgets/ArtifactToolBar.cpp` | 128-182 | ツールショートカット定義 |
+| `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp` | 108-118 | スナップメニュー (未接続) |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp` | 192 | snapValue ヘルパー |
 | `ArtifactCore/include/Transform/AnimatableTransform3D.ixx` | - | Transform3D (position, scale, rotation, anchor) |
 
 ---

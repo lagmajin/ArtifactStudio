@@ -1,5 +1,7 @@
 # マイルストーン: プレイヘッド整備
 
+**最終更新:** 2026-07-30
+
 **ステータス:** Complete (static implementation verified; runtime interaction verification pending).
 
 > 2026-03-21 作成

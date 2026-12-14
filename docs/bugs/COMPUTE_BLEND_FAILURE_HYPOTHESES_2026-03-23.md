@@ -1,5 +1,7 @@
 # コンピュートシェーダ レイヤーブレンディング失敗の仮説 (2026-03-23)
 
+**最終更新:** 2026-04-06
+
 ## パイプライン概要
 
 ```
@@ -142,15 +144,15 @@ const bool pipelineEnabled = renderPipeline_.ready() && blendPipelineReady_;
 
 | ファイル | 行 | 内容 |
 |----------|----|------|
-| `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm` | 90-132 | blend() |
-| `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm` | 134-175 | blendDirect() (DstTex 未バインド) |
-| `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm` | 25-42 | createConstantBuffer |
-| `ArtifactCore/src/Graphics/Compute.cppm` | 19-40 | ComputeExecutor::build |
-| `ArtifactCore/src/Graphics/Compute.cppm` | 90-115 | ComputeExecutor::dispatch |
-| `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` | 34-57 | TextureBundle / createTextureBundle |
-| `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` | 222 | swapAccumAndTemp |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 496-505 | blendPipeline 初期化 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 1202-1253 | レンダーループ (ブレンドパス) |
+| `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp` | 90-132 | blend() |
+| `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp` | 134-175 | blendDirect() (DstTex 未バインド) |
+| `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp` | 25-42 | createConstantBuffer |
+| `ArtifactCore/src/Graphics/Compute.cpp` | 19-40 | ComputeExecutor::build |
+| `ArtifactCore/src/Graphics/Compute.cpp` | 90-115 | ComputeExecutor::dispatch |
+| `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` | 34-57 | TextureBundle / createTextureBundle |
+| `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` | 222 | swapAccumAndTemp |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 496-505 | blendPipeline 初期化 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 1202-1253 | レンダーループ (ブレンドパス) |
 | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx` | 55-77 | Normal ブレンドシェーダー |
 | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx` | 695 | BlendShaders マップ |
 

@@ -1,5 +1,7 @@
 # Resident Debug Agent Vertical Slice - 2026-07-26
 
+**最終更新:** 2026-07-26
+
 ## Status
 
 Artifact側に、UIを開かなくても動作する最小の常駐Debug Agentを追加した。

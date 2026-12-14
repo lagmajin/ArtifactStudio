@@ -1,3 +1,5 @@
+**ステータス:** In Progress
+
 > **統合先** — 2026-08-04: 全体の判断は [MILESTONE_TEXT_ANIMATOR_SYSTEM_2026-03-25.md](MILESTONE_TEXT_ANIMATOR_SYSTEM_2026-03-25.md) および supporting slice を参照。この文書は複雑文字・縦書きの詳細仕様として維持する。
 
 **最終更新:** 2026-11-05

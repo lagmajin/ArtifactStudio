@@ -1,5 +1,7 @@
 # ステータスバー コンポジション情報表示 実装レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 実装完了  
 **工数:** 2 時間  
@@ -21,7 +23,7 @@
 |---------|---------|------|
 | `Artifact/include/Widgets/ArtifactStatusBar.ixx` | +1 行 | 宣言追加 |
 | `Artifact/src/Widgets/ArtifactStatusBar.cpp` | +13 行 | 実装追加 |
-| `Artifact/src/AppMain.cppm` | +10 行 | 接続追加 |
+| `Artifact/src/AppMain.cpp` | +10 行 | 接続追加 |
 
 **合計:** 24 行
 
@@ -64,7 +66,7 @@ void ArtifactStatusBar::setCompositionInfo(const QString& name,
 
 ### ステップ 3: AppMain.cppm に接続追加
 
-**ファイル:** `Artifact/src/AppMain.cppm`
+**ファイル:** `Artifact/src/AppMain.cpp`
 
 ```cpp
 QObject::connect(projectService, &ArtifactProjectService::currentCompositionChanged, 

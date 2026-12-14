@@ -1,5 +1,7 @@
 # Generator / Modifier / Field Stack Migration (2026-07-01)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-12-09
 
 ## Update 2026-12-09 — Object / Scatter generator（配置ツール拡充 第1弾）
@@ -121,7 +123,7 @@ generator / modifier / dynamics / emit に共通の influence source。
   - `RadialFieldComponent`
   - `NoiseFieldComponent`
   - `SolidFieldComponent`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
   - `component.cloner.transforms.*`
   - 単発 cloner property 群
 - `Artifact/include/Layer/ArtifactCloneEffectSupport.ixx`
@@ -418,7 +420,7 @@ modifiers[1]:
 - `Artifact/include/Components/FieldComponent.ixx`
 - `Artifact/include/Layer/ArtifactCloneEffectSupport.ixx`
 - `Artifact/include/Layer/ArtifactLayerComponentSystem.ixx`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 - `docs/planned/MILESTONE_LAYER_COMPONENT_PIPELINE_2026-07-01.md`
 
 ## 2026-07-25 実装監査

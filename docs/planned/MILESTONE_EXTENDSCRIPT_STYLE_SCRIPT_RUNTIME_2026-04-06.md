@@ -1,5 +1,7 @@
 # Milestone: ExtendScript-Style Script Runtime (M-PY-3)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -122,10 +124,10 @@ Phase 1 の実行メモは親文書へ統合済み:
 - [docs/planned/MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md](./MILESTONE_PYTHON_API_SCRIPTING_2026-03-30.md)
 - [docs/planned/MILESTONE_SCRIPT_MENU_PY_LOADER_2026-04-02.md](./MILESTONE_SCRIPT_MENU_PY_LOADER_2026-04-02.md)
 - [docs/planned/MILESTONE_FEATURE_EXPANSION_2026-03-25.md](./MILESTONE_FEATURE_EXPANSION_2026-03-25.md)
-- [ArtifactCore/include/Script/Script.ixx](/c:/Users/kukul/OneDrive/デスクトップ/Programming/ArtifactStudio/ArtifactCore/include/Script/Script.ixx)
-- [ArtifactCore/include/Script/Engine/Context/ScriptContext.ixx](/c:/Users/kukul/OneDrive/デスクトップ/Programming/ArtifactStudio/ArtifactCore/include/Script/Engine/Context/ScriptContext.ixx)
-- [ArtifactCore/include/Script/Engine/BuiltinScriptVM.ixx](/c:/Users/kukul/OneDrive/デスクトップ/Programming/ArtifactStudio/ArtifactCore/include/Script/Engine/BuiltinScriptVM.ixx)
-- [ArtifactCore/include/Script/Python/PythonEngine.ixx](/c:/Users/kukul/OneDrive/デスクトップ/Programming/ArtifactStudio/ArtifactCore/include/Script/Python/PythonEngine.ixx)
+- [ArtifactCore/include/Script/Script.ixx](../../ArtifactCore/include/Script/Script.ixx)
+- [ArtifactCore/include/Script/Engine/Context/ScriptContext.ixx](../../ArtifactCore/include/Script/Engine/Context/ScriptContext.ixx)
+- [ArtifactCore/include/Script/Engine/BuiltinScriptVM.ixx](../../ArtifactCore/include/Script/Engine/BuiltinScriptVM.ixx)
+- [ArtifactCore/include/Script/Python/PythonEngine.ixx](../../ArtifactCore/include/Script/Python/PythonEngine.ixx)
 - 親文書へ統合済み
 
 

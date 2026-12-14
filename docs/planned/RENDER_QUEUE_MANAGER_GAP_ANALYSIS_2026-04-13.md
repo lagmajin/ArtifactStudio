@@ -1,5 +1,7 @@
 # Render Queue Manager ギャップ分析
 
+**最終更新:** 2026-11-10
+
 > 2026-04-13 作成
 
 現状の `RenderQueueManagerWidget` を確認し、不足・改善点を整理した。

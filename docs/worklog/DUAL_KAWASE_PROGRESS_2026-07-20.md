@@ -1,5 +1,7 @@
 # Dual Kawase Blur Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 `Dual Kawase Demo` / `Unified-Universal-Blur` を参考に、GPU compute 用の downsample / upsample pass を追加した。

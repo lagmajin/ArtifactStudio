@@ -83,7 +83,7 @@ Artifact のローカルブランチ `codex/review-artifact-fixes` を、現在�
 
 - ブランチ履歴: `git -C Artifact log codex/review-artifact-fixes`
 - mainとの差分: `git -C Artifact log main..codex/review-artifact-fixes`
-- 主要実装: `Artifact/src/Widgets/ArtifactTimelineWidget.cppm`、`Artifact/src/Layer/ArtifactShapeLayer.cppm`、`Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- 主要実装: `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`、`Artifact/src/Layer/ArtifactShapeLayer.cpp`、`Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - 制約: `AGENTS.md`、`docs/WIDGET_MAP.md`
 
 ### 実装開始

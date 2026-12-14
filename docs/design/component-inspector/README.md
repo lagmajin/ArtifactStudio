@@ -1,5 +1,7 @@
 # Component / Effect Inspector Flat UI Reference
 
+**最終更新:** 2026-07-12
+
 Date: 2026-07-11
 
 ## Visual direction
@@ -40,4 +42,4 @@ surface, not the sole navigation model.
 
 - `component-inspector-gradient-reference-2026-07-11.png`
 - `component-inspector-flat-reference-2026-07-11.png`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`

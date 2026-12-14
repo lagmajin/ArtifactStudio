@@ -109,4 +109,3 @@ TEST(TwistTransformEffectContractTest, CornerCenterWithZeroMaximumRadiusPreserve
         }
     }
 }
-\n

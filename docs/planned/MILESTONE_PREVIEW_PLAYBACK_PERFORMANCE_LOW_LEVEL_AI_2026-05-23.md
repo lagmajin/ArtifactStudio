@@ -1,5 +1,9 @@
 # Preview Playback Performance - Low Level AI Implementation Milestone
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-07-25
+
 **Date**: 2026-05-23
 
 **Status**: Planned low-level implementation slice
@@ -54,13 +58,13 @@ Recent safety fix:
 
 Read these before editing:
 
-1. `Artifact/src/Service/ArtifactPlaybackService.cppm`
-2. `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
-3. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-4. `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
+1. `Artifact/src/Service/ArtifactPlaybackService.cpp`
+2. `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
+3. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+4. `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
 5. `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`
 6. `Artifact/src/Widgets/Render/ArtifactCompositionViewerFooter.cpp`
-7. `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
+7. `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
 
 ---
 
@@ -82,10 +86,10 @@ Read these before editing:
 
 Target files:
 
-- `Artifact/src/Service/ArtifactPlaybackService.cppm`
+- `Artifact/src/Service/ArtifactPlaybackService.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Widgets/Render/ArtifactCompositionViewerFooter.cpp`
-- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
 
 Tasks:
 
@@ -108,8 +112,8 @@ Done criteria:
 
 Target files:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Service/ArtifactPlaybackService.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Service/ArtifactPlaybackService.cpp`
 
 Tasks:
 
@@ -133,9 +137,9 @@ Done criteria:
 
 Target files:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
-- `Artifact/src/Service/ArtifactPlaybackService.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
+- `Artifact/src/Service/ArtifactPlaybackService.cpp`
 
 Tasks:
 
@@ -157,7 +161,7 @@ Done criteria:
 
 Target files:
 
-- `Artifact/src/Service/ArtifactPlaybackService.cppm`
+- `Artifact/src/Service/ArtifactPlaybackService.cpp`
 - Possible new files under `Artifact/src/Service/` and `Artifact/include/Service/`
   only if the service file becomes too large.
 

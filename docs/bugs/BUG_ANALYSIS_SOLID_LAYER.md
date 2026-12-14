@@ -1,5 +1,7 @@
 # 平面レイヤー描画バグ分析
 
+**最終更新:** 2026-03-20
+
 ## 問題の概要
 
 タブ切り替え後に平面レイヤー（Solid Layer）が正しく描画されず、小さい点しか表示されない。
@@ -233,8 +235,8 @@ grep -r "\-8192\|16384" --include="*.cppm" --include="*.ixx"
 
 ## 参考ドキュメント
 
-- [座標系仕様書](../docs/COORDINATE_SYSTEMS.md)
-- [High Quality Glow Design](../ArtifactCore/docs/HIGH_QUALITY_GLOW_DESIGN.md)
+- [座標系仕様書](../archived/COORDINATE_SYSTEMS.md)
+- High Quality Glow Design
 
 ---
 

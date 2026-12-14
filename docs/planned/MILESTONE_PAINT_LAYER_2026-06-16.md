@@ -1,16 +1,20 @@
 # M-PAINT-1 Paint Layer / Raster Editing Foundation Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: PaintLayer／Brush stroke／消しゴムモード／frame別 undo／JSON は実装済み、専用 Inspector／診断／GPU表示経路は未完了
-対象: `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
-      `Artifact/src/Layer/ArtifactImageLayer.cppm`,
-      `Artifact/src/Layer/ArtifactNullLayer.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
-      `Artifact/src/Tool/ArtifactToolManager.cppm`,
+対象: `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
+      `Artifact/src/Layer/ArtifactImageLayer.cpp`,
+      `Artifact/src/Layer/ArtifactNullLayer.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
+      `Artifact/src/Tool/ArtifactToolManager.cpp`,
       `Artifact/src/Service/ArtifactLayerService.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `Artifact/src/Undo/*`,
       `ArtifactCore/src/Image/ImageF32x4_RGBA.ixx`,
       `ArtifactCore/src/Image/ImageF32x4RGBAWithCache.ixx`,
@@ -24,7 +28,7 @@
 参照:
 - `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md` §2.1
 - `docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md` (P2)
-- `docs/planned/MILESTONE_PAINT_LAYER_RASTER_EDITING_2026-06-01.md` (parent)
+- `docs/archived/MILESTONE_PAINT_LAYER_RASTER_EDITING_2026-06-01.md` (parent)
 - `docs/planned/MILESTONE_TOOLBAR_APP_INTEGRATION_2026-04-17.md`
 - `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_2026-04-21.md`
 - `docs/technical/RENDER_FORMAT_CONTRACT_2026-05-16.md` (linear canonical)
@@ -55,9 +59,9 @@
 
 - `MILESTONE_PAINT_LAYER_RASTER_EDITING_2026-06-01.md` — 設計
 - `MILESTONE_TOOLBAR_APP_INTEGRATION_2026-04-17.md` — toolbar。`brush / eraser / clone stamp` 候補
-- `Artifact/src/Layer/ArtifactImageLayer.cppm` — image layer
-- `Artifact/src/Layer/ArtifactNullLayer.cppm` — null layer
-- `Artifact/src/Tool/ArtifactToolManager.cppm` — tool manager
+- `Artifact/src/Layer/ArtifactImageLayer.cpp` — image layer
+- `Artifact/src/Layer/ArtifactNullLayer.cpp` — null layer
+- `Artifact/src/Tool/ArtifactToolManager.cpp` — tool manager
 - `ArtifactCore/src/Image/ImageF32x4_RGBA.ixx` — image 型
 - `ArtifactCore/src/Image/ImageF32x4RGBAWithCache.ixx` — cache 付き image
 - `ArtifactCore/src/Image/ImageInterface.ixx` — interface
@@ -267,7 +271,7 @@ public:
 
 ### 3.7 Tool 統合
 
-`Artifact/src/Tool/ArtifactToolManager.cppm` に新規 tool を登録:
+`Artifact/src/Tool/ArtifactToolManager.cpp` に新規 tool を登録:
 
 - `ToolType::PaintBrush`
 - `ToolType::PaintEraser`
@@ -335,7 +339,7 @@ public:
 ### Phase 3: ArtifactPaintLayer (P0, 1 セッション)
 
 - `Artifact/include/Layer/ArtifactPaintLayer.ixx` 新規
-- `Artifact/src/Layer/ArtifactPaintLayer.cppm` 実装
+- `Artifact/src/Layer/ArtifactPaintLayer.cpp` 実装
 - `applyStroke(stroke)` 実装
 - layer factory 登録
 
@@ -442,7 +446,7 @@ public:
 - `ArtifactCore/include/Paint/PaintStroke.ixx` を新規追加
 - `ArtifactCore/src/Paint/PaintEngine.cppm` を新規追加
 - `Artifact/include/Layer/ArtifactPaintLayer.ixx` を新規追加
-- `Artifact/src/Layer/ArtifactPaintLayer.cppm` を新規追加
+- `Artifact/src/Layer/ArtifactPaintLayer.cpp` を新規追加
 - `Artifact/src/Tool/Paint/ArtifactBrushTool.cppm` を新規追加
 - `ArtifactCore/CMakeLists.txt` に登録
 - `ArtifactWidgets` は触らない

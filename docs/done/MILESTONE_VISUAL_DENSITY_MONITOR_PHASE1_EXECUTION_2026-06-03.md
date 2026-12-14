@@ -1,5 +1,7 @@
 # Visual Density Monitor - Phase 1 Execution
 
+**最終更新:** 2026-06-20
+
 **Date**: 2026-06-03
 
 **Source**: [`MILESTONE_VISUAL_DENSITY_MONITOR_2026-06-03.md`](./MILESTONE_VISUAL_DENSITY_MONITOR_2026-06-03.md)
@@ -101,10 +103,10 @@
 
 ## Suggested First Files
 
-1. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-2. `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cppm`
-3. `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
-4. `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+1. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+2. `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cpp`
+3. `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
+4. `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 5. `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
 
 ---

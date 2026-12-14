@@ -1,5 +1,7 @@
 # Core Source Abstraction Completion Note (2026-06-25)
 
+**最終更新:** 2026-07-09
+
 `ISource` / `FileSource` / `GeneratedSource` already exist in `ArtifactCore`.
 
 ## What exists now

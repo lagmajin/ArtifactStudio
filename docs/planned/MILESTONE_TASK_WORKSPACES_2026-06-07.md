@@ -1,5 +1,7 @@
 # MILESTONE: Task Workspaces
 
+**ステータス:** Not Started
+
 日付: 2026-06-07
 
 **最終更新:** 2026-08-15
@@ -110,10 +112,10 @@ Status: Design Note
 
 ## Source Alignment Notes
 
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/ArtifactToolBar.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`
-- `Artifact/src/Core/ArtifactWorkspaceManager.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/ArtifactToolBar.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`
+- `Artifact/src/Core/ArtifactWorkspaceManager.cpp`
 
 これらの実装に合わせるなら、今は「Task Workspace をどう作るか」より先に、
 「既存の `WorkspaceMode` と `WorkspaceManager` をどう整理して拡張するか」が正しい出発点。

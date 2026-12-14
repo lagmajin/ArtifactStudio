@@ -1,5 +1,7 @@
 # マイルストーン: ネストコンポジション 視覚化実装
 
+**最終更新:** 2026-11-10
+
 作成日: 2026-04-18
 優先度: 🔴 最高
 対象バージョン: M12
@@ -114,8 +116,8 @@ Artifact/include/Model/ArtifactCompositionLayer.ixx
 
 ## 関連ドキュメント
 
-- [`docs/planned/MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md`](docs/planned/MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md)
-- [`plans/AFTER_EFFECTS_GAP_ANALYSIS.md`](plans/AFTER_EFFECTS_GAP_ANALYSIS.md)
+- [`MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md`](../analysis/MILESTONE_DCC_FEATURE_GAPS_2026-03-28.md)
+- [`../analysis/AFTER_EFFECTS_GAP_ANALYSIS.md`](../analysis/AFTER_EFFECTS_GAP_ANALYSIS.md)
 
 ---
 

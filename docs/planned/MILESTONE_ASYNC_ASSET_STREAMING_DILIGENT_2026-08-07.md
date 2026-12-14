@@ -388,12 +388,12 @@ DirectStorageが利用可能でも、loose compressed imageに対して自動的
 
 ## 初期対象ファイル
 
-- `ArtifactCore/src/Media/ImageSequenceSource.cppm`
+- `ArtifactCore/src/Media/ImageSequenceSource.cpp`
 - `ArtifactCore/include/Media/ImageSequenceSource.ixx`
-- `Artifact/src/Layer/ArtifactImageLayer.cppm`
-- `Artifact/src/Render/DiligentDeviceManager.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Layer/ArtifactImageLayer.cpp`
+- `Artifact/src/Render/DiligentDeviceManager.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - 新規adapterが必要な場合も公開`.ixx`変更を最小化し、実装は既存または新規`.cppm`へ閉じる
 
 ## 非対象

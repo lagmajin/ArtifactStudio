@@ -1,5 +1,7 @@
 # ボトルネック仮説: レンダリングキューからの出力が異常に遅い
 
+**最終更新:** 2026-04-02
+
 ## 症状
 Render Queue を使用してコンポジションを出力（レンダリング）した際、処理速度が期待より著しく遅い。リアルタイム再生時と比較して、1フレームあたりのレンダリング時間が極端に長い。
 
@@ -107,8 +109,8 @@ composition または layer の `changed` がレンダリング中に頻発す�
 
 ## 関連ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Render/CompositionRenderer.cppm` / `ArtifactPreviewCompositionPipeline.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Render/CompositionRenderer.cpp` / `ArtifactPreviewCompositionPipeline.cppm`
 - `Artifact/src/Widgets/Render/ArtifactIRenderer.cppm`
 - Render Queue Manager（存在する場合）
 

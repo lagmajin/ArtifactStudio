@@ -1,5 +1,7 @@
 # Timeline Operation Feel Refinement / AE-Style Editing Flow
 
+**最終更新:** 2026-07-25
+
 `ArtifactTimelineWidget` とその周辺の操作感を、After Effects 風の「迷わない編集導線」に寄せるための milestone です。
 
 タイムラインは表示が増えるほど、選択・スクロール・ズーム・プロパティ編集・キーフレーム編集の境界が曖昧になりやすいです。  
@@ -21,10 +23,10 @@
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineScene.cppm`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
-- 必要なら `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
+- 必要なら `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ## Non-Goals
 

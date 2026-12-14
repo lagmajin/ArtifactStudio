@@ -8,13 +8,128 @@ find_package(Qt6 REQUIRED COMPONENTS Core Widgets)
 function(artifact_add_test target_name)
     cmake_parse_arguments(AAT
         "RUN_SERIAL;DISCOVER_CASES"
-        "TIMEOUT"
+        "TIMEOUT;GROUP"
         "SOURCES;LIBS;LABELS;ENVIRONMENT"
         ${ARGN}
     )
 
     if(NOT AAT_SOURCES)
         message(FATAL_ERROR "${target_name}: SOURCES must list at least one test source")
+    endif()
+
+    if(AAT_GROUP)
+        # Grouped tests compile every source into one shared executable
+        # (created by artifact_finalize_test_group) while keeping their
+        # individual CTest entries via --gtest_filter. LIBS must be
+        # identical across the group; suites are extracted from the
+        # sources at configure time to build the filter.
+        string(JOIN "|" _aat_group_libs ${AAT_LIBS})
+        get_property(_aat_group_libs_seen GLOBAL PROPERTY
+            ARTIFACT_TEST_GROUP_${AAT_GROUP}_LIBS)
+        if(_aat_group_libs_seen AND
+           NOT _aat_group_libs_seen STREQUAL _aat_group_libs)
+            message(FATAL_ERROR
+                "${target_name}: GROUP ${AAT_GROUP} LIBS mismatch "
+                "('${_aat_group_libs_seen}' vs '${_aat_group_libs}'); "
+                "use a separate group for different LIBS")
+        endif()
+        set_property(GLOBAL PROPERTY ARTIFACT_TEST_GROUP_${AAT_GROUP}_LIBS
+            "${_aat_group_libs}")
+        set_property(GLOBAL APPEND PROPERTY
+            ARTIFACT_TEST_GROUP_${AAT_GROUP}_SOURCES ${AAT_SOURCES})
+        set_property(GLOBAL APPEND PROPERTY
+            ARTIFACT_TEST_GROUP_${AAT_GROUP}_TARGETS ${target_name})
+        set(_aat_group_suites)
+        foreach(_aat_group_source IN LISTS AAT_SOURCES)
+            set(_aat_group_source_path "${_aat_group_source}")
+            if(NOT IS_ABSOLUTE "${_aat_group_source_path}")
+                set(_aat_group_source_path
+                    "${CMAKE_CURRENT_SOURCE_DIR}/${_aat_group_source_path}")
+            endif()
+            if(EXISTS "${_aat_group_source_path}")
+                file(READ "${_aat_group_source_path}" _aat_group_source_text)
+                string(REGEX MATCHALL
+                    "TEST(_F|_P)?\\([ \t]*([A-Za-z_][A-Za-z0-9_]*)[ \t]*," _aat_group_matches "${_aat_group_source_text}")
+                foreach(_aat_group_match IN LISTS _aat_group_matches)
+                    string(REGEX REPLACE "^TEST(_F|_P)?\\([ \t]*([A-Za-z_][A-Za-z0-9_]*)[ \t]*,.*$" "\\2" _aat_group_suite "${_aat_group_match}")
+                    list(APPEND _aat_group_suites "${_aat_group_suite}")
+                endforeach()
+            endif()
+        endforeach()
+        list(REMOVE_DUPLICATES _aat_group_suites)
+        if(NOT _aat_group_suites)
+            message(FATAL_ERROR
+                "${target_name}: GROUP ${AAT_GROUP} requires TEST/TEST_F suites in its sources")
+        endif()
+        set(_aat_group_filter "")
+        foreach(_aat_group_suite IN LISTS _aat_group_suites)
+            string(APPEND _aat_group_filter "${_aat_group_suite}.*:")
+        endforeach()
+        string(REGEX REPLACE ":$" "" _aat_group_filter "${_aat_group_filter}")
+        if(AAT_DISCOVER_CASES)
+            message(FATAL_ERROR
+                "${target_name}: GROUP does not support DISCOVER_CASES")
+        endif()
+        # Register this target's CTest entry immediately (against the
+        # group executable created by artifact_finalize_test_group), so
+        # following set_tests_properties statements in the caller keep
+        # working unchanged.
+        add_test(NAME ${target_name}
+            COMMAND $<TARGET_FILE:${AAT_GROUP}> --gtest_filter=${_aat_group_filter})
+        set_tests_properties(${target_name} PROPERTIES
+            SKIP_REGULAR_EXPRESSION "\\[  SKIPPED \\]")
+        if(AAT_LABELS)
+            set_tests_properties(${target_name} PROPERTIES LABELS "${AAT_LABELS}")
+        endif()
+        if(AAT_TIMEOUT)
+            set_tests_properties(${target_name} PROPERTIES TIMEOUT "${AAT_TIMEOUT}")
+        endif()
+        if(AAT_RUN_SERIAL)
+            set_tests_properties(${target_name} PROPERTIES RUN_SERIAL TRUE)
+        endif()
+        if(AAT_ENVIRONMENT)
+            set_tests_properties(${target_name} PROPERTIES ENVIRONMENT "${AAT_ENVIRONMENT}")
+        endif()
+        set(_aat_group_environment_modification)
+        if(WIN32)
+            list(APPEND _aat_group_environment_modification
+                "PATH=path_list_prepend:$<TARGET_FILE_DIR:${AAT_GROUP}>"
+                "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/bin/$<CONFIG>")
+            if(DEFINED VCPKG_INSTALLED AND DEFINED VCPKG_TARGET_TRIPLET)
+                list(APPEND _aat_group_environment_modification
+                    "PATH=path_list_prepend:${VCPKG_INSTALLED}/$<IF:$<CONFIG:Debug>,debug,>/bin")
+            endif()
+        endif()
+        set(_aat_group_offscreen_plugin_dir "")
+        if(WIN32)
+            if(NOT TARGET Qt6::QOffscreenIntegrationPlugin AND DEFINED Qt6Gui_DIR)
+                find_package(Qt6QOffscreenIntegrationPlugin CONFIG QUIET
+                    PATHS "${Qt6Gui_DIR}" NO_DEFAULT_PATH)
+            endif()
+            if(TARGET Qt6::QOffscreenIntegrationPlugin)
+                string(TOUPPER "${CMAKE_BUILD_TYPE}" _aat_group_config_upper)
+                get_target_property(_aat_group_offscreen_location
+                    Qt6::QOffscreenIntegrationPlugin
+                    IMPORTED_LOCATION_${_aat_group_config_upper})
+                if(NOT _aat_group_offscreen_location)
+                    get_target_property(_aat_group_offscreen_location
+                        Qt6::QOffscreenIntegrationPlugin IMPORTED_LOCATION_RELEASE)
+                endif()
+                if(_aat_group_offscreen_location AND EXISTS "${_aat_group_offscreen_location}")
+                    get_filename_component(_aat_group_offscreen_plugin_dir
+                        "${_aat_group_offscreen_location}" DIRECTORY)
+                endif()
+            endif()
+        endif()
+        if(_aat_group_offscreen_plugin_dir)
+            list(APPEND _aat_group_environment_modification
+                "QT_QPA_PLATFORM_PLUGIN_PATH=set:${_aat_group_offscreen_plugin_dir}")
+        endif()
+        if(_aat_group_environment_modification)
+            set_tests_properties(${target_name} PROPERTIES
+                ENVIRONMENT_MODIFICATION "${_aat_group_environment_modification}")
+        endif()
+        return()
     endif()
 
     add_executable(${target_name} ${AAT_SOURCES})
@@ -40,7 +155,20 @@ function(artifact_add_test target_name)
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
             /WX- /wd5050 /permissive- /EHsc
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest>
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module>
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>
         )
+    endif()
+    if(MSVC AND _artifact_std_ifc)
+        target_compile_options(${target_name} PRIVATE
+            "/reference;std=${_artifact_std_ifc}")
+    endif()
+    if(ARTIFACT_COMPILER_CLANG_CL OR ARTIFACT_COMPILER_CLANG_GNU)
+        target_compile_options(${target_name} PRIVATE -mavx2 -mbmi -mpopcnt -mlzcnt -mf16c)
+    endif()
+    if(ARTIFACT_COMPILER_CLANG_CL)
+        target_compile_options(${target_name} PRIVATE /wd4324)
     endif()
 
     # Qt and other shared dependencies are not in the test's output directory,
@@ -172,8 +300,18 @@ function(artifact_add_test target_name)
         endif()
         set(_aat_environment_modification)
         if(WIN32)
+            # The copied runtime DLLs next to the executable are not enough:
+            # transitive dependencies resolve through PATH, and resolving a
+            # mismatched (release) copy hangs the test during static init.
+            # Prepend the build output directory and the vcpkg runtime bin
+            # directory for the active configuration as well.
             list(APPEND _aat_environment_modification
-                "PATH=path_list_prepend:$<TARGET_FILE_DIR:${target_name}>")
+                "PATH=path_list_prepend:$<TARGET_FILE_DIR:${target_name}>"
+                "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/bin/$<CONFIG>")
+            if(DEFINED VCPKG_INSTALLED AND DEFINED VCPKG_TARGET_TRIPLET)
+                list(APPEND _aat_environment_modification
+                    "PATH=path_list_prepend:${VCPKG_INSTALLED}/$<IF:$<CONFIG:Debug>,debug,>/bin")
+            endif()
         endif()
         if(_aat_offscreen_plugin_dir)
             list(APPEND _aat_environment_modification
@@ -184,6 +322,117 @@ function(artifact_add_test target_name)
                 ENVIRONMENT_MODIFICATION "${_aat_environment_modification}")
         endif()
     endif()
+endfunction()
+
+# Build one executable from all targets grouped under `GROUP` in
+# artifact_add_test and register their individual CTest entries against
+# it via --gtest_filter. Per-target aliases keep --target <name> builds
+# working (they build the group executable).
+function(artifact_finalize_test_group group_exe_name group_name)
+    get_property(_aft_sources GLOBAL PROPERTY
+        ARTIFACT_TEST_GROUP_${group_name}_SOURCES)
+    if(NOT _aft_sources)
+        return()
+    endif()
+    get_property(_aft_libs_joined GLOBAL PROPERTY
+        ARTIFACT_TEST_GROUP_${group_name}_LIBS)
+    string(REPLACE "|" ";" _aft_libs "${_aft_libs_joined}")
+    # Grouped tests import modules owned by ArtifactCore split targets
+    # while their historical LIBS lists only name the aggregate
+    # ArtifactCore. Link every split library too so the module scan can
+    # resolve those providers (static linking pulls only needed objects).
+    get_property(_aft_core_targets DIRECTORY "${CMAKE_SOURCE_DIR}/ArtifactCore"
+        PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_aft_t IN LISTS _aft_core_targets)
+        if(_aft_t MATCHES "^ArtifactCore")
+            get_target_property(_aft_tt ${_aft_t} TYPE)
+            if(_aft_tt STREQUAL "STATIC_LIBRARY" OR
+               _aft_tt STREQUAL "OBJECT_LIBRARY")
+                list(APPEND _aft_libs "${_aft_t}")
+            endif()
+        endif()
+    endforeach()
+    list(REMOVE_DUPLICATES _aft_libs)
+    # Rasterizer-group tests import effect modules owned by split
+    # ArtifactEffects* libraries outside the ArtifactEffectsRasterizer
+    # INTERFACE closure (module reorganization moved them; the historical
+    # LIBS lists were not updated, so these tests fail solo as well).
+    # Link every ArtifactEffects* split library so the scan can resolve
+    # providers. (DecalEffect is owned by ArtifactAppRuntime and is not
+    # grouped; see tests/Artifact/CMakeLists.txt.)
+    if("ArtifactEffectsRasterizer" IN_LIST _aft_libs)
+        get_property(_aft_effects_targets DIRECTORY "${CMAKE_SOURCE_DIR}/Artifact"
+            PROPERTY BUILDSYSTEM_TARGETS)
+        foreach(_aft_t IN LISTS _aft_effects_targets)
+            if(_aft_t MATCHES "^ArtifactEffects")
+                get_target_property(_aft_tt ${_aft_t} TYPE)
+                if(_aft_tt STREQUAL "STATIC_LIBRARY" OR
+                   _aft_tt STREQUAL "OBJECT_LIBRARY")
+                    list(APPEND _aft_libs "${_aft_t}")
+                endif()
+            endif()
+        endforeach()
+        list(REMOVE_DUPLICATES _aft_libs)
+    endif()
+    get_property(_aft_targets GLOBAL PROPERTY
+        ARTIFACT_TEST_GROUP_${group_name}_TARGETS)
+    add_executable(${group_exe_name} ${_aft_sources})
+    target_link_libraries(${group_exe_name}
+        PRIVATE
+            GTest::gtest
+            GTest::gtest_main
+            Qt6::Core
+            Qt6::Widgets
+            ${_aft_libs}
+    )
+    set_target_properties(${group_exe_name} PROPERTIES
+        CXX_STANDARD 23
+        CXX_STANDARD_REQUIRED ON
+    )
+    if(ARTIFACT_FRONTEND_MSVC)
+        target_compile_options(${group_exe_name} PRIVATE
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/Zf>
+            /Zc:__cplusplus
+            /utf-8
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
+            /WX- /wd5050 /permissive- /EHsc
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest>
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module>
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>
+        )
+    endif()
+    if(MSVC AND _artifact_std_ifc)
+        target_compile_options(${group_exe_name} PRIVATE
+            "/reference;std=${_artifact_std_ifc}")
+    endif()
+    if(ARTIFACT_COMPILER_CLANG_CL OR ARTIFACT_COMPILER_CLANG_GNU)
+        target_compile_options(${group_exe_name} PRIVATE -mavx2 -mbmi -mpopcnt -mlzcnt -mf16c)
+    endif()
+    if(ARTIFACT_COMPILER_CLANG_CL)
+        target_compile_options(${group_exe_name} PRIVATE /wd4324)
+    endif()
+    if(WIN32)
+        set(_aft_runtime_dll_list
+            "${CMAKE_CURRENT_BINARY_DIR}/${group_exe_name}-runtime-$<CONFIG>.txt")
+        file(GENERATE
+            OUTPUT "${_aft_runtime_dll_list}"
+            CONTENT "$<JOIN:$<TARGET_RUNTIME_DLLS:${group_exe_name}>,\n>\n"
+        )
+        add_custom_command(TARGET ${group_exe_name} POST_BUILD
+            COMMAND "${CMAKE_COMMAND}"
+                "-Ddll_list_file=${_aft_runtime_dll_list}"
+                "-Ddestination=$<TARGET_FILE_DIR:${group_exe_name}>"
+                -P "${CMAKE_CURRENT_FUNCTION_LIST_DIR}/CopyRuntimeDlls.cmake"
+            VERBATIM
+        )
+    endif()
+
+    # CTest entries were registered at grouped call time (against this
+    # executable via $<TARGET_FILE:...>). Create per-name aliases so
+    # --target <OriginalTestName> builds keep working.
+    foreach(_aft_orig IN LISTS _aft_targets)
+        add_executable(${_aft_orig} ALIAS ${group_exe_name})
+    endforeach()
 endfunction()
 
 if(ARTIFACT_ENABLE_FBX_IMPORT_TEST)
@@ -362,7 +611,20 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_LAYER_MASK_TEST)
             /utf-8
             $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/MP>
             /WX- /wd5050 /permissive- /EHsc
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/std:c++latest>
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/experimental:module>
+            $<$<BOOL:${ARTIFACT_COMPILER_MSVC_CL}>:/FI${CMAKE_SOURCE_DIR}/ArtifactCore/include/Compat/QtListForward.h>
         )
+    endif()
+    if(MSVC AND _artifact_std_ifc)
+        target_compile_options(ArtifactMaskVisualTest PRIVATE
+            "/reference;std=${_artifact_std_ifc}")
+    endif()
+    if(ARTIFACT_COMPILER_CLANG_CL OR ARTIFACT_COMPILER_CLANG_GNU)
+        target_compile_options(ArtifactMaskVisualTest PRIVATE -mavx2 -mbmi -mpopcnt -mlzcnt -mf16c)
+    endif()
+    if(ARTIFACT_COMPILER_CLANG_CL)
+        target_compile_options(ArtifactMaskVisualTest PRIVATE /wd4324)
     endif()
     add_test(NAME ArtifactMaskVisualTest
         COMMAND ArtifactMaskVisualTest "${CMAKE_BINARY_DIR}/mask-visual-output/$<CONFIG>"

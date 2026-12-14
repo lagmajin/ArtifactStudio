@@ -20,11 +20,11 @@
 
 ## Scope
 
-- `Artifact/src/AppMain.cppm`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cppm`
+- `Artifact/src/AppMain.cpp`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cpp`
 - `Artifact/src/Controller/TimelineViewProvider.cpp`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 

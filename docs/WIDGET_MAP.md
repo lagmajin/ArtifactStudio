@@ -1,6 +1,6 @@
 # Widget Map
 
-**最終更新:** 2026-12-05
+**最終更新:** 2026-12-14
 
 このファイルは、Artifact の主要ウィジェットの表示名、コード上の名前、役割を AI と人間の両方がすぐ確認できるようにするための一覧です。
 
@@ -62,8 +62,10 @@
 
 ## AI / Assistant
 
+- `ArtifactAIAssistantWidget`
+  ChatGPT / OpenCode のデスクトップアプリ風フローティング窓。会話バブルと下部コンポーザを持ち、モック応答（定型の提案文を生成）から「提案 → 承認して実行 → Undo可能に実行」の流れを `WorkspaceAutomation` 経由で実動する。起動時は非表示で、View > Window Panels から呼び出す。本物の LLM 接続は `ArtifactAICloudWidget` 側で設定する。
 - `ArtifactAICloudWidget`
-  Cloud AI の会話 UI。右側で送信や会話履歴を扱い、左側には接続設定・ツール・MCP の詳細をまとめる。既定では左ペインを隠し、必要時だけ表示する。
+  Cloud AI の会話 UI。右ドックではなく独立したフローティング窓として開く（ChatGPT / OpenCode のデスクトップアプリ風）。起動時は非表示で、View > Window Panels から呼び出す。送信や会話履歴を扱い、接続設定・ツール・MCP の詳細は既定では隠したペインにまとめる。ツール実行は承認モード（Ask Every Time / Auto-Approve / YOLO）を経て `WorkspaceAutomation` 経由で Undo 可能に実行される。
 
 ## Tasks / Detached
 
@@ -256,11 +258,11 @@ AI への指示や短いメモでのみ使う略語。人間向けの正式名�
 
 ## Primary Entry Points
 
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
   主要 dock / widget の生成と接続。
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
   タイムライン構造と相互同期の中枢。
-- `Artifact/src/Widgets/Menu/ArtifactTestMenu.cppm`
+- `Artifact/src/Widgets/Menu/ArtifactTestMenu.cpp`
   テスト系ウィジェットの起動メニュー。
 
 ## Responsibility Boundaries Addendum

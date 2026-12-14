@@ -1,5 +1,7 @@
 # Production Volume / Voxel Pipeline (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **状態:** Core 参照実装あり / Artifact 統合未着手
 
@@ -9,7 +11,7 @@ ArtifactStudio のボリューム・ボクセル対応状況は、`ArtifactCore`
 
 ## 現行コード監査 (2026-08-15)
 
-`ArtifactCore/src/Render/VolumeRenderer.cppm` には三線形サンプリング、transfer function、ライト遮蔽、位相関数、複数散乱近似、DOF を含む CPU renderer が存在する。`MeshToVolume`、`OpenVDBVolumeReference`、`PyroSimulation` も Core 側の独立実装として確認できる。一方、`ArtifactVolumeLayer` は存在せず、`CompositionRenderController`／`ArtifactIRenderer` から `CPUVolumeRenderer::render()` を呼ぶ経路、GPU volume texture／raymarch pass、NanoVDB 接続は確認できない。したがって現段階は「Core の参照実装が充実」までで、Phase 1 のアプリ統合は未着手と判定する。
+`ArtifactCore/src/Render/VolumeRenderer.cpp` には三線形サンプリング、transfer function、ライト遮蔽、位相関数、複数散乱近似、DOF を含む CPU renderer が存在する。`MeshToVolume`、`OpenVDBVolumeReference`、`PyroSimulation` も Core 側の独立実装として確認できる。一方、`ArtifactVolumeLayer` は存在せず、`CompositionRenderController`／`ArtifactIRenderer` から `CPUVolumeRenderer::render()` を呼ぶ経路、GPU volume texture／raymarch pass、NanoVDB 接続は確認できない。したがって現段階は「Core の参照実装が充実」までで、Phase 1 のアプリ統合は未着手と判定する。
 
 ## Update 2026-08-15
 
@@ -23,11 +25,11 @@ ArtifactStudio のボリューム・ボクセル対応状況は、`ArtifactCore`
 
 | モジュール | ファイル | 行数(推定) | 実装内容 |
 |-----------|---------|-----------|---------|
-| **CPUVolumeRenderer** | `ArtifactCore/src/Render/VolumeRenderer.cppm` | ~420行 | 完全なレイマーチングボリュームレンダラー |
-| **MeshToVolume** | `ArtifactCore/src/Render/MeshToVolume.cppm` | ~300行 | ポリゴンメッシュ→ボクセル密度場変換 |
-| **OpenVDB I/O** | `ArtifactCore/src/Simulation/OpenVDBVolumeReference.cppm` | ~200行 | `.vdb` 読み込み・グリッド抽出 |
-| **PyroSimulation** | `ArtifactCore/src/Simulation/PyroSimulation.cppm` | ~1000行 | 3D 流体シミュレーション |
-| **SDFLayer** | `Artifact/src/Layer/ArtifactSDFLayer.cppm` | ~650行 | SDF プリミティブの CPU レイマーチング |
+| **CPUVolumeRenderer** | `ArtifactCore/src/Render/VolumeRenderer.cpp` | ~420行 | 完全なレイマーチングボリュームレンダラー |
+| **MeshToVolume** | `ArtifactCore/src/Render/MeshToVolume.cpp` | ~300行 | ポリゴンメッシュ→ボクセル密度場変換 |
+| **OpenVDB I/O** | `ArtifactCore/src/Simulation/OpenVDBVolumeReference.cpp` | ~200行 | `.vdb` 読み込み・グリッド抽出 |
+| **PyroSimulation** | `ArtifactCore/src/Simulation/PyroSimulation.cpp` | ~1000行 | 3D 流体シミュレーション |
+| **SDFLayer** | `Artifact/src/Layer/ArtifactSDFLayer.cpp` | ~650行 | SDF プリミティブの CPU レイマーチング |
 
 ### CPUVolumeRenderer の機能（全実装済み）
 
@@ -118,8 +120,8 @@ draw(renderer):
 **ファイル**:
 - `Artifact/include/Layer/ArtifactVolumeLayer.ixx`（新規）
 - `Artifact/src/Layer/ArtifactVolumeLayer.cppm`（新規）
-- `Artifact/src/Layer/ArtifactLayerFactory.cppm`（登録追加）
-- `Artifact/src/Layer/ArtifactLayerInitParams.cppm`（型追加）
+- `Artifact/src/Layer/ArtifactLayerFactory.cpp`（登録追加）
+- `Artifact/src/Layer/ArtifactLayerInitParams.cpp`（型追加）
 
 **コスト**: 中（新規レイヤー + 3つのデータソースパイプ接続）
 
@@ -191,7 +193,7 @@ Artifact3DLayer::mesh()
 
 **ファイル**:
 - `Artifact/src/Layer/ArtifactVolumeLayer.cppm`（MeshToVolume ソース対応）
-- `ArtifactCore/src/Render/MeshToVolume.cppm`（三角形抽出ユーティリティ追加）
+- `ArtifactCore/src/Render/MeshToVolume.cpp`（三角形抽出ユーティリティ追加）
 
 **コスト**: 中（Artifact3DLayer の Mesh データを MeshToVolume の SimpleTriangle 形式に変換するブリッジ）
 
@@ -222,7 +224,7 @@ Artifact3DLayer::mesh()
 - `Artifact/App/shaders/volume_raymarch_cs.hlsl`（新規）
 - `Artifact/src/Render/ArtifactVolumeRenderer.cppm`（新規・GPU版）
 - `third_party/NanoVDB/`（新規・ヘッダオンリー）
-- `ArtifactCore/src/Render/VolumeRenderer.cppm`（NanoVDB アップロード追加）
+- `ArtifactCore/src/Render/VolumeRenderer.cpp`（NanoVDB アップロード追加）
 
 **コスト**: 高（コンピュートシェーダー + NanoVDB + データ転送）
 
@@ -277,11 +279,11 @@ Phase 1〜3 までで OpenVDB の読み込みから表示までが動く。Phase
 |----------|-------|------|
 | `Artifact/include/Layer/ArtifactVolumeLayer.ixx` | 1 | 新規 |
 | `Artifact/src/Layer/ArtifactVolumeLayer.cppm` | 1,2,3,4,6 | 新規 |
-| `Artifact/src/Layer/ArtifactLayerFactory.cppm` | 1 | 改変 |
-| `Artifact/src/Layer/ArtifactLayerInitParams.cppm` | 1 | 改変 |
+| `Artifact/src/Layer/ArtifactLayerFactory.cpp` | 1 | 改変 |
+| `Artifact/src/Layer/ArtifactLayerInitParams.cpp` | 1 | 改変 |
 | `ArtifactCore/src/Simulation/PyroToVolume.cppm` | 2 | 新規 |
 | `ArtifactCore/include/Simulation/PyroToVolume.ixx` | 2 | 新規 |
-| `ArtifactCore/src/Render/MeshToVolume.cppm` | 4 | 改変 |
+| `ArtifactCore/src/Render/MeshToVolume.cpp` | 4 | 改変 |
 | `Artifact/src/Render/ArtifactVolumeRenderer.cppm` | 5 | 新規（GPU版） |
 | `Artifact/include/Render/ArtifactVolumeRenderer.ixx` | 5 | 新規 |
 | `Artifact/App/shaders/volume_raymarch_cs.hlsl` | 5 | 新規 |

@@ -20,7 +20,7 @@
 | `CollaborationProtocol` | `ArtifactCore/src/Collaborate/` | ReactiveRule同期メッセージ |
 | `CollaborationSession` | `ArtifactCore/src/Collaborate/` | 参加者名簿・ロック台帳・操作ログ(トランスポート非依存) |
 | `CollaborationSessionAdapter` | `ArtifactCore/src/Collaborate/` | WebSocket と Session の局所アダプター。参加者・presence・lock・operation を既存経路へルーティング |
-| `CollabPresenceWidget` / `CollaborationDockController` | `Artifact/include/Widgets/`, `Artifact/src/AppMain.cppm` | 接続設定、参加者一覧、ローカル presence の送受信 |
+| `CollabPresenceWidget` / `CollaborationDockController` | `Artifact/include/Widgets/`, `Artifact/src/AppMain.cpp` | 接続設定、参加者一覧、ローカル presence の送受信 |
 | `CollabReview` | `ArtifactCore/src/Collaborate/` | コメント+提案(apply/reject)モデル |
 | サーバー | `tools/collaboration-server/server.js` | Node.jsプロトタイプ(中継+JSONL operation 履歴+一時 lock/presence) |
 

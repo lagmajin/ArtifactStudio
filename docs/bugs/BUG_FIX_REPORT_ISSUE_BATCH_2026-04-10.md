@@ -1,5 +1,7 @@
 # Bug Fix Report — Issue Batch 2026-04-10
 
+**最終更新:** 2026-04-11
+
 対象イシュー 4 件の根本原因・仮説・修正内容をまとめます。
 
 ---
@@ -29,7 +31,7 @@ if (!pendingGizmoDragRender_) {
 }
 ```
 
-**修正ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**修正ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ---
 
@@ -48,7 +50,7 @@ if (!pendingGizmoDragRender_) {
 `importAssetsFromPathsAsync()` に差し替え、レイヤー追加処理をコールバック内に移動。
 ドロップ操作は即座に返り、インポート完了後にレイヤーが追加される。
 
-**修正ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**修正ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ---
 
@@ -80,7 +82,7 @@ void ArtifactSoftwareLayerTestWidget::showEvent(QShowEvent* event) {
 ```
 
 **修正ファイル**:
-- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cppm`
+- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cpp`
 - `Artifact/include/Widgets/Render/ArtifactSoftwareRenderInspectors.ixx`
 
 ---
@@ -128,7 +130,7 @@ if (!isMainThread) {
 また `isFinished()` パスも背景スレッドから `impl_` を書かないよう整理し、
 `prefetchDone_` / `cache_` の書き込みはメインスレッドのみが行う構造に統一。
 
-**修正ファイル**: `Artifact/src/Layer/ArtifactImageLayer.cppm`
+**修正ファイル**: `Artifact/src/Layer/ArtifactImageLayer.cpp`
 
 ---
 
@@ -136,7 +138,7 @@ if (!isMainThread) {
 
 | ファイル | 変更内容 |
 |---|---|
-| `Artifact/src/Layer/ArtifactImageLayer.cppm` | `toQImage()` バックグラウンドスレッド対応、スレッドセーフ化 |
-| `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cppm` | `showEvent()` 追加 |
+| `Artifact/src/Layer/ArtifactImageLayer.cpp` | `toQImage()` バックグラウンドスレッド対応、スレッドセーフ化 |
+| `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cpp` | `showEvent()` 追加 |
 | `Artifact/include/Widgets/Render/ArtifactSoftwareRenderInspectors.ixx` | `showEvent()` 宣言追加 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | ドロップ非同期化、ギズモドラッグレンダースロットル |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | ドロップ非同期化、ギズモドラッグレンダースロットル |

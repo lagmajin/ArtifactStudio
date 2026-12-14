@@ -4,8 +4,14 @@
 #include <array>
 #include <cmath>
 #include <cstdint>
+#include <cstdio>
+#include <cstdlib>
+#include <filesystem>
+#include <fstream>
 #include <limits>
 #include <span>
+#include <string>
+#include <vector>
 
 import Physics.SoftBody;
 import Physics.Fluid;
@@ -43,6 +49,91 @@ void configureLiquidSolver(LiquidSolver2D& solver)
     solver.setSurfaceTension(0.25f);
     solver.setSubsteps(3);
     solver.setSolverIterations(4);
+}
+
+// LiquidBehaviorTest helpers: build a hex-lattice particle block in
+// container-normalized coordinates and summarize its bulk motion. These
+// measure physical behavior (settling, spreading, pooling, spilling),
+// complementing the determinism/snapshot contracts above.
+LiquidSnapshot2D makeLiquidBlock(float x0, float x1, float y0, float y1,
+                                 float spacing, float vx = 0.0f,
+                                 float vy = 0.0f)
+{
+    LiquidSnapshot2D snapshot;
+    const float rowStep = spacing * 0.8660254f;
+    int row = 0;
+    for (float y = y0; y <= y1; y += rowStep, ++row) {
+        const float stagger = (row & 1) ? spacing * 0.5f : 0.0f;
+        for (float x = x0 + stagger; x <= x1; x += spacing) {
+            snapshot.particles.push_back({x, y, vx, vy, 0.0f});
+        }
+    }
+    return snapshot;
+}
+
+struct LiquidBulkStats {
+    double centroidX = 0.0;
+    double centroidY = 0.0;
+    double spreadX = 0.0;
+    double meanSpeed = 0.0;
+    double maxSpeed = 0.0;
+};
+
+LiquidBulkStats liquidBulkStats(const NamedVector<LiquidParticle2D>& particles)
+{
+    LiquidBulkStats stats;
+    if (particles.empty()) return stats;
+    double sumX = 0.0;
+    double sumY = 0.0;
+    double sumSpeed = 0.0;
+    for (const auto& particle : particles) {
+        sumX += particle.x;
+        sumY += particle.y;
+        const double speed = std::hypot(
+            static_cast<double>(particle.vx),
+            static_cast<double>(particle.vy));
+        sumSpeed += speed;
+        stats.maxSpeed = std::max(stats.maxSpeed, speed);
+    }
+    const double count = static_cast<double>(particles.size());
+    stats.centroidX = sumX / count;
+    stats.centroidY = sumY / count;
+    stats.meanSpeed = sumSpeed / count;
+    double sumSpread = 0.0;
+    for (const auto& particle : particles) {
+        const double dx = static_cast<double>(particle.x) - stats.centroidX;
+        sumSpread += dx * dx;
+    }
+    stats.spreadX = std::sqrt(sumSpread / count);
+    return stats;
+}
+
+// Vertical roughness of the free surface: per-column topmost particle y,
+// reported as the max-min range across occupied columns.
+float liquidTopSurfaceRoughness(
+    const NamedVector<LiquidParticle2D>& particles, float spacing)
+{
+    if (particles.empty() || !(spacing > 0.0f)) return 0.0f;
+    const int columns =
+        std::max(1, static_cast<int>(std::ceil(1.0f / spacing)));
+    NamedVector<float> topY{ContainerName{"Test.LiquidTopColumns"}};
+    topY.resize(static_cast<std::size_t>(columns));
+    std::fill(topY.begin(), topY.end(),
+              std::numeric_limits<float>::max());
+    for (const auto& particle : particles) {
+        const int column = std::clamp(
+            static_cast<int>(particle.x / spacing), 0, columns - 1);
+        float& slot = topY[static_cast<std::size_t>(column)];
+        slot = std::min(slot, particle.y);
+    }
+    float minimum = std::numeric_limits<float>::max();
+    float maximum = std::numeric_limits<float>::lowest();
+    for (const float value : topY) {
+        if (value == std::numeric_limits<float>::max()) continue;
+        minimum = std::min(minimum, value);
+        maximum = std::max(maximum, value);
+    }
+    return maximum >= minimum ? maximum - minimum : 0.0f;
 }
 
 void expectSameLiquidState(const LiquidSnapshot2D& a,
@@ -788,6 +879,255 @@ TEST(MpmSnapshotTest, RestoreReplaysParticleAndClockStateExactly)
     expectSameMpmSnapshot(restored.snapshot(), uninterrupted.snapshot());
 }
 
+namespace {
+
+struct GranularBulkStats {
+    double centroidX = 0.0;
+    double centroidY = 0.0;
+    double minX = 0.0;
+    double minY = 0.0;
+    double maxX = 0.0;
+    double maxY = 0.0;
+    double maxSpeed = 0.0;
+    double meanSpeed = 0.0;
+    int active = 0;
+    int inverted = 0;
+    int nonFinite = 0;
+};
+
+GranularBulkStats granularBulkStats(const MpmSolver2D& solver)
+{
+    GranularBulkStats stats;
+    double sumX = 0.0;
+    double sumY = 0.0;
+    double sumSpeed = 0.0;
+    bool first = true;
+    for (const auto& particle : solver.particles()) {
+        if (!particle.active) continue;
+        ++stats.active;
+        if (!std::isfinite(particle.pos.x) || !std::isfinite(particle.pos.y) ||
+            !std::isfinite(particle.vel.x) || !std::isfinite(particle.vel.y) ||
+            !std::isfinite(particle.F.det())) {
+            ++stats.nonFinite;
+            continue;
+        }
+        if (particle.F.det() <= 0.0f) ++stats.inverted;
+        if (first) {
+            stats.minX = stats.maxX = particle.pos.x;
+            stats.minY = stats.maxY = particle.pos.y;
+            first = false;
+        } else {
+            stats.minX = std::min(stats.minX, static_cast<double>(particle.pos.x));
+            stats.minY = std::min(stats.minY, static_cast<double>(particle.pos.y));
+            stats.maxX = std::max(stats.maxX, static_cast<double>(particle.pos.x));
+            stats.maxY = std::max(stats.maxY, static_cast<double>(particle.pos.y));
+        }
+        sumX += particle.pos.x;
+        sumY += particle.pos.y;
+        const double speed = std::hypot(static_cast<double>(particle.vel.x),
+                                        static_cast<double>(particle.vel.y));
+        stats.maxSpeed = std::max(stats.maxSpeed, speed);
+        sumSpeed += speed;
+    }
+    if (stats.active > 0) {
+        stats.centroidX = sumX / stats.active;
+        stats.centroidY = sumY / stats.active;
+        stats.meanSpeed = sumSpeed / stats.active;
+    }
+    return stats;
+}
+
+// Mirrors the layer factory geometry (PhysicsSystem granular creation):
+// 640x480 domain, seed rect (128,48,384x168), floor at y=480, E=12000,
+// nu=0.2, density=1.6, damping=0.02. Cell size follows particle spacing, so
+// it is > 1px whenever the seed is not dense (the kernel regression case).
+void configureGranularSolver(MpmSolver2D& solver, int columns, int rows,
+                             float gravityY, float frictionAngleRadians)
+{
+    constexpr float kDomainWidth = 640.0f;
+    constexpr float kDomainHeight = 480.0f;
+    constexpr float kSeedWidth = 384.0f;
+    constexpr float kSeedHeight = 168.0f;
+    constexpr float kDensity = 1.6f;
+    const float cellSize = std::max(
+        1.0f, std::min(kSeedWidth / static_cast<float>(columns),
+                       kSeedHeight / static_cast<float>(rows)));
+    const int nx = std::max(4, static_cast<int>(std::ceil(kDomainWidth / cellSize)) + 4);
+    const int ny = std::max(4, static_cast<int>(std::ceil(kDomainHeight / cellSize)) + 4);
+    ASSERT_TRUE(solver.setGrid(cellSize, nx, ny));
+    ASSERT_TRUE(solver.reserveGridNodeCapacity(
+        static_cast<std::size_t>(nx) * static_cast<std::size_t>(ny) * 4u));
+    ASSERT_TRUE(solver.setGridOrigin(-2.0f * cellSize, -2.0f * cellSize));
+    solver.setMaterial(12000.0f, 0.2f);
+    ASSERT_TRUE(solver.setConstitutiveModel(
+        MpmConstitutiveModel::GranularDruckerPrager));
+    ASSERT_TRUE(solver.setGranularFrictionAngle(frictionAngleRadians));
+    ASSERT_TRUE(solver.setGranularFloor(kDomainHeight));
+    solver.setGravity(0.0f, gravityY);
+    solver.setDamping(0.02f);
+    solver.setMaxSubsteps(1024);
+    constexpr double kYoung = 12000.0;
+    constexpr double kPoisson = 0.2;
+    const double shear = kYoung / (2.0 * (1.0 + kPoisson));
+    const double lambda = kYoung * kPoisson /
+        ((1.0 + kPoisson) * (1.0 - 2.0 * kPoisson));
+    const double waveSpeed = std::sqrt((lambda + 2.0 * shear) / kDensity);
+    const double cflStep = 0.05 * cellSize / waveSpeed;
+    solver.setTimeStep(static_cast<float>(std::min(1.0 / 120.0, cflStep)));
+    solver.addParticlesGrid(320.0f, 132.0f, kSeedWidth, kSeedHeight, columns,
+                            rows, kDensity);
+    ASSERT_EQ(solver.particleCount(), columns * rows);
+}
+
+void writeGranularPpm(const std::string& path, const MpmSolver2D& solver,
+                      int splatHalf)
+{
+    constexpr int kWidth = 640;
+    constexpr int kHeight = 480;
+    std::ofstream out(path, std::ios::binary);
+    if (!out) return;
+    out << "P6\n" << kWidth << ' ' << kHeight << "\n255\n";
+    std::vector<unsigned char> pixels(
+        static_cast<std::size_t>(kWidth) * kHeight * 3);
+    for (int y = 0; y < kHeight; ++y) {
+        for (int x = 0; x < kWidth; ++x) {
+            const bool light = (((x / 16) + (y / 16)) & 1) == 0;
+            const unsigned char shade = light ? 205 : 145;
+            unsigned char* px = &pixels[(static_cast<std::size_t>(y) * kWidth + x) * 3];
+            px[0] = shade;
+            px[1] = shade;
+            px[2] = shade;
+        }
+    }
+    for (const auto& particle : solver.particles()) {
+        if (!particle.active || !std::isfinite(particle.pos.x) ||
+            !std::isfinite(particle.pos.y)) {
+            continue;
+        }
+        const int cx = static_cast<int>(std::lround(particle.pos.x));
+        const int cy = static_cast<int>(std::lround(particle.pos.y));
+        for (int dy = -splatHalf; dy <= splatHalf; ++dy) {
+            for (int dx = -splatHalf; dx <= splatHalf; ++dx) {
+                const int x = cx + dx;
+                const int y = cy + dy;
+                if (x < 0 || x >= kWidth || y < 0 || y >= kHeight) continue;
+                unsigned char* px =
+                    &pixels[(static_cast<std::size_t>(y) * kWidth + x) * 3];
+                px[0] = 196;
+                px[1] = 164;
+                px[2] = 92;
+            }
+        }
+    }
+    out.write(reinterpret_cast<const char*>(pixels.data()),
+              static_cast<std::streamsize>(pixels.size()));
+}
+
+} // namespace
+
+TEST(GranularMpmTest, FreeFallUsesWorldSpaceKernelSupport)
+{
+    // Regression for the kernel-normalization defect: with cellSize > 1 the
+    // B-spline weights must still partition unity. The buggy kernel left a
+    // large fraction of particles with zero total weight (permanently frozen
+    // speckles) and scaled every velocity by <= 0.56 per substep.
+    constexpr float kFriction30 = 0.5235988f;
+    MpmSolver2D solver;
+    configureGranularSolver(solver, 24, 12, 720.0f, kFriction30);
+    ASSERT_EQ(solver.particleCount(), 24 * 12);
+    // Floor friction must follow the authored friction angle (tan(30deg)),
+    // not a hard-coded coefficient.
+    EXPECT_NEAR(solver.boundaryFriction(), std::tan(kFriction30), 1.0e-5);
+
+    std::vector<MpmVec2> initial;
+    initial.reserve(solver.particles().size());
+    for (const auto& particle : solver.particles()) {
+        initial.push_back(particle.pos);
+    }
+    const GranularBulkStats start = granularBulkStats(solver);
+    for (int step = 0; step < 15; ++step) {
+        solver.update(1.0f / 30.0f);
+    }
+    const GranularBulkStats fallen = granularBulkStats(solver);
+    EXPECT_EQ(fallen.nonFinite, 0);
+    EXPECT_EQ(fallen.active, 24 * 12);
+    // Ballistic centroid drop after 0.5 s at g=720 is 90 px; the attached
+    // block must get most of the way there (buggy kernel: a few px).
+    EXPECT_GT(fallen.centroidY - start.centroidY, 45.0);
+    EXPECT_GT(fallen.maxSpeed, 180.0);
+    int frozen = 0;
+    for (std::size_t i = 0; i < initial.size(); ++i) {
+        const MpmVec2 delta = solver.particles()[i].pos - initial[i];
+        if (std::hypot(delta.x, delta.y) < 0.5f) ++frozen;
+    }
+    EXPECT_EQ(frozen, 0);
+}
+
+TEST(GranularMpmTest, SettlesOnFloorDeterministically)
+{
+    constexpr float kFriction30 = 0.5235988f;
+    MpmSolver2D first;
+    MpmSolver2D second;
+    configureGranularSolver(first, 48, 24, 980.0f, kFriction30);
+    configureGranularSolver(second, 48, 24, 980.0f, kFriction30);
+    for (int step = 0; step < 240; ++step) {
+        first.update(1.0f / 30.0f);
+        second.update(1.0f / 30.0f);
+    }
+    const GranularBulkStats settled = granularBulkStats(first);
+    EXPECT_EQ(settled.nonFinite, 0);
+    EXPECT_EQ(settled.active, 48 * 24);
+    // No tunneling through the floor at y=480 (one cell of tolerance).
+    EXPECT_LE(settled.maxY, 480.0 + 7.0);
+    EXPECT_GE(settled.minY, -20.0);
+    // The pile collapsed from the 168 px seed and spread near the seed width.
+    EXPECT_LT(settled.maxY - settled.minY, 168.0);
+    EXPECT_GT(settled.maxX - settled.minX, 340.0);
+    // Motion has decayed after 8 s of settling.
+    EXPECT_LT(settled.meanSpeed, 30.0);
+    // Same-backend determinism is bit-exact (see milestone P1 contract).
+    expectSameMpmSnapshot(first.snapshot(), second.snapshot());
+}
+
+TEST(GranularMpmCaptureTest, DefaultSceneDumpsWhenRequested)
+{
+    const char* captureEnv = std::getenv("MPM_SAND_CAPTURE_DIR");
+    if (!captureEnv || !*captureEnv) {
+        GTEST_SKIP() << "set MPM_SAND_CAPTURE_DIR to dump granular captures";
+    }
+    constexpr float kFriction30 = 0.5235988f;
+    const std::filesystem::path directory =
+        std::filesystem::path(captureEnv) / "default";
+    std::filesystem::create_directories(directory);
+    std::ofstream metrics(directory / "metrics.txt");
+    MpmSolver2D solver;
+    configureGranularSolver(solver, 96, 48, 980.0f, kFriction30);
+    ASSERT_EQ(solver.particleCount(), 96 * 48);
+    const auto dump = [&](int frame) {
+        char name[32];
+        std::snprintf(name, sizeof(name), "frame_%04d.ppm", frame);
+        writeGranularPpm((directory / name).string(), solver, 2);
+        const GranularBulkStats stats = granularBulkStats(solver);
+        metrics << "frame=" << frame << " centroid=(" << stats.centroidX << ','
+                << stats.centroidY << ") aabb=(" << stats.minX << ','
+                << stats.minY << ")-(" << stats.maxX << ',' << stats.maxY
+                << ") maxSpeed=" << stats.maxSpeed
+                << " meanSpeed=" << stats.meanSpeed
+                << " inverted=" << stats.inverted
+                << " nonFinite=" << stats.nonFinite << '\n';
+        metrics.flush();
+    };
+    dump(0);
+    for (int frame = 1; frame <= 240; ++frame) {
+        solver.update(1.0f / 30.0f);
+        if (frame == 12 || frame == 22 || frame == 30 || frame == 48 ||
+            frame == 90 || frame == 150 || frame == 240) {
+            dump(frame);
+        }
+    }
+    EXPECT_EQ(granularBulkStats(solver).nonFinite, 0);
+}
+
 TEST(LiquidDeterminismTest, IdenticalInputsProduceIdenticalStates)
 {
     LiquidSolver2D a;
@@ -1503,6 +1843,204 @@ TEST(LiquidSurfaceTest, FoamOffsetMovesFoamWithoutMovingLiquidSurface)
         EXPECT_FLOAT_EQ(sourceSnapshot.triangles[i].c.y,
                         projectedSnapshot.triangles[i].c.y);
     }
+}
+
+// Physical-behavior contracts: the tests above pin determinism, snapshot
+// replay, and single-step collision/inflow behavior. The tests below pin
+// bulk water behavior over hundreds of steps (conservation, settling,
+// dam-break spreading, tilted pooling, spill-through-opening, surface
+// flattening) with directional/comparative assertions instead of exact
+// trajectories, so they stay valid across solver tuning.
+
+TEST(LiquidBehaviorTest, LongRunConservesParticlesAndStaysBounded)
+{
+    LiquidSolver2D solver;
+    configureLiquidSolver(solver);
+    solver.reset(0.35f, 0.055f);
+    const std::size_t initialCount = solver.particles().size();
+    ASSERT_GT(initialCount, 50u);
+
+    std::size_t escapedCount = 0;
+    double maximumSpeed = 0.0;
+    for (int step = 0; step < 600; ++step) {
+        solver.update(1.0f / 30.0f);
+        escapedCount += solver.takeEscapedParticles().size();
+        if (step % 30 == 29) {
+            for (const auto& particle : solver.particles()) {
+                EXPECT_TRUE(std::isfinite(particle.x));
+                EXPECT_TRUE(std::isfinite(particle.y));
+                EXPECT_TRUE(std::isfinite(particle.vx));
+                EXPECT_TRUE(std::isfinite(particle.vy));
+                EXPECT_GE(particle.x, -0.05f);
+                EXPECT_LE(particle.x, 1.05f);
+                EXPECT_LE(particle.y, 1.0f);
+                maximumSpeed = std::max(
+                    maximumSpeed,
+                    static_cast<double>(std::hypot(particle.vx, particle.vy)));
+            }
+        }
+    }
+
+    EXPECT_EQ(solver.particles().size() + escapedCount, initialCount)
+        << "particles must be conserved over a long run; escaped particles "
+           "leave only through takeEscapedParticles()";
+    EXPECT_LT(maximumSpeed, 25.0)
+        << "no particle may explode to an implausible speed";
+    const LiquidBulkStats stats = liquidBulkStats(solver.particles());
+    EXPECT_GT(stats.centroidY, 0.7)
+        << "settled water occupies the lower part of the container";
+}
+
+TEST(LiquidBehaviorTest, DamBreakCentroidMovesRightSpreadWidensAndMotionDecays)
+{
+    LiquidSolver2D solver;
+    solver.setGravity(0.0f, 1.8f);
+    solver.setViscosity(0.02f);
+    solver.setSurfaceTension(0.1f);
+    solver.setSubsteps(3);
+    solver.setSolverIterations(4);
+    solver.reset(0.0f, 0.045f);
+    // A compact block suspended over the left half; gravity alone must
+    // collapse it toward a full-width pool.
+    ASSERT_TRUE(solver.restore(
+        makeLiquidBlock(0.08f, 0.42f, 0.30f, 0.62f, 0.045f)));
+    const std::size_t initialCount = solver.particles().size();
+    ASSERT_GT(initialCount, 30u);
+    const LiquidBulkStats initialStats = liquidBulkStats(solver.particles());
+
+    double transientMeanSpeed = 0.0;
+    for (int step = 0; step < 360; ++step) {
+        solver.update(1.0f / 30.0f);
+        if (step >= 5 && step < 120) {
+            transientMeanSpeed = std::max(
+                transientMeanSpeed,
+                liquidBulkStats(solver.particles()).meanSpeed);
+        }
+    }
+    const LiquidBulkStats finalStats = liquidBulkStats(solver.particles());
+
+    EXPECT_EQ(solver.particles().size(), initialCount);
+    EXPECT_GT(transientMeanSpeed, 0.05)
+        << "the falling block must gain speed (setup sanity)";
+    EXPECT_GT(finalStats.centroidX, initialStats.centroidX + 0.12)
+        << "dam-break centroid moves from the left block toward the center";
+    EXPECT_LT(std::abs(finalStats.centroidX - 0.5),
+              std::abs(initialStats.centroidX - 0.5) * 0.6)
+        << "the pool equilibrates near the container center";
+    EXPECT_GT(finalStats.spreadX, initialStats.spreadX * 1.4)
+        << "the pool spreads wider than the initial block";
+    EXPECT_LT(finalStats.meanSpeed, transientMeanSpeed * 0.6)
+        << "bulk motion dissipates after the collapse";
+    EXPECT_GT(finalStats.centroidY, initialStats.centroidY + 0.15)
+        << "the pool settles below its suspended start";
+}
+
+TEST(LiquidBehaviorTest, TiltedGravityPoolsTowardTheDownhillSide)
+{
+    const std::array<float, 2> gravityXs{0.0f, 1.4f};
+    std::array<LiquidBulkStats, 2> allStats{};
+    std::array<double, 2> rightThirdFraction{0.0, 0.0};
+    for (std::size_t index = 0; index < gravityXs.size(); ++index) {
+        LiquidSolver2D solver;
+        solver.setGravity(gravityXs[index], 1.8f);
+        solver.setViscosity(0.12f);
+        solver.setSurfaceTension(0.25f);
+        solver.setSubsteps(3);
+        solver.setSolverIterations(4);
+        solver.reset(0.0f, 0.045f);
+        ASSERT_TRUE(solver.restore(
+            makeLiquidBlock(0.32f, 0.68f, 0.58f, 0.86f, 0.045f)));
+        for (int step = 0; step < 240; ++step) {
+            solver.update(1.0f / 30.0f);
+        }
+        allStats[index] = liquidBulkStats(solver.particles());
+        std::size_t rightCount = 0;
+        for (const auto& particle : solver.particles()) {
+            if (particle.x > 0.66f) ++rightCount;
+        }
+        rightThirdFraction[index] = solver.particles().empty()
+            ? 0.0
+            : static_cast<double>(rightCount) /
+                  static_cast<double>(solver.particles().size());
+    }
+
+    EXPECT_LT(std::abs(allStats[0].centroidX - 0.5), 0.06)
+        << "vertical gravity keeps the centered block centered (setup sanity)";
+    EXPECT_GT(allStats[1].centroidX, allStats[0].centroidX + 0.04)
+        << "sideways gravity shifts the pool downhill";
+    EXPECT_GT(rightThirdFraction[1], rightThirdFraction[0] + 0.05)
+        << "more water collects in the downhill third under tilted gravity";
+}
+
+TEST(LiquidBehaviorTest, SpillThroughSideOpeningIsCollectedAndConserved)
+{
+    LiquidSolver2D solver;
+    ASSERT_TRUE(solver.setContainerPolygon(
+        NamedVector<LiquidContainerPoint2D>{
+            ContainerName{"Test.LiquidSpillBehaviorPolygon"},
+            {{0.1f, 0.1f}, {0.9f, 0.1f}, {0.9f, 0.9f}, {0.1f, 0.9f}}},
+        1));  // The opening is the right edge at x = 0.9.
+    solver.setGravity(0.0f, 0.0f);
+    solver.setViscosity(0.0f);
+    solver.setSurfaceTension(0.0f);
+    solver.setSubsteps(2);
+    solver.setSolverIterations(1);
+    solver.reset(0.0f, 0.05f);
+    ASSERT_TRUE(solver.restore(makeLiquidBlock(
+        0.60f, 0.84f, 0.40f, 0.60f, 0.05f, 4.0f, 0.0f)));
+    const std::size_t initialCount = solver.particles().size();
+    ASSERT_GT(initialCount, 10u);
+
+    std::size_t escapedCount = 0;
+    double escapedSumX = 0.0;
+    for (int step = 0; step < 90; ++step) {
+        solver.update(1.0f / 30.0f);
+        const auto escaped = solver.takeEscapedParticles();
+        escapedCount += escaped.size();
+        for (const auto& particle : escaped) {
+            escapedSumX += particle.x;
+        }
+    }
+
+    EXPECT_EQ(solver.particles().size() + escapedCount, initialCount)
+        << "spilled particles are collected, not created or destroyed";
+    ASSERT_GT(escapedCount, initialCount / 4)
+        << "a block launched at the side opening must mostly spill out";
+    EXPECT_GT(escapedSumX / static_cast<double>(escapedCount), 0.9)
+        << "escaped particles are collected outside the opening edge";
+}
+
+TEST(LiquidBehaviorTest, StepSurfaceFlattensUnderGravity)
+{
+    LiquidSolver2D solver;
+    solver.setGravity(0.0f, 1.8f);
+    solver.setViscosity(0.12f);
+    solver.setSurfaceTension(0.25f);
+    solver.setSubsteps(3);
+    solver.setSolverIterations(4);
+    solver.reset(0.0f, 0.045f);
+    LiquidSnapshot2D initial =
+        makeLiquidBlock(0.06f, 0.94f, 0.55f, 0.87f, 0.045f);
+    // Raise the left half to create a step-shaped free surface.
+    for (auto& particle : initial.particles) {
+        if (particle.x < 0.5f) particle.y -= 0.12f;
+    }
+    ASSERT_TRUE(solver.restore(initial));
+    const float initialRoughness = liquidTopSurfaceRoughness(
+        solver.particles(), solver.particleSpacing());
+    ASSERT_GT(initialRoughness, 0.08f)
+        << "the authored step must be present (setup sanity)";
+
+    for (int step = 0; step < 240; ++step) {
+        solver.update(1.0f / 30.0f);
+    }
+    const float finalRoughness = liquidTopSurfaceRoughness(
+        solver.particles(), solver.particleSpacing());
+
+    EXPECT_LT(finalRoughness, initialRoughness * 0.7f)
+        << "gravity flattens the step surface";
+    EXPECT_LT(finalRoughness, 3.0f * solver.particleSpacing())
+        << "the settled surface is flat within a few particle rows";
 }
 
 TEST(SandSimDeterminismTest, DefaultSeedIsDeterministicAcrossInstances)

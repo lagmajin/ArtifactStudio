@@ -2,8 +2,10 @@
 
 # MILESTONE_PLUGIN_SYSTEM_COMPLETION_2026-07-25
 
+**最終更新:** 2026-11-10
+
 **ステータス:** Partial（DLL plugin loading、callback、layer factory scan、property groups を実装済み。subprocess runner、sample plugin、hot reload、runtime 検証は未完了）
-**対象:** `ArtifactCore/include/Tool/ToolMode.ixx`, `Artifact/include/Plugin/PluginLoader.ixx`, `Artifact/src/Plugin/PluginLoader.cppm`, `Artifact/include/Plugin/PluginLayerFactory.ixx`, `Artifact/src/Plugin/PluginLayerFactory.cppm`, `Artifact/src/Plugin/LayerPluginAdapter.cppm`
+**対象:** `ArtifactCore/include/Tool/ToolMode.ixx`, `Artifact/include/Plugin/PluginLoader.ixx`, `Artifact/src/Plugin/PluginLoader.cpp`, `Artifact/include/Plugin/PluginLayerFactory.ixx`, `Artifact/src/Plugin/PluginLayerFactory.cpp`, `Artifact/src/Plugin/LayerPluginAdapter.cpp`
 **位置づけ:** ArtifactCore の死にコード掃除と Plugin システムのスタブ修正
 **作成日:** 2026-07-25
 
@@ -80,10 +82,10 @@
 |----------|------|
 | `ArtifactCore/include/Tool/ToolMode.ixx` | 削除 |
 | `Artifact/include/Plugin/PluginLoader.ixx` | `PluginLoadedCallback` typedef、`setOnPluginLoaded()` API追加 |
-| `Artifact/src/Plugin/PluginLoader.cppm` | callback 実装、`loadedLibs`保持、loadSubprocessPlugin エラー改善 |
-| `Artifact/src/Plugin/PluginLayerFactory.cppm` | `scanAndRegister()` 実装。`import Artifact.Plugin.Loader` 追加 |
-| `Artifact/src/Plugin/LayerPluginAdapter.cppm` | `extraPropertyGroups()` 実装 |
-| `docs/PLUGIN_ARCHITECTURE.md` | 新規作成 |
+| `Artifact/src/Plugin/PluginLoader.cpp` | callback 実装、`loadedLibs`保持、loadSubprocessPlugin エラー改善 |
+| `Artifact/src/Plugin/PluginLayerFactory.cpp` | `scanAndRegister()` 実装。`import Artifact.Plugin.Loader` 追加 |
+| `Artifact/src/Plugin/LayerPluginAdapter.cpp` | `extraPropertyGroups()` 実装 |
+| `docs/spec/PLUGIN_ARCHITECTURE.md` | 新規作成 |
 
 ## 5. 残タスク / 将来展望
 
@@ -95,6 +97,6 @@
 
 ## 6. 関連
 
-- `docs/PLUGIN_ARCHITECTURE.md` — プラグインシステム全体アーキテクチャ文書
+- `docs/spec/PLUGIN_ARCHITECTURE.md` — プラグインシステム全体アーキテクチャ文書
 - `ArtifactCore/include/Plugin/ArtifactPluginABI.h` — C ABI 定義
-- `Artifact/src/Effects/ArtifactGlobalEffectManager.cppm` — 既存の effect plugin コンシューマ
+- `Artifact/src/Effects/ArtifactGlobalEffectManager.cpp` — 既存の effect plugin コンシューマ

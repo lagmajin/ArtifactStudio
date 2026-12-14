@@ -1,5 +1,7 @@
 # After Effects Parity P0 Starter
 
+**最終更新:** 2026-06-01
+
 > 2026-05-31
 
 ## Purpose
@@ -37,6 +39,6 @@ After Effects parity のうち、まず壊れてはいけない P0 領域だけ�
 ## Notes
 
 - これは P0 の起点だけを切り出したメモで、P1 以降を否定しない
-- 実装の判断は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
+- 実装の判断は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](../../planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
 - `Fill` / `100%` の問題は AE parity ではなく UI contract の問題として扱う
 

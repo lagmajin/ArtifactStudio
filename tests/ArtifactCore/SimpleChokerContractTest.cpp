@@ -5,7 +5,8 @@
 #include <cmath>
 #include <cstddef>
 
-import ImageProcessing.SimpleChoker;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

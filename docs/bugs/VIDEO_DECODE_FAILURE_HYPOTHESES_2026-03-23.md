@@ -1,5 +1,7 @@
 # FFmpeg フレームデコード失敗の仮説 (2026-03-23)
 
+**最終更新:** 2026-07-09
+
 ## パイプライン概要
 
 ```
@@ -170,20 +172,20 @@ B-frames の数だけパケットが必要。300 ループ以内に到達しな�
 
 | ファイル | 行 | 内容 |
 |----------|----|------|
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | 384-430 | openMedia |
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | 486-504 | seek |
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | 596-625 | getNextVideoFrame |
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | 642-694 | getVideoFrameAtFrame |
-| `ArtifactCore/src/Media/MediaPlaybackController.cppm` | 112-210 | decodeVideoFrameDirectAtFrame |
-| `ArtifactCore/src/Media/MediaSource.cppm` | 66-92 | open |
-| `ArtifactCore/src/Media/MediaSource.cppm` | 94-116 | seek |
-| `ArtifactCore/src/Media/MediaReader.cppm` | 83-88 | start |
-| `ArtifactCore/src/Media/MediaReader.cppm` | 98-103 | stop |
-| `ArtifactCore/src/Media/MediaReader.cppm` | 115-149 | readLoop |
-| `ArtifactCore/src/Media/MediaImageFrameDecoder.cppm` | 28-49 | initialize |
-| `ArtifactCore/src/Media/MediaImageFrameDecoder.cppm` | 51-79 | decodeFrame |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 232-294 | loadFromPath |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 372-415 | decodeCurrentFrame |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | 384-430 | openMedia |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | 486-504 | seek |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | 596-625 | getNextVideoFrame |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | 642-694 | getVideoFrameAtFrame |
+| `ArtifactCore/src/Media/MediaPlaybackController.cpp` | 112-210 | decodeVideoFrameDirectAtFrame |
+| `ArtifactCore/src/Media/MediaSource.cpp` | 66-92 | open |
+| `ArtifactCore/src/Media/MediaSource.cpp` | 94-116 | seek |
+| `ArtifactCore/src/Media/MediaReader.cpp` | 83-88 | start |
+| `ArtifactCore/src/Media/MediaReader.cpp` | 98-103 | stop |
+| `ArtifactCore/src/Media/MediaReader.cpp` | 115-149 | readLoop |
+| `ArtifactCore/src/Media/MediaImageFrameDecoder.cpp` | 28-49 | initialize |
+| `ArtifactCore/src/Media/MediaImageFrameDecoder.cpp` | 51-79 | decodeFrame |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 232-294 | loadFromPath |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 372-415 | decodeCurrentFrame |
 
 ## Long-Term Tracking
 

@@ -1,5 +1,7 @@
 # マイルストーン: Animation Dynamics UI Surface
 
+**ステータス:** In Progress
+
 > 2026-03-28 作成
 > 2026-08-15 現行コード監査
 
@@ -154,11 +156,11 @@ layer のダイナミクス設定を Inspector から見えるようにする。
 
 - `docs/planned/MILESTONE_ANIMATION_DYNAMICS_CORE_2026-03-28.md`
 - `docs/planned/MILESTONE_LAYER_COMPONENTS_PHYSICS_BEHAVIOR_2026-03-28.md`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ## Current Status
 

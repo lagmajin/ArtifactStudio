@@ -162,7 +162,7 @@ Image clip には既存の `isImageSequence()` と `sourcePath()` を使い、St
 
 ## 連動マイルストーン
 
-- [`MILESTONE_TIMELINE_AUDIO_LAYER_SPECIALIZATION_2026-04-23.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_TIMELINE_AUDIO_LAYER_SPECIALIZATION_2026-04-23.md)
+- [`MILESTONE_TIMELINE_AUDIO_LAYER_SPECIALIZATION_2026-04-23.md`](MILESTONE_TIMELINE_AUDIO_LAYER_SPECIALIZATION_2026-04-23.md)
   - Audio layer から先に入る具体案
 - Phase 1 execution memo is absorbed into the parent milestone
   - 共通編集を壊さない段階導入の実行版

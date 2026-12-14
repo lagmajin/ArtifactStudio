@@ -1,5 +1,7 @@
 # QADS floating 状態で純粋 QWidget 系ウィジェットが白画面になる調査レポート
 
+**最終更新:** 2026-05-28
+
 > 2026-05-22 調査
 
 ## 現象
@@ -276,6 +278,6 @@ QADS 内部の show/hide サイクルがパレット・スタイルに悪影響�
 
 ## 関連ファイル
 
-- `Artifact/src/AppMain.cppm` — `PlaybackControlWidget` の dock 生成 (L1307-1314)
-- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cppm` — 白画面対象ウィジェット
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm` — `refreshFloatingWidgetTree`, `scheduleFloatingRefresh`, `applyLazyDockSurfacePalette`
+- `Artifact/src/AppMain.cpp` — `PlaybackControlWidget` の dock 生成 (L1307-1314)
+- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cpp` — 白画面対象ウィジェット
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp` — `refreshFloatingWidgetTree`, `scheduleFloatingRefresh`, `applyLazyDockSurfacePalette`

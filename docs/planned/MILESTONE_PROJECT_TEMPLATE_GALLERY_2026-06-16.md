@@ -1,13 +1,15 @@
 # M-TEMPLATE-1 Project Template Gallery Milestone
 
+**ステータス:** Not Started
+
 作成日: 2026-06-16
 **最終更新:** 2026-08-15
 ステータス: Project Template Gallery は未実装、関連する composition／batch／viewport／variation template 部品のみ存在
-対象: `Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cppm`,
+対象: `Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cpp`,
       `Artifact/src/Widgets/Welcome/ArtifactWelcomeScreen.cppm` (将来),
-      `Artifact/src/Service/ArtifactProjectService.cppm`,
+      `Artifact/src/Service/ArtifactProjectService.cpp`,
       `Artifact/src/Service/ArtifactTemplateService.cppm` (新規),
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `ArtifactCore/src/Project/ProjectTemplate*`
 位置づけ: AE の "Save as Template" / Premiere の "Project Templates" 互換の foundation。
 
@@ -19,9 +21,9 @@
 - `docs/analysis/REPORT_APP_PERF_BOTTLENECK_2026-06-16.md` §2.2
 - `docs/analysis/MOTION_GRAPHICS_AD_PRODUCTION_THINKING_MEMO_2026-05-28.md` (テンプレ量産)
 - `docs/planned/MILESTONE_AD_PRODUCTION_ACCELERATOR_2026-05-28.md`
-- `docs/planned/MILESTONE_AD_PRODUCTION_ACCELERATOR_PHASE1_EXECUTION_2026-05-29.md`
+- `docs/archived/MILESTONE_AD_PRODUCTION_ACCELERATOR_PHASE1_EXECUTION_2026-05-29.md`
 - `docs/planned/MILESTONES_BACKLOG.md`
-- `docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`
+- `docs/archived/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`
 
 ---
 

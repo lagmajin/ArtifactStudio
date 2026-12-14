@@ -1,5 +1,7 @@
 # C# Script Engine (hostfxr + CSX) 実装マイルストーン
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-04
 **最終更新:** 2026-11-17
 **ステータス**: Phase 0〜4 実装完了（hostfxr/CSX API、Roslynブートストラップ、Script Menu、テスト基盤を追加。Unity ライクな反復セッション API も追加。ビルド・実行確認待ち）
@@ -98,7 +100,7 @@ ArtifactCore の既存スクリプトエンジンはいずれも Singleton+Pimpl
       setOutputCallback, getLastError, hasError, clearError
 ```
 
-### CSharpScriptEngine.cppm (`ArtifactCore/src/Script/CSharpScriptEngine.cppm`)
+### CSharpScriptEngine.cppm (`ArtifactCore/src/Script/CSharpScriptEngine.cpp`)
 ```
 実際の行数: 408 行
 内容:
@@ -358,7 +360,7 @@ AssemblyLoadContext 経由で依存アセンブリを解決する仕組み。C# 
 
 ### Step 2.5 — Script Menu 統合
 
-`Artifact/src/Widgets/Menu/ArtifactScriptMenu.cppm` に C# アセンブリのロード・実行メニュー項目を追加。既存の Python / AngelScript 導線に倣う。
+`Artifact/src/Widgets/Menu/ArtifactScriptMenu.cpp` に C# アセンブリのロード・実行メニュー項目を追加。既存の Python / AngelScript 導線に倣う。
 
 ---
 
@@ -488,13 +490,13 @@ bool executeScriptWithImports(const std::string& code,
 | ファイル | 変更種別 | 内容 |
 |----------|----------|------|
 | `ArtifactCore/include/Script/CSharpScriptEngine.ixx` | **既存修正** | CSX API 追加: `executeScript()` / `executeScriptFile()` / `executeScriptWithImports()` |
-| `ArtifactCore/src/Script/CSharpScriptEngine.cppm` | **既存修正** | self-import 除去、CSX 実装追加、runtimeconfig.json フォールバック、エラーハンドリング強化 |
+| `ArtifactCore/src/Script/CSharpScriptEngine.cpp` | **既存修正** | self-import 除去、CSX 実装追加、runtimeconfig.json フォールバック、エラーハンドリング強化 |
 | `ArtifactCore/include/Script/Script.ixx` | **既存修正** | `export import Script.CSharp.Engine;` 追加 |
 | `ArtifactCore/CMakeLists.txt` | **既存修正** | hostfxr 検出 + `ARTIFACT_HAS_DOTNET` define |
 | `Artifact/scripts/dotnet/Artifact.Scripting/Artifact.Scripting.csproj` | **新規** | CSX ブートストラッププロジェクト |
 | `Artifact/scripts/dotnet/Artifact.Scripting/ArtifactScriptHost.cs` | **新規** | Roslyn Scripting ホスト実装 |
 | `Artifact/scripts/dotnet/Artifact.Scripting/NativeCallbacks.cs` | **新規** | C++ コールバック用 UnmanagedCallersOnly API |
-| `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cppm` | **既存修正** | C# スクリプトメニュー項目追加 |
+| `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cpp` | **既存修正** | C# スクリプトメニュー項目追加 |
 | `tests/ArtifactCore/CSharpScriptEngineTest.cpp` | **新規** | GTest 単体テスト |
 
 ---

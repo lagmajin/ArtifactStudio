@@ -2,6 +2,8 @@
 
 # Milestone: Local AI Process Separation (UI Only)
 
+**最終更新:** 2026-11-10
+
 **Status:** Draft
 **Goal:** アプリ本体は UI シェルに寄せ、ローカル AI の実行系は別プロセスへ分離する。
 

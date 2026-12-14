@@ -45,7 +45,7 @@ Contents Viewer は image / video / 3D model を見られるようになって�
 ## 既存資産
 
 - `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp`
-- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cppm`
+- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cpp`
 - `docs/planned/MILESTONE_CONTENTS_VIEWER_EXPANSION_2026-03-27.md`
 - `docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md`
 

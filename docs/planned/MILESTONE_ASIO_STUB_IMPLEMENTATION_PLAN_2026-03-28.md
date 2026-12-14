@@ -150,7 +150,7 @@ private:
 ### 段階 2: スタブ実装（4-6h）
 
 **ファイル:**
-- `ArtifactCore/src/Audio/ASIOBackendStub.cppm`（新規）
+- `ArtifactCore/src/Audio/ASIOBackendStub.cpp`（新規）
 
 **実装:**
 ```cpp
@@ -231,7 +231,7 @@ QString ASIOBackendStub::backendName() const {
 
 **ファイル:**
 - `ArtifactCore/include/Audio/AudioRenderer.ixx`（修正）
-- `ArtifactCore/src/Audio/AudioRenderer.cppm`（修正）
+- `ArtifactCore/src/Audio/AudioRenderer.cpp`（修正）
 
 **変更:**
 ```cpp
@@ -322,7 +322,7 @@ private slots:
 | ファイル | 行数 | 内容 |
 |---------|------|------|
 | `ArtifactCore/include/Audio/ASIOBackendStub.ixx` | 40 | ASIO スタブ宣言 |
-| `ArtifactCore/src/Audio/ASIOBackendStub.cppm` | 120 | ASIO スタブ実装 |
+| `ArtifactCore/src/Audio/ASIOBackendStub.cpp` | 120 | ASIO スタブ実装 |
 | `Artifact/include/Widgets/Dialog/ArtifactAudioSettingsDialog.ixx` | 60 | 設定ダイアログ宣言 |
 | `Artifact/src/Widgets/Dialog/ArtifactAudioSettingsDialog.cppm` | 200 | 設定ダイアログ実装 |
 
@@ -331,7 +331,7 @@ private slots:
 | ファイル | 変更行数 | 内容 |
 |---------|---------|------|
 | `ArtifactCore/include/Audio/AudioRenderer.ixx` | +10 | BackendType 追加 |
-| `ArtifactCore/src/Audio/AudioRenderer.cppm` | +20 | バックエンド作成ロジック |
+| `ArtifactCore/src/Audio/AudioRenderer.cpp` | +20 | バックエンド作成ロジック |
 
 **合計:** 450 行（新規 420 行、修正 30 行）
 
@@ -496,7 +496,7 @@ class ASIOBackend : public AudioBackend {
 
 - `ArtifactCore/include/Audio/AudioBackend.ixx` - AudioBackend 定義
 - `ArtifactCore/include/Audio/WASAPIBackend.ixx` - WASAPIBackend 定義
-- `ArtifactCore/src/Audio/AudioRenderer.cppm` - AudioRenderer 実装
+- `ArtifactCore/src/Audio/AudioRenderer.cpp` - AudioRenderer 実装
 
 ---
 

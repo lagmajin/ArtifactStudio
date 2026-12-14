@@ -1,5 +1,7 @@
 # ASIO スタブバックエンド 実装レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 実装完了  
 **関連コンポーネント:** AudioBackend, WASAPIBackend, AudioRenderer
@@ -24,7 +26,7 @@
 | ファイル | 行数 | 内容 |
 |---------|------|------|
 | `ArtifactCore/include/Audio/ASIOBackendStub.ixx` | 35 | ASIO スタブ宣言 |
-| `ArtifactCore/src/Audio/ASIOBackendStub.cppm` | 95 | ASIO スタブ実装 |
+| `ArtifactCore/src/Audio/ASIOBackendStub.cpp` | 95 | ASIO スタブ実装 |
 
 **合計:** 130 行（新規）
 
@@ -35,7 +37,7 @@
 | ファイル | 追加行数 | 内容 |
 |---------|---------|------|
 | `ArtifactCore/include/Audio/AudioRenderer.ixx` | +15 | AudioBackendType 列挙型・API 追加 |
-| `ArtifactCore/src/Audio/AudioRenderer.cppm` | +50 | バックエンド作成ロジック・実装 |
+| `ArtifactCore/src/Audio/AudioRenderer.cpp` | +50 | バックエンド作成ロジック・実装 |
 
 **合計:** 65 行（追加）
 
@@ -72,7 +74,7 @@ private:
 
 ### 実装：WASAPI 委譲
 
-**実装:** `ArtifactCore/src/Audio/ASIOBackendStub.cppm`
+**実装:** `ArtifactCore/src/Audio/ASIOBackendStub.cpp`
 
 ```cpp
 class ASIOBackendStub::Impl {
@@ -119,7 +121,7 @@ enum class AudioBackendType {
 
 ### 3. バックエンド作成ファクトリ
 
-**実装:** `ArtifactCore/src/Audio/AudioRenderer.cppm`
+**実装:** `ArtifactCore/src/Audio/AudioRenderer.cpp`
 
 ```cpp
 std::unique_ptr<AudioBackend> createBackend(AudioBackendType type) {

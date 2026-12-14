@@ -1,14 +1,16 @@
 # M-FIGMA-3 Boolean Path Operations + Advanced Fill/Stroke Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-07-07
 **最終更新:** 2026-08-15
 ステータス: MergePathsのBoolean演算は実装済み、Fill／Stroke多段化と個別角丸は未完了
 対象: `ArtifactCore/include/Shape/ShapeGroup.ixx`,
-      `ArtifactCore/src/Shape/ShapeGroup.cppm`,
+      `ArtifactCore/src/Shape/ShapeGroup.cpp`,
       `ArtifactCore/include/Shape/ShapeOperator.ixx`,
       `ArtifactCore/src/Shape/MergePaths.cppm` (新規),
       `Artifact/include/Layer/ArtifactShapeLayer.ixx`,
-      `Artifact/src/Layer/ArtifactShapeLayer.cppm`
+      `Artifact/src/Layer/ArtifactShapeLayer.cpp`
 位置づけ: Figma の Boolean Operations（Union/Subtract/Intersect/Exclude）と
           Fill/Stroke の多段レイヤリングを ArtifactStudio に導入。
           既存の `ShapeOperator` インターフェースを活用し、

@@ -1,12 +1,14 @@
 # After Effects Parity Comparison Notes
 
+**最終更新:** 2026-06-01
+
 > 2026-05-30
 
 ## Summary
 
 - 外部AI による AE ライク機能不足の要約を、既存の parity gap 文書と突き合わせるための共有メモ
 - ここでは「どの項目が本当に P0 か」「何が機能不足で、何が cohesion 不足か」を区別する
-- 現行の planning は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にしつつ、この共有メモで比較観点を残す
+- 現行の planning は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](../../planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にしつつ、この共有メモで比較観点を残す
 
 ## What The External AI Said
 
@@ -52,7 +54,7 @@
 
 ## Next Steps
 
-- もし別AIに続き調査させるなら、このメモと [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](X:/Dev/ArtifactStudio/docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md) をセットで渡す
-- 実装優先度は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
+- もし別AIに続き調査させるなら、このメモと [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](../../analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md) をセットで渡す
+- 実装優先度は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](../../planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
 - 具体的な差分は `RAM preview / track matte / graph editor / text animator` の 4 本から再確認するのが効率的
 - 全体像は [AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md](AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md) に戻る

@@ -1,5 +1,7 @@
 # FidelityFX SPD Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 FidelityFX SPD の導入準備として、明示的な source mip から destination mip へ 2x2 reduction を行う compute pass を追加した。

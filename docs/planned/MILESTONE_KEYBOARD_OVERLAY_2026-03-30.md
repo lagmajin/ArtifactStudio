@@ -1,5 +1,7 @@
 # Keyboard Overlay Milestone (2026-03-30)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -21,12 +23,12 @@
 
 ## Scope
 
-- `ArtifactWidgets/src/Dialog/KeyboardOverlayDialog.cppm`
+- `ArtifactWidgets/src/Dialog/KeyboardOverlayDialog.cpp`
 - `ArtifactWidgets/include/Dialog/KeyboardOverlayDialog.ixx`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 - `Artifact/src/Widgets/Menu`
-- `Artifact/src/Service/ArtifactPlaybackShortcuts.cppm`
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
+- `Artifact/src/Service/ArtifactPlaybackShortcuts.cpp`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
 
 ## Non-Goals
 

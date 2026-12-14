@@ -1,5 +1,7 @@
 # Composition Notes / Scratchpad Milestone (2026-03-30)
 
+**最終更新:** 2026-07-29
+
 **Status:** Partial — composition/layer note editing and persistence paths are implemented; frame/marker notes, note search, and runtime verification remain pending.
 
 `Composition` や `Layer` に紐づく軽量なメモを残せるようにするマイルストーン。
@@ -15,8 +17,8 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Layer`
 - `Artifact/src/Composition`

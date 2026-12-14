@@ -28,11 +28,11 @@ After Effects の「複数プロジェクト同時編集」や、Blender の「�
 ## Scope
 
 - `Artifact/include/Widgets/ArtifactProjectManagerWidget.ixx`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 - `Artifact/include/Widgets/ArtifactMainWindow.ixx`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 - `Artifact/include/Service/ArtifactProjectService.ixx`
-- `Artifact/src/Service/ArtifactProjectService.cppm`
+- `Artifact/src/Service/ArtifactProjectService.cpp`
 - `ArtifactCore/include/Project/ArtifactProject.ixx`
 - `ArtifactCore/src/Project/ArtifactProject.cppm`
 
@@ -319,7 +319,7 @@ ProjectA のレイヤー → ProjectB にドロップ
 ## 関連ドキュメント
 
 - `docs/planned/MILESTONE_PROJECT_FILE_VALIDATION_SPELL_CHECK_2026-03-26.md` - プロジェクトファイル検証
-- `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` - アセットブラウザ改善
+- `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md` - アセットブラウザ改善
 - `docs/planned/MILESTONES_BACKLOG.md` - 全体バックログ
 - `Artifact/docs/MILESTONE_PROJECT_VIEW_2026-03-12.md` - Project View 基盤
 

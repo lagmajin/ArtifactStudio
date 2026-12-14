@@ -1,5 +1,9 @@
 # Procedural 3D Generators Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 Date: 2026-06-26
 
 Last updated: 2026-08-15
@@ -58,7 +62,7 @@ Artifactのcomposition layerとして扱えるprocedural 3D sourceを実装す�
 - Diligent mesh renderer: `ArtifactCore/include/Graphics/MeshRenderer.ixx`
 - Particle/source layer precedent: `Artifact/include/Layer/ArtifactParticleLayer.ixx`
 - Generator precedent: `Artifact/include/Generator/ArtifactParticleGenerator.ixx`
-- Composition render boundary: `docs/COMPOSITION_EDITOR_CONTRACT.md`
+- Composition render boundary: `docs/technical/COMPOSITION_EDITOR_CONTRACT.md`
 - Software/GPU render direction: `Artifact/docs/MILESTONE_M11_SOFTWARE_RENDER_PIPELINE_2026-03-11.md`
 
 ## Architecture
@@ -95,14 +99,14 @@ Core:
 Artifact:
 
 - `Artifact/include/Layer/ArtifactProcedural3DLayer.ixx`
-- `Artifact/src/Layer/ArtifactProcedural3DLayer.cppm`
+- `Artifact/src/Layer/ArtifactProcedural3DLayer.cpp`
 - `Artifact/include/Generator/ArtifactProcedural3DGenerator.ixx`
 - `Artifact/src/Generator/ArtifactProcedural3DGenerator.cppm`
 
 Renderer integration:
 
-- prefer extending existing 3D render path in `Artifact/src/Render/PrimitiveRenderer3D.cppm`
-- only touch `ArtifactCore/src/Graphics/MeshRenderer.cppm` if an existing API cannot upload generated mesh data correctly
+- prefer extending existing 3D render path in `Artifact/src/Render/PrimitiveRenderer3D.cpp`
+- only touch `ArtifactCore/src/Graphics/MeshRenderer.cpp` if an existing API cannot upload generated mesh data correctly
 - do not modify low-level D3D12 / Diligent backend setup for MVP
 
 Build registration:
@@ -261,7 +265,7 @@ Definition of Done:
 Candidate files:
 
 - `Artifact/include/Layer/ArtifactProcedural3DLayer.ixx`
-- `Artifact/src/Layer/ArtifactProcedural3DLayer.cppm`
+- `Artifact/src/Layer/ArtifactProcedural3DLayer.cpp`
 
 ### P4 - Renderer Bridge MVP
 
@@ -286,11 +290,11 @@ Definition of Done:
 
 Candidate files:
 
-- `Artifact/src/Render/PrimitiveRenderer3D.cppm`
+- `Artifact/src/Render/PrimitiveRenderer3D.cpp`
 - `Artifact/include/Render/PrimitiveRenderer3D.ixx`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ### P5 - Creation UI and Property Editing
 

@@ -1,5 +1,7 @@
 # マイルストーン: レイヤーグループ導入
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -26,14 +28,14 @@
 ## Scope
 
 - `Artifact/src/Layer/ArtifactLayerGroup.cppm`
-- `Artifact/src/Layer/ArtifactCompositionLayer.cppm`
-- `Artifact/src/Project/ArtifactProject.cppm`
+- `Artifact/src/Layer/ArtifactCompositionLayer.cpp`
+- `Artifact/src/Project/ArtifactProject.cpp`
 - `Artifact/src/Service/ArtifactProjectService.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ## Non-Goals
 

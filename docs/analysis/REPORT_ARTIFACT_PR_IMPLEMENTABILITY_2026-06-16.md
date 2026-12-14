@@ -1,5 +1,7 @@
 # ArtifactPr 実装可能性レポート — 2026-06-16
 
+**最終更新:** 2026-06-18
+
 作成日: 2026-06-16
 目的: `ArtifactPr` サブモジュール (Premiere-like α プロトタイプ) に対して、ソースコード読み込み + 違反事項スキャンで **何ができて何ができないか** を整理し、**着手しやすい実装候補** を提示する。
 調査範囲: `ArtifactPr/src/`, `ArtifactPr/include/` の `.cppm` / `.ixx`。
@@ -32,14 +34,14 @@
 
 | ファイル | 行数 |
 |---|---:|
-| `ArtifactPr/src/ArtifactPrEditorEngine.cppm` | **1460** |
-| `ArtifactPr/src/ArtifactPrMainWindow.cppm` | **2108** |
-| `ArtifactPr/src/ArtifactPrDemoData.cppm` | 45 |
-| `ArtifactPr/src/ExportDialog.cppm` | 92 |
-| `ArtifactPr/src/MediaPanel.cppm` | 95 |
-| `ArtifactPr/src/ProjectPanel.cppm` | 55 |
-| `ArtifactPr/src/TransportBarWidget.cppm` | 166 |
-| `ArtifactPr/src/VideoPlayerWidget.cppm` | 50 |
+| `ArtifactPr/src/ArtifactPrEditorEngine.cpp` | **1460** |
+| `ArtifactPr/src/ArtifactPrMainWindow.cpp` | **2108** |
+| `ArtifactPr/src/ArtifactPrDemoData.cpp` | 45 |
+| `ArtifactPr/src/ExportDialog.cpp` | 92 |
+| `ArtifactPr/src/MediaPanel.cpp` | 95 |
+| `ArtifactPr/src/ProjectPanel.cpp` | 55 |
+| `ArtifactPr/src/TransportBarWidget.cpp` | 166 |
+| `ArtifactPr/src/VideoPlayerWidget.cpp` | 50 |
 | **合計** | **~4071 行** |
 
 ### 2.2 パターン
@@ -181,19 +183,19 @@ ArtifactPr/
 - 現状: `QMediaPlayer` ベース (system decoder 任せ)
 - 改善: `QAbstractVideoSurface` ベースでフレーム取得 → custom paint
 - 利点: GPU preview / scrub frame accuracy / color space control / GPU sync
-- 触る: `ArtifactPr/src/VideoPlayerWidget.cppm` (再設計)
+- 触る: `ArtifactPr/src/VideoPlayerWidget.cpp` (再設計)
 
 #### A-2. **M-PR-THUMB-1 Thumbnail 生成** (1〜2 day)
 
 - 現状: Media panel に file 名のみ
 - 改善: ffmpeg / Qt AVF 経由で 1 frame 抽出 → 縮小 → cache
-- 触る: `ArtifactPr/src/MediaPanel.cppm` + 新規 `MediaThumbnailer.{ixx,cppm}`
+- 触る: `ArtifactPr/src/MediaPanel.cpp` + 新規 `MediaThumbnailer.{ixx,cppm}`
 
 #### A-3. **M-PR-EDIT-1 NLE 編集 (Slip / Slide / Ripple / Trim / Insert / Overwrite)** (1〜3 week)
 
 - 現状: Cut / Copy / Paste の ID ベースのみ
 - 改善: clip 端編集 / 3 mode 編集 / sync lock / linked selection
-- 触る: `ArtifactPr/src/ArtifactPrEditorEngine.cppm` (新規 `EditCommand` 追加) + `ArtifactPr/src/ArtifactPrMainWindow.cppm` (Timeline UI 拡張)
+- 触る: `ArtifactPr/src/ArtifactPrEditorEngine.cpp` (新規 `EditCommand` 追加) + `ArtifactPr/src/ArtifactPrMainWindow.cpp` (Timeline UI 拡張)
 - 重要度: **NLE の中核機能**
 
 ### 5.2 Phase B: 中期 (1 sprint)
@@ -355,11 +357,11 @@ ArtifactPr/
 
 | ファイル | 種類 |
 |---|---|
-| `ArtifactPr/src/ArtifactPrEditorEngine.cppm` | 変更 (EditCommand / Multi-cam / RenderQueue 追加) |
-| `ArtifactPr/src/ArtifactPrMainWindow.cppm` | 変更 (Timeline UI 拡張、setStyleSheet 修正) |
-| `ArtifactPr/src/VideoPlayerWidget.cppm` | 変更 (QAbstractVideoSurface 化、setStyleSheet 修正) |
-| `ArtifactPr/src/MediaPanel.cppm` | 変更 (Thumbnail 表示) |
-| `ArtifactPr/src/ExportDialog.cppm` | 変更 (Render Queue 起動) |
+| `ArtifactPr/src/ArtifactPrEditorEngine.cpp` | 変更 (EditCommand / Multi-cam / RenderQueue 追加) |
+| `ArtifactPr/src/ArtifactPrMainWindow.cpp` | 変更 (Timeline UI 拡張、setStyleSheet 修正) |
+| `ArtifactPr/src/VideoPlayerWidget.cpp` | 変更 (QAbstractVideoSurface 化、setStyleSheet 修正) |
+| `ArtifactPr/src/MediaPanel.cpp` | 変更 (Thumbnail 表示) |
+| `ArtifactPr/src/ExportDialog.cpp` | 変更 (Render Queue 起動) |
 | `ArtifactPr/include/Audio/*.ixx` | 新規 (Audio engine 群) |
 | `ArtifactPr/include/Render/*.ixx` | 新規 (Render queue / batch export) |
 | `ArtifactPr/include/MultiCam/*.ixx` | 新規 (Multi-cam source group) |

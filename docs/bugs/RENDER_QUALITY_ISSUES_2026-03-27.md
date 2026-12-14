@@ -1,5 +1,7 @@
 # レンダーキュー画質低下の原因 (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 ロスの少ないコーデック（ProRes等）でも出力画質が荒い。
@@ -195,9 +197,9 @@ args << "-c:v" << mapCodecName(job.codec)  // job.codec に応じたコーデッ
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 279-306 | buildNativeVideoSettings — 品質パラメータ未設定 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 340-349 | PipeFFmpegExeBackend::open — 設定無視 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 308-316 | qImageToImageF32x4RGBA |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 1170-1218 | renderSingleFrameComposition |
-| `ArtifactCore/src/Image/FFmpegEncoder.cppm` | 128-180 | FFmpegEncoder::open — コーデック設定 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 279-306 | buildNativeVideoSettings — 品質パラメータ未設定 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 340-349 | PipeFFmpegExeBackend::open — 設定無視 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 308-316 | qImageToImageF32x4RGBA |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 1170-1218 | renderSingleFrameComposition |
+| `ArtifactCore/src/Image/FFmpegEncoder.cpp` | 128-180 | FFmpegEncoder::open — コーデック設定 |
 | `ArtifactCore/include/Video/FFMpegEncoder.ixx` | 17-32 | FFmpegEncoderSettings 構造体 |

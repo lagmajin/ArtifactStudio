@@ -85,15 +85,15 @@
 ### Core / Renderer
 
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `ArtifactCore/include/Frame/FrameDebug.ixx`
 
 ### App / Diagnostics
 
-- `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cppm`
-- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cppm`
-- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cpp`
+- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cpp`
+- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ### Future UI Surface
 
@@ -150,7 +150,7 @@
 
 - [`MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md`](../done/MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md)
 - [`MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_PHASE1_TRIAGE_2026-04-30.md`](../done/MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_PHASE1_TRIAGE_2026-04-30.md)
-- [`MILESTONE_HARNESS_ENGINEERING_2026-05-12.md`](./MILESTONE_HARNESS_ENGINEERING_2026-05-12.md)
+- [`MILESTONE_HARNESS_ENGINEERING_2026-05-12.md`](../archived/MILESTONE_HARNESS_ENGINEERING_2026-05-12.md)
 - [`../technical/HARNESS_ENGINEERING_PRINCIPLES_2026-05-12.md`](../technical/HARNESS_ENGINEERING_PRINCIPLES_2026-05-12.md)
 - [`../technical/DEBUG_RENDER_HARNESS_SMOKE_CHECKLIST_2026-04-30.md`](../technical/DEBUG_RENDER_HARNESS_SMOKE_CHECKLIST_2026-04-30.md)
 - [`../technical/DEBUG_RENDER_HARNESS_REPORT_TEMPLATE_2026-04-30.md`](../technical/DEBUG_RENDER_HARNESS_REPORT_TEMPLATE_2026-04-30.md)

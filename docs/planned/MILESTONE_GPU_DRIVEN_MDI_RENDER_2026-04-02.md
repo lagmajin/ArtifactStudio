@@ -184,7 +184,7 @@ GPU-driven path は、対象 scene で CPU preparation / submission を削減し
 - `docs/planned/MILESTONE_RENDER_PATH_DECOMPOSITION_2026-03-31.md`
 - `docs/planned/MILESTONE_RENDER_QUEUE_2026-03-22.md`
 - `docs/planned/MILESTONE_DILIGENT_LOW_LEVEL_API_2026-04-01.md`
-- `docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
+- `docs/archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
 
 ## Current Status
 

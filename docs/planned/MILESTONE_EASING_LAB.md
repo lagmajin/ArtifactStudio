@@ -1,5 +1,7 @@
 # MILESTONE: EasingLab — Easing Comparison Tool
 
+**ステータス:** In Progress
+
 **日付**: 2026-04-21（統合+実装詳細化: 2026-08-04）
 **最終更新:** 2026-08-15
 **統合元**: `MILESTONE_EASING_LAB_*` 7ファイル
@@ -11,9 +13,9 @@
 
 | コンポーネント | ファイル | 状態 |
 |---------------|---------|------|
-| `EasingCurveUtil` | `ArtifactCore/src/Animation/EasingCurveUtil.cppm` | ✅ 実装済み |
+| `EasingCurveUtil` | `ArtifactCore/src/Animation/EasingCurveUtil.cpp` | ✅ 実装済み |
 | `EasingCandidate` カタログ | `defaultEasingCandidates()` | ✅ 6 preset 実装済み |
-| `EasingPreviewWidget` | `Artifact/src/Widgets/Timeline/EasingLabWidget.cppm` | ✅ 曲線+marker 描画 |
+| `EasingPreviewWidget` | `Artifact/src/Widgets/Timeline/EasingLabWidget.cpp` | ✅ 曲線+marker 描画 |
 | `EasingLabDialog` | 同上 | ✅ grid 表示、scrub 同期 |
 | Apply 導線 | `ArtifactTimelineWidget.cppm` + `ArtifactAnimationMenu.cppm` | ✅ `Ease+` button、Animation menu |
 | Undo/Redo | `ApplyInterpolationCommand` | ✅ before/after state 保存 |
@@ -42,7 +44,7 @@ cmake --build build_j_vs18 --target Artifact
 
 `EasingCurveUtil` の各 easing 関数を t=0.0, 0.5, 1.0 で評価し、期待値と比較する。
 
-テスト対象関数（`ArtifactCore/src/Animation/EasingCurveUtil.cppm` の `evaluateEasing()` 等）:
+テスト対象関数（`ArtifactCore/src/Animation/EasingCurveUtil.cpp` の `evaluateEasing()` 等）:
 
 | Preset | t=0.0 | t=0.5 期待値 | t=1.0 |
 |--------|-------|-------------|-------|

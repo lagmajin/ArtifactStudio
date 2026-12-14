@@ -1,5 +1,7 @@
 # PCF Shadow Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 TheRealMJP/Shadows を参考に、独立した 3x3 PCF shadow resolve pass を追加した。

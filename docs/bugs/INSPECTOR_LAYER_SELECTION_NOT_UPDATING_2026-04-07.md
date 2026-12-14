@@ -1,7 +1,9 @@
 # 調査報告書: インスペクターがレイヤー選択に反応しない問題
 
+**最終更新:** 2026-04-06
+
 **調査日**: 2026-04-07  
-**対象ファイル**: `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`  
+**対象ファイル**: `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`  
 **報告者**: Copilot
 
 ---

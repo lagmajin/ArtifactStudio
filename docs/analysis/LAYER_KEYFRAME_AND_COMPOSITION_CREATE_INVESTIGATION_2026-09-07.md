@@ -71,7 +71,7 @@
 
 ### 環境依存パスの整理
 
-`Artifact/src/AppMain.cppm` に残っていた hostfxr のトレース出力先と DLL 検索先の個人環境依存パスを、TempLocation と実行ファイル配置ディレクトリから解決するように変更した。ログ・実機確認は未実施。
+`Artifact/src/AppMain.cpp` に残っていた hostfxr のトレース出力先と DLL 検索先の個人環境依存パスを、TempLocation と実行ファイル配置ディレクトリから解決するように変更した。ログ・実機確認は未実施。
 
 ## 検証状況・次の確認
 

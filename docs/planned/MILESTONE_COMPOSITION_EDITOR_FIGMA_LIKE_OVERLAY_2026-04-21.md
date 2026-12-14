@@ -59,11 +59,11 @@
 
 ## Target Files
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`
-- `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cppm`
-- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`
+- `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cpp`
+- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cpp`
 
 ## Related Docs
 

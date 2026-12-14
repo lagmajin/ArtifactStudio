@@ -1,15 +1,17 @@
 # BUG FIX: Playhead Ghost / AICloud Repaint / GPU Text DPR Distortion
 
+**最終更新:** 2026-04-19
+
 **Date:** 2026-04-19  
 **Commit:** `2a41950` (Artifact), `49dd4ec` (ArtifactStudio parent)  
 **Files changed:**
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
-- `Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm`
+- `Artifact/src/Widgets/AI/ArtifactAICloudWidget.cpp`
 - `Artifact/include/Render/RenderCommandBuffer.ixx`
 - `Artifact/include/Render/PrimitiveRenderer2D.ixx`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `Artifact/src/Render/DiligentImmediateSubmitter.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `Artifact/src/Render/DiligentImmediateSubmitter.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
 
 ---
 

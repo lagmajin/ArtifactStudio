@@ -97,7 +97,7 @@
 - **未検証:** 鉛筆画・版画風の既存実装は検索範囲で未確認（着手時に再監査）。品質 gate は未設定。
 
 ## 2026-11-17: 新規画像R&D候補の着手状況と重複の見取り図
-- **関連:** `docs/planned/MILESTONE_NEW_IMAGE_RND_IDEAS_2026-11-16.md`、`docs/planned/IMAGE_RND_PRIORITY_PORTFOLIO_2026-11-16.md`、`tools/LensFlareLab/`、`ArtifactCore/include/ImageProcessing/AnamorphicFlare.ixx`、`docs/planned/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md`。
+- **関連:** `docs/planned/MILESTONE_NEW_IMAGE_RND_IDEAS_2026-11-16.md`、`docs/planned/IMAGE_RND_PRIORITY_PORTFOLIO_2026-11-16.md`、`tools/LensFlareLab/`、`ArtifactCore/include/ImageProcessing/AnamorphicFlare.ixx`、`docs/archived/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md`。
 - **確認できた事実:** 新規画像R&D候補20案のうち1〜14は初期資産（ObjectRemovalLab / ImageCorrectionSuite / RetroImageLab / ColorMatchLab 等）があり、未着手は15〜20。アナモルフィック／レンズフレアは LensFlareLab、GlowLab の light leak、Core `AnamorphicFlare`、Artifact `ArtifactCinematicLensFlareEffect` と既存研究が十分あり「新規」候補からは外れる。`AnisotropicFlowBlur` は実装済みだが `watercolor` preset は未実装（2026-07-25 監査）。
 - **価値または懸念:** テーマ選定時にこの見取り図がないと、既存研究と重複したラボを量産しやすい。水彩画風変換（候補15）は方向場・紙目・減色の既存資産を再利用できるが、正解画像と素材ライセンスが評価の初期壁になる。
 - **次に確認すべきこと:** `experiments/WatercolorLab/EVALUATION_PLAN.md` の gate を RD0 baseline 取得後に固定し、ライセンス確認済みの実水彩参照を追加できるか判断する。

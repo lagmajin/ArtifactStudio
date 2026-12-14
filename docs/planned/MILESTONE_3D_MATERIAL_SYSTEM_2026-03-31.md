@@ -460,8 +460,8 @@ Material を GPU shader で使用する。
 
 - `ArtifactCore/include/Material/Material3D.ixx`
 - `ArtifactCore/src/Material/Material3D.cppm`
-- `Artifact/src/Layer/Artifact3DModelLayer.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Layer/Artifact3DModelLayer.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ## Recommended Order
 

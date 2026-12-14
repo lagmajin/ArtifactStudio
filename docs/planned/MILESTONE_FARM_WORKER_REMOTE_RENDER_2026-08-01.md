@@ -1,9 +1,13 @@
 # リモートレンダーファームワーカー 実装マイルストーン
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 **日付**: 2026-08-01（修正）
 **最終更新**: 2026-08-15
 **現状**: ファーム基盤と外部レンダラー実行は実装済み。**Artifact 内のコンポジションを直接ロードして描画する方式、GPU ヘッドレス初期化、実機での分散結果検証は未完了**。
-**発見箇所**: `Artifact/src/Worker/FarmWorkerMain.cppm`
+**発見箇所**: `Artifact/src/Worker/FarmWorkerMain.cpp`
 **狙い**: 実際のレンダリングパイプラインを接続し、分散レンダリングを完成させる
 
 ---
@@ -231,7 +235,7 @@ CMake Target: FarmWorker
 
 ### 実装済み
 
-- `Artifact/src/Worker/FarmWorkerMain.cppm` は、割り当てられたフレーム範囲を受け取り、`renderPayload` をパス変換して一時 JSON に書き出し、`rendererExecutable --job <file>` を起動する実処理になっている。従って、旧記載の「何もレンダリングせず即座に完了報告」は現行コードには当てはまらない。
+- `Artifact/src/Worker/FarmWorkerMain.cpp` は、割り当てられたフレーム範囲を受け取り、`renderPayload` をパス変換して一時 JSON に書き出し、`rendererExecutable --job <file>` を起動する実処理になっている。従って、旧記載の「何もレンダリングせず即座に完了報告」は現行コードには当てはまらない。
 - Worker は GPU/CPU/プラグイン/OCIO/パス変換などの capability と環境上書きを登録でき、ジョブ／フレーム timeout、リトライと指数バックオフ、終了コード確認、単一出力・連番出力の存在検証、フレーム単位の成功／失敗／進捗／ログ報告を持つ。
 - `RenderFarmMaster` / `RenderFarmWorker` / `CheckpointStore` は、リモートスライス、進捗集計、ジョブ履歴、チェックポイント保存、再試行・通知の基盤を提供している。
 

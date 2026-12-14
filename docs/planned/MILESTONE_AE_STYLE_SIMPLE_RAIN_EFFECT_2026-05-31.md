@@ -1,5 +1,7 @@
 # Milestone: AE-Style Simple Rain Effect
 
+**ステータス:** In Progress
+
 > 2026-05-31
 
 **最終更新:** 2026-08-15
@@ -127,14 +129,14 @@
 
 ## Likely Touch Points
 
-- [ArtifactParticleLayer.cppm](X:/Dev/ArtifactStudio/Artifact/src/Layer/ArtifactParticleLayer.cppm)
-- [ArtifactIRenderer.cppm](X:/Dev/ArtifactStudio/Artifact/src/Render/ArtifactIRenderer.cppm)
-- [ArtifactCompositionRenderController.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm)
-- [ArtifactCompositionEditor.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm)
+- [ArtifactParticleLayer.cppm](../../Artifact/src/Layer/ArtifactParticleLayer.cpp)
+- [ArtifactIRenderer.cppm](../../Artifact/src/Render/ArtifactIRenderer.cpp)
+- [ArtifactCompositionRenderController.cppm](../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp)
+- [ArtifactCompositionEditor.cppm](../../Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp)
 - [ArtifactRenderLayerWidgetv2.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm)
 
 ## Related
 
-- [MILESTONE_VFX_PARTICLE_FLUID_2026-03-30.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_VFX_PARTICLE_FLUID_2026-03-30.md)
-- [MILESTONE_PARTICLE_RENDER_PATH_STABILIZATION_2026-04-21.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_PARTICLE_RENDER_PATH_STABILIZATION_2026-04-21.md)
-- [MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)
+- [MILESTONE_VFX_PARTICLE_FLUID_2026-03-30.md](MILESTONE_VFX_PARTICLE_FLUID_2026-03-30.md)
+- [MILESTONE_PARTICLE_RENDER_PATH_STABILIZATION_2026-04-21.md](../../Artifact/docs/MILESTONE_PARTICLE_RENDER_PATH_STABILIZATION_2026-04-21.md)
+- [MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md](../archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md)

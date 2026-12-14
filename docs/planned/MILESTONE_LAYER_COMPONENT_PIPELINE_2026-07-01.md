@@ -2,6 +2,8 @@
 
 # Layer Component Pipeline / Simulation Contract (2026-07-01)
 
+**最終更新:** 2026-11-10
+
 **ステータス:** In Progress
 
 レイヤーコンポーネントの `cloner / layout / crowd / physics / fracture / emit / simulation` を、
@@ -29,7 +31,7 @@
   - `applyLayoutComponent()`
   - `applyCrowdComponent()`
   - `applyInstanceCollisionComponent()`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
   - builtin component descriptor 同期
   - layer property 側とのブリッジ
 
@@ -313,7 +315,7 @@ state owner は layer 単体ではなく composition/session 側に寄せる。
 
 - `Artifact/include/Layer/ArtifactLayerComponentSystem.ixx`
 - `Artifact/include/Layer/ArtifactCloneEffectSupport.ixx`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 - `ArtifactCore/include/Core/SimulationSystem.ixx`
 - `docs/planned/IMPLEMENTATION_ANIMATION_PHYSICS_2026-03-22.md`
-- `docs/planned/EDITOR_RENDER_RULES.md`
+- `docs/technical/EDITOR_RENDER_RULES.md`

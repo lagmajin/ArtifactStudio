@@ -31,8 +31,8 @@ Composition Viewport / Render Queue の描画パス削減ポイントを整理�
 
 ### 対象
 
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - レイヤーパイプラインの描画前判定
 
 ### 判定

@@ -1,5 +1,7 @@
 # MILESTONE: Shape Layer Enhancement
 
+**最終更新:** 2026-06-25
+
 **Date**: 2026-04-28 / 2026-06-24 完了
 **Status**: ✅ Complete
 **Priority**: High

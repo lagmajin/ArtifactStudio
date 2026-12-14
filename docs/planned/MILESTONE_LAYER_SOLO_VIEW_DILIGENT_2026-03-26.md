@@ -1,5 +1,7 @@
 # Layer Solo View (Diligent) Milestone
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 2026-08-15 現行コード監査
@@ -48,11 +50,11 @@ v1 では、少なくとも次の表示・切替を備える。
 
 ## Scope
 
-- `Artifact/src/Widgets/Render/ArtifactRenderLayerEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactRenderLayerEditor.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `ArtifactCore/src/UI/RotoMaskEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `ArtifactCore/src/UI/RotoMaskEditor.cpp`
 - `ArtifactCore/include/UI/RotoMaskEditor.ixx`
 
 ## Non-Goals

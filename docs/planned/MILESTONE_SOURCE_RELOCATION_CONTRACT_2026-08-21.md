@@ -137,9 +137,9 @@ projectを別ディレクトリへ移動した場合でも、静止画・連番�
 
 ## 主な実装候補
 
-- `Artifact/src/Service/ArtifactProjectService.cppm`
-- `Artifact/src/Layer/ArtifactImageLayer.cppm`
-- `ArtifactCore/src/Asset/AssetManager.cppm`
+- `Artifact/src/Service/ArtifactProjectService.cpp`
+- `Artifact/src/Layer/ArtifactImageLayer.cpp`
+- `ArtifactCore/src/Asset/AssetManager.cpp`
 - project exporter／importer と source registry の保存境界
 - `docs/planned/MILESTONES_BACKLOG.md` の `WALK-IMG-1`
 

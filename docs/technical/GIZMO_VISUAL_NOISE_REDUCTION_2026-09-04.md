@@ -11,7 +11,7 @@
 
 ## 概要
 
-`Artifact/src/Widgets/Render/TransformGizmo.cppm` の視覚ノイズ削減を
+`Artifact/src/Widgets/Render/TransformGizmo.cpp` の視覚ノイズ削減を
 `docs/technical/GIZMO_IMPLEMENTATION_STATUS_2026-04-10.md` の改善候補に従って実施。
 
 **変更統計:** `1 file changed, 22 insertions(+), 41 deletions(-)` (`Artifact` commit `dac0ab67`)
@@ -76,6 +76,6 @@
 
 ## 確認範囲
 
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`
 - `Artifact/include/Widgets/Render/TransformGizmo.ixx` (未変更)
 - 関連 GIZMO_IMPLEMENTATION_STATUS / GIZMO_2D_3D_CAMERA_COORDINATE_CONTRACT 文書

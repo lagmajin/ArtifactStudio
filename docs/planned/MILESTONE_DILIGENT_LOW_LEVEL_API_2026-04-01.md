@@ -117,7 +117,7 @@
 
 ### 実装ファイル
 - `Artifact/include/Render/DiligentImmediateSubmitter.ixx` (新規フィールド)
-- `Artifact/src/Render/DiligentImmediateSubmitter.cppm` (全 submit* 関数)
+- `Artifact/src/Render/DiligentImmediateSubmitter.cpp` (全 submit* 関数)
 
 ---
 
@@ -203,13 +203,13 @@ Phase 7c: Rename & Interface Cleanup
 | ファイル | 内容 |
 |---------|------|
 | `Artifact/include/Render/DiligentImmediateSubmitter.ixx` | submit クラス定義 |
-| `Artifact/src/Render/DiligentImmediateSubmitter.cppm` | 全描画実装 |
+| `Artifact/src/Render/DiligentImmediateSubmitter.cpp` | 全描画実装 |
 | `Artifact/include/Render/RenderCommandBuffer.ixx` | DrawPacket variant 定義 |
 | `Artifact/include/Render/IRenderSubmitter.ixx` | submit インターフェース |
 | `Artifact/include/Render/PrimitiveRenderer2D.ixx` | 2D プリミティブ API |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | CommandBuffer への記録 |
-| `Artifact/src/Render/PrimitiveRenderer3D.cppm` | 3D プリミティブ API |
-| `Artifact/src/Render/ShaderManager.cppm` | PSO/SRB 管理 |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | CommandBuffer への記録 |
+| `Artifact/src/Render/PrimitiveRenderer3D.cpp` | 3D プリミティブ API |
+| `Artifact/src/Render/ShaderManager.cpp` | PSO/SRB 管理 |
 | `Artifact/include/Render/DiligentDeviceManager.ixx` | `immediateContext()` / `deferredContext()` |
 
 ---

@@ -66,9 +66,9 @@ Contents Viewer の waveform／spectrum 解析が固定 44.1kHz を使ってい�
 
 | ファイル | 内容 |
 |---------|------|
-| `ArtifactCore/src/Audio/AudioRingBuffer.cppm` | オーディオデータ |
+| `ArtifactCore/src/Audio/AudioRingBuffer.cpp` | オーディオデータ |
 | `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` | タイムライン描画 |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 再生エンジン |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 再生エンジン |
 
 ## 次の実装スライス: Composition Viewport Overlay
 

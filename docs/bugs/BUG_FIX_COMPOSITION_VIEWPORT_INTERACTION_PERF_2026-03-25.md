@@ -1,5 +1,7 @@
 # Composition Viewport 操作もたつき軽減 (2026-03-25)
 
+**最終更新:** 2026-03-25
+
 ## 対象
 
 - `ArtifactCompositionEditor`
@@ -105,8 +107,8 @@ wheel は離散入力なので、controller 側で 120ms の single-shot timer �
 ## 変更ファイル
 
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ## 検証メモ
 

@@ -1,5 +1,7 @@
 # マイルストーン: Background Utility Worker Process
 
+**ステータス:** In Progress
+
 > 2026-04-22 作成
 
 **最終更新:** 2026-08-15

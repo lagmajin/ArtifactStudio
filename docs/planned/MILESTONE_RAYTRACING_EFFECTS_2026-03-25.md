@@ -2,6 +2,8 @@
 
 # Milestone: レイトレ系エフェクト段階導入 (2026-03-25)
 
+**最終更新:** 2026-11-10
+
 **Status:** Not Started
 **Goal:** AE風コンポジタに「軽量で実用的なレイトレ系表現」を段階導入。
 常時はラスタ（高速）、必要時のみ RT/近似で品質を上げる。
@@ -51,13 +53,13 @@ Composite();                            // 既存コンポジット
 | Wicked Engine の ssr_raytraceCS.hlsl | ✅ 継承済み | `shaders/ssr_raytraceCS.hlsl` |
 | Wicked Engine の ssr_raytraceCS_cheap.hlsl | ✅ 継承済み | `shaders/ssr_raytraceCS_cheap.hlsl` |
 | Wicked Engine の raytracingHF.hlsli | ✅ 継承済み | `shaders/raytracingHF.hlsli` |
-| Diligent ComputePipeline | ✅ 利用可能 | `ArtifactCore/src/Graphics/Compute.cppm` |
+| Diligent ComputePipeline | ✅ 利用可能 | `ArtifactCore/src/Graphics/Compute.cpp` |
 | ComputeExecutor | ✅ 完成 | `ArtifactCore/include/Graphics/Shader/Compute/Compute.ixx` |
-| LayerBlendPipeline (Compute パターン) | ✅ 完成 | `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm` |
-| GpuContext | ✅ 完成 | `ArtifactCore/src/Graphics/GPUComputeContext.cppm` |
+| LayerBlendPipeline (Compute パターン) | ✅ 完成 | `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp` |
+| GpuContext | ✅ 完成 | `ArtifactCore/src/Graphics/GPUComputeContext.cpp` |
 | ArtifactIRenderer | ✅ 完成 | `Artifact/include/Render/ArtifactIRenderer.ixx` |
-| PrimitiveRenderer2D | ✅ 完成 | `Artifact/src/Render/PrimitiveRenderer2D.cppm` |
-| TextureBundle (RTV/SRV/UAV) | ✅ 完成 | `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` |
+| PrimitiveRenderer2D | ✅ 完成 | `Artifact/src/Render/PrimitiveRenderer2D.cpp` |
+| TextureBundle (RTV/SRV/UAV) | ✅ 完成 | `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` |
 
 ---
 
@@ -358,7 +360,7 @@ Quality autoQuality() {
 | `ArtifactCore/include/Graphics/Shader/Compute/RTShadowPass.ixx` (新規) | RT シャドウパス |
 | `ArtifactCore/src/Graphics/RTShadowPass.cppm` (新規) | RT シャドウ実装 |
 | `ArtifactCore/include/Graphics/QualityController.ixx` (新規) | 品質切替 |
-| `Artifact/src/Widgets/ArtifactInspectorWidget.cppm` (拡張) | エフェクト UI |
+| `Artifact/src/Widgets/ArtifactInspectorWidget.cpp` (拡張) | エフェクト UI |
 
 ---
 
@@ -389,10 +391,10 @@ Quality autoQuality() {
 | `Artifact/shaders/ssr_raytraceCS.hlsl` | - | SSR CS（Wicked Engine 継承） |
 | `Artifact/shaders/ssr_raytraceCS_cheap.hlsl` | - | SSR 低品質版（Wicked Engine 継承） |
 | `Artifact/shaders/ssr_raytraceCS_earlyexit.hlsl` | - | SSR 早期終了版（Wicked Engine 継承） |
-| `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm` | 1-177 | Compute パス実装パターン（参考） |
-| `ArtifactCore/src/Graphics/Compute.cppm` | 1-131 | ComputeExecutor（参考） |
-| `ArtifactCore/src/Graphics/GPUComputeContext.cppm` | 1-162 | GpuContext（参考） |
-| `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` | 1-247 | TextureBundle（参考） |
+| `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp` | 1-177 | Compute パス実装パターン（参考） |
+| `ArtifactCore/src/Graphics/Compute.cpp` | 1-131 | ComputeExecutor（参考） |
+| `ArtifactCore/src/Graphics/GPUComputeContext.cpp` | 1-162 | GpuContext（参考） |
+| `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` | 1-247 | TextureBundle（参考） |
 
 ## Static Audit (2026-07-25)
 
@@ -402,8 +404,8 @@ Quality autoQuality() {
 
 確認対象:
 
-- `ArtifactCore/src/Graphics/RayTracingManager.cppm`
-- `ArtifactCore/src/Render/GPURayTracer.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `Artifact/src/Render/DiligentDeviceManager.cppm`
+- `ArtifactCore/src/Graphics/RayTracingManager.cpp`
+- `ArtifactCore/src/Render/GPURayTracer.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `Artifact/src/Render/DiligentDeviceManager.cpp`
 - `Artifact/App/shaders/`

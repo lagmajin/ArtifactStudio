@@ -1,5 +1,7 @@
 # Composition Editor (Diligent) Performance Investigation
 
+**最終更新:** 2026-06-17
+
 **Date**: 2026-06-16
 **Author**: CommandCode (dev/commandcode-2026-06-16 worktree)
 **Scope**: Composition Editor viewport 描画と per-layer 合成経路 (Diligent バックエンド) の計測可能性と改善ポイントの整理
@@ -219,11 +221,11 @@ AE 風 20 テクニックのうち、コンポジションレイヤーループ�
 
 | 役割 | パス |
 |---|---|
-| 描画ループ | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` (特に 7601-7724) |
-| レイヤー描画 dispatch | `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm` (104, 610-794) |
-| 低レイヤ API | `Artifact/src/Render/ArtifactIRenderer.cppm` (1486-1520, 1583-1688, 2129-2150, 225-235) |
-| Sprite cache | `Artifact/src/Render/PrimitiveRenderer2D.cppm` (30-72, 1000-1095, 165-180) |
-| Layer pipeline | `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` |
+| 描画ループ | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` (特に 7601-7724) |
+| レイヤー描画 dispatch | `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp` (104, 610-794) |
+| 低レイヤ API | `Artifact/src/Render/ArtifactIRenderer.cpp` (1486-1520, 1583-1688, 2129-2150, 225-235) |
+| Sprite cache | `Artifact/src/Render/PrimitiveRenderer2D.cpp` (30-72, 1000-1095, 165-180) |
+| Layer pipeline | `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` |
 | Blend shader | `ArtifactCore/src/Render/LayerBlendComputeShader.ixx` (18 blend modes) |
 | 描画統計 | `Artifact/include/Frame/FrameDebug.ixx:32-39` |
 | Profiler | `ArtifactCore/include/Utils/PerformanceProfiler.ixx:158-200, 512-525` |
@@ -240,11 +242,11 @@ AE 風 20 テクニックのうち、コンポジションレイヤーループ�
 
 ### 8.1 Render Loop Core
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
-- `Artifact/src/Layer/ArtifactTextLayer.cppm`
-- `Artifact/src/Layer/ArtifactSvgLayer.cppm`
-- `Artifact/src/Layer/ArtifactSDFLayer.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
+- `Artifact/src/Layer/ArtifactTextLayer.cpp`
+- `Artifact/src/Layer/ArtifactSvgLayer.cpp`
+- `Artifact/src/Layer/ArtifactSDFLayer.cpp`
 
 代表例:
 
@@ -272,7 +274,7 @@ AE 風 20 テクニックのうち、コンポジションレイヤーループ�
 
 ### 8.2 Render-adjacent Capture
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 代表例:
 
@@ -296,10 +298,10 @@ AE 風 20 テクニックのうち、コンポジションレイヤーループ�
 
 ### 8.3 Debug / Inspector / Test Boundary
 
-- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cppm`
-- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderTestWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactLayerCompositeTestWidget.cppm`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cpp`
+- `Artifact/src/Widgets/Render/ArtifactSoftwareRenderTestWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactLayerCompositeTestWidget.cpp`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 
 ここは `QImage` が多くても、preview / inspector / test / asset browsing の boundary なので、まずは hot path と分離して扱う。
 
@@ -317,8 +319,8 @@ AE 風 20 テクニックのうち、コンポジションレイヤーループ�
 
 ### 8.4 Boundary-only candidates
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` の screenshot save / readback
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm` の decode / compatibility wrappers
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` の screenshot save / readback
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp` の decode / compatibility wrappers
 
 ここは `QImage` を完全排除するより、明示的な変換境界として残すほうが現実的。
 

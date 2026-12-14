@@ -6,7 +6,7 @@
 
 ### 1.1 Property / Animation
 
-- 正規基盤は `Property.Abstract` (`ArtifactCore/include/Property/AbstractProperty.ixx`, 実装 `ArtifactCore/src/Property/AbstractProperty.cppm`)。
+- 正規基盤は `Property.Abstract` (`ArtifactCore/include/Property/AbstractProperty.ixx`, 実装 `ArtifactCore/src/Property/AbstractProperty.cpp`)。
   - `EnvelopeTrack` / `EnvelopePreset` は Float/Integer のみ。`evaluateValue()` の順序は `externalOverride → interpolateValue → envelopes → expression → ModulationRouter::targetValue(targetId, base)`。
   - Router 呼び出しは caller が `router + stablePath` を明示的に渡した時のみ。Router は property を mutate しない。
 - `Animation.Value` (`ArtifactCore/include/Animation/AnimatableValue.ixx`): `AnimatableValueT::at()` は整数 frame クランプ＋`lower_bound`＋線形 t。`AnimationLayerStackT` は Add/Override のみ。`toJson/fromJson` は float のみ。

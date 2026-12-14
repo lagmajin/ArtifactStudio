@@ -1,5 +1,7 @@
 # コア機能 不足分析レポート Vol.2
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 追加分析完了  
 **対象:** 見落としがちな機能・重要未実装
@@ -16,7 +18,7 @@
 
 ### 1. Undo/Redo システムの統合不足
 
-**場所:** `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
+**場所:** `docs/archived/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
 
 **現状:**
 ```
@@ -44,7 +46,7 @@
 
 ### 2. Audio Pipeline の未完成
 
-**場所:** `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
+**場所:** `docs/archived/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
 
 **現状:**
 ```
@@ -315,7 +317,7 @@ namespace OpticalFlow {
 ## 関連ドキュメント
 
 - `docs/technical/CORE_FEATURE_GAP_ANALYSIS_2026-03-28.md` - 第 1 回分析
-- `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` - Undo/Audio マイルストーン
+- `docs/archived/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` - Undo/Audio マイルストーン
 - `docs/planned/MILESTONE_REACTIVE_EVENT_SYSTEM_2026-03-28.md` - Reactive システム
 - `docs/planned/MILESTONE_MOTION_TRACKING_SYSTEM_2026-03-25.md` - Motion Tracking
 

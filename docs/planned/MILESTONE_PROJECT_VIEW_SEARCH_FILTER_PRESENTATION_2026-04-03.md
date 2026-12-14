@@ -194,9 +194,9 @@ surface を実運用に耐えるところまで詰める。
 
 ## Current Entry Points
 
-- [Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm](/c:/Users/kukul/OneDrive/デスクトップ/Programming/ArtifactStudio/Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm)
-- [Artifact/include/Widgets/ArtifactProjectManagerWidget.ixx](/c:/Users/kukul/OneDrive/デスクトップ/Programming/ArtifactStudio/Artifact/include/Widgets/ArtifactProjectManagerWidget.ixx)
-- [Artifact/docs/MILESTONE_PROJECT_VIEW_2026-03-12.md](/c:/Users/kukul/OneDrive/デスクトップ/Programming/ArtifactStudio/Artifact/docs/MILESTONE_PROJECT_VIEW_2026-03-12.md)
+- [Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm](../../Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp)
+- [Artifact/include/Widgets/ArtifactProjectManagerWidget.ixx](../../Artifact/include/Widgets/ArtifactProjectManagerWidget.ixx)
+- Artifact/docs/MILESTONE_PROJECT_VIEW_2026-03-12.md
 
 ---
 

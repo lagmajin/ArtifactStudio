@@ -127,8 +127,8 @@ Qt 型や STL 型が module 境界で見えなくなる問題を減らす。
 
 ## Related Docs
 
-- [`docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md`](X:/Dev/ArtifactStudio/docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md)
-- [`docs/planned/MILESTONES_BACKLOG.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONES_BACKLOG.md)
+- [`docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md`](../analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md)
+- [`docs/planned/MILESTONES_BACKLOG.md`](MILESTONES_BACKLOG.md)
 - 実行メモは phase 別のファイルではなく、親文書の各 Phase 節に統合する
 
 ## 2026-08-15 現行実装監査

@@ -1,5 +1,7 @@
 # M-IR-10 ArtifactIRenderer 2D Primitive Expansion
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -208,10 +210,10 @@ dash 有効時は solid 専用の join／round-cap overlay を抑止し、gap �
 ## Target Files
 
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `Artifact/include/Render/PrimitiveRenderer2D.ixx`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `Artifact/src/Layer/ArtifactShapeLayer.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `Artifact/src/Layer/ArtifactShapeLayer.cpp`
 
 ## Related
 

@@ -151,9 +151,9 @@
 
 | ファイル | 役割 |
 |---|---|
-| `ArtifactCore/src/Graphics/RayTracingManager.cppm` | BLAS/TLAS 構築・更新とウォームアップ用レイトレ |
+| `ArtifactCore/src/Graphics/RayTracingManager.cpp` | BLAS/TLAS 構築・更新とウォームアップ用レイトレ |
 | `ArtifactCore/include/Graphics/RenderGraph.ixx` | RenderGraph データ構造（休眠） |
 | `ArtifactCore/include/Graphics/RenderPipelineFoundation.ixx` | GI/Pointwise アダプタ（未接続） |
-| `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` | SSGI / FXAA / pointwise（live） |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 即時モード実行ループ + 診断グラフ |
+| `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` | SSGI / FXAA / pointwise（live） |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 即時モード実行ループ + 診断グラフ |
 | `Artifact/shaders/` + `Artifact/App/shaders/` | DDGI/VXGI/RT/FSR/仮想テクスチャ シェーダ資産（大半未配線） |

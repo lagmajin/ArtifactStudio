@@ -10,6 +10,8 @@
 #include <algorithm>
 #include <cmath>
 #include <cstdint>
+#include <iterator>
+#include <limits>
 #include <memory>
 #include <utility>
 #include <vector>
@@ -20,7 +22,9 @@ import Artifact.Layer.Abstract;
 import Artifact.Layer.Factory;
 import Artifact.Layer.InitParams;
 import Artifact.Layers.SolidImage;
+import Audio.Segment;
 import Color.Float;
+import Frame.Position;
 import Frame.Range;
 import Math.Interpolation.Types;
 import Physics.System;
@@ -393,6 +397,78 @@ TEST(CompositionPhysics2DContractTest,
 }
 
 TEST(CompositionPhysics2DContractTest,
+     PersistentSimulationBakeRejectsMalformedJointAnchorsWithoutChangingCache)
+{
+    using namespace ArtifactCore;
+
+    Artifact::ArtifactAbstractComposition composition(
+        CompositionID(QStringLiteral("physics2d-sidecar-anchor-contract")),
+        makeCompositionParams());
+    Artifact::ArtifactLayerFactory factory;
+    Artifact::ArtifactSolidLayerInitParams layerParams(
+        QStringLiteral("AnchorOwner"));
+    layerParams.setWidth(48);
+    layerParams.setHeight(32);
+    const auto created = factory.createLayer(layerParams);
+    ASSERT_TRUE(created.success);
+    ASSERT_TRUE(created.layer);
+    ASSERT_TRUE(composition.appendLayerTop(created.layer).success);
+    ASSERT_TRUE(created.layer->setLayerPropertyValue(
+        QStringLiteral("component.collision.enabled"), QVariant(true)));
+
+    composition.goToFrame(0);
+    composition.goToFrame(2);
+    ASSERT_TRUE(composition.hasCompleteRigidBody2DBake(0, 2));
+    const QJsonObject savedBake = composition.exportLayerComponentSimulationBake();
+    const QString rigidFramesKey = QStringLiteral("rigidFrames");
+    const QString anchorsKey = QStringLiteral("jointAnchors");
+    const QString ownerId = created.layer->id().toString();
+    const QJsonArray rigidFrames = savedBake.value(rigidFramesKey).toArray();
+    ASSERT_EQ(rigidFrames.size(), 3);
+    QJsonObject frame = rigidFrames.at(2).toObject();
+    const QJsonArray validPoints{1.0, 2.0, 3.0, 4.0};
+    // Seed a valid serialized joint entry to exercise the sidecar parser
+    // independently of joint solver behavior.
+    frame.insert(QStringLiteral("jointSignatures"),
+                 QJsonObject{{ownerId, QStringLiteral("anchor-contract")}});
+    const auto bakeWithAnchors = [&](const QJsonValue& anchors) {
+        QJsonObject updatedFrame = frame;
+        updatedFrame.insert(anchorsKey, anchors);
+        QJsonArray updatedFrames = rigidFrames;
+        updatedFrames[2] = updatedFrame;
+        QJsonObject updatedBake = savedBake;
+        updatedBake.insert(rigidFramesKey, updatedFrames);
+        return updatedBake;
+    };
+
+    const QJsonObject validAnchors{{ownerId, validPoints}};
+    ASSERT_TRUE(composition.importLayerComponentSimulationBake(
+        bakeWithAnchors(validAnchors)));
+    const QJsonObject acceptedBake = composition.exportLayerComponentSimulationBake();
+    ASSERT_EQ(acceptedBake.value(rigidFramesKey).toArray().at(2).toObject()
+                  .value(anchorsKey).toObject(), validAnchors);
+
+    const double outOfRange =
+        static_cast<double>(std::numeric_limits<float>::max()) * 2.0;
+    const QJsonValue malformedAnchors[] = {
+        QJsonArray{},
+        QJsonObject{{ownerId, QJsonObject{}}},
+        QJsonObject{{ownerId, QJsonArray{1.0, 2.0, 3.0}}},
+        QJsonObject{{ownerId, QJsonArray{1.0, QStringLiteral("2"), 3.0, 4.0}}},
+        QJsonObject{{ownerId, QJsonArray{1.0, 2.0, 3.0, -outOfRange}}},
+        QJsonObject{{ownerId, validPoints},
+                    {ownerId + QLatin1Char(' '), validPoints}},
+    };
+    for (std::size_t index = 0; index < std::size(malformedAnchors); ++index) {
+        SCOPED_TRACE(index);
+        EXPECT_FALSE(composition.importLayerComponentSimulationBake(
+            bakeWithAnchors(malformedAnchors[index])));
+        EXPECT_TRUE(composition.hasCompleteRigidBody2DBake(0, 2));
+        EXPECT_EQ(composition.exportLayerComponentSimulationBake(), acceptedBake);
+    }
+}
+
+TEST(CompositionPhysics2DContractTest,
      BakeMacroReplacesOnlyTheRangeAndUndoRestoresTracksAndPhysicsFlags)
 {
     using namespace ArtifactCore;
@@ -545,4 +621,162 @@ TEST(CompositionPhysics2DContractTest,
             expectKeyEqual(redone[index], expectedAfter[index]);
         }
     }
+}
+
+TEST(CompositionPhysics2DContractTest,
+     FallingBallCollisionProducesAcousticImpactAudio)
+{
+    using namespace ArtifactCore;
+
+    // A 2D rigid-body contact must trigger AcousticSystem::OnCollision in
+    // the composition, and the resulting modal impact must be audible
+    // through Composition::getAudio().
+    Artifact::ArtifactCompositionInitParams params(
+        ArtifactCore::UniString(QStringLiteral("Physics2DAcousticBallDrop")),
+        ArtifactCore::FloatColor(0.02f, 0.025f, 0.04f, 1.0f));
+    params.setResolution(320, 180);
+    params.setFrameRate(30.0);
+    params.setDurationFrames(90);
+
+    Artifact::ArtifactAbstractComposition composition(
+        CompositionID(QStringLiteral("physics2d-acoustic-ball-drop")),
+        params);
+
+    Artifact::ArtifactLayerFactory factory;
+    const auto createSolid = [&factory, &composition](
+                                 const QString& name, const int width,
+                                 const int height) {
+        Artifact::ArtifactSolidLayerInitParams layerParams(name);
+        layerParams.setWidth(width);
+        layerParams.setHeight(height);
+        const auto created = factory.createLayer(layerParams);
+        EXPECT_TRUE(created.success);
+        if (!created.success || !composition.appendLayerTop(created.layer).success) {
+            return Artifact::ArtifactAbstractLayerPtr{};
+        }
+        return created.layer;
+    };
+
+    const auto floorLayer = createSolid(QStringLiteral("BallDropFloor"), 240, 20);
+    const auto ballLayer = createSolid(QStringLiteral("FallingBall"), 32, 32);
+    ASSERT_TRUE(floorLayer);
+    ASSERT_TRUE(ballLayer);
+    static_cast<void>(floorLayer->getComponentPropertyGroups());
+    static_cast<void>(ballLayer->getComponentPropertyGroups());
+
+    const auto configureBody = [](const auto& layer, const double x,
+                                  const double y, const int bodyType,
+                                  const int shape) {
+        return layer->setLayerPropertyValue(
+                   QStringLiteral("transform.position.x"), QVariant(x)) &&
+            layer->setLayerPropertyValue(
+                   QStringLiteral("transform.position.y"), QVariant(y)) &&
+            layer->setLayerPropertyValue(
+                   QStringLiteral("component.collision.bodyType"),
+                   QVariant(bodyType)) &&
+            layer->setLayerPropertyValue(
+                   QStringLiteral("component.collision.shape"),
+                   QVariant(shape)) &&
+            layer->setLayerPropertyValue(
+                   QStringLiteral("component.collision.enabled"),
+                   QVariant(true));
+    };
+    // bodyType: 0 = Dynamic, 1 = Static. shape: 1 = Rectangle, 2 = Circle.
+    ASSERT_TRUE(configureBody(floorLayer, 160.0, 165.0, 1, 1));
+    ASSERT_TRUE(configureBody(ballLayer, 160.0, 40.0, 0, 2));
+
+    struct AudioStats {
+        double peak = 0.0;
+        double rms = 0.0;
+        bool finite = true;
+        int channels = 0;
+        int frames = 0;
+    };
+    const auto measureAudio = [](const AudioSegment& segment) {
+        AudioStats stats;
+        stats.channels = segment.channelCount();
+        stats.frames = segment.frameCount();
+        double squaredSum = 0.0;
+        std::size_t sampleCount = 0;
+        for (const auto& channel : segment.channelData) {
+            for (const float sample : channel) {
+                if (!std::isfinite(sample)) {
+                    stats.finite = false;
+                    continue;
+                }
+                stats.peak = std::max(stats.peak,
+                                      static_cast<double>(std::abs(sample)));
+                squaredSum += static_cast<double>(sample) * sample;
+                ++sampleCount;
+            }
+        }
+        if (sampleCount > 0) {
+            stats.rms = std::sqrt(squaredSum / static_cast<double>(sampleCount));
+        }
+        return stats;
+    };
+
+    constexpr int kSampleRate = 48000;
+    constexpr int kAudioFrames = 4800;
+    constexpr int64_t kMaxFrame = 60;
+
+    composition.goToFrame(0);
+    const double startY = ballLayer->getLocalTransform().dy();
+
+    // Negative control: no contact has happened yet, so the physical-audio
+    // path must be silent even though getAudio() reports a produced segment.
+    AudioSegment preImpact;
+    ASSERT_TRUE(composition.getAudio(preImpact, FramePosition(0),
+                                     kAudioFrames, kSampleRate));
+    const AudioStats preStats = measureAudio(preImpact);
+    EXPECT_TRUE(preStats.finite);
+    EXPECT_GE(preStats.channels, 2);
+    EXPECT_EQ(preStats.frames, kAudioFrames);
+    EXPECT_LT(preStats.peak, 1.0e-6)
+        << "audio before the first collision must be silent";
+
+    int64_t firstLoudFrame = -1;
+    double firstLoudRms = 0.0;
+    double maxPeak = 0.0;
+    bool allFinite = true;
+    for (int64_t frame = 1; frame <= kMaxFrame; ++frame) {
+        composition.goToFrame(frame);
+        AudioSegment segment;
+        ASSERT_TRUE(composition.getAudio(segment, FramePosition(frame),
+                                         kAudioFrames, kSampleRate));
+        const AudioStats stats = measureAudio(segment);
+        allFinite = allFinite && stats.finite;
+        maxPeak = std::max(maxPeak, stats.peak);
+        if (firstLoudFrame < 0 && stats.peak > 0.01) {
+            firstLoudFrame = frame;
+            firstLoudRms = stats.rms;
+        }
+        // Two frames past the first audible impact is enough evidence that
+        // the modal resonator keeps sounding while physics steps decay it.
+        if (firstLoudFrame >= 0 && frame >= firstLoudFrame + 2) {
+            break;
+        }
+    }
+
+    EXPECT_TRUE(allFinite);
+    EXPECT_GE(firstLoudFrame, 1)
+        << "falling ball never produced an audible collision";
+    EXPECT_LE(firstLoudFrame, kMaxFrame);
+    EXPECT_GT(maxPeak, 0.01);
+    EXPECT_GT(firstLoudRms, 0.001);
+    EXPECT_GT(ballLayer->getLocalTransform().dy(), startY + 20.0)
+        << "ball must actually have fallen to the floor";
+
+    // The physics side must independently agree that a contact happened.
+    const QJsonArray rigidFrames =
+        composition.exportLayerComponentSimulationBake()
+            .value(QStringLiteral("rigidFrames")).toArray();
+    ASSERT_FALSE(rigidFrames.isEmpty());
+    bool contactCountOk = false;
+    const qulonglong contactEventCount = rigidFrames
+        .at(rigidFrames.size() - 1).toObject()
+        .value(QStringLiteral("contactEventCount")).toString()
+        .toULongLong(&contactCountOk);
+    ASSERT_TRUE(contactCountOk);
+    EXPECT_GT(contactEventCount, 0U);
 }

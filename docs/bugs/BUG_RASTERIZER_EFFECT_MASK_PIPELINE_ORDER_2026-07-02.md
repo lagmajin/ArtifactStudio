@@ -1,5 +1,7 @@
 # Rasterizer Effect / Mask Pipeline Order Issue
 
+**最終更新:** 2026-07-13
+
 **作成日:** 2026-07-02
 **状態:** 実装修正済み（実動確認待ち）
 
@@ -33,7 +35,7 @@
 
 ## 修正対象ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — `buildRasterizedSurfaceBuffer()` の 1362-1406 行目付近
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — `buildRasterizedSurfaceBuffer()` の 1362-1406 行目付近
 
 ## 修正方針
 

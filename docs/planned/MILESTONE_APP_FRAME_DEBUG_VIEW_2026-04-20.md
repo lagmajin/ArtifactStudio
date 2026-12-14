@@ -1,5 +1,7 @@
 # App Frame Debug View Milestone
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ArtifactStudio 本体に組み込む、`簡易 RenderDoc` 風のフレームデバッグビューを定義するマイルストーン。
@@ -24,7 +26,7 @@ ArtifactStudio 本体に組み込む、`簡易 RenderDoc` 風のフレームデ�
 
 ## Current Boundary Note
 
-- `goal / frame / warning / next` の summary 文法は [Frame Debug Goal-First Summary](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_FRAME_DEBUG_GOAL_FIRST_SUMMARY_2026-05-12.md) で揃える
+- `goal / frame / warning / next` の summary 文法は [Frame Debug Goal-First Summary](../archived/MILESTONE_FRAME_DEBUG_GOAL_FIRST_SUMMARY_2026-05-12.md) で揃える
 - `goal / now / warning / next` は App Debugger 側の文法として扱う
 - `goal / expected / actual / next action` は Harness Engineering / report 側の文法として扱う
 
@@ -66,11 +68,11 @@ ArtifactStudio 本体に組み込む、`簡易 RenderDoc` 風のフレームデ�
 
 ### App Read Surface
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
-- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cppm`
-- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
+- `Artifact/src/Widgets/Diagnostics/ArtifactDebugConsoleWidget.cpp`
+- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
 
 想定する既存連携先:
 
@@ -407,10 +409,10 @@ RenderDoc っぽく見せたい部分の中心だが、実体は `Artifact` 向�
 
 - `docs/planned/MILESTONE_APP_INTERNAL_DEBUGGER_2026-04-17.md`
 - `docs/planned/MILESTONE_LIVE_FRAME_PIPELINE_RESOURCE_DIFF_2026-04-21.md`
-- `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE1_EXECUTION_2026-04-20.md`
-- `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE2_EXECUTION_2026-04-20.md`
-- `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE3_EXECUTION_2026-04-20.md`
-- `docs/planned/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE4_EXECUTION_2026-04-20.md`
+- `docs/archived/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE1_EXECUTION_2026-04-20.md`
+- `docs/archived/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE2_EXECUTION_2026-04-20.md`
+- `docs/archived/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE3_EXECUTION_2026-04-20.md`
+- `docs/archived/MILESTONE_APP_FRAME_DEBUG_VIEW_PHASE4_EXECUTION_2026-04-20.md`
 
 ## 2026-08-15 現行コード監査
 

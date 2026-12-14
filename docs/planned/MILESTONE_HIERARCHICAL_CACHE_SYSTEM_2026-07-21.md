@@ -100,7 +100,7 @@
 - **`MotionPathCacheEntry`**: モーションパス点列キャッシュ。`overlaySerial_` 変更時に invalidate。
 
 #### J. Composition Disk Preview Cache（baseline 実装済み）
-- **場所**: `Artifact/src/Service/ArtifactPlaybackService.cppm`
+- **場所**: `Artifact/src/Service/ArtifactPlaybackService.cpp`
 - **内容**: final preview frame の PNG 永続化、RAM への近傍 hydrate、非同期 writer、composition namespace
 - **安全性**: disk-write generation により invalidation 後の書戻しを防止。`Clear Cache` は RAM/disk と保留 writer を同時に無効化する。
 - **key**: composition settings + serialized composition state + `preview-frame-v3` + quality/render-path contract hash。contract 未確定時の hydrate は禁止する。
@@ -243,16 +243,16 @@ struct CompositionFrameCacheState {
 
 ## Implementation Targets（コード確認済みファイル）
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — surfaceCache_, invalidateLayerSurfaceCache, invalidateBaseComposite, RenderKeyState
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm` — LayerSurfaceCacheEntry, StaticLayerGpuCacheEntry, buildLayerSurfaceCacheKey, drawLayerForCompositionView, applySurfaceAndDraw
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — surfaceCache_, invalidateLayerSurfaceCache, invalidateBaseComposite, RenderKeyState
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp` — LayerSurfaceCacheEntry, StaticLayerGpuCacheEntry, buildLayerSurfaceCacheKey, drawLayerForCompositionView, applySurfaceAndDraw
 - `Artifact/include/Render/GPUTextureCacheManager.ixx` + `src/Render/GPUTextureCacheManager.cppm` — GPU テクスチャキャッシュ
 - `Artifact/include/Render/ArtifactFrameCache.ixx` + `ArtifactFrameCache.cppm` — FrameCache
-- `Artifact/src/Service/ArtifactPlaybackService.cppm` — active RAM preview owner + disk preview cache
-- `Artifact/src/Render/ArtifactRamPreviewController.cppm` — legacy initial controller（新規機能追加対象外）
+- `Artifact/src/Service/ArtifactPlaybackService.cpp` — active RAM preview owner + disk preview cache
+- `Artifact/src/Render/ArtifactRamPreviewController.cpp` — legacy initial controller（新規機能追加対象外）
 - `ArtifactCore/include/Utils/AssetManager.ixx` — decoded payload cache (source sharing)
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm` — per-layer frameCache_
-- `Artifact/src/Service/ArtifactPlaybackService.cppm`
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cppm`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp` — per-layer frameCache_
+- `Artifact/src/Service/ArtifactPlaybackService.cpp`
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cpp`
 
 ---
 

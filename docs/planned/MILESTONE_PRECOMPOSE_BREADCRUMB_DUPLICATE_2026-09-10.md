@@ -8,7 +8,7 @@
 
 AEのプリコンポーズ不満のうち、往復コスト (B) と複製・再利用事故 (F) を先行して解消する。残り (A/C/D/E) は検討事項として本書に留め、実装しない。
 
-- 先行調査: `docs/planned/COMPOSITION_PRECOMPOSE_ANALYSIS_2026-04-17.md` (PreComposeManager の core 実装 TODO あり)
+- 先行調査: `docs/analysis/COMPOSITION_PRECOMPOSE_ANALYSIS_2026-04-17.md` (PreComposeManager の core 実装 TODO あり)
 - 関連移行計画: `docs/planned/GROUP_CONTAINER_MIGRATION_PLAN_2026-08-27.md` (Phase 0/1 実装済み、Container 実体化は未着手)
 - AE 不満の全体像: `docs/analysis/AE_PAIN_POINT_IMPROVEMENT_MAP_2026-08-13.md`
 - Viewport 制約: `docs/design/composition-viewport/README.md` (キャンバス内は変更対象外、周辺 UI のみ採用)

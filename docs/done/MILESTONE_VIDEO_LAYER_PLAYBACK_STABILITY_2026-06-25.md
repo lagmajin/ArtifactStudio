@@ -1,5 +1,7 @@
 # VideoLayer Playback Stability Completion Note (2026-06-25)
 
+**最終更新:** 2026-06-25
+
 `ArtifactVideoLayer` already contains the playback stability slice described in the planned milestone.
 
 ## What exists now

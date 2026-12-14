@@ -1,5 +1,7 @@
 # マイルストーン: Inspector / PropertyEditor 機能監査 (2026-07-04)
 
+**ステータス:** In Progress
+
 > 作成: 2026-07-04
 
 **最終更新:** 2026-08-15
@@ -120,9 +122,9 @@ Inspector 周りは3つの主要ファイルで構成:
 - `docs/done/MILESTONE_NUMERIC_FIELD_QUICK_CALC_2026-06-07.md` — 数式入力
 - `docs/planned/MILESTONE_PROPERTY_RESET_BUTTONS_2026-04-10.md` — Reset ボタン
 - `docs/done/MILESTONE_PARENT_PICK_WHIP_2026-07-03.md` — Pick Whip
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm` — 2,551行
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` — 2,158行
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` — 2,657行
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp` — 2,551行
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` — 2,158行
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` — 2,657行
 既に完了したマイルストーン: M-UI-23 Row Alignment、M-UI-3 Inspector Usability
 
 以下、AE Effect Controls / Nuke Properties Bin / Blender Properties Editor / C4D Attribute Manager / Unity Inspector / Figma Properties Panel の **6 アプリ群**と比較。

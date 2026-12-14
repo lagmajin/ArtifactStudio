@@ -1,5 +1,7 @@
 # マイルストーン: Project / Asset Workflow
 
+**ステータス:** In Progress
+
 > 2026-03-27 作成
 
 **最終更新:** 2026-08-15
@@ -52,9 +54,9 @@ Project View と Asset Browser を別の UI ではなく、同じ制作ワーク
 
 ## 既存資産
 
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
-- `Artifact/src/Project/ArtifactProjectModel.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
+- `Artifact/src/Project/ArtifactProjectModel.cpp`
 - `Artifact/src/Service/ArtifactProjectService.cpp`
 - `Artifact/docs/MILESTONE_ASSET_SYSTEM_2026-03-12.md`
 - `Artifact/docs/MILESTONE_PROJECT_VIEW_2026-03-12.md`

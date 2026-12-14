@@ -75,9 +75,9 @@
 
 ## 対象ファイル
 
-- `Artifact/include/Layer/ArtifactNoiseLayer.ixx` / `Artifact/src/Layer/ArtifactNoiseLayer.cppm`
-- `Artifact/include/Widgets/Dialog/CreateNoiseLayerDialog.ixx` / `Artifact/src/Widgets/Dialog/CreateNoiseLayerDialog.cppm`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm` / `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/include/Layer/ArtifactNoiseLayer.ixx` / `Artifact/src/Layer/ArtifactNoiseLayer.cpp`
+- `Artifact/include/Widgets/Dialog/CreateNoiseLayerDialog.ixx` / `Artifact/src/Widgets/Dialog/CreateNoiseLayerDialog.cpp`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp` / `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/include/Layer/ArtifactAbstractLayer.ixx`（enum）
-- `Artifact/src/Layer/ArtifactLayerFactory.cppm`
+- `Artifact/src/Layer/ArtifactLayerFactory.cpp`
 - `Artifact/cmake/ArtifactSources.cmake`

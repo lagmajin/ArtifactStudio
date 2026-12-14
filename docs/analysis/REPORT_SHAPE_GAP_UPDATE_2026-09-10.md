@@ -9,7 +9,7 @@ AE基準: Contents > Group > Path/Fill/Stroke/Operator + Group Transform/Layer T
 
 ## 現状サマリ
 
-- データ: `Artifact/include/Layer/ArtifactShapeLayer.ixx`(375行)に7種primitive、fill/gradient/stroke/dash/cap/join/align/taper、fillRule、`CustomPathVertex`、stack API、頂点KF API。`Artifact/src/Layer/ArtifactShapeLayer.cppm`(7572行)に`resolveShapeGeomDims`、`applyAnimatedOperatorParameters`、`createShapeOperator`10種、`toCoreShapeLayer`、`collisionOutlineLocalPoints`。Core `ArtifactCore/include/Shape/`8ファイルに`interpolate`、`MergePaths`等。
+- データ: `Artifact/include/Layer/ArtifactShapeLayer.ixx`(375行)に7種primitive、fill/gradient/stroke/dash/cap/join/align/taper、fillRule、`CustomPathVertex`、stack API、頂点KF API。`Artifact/src/Layer/ArtifactShapeLayer.cpp`(7572行)に`resolveShapeGeomDims`、`applyAnimatedOperatorParameters`、`createShapeOperator`10種、`toCoreShapeLayer`、`collisionOutlineLocalPoints`。Core `ArtifactCore/include/Shape/`8ファイルに`interpolate`、`MergePaths`等。
 - Solo View: `LayerEditorShape*`分割済み。頂点/tangent/segment grammar、挿入、削除(ポリゴンのみ)、角丸/星ハンドル、operator context menu+Undo、tooltip、`ToolOptionsBar::setShapeOptions`連動。
 - メインVP: custom path/polygonの頂点・tangent・segment overlay、ホバー/選択、角丸/星内径ハンドル、polygon挿入、削除/Ctrl+A/Escapeの選択grammar、一部operator HUD/Trim・primary handleを実装。右クリックのOpen/Close・Make Smooth/Corner操作も接続済み。ツールオプションの形状種別欄から新規作成形状（Rect/Ellipse/Star/Polygon/Line/Triangle/Square）を選択・保存できる。operator全種類の直接編集とruntime受入は残存。
 - Property: `getLayerPropertyGroups:4450`にShape/Appearance/Parameters/Contents/Stack/Operatorあり。`shape.path.keyframes`は内部のみでGroup露出なし。

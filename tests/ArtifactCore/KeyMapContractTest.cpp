@@ -147,7 +147,7 @@ TEST(KeyMapContractTest,
         ASSERT_EQ(map.allBindings().size(), 1u);
         EXPECT_EQ(map.findBinding(Qt::Key_K, InputEvent::ModifierKey::LCtrl),
                   original);
-        EXPECT_EQ(map.findBinding(Qt::Key_L, InputEvent::ModifierKey::NoModifier),
+        EXPECT_EQ(map.findBinding(Qt::Key_L, InputEvent::ModifierKey::None),
                   nullptr);
     }
 

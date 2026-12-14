@@ -1,5 +1,9 @@
 # M-ANIM-1 Animation Layers Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-07-07
 最終更新: 2026-08-15
 ステータス: In Progress（コア評価・保存・Undo・Bake 実装済み、UI拡張を継続）
@@ -8,10 +12,10 @@
       `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`,
       `ArtifactCore/include/Animation/AnimationLayerStack.ixx` (新規),
       `ArtifactCore/src/Animation/AnimationLayerStack.cppm` (新規),
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
-      `Artifact/src/Widgets/ArtifactTimelineWidget.cppm`,
-      `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
+      `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`,
+      `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 位置づけ: Maya / MotionBuilder の Animation Layers を 2D モーションデザインに移植。
           `AnimatableValue<float>` / `AnimatableTransform2D/3D` の既存評価パイプラインの上に、
           非破壊の加算合成 / 上書き合成を追加する。
@@ -140,7 +144,7 @@
   Animation Layer は Rig の上位に自然に乗る
 - `MILESTONE_ANIMATION_DYNAMICS_CORE_2026-03-28.md` — Dynamics 評価。Animation Layer より下位で評価
 - `MILESTONE_TIMELINE_DESIGN_AUDIT_2026-07-04.md` — 🔵 アニメ特化 10 件の筆頭
-- `MILESTONE_ROADMAP_CURRENT.md` — Priority C（依存重）。本 milestone で依存を具体化する
+- `docs/planned/MILESTONE_ROADMAP_CURRENT.md` — Priority C（依存重）。本 milestone で依存を具体化する
 
 
 ## 3. Scope / Non-Goals
@@ -235,7 +239,7 @@
 | `MILESTONE_2D_RIG_SYSTEM_2026-04-15.md` | Bone ごとに AnimationLayerStack を持つ拡張先。本 milestone が先に土台を提供 |
 | `MILESTONE_ANIMATION_DYNAMICS_CORE_2026-03-28.md` | Dynamics は Animation Layer より下位で評価 |
 | `MILESTONE_TIMELINE_DESIGN_AUDIT_2026-07-04.md` | 🔵 アニメ特化筆頭。本 milestone で実装 |
-| `MILESTONE_ROADMAP_CURRENT.md` | Priority C → 本 milestone で依存を解決し Priority A へ昇格候補 |
+| `docs/planned/MILESTONE_ROADMAP_CURRENT.md` | Priority C → 本 milestone で依存を解決し Priority A へ昇格候補 |
 | `MILESTONE_RENDER_BOUNDARY_SAFETY_GATE_2026-04-21.md` | 評価経路に Animation Layer を追加。Controller の low-level call site は増やさない |
 
 ---

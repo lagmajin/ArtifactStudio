@@ -1,5 +1,9 @@
 # マイルストーン: Animated Image Export
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 > 2026-03-27 作成
 > 2026-08-15 現行コード監査
 
@@ -75,11 +79,11 @@ FFmpegEncoder の GIF／APNG／Animated WebP codec・container 列挙、loop 設
 
 ## 既存資産
 
-- `ArtifactCore/src/Image/FFmpegEncoder.cppm`
-- `ArtifactCore/src/Image/FFmpegEncoder.Helpers.cppm`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
-- `Artifact/src/Render/ArtifactRenderQueuePresets.cppm`
-- `ArtifactCore/src/Image/FFmpegEncoder.Test.cppm`
+- `ArtifactCore/src/Image/FFmpegEncoder.cpp`
+- `ArtifactCore/src/Image/FFmpegEncoder.Helpers.cpp`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
+- `Artifact/src/Render/ArtifactRenderQueuePresets.cpp`
+- `ArtifactCore/src/Image/FFmpegEncoder.Test.cpp`
 
 ---
 
@@ -202,6 +206,6 @@ render queue と preset に自然に組み込む。
 
 - `docs/planned/MILESTONE_FEATURE_EXPANSION_2026-03-25.md`
 - `docs/planned/MILESTONE_MENU_APP_INTEGRATION_2026-03-27.md`
-- `docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
-- `ArtifactCore/src/Image/FFmpegEncoder.cppm`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+- `docs/archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
+- `ArtifactCore/src/Image/FFmpegEncoder.cpp`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`

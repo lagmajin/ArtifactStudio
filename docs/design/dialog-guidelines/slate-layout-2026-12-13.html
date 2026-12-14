@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact Studio · Slate · ダイアログの余白と境界</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0e1520;color:#e8eaef;font:13px "Segoe UI","Yu Gothic UI",sans-serif;color-scheme:dark}
+main{max-width:1632px;margin:auto;padding:32px 24px}header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}header b{font:600 14px Segoe UI;letter-spacing:2px;color:#8bcfff}small,aside{color:#a4abb8;font-size:12px}header small{margin-left:auto}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,455px),1fr));gap:24px;align-items:start}
+article{max-width:560px;background:#202d3d;border:1px solid #43566f;border-radius:10px;box-shadow:0 12px 26px #0004;overflow:hidden}
+h2,footer,nav,.row,.field,.bar{display:flex;align-items:center;gap:10px}h2,footer{margin:0;background:#192433;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #33455a}h2 i{width:18px;height:14px;border:2px solid #8bcfff;border-radius:3px;box-shadow:inset 0 3px #8bcfff}h2 span{margin-left:auto;color:#aab1bd;font:20px Arial}
+.body{padding:18px 22px;min-height:568px}footer{height:66px;border-top:1px solid #35475a;border-bottom:0;justify-content:flex-end}
+button,.btn,.field{font:inherit;background:#304258;border:1px solid #50647c;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+.btn{min-width:88px;font-weight:600}.primary,.grid .active{background:#1463ad;color:white;border-color:#418bd6}
+.field{background:#121d2a;border-color:#42556b;justify-content:space-between;padding:0 10px;min-width:0;font:14px Consolas,monospace;color:#ffd18b}.plain{font:inherit;color:#edf0f5}.field em{font:12px Segoe UI;color:#9ca5b5}
+label{display:block;color:#bcc3ce;font-size:12px;margin-bottom:5px}.row>*{flex:1;min-width:0}.row{margin-bottom:12px;align-items:end}.row>strong{flex:0 0 24px;text-align:center;line-height:34px;color:#8bcfff}
+h3{display:flex;align-items:center;gap:12px;font-size:13px;margin:17px 0 12px}h3:after{content:"";height:1px;background:#41566e;flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,32px);gap:3px;flex:0 0 auto}.grid div{border-radius:4px;background:#35495f;text-align:center;line-height:30px;font:18px/30px "Segoe UI Symbol";color:#bdc6d4}
+nav{border-bottom:1px solid #425970;margin-bottom:16px;gap:6px}button{cursor:pointer;border:0;background:none;border-radius:0;color:#b7beca;border-bottom:2px solid transparent}button:hover{background:#ffffff09}button.on{border-color:#68caff;color:#9cdbff}
+.sw{height:20px;width:42px;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff24}.field .sw{margin-right:auto}.pick{margin-left:auto;color:#8bcfff;font:12px Segoe UI}
+.wheel{width:min(100%,218px);aspect-ratio:1;border-radius:100%;margin:auto;background:radial-gradient(circle closest-side,white,transparent),conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative;filter:brightness(.96)}
+.wheel:after,.bar i:after,.value:after{content:"";position:absolute;border:2px solid white;box-shadow:0 0 0 1px #141518,0 1px 4px #0009;border-radius:50%;width:11px;height:11px;left:31.4%;top:80%;transform:translate(-50%,-50%)}
+.value{position:relative;background:linear-gradient(#4b9fff,black);height:212px;flex:0 0 18px;border-radius:4px}.value:after{left:50%;top:4%;border-radius:2px;width:22px;height:3px}
+.bar{margin:9px 0;font:14px Consolas}.bar i{height:23px;flex:1;position:relative;border-radius:4px}.bar i:after{left:var(--x);top:50%;border-radius:2px;width:3px;height:25px}.bar .field{width:75px;justify-content:end;height:30px}
+aside{margin-top:20px;line-height:1.8}.history{display:flex;gap:5px}.history i{flex:1;height:26px;border-radius:4px;border:1px solid #ffffff16}
+@media(max-width:520px){main{padding:12px 6px}.body{padding:14px 10px}button{padding:0 8px}.row{gap:5px}.field{padding:0 6px;font-size:12px}}
+section{align-items:stretch}article{display:flex;flex-direction:column}footer{margin-top:auto}
+
+header{margin-bottom:14px}main{max-width:1580px}
+.tools{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;margin-bottom:22px}
+.tools div{display:flex;background:#192433;border-radius:6px;padding:3px;flex-wrap:wrap}
+.tools button[aria-pressed=true]{background:#304258;color:white;border-radius:4px}
+section{grid-template-columns:repeat(auto-fit,minmax(min(100%,458px),1fr));align-items:start;gap:28px 20px}
+figure{margin:0;min-width:0;width:100%;max-width:510px;justify-self:center}
+figcaption{display:flex;align-items:baseline;gap:10px;margin:0 0 9px;font-size:15px;font-weight:600}
+figcaption b{color:#8bcfff}figcaption small{margin-left:auto;font-weight:400}
+p{margin:0 0 14px;color:#b3c5d9;font-size:12px}
+section.pair{max-width:1040px;margin:auto}
+figure:not(.A) .body{min-height:0;padding:16px 20px}
+figure:not(.A) article{border-radius:6px}
+figure:not(.A) .row{gap:8px;margin-bottom:10px}
+figure:not(.A) label{margin-bottom:4px}
+figure:not(.A) :is(.field,.btn){height:32px;border-radius:4px}
+figure:not(.A) footer{height:58px;flex-direction:row-reverse;justify-content:flex-start}
+figure:not(.A) footer span{order:1;margin:0 auto 0 0!important}
+figure:not(.A) .body>.row:last-child{margin-bottom:0}
+.B h2{height:38px}.B .body.body{padding:10px 16px}.B .row.row{margin-bottom:6px}
+.B h3{margin:10px 0 6px;font-size:12px}figure.B.B footer{height:48px}
+.B .bar{margin:4px 0}.B nav{margin-bottom:8px}.B .wheel{max-width:180px}.B .value{height:172px}
+.C h3,.E h3{margin:18px 0 10px;border-top:1px solid #41566e;padding-top:12px}
+:is(.C,.D,.E) h3:after{display:none}
+.C .field{border-color:#34485f}
+.C .field:where(.plain){color:#edf0f5}
+.D .body.body{padding:20px 24px}.D h3{margin:22px 0 10px}
+.D :is(.field,.btn,article,h2,footer,nav){border-color:transparent}
+.D .field{background:#172435}.D :is(h2,footer){background:#202d3d}
+.D .grid div:not(.active){background:#29394c}
+.E .field{border-color:#101a27;box-shadow:inset 0 2px 3px #0005,0 1px #ffffff20}
+.E :is(.btn,.grid div){box-shadow:inset 0 1px #ffffff24,0 1px 2px #0005}
+.E .grid{gap:2px;background:#121d2a;padding:3px;border-radius:5px}
+.E h3{box-shadow:inset 0 1px #101c29;border-color:#40546b}
+.E .bar i{box-shadow:inset 0 1px 3px #0007,0 1px #ffffff28}
+.E footer{box-shadow:0 -1px #121d2a}
+@media(max-width:540px){figure:not(.A) .body{padding:12px}figcaption{flex-wrap:wrap}.tools button{padding:0 7px}}
+:is(.B,.C) .field{box-shadow:inset 0 1px 0 rgb(0 0 0 / 16%)}
+</style>
+<main><header><b>ARTIFACT STUDIO</b>余白と境界の比較 <small>SLATE　 /　 2026.12.13</small></header>
+<div class="tools"><div id="screens"><button>新規作成</button><button>設定</button><button>カラー</button></div>
+<div id="views"><button>全5案</button><button>C と E</button><button>A</button><button>B</button><button>C</button><button>D</button><button>E</button></div></div>
+<section></section>
+<aside>各案の数値は左右の余白 / 横の溝 / 標準入力欄の高さ（px）。A は初稿の配置を維持し、B〜E は確定ボタンをキャンセルの左に統一。B の余白は密度比較用。<br>画面と表示案を切り替えられます。設定とカラーのタブは全案で連動します。入力・確定は表示例です。</aside></main>
+<script>
+const row=(...x)=>'<div class="row">'+x.join('')+'</div>', f=(l,v,u='',p=false)=>`<div><label>${l}</label><div class="field ${p?'plain':''}">${v}<em>${u}</em></div></div>`,select=(l,v)=>f(l,v,'⌄',true),h=t=>'<h3>'+t+'</h3>',btn=t=>'<div class="btn">'+t+'</div>'
+const dialog=(title,body,ok,extra='')=>`<article><h2><i></i>${title}<span>×</span></h2><div class="body">${body}</div><footer>${extra}${btn('キャンセル')}<div class="btn primary">${ok}</div></footer></article>`
+const tabs=(labels,panels,active=0)=>'<nav>'+labels.map((t,i)=>`<button class="${i===active?'on':''}">${t}</button>`).join('')+'</nav><div>'+panels.map((p,i)=>`<div ${i===active?'':'hidden'}>${p}</div>`).join('')+'</div>'
+const nameRow=row(f('コンポジション名','Aurora 01','',true)),size=locked=>row(f('幅','1920','px'),locked?'<strong>⛓</strong>':'',f('高さ','1080','px')),bg=c=>row(f('背景色',`<i class="sw" style="background:#${c}"></i>#${c}<span class="pick">変更…</span>`)),fps=f('フレームレート','30.00','fps')
+const create=dialog('コンポジションを作成',nameRow+h('解像度')+row(select('プリセット','Full HD  ·  1920 × 1080'),select('ピクセル縦横比','正方形  (1.0)'))+size(true)+h('時間')+row(fps,f('開始タイムコード','00:00:00:00'),f('デュレーション','10.00','秒'))+h('背景とアンカーポイント')+bg('4899F5')+row('<div class="grid">'+[...'↖↑↗←◎→↙↓↘'].map((a,i)=>'<div class="'+(i===4?'active':'')+'">'+a+'</div>').join('')+'</div>',f('X','0.500'),f('Y','0.500')),'作成')
+const settings=dialog('コンポジション設定',nameRow+tabs(['基本','レイアウト','ステート','物理'],[
+h('解像度')+size(false)+h('時間')+row(fps,f('開始フレーム','0','f'),f('終了フレーム','299','f'))+h('背景')+bg('243653')+h('識別情報')+'<small>ID　7a43c810-5f92-4daa-8432-7f48312bd912</small>',
+h('レスポンシブレイアウト')+row(select('バリアント','横長  ·  1920 × 1080'))+'<small>選択中のバリアントをプレビュー</small>',
+h('コンポジションステート')+row(select('選択中','なし（基本状態）'),select('操作','変更しない'))+row(f('ステート名','—'))+row(select('対象プロパティ','不透明度'),f('上書き値','1.000'))+h('マスタープロパティ')+row(select('操作','変更しない'),f('名前','—')),
+h('2D 物理シミュレーション')+row(f('開始フレーム','0','f'))+row(f('重力 X','0.00','px/s²'),f('重力 Y','980.00','px/s²'))+h('シミュレーションキャッシュ')+'<p>未評価</p>'+row(btn('ベイク'),btn('ベイクを消去'))
+]),'OK')
+const channels=(letters,values,pos,colors)=>[...letters].map((l,i)=>`<div class="bar">${l}<i style="--x:${pos[i]}%;background:linear-gradient(90deg,${colors[i]})"></i><div class="field">${values[i]}</div></div>`).join('')
+const hue='red,yellow,lime,cyan,blue,magenta,red',alpha=channels('A',['1.000'],[100],['#343840,#4899f5'])
+const models=tabs(['HSV','RGB','HSL','Lab','XYZ'],[
+channels('HSV',['211.9°','70.6%','96.1%'],[59,71,96],[hue,'#f5f5f5,#0082f5','black,#4b9fff']),
+channels('RGB',['0.282','0.600','0.961'],[28,60,96],['#0099f5,#ff99f5','#4800f5,#48fff5','#489900,#4899ff']),
+channels('HSL',['211.9°','89.6%','62.2%'],[59,90,62],[hue,'#9e9e9e,#3d98ff','black,#0087ff,white']),
+row(f('L*','62.37'),f('a*','5.30'),f('b*','−52.88'))+'<small>CIELAB · D65 · sRGB 基準</small>',
+row(f('X','0.306'),f('Y','0.308'),f('Z','0.907'))+'<small>CIE XYZ · D65 · Y = 1</small>'
+],1)
+const preview=(t,c)=>`<label>${t}</label><div style="background:#${c};height:62px;border-radius:5px;margin-bottom:10px"></div>`
+const picker=dialog('背景色', '<div class="row" style="align-items:center;gap:18px"><div style="flex:2"><div class="wheel"></div></div><div class="value"></div><div>'+preview('変更前','243653')+preview('変更後','4899F5')+'</div></div>'+models+alpha+row(f('HEX','#4899F5FF','8 桁でアルファを含む'))+h('最近使った色')+'<div class="history">'+ '243653 485b86 4899f5 59cee0 71d1b1 c8db89 ffd081 eb845c cd6685 9875d9 f0f2f6 15171b'.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div>','変更を確定','<span style="margin-right:auto">リセット</span>')
+
+const designs=[
+['Current','22 / 10 / 34','見出しの右に線を伸ばした初稿。'],
+['Compact','16 / 8 / 32','行間と上下の余白を詰め、一覧性を優先。'],
+['Refined','20 / 8 / 32','グループの上に細い線を引き、入力欄の輪郭を抑える。'],
+['Minimal','24 / 8 / 32','罫線を省き、余白と面の明るさで項目を分ける。'],
+['Precision','20 / 8 / 32','入力欄に内影を入れ、ボタンの上辺を明るくする。']]
+const area=document.querySelector('section'),groups=[...document.querySelectorAll('.tools div')]
+let screenId=0,view=0
+const selected=[0,0,1]
+function syncTabs(index){
+ selected[screenId]=index
+ for(const nav of area.querySelectorAll('nav'))Array.from(nav.children).forEach((b,i)=>{
+ b.classList.toggle('on',index===i)
+ b.setAttribute('aria-pressed',index===i)
+ nav.nextElementSibling.children[i].hidden=index!==i
+ b.onclick=()=>syncTabs(i)
+ })
+}
+function draw(){
+ groups.forEach((g,n)=>Array.from(g.children).forEach((b,i)=>b.setAttribute('aria-pressed',i===(n?view:screenId))))
+ area.className=view===1?'pair':''
+ area.innerHTML=(view===0?[0,1,2,3,4]:view===1?[2,4]:[view-2]).map(i=>{
+ const id='ABCDE'[i], [title,dims,desc]=designs[i]
+ return '<figure class="'+id+'"><figcaption><b>'+id+'</b>'+title+'<small>'+dims+' px</small></figcaption><p>'+desc+'</p>'+[create,settings,picker][screenId]+'</figure>'
+ }).join('')
+ syncTabs(selected[screenId])
+}
+groups.forEach((g,n)=>Array.from(g.children).forEach((b,i)=>b.onclick=()=>{if(n)view=i;else screenId=i;draw()}))
+draw()
+</script></html>

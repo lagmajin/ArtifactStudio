@@ -70,15 +70,15 @@ Feature Expansion 側で「追跡を制作能力として増やす」と定義�
 ### Core
 
 - `ArtifactCore/include/Tracking/MotionTracker.ixx`
-- `ArtifactCore/src/Tracking/MotionTracker.cppm`
+- `ArtifactCore/src/Tracking/MotionTracker.cpp`
 
 ### 関連候補
 
 - `ArtifactCore/include/Property/AbstractProperty.ixx`
 - `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`
 - `ArtifactCore/include/Time/TimeRemap.ixx`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 
 ---
 

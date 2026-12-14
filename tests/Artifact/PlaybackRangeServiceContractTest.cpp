@@ -106,6 +106,39 @@ TEST(PlaybackRangeServiceContractTest,
 }
 
 TEST(PlaybackRangeServiceContractTest,
+     WorkAreaEdgesIncludeThePlayheadWhenCrossingTheOppositeEdge)
+{
+    using ArtifactCore::FramePosition;
+    using ArtifactCore::FrameRange;
+
+    // Use the singleton because the undo command keeps a playback callback.
+    auto& playback = *Artifact::ArtifactPlaybackService::instance();
+    PlaybackCleanup cleanup(playback);
+    playback.stop();
+    playback.setRamPreviewEnabled(false);
+    playback.setDiskPreviewCacheEnabled(false);
+
+    Artifact::ArtifactCompositionInitParams params;
+    params.setDurationFrames(120);
+    auto composition = ArtifactCore::makeShared<Artifact::ArtifactAbstractComposition>(
+        ArtifactCore::CompositionID(), params);
+    composition->setFrameRange(FrameRange(10, 110));
+    composition->setWorkAreaRange(FrameRange(30, 80));
+    playback.setCurrentComposition(composition);
+    playback.setPlaybackRangeMode(Artifact::PlaybackRangeMode::All);
+
+    playback.goToFrame(FramePosition(20));
+    ASSERT_EQ(playback.currentFrame().framePosition(), 20);
+    playback.setWorkAreaEndAtCurrentFrame();
+    EXPECT_EQ(composition->workAreaRange(), FrameRange(20, 21));
+
+    playback.goToFrame(FramePosition(109));
+    ASSERT_EQ(playback.currentFrame().framePosition(), 109);
+    playback.setWorkAreaStartAtCurrentFrame();
+    EXPECT_EQ(composition->workAreaRange(), FrameRange(109, 110));
+}
+
+TEST(PlaybackRangeServiceContractTest,
      PinnedRamPreviewUploadSurvivesCacheReplacement)
 {
     Artifact::ArtifactPlaybackService playback;

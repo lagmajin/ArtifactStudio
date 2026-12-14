@@ -1,5 +1,7 @@
 # RIG2D_COLLAB_CORE_EXPANSION_WORKLOG_2026-07-25
 
+**最終更新:** 2026-07-25
+
 ## 概要
 
 コアライブラリ (ArtifactCore) の機能調査をもとに、特に薄かった Rig2D と Collaborate を拡充した。
@@ -41,10 +43,10 @@ ArtifactCore (~765 .ixx + ~466 .cppm) のソースコード調査から、以下
 | ファイル | 追加行 | 内容 |
 |----------|--------|------|
 | `ArtifactCore/include/Rig/Rig2D.ixx` | ~15行 | キーフレームAPI、演算子、import追加 |
-| `ArtifactCore/src/Rig/Rig2D.cppm` | ~70行 | evaluate 実装、演算子実装、poleAngle、JSON |
+| `ArtifactCore/src/Rig/Rig2D.cpp` | ~70行 | evaluate 実装、演算子実装、poleAngle、JSON |
 | `ArtifactCore/src/Collaborate/CollaborationProtocol.cppm` | 2行 | export struct/class |
 | `ArtifactCore/include/Network/CollaborationWebSocket.ixx` | ~12行 | sessionId、sendRuleSync、4シグナル |
-| `ArtifactCore/src/Network/CollaborationWebSocket.cppm` | ~45行 | セッション管理、rule sync 送受信 |
+| `ArtifactCore/src/Network/CollaborationWebSocket.cpp` | ~45行 | セッション管理、rule sync 送受信 |
 
 ## 成果物
 

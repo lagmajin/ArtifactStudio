@@ -1,5 +1,9 @@
 # マイルストーン: Session Ledger / Recovery Workspace
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 > 2026-04-09 作成
 
 ## Update 2026-08-15
@@ -124,7 +128,7 @@ project / render job / failed task / recovery point を 1 つの作業台帳に�
 - `docs/planned/MILESTONE_RENDERING_PERFORMANCE_2026-03-28.md`
 - `docs/planned/MILESTONE_MULTI_FRAME_RENDERING_2026-04-09.md`
 - `docs/planned/MILESTONE_EXPORT_REVIEW_SHARE_2026-03-27.md`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 
 ## Current Status
 

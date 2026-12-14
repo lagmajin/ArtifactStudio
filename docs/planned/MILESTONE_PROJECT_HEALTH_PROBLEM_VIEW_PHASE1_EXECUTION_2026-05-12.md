@@ -1,9 +1,13 @@
 # Project Health / Problem View - Phase 1 Execution
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 **Date**: 2026-05-12
 **最終更新**: 2026-08-15
 
-**Source**: [`../MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md`](../MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md)
+**Source**: [`../MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md`](MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md)
 
 **Status**: Core／app 診断経路と主要 UI は実装済み、入口間の runtime 一致確認待ち
 **Order**: 1 of 3
@@ -46,9 +50,9 @@
 
 ## First Files
 
-1. `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-2. `Artifact/src/Widgets/ArtifactProblemViewWidget.cppm`
-3. `Artifact/src/Widgets/ArtifactProjectHealthDashboard.cppm`
+1. `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+2. `Artifact/src/Widgets/ArtifactProblemViewWidget.cpp`
+3. `Artifact/src/Widgets/ArtifactProjectHealthDashboard.cpp`
 4. `ArtifactCore/include/Diagnostics/DiagnosticEngine.ixx`
 5. `ArtifactCore/include/Diagnostics/ProjectDiagnostic.ixx`
 

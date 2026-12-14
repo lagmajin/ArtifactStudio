@@ -1,5 +1,7 @@
 # マイルストーン: タイムラインエディタ 機能監査 (2026-07-04)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-30
 
 ## Update 2026-08-15
@@ -340,14 +342,14 @@ Artifact のタイムラインは `ArtifactTimelineWidget` を中核に、左ペ
 - `docs/planned/MILESTONE_TIMELINE_INDEX_2026-04-22.md` — タイムライン計画インデックス
 - `docs/planned/MILESTONE_TIMELINE_FEATURE_IMPLEMENTATION_2026-04-03.md` — 上位計画
 - `docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md` — キーフレーム編集本筋
-- `docs/planned/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md` — カーブエディタ (M-TL-13)
+- `docs/archived/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md` — カーブエディタ (M-TL-13)
 - `docs/planned/MILESTONE_DAW_STYLE_INPUT_SURFACE_2026-04-08.md` — DAW 入力面 (M-TL-12)
 - `docs/planned/MILESTONE_TIMELINE_LAYER_SEARCH_2026-03-28.md` — レイヤー検索 (M-TL-6)
 - `docs/planned/MILESTONE_TIMELINE_RIGHT_PANE_FULL_OWNER_DRAW_2026-04-08.md` — Owner-Draw 基盤
 - `docs/planned/MILESTONE_TIMELINE_TRANSFORM_KEYFRAME_EDITING_2026-04-12.md` — Transform キーフレーム
 - `docs/WIDGET_MAP.md` — ウィジェット責務
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` — 実装
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm` — 右ペイン
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp` — 右ペイン
 | **Camera Cut Track** | Unreal | ❌ アクティブカメラを切り替えるカットトラック |
 | **Take Selector** | Resolve | ❌ クリップに複数テイクを紐付け、プルダウンで切替 |
 | **Speed Point 編集** | Resolve | ❌ クリップ上に速度変化点を追加し、区間ごとに変速。speed ramp の直感的編集 |

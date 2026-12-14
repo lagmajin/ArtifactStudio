@@ -1,5 +1,7 @@
 # 不具合調査記録: Composition Editor でギズモが正常に表示されない
 
+**最終更新:** 2026-03-25
+
 ## 対象
 
 `ArtifactCompositionEditor` / `Composition View` 上の transform gizmo 表示不良を扱う。
@@ -58,12 +60,12 @@
 
 ## 関連ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cppm`
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Preview/ArtifactPreviewCompositionPipeline.cpp`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`
 - `Artifact/include/Widgets/Render/TransformGizmo.ixx`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ---
 

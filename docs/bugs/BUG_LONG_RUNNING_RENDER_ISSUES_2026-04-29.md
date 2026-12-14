@@ -1,5 +1,7 @@
 # 調査報告書: 長期対応が必要な描画/プレビュー不具合 3件
 
+**最終更新:** 2026-04-30
+
 **調査日**: 2026-04-29
 **重大度**: 🟥 高
 **状態**: 調査中
@@ -138,12 +140,12 @@
 ### 変更したこと
 
 1. マスク / マット / rasterizer effect を surface cache key に含めた
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
    - 目的: mask geometry や matte 設定が変わったあとに古い layer surface / GPU texture を再利用しないようにする
    - 補足: track matte は参照元レイヤー側の変化に依存するため、matte 使用時は layer surface cache を使わないようにした
 
 2. 再生中の frameChanged から即時 `renderOneFrame()` しないようにした
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
    - 目的: 軽いシーンでも frameChanged ごとに同期描画が走る経路を減らし、既存の fixed-rate render tick へ寄せる
    - 変更: `renderOneFrame()` 直呼びを `markRenderDirty()` に変更
 
@@ -170,23 +172,23 @@
 
 5. 連続操作中の `renderOneFrame()` 直呼びを一部 `markRenderDirty()` に寄せた
    - 目的: プレビュー更新を tick 側へ集約して、軽いシーンでも詰まりにくくする
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 6. マスク / matte の適用で premultiplied alpha と RGB を同時に減衰させる
    - 目的: mask + blend 時に RGB だけ残って単色塗りつぶしっぽく見える経路を防ぐ
-   - 対象: `Artifact/src/Mask/LayerMask.cppm`
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-   - 対象: `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
+   - 対象: `Artifact/src/Mask/LayerMask.cpp`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+   - 対象: `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
 
 7. GPU の 2D sprite / glyph マスクでも alpha と RGB を同時に落とす
    - 目的: 同種の premultiplied 不整合を他の描画経路でも起こさないようにする
-   - 対象: `Artifact/src/Render/ShaderManager.cppm`
+   - 対象: `Artifact/src/Render/ShaderManager.cpp`
 
 8. 連続操作後の更新は `renderOneFrame()` 直呼びより `markRenderDirty()` を優先する
    - 目的: 反復入力や UI 切り替えのたびに同期描画を積まないようにして、軽いシーンでも引っかかりを減らす
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 9. レガシー layer editor も確定操作は `requestRender()` に寄せる
    - 目的: `ArtifactRenderLayerWidgetv2` の状態変更後に同期描画を積まず、レンダーループ側へまとめる
@@ -194,4 +196,4 @@
 
 10. `CompositionRenderWidget` のアイドル待ちを `requestRender()` 通知で起こす
    - 目的: 固定 sleep で次フレームを待たず、操作後の描画遅延を減らす
-   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
+   - 対象: `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`

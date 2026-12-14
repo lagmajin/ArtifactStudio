@@ -1,5 +1,7 @@
 # NPR / FILM Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 ## NPR Toon

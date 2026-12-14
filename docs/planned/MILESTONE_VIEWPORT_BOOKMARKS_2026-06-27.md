@@ -1,5 +1,9 @@
 # Milestone: Viewport Bookmarks System (M-VP-8)
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 **マイルストーンID**: M-VP-8
 **作成日**: 2026-06-27
 **最終更新**: 2026-08-15
@@ -50,8 +54,8 @@
 | **新規** | `ArtifactCore/include/Viewport/ViewportBookmarkManager.ixx` | ブックマーク管理クラス |
 | **新規** | `ArtifactCore/src/Viewport/ViewportBookmarkManager.cppm` | 実装 |
 | **新規** | `ArtifactCore/include/Event/ViewportBookmarkChangedEvent.ixx` | イベント |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 状態取得/復元 |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | ショートカット処理 |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 状態取得/復元 |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | ショートカット処理 |
 | **変更** | `Artifact/src/Widgets/ArtifactViewMenu.cppm` | ブックマークメニュー |
 | **新規** | `Artifact/src/Widgets/ViewportBookmarkDialog.cppm` | ブックマーク管理ダイアログ |
 | **新規** | `Artifact/include/Widgets/ViewportBookmarkDialog.ixx` | ヘッダー |
@@ -430,7 +434,7 @@ void ViewportBookmarkManager::setEventCallback(BookmarkCallback callback) {
 
 ### 3. CompositionRenderController への統合
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ```cpp
 // ViewportState 取得
@@ -469,7 +473,7 @@ void CompositionRenderController::applyBookmark(const ViewportBookmark& bookmark
 
 ### 4. CompositionEditor へのショートカット処理
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ```cpp
 // KeyPressEvent ハンドラーに追加
@@ -953,7 +957,7 @@ struct ViewportBookmarkAppliedEvent : Event {
 
 ## 関連文書
 
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm` - 既存のブックマークストア設計
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp` - 既存のブックマークストア設計
 - `docs/planned/MILESTONE_VIEWPORT_CANVAS_ROTATION_2026-06-27.md` - 回転機能
 - `docs/planned/MILESTONE_VIEWPORT_DYNAMIC_RESOLUTION_2026-06-27.md` - 解像度切替
 
@@ -982,4 +986,4 @@ struct ViewportBookmarkAppliedEvent : Event {
 
 一方、仕様の 1〜9 ショートカット、並べ替え、編集ダイアログ、プロジェクトファイルへの埋め込みは確認できない。保存先はプロジェクト内ではなく AppData の `ViewportBookmarks/viewport_bookmarks.cbor` である。2026-08-15 に bookmark entry へ `previewQualityPreset` を追加し、保存・復元時に `ArtifactProjectService` 経由で適用するようにした。したがって本マイルストーンは「zoom / pan / rotation / orientation / preview quality の基本版は実装済み、完全仕様は未完了」と判定する。
 
-確認範囲: `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`。ビルド・実機操作による動作確認は未実施。

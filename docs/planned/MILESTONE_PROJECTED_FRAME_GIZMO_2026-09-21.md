@@ -12,7 +12,7 @@ Composition Viewport の 3D投影フレーム（projected frame）を、追加�
 
 - ヒットテスト（コーナー／エッジ）、フレーム内移動、バッジ、ドラッグHUD、スナップ、Undo、ダブルクリックリセット、最小サイズクランプ、near/far クリップ、数値入力（`w`/`h`）、モード別フィルタ、複数選択の包絡フレーム＋各レイヤー細枠は実装済み。詳細は `docs/spec/SPEC_3D_FRAME_GIZMO_REQUIREMENTS_2026-07-31.md` の 7章を参照。
 - 2026-09-21 にリサイズガイドを追加した（`projectedFrameGuidePoints`、`projectedFrameScaleStartHandlePoint_`、`CompositionRenderController::Impl::drawViewportInteractionOverlay` の描画ブロック）。
-- 投影フレームのロジックは `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` の無名名前空間ヘルパーと `Impl` メンバに分散しており、専用クラスは無い。
+- 投影フレームのロジックは `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` の無名名前空間ヘルパーと `Impl` メンバに分散しており、専用クラスは無い。
 - Z回転はフレームではなく 3D 回転リングが担う（`showProjectedRotationHandle = !projectedFrame`）。
 - `Viewport/ProjectedFrame/ShowDiagonals` は関数内 `static const` として起動時に1回だけ読み、UI からは切替できない（既定は無効）。
 

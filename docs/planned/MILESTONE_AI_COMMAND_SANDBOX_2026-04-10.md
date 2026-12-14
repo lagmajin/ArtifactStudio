@@ -21,8 +21,8 @@ agents can use from inside ArtifactStudio.
 - `ArtifactCore/include/AI/AIPromptGenerator.ixx`
 - `ArtifactCore/include/AI/ToolBridge.ixx`
 - `ArtifactCore/include/AI/McpBridge.ixx`
-- `Artifact/src/Test/ArtifactTestAIToolBridge.cppm`
-- `Artifact/src/Test.cppm`
+- `Artifact/src/Test/ArtifactTestAIToolBridge.cpp`
+- `Artifact/src/Test.cpp`
 
 ## Non-Goals
 

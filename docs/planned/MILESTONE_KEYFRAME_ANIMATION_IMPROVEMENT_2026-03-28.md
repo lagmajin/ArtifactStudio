@@ -1,6 +1,8 @@
-> **SUPERSEDED** — 2026-08-04: 統合先 [MILESTONE_TIMELINE_KEYFRAME_STATE_SPEC_2026-06-17.md](MILESTONE_TIMELINE_KEYFRAME_STATE_SPEC_2026-06-17.md)
+> **SUPERSEDED** — 2026-08-04: 統合先 [MILESTONE_TIMELINE_KEYFRAME_STATE_SPEC_2026-06-17.md](MILESTONE_KEYFRAME_STATE_SPEC_2026-06-17.md)
 
 # キーフレーム・アニメーション改善 Milestone
+
+**最終更新:** 2026-11-10
 
 **作成日:** 2026-03-28  
 **ステータス:** 計画中  
@@ -18,7 +20,7 @@
 
 ### ★★★ 問題 1: キーフレームエディタの未実装
 
-**場所:** `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+**場所:** `../../Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 
 **問題:**
 - プロパティウィジェットにキーフレーム機能がない
@@ -517,8 +519,8 @@
 
 ## 関連ドキュメント
 
-- `docs/planned/MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md` - プロパティ/キーフレーム統一
-- `docs/planned/MILESTONE_PROPERTY_KEYFRAME_EXECUTION_PLAN_2026-03-25.md` - 実行計画
+- `MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md` - プロパティ/キーフレーム統一
+- `MILESTONE_PROPERTY_KEYFRAME_EXECUTION_PLAN_2026-03-25.md` - 実行計画
 
 ---
 

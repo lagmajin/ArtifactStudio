@@ -2,6 +2,8 @@
 
 # Milestone: Adaptive Subsystem LOD
 
+**最終更新:** 2026-11-10
+
 **ステータス:** Partial foundation / implementation and runtime verification pending
 
 **作成日:** 2026-07-27

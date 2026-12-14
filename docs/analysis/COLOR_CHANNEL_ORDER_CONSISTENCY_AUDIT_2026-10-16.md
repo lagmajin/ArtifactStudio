@@ -177,8 +177,8 @@ asset / QImage / OpenCV / generated image
 - 採用済み契約: `docs/planned/MILESTONE_COLOR_ALPHA_CONTRACT_UNIFICATION_2026-07-18.md`、`docs/technical/RENDER_FORMAT_CONTRACT_2026-05-16.md`、`docs/technical/HOT_PATH_RULES.md`
 - 現状説明（legacy注意）: `docs/technical/IMAGE_FORMAT_CONVENTIONS.md`
 - Color correctionの先行修正記録: `docs/planned/MILESTONE_COLOR_PIPELINE_PARITY_HARDENING_2026-08-21.md`
-- 型・変換境界: `ArtifactCore/include/Graphics/SurfaceColorContract.ixx`、`ArtifactCore/include/Image/ImageSurfaceView.ixx`、`ArtifactCore/include/Image/GpuImageUpload.ixx`、`ArtifactCore/src/Image/GpuImageUpload.cppm`、`ArtifactCore/include/Image/ImageF32x4_RGBA.ixx` (`setFromGpuRGBA32F`)、`ArtifactCore/src/Image/ImageF32x4_RGBA.cppm`
-- renderer upload: `Artifact/src/Render/GPUTextureCacheManager.cppm`
-- effect例: `Artifact/src/Effects/Rasterizer/ChromaticAberrationEffect.cppm`、`Artifact/src/Effects/Sharpen/SharpenEffect.cppm`、`Artifact/src/Effects/ColorCorrection/CurvesEffect.cppm`、`Artifact/src/Effects/ColorCorrection/ColorWheelsEffect.cppm`、`Artifact/src/Effects/LiftGammaGainEffect.cppm`
+- 型・変換境界: `ArtifactCore/include/Graphics/SurfaceColorContract.ixx`、`ArtifactCore/include/Image/ImageSurfaceView.ixx`、`ArtifactCore/include/Image/GpuImageUpload.ixx`、`ArtifactCore/src/Image/GpuImageUpload.cpp`、`ArtifactCore/include/Image/ImageF32x4_RGBA.ixx` (`setFromGpuRGBA32F`)、`ArtifactCore/src/Image/ImageF32x4_RGBA.cpp`
+- renderer upload: `Artifact/src/Render/GPUTextureCacheManager.cpp`
+- effect例: `Artifact/src/Effects/Rasterizer/ChromaticAberrationEffect.cpp`、`Artifact/src/Effects/Sharpen/SharpenEffect.cpp`、`Artifact/src/Effects/ColorCorrection/CurvesEffect.cpp`、`Artifact/src/Effects/ColorCorrection/ColorWheelsEffect.cpp`、`Artifact/src/Effects/LiftGammaGainEffect.cpp`
 - 画素契約試験候補（未実行）: `tests/Artifact/ColorCorrectionEffectContractTest.cpp`
 - 調査コマンド: `rg -l "rgba32fData\\(\\)" Artifact/src/Effects --glob '*.cppm'`、`rg -l "makeGpuImageUploadBuffer" Artifact/src/Effects --glob '*.cppm'`、`rg -l "TEX_FORMAT_RGBA32_FLOAT" Artifact/src/Effects --glob '*.cppm'`

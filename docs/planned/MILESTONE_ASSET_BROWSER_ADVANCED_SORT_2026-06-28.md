@@ -1,5 +1,9 @@
 # Milestone: Asset Browser Advanced Sort (M-AB-11)
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 **マイルストーンID**: M-AB-11
 **作成日**: 2026-06-28
 **最終更新**: 2026-08-15
@@ -82,8 +86,8 @@
 | **新規** | `Artifact/include/Widgets/Asset/SortSettingsDialog.ixx` | ヘッダー |
 | **新規** | `Artifact/src/Widgets/Asset/SortPresetsManager.cppm` | ソートプリセット管理 |
 | **新規** | `Artifact/include/Widgets/Asset/SortPresetsManager.ixx` | ヘッダー |
-| **変更** | `Artifact/src/Asset/AssetMenuModel.cppm` | ソートロジック統合 |
-| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | ソートUI統合 |
+| **変更** | `Artifact/src/Asset/AssetMenuModel.cpp` | ソートロジック統合 |
+| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | ソートUI統合 |
 | **変更** | `Artifact/include/Widgets/ArtifactAssetBrowser.ixx` | シグナル/スロット追加 |
 
 ---
@@ -957,7 +961,7 @@ private:
 
 ### 5. AssetMenuModel への統合
 
-**ファイル**: `Artifact/src/Asset/AssetMenuModel.cppm`
+**ファイル**: `Artifact/src/Asset/AssetMenuModel.cpp`
 
 ```cpp
 // Impl クラスにソート機能追加
@@ -1011,7 +1015,7 @@ ArtifactCore::SortCriteria AssetMenuModel::sortCriteria() const {
 
 ### 6. ArtifactAssetBrowser への統合
 
-**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 ```cpp
 // Impl クラスにソート機能追加
@@ -1397,8 +1401,8 @@ void ArtifactAssetBrowser::Impl::onSortCriteriaChanged() {
 
 ## 関連文書
 
-- `Artifact/src/Asset/AssetMenuModel.cppm` - アイテムモデル
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` - Asset Browser
+- `Artifact/src/Asset/AssetMenuModel.cpp` - アイテムモデル
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` - Asset Browser
 - `Artifact/include/Asset/AssetMenuModel.ixx` - アイテム構造
 - `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT_2026-04-01.md` - 元のロードマップ
 - `docs/planned/MILESTONES_BACKLOG.md` - マイルストーンバックログ

@@ -1,5 +1,7 @@
 # Tracking App Bridge Design
 
+**最終更新:** 2026-07-12
+
 ## Responsibility boundary
 
 `ArtifactCore::MotionTracker` owns frame sampling, solving, confidence, failure

@@ -13,8 +13,8 @@
   残るギャップは CSM / Omni / 複数シャドウライトの**強化**と GPU bake 化である。
 - **ファイル参照の誤り**: `Artifact/App/shaders/PBR_PS.hlsl` は存在しない
   （実体は `ArtifactCore/src/Graphics/MeshRenderer.cpp` 内のインライン HLSL）。
-  `ArtifactCore/src/Transform/Light.cppm` → 実体は `Light.cpp`、
-  `Artifact/src/Render/ArtifactIRenderer.cppm` → 実体は
+  `ArtifactCore/src/Transform/Light.cpp` → 実体は `Light.cpp`、
+  `Artifact/src/Render/ArtifactIRenderer.cpp` → 実体は
   `Artifact/src/Render/ArtifactIRenderer.cpp` + `Artifact/include/Render/ArtifactIRenderer.ixx`。
 - 本分析の残りの未実装項目（デフォーマ、パーティクルインスタンス等）の
   判定は未再検証であり、引用時に個別確認を要する。
@@ -182,8 +182,8 @@ ArtifactStudio のポジショニング（モーショングラフィックス�
 |----------|------|
 | `Artifact/App/shaders/PBR_PS.hlsl`（改変） | IBL + シャドウ + デフォーマ |
 | `ArtifactCore/include/Transform/Light.ixx`（改変） | `LightType::Environment` + shadow settings |
-| `ArtifactCore/src/Transform/Light.cppm`（改変） | IBL cubemap 読み込み |
-| `Artifact/src/Render/ArtifactIRenderer.cppm`（改変） | `setEnvironmentMap()`, shadow pass 追加 |
-| `Artifact/src/Layer/Artifact3DModelLayer.cppm`（改変） | modifier stack 追加 |
+| `ArtifactCore/src/Transform/Light.cpp`（改変） | IBL cubemap 読み込み |
+| `Artifact/src/Render/ArtifactIRenderer.cpp`（改変） | `setEnvironmentMap()`, shadow pass 追加 |
+| `Artifact/src/Layer/Artifact3DModelLayer.cpp`（改変） | modifier stack 追加 |
 | `Artifact/include/Layer/Artifact3DModelLayer.ixx`（改変） | modifier API |
-| `Artifact/src/Layer/ArtifactAbstractLayer.cppm`（改変） | Cloner 3D 拡張 |
+| `Artifact/src/Layer/ArtifactAbstractLayer.cpp`（改変） | Cloner 3D 拡張 |

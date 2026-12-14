@@ -1,5 +1,7 @@
 # Maya-style Viewport Scale / Ruler Overlay 設計
 
+**最終更新:** 2026-08-03
+
 **日付**: 2026-07-31
 **目標**: Maya のような「VP端に目盛り（ruler/scale）とグリッド情報を表示する汎用的な仕組み」を実装する。
 

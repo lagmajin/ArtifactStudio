@@ -1,5 +1,7 @@
 # マイルストーン: テキストレイヤー コンポジットエディタ内編集
 
+**最終更新:** 2026-08-16
+
 > **Supporting slice:** [`MILESTONE_TEXT_LAYER_GPU_EDIT_ANIMATION_2026-07-16.md`](./MILESTONE_TEXT_LAYER_GPU_EDIT_ANIMATION_2026-07-16.md) の WP-3。inline edit／IME の個別仕様と履歴を保持する。
 
 > 2026-03-27 作成
@@ -18,13 +20,13 @@
 
 ## Scope
 
-- `Artifact/src/Layer/ArtifactTextLayer.cppm`
+- `Artifact/src/Layer/ArtifactTextLayer.cpp`
 - `Artifact/include/Layer/ArtifactTextLayer.ixx`
-- `Artifact/src/Widgets/Render/ArtifactTextGizmo.cppm`
+- `Artifact/src/Widgets/Render/ArtifactTextGizmo.cpp`
 - `Artifact/include/Widgets/Render/ArtifactTextGizmo.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - 必要に応じて `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
 
 ## Non-Goals

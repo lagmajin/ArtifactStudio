@@ -15,11 +15,11 @@ AE 風の RAM preview に寄せて、`ArtifactTimelineScrubBar` 上に
 
 ## Scope
 
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cppm`
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineScrubBar.cpp`
 - `Artifact/include/Widgets/Timeline/ArtifactTimelineScrubBar.ixx`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
 - `ArtifactCore/include/Frame/FrameCache` 相当の状態共有がある場合はその接続部
 
 ## Non-Goals

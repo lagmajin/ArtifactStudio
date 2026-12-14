@@ -4,7 +4,7 @@
 **最終更新:** 2026-08-15
 **ステータス:** Paint Layer／Brush／Onion Skin 基盤は実装済み、専用 Timeline 編集と統合検証が未完了
 **関連:**
-- `docs/planned/MILESTONE_PAINT_LAYER_RASTER_EDITING_2026-06-01.md`
+- `docs/archived/MILESTONE_PAINT_LAYER_RASTER_EDITING_2026-06-01.md`
 - `docs/planned/MILESTONE_PEN_TOUCH_JOYSTICK_2026-06-16.md`
 
 ---

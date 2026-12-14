@@ -1,5 +1,7 @@
 # Cryptomatte 実装マイルストーン
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-12
 **日付**: 2026-08-01
 **ベース**: Cryptomatte Specification 1.3 by Psyop
@@ -310,13 +312,13 @@ AE の Extract エフェクト + Multi-channel EXR で読み込み可能。
 | フェーズ | ファイル | 新規/変更 | 内容 |
 |---------|----------|----------|------|
 | P1 | `ArtifactCore/include/Image/Cryptomatte/CryptoPixel.ixx` | 新規 | CryptoPixel + CryptoSample |
-| P1 | `ArtifactCore/src/Image/Cryptomatte/CryptoPixel.cppm` | 新規 | 実装 |
+| P1 | `ArtifactCore/src/Image/Cryptomatte/CryptoPixel.cpp` | 新規 | 実装 |
 | P1 | `ArtifactCore/include/Image/Cryptomatte/CryptoImage.ixx` | 新規 | CryptoImage + CryptoManifest |
-| P1 | `ArtifactCore/src/Image/Cryptomatte/CryptoImage.cppm` | 新規 | 実装 |
+| P1 | `ArtifactCore/src/Image/Cryptomatte/CryptoImage.cpp` | 新規 | 実装 |
 | P2 | `shaders/Cryptomatte.hlsl` | 新規 | GPU シェーダー |
 | P2 | `ArtifactIRenderer.cppm` | 変更 | Cryptomatte シェーダーパス追加 |
 | P3 | `ArtifactCore/include/Image/Cryptomatte/CryptoEncoding.ixx` | 新規 | ID float エンコード |
-| P4 | `ArtifactCore/src/Image/Cryptomatte/CryptoExrWriter.cppm` | 新規 | EXR マルチパート書き出し |
+| P4 | `ArtifactCore/src/Image/Cryptomatte/CryptoExrWriter.cpp` | 新規 | EXR マルチパート書き出し |
 | P4 | `ArtifactCore/include/Image/OpenEXR.ixx` | 変更 | Cryptomatte EXR メタデータ |
 | P4 | `ArtifactIRenderer.cppm` | 変更 | readbackToCryptomatte() |
 

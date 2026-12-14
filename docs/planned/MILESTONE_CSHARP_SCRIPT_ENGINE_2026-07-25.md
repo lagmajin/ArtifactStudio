@@ -2,7 +2,7 @@
 
 **ステータス:** Partial（C# engine と hostfxr 経路を実装済み。CMake 定義、複数プラットフォーム対応、Script export、実環境検証は未完了）
 **最終更新:** 2026-08-21
-**対象:** `ArtifactCore/include/Script/CSharpScriptEngine.ixx`, `ArtifactCore/src/Script/CSharpScriptEngine.cppm`
+**対象:** `ArtifactCore/include/Script/CSharpScriptEngine.ixx`, `ArtifactCore/src/Script/CSharpScriptEngine.cpp`
 **位置づけ:** PythonEngine / AngelScriptEngine と同じ Singleton+Pimpl パターンで C# スクリプトエンジンを実装。
 **作成日:** 2026-07-25
 
@@ -57,7 +57,7 @@ DotnetRuntimeHost を Impl として内蔵:
 | ファイル | 変更 |
 |----------|------|
 | `ArtifactCore/include/Script/CSharpScriptEngine.ixx` | 空→CSharpScriptEngine クラス定義 (~60行) |
-| `ArtifactCore/src/Script/CSharpScriptEngine.cppm` | 新規 (~250行) |
+| `ArtifactCore/src/Script/CSharpScriptEngine.cpp` | 新規 (~250行) |
 
 ## 5. 残タスク
 

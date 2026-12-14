@@ -1,5 +1,7 @@
 # VideoLayer Proxy & プロジェクト管理 実装レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 実装完了  
 **関連コンポーネント:** ArtifactVideoLayer, ArtifactProject
@@ -21,8 +23,8 @@
 
 | ファイル | 追加行数 | 内容 |
 |---------|---------|------|
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | +30 | Proxy 生成実装 |
-| `Artifact/src/Project/ArtifactProject.cppm` | +8 | ダーティ通知 |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | +30 | Proxy 生成実装 |
+| `Artifact/src/Project/ArtifactProject.cpp` | +8 | ダーティ通知 |
 | `Artifact/include/Project/ArtifactProject.ixx` | +4 | シグナル宣言 |
 
 **合計:** 42 行（追加）
@@ -33,7 +35,7 @@
 
 ### 実装場所
 
-**ファイル:** `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+**ファイル:** `Artifact/src/Layer/ArtifactVideoLayer.cpp`
 
 ### 実装内容
 
@@ -132,7 +134,7 @@ ffmpeg.waitForFinished();
 ### 実装場所
 
 **ファイル:** 
-- `Artifact/src/Project/ArtifactProject.cppm`
+- `Artifact/src/Project/ArtifactProject.cpp`
 - `Artifact/include/Project/ArtifactProject.ixx`
 
 ### 実装内容

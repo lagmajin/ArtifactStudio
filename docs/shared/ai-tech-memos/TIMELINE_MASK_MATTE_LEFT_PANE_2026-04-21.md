@@ -1,5 +1,7 @@
 # Timeline Left Pane: Mask / Matte Display
 
+**最終更新:** 2026-04-21
+
 > 2026-04-21
 
 ## Summary

@@ -1,5 +1,7 @@
 # マイルストーン: FSR / DLSS アップスケーリング基盤（2026-08-05）
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 **現状:** renderer 内の単純な低解像度描画スケールは実装済み。FSR/DLSS/XeSS の方式選択、temporal frame contract、GPU upscaler adapter、診断・履歴リセットは未実装。

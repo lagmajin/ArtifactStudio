@@ -1,5 +1,7 @@
 # Inline Interaction Surfaces Milestone (2026-03-31)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -24,15 +26,15 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
-- `Artifact/src/Layer/ArtifactTextLayer.cppm`
-- `Artifact/src/Layer/ArtifactCameraLayer.cppm`
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`
+- `Artifact/src/Layer/ArtifactTextLayer.cpp`
+- `Artifact/src/Layer/ArtifactCameraLayer.cpp`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`
 
 ## Non-Goals
 

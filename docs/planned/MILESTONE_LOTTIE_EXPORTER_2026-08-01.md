@@ -1,5 +1,9 @@
 # Lottie / Bodymovin エクスポーター 実装マイルストーン
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 **日付**: 2026-08-01
 **最終更新**: 2026-08-15
 **ベース**: Adobe After Effects の Bodymovin プラグイン + Lottie (lottie-web / lottie-ios)
@@ -263,7 +267,7 @@ File メニュー → Export → Lottie (.json)...
 |---------|----------|----------|------|
 | P1 | `ArtifactCore/include/Export/Lottie/LottieTypes.ixx` | 新規 | Lottie JSON 型定義 |
 | P1 | `ArtifactCore/include/Export/Lottie/LottieExporter.ixx` | 新規 | エクスポーター インターフェース |
-| P1 | `ArtifactCore/src/Export/Lottie/LottieExporter.cppm` | 新規 | コア変換ロジック |
+| P1 | `ArtifactCore/src/Export/Lottie/LottieExporter.cpp` | 新規 | コア変換ロジック |
 | P1 | `ArtifactCore/src/Export/Lottie/LottieSerializer.cppm` | 新規 | JSON シリアライズ |
 | P2 | `ArtifactCore/src/Export/Lottie/LottieKeyframeOptimizer.cppm` | 新規 | キーフレーム間引き |
 | P2 | `ArtifactCore/src/Export/Lottie/LottieMeshSimplifier.cppm` | 新規 | 頂点削減 |

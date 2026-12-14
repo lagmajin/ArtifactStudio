@@ -1,5 +1,7 @@
 # After Effects Parity Checklist
 
+**最終更新:** 2026-06-01
+
 > 2026-05-30
 
 ## P0 - Stability
@@ -39,5 +41,5 @@
 - これは実装完了表ではなく、次の調査や実装で抜けを追いやすくするためのチェック表
 - まず全体像は [After Effects Parity Master Summary](AFTER_EFFECTS_PARITY_MASTER_SUMMARY_2026-05-30.md) を読む
 - 詳細は [After Effects Parity Comparison Notes](AFTER_EFFECTS_PARITY_COMPARISON_2026-05-30.md) を参照
-- 現行の優先度判断は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
-- 原本メモは [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](/x:/Dev/ArtifactStudio/docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md) を参照
+- 現行の優先度判断は [MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md](../../planned/MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md) を基準にする
+- 原本メモは [AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md](../../analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md) を参照

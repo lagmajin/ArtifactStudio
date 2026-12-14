@@ -1,5 +1,7 @@
 # Bug Report: Layer Selection Lost on Property Edit
 
+**最終更新:** 2026-04-14
+
 ## Summary
 Selecting a layer in the timeline widget and then editing a property in the property widget causes the current layer selection to be cleared, resulting in the property widget displaying "No Layer".
 

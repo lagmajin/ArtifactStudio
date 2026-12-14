@@ -33,14 +33,14 @@
                 "strategy": "external"
             },
             "environment": {
-                "VSLANG": "1033"
+                "VSLANG": "1033",
+                "PATH": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin;$penv{PATH}"
             },
             "cacheVariables": {
                 "DILIGENT_NO_RADIENT": "ON",
                 "VCPKG_INSTALLED_DIR": "${sourceDir}/out/vcpkg_installed",
                 "ARTIFACT_DEPLOY_DIR": "C:/Users/lagma/Desktop/Artifact",
-                "ARTIFACT_USE_LLD": "ON",
-                "ARTIFACT_LLD_THREADS": "8"
+                "ARTIFACT_USE_LLD": "OFF"
             }
         },
         {
@@ -221,15 +221,18 @@
             "configurePreset": "x64-Debug-Agent-MSVC",
             "jobs": 8,
             "environment": {
-                "VSLANG": "1033"
+                "VSLANG": "1033",
+                "PATH": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin;$penv{PATH}"
             }
         },
         {
             "name": "x64-Debug-Tests-MSVC",
             "configurePreset": "x64-Debug-Tests-MSVC",
+            "targets": ["ArtifactAllTests"],
             "jobs": 4,
             "environment": {
-                "VSLANG": "1033"
+                "VSLANG": "1033",
+                "PATH": "C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin;$penv{PATH}"
             }
         },
         {
@@ -244,6 +247,7 @@
         {
             "name": "x64-Debug-Tests",
             "configurePreset": "x64-Debug-Tests",
+            "targets": ["ArtifactAllTests"],
             "jobs": 4,
             "environment": {
                 "SCCACHE_DIR": "${sourceDir}/out/sccache-cache",

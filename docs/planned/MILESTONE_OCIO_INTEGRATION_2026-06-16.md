@@ -1,14 +1,16 @@
 # M-OCIO-1 OpenColorIO 統合 Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-06-16
 **最終更新:** 2026-10-22
 ステータス: OCIO config／manager／project 保存と view transform 基盤は実装済み、render／export 全経路の受入れ待ち
-対象: `Artifact/src/Color/ArtifactColorScienceManager.cppm`,
-      `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm`,
+対象: `Artifact/src/Color/ArtifactColorScienceManager.cpp`,
+      `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cpp`,
       `Artifact/src/Widgets/Color/ColorPicker/*`,
       `Artifact/src/Color/ColorNodeGraph*`,
       `Artifact/src/Effect/ArtifactColorLUT*`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `ArtifactCore/include/Color/ColorACES.ixx`,
       `ArtifactCore/include/Color/ColorGamutConversion.ixx`,
       `ArtifactCore/include/Color/AutoColorMatch.ixx`,
@@ -18,10 +20,10 @@
 - `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md` §2.8
 - `docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md` (P2 Color Management)
 - `docs/done/MILESTONE_ADVANCED_COLOR_SCIENCE_PIPELINE_2026-03-29.md`
-- `docs/planned/MILESTONE_COLOR_GRADING_WORKSPACE_2026-03-30.md`
+- `docs/archived/MILESTONE_COLOR_GRADING_WORKSPACE_2026-03-30.md`
 - `docs/planned/MILESTONE_COLOR_MANAGEMENT_QUICK_2026-04-10.md`
 - `docs/planned/MILESTONE_APP_COLOR_CORRECTION_RACK_2026-05-18.md`
-- `docs/planned/MILESTONE_LUT_BROWSER_2026-06-16.md` (LUT Library companion)
+- `docs/archived/MILESTONE_LUT_BROWSER_2026-06-16.md` (LUT Library companion)
 - `docs/technical/RENDER_FORMAT_CONTRACT_2026-05-16.md` (linear canonical)
 
 ---
@@ -66,8 +68,8 @@ ArtifactStudio は `ColorACES.ixx` / `ColorGamutConversion.ixx` を持つが、*
 - `ArtifactCore/include/Color/ColorGamutConversion.ixx` — gamut 変換
 - `ArtifactCore/include/Color/AutoColorMatch.ixx` — 自動色補正
 - `ArtifactCore/include/Color/ColorSpace.ixx` — color space enum
-- `Artifact/src/Color/ArtifactColorScienceManager.cppm` — ディレクトリ走査 (`scanLutDirectory`)
-- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm` — panel
+- `Artifact/src/Color/ArtifactColorScienceManager.cpp` — ディレクトリ走査 (`scanLutDirectory`)
+- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cpp` — panel
 - `MILESTONE_ADVANCED_COLOR_SCIENCE_PIPELINE_2026-03-29.md` — 既存構想
 
 ### 2.2 不足

@@ -103,18 +103,18 @@ RR2b/RR3の静的な境界・失敗経路を詰めてからRR4へ進む。RR1〜
 Artifact:
 
 - `Artifact/include/Render/GPUTextureCacheManager.ixx`
-- `Artifact/src/Render/GPUTextureCacheManager.cppm`
+- `Artifact/src/Render/GPUTextureCacheManager.cpp`
 - `Artifact/include/Render/ArtifactRenderROI.ixx`
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `Artifact/include/Render/RenderCommandBuffer.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 RR2bで必要性を確認するArtifactCore境界:
 
 - `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendPipeline.ixx`
 - `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx`
-- `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+- `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`
 
 ## 検証
 

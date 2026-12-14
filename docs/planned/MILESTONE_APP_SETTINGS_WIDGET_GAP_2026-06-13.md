@@ -1,5 +1,7 @@
 # 実装案: App Settings - Widget 接続ギャップ
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 > 2026-06-13 作成  
@@ -112,6 +114,6 @@ VSコードのモード選択プルダウンと同様のUI
 
 - `Artifact/include/Service/ArtifactToolService.ixx` - EditMode/DisplayMode API
 - `Artifact/include/Tool/Tool.ixx` - EditMode/DisplayMode enum
-- `Artifact/src/Widgets/ArtifactToolBar.cppm` - ツールバー接続
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm` - ViewMenu
+- `Artifact/src/Widgets/ArtifactToolBar.cpp` - ツールバー接続
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp` - ViewMenu
 - `ArtifactCore/include/Application/ArtifactAppSettings.ixx` - 設定API

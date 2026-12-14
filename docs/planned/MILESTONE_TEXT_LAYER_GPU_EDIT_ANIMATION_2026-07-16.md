@@ -1,5 +1,7 @@
 # M-TXT-FOUNDATION: Text Layer GPU / Edit / Animation Completion
 
+**最終更新:** 2026-11-10
+
 **作成日:** 2026-07-16  
 **ステータス:** Partial（静的確認済み 2026-07-16、runtime/build 検証待ち）
 Status: Partial (static verified 2026-07-16; runtime/build verification pending)

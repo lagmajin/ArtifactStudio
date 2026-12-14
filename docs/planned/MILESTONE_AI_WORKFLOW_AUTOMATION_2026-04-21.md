@@ -1,5 +1,7 @@
 # MILESTONE: AI Workflow Automation
 
+**ステータス:** In Progress
+
 作成日: 2026-04-21
 最終更新: 2026-08-31
 
@@ -85,7 +87,7 @@ AI が単発の提案や単発編集ではなく、ワークスペース全体�
 
 ### Related
 - `Artifact/include/AI/WorkspaceAutomation.ixx`
-- `docs/planned/MILESTONE_AI_WORKFLOW_AUTOMATION_PHASE1_2026-04-21.md`
+- `docs/archived/MILESTONE_AI_WORKFLOW_AUTOMATION_PHASE1_2026-04-21.md`
 
 ---
 
@@ -122,8 +124,8 @@ AI が安全に workspace を編集できるようにする。
 - `docs/planned/MILESTONE_AI_WORKFLOW_AUTOMATION_PHASE3_2026-04-21.md`
 
 ### Related
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
-- `Artifact/src/Test/ArtifactTestAIToolBridge.cppm`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
+- `Artifact/src/Test/ArtifactTestAIToolBridge.cpp`
 
 ---
 

@@ -248,6 +248,6 @@ setter は作らない。**
 - `Artifact/include/Render/ArtifactRenderROI.ixx`
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
 - `Artifact/include/Render/ArtifactRenderLayerPipeline.ixx`
-- `Artifact/src/Render/ArtifactFrameCache.cppm`（`ProgressiveRenderer`）
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`（`PaneState`）
+- `Artifact/src/Render/ArtifactFrameCache.cpp`（`ProgressiveRenderer`）
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`（`PaneState`）
 - `Insight.md` 2026-09-22 「VP DCC パリティ P0-3a」エントリ

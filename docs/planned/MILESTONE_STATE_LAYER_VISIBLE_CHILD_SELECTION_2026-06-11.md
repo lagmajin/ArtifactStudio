@@ -1,5 +1,7 @@
 # MILESTONE: State Layer / Visible Child Selection
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-08-15
 
 ## Update 2026-08-15

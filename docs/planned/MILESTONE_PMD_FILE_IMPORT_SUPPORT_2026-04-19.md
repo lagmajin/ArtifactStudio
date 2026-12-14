@@ -25,7 +25,7 @@ PMD フォーマットは MMD エコシステムで最も広く使われてい�
 
 ## Update 2026-08-15
 
-- `ArtifactCore/src/File/FileTypeDetector.cppm` に PMD 判定があり、`ArtifactCore/src/Geometry/MeshImporter.cppm` の `loadPMD()` が PMD magic、バージョン／頂点数／面数、頂点・法線・UV・skin data、face index の範囲を検証して Mesh を生成する。
+- `ArtifactCore/src/File/FileTypeDetector.cpp` に PMD 判定があり、`ArtifactCore/src/Geometry/MeshImporter.cpp` の `loadPMD()` が PMD magic、バージョン／頂点数／面数、頂点・法線・UV・skin data、face index の範囲を検証して Mesh を生成する。
 - したがって旧「`.pmd` 未認識」「PMD デコーダなし」という記述は現行コードと一致せず、Phase 1 の検出・最小ジオメトリ読み込みは実装済み相当として扱う。
 - 現時点で確認できる範囲は最小 Mesh import までで、PMD マテリアル／テクスチャ・Toon／エッジ、ボーン階層の表示・GPU skinning、モーフ、PMX 対応、Contents Viewer の実素材受入れは未確認または未完了である。
 - 判定は **Phase 1 部分実装／Phase 2〜4 未完了** を維持する。ビルド・テスト・runtime 確認は未実施。
@@ -165,10 +165,10 @@ PMD モデルを通常のレイヤーとしてタイムラインに配置でき�
 
 ## 対象ファイル / 連携先
 
-- `ArtifactCore/src/File/FileTypeDetector.cppm`
-- `ArtifactCore/src/Geometry/MeshImporter.cppm`
+- `ArtifactCore/src/File/FileTypeDetector.cpp`
+- `ArtifactCore/src/Geometry/MeshImporter.cpp`
 - `ArtifactCore/include/Geometry/Mesh.ixx`
-- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cppm`
+- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cpp`
 - `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp`
 - `Artifact/src/Layer/Model3DLayer.cppm`
 - `Artifact/src/Inspector/Model3DInspector.cppm`

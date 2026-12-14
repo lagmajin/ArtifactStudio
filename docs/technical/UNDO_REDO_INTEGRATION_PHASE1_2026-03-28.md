@@ -1,5 +1,7 @@
 # Undo/Redo 統合 実装レポート 段階 1
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 段階 1 完了  
 **関連コンポーネント:** UndoManager, ArtifactEditMenu
@@ -23,9 +25,9 @@ Undo/Redo システムの統合 段階 1 を実装した。
 
 | ファイル | 追加行数 | 内容 |
 |---------|---------|------|
-| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm` | +20 | UI 状態同期 |
+| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp` | +20 | UI 状態同期 |
 | `Artifact/include/Undo/UndoManager.ixx` | +45 | 新規コマンド宣言 |
-| `Artifact/src/Undo/UndoManager.cppm` | +70 | 新規コマンド実装 |
+| `Artifact/src/Undo/UndoManager.cpp` | +70 | 新規コマンド実装 |
 
 **合計:** 135 行（追加）
 
@@ -33,7 +35,7 @@ Undo/Redo システムの統合 段階 1 を実装した。
 
 ### 1. Edit メニューの UI 状態同期
 
-**ファイル:** `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm`
+**ファイル:** `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp`
 
 #### 変更前
 
@@ -310,9 +312,9 @@ void changeOpacity(ArtifactAbstractLayerPtr layer, float newOpacity) {
 ## 関連ドキュメント
 
 - `docs/technical/CORE_FEATURE_GAP_ANALYSIS_VOL2_2026-03-28.md` - 元の問題分析
-- `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` - 元のマイルストーン
-- `Artifact/src/Undo/UndoManager.cppm` - UndoManager 実装
-- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm` - Edit メニュー実装
+- `docs/archived/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` - 元のマイルストーン
+- `Artifact/src/Undo/UndoManager.cpp` - UndoManager 実装
+- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp` - Edit メニュー実装
 
 ---
 

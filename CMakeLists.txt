@@ -45,7 +45,7 @@ if(ARTIFACT_USE_LLD)
                 HINTS
                     "$ENV{WindowsSdkDir}/bin/$ENV{WindowsSDKVersion}/x64"
                     "$ENV{WindowsSdkDir}/bin/$ENV{WindowsSDKVersion}/x86"
-                    "$ENV{ProgramFiles(x86)}/Windows Kits/10/bin/$ENV{WindowsSDKVersion}/x64"
+                    "C:/Program Files (x86)/Windows Kits/10/bin/$ENV{WindowsSDKVersion}/x64"
             )
         endif()
         if(_artifact_rc_compiler)
@@ -442,6 +442,12 @@ option(ARTIFACT_USE_SCCACHE_WITH_CLANG_CL
 option(ARTIFACT_USE_SCCACHE_DILIGENT_WITH_CLANG_CL
     "Use sccache for DiligentEngine with clang-cl; enable before the first build to avoid changing existing Ninja compile commands"
     OFF)
+option(ARTIFACT_ENABLE_THIRDPARTY_UNITY
+    "Build non-modular third-party libraries (Diligent/OpenUSD) as CMake unity builds (measured slower for OpenUSD with PCH on, faster for Diligent Vk; opt-in)"
+    OFF)
+option(ARTIFACT_OPENUSD_PCH
+    "Enable OpenUSD precompiled headers (disable on the wide-SLoc clang lane, whose PCH consumption crashes)"
+    ON)
 option(ARTIFACT_ENABLE_SYCL "Enable Intel oneAPI DPC++/SYCL build flags" OFF)
 option(ARTIFACT_BUILD_PR "Build the ArtifactPr NLE application" OFF)
 option(ARTIFACT_BUILD_PR_TESTS
@@ -929,6 +935,101 @@ set(DILIGENT_NO_OPENGL     ON  CACHE BOOL "" FORCE)  # OpenGL disabled
 set(DILIGENT_NO_WEBGPU     ON  CACHE BOOL "" FORCE)  # WebGPU disabled
 add_compile_definitions(QUERY_H_RESTRICTION_PERMISSIVE=1)
 
+# Unity-build opt-in for non-modular third-party subtrees. Only static
+# libraries are grouped; module targets never enter this path because the
+# third-party trees are configured with module scanning disabled.
+function(_artifact_enable_directory_unity _dir _force)
+    if(NOT ARTIFACT_ENABLE_THIRDPARTY_UNITY AND NOT _force)
+        return()
+    endif()
+    get_property(_targets DIRECTORY "${_dir}" PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_t IN LISTS _targets)
+        get_target_property(_type ${_t} TYPE)
+        # pxr/base/ts defines inf/OPEN/CLOSED in anonymous namespaces in
+        # multiple files; amalgamation redefines them. Keep it non-unity.
+        # Diligent-ShaderTools amalgamation breaks on SPIRV-Tools headers.
+        # TextureLoader/AssetLoader include stb implementation headers in
+        # several TUs, which redefines symbols under amalgamation.
+        # GraphicsEngineD3D12/GraphicsTools unity blobs lose Windows API
+        # macro state (CreateDirectory/intrinsics) from amalgamation order.
+        # tf/gf/vt amalgamation breaks (instantiateSingleton once-only
+        # headers, anonymous-namespace statics, generated data tables).
+        if(_t STREQUAL "ts" OR _t STREQUAL "tf" OR _t STREQUAL "gf" OR _t STREQUAL "vt" OR
+           _t STREQUAL "sdf" OR _t STREQUAL "usd" OR _t STREQUAL "sdr" OR _t STREQUAL "usdGeom" OR
+           _t STREQUAL "Diligent-ShaderTools" OR
+           _t STREQUAL "Diligent-TextureLoader" OR _t STREQUAL "Diligent-AssetLoader" OR
+           _t STREQUAL "Diligent-GraphicsEngineD3D12-static" OR _t STREQUAL "Diligent-GraphicsTools")
+            continue()
+        endif()
+        # PCH targets stay non-unity: amalgamating the PCH creation TU
+        # produces a .pch that crashes the wide-SLoc frontend on use.
+        get_target_property(_pch ${_t} PRECOMPILE_HEADERS)
+        get_target_property(_srcs ${_t} SOURCES)
+        set(_has_pch FALSE)
+        if(_pch)
+            set(_has_pch TRUE)
+        endif()
+        foreach(_src IN LISTS _srcs)
+            get_property(_sflags SOURCE "${_src}" TARGET_DIRECTORY ${_t}
+                         PROPERTY COMPILE_FLAGS)
+            if(_sflags AND _sflags MATCHES "/Y[cu]")
+                set(_has_pch TRUE)
+                break()
+            endif()
+        endforeach()
+        if(_has_pch)
+            continue()
+        endif()
+        if(_type STREQUAL "STATIC_LIBRARY" OR _type STREQUAL "OBJECT_LIBRARY")
+            set_target_properties(${_t} PROPERTIES UNITY_BUILD ON UNITY_GROUP_SIZE 8)
+        endif()
+    endforeach()
+    get_property(_subs DIRECTORY "${_dir}" PROPERTY SUBDIRECTORIES)
+    foreach(_s IN LISTS _subs)
+        # Bundled third-party trees (SPIRV-Tools etc.) assume one TU per file
+        # (anonymous-namespace helpers collide under amalgamation); skip them.
+        if(_s MATCHES "ThirdParty")
+            continue()
+        endif()
+        _artifact_enable_directory_unity("${_s}" ${_force})
+    endforeach()
+endfunction()
+
+# Drops the compiler launcher for targets that compile with a precompiled
+# header (/Yu). sccache-wrapped PCH creation corrupts the .pch for later
+# compiles with the wide-SLoc frontend, so those targets stay unlaunched.
+function(_artifact_exclude_pch_from_sccache _dir)
+    get_property(_targets DIRECTORY "${_dir}" PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_t IN LISTS _targets)
+        get_target_property(_opts ${_t} COMPILE_OPTIONS)
+        get_target_property(_pch ${_t} PRECOMPILE_HEADERS)
+        get_target_property(_srcs ${_t} SOURCES)
+        set(_has_pch FALSE)
+        if(_pch)
+            set(_has_pch TRUE)
+        endif()
+        if(_opts AND _opts MATCHES "/Y[cu]")
+            set(_has_pch TRUE)
+        endif()
+        foreach(_src IN LISTS _srcs)
+            get_property(_sflags SOURCE "${_src}" TARGET_DIRECTORY ${_t}
+                         PROPERTY COMPILE_FLAGS)
+            if(_sflags AND _sflags MATCHES "/Y[cu]")
+                set(_has_pch TRUE)
+                break()
+            endif()
+        endforeach()
+        if(_has_pch)
+            set_target_properties(${_t} PROPERTIES
+                CXX_COMPILER_LAUNCHER "" C_COMPILER_LAUNCHER "")
+        endif()
+    endforeach()
+    get_property(_subs DIRECTORY "${_dir}" PROPERTY SUBDIRECTORIES)
+    foreach(_s IN LISTS _subs)
+        _artifact_exclude_pch_from_sccache("${_s}")
+    endforeach()
+endfunction()
+
 # Third-party trees are non-modular and occasionally emit malformed .ddi during
 # MSVC dependency scanning. Disable module scan in this subtree only.
 set(CMAKE_CXX_SCAN_FOR_MODULES OFF)
@@ -983,7 +1084,33 @@ block()
             "${_artifact_windows_sdk_include_version_dir}/um"
             "${_artifact_windows_sdk_include_version_dir}/winrt")
     endif()
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        # The modified Clang 24 fork enables compatibility and lifetime-safety
+        # warning groups under -Wall that upstream does not, flooding build
+        # logs with tens of thousands of warnings per vendored TU. Silence
+        # the measured noisy groups for the Diligent subtree only; all other
+        # warnings remain enabled. -Wno-<group> stays effective even though
+        # Diligent-BuildSettings adds -Wall later (verified with the fork).
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wno-c++98-compat -Wno-c++98-compat-pedantic -Wno-reserved-identifier -Wno-reserved-macro-identifier -Wno-pre-c++17-compat -Wno-unsafe-buffer-usage -Wno-lifetime-safety-intra-tu-suggestions -Wno-lifetime-safety-intra-tu-constructor-suggestions -Wno-experimental-lifetime-safety-field-origin-escape -Wno-implicit-float-conversion -Wno-padded -Wno-old-style-cast -Wno-float-equal -Wno-double-promotion -Wno-zero-as-null-pointer-constant -Wno-suggest-override")
+    endif()
     add_subdirectory(libs/DiligentEngine EXCLUDE_FROM_ALL)
+    # Diligent unity is verified on the Clang lane (Vk clean build 45s vs
+    # 54s without); enable by default there, opt-in elsewhere.
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        _artifact_enable_directory_unity("${CMAKE_CURRENT_SOURCE_DIR}/libs/DiligentEngine" TRUE)
+    else()
+        _artifact_enable_directory_unity("${CMAKE_CURRENT_SOURCE_DIR}/libs/DiligentEngine" FALSE)
+    endif()
+    if(ARTIFACT_ENABLE_THIRDPARTY_UNITY OR CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        # Bundled C libraries below the ThirdParty skip rule, trialed
+        # explicitly. SPIRV-Tools/glslang stay excluded: their sources
+        # assume one translation unit per file.
+        foreach(_t IN ITEMS LibTiff spirv-cross-core)
+            if(TARGET ${_t})
+                set_target_properties(${_t} PROPERTIES UNITY_BUILD ON UNITY_GROUP_SIZE 8)
+            endif()
+        endforeach()
+    endif()
     if(ARTIFACT_BUILD_NIV_AGILITY_LAB)
         set(CMAKE_CXX_FLAGS "${_artifact_diligent_original_cxx_flags}" CACHE STRING
             "Restored compiler flags after Diligent SDK detection" FORCE)
@@ -1024,6 +1151,9 @@ set(_artifact_cxx_module_std_for_usd "${CMAKE_CXX_MODULE_STD}")
 set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "" CACHE STRING "Disable import std for openusd" FORCE)
 set(CMAKE_CXX_MODULE_STD OFF CACHE BOOL "Disable import std for openusd" FORCE)
 set(PXR_BUILD_TESTS OFF CACHE BOOL "Disable OpenUSD tests" FORCE)
+if(NOT ARTIFACT_OPENUSD_PCH)
+    set(PXR_ENABLE_PRECOMPILED_HEADERS OFF CACHE BOOL "Disable OpenUSD PCH (wide-SLoc clang lane)" FORCE)
+endif()
 set(PXR_BUILD_DOCUMENTATION OFF CACHE BOOL "Disable OpenUSD documentation" FORCE)
 set(PXR_ENABLE_PYTHON_SUPPORT OFF CACHE BOOL "Disable OpenUSD python support" FORCE)
 set(PXR_BUILD_USD_TOOLS OFF CACHE BOOL "Disable OpenUSD command line tools" FORCE)
@@ -1107,7 +1237,33 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND WIN32)
             "${CMAKE_CURRENT_SOURCE_DIR}/cmake/openusd-clangcl-compat")
     endif()
 
+    # Same Clang-fork warning-noise suppression as the Diligent subtree
+    # above, scoped to OpenUSD's directory flags and restored afterwards.
+    set(_artifact_openusd_saved_cxx_flags "${CMAKE_CXX_FLAGS}")
+    set(CMAKE_CXX_FLAGS "${_artifact_openusd_saved_cxx_flags} -Wno-c++98-compat -Wno-c++98-compat-pedantic -Wno-reserved-identifier -Wno-reserved-macro-identifier -Wno-pre-c++17-compat -Wno-unsafe-buffer-usage -Wno-lifetime-safety-intra-tu-suggestions -Wno-lifetime-safety-intra-tu-constructor-suggestions -Wno-experimental-lifetime-safety-field-origin-escape -Wno-implicit-float-conversion -Wno-padded -Wno-old-style-cast -Wno-float-equal -Wno-double-promotion -Wno-zero-as-null-pointer-constant -Wno-suggest-override")
+    # sccache for OpenUSD ordinary TUs. PCH (/Yu) targets are excluded
+    # below: sccache-wrapped PCH creation poisons the .pch for later
+    # compiles with the wide-SLoc frontend. Launcher variables are saved
+    # and restored so the setting cannot leak into later subdirectories
+    # (this section is not wrapped in block()).
+    set(_artifact_openusd_saved_c_launcher "${CMAKE_C_COMPILER_LAUNCHER}")
+    set(_artifact_openusd_saved_cxx_launcher "${CMAKE_CXX_COMPILER_LAUNCHER}")
+    if(ARTIFACT_USE_SCCACHE AND ARTIFACT_USE_SCCACHE_DILIGENT_WITH_CLANG_CL AND
+       ARTIFACT_COMPILER_CLANG_CL AND
+       NOT ARTIFACT_USE_SCCACHE_WITH_CLANG_CL AND SCCACHE_PROGRAM)
+        set(CMAKE_C_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
+        set(CMAKE_CXX_COMPILER_LAUNCHER "${SCCACHE_PROGRAM}")
+        message(STATUS "sccache enabled for OpenUSD with clang-cl (PCH targets excluded)")
+    endif()
     add_subdirectory(libs/openusd EXCLUDE_FROM_ALL)
+    if(ARTIFACT_USE_SCCACHE AND ARTIFACT_USE_SCCACHE_DILIGENT_WITH_CLANG_CL AND
+       ARTIFACT_COMPILER_CLANG_CL AND
+       NOT ARTIFACT_USE_SCCACHE_WITH_CLANG_CL AND SCCACHE_PROGRAM)
+        _artifact_exclude_pch_from_sccache("${CMAKE_CURRENT_SOURCE_DIR}/libs/openusd")
+    endif()
+    set(CMAKE_C_COMPILER_LAUNCHER "${_artifact_openusd_saved_c_launcher}")
+    set(CMAKE_CXX_COMPILER_LAUNCHER "${_artifact_openusd_saved_cxx_launcher}")
+    set(CMAKE_CXX_FLAGS "${_artifact_openusd_saved_cxx_flags}")
 
     if(TARGET arch)
         set(_artifact_openusd_arch_compat_source_dir
@@ -1217,7 +1373,17 @@ if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang" AND WIN32)
     set_property(DIRECTORY PROPERTY COMPILE_DEFINITIONS
         "${_artifact_openusd_parent_compile_definitions}")
 else()
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        set(_artifact_openusd_saved_cxx_flags "${CMAKE_CXX_FLAGS}")
+        set(CMAKE_CXX_FLAGS "${_artifact_openusd_saved_cxx_flags} -Wno-c++98-compat -Wno-c++98-compat-pedantic -Wno-reserved-identifier -Wno-reserved-macro-identifier -Wno-pre-c++17-compat -Wno-unsafe-buffer-usage -Wno-lifetime-safety-intra-tu-suggestions -Wno-lifetime-safety-intra-tu-constructor-suggestions -Wno-experimental-lifetime-safety-field-origin-escape -Wno-implicit-float-conversion -Wno-padded -Wno-old-style-cast -Wno-float-equal -Wno-double-promotion -Wno-zero-as-null-pointer-constant -Wno-suggest-override")
+    endif()
     add_subdirectory(libs/openusd EXCLUDE_FROM_ALL)
+    # Unity is not enabled for OpenUSD: most libraries rely on PCH and
+    # per-TU instantiation/static patterns that amalgamation breaks, and
+    # measured clean-build time was slower with unity on (Agent tree).
+    if(CMAKE_CXX_COMPILER_ID STREQUAL "Clang")
+        set(CMAKE_CXX_FLAGS "${_artifact_openusd_saved_cxx_flags}")
+    endif()
 endif()
 set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "${_artifact_import_std_gate_for_usd}" CACHE STRING "Restore import std gate" FORCE)
 set(CMAKE_EXPERIMENTAL_CXX_IMPORT_STD "${_artifact_import_std_gate_for_usd}")
@@ -2348,6 +2514,45 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_IMAGE_EFFECT_TESTS
     endif()
 endif()
 
+# Test executables are opt-in build artifacts: exclude them from the default
+# `all` target so product builds do not compile/link ~400 test binaries.
+# The Tests build presets build them through the ArtifactAllTests target
+# (buildPresets "targets"), and individual tests still build by name
+# (cmake --build <dir> --target <TestExe>) for incremental work.
+set(_artifact_all_test_targets)
+foreach(_artifact_test_dir IN ITEMS
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/Artifact"
+        "${CMAKE_CURRENT_SOURCE_DIR}/tests/ArtifactCore")
+    get_property(_artifact_dir_targets
+        DIRECTORY "${_artifact_test_dir}" PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_test_target IN LISTS _artifact_dir_targets)
+        get_target_property(_artifact_test_type "${_artifact_test_target}" TYPE)
+        if(_artifact_test_type STREQUAL "EXECUTABLE")
+            list(APPEND _artifact_all_test_targets "${_artifact_test_target}")
+        endif()
+    endforeach()
+endforeach()
+if(TARGET ArtifactPrApp)
+    get_property(_artifact_pr_dir_targets
+        DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/tests/ArtifactPr"
+        PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_test_target IN LISTS _artifact_pr_dir_targets)
+        get_target_property(_artifact_test_type "${_artifact_test_target}" TYPE)
+        if(_artifact_test_type STREQUAL "EXECUTABLE")
+            list(APPEND _artifact_all_test_targets "${_artifact_test_target}")
+        endif()
+    endforeach()
+endif()
+if(_artifact_all_test_targets)
+    list(REMOVE_DUPLICATES _artifact_all_test_targets)
+    foreach(_artifact_test_target IN LISTS _artifact_all_test_targets)
+        set_target_properties(${_artifact_test_target} PROPERTIES EXCLUDE_FROM_ALL TRUE)
+    endforeach()
+    add_custom_target(ArtifactAllTests DEPENDS ${_artifact_all_test_targets})
+    set_property(GLOBAL PROPERTY ARTIFACT_ALL_TEST_TARGETS "${_artifact_all_test_targets}")
+endif()
+
 # Keep each long-running edit-sequence fuzz seed independently selectable and
 # usable without enabling or finding GoogleTest. Every seed gets its own
 # Artifact process so retained project state cannot leak between seeds.
@@ -2402,6 +2607,24 @@ if(MSVC AND _artifact_std_ifc)
            _artifact_root_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
             target_compile_options(${_artifact_root_target} PRIVATE
                 "/reference;std=${_artifact_std_ifc}")
+        endif()
+    endforeach()
+endif()
+# Match the x86 ISA option set that Jolt propagates through ArtifactCore's
+# PUBLIC links, so targets defined here that import Core modules do not
+# force compatibility (synth) BMI rebuilds of the ISA-less providers.
+if(ARTIFACT_COMPILER_CLANG_CL OR ARTIFACT_COMPILER_CLANG_GNU)
+    get_property(_artifact_root_dir_targets DIRECTORY PROPERTY BUILDSYSTEM_TARGETS)
+    foreach(_artifact_root_target IN LISTS _artifact_root_dir_targets)
+        get_target_property(_artifact_root_target_type ${_artifact_root_target} TYPE)
+        get_target_property(_artifact_root_target_alias ${_artifact_root_target} ALIASED_TARGET)
+        if(NOT _artifact_root_target_alias AND
+           _artifact_root_target_type MATCHES "^(EXECUTABLE|STATIC_LIBRARY|SHARED_LIBRARY|MODULE_LIBRARY|OBJECT_LIBRARY)$")
+            target_compile_options(${_artifact_root_target} PRIVATE
+                -mavx2 -mbmi -mpopcnt -mlzcnt -mf16c)
+            if(ARTIFACT_COMPILER_CLANG_CL)
+                target_compile_options(${_artifact_root_target} PRIVATE /wd4324)
+            endif()
         endif()
     endforeach()
 endif()

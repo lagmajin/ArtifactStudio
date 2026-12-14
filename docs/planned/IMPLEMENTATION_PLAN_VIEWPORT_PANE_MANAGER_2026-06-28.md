@@ -1,5 +1,9 @@
 # Implementation Plan: Viewport Pane Manager Migration (M-VP-2)
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-06-29
+
 更新日: 2026-06-28
 関連:
 - `docs/planned/IMPLEMENTATION_PLAN_MULTI_VIEWPORT_2026-06-27.md`
@@ -339,9 +343,9 @@ drop 位置の pane を先に確定し、その pane の camera / transform / in
 
 変更:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionEditor.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
 
 必要なら後続:

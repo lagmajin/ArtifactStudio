@@ -1,5 +1,7 @@
 # FFT 回折グレア（光芒・まつ毛・ハロ）実装 手順書
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-08-13
 **元記事:** [ポストエフェクトクエスト - 波動と回折とレンズと使われしシェーダ -](https://qiita.com/AngularSpectrumMTD/items/77f71b24b21cbc3d2a52)
 **対象:** ArtifactStudio（DiligentEngine / DX12 / Vulkan / C++20 modules）
@@ -14,7 +16,7 @@
 
 | 記事の要求 | ArtifactStudio の既存資産 | 状態 |
 |---|---|---|
-| コンピュートシェーダでのマルチパス処理 | `ComputeExecutor`（`ArtifactCore/src/Graphics/SandGPUCompute.cppm` が複数パス dispatch の実例） | ✅ 実装済み・流用可 |
+| コンピュートシェーダでのマルチパス処理 | `ComputeExecutor`（`ArtifactCore/src/Graphics/SandGPUCompute.cpp` が複数パス dispatch の実例） | ✅ 実装済み・流用可 |
 | float 中間テクスチャ | `ImageF32x4_RGBA`（RGBA32F）+ `RenderConfig::PipelineFormatF32` | ✅ 実装済み |
 | 二値化（threshold） | `EdgeBloomEffect` の HLSL に同等ロジック | ✅ 実装済み |
 | FFT 畳み込み | CPU 側に OpenCV `fftConvolve`（`ApertureShapeBlurEffect.cppm:91-110`） | ✅ 実装済み（CPU） |
@@ -54,11 +56,11 @@
 |---|---|---|
 | エフェクト抽象 | `Artifact/include/Effects/ArtifactAbstractEffect.ixx` | 継承元 |
 | エフェクト実装ベース | `Artifact/include/Effects/ArtifactEffectImplBase.ixx` | `applyCPU` / `applyGPU` |
-| GPU コンピュートテンプレート | `Artifact/src/Effects/Glow/EdgeBloomEffect.cppm` | `GpuContext` + `ComputeExecutor` + HLSL 埋め込み + `createTextureFromImage` + `readbackTexture` |
-| マルチパス compute 実例 | `ArtifactCore/src/Graphics/SandGPUCompute.cppm` | 複数 `ComputeExecutor` + 複数 dispatch |
+| GPU コンピュートテンプレート | `Artifact/src/Effects/Glow/EdgeBloomEffect.cpp` | `GpuContext` + `ComputeExecutor` + HLSL 埋め込み + `createTextureFromImage` + `readbackTexture` |
+| マルチパス compute 実例 | `ArtifactCore/src/Graphics/SandGPUCompute.cpp` | 複数 `ComputeExecutor` + 複数 dispatch |
 | CPU FFT 畳み込み | `Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cppm:91-110` | `fftConvolve`（OpenCV `dft`） |
 | 絞り羽根形状 | `Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cppm:29-69` | `makeBuiltInPsf` |
-| エフェクトファクトリ | `Artifact/src/Service/ArtifactEffectService.cppm` | `createEffect` 登録 |
+| エフェクトファクトリ | `Artifact/src/Service/ArtifactEffectService.cpp` | `createEffect` 登録 |
 | エフェクト登録 | `Artifact/CMakeLists.txt` | `APP_MODULES` / `APP_IMPL` |
 
 ---
@@ -243,7 +245,7 @@ float ratioRB = lambdaB / lambdaR;
 
 ### 6.1 ファクトリ登録
 
-`Artifact/src/Service/ArtifactEffectService.cppm` の `createEffect` に追加:
+`Artifact/src/Service/ArtifactEffectService.cpp` の `createEffect` に追加:
 
 ```cpp
 if (effectId == QStringLiteral("diffraction_glare") ||
@@ -322,4 +324,4 @@ Phase 2 ではシェーダファイル（`.hlsl` / `.hlsli`）も CMake のシ�
 ## 10. 関連ドキュメント
 
 - 物理レンズフレア手順書: `docs/planned/PHYSICAL_LENS_FLARE_IMPLEMENTATION_2026-08-13.md`（本記事の上位概念。回折パターンはレンズフレアのスターバーストとしても再利用できる）
-- 既存の絞り羽根/FFT 資産: `Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cppm`
+- 既存の絞り羽根/FFT 資産: `Artifact/src/Effects/Blur/ApertureShapeBlurEffect.cpp`

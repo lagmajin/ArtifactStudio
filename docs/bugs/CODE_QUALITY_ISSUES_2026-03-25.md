@@ -1,5 +1,7 @@
 # コード品質問題レポート (2026-03-25)
 
+**最終更新:** 2026-03-27
+
 ## Critical: Use-After-Free / クラッシュリスク
 
 ### 1.1 AIClient デタッチスレッドが this をキャプチャ
@@ -33,7 +35,7 @@
 
 ### 1.4 reinterpret_cast<ProjectItem*> を QVariant に格納
 
-**場所:** `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm` (13箇所: 414, 559, 870, 1485, 1523, 1599, 1622, 1776, 1961, 2178, 2348, 2420, 2817)
+**場所:** `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp` (13箇所: 414, 559, 870, 1485, 1523, 1599, 1622, 1776, 1961, 2178, 2348, 2420, 2817)
 **場所:** `Artifact/src/Project/ArtifactProjectModel.cppm:242`
 
 `ProjectItem*` ポインタを `reinterpret_cast<quintptr>` で `QVariant` に格納。

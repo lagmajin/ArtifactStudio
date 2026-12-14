@@ -1,5 +1,7 @@
 # Solid Color Effects Completion Note (2026-06-27)
 
+**最終更新:** 2026-06-27
+
 `M-FX-2 Solid Color Effects` is already covered by the current color-correction surface.
 
 ## What exists now

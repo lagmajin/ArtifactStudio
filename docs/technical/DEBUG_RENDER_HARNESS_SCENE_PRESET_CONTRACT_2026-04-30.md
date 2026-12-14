@@ -1,5 +1,7 @@
 # Debug Render Harness Scene Preset Contract
 
+**最終更新:** 2026-04-30
+
 **Date:** 2026-04-30  
 **Related Milestone:** [`../planned/MILESTONE_DEBUG_RENDER_HARNESS_2026-04-30.md`](../planned/MILESTONE_DEBUG_RENDER_HARNESS_2026-04-30.md)
 

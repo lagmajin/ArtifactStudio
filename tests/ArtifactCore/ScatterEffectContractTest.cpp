@@ -5,7 +5,8 @@
 #include <cstddef>
 #include <limits>
 
-import ImageProcessing.Scatter;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

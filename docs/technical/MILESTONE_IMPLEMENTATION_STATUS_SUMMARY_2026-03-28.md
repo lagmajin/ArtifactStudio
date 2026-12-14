@@ -251,14 +251,14 @@
 | `Artifact/include/Render/ArtifactRenderROI.ixx` | 250 | RenderROI 構造体 |
 | `Artifact/include/Render/ArtifactRenderContext.ixx` | 280 | RenderContext 構造体 |
 | `ArtifactCore/include/UI/InputOperator.ixx` | +15 | Widget 別キーマップ |
-| `ArtifactCore/src/UI/InputOperator.cppm` | +190 | プリセットシステム |
+| `ArtifactCore/src/UI/InputOperator.cpp` | +190 | プリセットシステム |
 | `ArtifactCore/include/Audio/ASIOBackendStub.ixx` | 35 | ASIO スタブ宣言 |
-| `ArtifactCore/src/Audio/ASIOBackendStub.cppm` | 95 | ASIO スタブ実装 |
+| `ArtifactCore/src/Audio/ASIOBackendStub.cpp` | 95 | ASIO スタブ実装 |
 | `Artifact/include/Undo/UndoManager.ixx` | +45 | 新規コマンド宣言 |
-| `Artifact/src/Undo/UndoManager.cppm` | +70 | 新規コマンド実装 |
+| `Artifact/src/Undo/UndoManager.cpp` | +70 | 新規コマンド実装 |
 | `Artifact/src/Widgets/ArtifactStatusBar.cpp` | +13 | コンポジション情報 |
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | +60 | キーボードショートカット |
-| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm` | +20 | UI 状態同期 |
+| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp` | +20 | UI 状態同期 |
 
 **合計:** 1,073 行（新規）
 
@@ -270,9 +270,9 @@
 |---------|---------|------|
 | `ArtifactCore/include/UI/InputOperator.ixx` | +15 | API 宣言 |
 | `ArtifactCore/include/Audio/AudioRenderer.ixx` | +15 | BackendType |
-| `ArtifactCore/src/Audio/AudioRenderer.cppm` | +50 | バックエンド作成 |
+| `ArtifactCore/src/Audio/AudioRenderer.cpp` | +50 | バックエンド作成 |
 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx` | +8 | デバッグ API |
-| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm` | +20 | 同期機能 |
+| `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp` | +20 | 同期機能 |
 
 **合計:** 108 行（追加）
 

@@ -2,6 +2,10 @@
 
 # MILESTONE: AI Workflow Automation Phase 2
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 **進捗状態:** Phase 2-1 の snapshot 基盤と Phase 2-4 の confirmation／approval 接続は部分実装。派生 summary／統一 SafeWriteResult／before-after dry-run payload は未完了。
 
 ### 実装状況（2026-07-25 確認）

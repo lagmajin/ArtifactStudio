@@ -1,5 +1,7 @@
 # Composition Editor Mask / Roto Editing - Phase 1 Execution
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **Date**: 2026-05-12
 
@@ -46,11 +48,11 @@
 
 ## First Files
 
-1. `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-2. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+1. `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+2. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 3. `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-4. `ArtifactCore/src/UI/RotoMaskEditor.cppm`
-5. `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+4. `ArtifactCore/src/UI/RotoMaskEditor.cpp`
+5. `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
 
 ---
 

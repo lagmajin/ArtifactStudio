@@ -39,10 +39,10 @@ The execution-level implementation notes live in the `Artifact` submodule and sh
 
 ## Cross References
 
-- [Composition Editor Contract](/x:/Dev/ArtifactStudio/docs/COMPOSITION_EDITOR_CONTRACT.md)
-- [Mask / Roto Editing Milestone](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_COMPOSITION_EDITOR_MASK_ROTO_EDITING_2026-03-28.md)
-- [Inline Interaction Surfaces Milestone](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_INLINE_INTERACTION_SURFACES_2026-03-31.md)
-- [Phase 1 Execution: Mask Parameter Exposure](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_MASK_KEYFRAME_FOUNDATION_PHASE1_EXECUTION_2026-05-10.md)
+- [Composition Editor Contract](../technical/COMPOSITION_EDITOR_CONTRACT.md)
+- [Mask / Roto Editing Milestone](MILESTONE_COMPOSITION_EDITOR_MASK_ROTO_EDITING_2026-03-28.md)
+- [Inline Interaction Surfaces Milestone](../planned/MILESTONE_INLINE_INTERACTION_SURFACES_2026-03-31.md)
+- [Phase 1 Execution: Mask Parameter Exposure](MILESTONE_MASK_KEYFRAME_FOUNDATION_PHASE1_EXECUTION_2026-05-10.md)
 - `Artifact/docs/planned/MILESTONE_MASK_KEYFRAME_FOUNDATION_2026-05-10.md`
 
 ## 2026-10-02 Code Status Reconciliation

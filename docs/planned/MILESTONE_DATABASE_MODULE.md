@@ -1,5 +1,7 @@
 # MILESTONE: General-Purpose Database Module (SQLite)
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-04
 **最終更新:** 2026-08-05
 **最終監査:** 2026-08-15
@@ -537,14 +539,14 @@ AsyncDatabaseQuery::execute(
 |-------|---------|---------|
 | P1 | `ArtifactCore/include/Database/Database.ixx` | 新規: Database, PreparedQuery 宣言 |
 | P1 | `ArtifactCore/include/Database/DatabaseTypes.ixx` | 新規: Row, ResultSet, DatabaseError |
-| P1 | `ArtifactCore/src/Database/Database.cppm` | 新規: QSqlDatabase ラッパー |
+| P1 | `ArtifactCore/src/Database/Database.cpp` | 新規: QSqlDatabase ラッパー |
 | P1 | `ArtifactCore/src/Database/PreparedQuery.cppm` | 新規: プリペアドクエリ実装 |
 | P1 | `ArtifactCore/src/Database/MigrationRunner.cppm` | 新規: マイグレーションエンジン |
 | P1 | `ArtifactCore/CMakeLists.txt` | Qt6::Sql 追加 |
 | P2 | `ArtifactCore/src/Diagnostics/SessionLedger.cppm` | SQLite バックエンド実装 |
 | P3 | `ArtifactCore/include/Database/AssetTagStore.ixx` | 新規: タグストア |
 | P3 | `ArtifactCore/src/Database/AssetTagStore.cppm` | 新規: タグストア実装 |
-| P3 | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | タグ入力・フィルタ統合 |
+| P3 | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | タグ入力・フィルタ統合 |
 | P4 | `Artifact/include/Service/DatabaseRenderQueueService.ixx` | 新規（または既存拡張） |
 | P4 | `ArtifactCore/include/Database/AsyncDatabaseQuery.ixx` | 新規: 非同期クエリ |
 

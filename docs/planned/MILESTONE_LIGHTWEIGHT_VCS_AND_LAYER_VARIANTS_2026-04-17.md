@@ -1,5 +1,7 @@
 # マイルストーン: 内蔵軽量VCSとレイヤーバリエーション
 
+**ステータス:** In Progress
+
 > 2026-04-17 作成
 
 **最終更新:** 2026-08-15
@@ -913,12 +915,12 @@ variant の override が property 依存を壊す可能性がある。
 ## 関連
 
 - `docs/planned/MILESTONE_SESSION_LEDGER_RECOVERY_WORKSPACE_2026-04-09.md`
-- `docs/planned/MILESTONE_LAYER_COMPONENT_SYSTEM_UNITY_LIKE_2026-04-08.md`
-- `Artifact/src/Undo/UndoManager.cppm`
+- `docs/archived/MILESTONE_LAYER_COMPONENT_SYSTEM_UNITY_LIKE_2026-04-08.md`
+- `Artifact/src/Undo/UndoManager.cpp`
 - `Artifact/include/Undo/UndoManager.ixx`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `Artifact/include/Project/ArtifactAutoSaveManager.ixx`
-- `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cppm`
+- `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cpp`
 
 ## Current Status
 

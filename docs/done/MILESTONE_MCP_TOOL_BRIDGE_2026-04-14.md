@@ -1,5 +1,7 @@
 # MCP / Tool Bridge
 
+**最終更新:** 2026-07-07
+
 **Date**: 2026-04-14
 **Status**: Completed
 **Parent**: `McpBridge` / `AIContext`

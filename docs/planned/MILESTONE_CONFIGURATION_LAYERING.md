@@ -396,12 +396,12 @@ connect(resetButton, &QPushButton::clicked, [key = row.key]() {
 | P1 | `ArtifactCore/src/Configuration/LayeredConfigStore.cpp` | 新規: レイヤー解決・永続化 |
 | P1 | `ArtifactCore/include/Configuration/ConfigLayer.ixx` | 新規: ConfigLayer enum |
 | P2 | `ArtifactCore/include/Configuration/ConfigSchema.ixx` | 新規: スキーマ定義・バリデーション |
-| P2 | `ArtifactCore/src/Configuration/ConfigSchema.cppm` | 新規: スキーマ登録・バリデーション実装 |
-| P2 | `ArtifactCore/src/Application/ArtifactAppSettings.cppm` | スキーマ登録呼出追加 |
+| P2 | `ArtifactCore/src/Configuration/ConfigSchema.cpp` | 新規: スキーマ登録・バリデーション実装 |
+| P2 | `ArtifactCore/src/Application/ArtifactAppSettings.cpp` | スキーマ登録呼出追加 |
 | P3 | `ArtifactCore/src/Configuration/LayeredConfigStore.cpp` | QFileSystemWatcher 追加 |
 | P3 | `Artifact/src/Widgets/Layout/LayoutState.cppm` | QSettings → LayeredConfigStore |
 | P3 | `Artifact/src/Service/APIKeyManager.cppm` | QSettings → LayeredConfigStore |
-| P4 | `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm` | 検索バー、override 表示 |
+| P4 | `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp` | 検索バー、override 表示 |
 
 ## 優先度・工数
 

@@ -1,9 +1,11 @@
 # プロジェクトビュー → タイムライン統合の次フェーズ提案
 
+**最終更新:** 2026-11-10
+
 ## 関連する上位マイルストーン
 
 - [UI Scriptability And Adaptive Surface Milestone](MILESTONE_UI_SCRIPTABILITY_AND_ADAPTIVE_SURFACE_2026-06-07.md)
-- [UI Theme System / Studio Skin Milestone](MILESTONE_UI_THEME_SYSTEM_2026-03-30.md)
+- [UI Theme System / Studio Skin Milestone](../done/MILESTONE_UI_THEME_SYSTEM_2026-03-30.md)
 - [M-SC-2 Shortcut Context Map / Blender-Like Keymap Routing](MILESTONE_SHORTCUT_CONTEXT_MAP_2026-04-21.md)
 - [Physical Motion Blur Milestone](MILESTONE_PHYSICAL_MOTION_BLUR_2026-06-07.md)
 - [Export Matrix And Alpha Clarity Milestone](MILESTONE_EXPORT_MATRIX_2026-06-07.md)

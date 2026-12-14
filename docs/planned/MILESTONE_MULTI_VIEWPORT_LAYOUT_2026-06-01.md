@@ -1,5 +1,9 @@
 # Milestone: Multi-Viewport Layout System
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-01
 最終更新: 2026-08-15
 親: `MILESTONE_AFTER_EFFECTS_PARITY_GAP_2026-05-28.md` (Multi-view / Viewer)
@@ -97,8 +101,8 @@ After Effects の 4-up ビュー（Active Camera / Custom 1 / Custom 2 / Custom 
 
 ## 関連ファイル（影響）
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Layer/ArtifactCameraLayer.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Layer/ArtifactCameraLayer.cpp`
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
 - `Artifact/src/Widgets/ArtifactViewMenu.cppm`
 
@@ -121,7 +125,7 @@ After Effects の 4-up ビュー（Active Camera / Custom 1 / Custom 2 / Custom 
 
 一方、仕様の OnePlusThree、各ペインへの任意 Camera Layer 割当、ペインごとの独立 camera／zoom／pan の完全な永続化、authoritative viewport 切替、4ペイン再生時の性能制御・render time diagnostics は確認できない。共通イベントの multicast と `IDeviceContext` 競合回避も、本マイルストーンの完了条件としては未検証。よって「Phase 1〜2 の基礎実装は存在、Camera統合と性能／永続化は未完了」と判定する。
 
-確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`。ビルド・実機操作による動作確認は未実施。
 
 ## Update 2026-08-15
 

@@ -1,5 +1,7 @@
 # レイヤー自動命名規則の実装
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **マイルストーン**: M-LA-1 Layer Auto-Naming Convention
 **作成日**: 2026-04-10
@@ -41,7 +43,7 @@ After Effects のようなプロフェッショナルな動画編集ソフトで
 - 手動で名前変更した場合は次回も連番を継続
 
 ### 実装場所
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm` のレイヤー追加関数
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp` のレイヤー追加関数
 - 新規設定項目: `Preferences > General > Auto-naming for new layers`
 
 ### AEとの差別化

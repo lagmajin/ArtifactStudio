@@ -1,5 +1,7 @@
 # Late-Stage & DCC Gap レポート — 2026-06-16
 
+**最終更新:** 2026-07-07
+
 作成日: 2026-06-16
 目的: `docs/analysis/REPORT_AE_GAP_AND_SIGNAL_HOTSPOT_2026-06-16.md` で扱わなかった **AE 後半の FX 系 / 3D / Collaboration / データ連携** と、**Premiere Pro / DaVinci Resolve / Nuke / Fusion / Houdini / Figma** 等の他 DCC に固有の機能ギャップを 125 項目で走査する。
 調査範囲: `Artifact/`, `ArtifactCore/` 配下の `.cppm` のみ。`third_party / libs / ArtifactWidgets` は対象外（サブモジュール境界）。

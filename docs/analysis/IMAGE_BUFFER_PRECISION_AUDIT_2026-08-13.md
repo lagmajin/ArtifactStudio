@@ -114,5 +114,5 @@ GPU 合成本線（accum/temp/float 中間）は **RGBA32F で AE 32bpc 級に�
 | `Artifact/include/Render/RenderConfig.ixx` | フォーマット定数（MainRTVFormat / PipelineFormat） |
 | `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm:1040-1123` | 中間バッファ確保 |
 | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm:10991-11040` | layerRTV ラスタ → layerFloat 昇格 |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 深度/readback/upload（8bit 入口） |
-| `ArtifactCore/src/Image/ImageF32x4_RGBA.cppm` | CPU float バッファ（float 対応済み） |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 深度/readback/upload（8bit 入口） |
+| `ArtifactCore/src/Image/ImageF32x4_RGBA.cpp` | CPU float バッファ（float 対応済み） |

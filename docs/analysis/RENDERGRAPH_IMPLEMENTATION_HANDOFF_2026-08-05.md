@@ -63,7 +63,7 @@
 ## 5. 推奨タスクの具体的ステップ（戦略 B）
 
 ### T1. ライブ Pointwise スタックから `PointwiseFusionGraph` を構築するブリッジを追加
-- 場所: `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` の `RenderPipeline::applyPointwise`（:442）付近、または呼び出し側 `ArtifactCompositionRenderController.cppm:9645`。
+- 場所: `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` の `RenderPipeline::applyPointwise`（:442）付近、または呼び出し側 `ArtifactCompositionRenderController.cppm:9645`。
 - 内容: `PointwiseEffectStack`（`Artifact.Render.PointwiseEffectFusion` の入力型）のノード列を `Graphics.PointwiseFusion` の `PointwiseFusionGraph`（`ArtifactCore/include/Graphics/PointwiseFusion.ixx:45`）へ変換する補助関数を新設。
   - `PointwiseFusionGraph::addInput(semantic, type)` / `addConstant(literal)` / `addOperation(kind, inputs, type)` を使い、stack の順にオペレーションを追加。
   - `PointwiseEffectFusion` の `PointwiseEffectNode` 種別 → `PointwiseOperationKind`（Input/Constant/Add/Multiply/Lerp/Saturate/Select）のマッピングが必要（`Graphics.PointwiseFusion` L20 の enum 参照）。

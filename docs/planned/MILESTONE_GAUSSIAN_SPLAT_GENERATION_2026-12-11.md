@@ -14,7 +14,7 @@
 - ローダ: `loadGaussianSplatPly`（`ArtifactCore/src/Graphics/GaussianSplat.cpp:157-353`）。必須14プロパティ（`x,y,z,f_dc_0..2,opacity,scale_0..2,rot_0..3`）、`f_rest_*`（SH第2バンド以上）は不要かつ無視される＝**DCのみ（SH degree 0）前提**。色は `0.5 + SH_C0 * f_dc`、opacityはsigmoid、scaleはexp、回転は `(w,x,y,z)`→正規化xyzw
 - 描画: GPU billboardインスタンシング（`ArtifactGaussianSplatLayer.cpp:347-387`）。回転と異方性は未使用で、カメラ facing の等方quad。**上限 `kMaxBillboardInstances = 4096`**（`.ixx:46`）＋等間隔サブサンプリング、毎フレームCPUソート
 - CPUフォールバック: 正射影XYラスタライザ（`:178-268`、上限25万点、カメラ非依存）
-- PLY writerは `ArtifactCore` に存在しない。COLMAP/SfM/NeRF/gsplatへの参照は製品・Labsともに0件（`docs/REFERENCE_REPOSITORIES.md` のnvpro-samples言及のみ）
+- PLY writerは `ArtifactCore` に存在しない。COLMAP/SfM/NeRF/gsplatへの参照は製品・Labsともに0件（`docs/ref/REFERENCE_REPOSITORIES.md` のnvpro-samples言及のみ）
 
 **生成Labの前例:** DepthMapLab / MatteLab（ONNX、モデルpinning・hash・license記録、weightsはgit外）、NeuralIrradianceLab（PyTorch CUDA、隔離venv）。本mileはこの2系統の規律に倣う。
 

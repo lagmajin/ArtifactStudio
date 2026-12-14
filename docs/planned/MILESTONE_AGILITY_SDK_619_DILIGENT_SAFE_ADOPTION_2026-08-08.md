@@ -19,7 +19,7 @@ ArtifactStudio が既に同梱している DirectX 12 Agility SDK 1.619 を前�
 - App Debugger は shader model／DXC／Options22／dispatch 上限を表示し、`InvertEffect` は capability 条件を満たす場合だけ 1D dispatch／SM 6.9 経路を選び、非対応時は既存経路へ戻す。
 - したがって Phase 0 は静的実装を確認済み、Phase 1 は限定的な実装済みと整理する。実機での DX12 runtime、4K/8K、出力一致、性能差、trim／timeline query の受入れは未確認。
 
-- `Artifact/src/AppMain.cppm` が `D3D12SDKVersion = 619` と `D3D12SDKPath = ".\\"` を公開している。
+- `Artifact/src/AppMain.cpp` が `D3D12SDKVersion = 619` と `D3D12SDKPath = ".\\"` を公開している。
 - `Artifact/CMakeLists.txt` が retail 1.619 系の `D3D12Core.dll` を実行ファイルの隣へ配置する。
 - 通常の GPU resource、descriptor、resource state、command list、PSO は DiligentEngine が所有・追跡する。
 - DiligentEngine の DXC 経路は利用可能な最大 Shader Model を検出し、指定値が上限を超える場合は downgrade する。
@@ -251,7 +251,7 @@ Enhanced Barriers は Diligent の resource state tracking と二重管理にな
 
 - [`docs/analysis/GRAPHICS_GPU_AUDIT_2026-08-02.md`](../analysis/GRAPHICS_GPU_AUDIT_2026-08-02.md)
 - [`docs/planned/MILESTONE_GPU_LAYER_BLEND_COMPUTE_2026-03-21.md`](MILESTONE_GPU_LAYER_BLEND_COMPUTE_2026-03-21.md)
-- [`docs/planned/MILESTONE_APP_DEBUGGER_RENDER_COST_BREAKDOWN_2026-04-24.md`](MILESTONE_APP_DEBUGGER_RENDER_COST_BREAKDOWN_2026-04-24.md)
+- [`docs/archived/MILESTONE_APP_DEBUGGER_RENDER_COST_BREAKDOWN_2026-04-24.md`](../archived/MILESTONE_APP_DEBUGGER_RENDER_COST_BREAKDOWN_2026-04-24.md)
 - [`Artifact/docs/MILESTONE_M11_SOFTWARE_RENDER_PIPELINE_2026-03-11.md`](../../Artifact/docs/MILESTONE_M11_SOFTWARE_RENDER_PIPELINE_2026-03-11.md)
 - [Microsoft: Agility SDK 1.619 / Shader Model 6.9](https://devblogs.microsoft.com/directx/shader-model-6-9-retail-and-more/)
 - [Microsoft: Enhanced Barriers specification](https://microsoft.github.io/DirectX-Specs/d3d/D3D12EnhancedBarriers.html)

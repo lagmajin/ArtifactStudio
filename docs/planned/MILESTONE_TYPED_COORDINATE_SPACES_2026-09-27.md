@@ -12,7 +12,7 @@
 
 - `ArtifactCore/include/Math/Vec.ixx` の `vec2` / `vec3` は glm の別名であり、座標空間を表現しない。Qt 境界は明示変換を既に採用している。
 - 3D ギズモでは `QVector3D` など同じ型が local/world の点と方向を表す。`docs/technical/GIZMO_2D_3D_CAMERA_COORDINATE_CONTRACT_2026-07-16.md` は、描画・ピッキング・ドラッグで同一の view/projection 組を使うことを要求する。
-- `docs/done/COORDINATE_SYSTEMS.md` は主に2Dの Local → Composition → View → Screen を説明する。3D の World、カメラの View、NDC、Qt 論理ピクセル、物理ピクセルの詳細は型導入前に対象経路ごとに確定する。
+- `docs/archived/COORDINATE_SYSTEMS.md` は主に2Dの Local → Composition → View → Screen を説明する。3D の World、カメラの View、NDC、Qt 論理ピクセル、物理ピクセルの詳細は型導入前に対象経路ごとに確定する。
 - `docs/technical/HOT_PATH_RULES.md` に従い、ドラッグやフレーム描画の型変換で確保・同期・画像変換を増やさない。
 
 ## 型の契約

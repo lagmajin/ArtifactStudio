@@ -36,8 +36,8 @@ After Effects 標準操作を実現する。MatteType 列挙と LayerMatteRefere
 
 - `Artifact/include/Mask/LayerMask.ixx` — mask path 管理
 - `Artifact/include/Layer/ArtifactLayerMatte.ixx` — `MatteType` (Alpha/Luma/Inverse), `MatteBlendMode`, `TrackMatteReference`
-- `Artifact/src/Mask/LayerMask.cppm` — `compositeAlphaMask` でルミナンス・アルファ合成済み
-- `Artifact/src/Undo/UndoManager.cppm` — `MaskEditCommand`
+- `Artifact/src/Mask/LayerMask.cpp` — `compositeAlphaMask` でルミナンス・アルファ合成済み
+- `Artifact/src/Undo/UndoManager.cpp` — `MaskEditCommand`
 
 ---
 
@@ -123,7 +123,7 @@ After Effects 標準操作を実現する。MatteType 列挙と LayerMatteRefere
 - `Artifact/include/Layer/ArtifactLayerMatte.ixx`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 - `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Undo/UndoManager.cppm`
+- `Artifact/src/Undo/UndoManager.cpp`
 
 ---
 

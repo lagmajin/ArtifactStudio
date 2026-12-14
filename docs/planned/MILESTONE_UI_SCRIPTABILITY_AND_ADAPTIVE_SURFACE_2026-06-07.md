@@ -1,5 +1,7 @@
 # UI Scriptability And Adaptive Surface Milestone
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-08-15
 
 ## Static Audit (2026-08-15)
@@ -216,7 +218,7 @@
 ## Related Milestones
 
 - `docs/planned/MILESTONE_UI_THEME_SYSTEM_2026-03-30.md`
-- `docs/planned/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md`
+- `docs/archived/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md`
 - `docs/planned/MILESTONE_TOOLBAR_APP_INTEGRATION_2026-04-17.md`
 - `docs/planned/MILESTONE_SHORTCUT_CONTEXT_MAP_2026-04-21.md`
 - `docs/planned/MILESTONE_SHORTCUT_CUSTOMIZATION_2026-04-10.md`
@@ -385,9 +387,9 @@
 
 ## Source Alignment Notes
 
-- 実装の起点は [Artifact/src/Widgets/ArtifactMainWindow.cppm](/X:/Dev/ArtifactStudio/Artifact/src/Widgets/ArtifactMainWindow.cppm)
-- workspace 保存/復元は [Artifact/src/Core/ArtifactWorkspaceManager.cppm](/X:/Dev/ArtifactStudio/Artifact/src/Core/ArtifactWorkspaceManager.cppm)
-- メニュー統合は [Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm](/X:/Dev/ArtifactStudio/Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm)
+- 実装の起点は [Artifact/src/Widgets/ArtifactMainWindow.cppm](../../Artifact/src/Widgets/ArtifactMainWindow.cpp)
+- workspace 保存/復元は [Artifact/src/Core/ArtifactWorkspaceManager.cppm](../../Artifact/src/Core/ArtifactWorkspaceManager.cpp)
+- メニュー統合は [Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm](../../Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp)
 
 この文書のうち、現状でコードに近いのは `High DPI` と `theme` の方向性で、
 `scriptable surface` と `contextual keymap` はまだ設計要求として残っている。

@@ -1,5 +1,7 @@
 # 不在モジュール一覧 — 完全に存在しない or 空のスタブ
 
+**最終更新:** 2026-09-08
+
 **日付**: 2026-08-01
 **最終更新**: 2026-09-07
 **定義**: 「不在」= ソースに1行も実装がない / 0バイト / 空名前空間 / 機能として存在しない
@@ -13,7 +15,7 @@
 | ⚠️ `ArtifactRenderer/src/ExternalFrameRenderer.cpp`（部分実装・runtime未確認） | 現行ファイルは Blender Cycles adapter、job検証、frame/range出力、cache／cancel処理を実装。backend全種類の対応完了とは言えないため「不在」から部分実装へ訂正 |
 | ✅ `ArtifactRenderController.cppm`（対応済み 2026-09-07） | 現行コードは command queue、clear／takeCommands、矩形・sprite登録、入力検証を実装 |
 | ✅ `GeneratorManager.cppm`（対応済み 2026-09-07） | 現行コードは create／add／remove／get／contains／ids／clear と mutex保護を実装 |
-| `ArtifactWidgets/src/Graphics/NodeWireGraphicItem.cppm` | 0バイト（未対応） |
+| `ArtifactWidgets/src/Graphics/NodeWireGraphicItem.cpp` | 0バイト（未対応） |
 | `ArtifactWidgets/src/Graphics/BackendSettingWidget.cppm` | 0バイト（未対応） |
 | ✅ `SimpleSpline`（対応済み 2026-09-07） | 現行 `CloneGenerator.ixx` は保持点数を返し、Catmull-Rom補間で位置・接線を計算。空データ時の `{0,0,0}` は安全なfallback |
 | ✅ DSL `CommandNode::compile()`（対応済み 2026-09-07） | `DSLParser.cppm` に UseComp／SelectLayers／SetProperty／AddKey／Rename／Delete／Group／Transaction の compile 実装を確認。旧記録の全 `nullptr` 指摘は現行コードに該当しない |

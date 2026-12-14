@@ -1,5 +1,7 @@
 # マイルストーン: Timeline Feature Implementation / Interaction Surface
 
+**ステータス:** In Progress
+
 > 2026-04-03 作成
 
 ## 目的
@@ -67,7 +69,7 @@ Asset Browser 側の改善は、`M-UI-21 Asset Browser Navigator / Search / Pres
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineScene.cppm`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `docs/planned/MILESTONE_TIMELINE_LAYER_SEARCH_2026-03-28.md`
 - `docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md`
 - `docs/done/MILESTONE_TIMELINE_SEARCH_KEYFRAME_INTEGRATION_2026-03-28.md`

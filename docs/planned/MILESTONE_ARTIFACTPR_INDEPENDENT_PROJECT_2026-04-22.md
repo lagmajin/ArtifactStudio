@@ -1,5 +1,7 @@
 # MILESTONE: ArtifactPr Independent Project
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-27
 
 ステータス: Phase 0〜4 実装済み相当（静的確認 2026-07-29、ビルド／runtime parity 検証待ち）
@@ -135,9 +137,9 @@
 
 対象:
 
-- [`CMakeLists.txt`](x:/Dev/ArtifactStudio/CMakeLists.txt)
-- [`ArtifactPr/CMakeLists.txt`](x:/Dev/ArtifactStudio/ArtifactPr/CMakeLists.txt)
-- [`ArtifactPr/src/main.cpp`](x:/Dev/ArtifactStudio/ArtifactPr/src/main.cpp)
+- [`CMakeLists.txt`](../../CMakeLists.txt)
+- [`ArtifactPr/CMakeLists.txt`](../../ArtifactPr/CMakeLists.txt)
+- [`ArtifactPr/src/main.cpp`](../../ArtifactPr/src/main.cpp)
 
 完了条件:
 

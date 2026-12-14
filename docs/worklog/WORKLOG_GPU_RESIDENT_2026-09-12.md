@@ -39,8 +39,8 @@
 ### 契約・基盤の変更
 
 - `Artifact/include/Effects/ArtifactAbstractEffect.ixx`：Kind追加（`Voronoi/Bricks/Kaleidoscope/Halftone/RasterGlow/Generic/LensDistortion/ChromaKey`）、ノードに `genericKey`、16-slot固定パラメータ、`GpuGenericShaderRecord`、FNV-1aキー、レジストリ宣言、`gpuGenericKey()` 仮想。
-- `Artifact/src/Effects/ArtifactAbstractEffect.cppm`：レジストリ実体。
-- `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm`：専用shader×5、汎用prelude＋PSOキャッシュ＋Generic分岐。Lens Distortion と Chroma Key の専用CS、定数バッファ、PSOを追加し、linear-premultiplied RGBAを直接処理する。
+- `Artifact/src/Effects/ArtifactAbstractEffect.cpp`：レジストリ実体。
+- `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp`：専用shader×5、汎用prelude＋PSOキャッシュ＋Generic分岐。Lens Distortion と Chroma Key の専用CS、定数バッファ、PSOを追加し、linear-premultiplied RGBAを直接処理する。
 
 ## 確定した約束事
 

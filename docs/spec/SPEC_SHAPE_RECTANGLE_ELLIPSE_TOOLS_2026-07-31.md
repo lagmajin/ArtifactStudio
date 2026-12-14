@@ -1,5 +1,7 @@
 # Shape / Rectangle / Ellipse Tool 要求動作一覧
 
+**最終更新:** 2026-08-03
+
 **日付**: 2026-07-31
 **ベース**: Adobe After Effects CC Shape Tools
 

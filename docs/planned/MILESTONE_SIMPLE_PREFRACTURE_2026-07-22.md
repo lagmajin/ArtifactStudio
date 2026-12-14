@@ -2,6 +2,8 @@
 
 # M-PREFRACTURE: シンプルな事前破砕（Pre-Fracture）導入 — 設計メモとギャップ修正
 
+**最終更新:** 2026-08-16
+
 作成日: 2026-07-22
 目的: レイヤーへの「シンプルな事前破砕」を、既存コンポーネント（Collision / Cloner / Layout / Crowd / Particle Emitter / Fluid）と矛盾しない形で提供する。
 

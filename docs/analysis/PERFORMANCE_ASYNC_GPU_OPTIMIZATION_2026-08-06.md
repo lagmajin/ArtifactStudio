@@ -12,8 +12,8 @@
 - K の File メニュー／Welcome 画面からの一括アセットインポートも既存の `importAssetsFromPathsAsync` に切り替え、コピー・プローブ中の UI ブロックを解消した。
 - I の Project View は通常の可視内容更新でサムネイルキャッシュを全消去しないよう変更し、モデル差し替え／内容変更時だけ無効化するようにした。
 - C のプロパティ式評価に既存 `ScriptContext::getOrParseAST` を接続し、同一式の毎回の tokenize／parse を避けるようにした。AST 取得に失敗した場合は従来の文字列評価へフォールバックする。
-- 変更箇所: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- 変更箇所: `Artifact/src/Widgets/Menu/ArtifactFileMenu.cppm`
+- 変更箇所: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- 変更箇所: `Artifact/src/Widgets/Menu/ArtifactFileMenu.cpp`
 
 ## 概要
 
@@ -30,7 +30,7 @@
 
 新規仕組みを作らず以下を使うことで安全に非同期化できる:
 
-- **共有バックグラウンドプール**: `ArtifactCore/src/Thread/ThreadHelper.cppm` の `SharedBackgroundThreadPoolHolder`（QThreadPool、最大 4 スレッド、名前 `ArtifactBackgroundThreadPool`）。
+- **共有バックグラウンドプール**: `ArtifactCore/src/Thread/ThreadHelper.cpp` の `SharedBackgroundThreadPoolHolder`（QThreadPool、最大 4 スレッド、名前 `ArtifactBackgroundThreadPool`）。
 - **非同期パターン**: `QtConcurrent::run` + `QFutureWatcher`（完了を watcher の finished 経由で処理）。
   - 実例: `ArtifactWidgets/src/Image/BasicImageViewWidget.cppm:147-161`、`WaveformScopeWidget.cppm:282-296`、`ParadeScopeWidget.cppm:464`。
 - **プロジェクトの非同期メソッド（定義済み・UI 経路未使用）**: `ArtifactProjectManager.cppm:937` `loadFromFileAsync`、`:1023` `saveToFileAsync`。
@@ -65,7 +65,7 @@
 
 ### C. プロパティ式の AST 再パース（純粋な無駄）
 
-- **事実**: `ArtifactCore/src/Property/AbstractProperty.cppm` の `evaluateValue` が `ExpressionEvaluator::evaluate`（`ExpressionEvaluator.cppm:438-446`）を呼び、同メソッドは `parser_.parse` を毎回実行する。既存の `ScriptContext::getOrParseAST`（`ScriptContext.cppm:85`）キャッシュはプロパティ評価パスから呼ばれない。
+- **事実**: `ArtifactCore/src/Property/AbstractProperty.cpp` の `evaluateValue` が `ExpressionEvaluator::evaluate`（`ExpressionEvaluator.cppm:438-446`）を呼び、同メソッドは `parser_.parse` を毎回実行する。既存の `ScriptContext::getOrParseAST`（`ScriptContext.cppm:85`）キャッシュはプロパティ評価パスから呼ばれない。
 - **問題**: `evaluateValue` は `getKeyFrames()` のコピー＋`loopKeyframes` 構築を毎回行い、さらに式文字列を毎回 tokenize→parse→AST 構築する。式付きプロパティ多量保持時、再生/描画で毎フレーム複数回呼ばれる可能性が高い。
 - **案**: 式評価時に `ScriptContext::getOrParseAST` で AST を取得し `evaluateASTAtTime`（`ExpressionEvaluator.cppm:708`）で評価（または `ExpressionEvaluator` 側に AST キャッシュ追加）。キーフレーム配列コピーも「式モード」時のみに限定し、式が無い場合は純粋補間へ短絡。
 - **効果**: 式付きプロパティ多量時の再生/描画コストが劇的に低下。改修範囲小・効果大。
@@ -240,7 +240,7 @@
 
 ### T. GPUスコープ経路が実装済みなのに未接続（最重要・追加）
 
-- **事実**: `ArtifactCore/src/Graphics/Compute/ScopeComputer.cppm`（Vectorscope/Waveform/Parade コンピュート）と `Histogram.cppm`（Luminance/RGB/Statistics）は実装済みだが `ArtifactCore/CMakeLists.txt:52-53` で**ビルド除外**。HLSL（`ScopeWaveform.ixx` 等）と `ColorScopes.ixx:278/355/396` の `render*FromBins` も**呼び出し元ゼロ**。4スコープWidgetは全てCPU実装。
+- **事実**: `ArtifactCore/src/Graphics/Compute/ScopeComputer.cpp`（Vectorscope/Waveform/Parade コンピュート）と `Histogram.cppm`（Luminance/RGB/Statistics）は実装済みだが `ArtifactCore/CMakeLists.txt:52-53` で**ビルド除外**。HLSL（`ScopeWaveform.ixx` 等）と `ColorScopes.ixx:278/355/396` の `render*FromBins` も**呼び出し元ゼロ**。4スコープWidgetは全てCPU実装。
 - **問題**: 全スコープが「①フルフレームGPU→CPUリードバック（約8MB/フレーム）→ ②CPUピクセルループ」を実行。GPU化ならビンバッファ（数百KB）のみで済む。
 - **案**: CMake除外解除＋Widget接続。`ScopeComputer::readbackResults()` は fence待ち失敗時に再試行のみ・ステージング毎回確保の問題があるため、`ArtifactIRenderer::readbackTextureViewToImageAsync`（リングバッファ+非同期）方式へ書き換え。
 - **懸念**: 除外解除時にビルドが通るかは未検証。除外理由の記録なし。
@@ -258,7 +258,7 @@
 
 ### W. トラッキング解析の同期実行
 
-- **事実**: `ArtifactCore/src/Tracking/MotionTracker.cppm`（2387行）、`CameraTracker.cppm`、`Track/NccTracker.cppm`。呼び出し元 `ArtifactCompositionRenderController.cppm:24948/25159/25277`、`ArtifactLayerMenu.cppm:3744`。各フレーム NCC/Planar/Homography マッチ＋カメラsolve、前処理で `renderToQImage` をフレームごとリードバック。trackAll で数秒〜数十秒のUIフリーズ。
+- **事実**: `ArtifactCore/src/Tracking/MotionTracker.cpp`（2387行）、`CameraTracker.cppm`、`Track/NccTracker.cppm`。呼び出し元 `ArtifactCompositionRenderController.cppm:24948/25159/25277`、`ArtifactLayerMenu.cppm:3744`。各フレーム NCC/Planar/Homography マッチ＋カメラsolve、前処理で `renderToQImage` をフレームごとリードバック。trackAll で数秒〜数十秒のUIフリーズ。
 - **案**: `ThreadHelper` 共有プールへオフロード、進捗は既存 progress callback でポーリング。
 - **懸念**: トラッカーとコンポジション状態のスレッド安全性、途中キャンセル。
 
@@ -338,13 +338,13 @@
 
 | 資産 | 場所 | 状態 |
 |---|---|---|
-| ScopeComputer（Vectorscope/Waveform/Parade コンピュート） | `ArtifactCore/src/Graphics/Compute/ScopeComputer.cppm` | CMakeビルド除外 |
-| HistogramComputer（Luminance/RGB/Statistics） | `ArtifactCore/src/Graphics/Compute/Histogram.cppm` | CMakeビルド除外 |
-| ParticleCompute（Boids/パーティクル GPU シミュレーション） | `ArtifactCore/src/Graphics/ParticleCompute.cppm` | `Artifact/` から参照ゼロ |
-| BoidsCompute | `ArtifactCore/src/Graphics/BoidsCompute.cppm` | 参照ゼロ |
-| AsyncImageWriterManager（連番非同期書き出し） | `ArtifactCore/src/IO/Image/AsyncImageWriterManager.cppm` | 呼び出し元ゼロ |
-| ArtifactRenderScheduler（優先度ジョブキュー） | `Artifact/src/Render/ArtifactRenderScheduler.cppm` | レンダーキューから未使用 |
-| RendererQueueManager / MFRDispatcher | `ArtifactCore/src/Render/RendererQueueManager.cppm` | 片方は空回り |
+| ScopeComputer（Vectorscope/Waveform/Parade コンピュート） | `ArtifactCore/src/Graphics/Compute/ScopeComputer.cpp` | CMakeビルド除外 |
+| HistogramComputer（Luminance/RGB/Statistics） | `ArtifactCore/src/Graphics/Compute/Histogram.cpp` | CMakeビルド除外 |
+| ParticleCompute（Boids/パーティクル GPU シミュレーション） | `ArtifactCore/src/Graphics/ParticleCompute.cpp` | `Artifact/` から参照ゼロ |
+| BoidsCompute | `ArtifactCore/src/Graphics/BoidsCompute.cpp` | 参照ゼロ |
+| AsyncImageWriterManager（連番非同期書き出し） | `ArtifactCore/src/IO/Image/AsyncImageWriterManager.cpp` | 呼び出し元ゼロ |
+| ArtifactRenderScheduler（優先度ジョブキュー） | `Artifact/src/Render/ArtifactRenderScheduler.cpp` | レンダーキューから未使用 |
+| RendererQueueManager / MFRDispatcher | `ArtifactCore/src/Render/RendererQueueManager.cpp` | 片方は空回り |
 
 また `ArtifactCore::Parallel::For` は200以上のファイルで採用済みだが、**パーティクル・クローン・流体の3モジュールだけが未採用**という不均一が確認された。
 

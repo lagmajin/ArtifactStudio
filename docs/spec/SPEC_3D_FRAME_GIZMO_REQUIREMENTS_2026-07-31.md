@@ -169,7 +169,7 @@
 
 ### 7.1 実装済み（2026-09-21 実コード照合）
 
-以下は `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` と
+以下は `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` と
 `ArtifactCompositionRenderOverlay.cppm` の現行コードで確認した状態。行番号は移動するため
 関数・状態名で示す。
 

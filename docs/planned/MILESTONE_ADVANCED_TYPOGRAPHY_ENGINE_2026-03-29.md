@@ -98,8 +98,8 @@ AdvancedTypographyEngine
 | ファイル | 内容 |
 |---------|------|
 | `ArtifactCore/include/Text/TextAnimator.ixx` | アニメータープロパティの拡張 |
-| `ArtifactCore/src/Text/TextAnimator.cppm` | 変形ロジックの実装 |
-| `Artifact/src/Layer/ArtifactTextLayer.cppm` | レンダリングパイプラインへの統合 |
+| `ArtifactCore/src/Text/TextAnimator.cpp` | 変形ロジックの実装 |
+| `Artifact/src/Layer/ArtifactTextLayer.cpp` | レンダリングパイプラインへの統合 |
 | `ArtifactCore/include/Text/Text3DEngine.ixx` | 3Dテキスト基盤 (Phase 2) |
 | `ArtifactCore/src/Physics/FluidTextSolver.cppm` | 流体文字シメント (Phase 3) |
 

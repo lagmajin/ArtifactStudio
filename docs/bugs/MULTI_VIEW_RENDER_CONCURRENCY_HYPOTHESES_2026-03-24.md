@@ -1,5 +1,7 @@
 # 調査メモ: Software / Diligent 複数ビュー同時常駐が重さを増やしている可能性
 
+**最終更新:** 2026-03-25
+
 ## 対象
 
 以下 4 ビューが同時に存在する構成を対象にする。
@@ -35,7 +37,7 @@
 
 ### 1. App 起動時に 4 ビューを全部生成している
 
-`Artifact/src/AppMain.cppm`
+`Artifact/src/AppMain.cpp`
 
 - `ArtifactCompositionEditor`
 - `ArtifactSoftwareCompositionTestWidget`
@@ -54,12 +56,12 @@
 
 ### 2. Composition Viewer は show 時に renderer を初期化し、playback frame で毎回描画する
 
-`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 - `CompositionViewport::showEvent()` で `controller_->initialize()` と `controller_->start()`
 - `hideEvent()` で `controller_->stop()`
 
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - `ArtifactPlaybackService::frameChanged` に接続して `renderOneFrame()`
 - `projectChanged`
@@ -85,7 +87,7 @@ timeout 側には `if (!isVisible()) return;` があるので完全な無限描�
 
 ### 4. software 2 ビューは timer loop こそないが、イベントたびに同期再合成する
 
-`Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cppm`
+`Artifact/src/Widgets/Render/ArtifactSoftwareRenderInspectors.cpp`
 
 `ArtifactSoftwareCompositionTestWidget` と `ArtifactSoftwareLayerTestWidget` はどちらも:
 

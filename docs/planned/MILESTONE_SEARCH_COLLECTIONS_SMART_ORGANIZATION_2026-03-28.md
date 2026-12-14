@@ -1,5 +1,7 @@
 # マイルストーン: Search / Collections / Smart Organization
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 > 2026-03-28 作成
@@ -56,12 +58,12 @@ Project / Asset workflow は導線が整いつつあるが、素材数が増え�
 
 ## 既存資産
 
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- `Artifact/src/Project/ArtifactProjectModel.cppm`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- `Artifact/src/Project/ArtifactProjectModel.cpp`
 - `Artifact/src/Service/ArtifactProjectService.cpp`
 - `docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md`
-- `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
+- `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
 
 ---
 
@@ -168,5 +170,5 @@ Project / Asset workflow は導線が整いつつあるが、素材数が増え�
 ## Related
 
 - `docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md`
-- `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
+- `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
 - `docs/planned/MILESTONE_FEATURE_EXPANSION_2026-03-25.md`

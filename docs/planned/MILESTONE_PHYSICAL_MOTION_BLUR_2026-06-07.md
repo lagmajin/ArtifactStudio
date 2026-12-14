@@ -44,8 +44,8 @@
 - `ArtifactCore/include/Graphics`
 - `ArtifactCore/src/Graphics`
 - `Artifact/shaders`
-- `docs/planned/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
-- `docs/planned/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
+- `docs/archived/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
+- `docs/archived/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
 
 ## Non-Goals
 
@@ -175,10 +175,10 @@
 ## Related Milestones
 
 - `docs/planned/MILESTONE_MOTION_BLUR_2026-03-29.md`
-- `docs/planned/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
-- `docs/planned/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
-- `docs/planned/MILESTONE_MOTION_NEXT_2026-06-02.md`
-- `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md`
+- `docs/archived/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
+- `docs/archived/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
+- `docs/archived/MILESTONE_MOTION_NEXT_2026-06-02.md`
+- `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02_DONE.md`
 - `docs/planned/MILESTONE_TIMELINE_FEATURE_IMPLEMENTATION_2026-04-03.md`
 
 ## Acceptance Checklist
@@ -212,8 +212,8 @@
 実装:
 
 - `Artifact/include/Render/ArtifactMotionBlurPass.ixx`
-- `Artifact/src/Render/ArtifactMotionBlurPass.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Render/ArtifactMotionBlurPass.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 `MotionBlurPass` は色・速度・深度・出力を入力契約とし、速度に沿ったサブサンプルを深度差で重み付けして GPU compute で積分する。成功時だけ `RenderPipeline::swapAccumAndTemp()` を行うため、パス失敗時は従来の resolve にフォールバックする。
 

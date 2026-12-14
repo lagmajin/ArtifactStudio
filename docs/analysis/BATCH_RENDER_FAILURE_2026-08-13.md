@@ -58,13 +58,13 @@ bool ...::renderSingleFrame(const FrameRenderSnapshot& snap, ...) {
 
 ### 関連する既存資産（未活用）
 - `cloneCompositionSnapshot`（`ArtifactRenderQueueService.cppm:3754` 付近）は存在するが、**JSON 経由で重い**。
-- `ArtifactRenderScheduler`（`Artifact/src/Render/ArtifactRenderScheduler.cppm`）は優先度・キャンセル・進捗・重複排除・スレッド数適応を実装済みだが、レンダーキューから**未使用**（`PERFORMANCE_ASYNC_GPU_OPTIMIZATION_2026-08-06.md` の AM 項目と一致）。
+- `ArtifactRenderScheduler`（`Artifact/src/Render/ArtifactRenderScheduler.cpp`）は優先度・キャンセル・進捗・重複排除・スレッド数適応を実装済みだが、レンダーキューから**未使用**（`PERFORMANCE_ASYNC_GPU_OPTIMIZATION_2026-08-06.md` の AM 項目と一致）。
 
 ---
 
 ## 4. `ArtifactBatchRenderer` 自体のバグ（付随）
 
-`Artifact/src/Render/ArtifactBatchRenderer.cppm`:
+`Artifact/src/Render/ArtifactBatchRenderer.cpp`:
 
 ### 4.1 フレーム範囲取得が no-op
 ```cpp
@@ -134,7 +134,7 @@ void ArtifactBatchRenderer::batchJobsAdded(int) { }
 | `Artifact/src/Render/ArtifactRenderQueueService.cppm:6316-6326` | フレーム全体を覆うミューテックス |
 | `Artifact/src/Render/ArtifactRenderQueueService.cppm:6531-6537` | `useMfr=false` 固定 |
 | `Artifact/src/Render/ArtifactRenderQueueService.cppm:6539-6552` | 共有スナップショット |
-| `Artifact/src/Render/ArtifactBatchRenderer.cppm` | バッチ追加ロジック（バグあり） |
+| `Artifact/src/Render/ArtifactBatchRenderer.cpp` | バッチ追加ロジック（バグあり） |
 | `ArtifactCore/include/Render/MFR/MFRDispatcher.ixx` | MFR ディスパッチャ（実装済み・未接続） |
 | `ArtifactCore/src/Render/RendererQueueManager.cppm:117-143` | MFR 呼び出し（別経路、本線で未使用） |
-| `Artifact/src/Render/ArtifactRenderScheduler.cppm` | 優先度ジョブキュー（実装済み・未使用） |
+| `Artifact/src/Render/ArtifactRenderScheduler.cpp` | 優先度ジョブキュー（実装済み・未使用） |

@@ -1,5 +1,7 @@
 # グリッジ系動画像エフェクト提案
 
+**ステータス:** In Progress
+
 > 2026-06-13 作成  
 > 既存: `ArtifactGlitchEffect`（チャンネルオフセット）、`TurbulentDisplaceEffect`、`WaveEffect`
 
@@ -146,8 +148,8 @@ struct TemporalFossilGlitch {
 
 ## コード参照
 
-- `Artifact/src/Effect/ArtifactCreativeEffects.cppm` - 既存Glitch
-- `Artifact/src/Effects/TurbulentDisplace/TurbulentDisplaceEffect.cppm` - ノイズ変形
+- `Artifact/src/Effect/ArtifactCreativeEffects.cpp` - 既存Glitch
+- `Artifact/src/Effects/TurbulentDisplace/TurbulentDisplaceEffect.cpp` - ノイズ変形
 - `Artifact/src/Effects/Mosaic/AutoMosaicEffect.cppm` - タイリングベース
 - `ArtifactCore/include/Physics/FluidSolver2D.ixx` - ReactionDiffusionベース
 - `ArtifactCore/include/Math/Noise.ixx` - ノイズ関数

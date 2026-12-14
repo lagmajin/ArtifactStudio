@@ -1,5 +1,7 @@
 # オーディオ再生システム 現状の課題 (2026-03-27)
 
+**最終更新:** 2026-03-28
+
 **作成日:** 2026-03-27  
 **ステータス:** 調査完了  
 **関連コンポーネント:** AudioRenderer, ArtifactAudioLayer, ArtifactPlaybackEngine, AudioMixer
@@ -16,7 +18,7 @@
 
 ### ★★★ 問題 1: オーディオレイヤーの UI 統合が不十分
 
-**場所:** `Artifact/src/Layer/ArtifactAudioLayer.cppm`
+**場所:** `Artifact/src/Layer/ArtifactAudioLayer.cpp`
 
 **問題:**
 - `ArtifactAudioLayer` は存在するが、UI での表示が極めて不十分
@@ -50,7 +52,7 @@
 
 ### ★★★ 問題 2: オーディオミキサーの機能不足
 
-**場所:** `Artifact/src/Audio/ArtifactAudioMixer.cppm`
+**場所:** `Artifact/src/Audio/ArtifactAudioMixer.cpp`
 
 **問題:**
 - マスターボリューム/ミュートのみ実装
@@ -118,7 +120,7 @@ if (std::abs(diff) > 0.05) {  // ← 閾値が大きい
 
 ### ★★ 問題 4: オーディオデコードのキャッシュ不足
 
-**場所:** `ArtifactCore/src/Codec/FFMpegAudioDecoder.cppm`
+**場所:** `ArtifactCore/src/Codec/FFMpegAudioDecoder.cpp`
 
 **問題:**
 - デコードした PCM のキャッシュがない
@@ -147,7 +149,7 @@ bool decodeNextFrame(AudioBufferQueue& queue) {
 
 ### ★ 問題 5: エラーハンドリングが不十分
 
-**場所:** `ArtifactCore/src/Audio/WASAPIBackend.cppm`
+**場所:** `ArtifactCore/src/Audio/WASAPIBackend.cpp`
 
 **問題:**
 - デバイス接続切れの検出がない
@@ -174,7 +176,7 @@ qWarning() << "[AudioRenderer] underflow";
 
 ### ★ 問題 6: マルチチャンネル対応不足
 
-**場所:** `ArtifactCore/src/Audio/AudioDownMixer.cppm`
+**場所:** `ArtifactCore/src/Audio/AudioDownMixer.cpp`
 
 **問題:**
 - ステレオダウンミックスのみ実装
@@ -234,7 +236,7 @@ qWarning() << "[AudioRenderer] underflow";
 ## 関連マイルストーン
 
 - `docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md` - オーディオレイヤー統合
-- `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` - オーディオパイプライン完成
+- `docs/archived/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md` - オーディオパイプライン完成
 - `docs/planned/MILESTONES_BACKLOG.md` - M-AU-1〜3
 
 ---

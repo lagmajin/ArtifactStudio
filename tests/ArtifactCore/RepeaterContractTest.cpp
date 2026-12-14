@@ -9,6 +9,8 @@
 #include <vector>
 
 import Shape.Repeater;
+import Shape.Path;
+import Shape.Operator;
 
 namespace {
 

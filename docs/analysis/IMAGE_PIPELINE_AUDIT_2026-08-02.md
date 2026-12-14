@@ -122,7 +122,7 @@ GPU テクスチャ自動管理はまだ完全ではなく、明示的な `Updat
 
 ### 2026-09-07 対応印
 
-現行コードでは`ArtifactCore/include/Image/OpenEXR.ixx`にRGBA32Fの読書き、Deep RGBAサンプルの読書き、merge／flatten APIが宣言され、`ArtifactCore/src/Image/OpenEXR.cppm`に実装が存在する。さらに`ImageExporter`とレンダーキューからEXR出力へ接続されているため、「24行の空スタブ」は旧スナップショットの記述として訂正する。Deep／multi-channelの実ファイル受入れとruntime性能は未確認。
+現行コードでは`ArtifactCore/include/Image/OpenEXR.ixx`にRGBA32Fの読書き、Deep RGBAサンプルの読書き、merge／flatten APIが宣言され、`ArtifactCore/src/Image/OpenEXR.cpp`に実装が存在する。さらに`ImageExporter`とレンダーキューからEXR出力へ接続されているため、「24行の空スタブ」は旧スナップショットの記述として訂正する。Deep／multi-channelの実ファイル受入れとruntime性能は未確認。
 
 ---
 

@@ -71,7 +71,7 @@
 
 **新規ファイル:**
 - `Artifact/src/Widgets/Effect/ArtifactEffectPalette.ixx` — モジュールインターフェース
-- `Artifact/src/Widgets/Effect/ArtifactEffectPalette.cppm` — 実装
+- `Artifact/src/Widgets/Effect/ArtifactEffectPalette.cpp` — 実装
 
 **ウィジェット構成:**
 ```
@@ -146,11 +146,11 @@ if (mimeData->hasFormat("application/x-artifact-effect-add")) {
 | ファイル | 変更内容 | リスク |
 |----------|----------|--------|
 | `Artifact/src/Widgets/Effect/ArtifactEffectPalette.ixx` | **新規** | 低 |
-| `Artifact/src/Widgets/Effect/ArtifactEffectPalette.cppm` | **新規** | 低 |
+| `Artifact/src/Widgets/Effect/ArtifactEffectPalette.cpp` | **新規** | 低 |
 | `Artifact/CMakeLists.txt` | モジュール登録（1行追加） | 低 |
-| `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cppm` | `dropEvent` に MIME 判定追加（~5行） | 低 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | `dropEvent` に MIME 判定追加（~10行） | 低 |
-| `Artifact/src/Widgets/Menu/ArtifactEffectMenu.cppm` | `categoryForEffect()` 共通化（任意） | 中 |
+| `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | `dropEvent` に MIME 判定追加（~5行） | 低 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | `dropEvent` に MIME 判定追加（~10行） | 低 |
+| `Artifact/src/Widgets/Menu/ArtifactEffectMenu.cpp` | `categoryForEffect()` 共通化（任意） | 中 |
 
 ---
 

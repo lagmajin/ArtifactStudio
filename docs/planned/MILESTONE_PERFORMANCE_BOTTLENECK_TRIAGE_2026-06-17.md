@@ -1,5 +1,7 @@
 # マイルストーン: Performance Bottleneck Triage
 
+**ステータス:** In Progress
+
 > 2026-06-17 作成
 
 **最終更新:** 2026-08-15
@@ -40,11 +42,11 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cppm`
-- `Artifact/src/Widgets/Control/ArtifactPlaybackControlTestWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cpp`
+- `Artifact/src/Widgets/Control/ArtifactPlaybackControlTestWidget.cpp`
 - `Artifact/src/Render/*`
 - `Artifact/src/Layer/*`
 - `Artifact/src/Effect/*`

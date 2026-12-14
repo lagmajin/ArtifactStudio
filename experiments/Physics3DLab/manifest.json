@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "status": "trials-passed",
-  "last_updated": "2026-12-09",
+  "last_updated": "2026-12-13",
   "source_revision": "6ae78e31f7713eeec028f95e81aa781295301598",
   "donor_revision": "v5.7.0 / cf16769",
   "license": "MIT",
@@ -1359,5 +1359,69 @@
       "fixtures/trial_plan.json": "4c3bfac149d4015969b2018d93e581a898e14d566cabac181f51006765ae0647"
     },
     "notes": "Jolt CPU trial of object-layer pair filtering and a static sensor. Sensor overlap callbacks must not change the passing body's path; filters must allow or suppress only the selected layer pair."
+  },
+  "fracture_trial": {
+    "status": "trials-passed",
+    "run_id": "fracture_20261213T004241Z",
+    "started_utc": "2026-12-13T00:42:41.660233+00:00",
+    "completed_utc": "2026-12-13T00:46:40.474799+00:00",
+    "trial_results_file": "captures/fracture_20261213T004241Z/trial_results.json",
+    "trial_results_sha256": "7d668734eedd9800191102726a567a5c29eac9465a6ec886c5f5f0f74e10658d",
+    "trial_count": 276,
+    "repeat_count": 5,
+    "repeatable": true,
+    "quality_max_position_error_m_vs_default": {
+      "low": 1.6269416027559764,
+      "high": 0.07134231247128171
+    },
+    "max_volume_relative_error": 0.0,
+    "lifecycle_leak_free": true,
+    "maximum_step_allocated_bytes": 842760,
+    "binary_sha256": "691af7c7a6839c083c81ff50495f7ea84f42e7e9461082fb012b8e524a5f1e3f",
+    "selected_captures": [
+      {
+        "file": "captures/fracture_20261213T004241Z/fracture_drop_27.png",
+        "source_csv": "captures/fracture_20261213T004241Z/fracture_drop_f27_60hz_cs2_default_rep1.csv",
+        "source_sha256": "15a05fc1485ab02b477c77ee838da4cb3c4def08ef5564ba715fde84754ad06a",
+        "sha256": "f71851f1167a725dd6ee3608e40d3cef5a1b4b8c1048d3ab6a7e18a130525f9e",
+        "scenario": "fracture_drop",
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "requested_fragments": 27,
+        "profile": "default",
+        "captures_sha256_verified": true,
+        "reviewed_utc_date": "2026-12-13",
+        "review_notes": "Headless debug projection inspected: fragments settle on the floor without visible tunneling, drift, or broken geometry; burst spreads radially and settles; 125-fragment stress pile remains bounded. Not an Artifact renderer capture."
+      },
+      {
+        "file": "captures/fracture_20261213T004241Z/fracture_burst_27.png",
+        "source_csv": "captures/fracture_20261213T004241Z/fracture_burst_f27_60hz_cs2_default_rep1.csv",
+        "source_sha256": "1878f83f9f6932f26a2c095c5002bea6f1bbbdff96ba512ef399207ff7a8191e",
+        "sha256": "3e5156a23b7e949913cd3592b9ca7bed9765299d3fa5633ca0901a32ddcf6b48",
+        "scenario": "fracture_burst",
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "requested_fragments": 27,
+        "profile": "default",
+        "captures_sha256_verified": true,
+        "reviewed_utc_date": "2026-12-13",
+        "review_notes": "Headless debug projection inspected: fragments settle on the floor without visible tunneling, drift, or broken geometry; burst spreads radially and settles; 125-fragment stress pile remains bounded. Not an Artifact renderer capture."
+      },
+      {
+        "file": "captures/fracture_20261213T004241Z/fracture_stress_125.png",
+        "source_csv": "captures/fracture_20261213T004241Z/stress_f125_rep1.csv",
+        "source_sha256": "caacc5f5fa7e977f2eceae2ee4ffd340a69052c7cab35f151b1fc045213467f0",
+        "sha256": "96e9c6887ea8f153936d431208192fe6bf63aa1705e8c9e357b6258075987e2e",
+        "scenario": "fracture_drop",
+        "fixed_hz": 60,
+        "collision_steps": 2,
+        "requested_fragments": 125,
+        "profile": "default",
+        "captures_sha256_verified": true,
+        "reviewed_utc_date": "2026-12-13",
+        "review_notes": "Headless debug projection inspected: fragments settle on the floor without visible tunneling, drift, or broken geometry; burst spreads radially and settles; 125-fragment stress pile remains bounded. Not an Artifact renderer capture."
+      }
+    ],
+    "adoption_gate": "criteria 1-5 evidenced by this run; criterion 6 integration review drafted in docs/planned/MILESTONE_FRACTURE_3D_2026-12-13.md; Core/App promotion pending separate build authorization"
   }
 }

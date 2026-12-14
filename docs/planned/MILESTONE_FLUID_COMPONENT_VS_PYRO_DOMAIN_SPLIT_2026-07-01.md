@@ -2,7 +2,7 @@
 
 **ステータス:** In Progress
 
-**最終更新:** 2026-10-28
+**最終更新:** 2026-12-13
 
 ## 現行コード監査 (2026-08-15)
 
@@ -439,3 +439,10 @@ software smoke surface rasterizerは変更していないため、両経路の�
 - 上記 RGBA16F の低密度 test を拡張し、half 値の符号・有限性と均一密度の解析解 `1-exp(-0.00005*30)` を検証。16 / 64 / 256 steps の alpha は 0.00149822 / 0.00149822 / 0.00149536、期待値 0.00149888。D3D12 と Vulkan の両方で一致し各 1/1 pass。GPU completion fence 後に非待機 map する。均一 field の alpha 契約であり、煙の実形状・粒子レンダラー・composition での品質や性能を保証しない。
 
 - 2D runtime field を深さ方向へ拡張する既存の test-only Diligent raymarcher に、定数散乱色と密度依存散乱色の切替を追加。同一 frame 22 field・吸収・光・背景で比較。D3D12 / Vulkan は各 focused test pass、画面平均輝度は D3D12 29.0926 / 28.9315（定数 / 密度依存、8-bit 値）で、画像はわずかに異なるが両方とも滑らかな塊で明確な品質向上は見えない。画像は `build/smoke-runtime-rnd/scatter-test-D3D12/` と `scatter-test-Vulkan/`。2.5D fixture の密度や照明は 3D Pyro と異なり、露出合わせもないため 3D transfer の採否を決める根拠にはならない。production の資源、同期、シェーダー、既定動作は変更していない。
+
+## 2026-12-12 — Liquid behavior/image tests
+
+- 既存の決定論・snapshot・単発衝突/inflow/surface契約（`tests/ArtifactCore/PhysicsDeterminismTest.cpp` のLiquid系）に対し、数百stepの物理挙動を検証する `LiquidBehaviorTest` を5件追加した。長時間runでの粒子数保存（流出分を含む）と容器内有界・速度爆発なし、ダム崩壊での重心移動・拡散・運動量の減衰、傾斜重力での下流側への溜まり、側面開口からのspill回収と総数保存、段差水面の平坦化である。いずれも厳密軌道ではなく方向性・比較量で判定し、ソルバー調整で壊れない閾値にしている。
+- 剛体側の画像テスト（`ArtifactCoreFracturePlaneImageTest` + `check_rbd_collapse.py`）相当が水側に無かったため、新規 `ArtifactCoreLiquidSurfaceImageTest`（`tests/ArtifactCore/LiquidSurfaceImageTest.cpp`）を追加した。ダム崩壊シーンを本番と同じsurface snapshot抽出（triangle/thickness→contour→粒子→foamの順）で512×384にラスタライズし、PNG/PPMを保存する。判定は `tests/physics2d_visual/check_liquid_surface.py` が水色画素の重心移動・底到達・両壁到達・底バンド占有をJSONに記録する。
+- 変更は親リポジトリのテストと文書のみで、ArtifactCore/Artifact子リポジトリと製品runtimeは変更していない（MF側の1行修正は別途許可を得て実施し、下記に記録）。検証の経緯: 共有ツリー `out/build/x64-Debug-Agent-Clang24SLOC` は別セッションとプリセット切替（`ARTIFACT_BUILD_TESTS` のON/OFF反転）・ninjaロックで競合したため、専用ツリー `out/build/x64-Debug-Tests-Clang24SLOC` を新規構成した。新規構成ではRoot CMakeLists WIPのRCコンパイラ探索分岐（`$ENV{ProgramFiles(x86)}` 構文）とvcpkgのonnxruntime参照で止まったため、`CMAKE_RC_COMPILER`・`CMAKE_MAKE_PROGRAM`・`CMAKE_DISABLE_FIND_PACKAGE_onnxruntime=ON` を指定して回避した。ビルド中にArtifactCore WIP `src/Codec/MFSupport.cpp:234` の型エラー（このSDKの `MFGetAttributeUINT32` は戻り値＋既定値渡しのinline版）に遭遇し、許可を得て `mediaType->GetUINT32(...)` 形式へ1行修正した。sccacheサーバ切断で1回失敗後、再実行で両テストターゲットのビルドに成功した。
+- 実行結果（専用ツリー、ctest）: `LiquidBehaviorTest` は長時間安定（600stepの保存・有界）とspill回収・保存がPASS。ダム崩壊・傾斜重力・段差水面の3件と画像テストはFAILし、原因はテスト閾値ではなくソルバー側の粒子爆発だった（重心・粗さが数千〜1万単位へ発散。`restore()` 投入の六方格子ブロック＋重力で再現し、傾斜なし条件や `reset()` 充填・低反復では再現しない。決定的で、密度制約の近接ペア勾配の特異点が有力候補）。画像テストも同一シーンで同じ爆発値を示した。併せて既存の `FluidSnapshotTest.RejectsNonFiniteGridFieldsWithoutMutatingLiveSolver` の失敗も確認した（今回の変更とは無関係の既存失敗）。爆発の修正可否はユーザー判断待ちであり、修正する場合は密度制約のペア補正を有界化する方針を想定している。

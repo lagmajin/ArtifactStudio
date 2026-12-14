@@ -27,8 +27,21 @@
     {"id": "damping", "purpose": "isolated linear and angular velocity decay with gravity and contacts disabled", "duration_seconds": 2.0},
     {"id": "density_impact", "purpose": "100 m/s CCD head-on sphere collision compares primary-body density against a fixed 1000 kg/m^3 reference while checking momentum and energy response", "duration_seconds": 1.0},
     {"id": "collision_filter", "purpose": "two dynamic spheres with distinct object layers compare allowed and blocked collision pairs while retaining static ground compatibility", "duration_seconds": 1.0},
-    {"id": "sensor_trigger", "purpose": "a fast dynamic sphere passes through a static sensor volume; contact listener reports overlap without changing velocity", "duration_seconds": 1.0}
+    {"id": "sensor_trigger", "purpose": "a fast dynamic sphere passes through a static sensor volume; contact listener reports overlap without changing velocity", "duration_seconds": 1.0},
+    {"id": "fracture_drop", "purpose": "deterministic 3D Voronoi fragments of a 1 m box fall and settle on the floor; checks volume conservation and fragment bounds", "duration_seconds": 4.0},
+    {"id": "fracture_burst", "purpose": "radial burst separates the same fragments before floor contact; checks spread, settling, and repeatability", "duration_seconds": 4.0}
   ],
+  "fracture_trial_matrix": {
+    "fixed_hz": [30, 60, 120],
+    "collision_steps": [1, 2, 4],
+    "repeat_count": 5,
+    "fragment_counts": [8, 27, 64],
+    "stress_fragment_count": 125,
+    "fracture_seed": 1,
+    "burst_speed_mps": 3.0,
+    "duration_seconds": 4.0,
+    "volume_relative_tolerance": 0.02
+  },
   "matrix": {
     "fixed_hz": [30, 60, 120],
     "collision_steps": [1, 2, 4],

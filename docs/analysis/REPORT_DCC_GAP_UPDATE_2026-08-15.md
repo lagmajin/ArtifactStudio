@@ -27,7 +27,7 @@
 | Lottie | 🟡 実装痕跡あり | `Export/Lottie/LottieTypes.ixx`、`LottieExporter.ixx`、`LottieRigExporter.ixx` | 対応範囲と round-trip は未検証 |
 | PSD | 🟡 実装あり | `PSDDocument`、`ArtifactProjectService::importPsdLayersToCurrentComposition`、Project View の PSD action | 複雑な adjustment layer／スマートオブジェクト等の互換範囲は未確認 |
 | AEP | ❌ importer 本体なし | `AEPImporterDescription` は AI description のみ。AEP拡張子アイコンは存在するが機能実装ではない | parser、変換、UI 入口が未実装 |
-| Planar Tracker | 🟡 UI・適用経路あり | `ArtifactCore/src/Tracking/PlanarTracker.cppm`、`CompositionRenderController::trackerUsePlanarMode/trackerTrackAll/trackerApplyToPosition`、`ArtifactPointTrackerGizmo` | 実データでの品質、失敗時復旧、4点ROIの編集受入れが未確認 |
+| Planar Tracker | 🟡 UI・適用経路あり | `ArtifactCore/src/Tracking/PlanarTracker.cpp`、`CompositionRenderController::trackerUsePlanarMode/trackerTrackAll/trackerApplyToPosition`、`ArtifactPointTrackerGizmo` | 実データでの品質、失敗時復旧、4点ROIの編集受入れが未確認 |
 | Keyer | 🟡 パス＋Inspector編集あり | `IBKKeyer` の `despillStrength` / `edgeMatteSoftness`、GPU constant buffer、`IBKKeyerEffect::getProperties/setPropertyValue`、共通Inspector | GPU/CPU差、clean plate workflow、実データ受入れが未確認 |
 | Motion Blur | 🟡 Composition pass接続あり | `TimeRemapEffect::applyMotionBlur`、`MotionBlurPass`、timeline settings、pipeline velocity SRV/channel | 実フレームでの速度境界・深度遮蔽・runtime受入れが未確認 |
 | Subtitle | 🟡 SRT/WebVTT↔TextLayer導線あり | `OtioAdapter::importSrt/importWebVtt/exportSrt/exportWebVtt`、CompositionEditorのSRT/WebVTT import／Text keyframe生成／選択Text Layer export | Caption Panel、cue編集、NLE Store永続化、独立Caption track exportが未実装 |

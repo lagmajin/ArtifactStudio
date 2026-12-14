@@ -287,7 +287,7 @@ TEST(RenderContextLodContractTest,
 TEST(RenderContextLodContractTest,
      CacheKeyDistinguishesScalesWithDifferentPixelSizes)
 {
-    const auto& registry = Artifact::RenderContextRegistry::instance();
+    auto& registry = Artifact::RenderContextRegistry::instance();
     constexpr int baseWidth = 4096;
     constexpr float firstScale = 0.5000f;
     constexpr float secondScale = 0.5004f;
@@ -325,7 +325,7 @@ TEST(RenderContextLodContractTest,
 TEST(RenderContextLodContractTest,
      CacheKeyDistinguishesScalesThatShareIntegerPixelDimensions)
 {
-    const auto& registry = Artifact::RenderContextRegistry::instance();
+    auto& registry = Artifact::RenderContextRegistry::instance();
     constexpr int baseWidth = 1920;
     constexpr float firstScale = 0.5000f;
     constexpr float secondScale = 0.5001f;
@@ -347,7 +347,7 @@ TEST(RenderContextLodContractTest,
 TEST(RenderContextLodContractTest,
      CacheKeysSeparateLODLevelsPurposeOwnerAndFrame)
 {
-    const auto& registry = Artifact::RenderContextRegistry::instance();
+    auto& registry = Artifact::RenderContextRegistry::instance();
     const QString owner = QStringLiteral("lod-cache-identity");
 
     const QString lowKey = registry.makeKey(
@@ -399,7 +399,7 @@ TEST(RenderContextLodContractTest,
         Artifact::RenderPurpose::FinalExport,
         Artifact::RenderPurpose::ProxyBuild,
         Artifact::RenderPurpose::Thumbnail};
-    const auto& registry = Artifact::RenderContextRegistry::instance();
+    auto& registry = Artifact::RenderContextRegistry::instance();
     constexpr float lodScale = 0.5f;
     const QString owner = QStringLiteral("render-purpose-lod-cache");
     std::array<QString, purposes.size()> keys;
@@ -472,7 +472,7 @@ TEST(RenderContextLodContractTest,
 TEST(RenderContextLodContractTest,
      MissingLODCacheKeyReturnsTheRequestedQualityFallback)
 {
-    const auto& registry = Artifact::RenderContextRegistry::instance();
+    auto& registry = Artifact::RenderContextRegistry::instance();
     const QString owner = QStringLiteral("lod-cache-fallback-contract");
     const QString lowKey = registry.makeKey(
         Artifact::RenderPurpose::EditorInteractive, owner, 91, 0.5f);

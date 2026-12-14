@@ -1,11 +1,13 @@
 # Repository Backlog Triage — 2026-06-15
 
+**最終更新:** 2026-06-20
+
 **Purpose**: `docs/planned/*` と `docs/analysis/*` を突き合わせ、いま「未着手 / 着手途中 / 完了だが整理未了」のどれに該当するかを1枚で判定する。
 **Inputs**:
 - `docs/done/COMPOSITION_EDITOR_GAP_ANALYSIS_2026-06-03.md`
 - `docs/analysis/WIDGET_GAP_ANALYSIS_2026-06-03.md`
 - `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md`
-- `docs/MILESTONE_ROADMAP_CURRENT.md` (2026-06-03)
+- `docs/planned/MILESTONE_ROADMAP_CURRENT.md` (2026-06-03)
 - `docs/planned/MILESTONES_BACKLOG.md` (2026-06-13)
 - `docs/worklog/CRITICAL_RENDER_AND_PROJECT_HEALTH_WORKLOG_2026-06-04.md`
 
@@ -30,7 +32,7 @@
 | # | 案件 | ソース / 詳細 | 状態 | 次の作業 |
 |---|------|-------------|------|----------|
 | A-1 | Critical Render / Media Stability Program | `docs/done/MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md` / worklog `2026-06-04` | 接続済み・整理完了 | smoke checklist / report surface を完了物として参照できるようにする |
-| A-2 | Project Health / Problem View Wiring | `docs/done/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12.md` | 接続済み・整理完了 | A-1 と並走、Problem View / Health Dashboard / App Debugger 3面の参照先を完了物へ更新 |
+| A-2 | Project Health / Problem View Wiring | `docs/done/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_PHASE1_EXECUTION_2026-05-12_DONE.md` | 接続済み・整理完了 | A-1 と並走、Problem View / Health Dashboard / App Debugger 3面の参照先を完了物へ更新 |
 
 ### Priority B — コードはあるが未接続（1回で効果が大きい）
 
@@ -61,7 +63,7 @@
 
 ### Priority E — 再着手しない（実装済み or 構造的問題のため整理優先）
 
-`MILESTONE_ROADMAP_CURRENT.md` の Priority C と一致:
+`docs/planned/MILESTONE_ROADMAP_CURRENT.md` の Priority C と一致:
 - Motion Path overlay / Effect Hitbox View / Render Debounce / Pen Tool / Text box resize / Audio Waveform（実装済み扱い）
 - Render Farm / Puppet / Auto-Orient / Motion Sketch / Roving Keyframes / Software Render Pipeline（依存重）
 - 既存の「DRAFT な新規効果」群（Luminescence / Quantum Glitch / Glow Variants / Aperture / 等）はバックログには載せず、look-dev 用メモとして維持

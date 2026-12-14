@@ -132,9 +132,9 @@ qDebug() << "[ParticleRenderer] state"
 
 ## 関連コード
 
-- `Artifact/src/Layer/ArtifactParticleLayer.cppm` - レイヤー描画
-- `Artifact/src/Render/ArtifactIRenderer.cppm` - drawParticles 実装
-- `ArtifactCore/src/Graphics/ParticleRenderer.cppm` - Diligent描画
+- `Artifact/src/Layer/ArtifactParticleLayer.cpp` - レイヤー描画
+- `Artifact/src/Render/ArtifactIRenderer.cpp` - drawParticles 実装
+- `ArtifactCore/src/Graphics/ParticleRenderer.cpp` - Diligent描画
 - `ArtifactCore/include/Physics/2D/Physics2D.ixx` - RigidBody2D（3Dパーティクル用）
 
 ---

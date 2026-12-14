@@ -1,5 +1,7 @@
 # パーティクルビルボード非表示: 根本原因と修正 (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 パーティクルレイヤーを追加してもコンポジションビューに何も描画されない。
@@ -115,7 +117,7 @@ mul(v, transpose(M_qt))  ≡  M_qt × v   ✓
 
 ## 修正内容
 
-**修正ファイル:** `Artifact/src/Render/ArtifactIRenderer.cppm`
+**修正ファイル:** `Artifact/src/Render/ArtifactIRenderer.cpp`
 
 ### 変更 1: ビューポートサイズの追跡
 
@@ -226,8 +228,8 @@ renderer_->setPan(origPanX * offscreenScale, origPanY * offscreenScale);
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | (drawParticles) | 修正済み: 正射影 View/Proj + 転置 |
-| `ArtifactCore/src/Graphics/ParticleRenderer.cppm` | 51-75 | VS: `mul(pos, ViewMatrix)` / `mul(viewPos, ProjMatrix)` |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | (drawParticles) | 修正済み: 正射影 View/Proj + 転置 |
+| `ArtifactCore/src/Graphics/ParticleRenderer.cpp` | 51-75 | VS: `mul(pos, ViewMatrix)` / `mul(viewPos, ProjMatrix)` |
 | `ArtifactCore/include/Graphics/ParticleData.ixx` | 13 | `DefaultParticleRTVFormat = TEX_FORMAT_RGBA8_UNORM_SRGB` |
-| `Artifact/src/Layer/ArtifactParticleLayer.cppm` | 110-132 | GPU パス: `renderer->drawParticles()` を呼ぶ |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 2039-2047 | オフスクリーン RT 設定とレイヤー描画ループ |
+| `Artifact/src/Layer/ArtifactParticleLayer.cpp` | 110-132 | GPU パス: `renderer->drawParticles()` を呼ぶ |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 2039-2047 | オフスクリーン RT 設定とレイヤー描画ループ |

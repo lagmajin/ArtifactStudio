@@ -122,10 +122,10 @@ Audio Reactive は `MILESTONE_AUDIO_REACTOR_SYSTEM_2026-03-30.md`、Time Remap �
 
 ## 影響範囲
 
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/ArtifactCrowdSettingsWidget.cppm`（source-of-truth が一致すると確認できた場合のみ）
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/ArtifactCrowdSettingsWidget.cpp`（source-of-truth が一致すると確認できた場合のみ）
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`
 - `Artifact/include/Layer/ArtifactCloneEffectSupport.ixx`
 - `Artifact/include/Layer/ArtifactLayerComponentSystem.ixx`
 

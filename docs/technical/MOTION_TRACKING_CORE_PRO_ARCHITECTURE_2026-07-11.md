@@ -1,5 +1,7 @@
 # Motion Tracking Core — Professional Architecture
 
+**最終更新:** 2026-11-10
+
 Date: 2026-07-11  
 Status: In Progress
 

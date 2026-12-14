@@ -1,5 +1,9 @@
 # MILESTONE: Distort & Warp Effects Completion
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-10-01
+
 **日付**: 2026-08-04
 **最終更新**: 2026-09-30
 **ステータス**: In Progress（2026-08-28 再活性化、Phase 2 から着手）
@@ -158,8 +162,8 @@ Phase 2 → Phase 1 → Phase 3 → Phase 4 → Phase 5 の順。Phase 4 の AE 
 
 - `Artifact/include/Effects/Transform/TwistTransform.ixx` — `ArtifactAbstractFieldPtr field_` を撤去し、`SpherizeEffect` と同型の **PIMPL + DualImpl** 宣言に書き換え。`TwistTransformCPUImpl` / `TwistTransformGPUImpl` / `TwistTransform::Impl*` の3構造体。
 - `Artifact/include/Effects/Transform/BendTransform.ixx` — 同様に `BendTransformCPUImpl` / `BendTransformGPUImpl` / `BendTransform::Impl*` 構造。
-- `Artifact/src/Effects/Transform/TwistTransform.cppm`（新規） — `TwistTransformCPUImpl::applyCPU` を `OpenCV` + `Core::Parallel::For` で実装。bilinear サンプル、中心からの距離に応じた回転角の線形減衰（`factor = 1 - r/r_max`）。`TwistTransformGPUImpl::applyGPU` は CPU へフォールバック（PIMPL+DualImpl 規約の `applyGPU` デフォルト動作を踏襲）。`TwistTransform::Impl` が CPU/GPU の `SharedPtr` を保持、コンストラクタで `setCPUImpl / setGPUImpl` を基底に登録。
-- `Artifact/src/Effects/Transform/BendTransform.cppm`（新規） — `BendTransformCPUImpl::applyCPU` を `sin(2π·y/size)·amount` と `sin(2π·x/size)·amount` を `direction` で重み付けしてオフセット。bilinear サンプル。`BendTransformGPUImpl::applyGPU` は CPU フォールバック。
+- `Artifact/src/Effects/Transform/TwistTransform.cpp`（新規） — `TwistTransformCPUImpl::applyCPU` を `OpenCV` + `Core::Parallel::For` で実装。bilinear サンプル、中心からの距離に応じた回転角の線形減衰（`factor = 1 - r/r_max`）。`TwistTransformGPUImpl::applyGPU` は CPU へフォールバック（PIMPL+DualImpl 規約の `applyGPU` デフォルト動作を踏襲）。`TwistTransform::Impl` が CPU/GPU の `SharedPtr` を保持、コンストラクタで `setCPUImpl / setGPUImpl` を基底に登録。
+- `Artifact/src/Effects/Transform/BendTransform.cpp`（新規） — `BendTransformCPUImpl::applyCPU` を `sin(2π·y/size)·amount` と `sin(2π·x/size)·amount` を `direction` で重み付けしてオフセット。bilinear サンプル。`BendTransformGPUImpl::applyGPU` は CPU フォールバック。
 - `Artifact/cmake/ArtifactSources.cmake` — 新規 2 `.cppm` を明示リストに追加（line 752-753）。
 - 既存 `ArtifactEffectService.cppm` は line 90-91 で `import Artifact.Effect.Transform.Bend/Twist;`、line 613-621 でファクトリ、line 1166-1167 で EffectID 登録済み。`ArtifactAbstractEffect::apply` 経由で CPU/GPU Impl が自動呼出。
 - **未検証**: ビルド・runtime（AGENTS.md 制約によりユーザー指示待ち）。GPU パスは Phase 1 の `runDistortCompute()` 共通ヘルパー作成後に HLSL 化予定。
@@ -379,20 +383,20 @@ struct EffectInfo {
 
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
-| P1 | `Artifact/src/Effects/TurbulentDisplace/TurbulentDisplaceEffect.cppm` | GPU パス実装 |
-| P1 | `Artifact/src/Effects/DisplacementMap/DisplacementMapEffect.cppm` | GPU パス追加 |
-| P1 | `Artifact/src/Effects/OpticsCompensation/OpticsCompensationEffect.cppm` | GPU パス追加 |
+| P1 | `Artifact/src/Effects/TurbulentDisplace/TurbulentDisplaceEffect.cpp` | GPU パス実装 |
+| P1 | `Artifact/src/Effects/DisplacementMap/DisplacementMapEffect.cpp` | GPU パス追加 |
+| P1 | `Artifact/src/Effects/OpticsCompensation/OpticsCompensationEffect.cpp` | GPU パス追加 |
 | P1 | 新規 `Artifact/shaders/turbulentDisplaceCS.hlsl` | TurbulentDisplace compute |
-| P2 | 新規 `Artifact/src/Effects/Transform/TwistTransform.cppm` | CPU+GPU 実装 |
-| P2 | 新規 `Artifact/src/Effects/Transform/BendTransform.cppm` | CPU+GPU 実装 |
-| P3 | 新規 `Artifact/src/Effects/Distort/PinchBulgeEffect.cppm` | Core→Composition ブリッジ |
+| P2 | 新規 `Artifact/src/Effects/Transform/TwistTransform.cpp` | CPU+GPU 実装 |
+| P2 | 新規 `Artifact/src/Effects/Transform/BendTransform.cpp` | CPU+GPU 実装 |
+| P3 | 新規 `Artifact/src/Effects/Distort/PinchBulgeEffect.cpp` | Core→Composition ブリッジ |
 | P3 | 新規 `Artifact/src/Effects/Distort/TwirlEffect.cppm` | 同上 |
 | P3 | 新規 他4効果 | 同上 |
-| P4 | `Artifact/src/Effects/Wave/WaveEffect.cppm` | WaveType 多様化 |
-| P4 | 新規 `Artifact/src/Effects/Distort/RippleEffect.cppm` | 波紋効果 |
-| P4 | 新規 `Artifact/src/Effects/Distort/MagnifyEffect.cppm` | 拡大効果 |
+| P4 | `Artifact/src/Effects/Wave/WaveEffect.cpp` | WaveType 多様化 |
+| P4 | 新規 `Artifact/src/Effects/Distort/RippleEffect.cpp` | 波紋効果 |
+| P4 | 新規 `Artifact/src/Effects/Distort/MagnifyEffect.cpp` | 拡大効果 |
 | P5 | 新規 `ArtifactCore/include/Graphics/Effect/DistortComputeHelper.ixx` | 統一GPUヘルパー |
-| P5 | `Artifact/src/Service/ArtifactEffectService.cppm` | EffectCategory enum追加 |
+| P5 | `Artifact/src/Service/ArtifactEffectService.cpp` | EffectCategory enum追加 |
 
 ## 優先度・工数
 

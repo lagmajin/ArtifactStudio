@@ -1,5 +1,7 @@
 # EventBus 流量調査レポート（2026-04-12）
 
+**最終更新:** 2026-04-13
+
 **日付**: 2026-04-12  
 **対象**: Qt シグナルスロットから内部イベントバス形式に移行した後のパフォーマンス調査  
 **結論**: EventBus 自体のオーバーヘッドより大きい問題は「同じ操作で複数イベントが発火し、購読者ごとに重たい処理が何度も走る」構造
@@ -10,7 +12,7 @@
 
 ### 発見事項 A: 二重発火パターンが残存
 
-以前 `docs/bugs/EVENTBUS_CASCADE_REDRAW_PERF_2026-04-05.md` で修正が報告されたが、以下のパターンが残っている可能性：
+以前 `EVENTBUS_CASCADE_REDRAW_PERF_2026-04-05.md` で修正が報告されたが、以下のパターンが残っている可能性：
 
 ```cpp
 // 問題のパターン - EventBus publish と Qt signal が両方走る
@@ -30,8 +32,8 @@ connect(&impl_->projectManager(), &ArtifactProjectManager::projectChanged, this,
 
 | 方式 | メソッド | 動作 |
 |------|---------|------|
-| 同期即時 | [`publish()`](ArtifactCore/include/Event/EventBus.ixx:86) |  registry から購読者リストをコピーして全コールバックを同期実行 |
-| キューイング | [`post()`](ArtifactCore/include/Event/EventBus.ixx:91) | 優先度順ソートでキューに入れ、[`drain()`](ArtifactCore/src/Event/EventBus.cppm:234) で取り出す |
+| 同期即時 | [`publish()`](../../ArtifactCore/include/Event/EventBus.ixx) |  registry から購読者リストをコピーして全コールバックを同期実行 |
+| キューイング | [`post()`](../../ArtifactCore/include/Event/EventBus.ixx) | 優先度順ソートでキューに入れ、[`drain()`](../../ArtifactCore/src/Event/EventBus.cpp) で取り出す |
 
 **問題**: `publish()` はロック 획득量大、`post()` はキュー管理コスト発生
 
@@ -39,7 +41,7 @@ connect(&impl_->projectManager(), &ArtifactProjectManager::projectChanged, this,
 
 ### 発見事項 C: publishRaw() の実装
 
-[`ArtifactCore/src/Event/EventBus.cppm:156-188`](ArtifactCore/src/Event/EventBus.cppm:156)
+[`ArtifactCore/src/Event/EventBus.cpp:156-188`](../../ArtifactCore/src/Event/EventBus.cpp)
 
 ```cpp
 std::size_t EventBus::publishRaw(std::type_index type, const void* payload) const {
@@ -59,7 +61,7 @@ std::size_t EventBus::publishRaw(std::type_index type, const void* payload) cons
 
 ### 発見事項 D: enqueueRaw() + drain() の実装
 
-[`ArtifactCore/src/Event/EventBus.cppm:191-205`](ArtifactCore/src/Event/EventBus.cppm:191)
+[`ArtifactCore/src/Event/EventBus.cpp:191-205`](../../ArtifactCore/src/Event/EventBus.cpp)
 
 ```cpp
 void EventBus::enqueueRaw(...) {
@@ -69,7 +71,7 @@ void EventBus::enqueueRaw(...) {
 }
 ```
 
-[`ArtifactCore/src/Event/EventBus.cppm:234-266`](ArtifactCore/src/Event/EventBus.cppm:234)
+[`ArtifactCore/src/Event/EventBus.cpp:234-266`](../../ArtifactCore/src/Event/EventBus.cpp)
 
 ```cpp
 std::size_t EventBus::drain(std::size_t maxEvents) {
@@ -115,7 +117,7 @@ addLayer()
 
 ## 3. キャッシュ戦略の欠如
 
-[`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`](Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm) では：
+[`../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`](../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp) では：
 
 ```cpp
 // LayerChangedEvent 購読時
@@ -132,7 +134,7 @@ globalEventBus().subscribe<LayerChangedEvent>([this](const LayerChangedEvent& ev
 
 ## 4. drain() 呼び出しの散在
 
-[`drain()`](ArtifactCore/src/Event/EventBus.cppm:234) の呼び出し箇所：
+[`drain()`](../../ArtifactCore/src/Event/EventBus.cpp) の呼び出し箇所：
 
 | ファイル | 箇所 | 問題 |
 |---------|------|------|
@@ -168,7 +170,7 @@ globalEventBus().subscribe<LayerChangedEvent>([this](const LayerChangedEvent& ev
 
 ## 6. 検証方法
 
-流量を確認するには `ArtifactCore/src/Event/EventBus.cppm` に以下を追加：
+流量を確認するには `../../ArtifactCore/src/Event/EventBus.cpp` に以下を追加：
 
 ```cpp
 // publishRaw() 冒頭にログ追加
@@ -192,10 +194,10 @@ void EventBus::enqueueRaw(std::type_index type, std::shared_ptr<const void> payl
 
 ## 7. 関連ドキュメント
 
-- `docs/bugs/EVENT_BUS_MIGRATION_STATUS_2026-04-05.md` - EventBus 移行状況
-- `docs/bugs/EVENTBUS_CASCADE_REDRAW_PERF_2026-04-05.md` - 過剰再描画問題
-- `ArtifactCore/include/Event/EventBus.ixx` - EventBus 定義
-- `ArtifactCore/src/Event/EventBus.cppm` - EventBus 実装
+- `EVENT_BUS_MIGRATION_STATUS_2026-04-05.md` - EventBus 移行状況
+- `EVENTBUS_CASCADE_REDRAW_PERF_2026-04-05.md` - 過剰再描画問題
+- `../../ArtifactCore/include/Event/EventBus.ixx` - EventBus 定義
+- `../../ArtifactCore/src/Event/EventBus.cpp` - EventBus 実装
 
 ---
 

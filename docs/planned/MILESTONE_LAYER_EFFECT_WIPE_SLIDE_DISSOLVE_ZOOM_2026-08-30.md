@@ -1,5 +1,7 @@
 # マイルストーン: Layer Effect Wipe / Slide / Dissolve / Zoom (2026-08-30)
 
+**ステータス:** Not Started
+
 **最終更新:** 2026-08-30
 
 > 2026-08-30 作成

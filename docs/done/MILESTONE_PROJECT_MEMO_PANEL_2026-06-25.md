@@ -1,14 +1,16 @@
 # Project Memo Panel Completion Note (2026-06-25)
 
+**最終更新:** 2026-06-25
+
 `ArtifactProjectMemoWidget` is already implemented and wired into the app shell.
 
 ## What exists now
 
 - `Artifact/include/Widgets/ArtifactProjectMemoWidget.ixx`
-- `Artifact/src/Widgets/ArtifactProjectMemoWidget.cppm`
+- `Artifact/src/Widgets/ArtifactProjectMemoWidget.cpp`
 - `Artifact/include/Widgets/ProjectMemoModel.ixx`
-- `Artifact/src/Widgets/ArtifactProjectMemoModel.cppm`
-- `Artifact/src/AppMain.cppm` wiring for the docked `Project Memo` widget
+- `Artifact/src/Widgets/ArtifactProjectMemoModel.cpp`
+- `Artifact/src/AppMain.cpp` wiring for the docked `Project Memo` widget
 
 ## Completion judgment
 

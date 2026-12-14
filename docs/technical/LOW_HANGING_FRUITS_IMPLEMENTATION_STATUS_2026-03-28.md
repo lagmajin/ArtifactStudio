@@ -1,5 +1,7 @@
 # ローハングフルーツ実装状況調査レポート
 
+**最終更新:** 2026-03-30
+
 **作成日:** 2026-03-28  
 **ステータス:** 調査完了  
 **調査対象:** 簡単で効果の高い機能 5 選
@@ -16,7 +18,7 @@
 
 ### ✅ 1. 最近使用したファイル一覧
 
-**場所:** `Artifact/src/Widgets/Menu/ArtifactFileMenu.cppm`
+**場所:** `Artifact/src/Widgets/Menu/ArtifactFileMenu.cpp`
 
 **実装内容:**
 ```cpp
@@ -50,7 +52,7 @@ void ArtifactFileMenu::Impl::rebuildMenu() {
 
 ### ✅ 2. テンプレート・プリセット拡充
 
-**場所:** `Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cppm`
+**場所:** `Artifact/src/Widgets/Dialog/ArtifactCreateCompositionDialog.cpp`
 
 **実装済みプリセット:**
 ```cpp

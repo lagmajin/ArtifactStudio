@@ -26,11 +26,15 @@
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
+#include <QList>
+#include <QPointF>
 #include <QRandomGenerator>
 #include <QStandardPaths>
 #include <QStringList>
 #include <QTemporaryDir>
 #include <QThread>
+#include <QTransform>
+#include <QVariant>
 #include <QtGlobal>
 
 #include <algorithm>
@@ -42,10 +46,12 @@
 #include <vector>
 
 import Artifact.Composition.InitParams;
+import Artifact.Composition.Abstract;
 import Artifact.Layer.Abstract;
 import Artifact.Layer.Composition;
 import Artifact.Layer.InitParams;
 import Artifact.Layer.Result;
+import Artifact.Layer.Shape;
 import Artifact.Project.Manager;
 import Artifact.Render.Queue.Job;
 import Artifact.Render.Queue.Service;
@@ -54,7 +60,10 @@ import Color.Float;
 import Frame.Position;
 import Math.Interpolate;
 import Memory.SharedPtr;
+import Menu.Animation;
+import Property.Abstract;
 import Time.Rational;
+import Undo.UndoManager;
 import Utils.Id;
 import Utils.String.UniString;
 
@@ -286,6 +295,7 @@ bool enqueueAndRender(Artifact::ArtifactRenderQueueService* queue,
                                   QStringLiteral("png"), width, height,
                                   kFrameRate, 8000);
     queue->setJobFramePaddingAt(jobIndex, 4);
+    queue->setJobIntegratedRenderEnabledAt(jobIndex, false);
     queue->setJobRenderBackendAt(jobIndex, backend);
     queue->setJobFrameRangeAt(jobIndex, firstFrame, lastFrame);
     auto selective = queue->jobSelectiveSettingsAt(jobIndex);
@@ -295,10 +305,18 @@ bool enqueueAndRender(Artifact::ArtifactRenderQueueService* queue,
         *failure = QStringLiteral("could not select an explicit frame range");
         return false;
     }
-    queue->startRenderQueueAt(jobIndex);
-
     QElapsedTimer timeout;
     timeout.start();
+    // A completed job can publish its status before releasing the queue.
+    const QList<int> selectedJobs{jobIndex};
+    while (queue->startRenderQueuesAt(selectedJobs) == 0) {
+        if (timeout.elapsed() >= 5000) {
+            *failure = QStringLiteral("the render queue did not start the selected job");
+            return false;
+        }
+        QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
+        QThread::msleep(10);
+    }
     QString status;
     while (timeout.elapsed() < 240000) {
         QCoreApplication::processEvents(QEventLoop::AllEvents, 20);
@@ -798,6 +816,492 @@ int runEffectScenario(const QString& captureDir)
     return failures;
 }
 
+bool writeCrateTexture(const QString& path)
+{
+    constexpr int size = 24;
+    QImage image(size, size, QImage::Format_RGBA8888);
+    for (int y = 0; y < size; ++y) {
+        for (int x = 0; x < size; ++x) {
+            const int edge = std::min({x, y, size - 1 - x, size - 1 - y});
+            const bool brace = std::abs(x - y) <= 1 || std::abs(x + y - size + 1) <= 1;
+            const int grain = ((x * 3 + y * 7) % 11) - 5;
+            QColor color(145 + grain, 79 + grain, 36 + grain);
+            if (edge == 0 || (!brace && x % 6 == 0)) color = QColor(64, 33, 19);
+            if (edge == 1 || (edge > 1 && brace)) color = QColor(212, 129, 65);
+            image.setPixelColor(x, y, color);
+        }
+    }
+    return image.save(path, "PNG");
+}
+
+int runPhysics2DScenario(const QString& captureDir, bool crateStack = false)
+{
+    constexpr int crateFloorY = 165;
+    constexpr int crateFloorHeight = 12;
+    constexpr int crateFloorTop = crateFloorY - crateFloorHeight / 2;
+    QTemporaryDir root;
+    if (!root.isValid()) return 1;
+    qputenv("ARTIFACT_UI_TEST_PROJECT_ROOT", root.path().toUtf8());
+
+    auto& projects = Artifact::ArtifactProjectManager::getInstance();
+    auto* queue = Artifact::ArtifactRenderQueueService::instance();
+    if (!queue) return 1;
+    queue->removeAllRenderQueues();
+    queue->clearCompletedJobHistory();
+    struct Cleanup final {
+        Artifact::ArtifactProjectManager& projects;
+        Artifact::ArtifactRenderQueueService* queue;
+        ~Cleanup()
+        {
+            queue->removeAllRenderQueues();
+            projects.closeCurrentProject();
+        }
+    } cleanup{projects, queue};
+
+    const QString name = crateStack ? QStringLiteral("2D Physics - Crate Collapse")
+                                    : QStringLiteral("2D Physics - Falling Shapes");
+    QTemporaryDir captures(QDir(captureDir).filePath(
+        crateStack ? QStringLiteral("crate-collapse-XXXXXX") : QStringLiteral("physics2d-XXXXXX")));
+    if (!captures.isValid()) return 1;
+    captures.setAutoRemove(false);
+    std::printf("physics2d captures: %s\n", qPrintable(captures.path()));
+    ArtifactCore::CompositionID compositionId;
+    if (!createAdvancedComposition(
+            projects, name, name, 160,
+            ArtifactCore::FloatColor(0.02f, 0.025f, 0.04f, 1.0f),
+            kAdvWidth, kAdvHeight, &compositionId)) {
+        std::printf("FAIL physics2d: project/composition setup\n");
+        return 1;
+    }
+
+    const auto configureBody = [](Artifact::ArtifactAbstractLayer& layer,
+                                  int x, int y, int rotation, int bodyType,
+                                  int collider) {
+        return layer.setLayerPropertyValue(QStringLiteral("transform.position.x"), x) &&
+               layer.setLayerPropertyValue(QStringLiteral("transform.position.y"), y) &&
+               layer.setLayerPropertyValue(QStringLiteral("transform.rotation"), rotation) &&
+               layer.setLayerPropertyValue(QStringLiteral("component.collision.bodyType"), bodyType) &&
+               layer.setLayerPropertyValue(QStringLiteral("component.collision.shape"), collider) &&
+               layer.setLayerPropertyValue(QStringLiteral("component.collision.friction"), 0.6) &&
+               layer.setLayerPropertyValue(QStringLiteral("component.collision.enabled"), true);
+    };
+    const ArtifactCore::FloatColor floorColor = crateStack
+        ? ArtifactCore::FloatColor(0.19f, 0.25f, 0.32f, 1.0f)
+        : ArtifactCore::FloatColor(0.04f, 0.82f, 0.93f, 1.0f);
+    const auto addWall = [&](const QString& layerName, int x, int y,
+                             int width, int height) {
+        Artifact::ArtifactSolidLayerInitParams params(layerName);
+        params.setWidth(width);
+        params.setHeight(height);
+        params.setColor(floorColor);
+        const auto wall = projects.addLayerToComposition(compositionId, params);
+        return wall.success && wall.layer &&
+               configureBody(*wall.layer, x, y, 0, 1, 1);
+    };
+    if (crateStack) {
+        const QString texture = captures.filePath(QStringLiteral("crate.png"));
+        if (!writeCrateTexture(texture) ||
+            !addWall(QStringLiteral("Floor (Static)"), 160, crateFloorY,
+                     304, crateFloorHeight)) {
+            std::printf("FAIL physics2d: crate texture or floor setup\n");
+            return 1;
+        }
+        // Add a separate hinged panel so the scene exercises a dynamic body
+        // connected to a static anchor through the Composition joint path.
+        Artifact::ArtifactSolidLayerInitParams anchorParams(QStringLiteral("Hinge Anchor"));
+        anchorParams.setWidth(8);
+        anchorParams.setHeight(8);
+        anchorParams.setColor(ArtifactCore::FloatColor(0.92f, 0.68f, 0.22f, 1.0f));
+        const auto anchor = projects.addLayerToComposition(compositionId, anchorParams);
+        Artifact::ArtifactSolidLayerInitParams panelParams(QStringLiteral("Hinged Panel"));
+        panelParams.setWidth(60);
+        panelParams.setHeight(8);
+        panelParams.setColor(ArtifactCore::FloatColor(0.94f, 0.42f, 0.16f, 1.0f));
+        const auto panel = projects.addLayerToComposition(compositionId, panelParams);
+        if (!anchor.success || !anchor.layer || !panel.success || !panel.layer ||
+            !configureBody(*anchor.layer, 34, 67, 0, 1, 1) ||
+            !configureBody(*panel.layer, 0, 0, 0, 0, 1) ||
+            !panel.layer->setLayerPropertyValue(QStringLiteral("component.joint.type"), 2) ||
+            !panel.layer->setLayerPropertyValue(QStringLiteral("component.joint.targetLayer"),
+                                                 anchor.layer->id().toString()) ||
+            !panel.layer->setLayerPropertyValue(QStringLiteral("component.joint.ownerAnchorX"), -30.0) ||
+            !panel.layer->setLayerPropertyValue(QStringLiteral("component.joint.ownerAnchorY"), -4.0) ||
+            !panel.layer->setLayerPropertyValue(QStringLiteral("component.joint.enabled"), true)) {
+            std::printf("FAIL physics2d: hinged panel setup\n");
+            return 1;
+        }
+        // Align the local hinge anchor with the fixed anchor before simulation.
+        // The solid-layer origin is offset from its bounds, so deriving the
+        // offset from the transforms keeps the authored joint initially closed.
+        const QPointF panelLocalAnchor = panel.layer->localBounds().center() +
+                                         QPointF(-30.0, -4.0);
+        const QPointF fixedLocalAnchor = anchor.layer->localBounds().center();
+        const QPointF panelWorldAnchor = panel.layer->getGlobalTransform().map(panelLocalAnchor);
+        const QPointF fixedWorldAnchor = anchor.layer->getGlobalTransform().map(fixedLocalAnchor);
+        const auto panelPositionX = panel.layer->getProperty(
+            QStringLiteral("transform.position.x"));
+        const auto panelPositionY = panel.layer->getProperty(
+            QStringLiteral("transform.position.y"));
+        if (!panelPositionX || !panelPositionY ||
+            !panel.layer->setLayerPropertyValue(QStringLiteral("transform.position.x"),
+                panelPositionX->getValue().toDouble() + fixedWorldAnchor.x() - panelWorldAnchor.x()) ||
+            !panel.layer->setLayerPropertyValue(QStringLiteral("transform.position.y"),
+                panelPositionY->getValue().toDouble() + fixedWorldAnchor.y() - panelWorldAnchor.y())) {
+            std::printf("FAIL physics2d: could not align the initial hinge anchors\n");
+            return 1;
+        }
+        const QPointF alignedPanelAnchor =
+            panel.layer->getGlobalTransform().map(panelLocalAnchor);
+        if (std::hypot(alignedPanelAnchor.x() - fixedWorldAnchor.x(),
+                       alignedPanelAnchor.y() - fixedWorldAnchor.y()) > 0.01) {
+            std::printf("FAIL physics2d: initial hinge anchors do not coincide\n");
+            return 1;
+        }
+        for (int index = 0; index < 6; ++index) {
+            Artifact::ArtifactImageInitParams params(
+                QStringLiteral("Crate %1").arg(index + 1, 2, 10, QLatin1Char('0')));
+            params.setImagePath(texture);
+            const auto crate = projects.addLayerToComposition(compositionId, params);
+            if (!crate.success || !crate.layer ||
+                // Image layers start at their top-left corner.
+                !configureBody(*crate.layer, 103 + index * 5,
+                               crateFloorTop - 25 - index * 25,
+                               index == 5 ? -7 : 0, 0, 1)) {
+                std::printf("FAIL physics2d: crate setup\n");
+                return 1;
+            }
+        }
+    } else if (!addWall(QStringLiteral("Container - floor"), 160, 156, 184, 8) ||
+        !addWall(QStringLiteral("Container - left"), 72, 117, 8, 70) ||
+        !addWall(QStringLiteral("Container - right"), 248, 117, 8, 70)) {
+        std::printf("FAIL physics2d: container setup\n");
+        return 1;
+    }
+
+    struct ShapeBody {
+        const char* name;
+        Artifact::ShapeType type;
+        int collider;
+        int x;
+        int y;
+        int rotation;
+        ArtifactCore::FloatColor color;
+    };
+    const ArtifactCore::FloatColor pink(0.94f, 0.19f, 0.44f, 1.0f);
+    const ArtifactCore::FloatColor blue(0.14f, 0.38f, 0.94f, 1.0f);
+    const ArtifactCore::FloatColor yellow(0.98f, 0.68f, 0.16f, 1.0f);
+    const ShapeBody bodies[] = {
+        {"Circle 01", Artifact::ShapeType::Ellipse, 2, 105, 29, 0, pink},
+        {"Circle 02", Artifact::ShapeType::Ellipse, 2, 160, 64, 0, pink},
+        {"Circle 03", Artifact::ShapeType::Ellipse, 2, 217, 32, 0, pink},
+        {"Square 01", Artifact::ShapeType::Rect, 1, 132, 55, -17, blue},
+        {"Square 02", Artifact::ShapeType::Rect, 1, 186, 31, 20, blue},
+        {"Triangle 01", Artifact::ShapeType::Triangle, 3, 154, 23, -12, yellow},
+        {"Triangle 02", Artifact::ShapeType::Triangle, 3, 205, 66, 16, yellow},
+    };
+    for (const auto& body : bodies) {
+        if (crateStack) break;
+        Artifact::ArtifactLayerInitParams params(
+            QString::fromLatin1(body.name), Artifact::LayerType::Shape);
+        const auto added = projects.addLayerToComposition(compositionId, params);
+        auto* shape = dynamic_cast<Artifact::ArtifactShapeLayer*>(added.layer.get());
+        if (!added.success || !shape) return 1;
+        shape->setShapeType(body.type);
+        shape->setSize(27, 27);
+        shape->setFillColor(body.color);
+        if (!configureBody(*shape, body.x, body.y, body.rotation, 0, body.collider) ||
+            !shape->setLayerPropertyValue(QStringLiteral("component.collision.mass"), 1.0)) {
+            std::printf("FAIL physics2d: body setup for %s\n", body.name);
+            return 1;
+        }
+    }
+
+    constexpr int firstFrame = 1;
+    constexpr int impactFrame = 18;
+    constexpr int lastFrame = 150;
+    constexpr int endFrameExclusive = lastFrame + 1;
+    const QString projectPath = captures.filePath(crateStack
+        ? QStringLiteral("crate-collapse.artifact") : QStringLiteral("falling-shapes.artifact"));
+    const auto saved = projects.saveToFile(projectPath);
+    if (!saved.success) {
+        std::printf("FAIL physics2d: %s\n", qPrintable(saved.errorMessage));
+        return 1;
+    }
+    projects.closeCurrentProject();
+    if (!projects.loadFromFile(projectPath) ||
+        !projects.findComposition(compositionId).success) {
+        std::printf("FAIL physics2d: could not reopen the saved scene\n");
+        return 1;
+    }
+    const QString sequence = captures.filePath(QStringLiteral("sequence.png"));
+    const QString direct = captures.filePath(QStringLiteral("direct.png"));
+    QString failure;
+    if (!enqueueAndRender(queue, compositionId, name, sequence, firstFrame,
+                          endFrameExclusive, &failure, QStringLiteral("cpu"),
+                          kAdvWidth, kAdvHeight) ||
+        !enqueueAndRender(queue, compositionId, name, direct, lastFrame,
+                          endFrameExclusive, &failure, QStringLiteral("cpu"),
+                          kAdvWidth, kAdvHeight)) {
+        std::printf("FAIL physics2d: %s\n", qPrintable(failure));
+        return 1;
+    }
+
+    const QImage firstImage(framePath(sequence, firstFrame));
+    const QImage impactImage(framePath(sequence, impactFrame));
+    const QImage lastImage(framePath(sequence, lastFrame));
+    const QImage directImage(framePath(direct, lastFrame));
+    const QSize expectedSize(kAdvWidth, kAdvHeight);
+    if (firstImage.size() != expectedSize || impactImage.size() != expectedSize ||
+        lastImage.size() != expectedSize ||
+        directImage.size() != expectedSize) {
+        std::printf("FAIL physics2d: a capture is missing or has the wrong dimensions\n");
+        return 1;
+    }
+    const FrameStats first = analyzeFrame(firstImage);
+    const FrameStats last = analyzeFrame(lastImage);
+    if (crateStack) {
+        for (int y = crateFloorTop; y < crateFloorTop + crateFloorHeight; ++y) {
+            const QRgb floorPixel = firstImage.pixel(30, y);
+            for (int x = 100; x < 180; ++x) {
+                if (firstImage.pixel(x, y) != floorPixel) {
+                    std::printf("FAIL physics2d: the initial tower overlaps the floor at (%d, %d)\n",
+                                x, y);
+                    return 1;
+                }
+            }
+        }
+    }
+    if (first.redPixels < 100 || last.redPixels < 100 ||
+        last.redCentroidY <= first.redCentroidY + (crateStack ? 30.0 : 55.0) ||
+        (!crateStack && last.redCentroidY >= 152.0)) {
+        std::printf("FAIL physics2d: falling body not observed (pixels %d -> %d, y %.1f -> %.1f)\n",
+                    first.redPixels, last.redPixels,
+                    first.redCentroidY, last.redCentroidY);
+        return 1;
+    }
+    if (directImage != lastImage) {
+        std::printf("FAIL physics2d: direct frame differs from sequence frame %d\n",
+                    lastFrame);
+        return 1;
+    }
+    if (crateStack) {
+        auto composition = projects.findComposition(compositionId).ptr.lock();
+        if (!composition) return 1;
+        const QString collisionPath = QStringLiteral("component.collision.enabled");
+        const QString positionPath = QStringLiteral("transform.position.x");
+        constexpr int outsideFrame = lastFrame + 1;
+        const auto layers = composition->allLayer();
+        Artifact::ArtifactAbstractLayer* anchorLayer = nullptr;
+        Artifact::ArtifactAbstractLayer* panelLayer = nullptr;
+        for (const auto& layer : layers) {
+            if (!layer) continue;
+            if (layer->layerName() == QStringLiteral("Hinge Anchor")) anchorLayer = layer.get();
+            if (layer->layerName() == QStringLiteral("Hinged Panel")) panelLayer = layer.get();
+        }
+        if (!anchorLayer || !panelLayer ||
+            !panelLayer->componentPropertyValue(QStringLiteral("component.joint.enabled")).toBool()) {
+            std::printf("FAIL physics2d: hinged panel joint was not authored\n");
+            return 1;
+        }
+        constexpr std::size_t dynamicBodyCount = 7;
+        std::array<ArtifactCore::LayerID, dynamicBodyCount> bodyIds;
+        std::array<std::array<QTransform, dynamicBodyCount>, lastFrame> liveTransforms;
+        std::array<double, lastFrame> livePanelAnchorError{};
+        std::array<double, lastFrame> livePanelAngle{};
+        const QPointF panelAnchorLocal = panelLayer->localBounds().center() + QPointF(-30.0, -4.0);
+        const QPointF fixedAnchorLocal = anchorLayer->localBounds().center();
+        std::size_t crateIndex = 0;
+        for (const auto& layer : layers) {
+            if (!layer || !(layer->layerName().startsWith(QStringLiteral("Crate ")) ||
+                            layer->layerName() == QStringLiteral("Hinged Panel"))) continue;
+            if (crateIndex >= bodyIds.size()) return 1;
+            bodyIds[crateIndex++] = layer->id();
+            const auto position = layer->getProperty(positionPath);
+            if (!position) return 1;
+            position->addKeyFrame(layer->keyframeTimeAtFrame(outsideFrame),
+                                  position->getValue(), ArtifactCore::InterpolationType::Linear);
+        }
+        if (crateIndex != bodyIds.size()) return 1;
+        for (int frame = 0; frame <= lastFrame; ++frame) {
+            composition->goToFrame(frame);
+            if (frame == 0) continue;
+            crateIndex = 0;
+            for (const auto& layer : layers) {
+                if (!layer || !(layer->layerName().startsWith(QStringLiteral("Crate ")) ||
+                                layer->layerName() == QStringLiteral("Hinged Panel"))) continue;
+                const QTransform transform = layer->getGlobalTransform();
+                liveTransforms[frame - 1][crateIndex++] = transform;
+                if (layer->layerName() == QStringLiteral("Hinged Panel")) {
+                    const QPointF movingAnchor = transform.map(panelAnchorLocal);
+                    const QPointF fixedAnchor = anchorLayer->getGlobalTransform().map(fixedAnchorLocal);
+                    livePanelAnchorError[frame - 1] =
+                        std::hypot(movingAnchor.x() - fixedAnchor.x(),
+                                   movingAnchor.y() - fixedAnchor.y());
+                    livePanelAngle[frame - 1] = std::atan2(transform.m12(), transform.m11());
+                }
+            }
+        }
+        const double maximumPanelAnchorDrift =
+            *std::max_element(livePanelAnchorError.begin(), livePanelAnchorError.end());
+        const auto maximumDriftFrame = static_cast<int>(
+            std::max_element(livePanelAnchorError.begin(), livePanelAnchorError.end()) -
+            livePanelAnchorError.begin()) + 1;
+        std::printf("physics2d: hinged panel angle %.3f -> %.3f rad; max anchor drift %.5f px\n",
+                    livePanelAngle[0], livePanelAngle[lastFrame - 1], maximumPanelAnchorDrift);
+        if (maximumPanelAnchorDrift > 0.1) {
+            composition->goToFrame(maximumDriftFrame);
+            const QPointF movingPoint = panelLayer->getGlobalTransform().map(panelAnchorLocal);
+            const QPointF fixedPoint = anchorLayer->getGlobalTransform().map(fixedAnchorLocal);
+            std::printf("physics2d: panel local bounds (%.2f, %.2f, %.2f, %.2f), anchor local (%.2f, %.2f), drift frame %d\n",
+                        panelLayer->localBounds().x(), panelLayer->localBounds().y(),
+                        panelLayer->localBounds().width(), panelLayer->localBounds().height(),
+                        panelAnchorLocal.x(), panelAnchorLocal.y(), maximumDriftFrame);
+            std::printf("physics2d: moving anchor (%.2f, %.2f), fixed anchor (%.2f, %.2f)\n",
+                        movingPoint.x(), movingPoint.y(), fixedPoint.x(), fixedPoint.y());
+        }
+        if (std::abs(livePanelAngle[lastFrame - 1] - livePanelAngle[0]) < 0.1 ||
+            maximumPanelAnchorDrift > 0.1) {
+            std::printf("FAIL physics2d: hinged panel did not rotate around its fixed anchor\n");
+            return 1;
+        }
+        if (!Artifact::bakeRigidBody2DRange(compositionId.toString(), firstFrame, lastFrame)) {
+            std::printf("FAIL physics2d: the crate simulation could not be baked\n");
+            return 1;
+        }
+        const auto checkTracks = [&](bool baked) {
+            int crateCount = 0;
+            for (const auto& layer : layers) {
+                if (!layer || !(layer->layerName().startsWith(QStringLiteral("Crate ")) ||
+                                layer->layerName() == QStringLiteral("Hinged Panel"))) continue;
+                ++crateCount;
+                const auto collision = layer->componentPropertyValue(collisionPath);
+                const auto jointEnabled = layer->componentPropertyValue(
+                    QStringLiteral("component.joint.enabled"));
+                const auto position = layer->getProperty(positionPath);
+                if (!collision.isValid() || collision.toBool() == baked || !position) {
+                    std::printf("FAIL physics2d: %s has unexpected collision state after %s\n",
+                                qPrintable(layer->layerName()), baked ? "bake" : "undo");
+                    return false;
+                }
+                if (layer->layerName() == QStringLiteral("Hinged Panel") &&
+                    (!jointEnabled.isValid() || jointEnabled.toBool() == baked)) {
+                    std::printf("FAIL physics2d: hinge joint has unexpected state after %s\n",
+                                baked ? "bake" : "undo");
+                    return false;
+                }
+                const auto keys = position->getKeyFrames();
+                const auto expectedCount = baked ? lastFrame - firstFrame + 2 : 1;
+                if (keys.size() != static_cast<std::size_t>(expectedCount) ||
+                    keys.back().time != layer->keyframeTimeAtFrame(outsideFrame)) {
+                    std::printf("FAIL physics2d: %s has %zu position keys after %s (expected %d); outside key %s\n",
+                                qPrintable(layer->layerName()), keys.size(), baked ? "bake" : "undo",
+                                expectedCount,
+                                !keys.empty() && keys.back().time == layer->keyframeTimeAtFrame(outsideFrame)
+                                    ? "present" : "missing");
+                    return false;
+                }
+            }
+            return crateCount == static_cast<int>(dynamicBodyCount);
+        };
+        auto* undo = Artifact::UndoManager::instance();
+        if (!undo || !undo->canUndo() || !checkTracks(true)) {
+            std::printf("FAIL physics2d: unexpected baked tracks or collision flags\n");
+            return 1;
+        }
+        undo->undo();
+        if (!undo->canRedo() || !checkTracks(false)) {
+            std::printf("FAIL physics2d: undo did not restore the authored tracks and collision\n");
+            return 1;
+        }
+        undo->redo();
+        const QString bakedProjectPath = captures.filePath(QStringLiteral("crate-collapse-baked.artifact"));
+        if (!checkTracks(true) || !projects.saveToFile(bakedProjectPath).success) {
+            std::printf("FAIL physics2d: could not redo and save the baked project\n");
+            return 1;
+        }
+        projects.closeCurrentProject();
+        if (!projects.loadFromFile(bakedProjectPath) ||
+            !projects.findComposition(compositionId).success) {
+            std::printf("FAIL physics2d: could not reopen the baked project\n");
+            return 1;
+        }
+        auto reopened = projects.findComposition(compositionId).ptr.lock();
+        if (!reopened) return 1;
+        const auto bakedLayers = reopened->allLayer();
+        double maxPoseError = 0.0;
+        bool reportedPoseMismatch = false;
+        for (int frame = firstFrame; frame <= lastFrame; ++frame) {
+            reopened->goToFrame(frame);
+            std::size_t matchedCrates = 0;
+            for (const auto& layer : bakedLayers) {
+                if (!layer) continue;
+                const auto id = std::find(bodyIds.begin(), bodyIds.end(), layer->id());
+                if (id == bodyIds.end()) continue;
+                ++matchedCrates;
+                const auto& live = liveTransforms[frame - 1][id - bodyIds.begin()];
+                const auto baked = layer->getGlobalTransform();
+                for (const QPointF point : {QPointF{}, QPointF(24, 0), QPointF(0, 24)}) {
+                    const auto delta = live.map(point) - baked.map(point);
+                    const double error = std::hypot(delta.x(), delta.y());
+                    if (error > 0.01 && !reportedPoseMismatch) {
+                        const auto livePoint = live.map(point);
+                        const auto bakedPoint = baked.map(point);
+                        std::printf("physics2d: first pose mismatch, %s frame %d: live (%.3f, %.3f), baked (%.3f, %.3f)\n",
+                                    qPrintable(layer->layerName()), frame,
+                                    livePoint.x(), livePoint.y(), bakedPoint.x(), bakedPoint.y());
+                        reportedPoseMismatch = true;
+                    }
+                    maxPoseError = std::max(maxPoseError, error);
+                }
+            }
+            if (matchedCrates != bodyIds.size()) {
+                std::printf("FAIL physics2d: baked project lost a rigid body layer\n");
+                return 1;
+            }
+        }
+        std::printf("physics2d: maximum baked pose error %.6f pixels\n", maxPoseError);
+        const QString bakedSequence = captures.filePath(QStringLiteral("baked.png"));
+        if (!enqueueAndRender(queue, compositionId, name, bakedSequence,
+                              firstFrame, endFrameExclusive, &failure,
+                              QStringLiteral("cpu"), kAdvWidth, kAdvHeight)) {
+            std::printf("FAIL physics2d: %s\n", qPrintable(failure));
+            return 1;
+        }
+        // Float transform keys can perturb the texture sample rounding by
+        // one 8-bit RGB level. Alpha and the output dimensions must match.
+        int mismatchedFrames = 0;
+        int maximumRgbDifference = 0;
+        for (int frame = firstFrame; frame <= lastFrame; ++frame) {
+            const QImage live(framePath(sequence, frame));
+            const QImage baked(framePath(bakedSequence, frame));
+            if (live.size() != expectedSize || baked.size() != expectedSize) {
+                ++mismatchedFrames;
+                continue;
+            }
+            int frameRgbDifference = 0;
+            bool alphaMismatch = false;
+            for (int y = 0; y < live.height(); ++y) {
+                for (int x = 0; x < live.width(); ++x) {
+                    const QRgb a = live.pixel(x, y);
+                    const QRgb b = baked.pixel(x, y);
+                    alphaMismatch |= qAlpha(a) != qAlpha(b);
+                    frameRgbDifference = std::max({
+                        frameRgbDifference, std::abs(qRed(a) - qRed(b)),
+                        std::abs(qGreen(a) - qGreen(b)), std::abs(qBlue(a) - qBlue(b))});
+                }
+            }
+            maximumRgbDifference = std::max(maximumRgbDifference, frameRgbDifference);
+            if (alphaMismatch || frameRgbDifference > 1) ++mismatchedFrames;
+        }
+        std::printf("physics2d: live vs saved bake: %d of %d frames exceed tolerance; maximum RGB difference %d\n",
+                    mismatchedFrames, lastFrame - firstFrame + 1, maximumRgbDifference);
+        if (mismatchedFrames != 0 || maxPoseError > 0.01) return 1;
+    }
+    std::printf("physics2d: body y %.1f -> %.1f; frame %d is pixel-identical\n",
+                first.redCentroidY, last.redCentroidY, lastFrame);
+    return 0;
+}
+
 int runSelfCheck(const QString& captureDir)
 {
     QDir().mkpath(captureDir);
@@ -1118,7 +1622,7 @@ void printUsage()
     std::printf(
         "ArtifactPipelineIntegrationTest\n"
         "  --self-check             run the image/transform/render-queue pipeline\n"
-        "  --scenario NAME          run one scenario: precomp, roundtrip, parity, effect\n"
+        "  --scenario NAME          run one scenario: precomp, roundtrip, parity, effect, physics2d, crate-collapse\n"
         "  --capture-dir DIR        where PNG artifacts are written\n");
 }
 
@@ -1172,6 +1676,10 @@ int main(int argc, char** argv)
             failures = runBackendParityScenario(captureDir);
         } else if (scenario == QStringLiteral("effect")) {
             failures = runEffectScenario(captureDir);
+        } else if (scenario == QStringLiteral("physics2d")) {
+            failures = runPhysics2DScenario(captureDir);
+        } else if (scenario == QStringLiteral("crate-collapse")) {
+            failures = runPhysics2DScenario(captureDir, true);
         } else {
             printUsage();
             return 1;

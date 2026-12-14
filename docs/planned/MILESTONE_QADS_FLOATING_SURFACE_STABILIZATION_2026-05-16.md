@@ -26,10 +26,10 @@ QADS floating mode で surface が
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - 必要なら vendored QADS floating container path
 
 ## Non-Goal
@@ -133,8 +133,8 @@ Composition Editor だけでなく、将来の render-heavy surface でも同じ
 
 確認対象:
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderWidget.ixx`
 - `Artifact/include/Widgets/Control/ArtifactPlaybackControlWidget.ixx`
 

@@ -22,7 +22,7 @@
 | `ArtifactCore/cmake/ArtifactCoreSources.cmake` | Vector3D.ixx 登録削除／Math/Vec.ixx 追加 |
 | `ArtifactCore/include/Utils/VectorLike.ixx` | 未使用 glm/QVector/opencv include 除去（concept のみに縮小） |
 | `ArtifactCore/include/Core/Point2D.ixx` | 未使用 `<glm/glm.hpp>` 除去 |
-| `Artifact/src/Service/ArtifactProjectService.cppm` | 未使用 `<glm/ext/matrix_projection.hpp>` 除去 |
+| `Artifact/src/Service/ArtifactProjectService.cpp` | 未使用 `<glm/ext/matrix_projection.hpp>` 除去 |
 | `tests/ArtifactCore/MathVecTest.cpp` (新規) + CMake 登録 | 数学系テスト第 1 号: エイリアス static_assert/safeNormalize(ゼロ・微小ベクトル)/distanceSq/成分演算/isFinite(NaN,Inf,行列)/epsilonEqual/Qt 往復(QVector3D, QMatrix4x4 数値一致含む)/QPointF |
 
 ## 移行ポリシー（今後のコード規約）

@@ -90,7 +90,7 @@
 
 ## 追加確認: Lottie
 
-`ArtifactCore/src/Export/Lottie/LottieExporter.cppm` に `importFromFile()` があり、Lottie JSONの基本ドキュメント、レイヤー、シェイプ、テキスト等をCore構造へ変換する。現状の不足は、これをArtifactの編集可能なレイヤー／コンポジションへ生成するアプリ導線と、`.lottie` ZIPコンテナの展開である。`.lottie` はArchiveとして判定できるようにしたが、これはインポート完了を意味しない。
+`ArtifactCore/src/Export/Lottie/LottieExporter.cpp` に `importFromFile()` があり、Lottie JSONの基本ドキュメント、レイヤー、シェイプ、テキスト等をCore構造へ変換する。現状の不足は、これをArtifactの編集可能なレイヤー／コンポジションへ生成するアプリ導線と、`.lottie` ZIPコンテナの展開である。`.lottie` はArchiveとして判定できるようにしたが、これはインポート完了を意味しない。
 
 ## 根拠として確認した主な文書・コード
 
@@ -98,9 +98,9 @@
 - `docs/analysis/TECH_ADOPTION_CANDIDATES_2026-07-27.md`
 - `docs/analysis/MILESTONE_OIIO_IMAGE_PIPELINE_MIGRATION_2026-03-30.md`
 - `docs/planned/MILESTONE_3D_MODEL_IMPORT_AND_CONTENTS_VIEWER_2026-03-29.md`
-- `ArtifactCore/src/Geometry/MeshImporter.cppm`
-- `Artifact/src/Layer/Artifact3DModelLayer.cppm`
-- `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `ArtifactCore/src/Geometry/MeshImporter.cpp`
+- `Artifact/src/Layer/Artifact3DModelLayer.cpp`
+- `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 ※ 先ほど作成したMaya前提の調査は解釈違いのため、このレポートへ差し替えた。

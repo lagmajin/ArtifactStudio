@@ -1,7 +1,9 @@
 # BUG: Blender ライクショートカット設定システムが押下しても機能しない
 
+**最終更新:** 2026-07-09
+
 > 作成: 2026-07-08 / 状態: 診断済み（修正済み）
-> 対象: `ArtifactCore/src/UI/InputOperator.cppm`（KeyMap / InputBinding / InputOperator）
+> 対象: `ArtifactCore/src/UI/InputOperator.cpp`（KeyMap / InputBinding / InputOperator）
 > 症状: 文字列で登録したショートカット（例: "Ctrl+S"）を押しても何も起きない。
 
 ---
@@ -122,7 +124,7 @@ binding->setRequiredModifiers(modifiers);   // matches() が比較するフィ�
 
 ## 影響範囲・制約
 
-- 変更ファイル: `ArtifactCore/src/UI/InputOperator.cppm`（既存行の編集のみ）。
+- 変更ファイル: `ArtifactCore/src/UI/InputOperator.cpp`（既存行の編集のみ）。
 - CRLF 維持: `edit` ツールで該当箇所のみ書き換え（行末を維持）。
 - `InputEvent` / `toInputModifiers` の変換が正しければ、`event->key()`（生キー）と `event->modifiers()`（修飾）の分離は `processKeyPress` 側で既に正しく行われているため、修正 A/B のみで解決する。
 - 修飾キーなしの単キーバインド（例: "Space"）は `seq[0]` にビットがないため、従来通り動作していた（報告の「一部は効く」場合の説明）。

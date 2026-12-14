@@ -32,8 +32,8 @@
 | ファイル | 内容 |
 |---------|------|
 | `Artifact/include/Widgets/ArtifactSecondaryPreviewWindow.ixx` | 新規 |
-| `Artifact/src/Widgets/ArtifactSecondaryPreviewWindow.cppm` | 新規 |
-| `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm` | 起動項目追加 |
+| `Artifact/src/Widgets/ArtifactSecondaryPreviewWindow.cpp` | 新規 |
+| `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp` | 起動項目追加 |
 
 ### 機能
 - **ウィンドウモード** — 浮遊ウィンドウとして表示
@@ -82,7 +82,7 @@
 |---------|------|
 | `ArtifactCore/include/Display/MultiDisplayManager.ixx` | 新規 |
 | `ArtifactCore/src/Display/MultiDisplayManager.cppm` | 新規 |
-| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm` | ディスプレイページ追加 |
+| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp` | ディスプレイページ追加 |
 
 ### 機能
 - **モニター一覧** — 名前、解像度、スケーリング、リフレッシュレート
@@ -104,7 +104,7 @@
 ### 対象ファイル
 | ファイル | 内容 |
 |---------|------|
-| `Artifact/src/Widgets/Dock/DockStyleManager.cppm` | 画面間移動対応 |
+| `Artifact/src/Widgets/Dock/DockStyleManager.cpp` | 画面間移動対応 |
 | `ArtifactCore/include/UI/WorkspaceLayoutManager.ixx` | レイアウト記憶拡張 |
 
 ### 機能
@@ -134,8 +134,8 @@
 
 | ファイル | 内容 |
 |---------|------|
-| `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm` | `QScreen` 使用例（ダイアログ位置決め） |
-| `Artifact/src/Widgets/Dock/DockStyleManager.cppm` | ドッキング管理 |
+| `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp` | `QScreen` 使用例（ダイアログ位置決め） |
+| `Artifact/src/Widgets/Dock/DockStyleManager.cpp` | ドッキング管理 |
 | `ArtifactCore/include/Display/MultiDisplayManager.ixx` | （新規作成予定） |
 
 ---

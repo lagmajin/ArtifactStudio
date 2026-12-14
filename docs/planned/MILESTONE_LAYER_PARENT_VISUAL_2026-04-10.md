@@ -1,5 +1,7 @@
 # レイヤー親子関係の視覚化
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **マイルストーン**: M-LA-3 Layer Parent-Child Relationship Visualization
 **作成日**: 2026-04-10

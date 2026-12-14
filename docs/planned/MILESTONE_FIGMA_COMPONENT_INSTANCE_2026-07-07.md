@@ -1,13 +1,15 @@
 # M-FIGMA-2 Component / Instance System Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-07-07
 **最終更新:** 2026-08-15
 ステータス: Pre-compose／master property override／Template variation は部分実装、Figma Component／Instance system は未実装
 対象: `ArtifactCore/include/Shape/ShapeGroup.ixx`,
-      `Artifact/src/Layer/ArtifactShapeLayer.cppm`,
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
+      `Artifact/src/Layer/ArtifactShapeLayer.cpp`,
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
       `Artifact/src/Widgets/Inspector/ArtifactInspectorWidget.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`
+      `Artifact/src/Project/ArtifactProjectManager.cpp`
 位置づけ: Figma のコンポーネント/インスタンスシステムを ArtifactStudio に移植。
           マスターコンポーネントの編集が全インスタンスに伝播し、
           プロパティオーバーライドで個別カスタマイズを許す。

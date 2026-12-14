@@ -11,7 +11,7 @@
 
 ### Shared render device
 
-- `Artifact/src/Render/DiligentDeviceManager.cppm` の acquire は成功ごとに shared refCount を増やす。
+- `Artifact/src/Render/DiligentDeviceManager.cpp` の acquire は成功ごとに shared refCount を増やす。
 - `Artifact/src/Effects/` では acquire 使用ファイルが 51、release 使用ファイルが 15 だった（2026-08-11 の静的検索）。
 - 永続 GPU resource を持つ effect と、一時的なローカル device/context を使う effect が混在している。両者を同じ機械置換で修正してはならない。
 - `SharedRenderDeviceLease` を導入し、まず一時利用の `InvertEffect` を移行した。残りは effect の所有期間ごとに段階移行する。

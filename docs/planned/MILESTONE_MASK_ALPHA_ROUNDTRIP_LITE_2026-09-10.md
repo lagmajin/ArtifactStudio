@@ -17,7 +17,7 @@ AEのAuto-traceは生成して終わりで、生成後の手直し導線が弱�
 
 ## Scope
 
-- `Artifact/include/Mask/MaskPath.ixx` / `Artifact/src/Mask/MaskPath.cppm` (`fromAlphaMask`既存の露出調整のみ。閾値フィールド追加はしない)
+- `Artifact/include/Mask/MaskPath.ixx` / `Artifact/src/Mask/MaskPath.cpp` (`fromAlphaMask`既存の露出調整のみ。閾値フィールド追加はしない)
 - Trace実行のUI入口1点: Layerメニューのマスク面に `アルファからマスク生成` を1項目追加する。Timeline右ペイン・Viewport右クリック・左ペイン行バッジには増やさない
 - `MaskConversionParams`のプリセット化 (tolerance/corner/minVerticesのみ。thresholdは固定0.5/127のまま)
 

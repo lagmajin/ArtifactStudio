@@ -1,9 +1,13 @@
 # M-MATCON-1: 素材コンテナーレイヤー設計
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-25
 最終更新: 2026-08-15
 ステータス: Phase 1 実装済み（静的確認 2026-07-29、ビルド／ランタイム確認待ち）
-対象: `Artifact/include/Layer/*`, `Artifact/src/Layer/*`, `Artifact/src/Render/*`, `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`, `Artifact/src/Layer/ArtifactCloneLayer.cppm`, `Artifact/include/Layer/ArtifactCloneEffectSupport.ixx`
+対象: `Artifact/include/Layer/*`, `Artifact/src/Layer/*`, `Artifact/src/Render/*`, `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`, `Artifact/src/Layer/ArtifactCloneLayer.cpp`, `Artifact/include/Layer/ArtifactCloneEffectSupport.ixx`
 位置づけ: 複数素材を 1 レイヤー内の配列として保持し、通常表示では 0 番目だけを露出しつつ、クローナーやクローナートランスフォームから 1 番目以降も参照できるようにする。
 
 ---

@@ -1,5 +1,7 @@
 # マイルストーン: Clip Buffer Panel
 
+**最終更新:** 2026-06-25
+
 > 2026-06-18 作成
 
 ## 目的
@@ -29,7 +31,7 @@
 **目的:** クリップ履歴を保持するモデルを実装する。
 
 **作業項目:**
-- `Artifact/src/Widgets/ArtifactClipBufferModel.cppm` 作成
+- `Artifact/src/Widgets/ArtifactClipBufferModel.cpp` 作成
   - `ArtifactClipBufferItem` 構造体
   - 履歴の追加/取得/クリア/最大数制限
 - EventBus の copy/cut イベントを購読
@@ -52,7 +54,7 @@
 **目的:** 履歴を表示・選択する UI を実装する。
 
 **作業項目:**
-- `Artifact/src/Widgets/ArtifactClipBufferWidget.cppm` 作成
+- `Artifact/src/Widgets/ArtifactClipBufferWidget.cpp` 作成
   - `QListView` ベース
   - 各アイテムにレイヤー名、時間範囲を表示
   - サムネイル表示は Phase 2 内で可能な範囲で対応
@@ -77,7 +79,7 @@
 **目的:** メインパネルとして登録する。
 
 **作業項目:**
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
   - `#import` 追加
   - `addDockedWidgetTabbed` で「Clip Buffer」として登録
 

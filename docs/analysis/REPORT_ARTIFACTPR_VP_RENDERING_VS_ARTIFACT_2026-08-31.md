@@ -102,7 +102,7 @@ ArtifactCore, ArtifactCoreCommand, ArtifactCoreAudio, ArtifactCoreVideo, Artifac
 | 経路 | ArtifactPr | Artifact |
 |---|---|---|
 | **合成** | `composeSequenceLayers(canvasSize, layers, bg)`(`ArtifactPr/src/SequenceCompositor.cppm:60-85`)、`ImageF32x4_RGBA::alphaBlend` + OpenCV `cv::resize` | `RenderQueueService` + `LayerEvaluationContext` → `IRenderDevice` → SwapChain(GPU) |
-| **フレーム合成単位** | NLE store(`ArtifactCore::NLE::NLEProjectStore`)からアクティブクリップ収集 → 各 clip を FFmpeg で decode → `applyClipEffects`(`ArtifactPr/src/ClipEffects.cppm`)→ `ImageF32x4_RGBA` | レイヤー単位(`AbstractLayer` の描画メソッド)で各コンポーネント評価 → `applyClonerComponentTransform` 等の evaluator 群 |
+| **フレーム合成単位** | NLE store(`ArtifactCore::NLE::NLEProjectStore`)からアクティブクリップ収集 → 各 clip を FFmpeg で decode → `applyClipEffects`(`ArtifactPr/src/ClipEffects.cpp`)→ `ImageF32x4_RGBA` | レイヤー単位(`AbstractLayer` の描画メソッド)で各コンポーネント評価 → `applyClonerComponentTransform` 等の evaluator 群 |
 | **エフェクト** | クリップ単位 11 種類(brightnessContrast / hueSaturation / colorWheels / gaussianBlur / boxBlur / unsharpMask / glow / posterize / scale / rotate / audioGain / audioEqualizer)、`ClipEffects.cppm` 464 行、CPU で OpenCV 適用 | レイヤー単位コンポーネント 9 種類(Box2D 物理 / Crowd / Fluid / Particle / Fracture / Joint / Layout / Cloner / Motion) |
 | **エクスポート** | `SequenceExporter::exportSequence`(`SequenceExporter.cppm:281-535`)、`SequenceTimelineRenderer` で plan を凍結 → 全フレーム逐次 `renderFrame` → `ArtifactCore::FFmpegEncoder` で h264/hevc/prores/dnxhd mp4mov または連番 PNG/JPEG 出力。音声は別途 `renderSequenceAudio` → ffmpeg で mux | `Artifact` 側にも export 経路はあるが、`ArtifactPr` ほどの FFmpeg ベース外部 encoder は使わず、GPU 経由の offline render + `ArtifactPr` 的な CPU fallback もある(未確認) |
 | **動画再生 / パフォーマンス** | OpenCV `cv::resize` + `ImageF32x4_RGBA` 合成(CPU)、全フレーム逐次。`ProgramMonitorPanel::onFrameDecoded` で z-order 合成、`requestGeneration_` で古い結果を破棄 | GPU パスでリアルタイム。CPU fallback は `useMfr = false` 経路(`ArtifactRenderQueueService.cppm:6660` 周辺) |
@@ -257,30 +257,30 @@ ArtifactPr に Artifact の VP/レンダリング機能を移植する計画が�
 - `ArtifactPr/CMakeLists.txt:72`(依存関係)
 - `ArtifactPr/src/main.cpp`(エントリ)
 - `ArtifactPr/include/ArtifactPrMainWindow.ixx`
-- `ArtifactPr/src/ArtifactPrMainWindow.cppm`(2770 行の本体)
+- `ArtifactPr/src/ArtifactPrMainWindow.cpp`(2770 行の本体)
 - `ArtifactPr/include/ArtifactPrEditorEngine.ixx:140-157`(`RenderPlan` 凍結)
-- `ArtifactPr/src/ArtifactPrEditorEngine.cppm`(3070 行)
-- `ArtifactPr/include/VideoPlayerWidget.ixx` / `ArtifactPr/src/VideoPlayerWidget.cppm`
-- `ArtifactPr/src/VideoSurface.cppm`(`PrVideoSurface` 実装)
-- `ArtifactPr/include/SequenceCompositor.ixx` / `ArtifactPr/src/SequenceCompositor.cppm`
-- `ArtifactPr/src/SequenceExporter.cppm`(470 行、エクスポート本体)
-- `ArtifactPr/src/ClipEffects.cppm`(464 行、クリップエフェクト 11 種)
-- `ArtifactPr/src/AudioPreviewMixer.cppm`(音声プレビュー)
-- `ArtifactPr/src/SequenceAudioRenderer.cppm`(音声エクスポート)
-- `ArtifactPr/src/MediaFrameDecoder.cppm` / `ArtifactPr/src/MediaThumbnailer.cppm`
-- `ArtifactPr/src/EditCommand.cppm`(Undo/Redo command 体系)
+- `ArtifactPr/src/ArtifactPrEditorEngine.cpp`(3070 行)
+- `ArtifactPr/include/VideoPlayerWidget.ixx` / `ArtifactPr/src/VideoPlayerWidget.cpp`
+- `ArtifactPr/src/VideoSurface.cpp`(`PrVideoSurface` 実装)
+- `ArtifactPr/include/SequenceCompositor.ixx` / `ArtifactPr/src/SequenceCompositor.cpp`
+- `ArtifactPr/src/SequenceExporter.cpp`(470 行、エクスポート本体)
+- `ArtifactPr/src/ClipEffects.cpp`(464 行、クリップエフェクト 11 種)
+- `ArtifactPr/src/AudioPreviewMixer.cpp`(音声プレビュー)
+- `ArtifactPr/src/SequenceAudioRenderer.cpp`(音声エクスポート)
+- `ArtifactPr/src/MediaFrameDecoder.cpp` / `ArtifactPr/src/MediaThumbnailer.cpp`
+- `ArtifactPr/src/EditCommand.cpp`(Undo/Redo command 体系)
 
 ### Artifact 側(比較対象)
 - `Artifact/include/Widgets/Render/ArtifactCompositionEditor.ixx:16-53`
 - `Artifact/include/Widgets/Render/ArtifactDiligentEngineRenderWindow.ixx:39`
 - `Artifact/include/Widgets/Render/ArtifactViewportCamera.ixx`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
-- `Artifact/src/Widgets/ArtifactTimelineWidget.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`
-- `Artifact/src/Widgets/Render/ViewportColorPipeline.cppm`
+- `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`
+- `Artifact/src/Widgets/Render/ViewportColorPipeline.cpp`
 - `Artifact/include/Widgets/Render/ViewportScaleOverlay.ixx`
 - `Artifact/include/Layer/ArtifactLayerComponentSystem.ixx:725-866`(9 種の component descriptor)
-- `ArtifactCore/src/Physics/PhysicsSystem.cppm` / `ArtifactCore/src/Physics/SoftBodySolver.cppm` / `ArtifactCore/src/Physics/FractureEngine.cppm` / `ArtifactCore/include/Physics/FluidSolver2D.ixx`
+- `ArtifactCore/src/Physics/PhysicsSystem.cppm` / `ArtifactCore/src/Physics/SoftBodySolver.cppm` / `ArtifactCore/src/Physics/FractureEngine.cpp` / `ArtifactCore/include/Physics/FluidSolver2D.ixx`
 - `ArtifactCore/src/NLE/NLEProjectStore.{ixx,cppm}`(共有 NLE ストア)
 
 ### 既存 ArtifactPr 関連レポート
@@ -295,8 +295,8 @@ ArtifactPr に Artifact の VP/レンダリング機能を移植する計画が�
 |---|---|
 | `QImage` の新規採用は原則禁止(IO 境界・Qt API との境界のみ) | ✅ `PrVideoSurface::present` で `QVideoFrame::toImage()`(Qt API 境界)、`SequenceCanvasWidget::cachedImage_` は `frame_.toQImage()`(表示境界のみ) |
 | `QPainter` / Qt の `CompositionMode` を使った新規の描画・合成実装は禁止 | ⚠️ `VideoCanvas::paintEvent` / `TimelineClipWidget::paintEvent` / `TimelineRulerWidget::paintEvent` / `AudioMeterWidget::paintEvent` 等で QPainter を使っているが、CompositionMode は使っていない(ただの drawText / drawRect / drawLine / drawPath)。合成本体は `ImageF32x4_RGBA::alphaBlend` で行っているため整合 |
-| `QtCSS` / `setStyleSheet()` の新規追加は禁止 | ✅ `AppTheme`(`ArtifactPr/src/AppTheme.cppm` 157 行)で対応。`PrProxyStyle` + `QPalette` で賄う |
-| `QColorDialog` の新規使用は禁止 | ✅ 独自 `PrColorPickerDialog`(`ArtifactPr/src/PrColorPickerDialog.cppm` 76 行)を使用 |
+| `QtCSS` / `setStyleSheet()` の新規追加は禁止 | ✅ `AppTheme`(`ArtifactPr/src/AppTheme.cpp` 157 行)で対応。`PrProxyStyle` + `QPalette` で賄う |
+| `QColorDialog` の新規使用は禁止 | ✅ 独自 `PrColorPickerDialog`(`ArtifactPr/src/PrColorPickerDialog.cpp` 76 行)を使用 |
 | 新規のシグナル&スロット接続は絶対禁止 | ✅ 既存経路のみで組まれている(グローバルな新規 signal なし) |
 | module purview に `#include` を追加しない | ✅ `ArtifactPr/src/main.cpp:1-12` は import のみで構成、`PrStatusNotifier.cppm:8` 等の cppm も `module;` の GMF にのみ `#include` |
 | PImpl の `Impl` 所有は `Impl*` を明示所有 | ✅ `ArtifactCompositionEditor` / `ArtifactDiligentEngineRenderWindow` ともに `Impl*` 所有 |

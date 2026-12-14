@@ -43,3 +43,17 @@ Before configuring, inspect any existing `CMakeCache.txt` at the selected binary
 `fixtures/trial_plan.json` fixes the donor, units, scenario intent, and trial matrix. The runner creates CSV/JSON/PNG outputs in `captures/`; generated data is ignored. The tracked `manifest.json` records the environment, trial outcomes, selected capture hashes, and review notes. Do not add all sweep output to Git. Any manually selected capture must be individually force-added and documented with its fixture, settings, date, source, and hash.
 
 See [the adoption gate](../../../docs/technical/PHYSICS_3D_RND_ADOPTION_GATE.md), [the completed R&D milestone](../../../docs/done/MILESTONE_PHYSICS_3D_RND_2026-12-08.md), and [the production roadmap](../../../docs/planned/MILESTONE_PHYSICS_3D_PRODUCTION_2026-12-09.md). Passing a scoped trial permits only the listed Core/App slice; it does not approve unrelated changes or third-party/submodule edits.
+
+## Fracture trial (3D Voronoi breaking)
+
+**最終更新:** 2026-12-13
+
+Trial-only clean-room generator (`src/Fracture3DGenerator.hpp`): deterministic jittered-grid seeds inside a 1 m box, convex cells from bisector half-space clipping, divergence-theorem volume per cell. The runner spawns each cell as a Jolt `ConvexHullShape` body in two scenarios: `fracture_drop` (free-fall settle) and `fracture_burst` (radial burst speed, default 3 m/s in the matrix). Invariants: zero dropped fragments, fragment volume within 2% of the box volume, finite bounded states, settled speeds, and Jolt allocator teardown.
+
+```powershell
+python experiments/Physics3DLab/run_fracture_trials.py --binary "$buildDir/Physics3DLabRunner.exe"
+```
+
+The matrix sweeps fragment counts 8/27/64 (125 stress, different seed), three fixed-rate/collision-step pairs, three solver profiles, and five repeats, plus a five-cycle 64-fragment lifecycle. Results and debug-projection captures stay under the ignored `captures/` tree until manually inspected and hash-mapped. CTest cases: `Physics3DLab.FractureDrop`, `Physics3DLab.FractureBurst`, `Physics3DLab.FractureStress`.
+
+Gate checkpoint (2026-12-13): 276 trials passed with identical five-repeat CSV hashes per setting, zero dropped fragments, zero maximum volume error, and leak-free lifecycle; CTest passed 18/18 on the custom Clang 24 SLOC standalone tree. The three selected captures were visually inspected (settled drop pile, radial burst scatter, bounded 125-fragment stress pile). Run `fracture_20261213T004241Z` and its hashes are recorded under `fracture_trial` in `manifest.json`. Criteria 1–6 are complete; see `docs/planned/MILESTONE_FRACTURE_3D_2026-12-13.md`. Core/App promotion still requires its own build authorization and criterion-7 verification before the slice may be called adopted.

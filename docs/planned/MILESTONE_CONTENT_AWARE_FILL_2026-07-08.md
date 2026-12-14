@@ -25,7 +25,7 @@
 ## 4. 現状（ソース確認・2026-07-08）
 
 - `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md` は当時の調査結果であり、現行状態の根拠としては古い。
-- リポジトリ内に関連基盤は存在: `docs/FEATURE_DICTIONARY_2026-04-17.md` に `ImageProcessing/OpenCV/OpenCVPuppetEngine`, `OpenCVRotoBrushEngine` の記載あり → OpenCV バインディングは利用可能。
+- リポジトリ内に関連基盤は存在: `docs/analysis/FEATURE_DICTIONARY_2026-04-17.md` に `ImageProcessing/OpenCV/OpenCVPuppetEngine`, `OpenCVRotoBrushEngine` の記載あり → OpenCV バインディングは利用可能。
 - 専用マイルストーンは存在しない（grep で `Content.Aware` 0 hit）。
 
 ## 5. スコープ（提案 Phase）
@@ -47,7 +47,7 @@
 
 - `docs/planned/MILESTONE_PAINT_LAYER_2026-06-16.md`
 - `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md`
-- `docs/FEATURE_DICTIONARY_2026-04-17.md`
+- `docs/analysis/FEATURE_DICTIONARY_2026-04-17.md`
 
 ## 2026-11-16 Object Removal R&D 初期着手
 

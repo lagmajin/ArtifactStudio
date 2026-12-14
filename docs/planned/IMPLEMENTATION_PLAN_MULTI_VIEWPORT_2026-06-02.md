@@ -1,5 +1,7 @@
 # Implementation Plan: Multi-Viewport Layout System (M-VP-1)
 
+**最終更新:** 2026-06-02
+
 更新日: 2026-06-02
 元ドキュメント: `docs/planned/MILESTONE_MULTI_VIEWPORT_LAYOUT_2026-06-01.md`
 
@@ -14,11 +16,11 @@
 | **新規** | `ArtifactCore/include/Event/ViewportLayoutChangedEvent.ixx` | EventBus イベント |
 | **新規** | `Artifact/src/Widgets/Render/ArtifactMultiViewportContainer.cppm` | 複数ペイン親 widget |
 | **新規** | `Artifact/include/Widgets/Render/ArtifactMultiViewportContainer.ixx` | ヘッダー |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 複数インスタンス前提へ分離 |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 複数インスタンス前提へ分離 |
 | **変更** | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx` | ViewportInstanceID 追加 |
-| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | 単一→親責務へ |
+| **変更** | `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | 単一→親責務へ |
 | **変更** | `Artifact/include/Widgets/Render/ArtifactCompositionEditor.ixx` | 公開 API 整理 |
-| **変更** | `Artifact/src/AppMain.cppm` | 中央ドック差し替え |
+| **変更** | `Artifact/src/AppMain.cpp` | 中央ドック差し替え |
 | **変更** | `Artifact/src/Widgets/ArtifactViewMenu.cppm` | レイアウト切替メニュー追加 |
 | **参照** | `Artifact/include/Layer/ArtifactCameraLayer.ixx` | 読み取り（変更予定なし） |
 | **参照** | `Artifact/include/Widgets/ArtifactViewportCamera.ixx` | 読み取り（変更予定なし） |
@@ -183,7 +185,7 @@ private:
 - 既存の static/shared 状態（global dirty flag 等）を `viewportInstanceId_` スコープに分離。
   static を維持しつつ、key に `viewportInstanceId_` を加える。
 
-**実装変更** (`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`):
+**実装変更** (`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`):
 
 - コンストラクタ引数 `viewportInstanceId` をメンバに保存。
 - `renderFrame()` / `evaluateLayer()` 内部で使用する dirty flag を
@@ -211,7 +213,7 @@ private:
 - ツール操作 / キーボード入力は `viewportContainer_->activeRenderWidget()` を
   通して行う。
 
-**実装変更** (`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`):
+**実装変更** (`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`):
 
 - コンストラクタで `ArtifactMultiViewportContainer` を生成し setCentralWidget する。
 - フッターの `ArtifactCompositionViewerFooter` は active pane の renderWidget と同期。

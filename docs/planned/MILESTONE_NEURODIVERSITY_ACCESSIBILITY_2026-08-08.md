@@ -1,5 +1,7 @@
 # Neurodiversity Accessibility (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **状態:** 部分実装（N-1 Calm UIテーマのトークン適用済み。輝度上限・点滅検出は未完了）
 
@@ -50,8 +52,8 @@
 - 設定でフォーカスモード中の背景色・輝度上限を指定可能に
 
 **ファイル**:
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/ArtifactStatusBar.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/ArtifactStatusBar.cpp`
 
 ---
 
@@ -72,9 +74,9 @@
 - オーバーレイは CompositionRenderController の描画パスに追加
 
 **ファイル**:
-- `Artifact/src/Settings/AccessibilitySettings.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/ArtifactStatusBar.cppm`
+- `Artifact/src/Settings/AccessibilitySettings.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/ArtifactStatusBar.cpp`
 
 ---
 
@@ -98,7 +100,7 @@
 
 **ファイル**:
 - `ArtifactCore/src/Action/ActionManager.cppm`
-- `Artifact/src/Widgets/CommandPalette/ArtifactCommandPaletteWidget.cppm`
+- `Artifact/src/Widgets/CommandPalette/ArtifactCommandPaletteWidget.cpp`
 
 ---
 
@@ -122,7 +124,7 @@
 
 **ファイル**:
 - 散布的（各 Widget のアニメーション箇所）
-- `Artifact/src/Settings/AccessibilitySettings.cppm`
+- `Artifact/src/Settings/AccessibilitySettings.cpp`
 
 ---
 
@@ -150,8 +152,8 @@
 
 **ファイル**:
 - `ArtifactCore/src/Application/AppSettings.cppm`
-- `Artifact/src/Settings/AccessibilitySettings.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Settings/AccessibilitySettings.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - テーマ定義 JSON
 
 ---
@@ -174,8 +176,8 @@
 - `QMainWindow::saveState` / `restoreState` でレイアウト永続化
 
 **ファイル**:
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Settings/AccessibilitySettings.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Settings/AccessibilitySettings.cpp`
 
 ---
 
@@ -198,8 +200,8 @@
 - 設定 UI にカテゴリ別スライダー追加
 
 **ファイル**:
-- `Artifact/src/Settings/AccessibilitySettings.cppm`
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
+- `Artifact/src/Settings/AccessibilitySettings.cpp`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
 
 ---
 
@@ -225,8 +227,8 @@
 - OpenDyslexic は OFL ライセンスでバンドル可能
 
 **ファイル**:
-- `Artifact/src/Settings/AccessibilitySettings.cppm`
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/Settings/AccessibilitySettings.cpp`
+- `Artifact/src/AppMain.cpp`
 
 ---
 
@@ -253,7 +255,7 @@
 **ファイル**:
 - `Artifact/src/Service/ArtifactTTSService.cppm`（新規）
 - `Artifact/include/Service/ArtifactTTSService.ixx`（新規）
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
 
 ---
 
@@ -275,7 +277,7 @@
 - 影響を受ける全テキスト要素に `applyTextDensity(font)` ヘルパー
 
 **ファイル**:
-- `Artifact/src/Settings/AccessibilitySettings.cppm`
+- `Artifact/src/Settings/AccessibilitySettings.cpp`
 - 散布的（各ウィジェット）
 
 ---
@@ -317,7 +319,7 @@
 - `QErrorMessage` の `qtHandler` をカスタムハンドラで上書き
 
 **ファイル**:
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `resources/accessibility/error_messages.json`（新規）
 
 ---
@@ -344,13 +346,13 @@ Phase N-1〜N-4 までで DCC 業界初の本格的ニューロダイバーシ�
 
 | ファイル | Phase |
 |----------|-------|
-| `Artifact/src/Settings/AccessibilitySettings.cppm` | N-2,3,5,7,8,10,11 |
+| `Artifact/src/Settings/AccessibilitySettings.cpp` | N-2,3,5,7,8,10,11 |
 | `Artifact/include/Settings/AccessibilitySettings.ixx` | N-2,3,5,7,8,10,11 |
-| `Artifact/src/Widgets/ArtifactMainWindow.cppm` | N-1,7 |
-| `Artifact/src/Widgets/ArtifactStatusBar.cppm` | N-2,8,4 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | N-1,8 |
-| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm` | N-2,3,5,6,7,8,10,11 |
-| `Artifact/src/AppMain.cppm` | N-5, D-2 |
+| `Artifact/src/Widgets/ArtifactMainWindow.cpp` | N-1,7 |
+| `Artifact/src/Widgets/ArtifactStatusBar.cpp` | N-2,8,4 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | N-1,8 |
+| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp` | N-2,3,5,6,7,8,10,11 |
+| `Artifact/src/AppMain.cpp` | N-5, D-2 |
 | `Artifact/src/Service/ArtifactTTSService.cppm`（新規） | N-6 |
 | `Artifact/include/Service/ArtifactTTSService.ixx`（新規） | N-6 |
 | `ArtifactCore/src/Undo/UndoManager.cppm` | N-4 |

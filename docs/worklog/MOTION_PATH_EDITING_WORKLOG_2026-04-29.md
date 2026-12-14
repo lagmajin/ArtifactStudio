@@ -1,5 +1,7 @@
 # モーションパス編集 作業ログ
 
+**最終更新:** 2026-04-30
+
 作成日: 2026-04-29
 
 ---
@@ -56,11 +58,11 @@ Composition Editor のモーションパスを、単なる表示から実用的�
 
 ## 主な変更ファイル
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
 - `ArtifactCore/include/Animation/AnimatableTransform3D.ixx`
-- `ArtifactCore/src/Animation/AnimatableTransform3D.cppm`
+- `ArtifactCore/src/Animation/AnimatableTransform3D.cpp`
 - `ArtifactCore/include/Animation/AnimatableValue.ixx`
 
 ---

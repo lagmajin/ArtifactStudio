@@ -331,7 +331,7 @@ colorPipelineVersion = 2  // typed canonical contract
 - `docs/technical/IMAGE_FORMAT_CONVENTIONS.md`
 - `docs/analysis/COMPOSITION_EFFECT_FORMAT_PATH_MEMO_2026-07-13.md`
 - `Artifact/docs/MILESTONE_OIIO_IMAGE_PIPELINE_MIGRATION_2026-03-30.md`
-- `docs/planned/COLOR_SYSTEM_ANALYSIS_2026-04-17.md`
+- `docs/analysis/COLOR_SYSTEM_ANALYSIS_2026-04-17.md`
 
 ## 今回の作業範囲
 

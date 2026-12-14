@@ -10,7 +10,7 @@ color rules の GUI 編集と、最寄りパレット色への補正導線が co
 
 ## Evidence
 
-- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm`
+- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cpp`
 - `docs/planned/MILESTONES_BACKLOG.md`
 
 ## Result

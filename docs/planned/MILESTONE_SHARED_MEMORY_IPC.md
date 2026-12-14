@@ -8,7 +8,7 @@
 
 ## Update 2026-08-15
 
-- 「`QSharedMemory` 使用ゼロ」という冒頭の現状記述は古い。`ArtifactCore/src/IPC/SharedMemoryRingBuffer.cppm` に SPSC 可変長リング、wrap marker、CRC32C、統計、セマフォ通知、blocking read、reconnect／persistent 状態の基盤が実装されている。
+- 「`QSharedMemory` 使用ゼロ」という冒頭の現状記述は古い。`ArtifactCore/src/IPC/SharedMemoryRingBuffer.cpp` に SPSC 可変長リング、wrap marker、CRC32C、統計、セマフォ通知、blocking read、reconnect／persistent 状態の基盤が実装されている。
 - `RenderFarmSharedBuffer` は `ImageF32x4_RGBA` の RGBA32F frame payload をリングへ書込み・読出しする producer／consumer API を持ち、`IPCChannel` には SharedMemory／QLocalSocket／QTcpSocket／QProcess の transport 抽象と shared-memory の `sendZeroCopy` 経路がある。
 - ただし現行コード検索では、RenderFarm の通常実行経路、Sandbox の画像結果、GPU external memory／D3D11 shared handle／Vulkan external memory への実接続は確認できない。ファイル経由・既存ストリーム経路を置き換えたとは判定しない。
 - 100,000エントリのプロセス間試験、4K 128MB wrap、persistent 異常終了復旧、4K実測、transport fallback の実測結果は確認できない。現状は `Phase 1 / P3 / P4 foundation implemented; production integration, GPU sharing, and runtime validation pending` と整理する。
@@ -607,16 +607,16 @@ std::unique_ptr<IPCChannel> IPCChannel::create(const IPCChannelConfig& config) {
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
 | P1 | `ArtifactCore/include/IPC/SharedMemoryRingBuffer.ixx` | 新規: ロックフリーリングバッファ |
-| P1 | `ArtifactCore/src/IPC/SharedMemoryRingBuffer.cppm` | 新規: QSharedMemory 実装 |
+| P1 | `ArtifactCore/src/IPC/SharedMemoryRingBuffer.cpp` | 新規: QSharedMemory 実装 |
 | P1 | `tests/ipc/shared_memory_ringbuffer_test.cpp` | 新規: 単一/複数プロセステスト |
 | P2 | `ArtifactCore/include/IPC/SharedGPUTexture.ixx` | 新規: D3D11/Vulkan 共有テクスチャ |
 | P2 | `ArtifactCore/src/IPC/SharedGPUTextureD3D11.cppm` | 新規: D3D11 実装 |
 | P2 | `ArtifactCore/src/IPC/SharedGPUTextureVulkan.cppm` | 新規: Vulkan 実装 |
-| P2 | `Artifact/src/Plugin/PluginSandbox.cppm` | 共有テクスチャ起動引数追加 |
+| P2 | `Artifact/src/Plugin/PluginSandbox.cpp` | 共有テクスチャ起動引数追加 |
 | P3 | `ArtifactCore/include/IPC/RenderFarmSharedBuffer.ixx` | 新規: ファーム用フレームバッファ |
-| P3 | `ArtifactCore/src/Render/RenderFarmMaster.cppm` | ファイルシステム→共有メモリ切替 |
+| P3 | `ArtifactCore/src/Render/RenderFarmMaster.cpp` | ファイルシステム→共有メモリ切替 |
 | P4 | `ArtifactCore/include/IPC/IPCChannel.ixx` | 新規: 統一IPC抽象化 |
-| P4 | `ArtifactCore/src/IPC/IPCChannel.cppm` | 新規: 自動トランスポート選択 |
+| P4 | `ArtifactCore/src/IPC/IPCChannel.cpp` | 新規: 自動トランスポート選択 |
 | P4 | `Artifact/src/Service/ArtifactProjectBundleIpc.cppm` | QLocalServer→IPCChannel 移行 |
 
 ## 優先度・工数

@@ -2,6 +2,8 @@
 
 # Contents Viewer Compare Redesign
 
+**最終更新:** 2026-11-10
+
 **ステータス:** In Progress
 
 日付: 2026-07-12
@@ -134,8 +136,8 @@ wipe、split、difference 比較し、再生・フレーム検査・scope 確認
 
 主対象:
 
-- `Artifact/src/AppMain.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/AppMain.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 - 必要最小限の既存公開 API
 
 作業:

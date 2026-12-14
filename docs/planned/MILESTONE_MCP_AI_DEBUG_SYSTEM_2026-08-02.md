@@ -121,7 +121,7 @@ public:
 | `Artifact/include/Service/ArtifactDebugServer.ixx` | 新規 |
 | `Artifact/src/Service/ArtifactDebugServer.cppm` | 新規 |
 | `Artifact/src/Tool/AIToolDSL/` (ToolExecutor) | 変更 |
-| `Artifact/src/AppMain.cppm` | 変更 |
+| `Artifact/src/AppMain.cpp` | 変更 |
 
 ---
 
@@ -537,5 +537,5 @@ MCP: `debug.predict.risks` / `debug.predict.autoWatch`
 - Node版stdioハーネスで `initialize` / `tools/list` / `tools/call(get_session_summary)` を実測成功。
 - Node版stdioハーネスで `set_break_condition` / `list_break_conditions` / `set_debug_watch` / `step_one_tick` / `get_session_summary` / `get_break_history` を実測成功。
 - Node版stdioハーネスで `set_mock_snapshot` → Breakpoint → `step_one_tick` → `get_last_break_hit` / `get_break_history` のモック状態経路を実測成功。
-- Artifact統合版のビルドは、今回のMCP変更とは無関係な `ArtifactCore/src/Image/OpenEXR.cppm` の既存コンパイルエラーで停止。
+- Artifact統合版のビルドは、今回のMCP変更とは無関係な `ArtifactCore/src/Image/OpenEXR.cpp` の既存コンパイルエラーで停止。
 - したがって、CommandCode経由の全ツール実行とArtifact統合版のstdio/TCP実動作は未確認のまま保持する。

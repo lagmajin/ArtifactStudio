@@ -170,16 +170,16 @@ QImage img(codecContext_->width, codecContext_->height, QImage::Format_RGB888);
 
 | ファイル | 行 | 内容 |
 |---------|-----|------|
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 252-292 | Impl（hasCurrentFrameBuffer_ など） |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 662-747 | decodeCurrentFrame |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 797-852 | decodeFrameToQImage |
-| `Artifact/src/Layer/ArtifactVideoLayer.cppm` | 1078-1116 | draw() |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 1099-1141 | VideoLayer GPU 描画 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 4468-4561 | レイヤーブレンドループ |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 1108-1170 | drawSpriteTransformed(ImageF32x4_RGBA) |
-| `ArtifactCore/src/Media/MediaImageFrameDecoder.cppm` | 158-187 | receiveFrame (Format_RGB888) |
-| `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cppm` | 204-239 | drawSpriteTransformVSSource |
-| `ArtifactCore/src/Image/ImageF32x4_RGBA.cppm` | 297-343 | setFromCVMat |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 252-292 | Impl（hasCurrentFrameBuffer_ など） |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 662-747 | decodeCurrentFrame |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 797-852 | decodeFrameToQImage |
+| `Artifact/src/Layer/ArtifactVideoLayer.cpp` | 1078-1116 | draw() |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 1099-1141 | VideoLayer GPU 描画 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 4468-4561 | レイヤーブレンドループ |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 1108-1170 | drawSpriteTransformed(ImageF32x4_RGBA) |
+| `ArtifactCore/src/Media/MediaImageFrameDecoder.cpp` | 158-187 | receiveFrame (Format_RGB888) |
+| `ArtifactCore/src/Graphics/Shader/BasicVertexShader.cpp` | 204-239 | drawSpriteTransformVSSource |
+| `ArtifactCore/src/Image/ImageF32x4_RGBA.cpp` | 297-343 | setFromCVMat |
 | `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx` | 45-85 | ブレンド HLSL |
 
 ---

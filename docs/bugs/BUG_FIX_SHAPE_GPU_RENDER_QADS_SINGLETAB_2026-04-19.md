@@ -1,7 +1,9 @@
 # Bug Fix Report: ShapeLayer GPU Render Invisible + QADS Single-Tab
 
+**最終更新:** 2026-04-19
+
 **Date:** 2026-04-19  
-**Scope:** `Artifact/src/Render/ShaderManager.cppm`, `Artifact/src/Render/DiligentImmediateSubmitter.cppm`, `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+**Scope:** `Artifact/src/Render/ShaderManager.cpp`, `Artifact/src/Render/DiligentImmediateSubmitter.cpp`, `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 
 ---
 
@@ -41,8 +43,8 @@ Changed `solidTrianglePsoAndSrb_` to use `thickLineShaders_` (reads `ATTRIB0=pos
 Removed the now-unused `ColorBuffer` cbuffer upload and SRB binding from both `submitSolidTri()` and `submitSolidCircle()`.
 
 **Files changed:**
-- `Artifact/src/Render/ShaderManager.cppm` — `createLineFamilyPSOs()`: overrode `triangleInfo.pVS/pPS` to use `thickLineShaders_` and replaced `solidVars` with `triVars` (only `TransformCB`)
-- `Artifact/src/Render/DiligentImmediateSubmitter.cppm` — removed `m_draw_solid_rect_cb` guard, `mapWriteDiscard` for `ColorBuffer`, and `GetVariableByName("ColorBuffer")` binding from both `submitSolidTri` and `submitSolidCircle`
+- `Artifact/src/Render/ShaderManager.cpp` — `createLineFamilyPSOs()`: overrode `triangleInfo.pVS/pPS` to use `thickLineShaders_` and replaced `solidVars` with `triVars` (only `TransformCB`)
+- `Artifact/src/Render/DiligentImmediateSubmitter.cpp` — removed `m_draw_solid_rect_cb` guard, `mapWriteDiscard` for `ColorBuffer`, and `GetVariableByName("ColorBuffer")` binding from both `submitSolidTri` and `submitSolidCircle`
 
 ### Impact
 
@@ -66,7 +68,7 @@ AlwaysShowTabs = 0x2000,  ///< Tab of a dock widget is always displayed - even i
 Added `CDockManager::setConfigFlag(CDockManager::AlwaysShowTabs, true)` to `ArtifactMainWindow.cppm` constructor. This ensures the tab bar remains visible even when only one dock widget occupies a dock area.
 
 **File changed:**
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm` — added `AlwaysShowTabs` flag after existing config flags
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp` — added `AlwaysShowTabs` flag after existing config flags
 
 ---
 

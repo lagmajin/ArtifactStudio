@@ -35,11 +35,11 @@
 | アダプタ列挙 | backend/type/VRAM/RT/スコアリング＋ポリシー選択あり。final worker は D3D12 の Discrete と、`ARTIFACT_MULTI_GPU_INCLUDE_INTEGRATED` が無効でない Integrated を採用する | `Artifact/src/Render/DiligentDeviceManager.cppm:381-516`（score/policy）、`518-`（candidates）、`Artifact/src/Render/ArtifactRenderQueueService.cppm:3231-3265` |
 | CPU 並列 | MFR dispatcher 基盤あり。実ループは GPU 時 1 worker 化（`useMfr=!useGpuBackend`）、`maxInFlightFrames_=4` 固定、outputBuffer 有界（件数＋メモリ） | `ArtifactRenderQueueService.cppm:2694`、`6280-6282`、`6368-6376`、`MILESTONE_MFR_MULTI_FRAME_RENDER_2026-08-01.md` |
 | 直列化残 | `renderSingleFrame` 全体覆いの mutex、共有 mutable キャッシュ（S1–S15整理済み）が MFR 前提条件 | `ArtifactRenderQueueService.cppm:5813-5832`、MFR 文書 §Phase 0（S1–S15） |
-| consumer | 完全シリアル（RGBA変換→縮小→encode/書込）。非同期書込・非同期 readback は実装済み未接続 | PROPOSAL §現状、`ArtifactIRenderer.cppm:3893`（async）、`ArtifactCore/src/IO/Image/AsyncImageWriterManager.cppm` |
+| consumer | 完全シリアル（RGBA変換→縮小→encode/書込）。非同期書込・非同期 readback は実装済み未接続 | PROPOSAL §現状、`ArtifactIRenderer.cppm:3893`（async）、`ArtifactCore/src/IO/Image/AsyncImageWriterManager.cpp` |
 | encode | `thread_count=1` 固定残存、preset `slow` ハードコード問題、sws 単スレッド疑い | `ArtifactCore/src/Codec/FFmpegThumbnailExtractor.cppm:146,228`、`ArtifactCore/src/Codec/FFMpegAudioDecoder.cppm:175`、PROPOSAL §1/§4 |
 | 計算カーネル | 空間系は `Parallel::For` 行並列が普及。一部（粒子・流体・Mpm P2G 等）は未並列または順序契約あり | TBB 候補文書 §1–§2 |
 | プール二重化 | 共有バックグラウンド QThreadPool は 4 固定、TBB は HW 並列。用途分離は成立、集中制御なし | `ArtifactCore/src/Thread/ThreadHelper.cppm:26-36`、TBB 文書 §3 |
-| 未使用 dispatcher | `RenderFarmMaster`（capabilities/pool/checkpoint）、`ArtifactRenderScheduler`、`RendererQueueManager`、`MFRDispatcher` が分散・一部未接続 | `ArtifactCore/src/Render/RenderFarmMaster.cppm`、`Artifact/src/Render/ArtifactRenderScheduler.cppm`、`ArtifactCore/src/Render/RendererQueueManager.cppm` |
+| 未使用 dispatcher | `RenderFarmMaster`（capabilities/pool/checkpoint）、`ArtifactRenderScheduler`、`RendererQueueManager`、`MFRDispatcher` が分散・一部未接続 | `ArtifactCore/src/Render/RenderFarmMaster.cpp`、`Artifact/src/Render/ArtifactRenderScheduler.cpp`、`ArtifactCore/src/Render/RendererQueueManager.cpp` |
 
 結論: デバイス列挙・worker 分離・順序復元 buffer・非同期 readback・能力付き farm という断片は揃っている。欠けているのは「それらを束ねる単一のヘテロ dispatcher と能力コストモデル」である。
 
@@ -184,7 +184,7 @@ parallel(連番のみ): ファイル書込（AsyncImageWriterManager）
 ### P0: 前提分離（MFR Phase 0 の完遂・再発明なし）— 2026-09-23 静的確認（DoD 未達）
 
 - 作業: MFR 文書 S8（AssetManager 保護確認）、S10（Registry mutex）、S9（queue 容量）、S15（atomic）、複製一致テスト。
-- 静的確認（ビルド・実機なし）: S8 `ArtifactCore/src/Asset/AssetManager.cppm` は `QMutex`＋`QMutexLocker` で全公開操作を保護済み。S10 `Artifact/include/Render/ArtifactRenderContext.ixx:472` は `mutable std::mutex mutex_` で `registerSnapshot`/`contains`/`snapshot`/`clear` を保護済み（従来の無保護記述は現行コードでは解消）。S9 `Artifact/src/IO/AsyncAssetReadScheduler.cppm:838` は `static AsyncAssetReadScheduler(3)` で同時実行 3、キュー容量は `setMaxQueuedJobs`/`setQueuedByteBudget` で可変だが MFR concurrency と合算した飽和レビューは未実施。S15 `Artifact/src/Layer/ArtifactSolidImageLayer.cppm:653` は `static int drawLogSamples` のまま非 atomic（S15 低リスク、ログ欠落のみ）。`compositionFrameStateMutex_` は XPU P2 でも温存し、S1–S7 の複製分離が前提のため撤去しない。
+- 静的確認（ビルド・実機なし）: S8 `ArtifactCore/src/Asset/AssetManager.cpp` は `QMutex`＋`QMutexLocker` で全公開操作を保護済み。S10 `Artifact/include/Render/ArtifactRenderContext.ixx:472` は `mutable std::mutex mutex_` で `registerSnapshot`/`contains`/`snapshot`/`clear` を保護済み（従来の無保護記述は現行コードでは解消）。S9 `Artifact/src/IO/AsyncAssetReadScheduler.cppm:838` は `static AsyncAssetReadScheduler(3)` で同時実行 3、キュー容量は `setMaxQueuedJobs`/`setQueuedByteBudget` で可変だが MFR concurrency と合算した飽和レビューは未実施。S15 `Artifact/src/Layer/ArtifactSolidImageLayer.cppm:653` は `static int drawLogSamples` のまま非 atomic（S15 低リスク、ログ欠落のみ）。`compositionFrameStateMutex_` は XPU P2 でも温存し、S1–S7 の複製分離が前提のため撤去しない。
 - DoD: `clone→renderSingleFrame` が逐次と一致。全レイヤー種別。CompositionContext/3D カメラの toJson 欠落があれば先に `COMPOSITION_API_HARDENING` P1（未受入・実機テスト要）。
 - 対象: MFR 文書の Phase 0 に準拠。新規設計なし。
 
@@ -212,7 +212,7 @@ parallel(連番のみ): ファイル書込（AsyncImageWriterManager）
   - device別 in-flight（CPUは共通host worker budgetの残枠、GPUはadapterごと専有worker＋VRAM budget）を適用する。
   - `useMfr`／`useMultiGpu` の既定動作は維持しつつ、XPU mixed opt-in時のdispatch判断と実行node記録をplanへ集約する。
   - `cloneCompositionSnapshot` pool 化（確保回数削減）。
-- 対象: `Artifact/src/Render/ArtifactRenderQueueService.cppm` と、将来のaffinity-aware dispatcher API。
+- 対象: `Artifact/src/Render/ArtifactRenderQueueService.cpp` と、将来のaffinity-aware dispatcher API。
 - Scheduler調査: 現行 `ArtifactRenderScheduler` は汎用RenderTask/TaskSystemでdevice affinityを保持せず、`MFRDispatcher::FrameTask` もworker identityをcallbackへ渡さない。GPU immediate context・cache・snapshot所有を守るため、この2 APIへraw frame callbackを無理に載せ替えない。現行のjob-local atomic採番はlane間work-stealingとして維持し、affinity-aware dispatcherへの置換は別の設計項目として扱う。
 - DoD: 混在 opt-in 時に全 frame 成功＋順序復元＋逐次一致。cancel/failure/ledger が従来通り。
 - 注意: `compositionFrameStateMutex_` は P0 未了なら残す。外すのは P0 受入後。
@@ -242,7 +242,7 @@ parallel(連番のみ): ファイル書込（AsyncImageWriterManager）
 
 - 済（出力不変・既定不変）: (1) `FFmpegEncoderSettings.threadCount` を追加し `codecCtx_->thread_count` へ接続。未設定時は encoder default（=現行動作）。`ARTIFACT_XPU_ENCODER_THREADS` で上書き可（0〜64、0 は default）、`buildNativeVideoSettings`/`buildGpuVideoSettings` 共通。XPU mixed動画ではCPU予算を共有するため、未設定／0を1 thread、正数指定を利用可能host thread数以下へclampし、frame worker上限からencoder分を差し引く。pipe FFmpegにも同じthread上限を渡す。(2) 進捗 preview の時間間引き（既定 250ms、最終フレームは常時 publish）。`ARTIFACT_XPU_PREVIEW_MIN_INTERVAL_MS` で上書き可（0 で従来どおり、出力に影響しない）。(3a) 連番書込のbounded async（既定on、`ARTIFACT_XPU_ASYNC_SEQUENCE=off` または `ARTIFACT_XPU=asyncseq=off` で停止）。単チャンネル image sequence のみを並列書込し、pending上限は1〜2件、最終drainで失敗をledgerへ反映する。`asyncseq=manager` 指定時も、上限なしenqueueを避けるためbounded future経路を使用する。video/HTML/SVG/multi-channel/deepは同期のまま。(3b) 動画向けoverlapped conversion/encode pipelineは未実装（後段の訂正参照）。(5) `maxInFlightFrames_` を `ARTIFACT_XPU_MAX_IN_FLIGHT` で可変化（非XPUは既定4=現行動作、XPU mixedは未指定時にhardware/memoryから算出）。preset 露出は bench 用に `ARTIFACT_XPU_PRESET` / `ARTIFACT_XPU=preset=<value>` で opt-in 上書き可（未設定は `slow`/`p4` のまま、出力が変わるため既定では使わない）。
 - 残（P3 DoD 向け）: sws/YUV 変換の本格並列化（`thread_count` と `preset` の有効範囲 bench、sws 並列の要否判定）＋ 4K wall-time 受入。preset の既定変更は行わず、bench 時のみ opt-in で比較する方針を維持。
-- 対象: `ArtifactCore/src/Image/FFmpegEncoder.cppm`、`ArtifactCore/include/Video/FFMpegEncoder.ixx`、`Artifact/src/Render/ArtifactRenderQueueEncoder.cppm`（(1)(5)＋preset override）、`Artifact/src/Render/ArtifactRenderQueueService.cppm`（(2)(3a)(3b)(5)、bounded sequence writer futures）。
+- 対象: `ArtifactCore/src/Image/FFmpegEncoder.cpp`、`ArtifactCore/include/Video/FFMpegEncoder.ixx`、`Artifact/src/Render/ArtifactRenderQueueEncoder.cpp`（(1)(5)＋preset override）、`Artifact/src/Render/ArtifactRenderQueueService.cpp`（(2)(3a)(3b)(5)、bounded sequence writer futures）。
 - Bench 手順（P3 有効範囲）: 4K png sequence（`asyncseq=on` vs off）と 4K h264 mp4（`threads=0/4/8/16` × `preset=slow/medium/fast`/`p4/p7`、pipeline on/off）で同一入力の wallMs と出力同一（hash）を比較。sws 律速は `threads` と `pipeline` の組合せで分離し、consumer 律速は `asyncseq` で分離する。
 - DoD: 同一出力で wall-time 短縮、画質・仕様不変、4K 時の変換律速が緩和（未受入・実機 bench 要）。
 
@@ -254,7 +254,7 @@ parallel(連番のみ): ファイル書込（AsyncImageWriterManager）
 - 2026-10-10 実装: `ARTIFACT_XPU_MAX_HW_ENCODERS`（既定2、1〜16）を共有atomic slot上限として適用。Native FFmpeg hardware、ffmpeg.exe hardware pipe、Vulkan pipeを同一上限で管理し、slotはencoder open/probe前に獲得、close/finalize後に解放する。上限到達時は新規hardware openを即時拒否し、既存backend選択のsoftware fallbackへ進む。failure/close/destructorのlease releaseは静的確認のみ。`ArtifactRenderQueueService::startAllJobs()` はjobを逐次処理するため通常の単一queueでは上限競合が起きず、実際のbackoff効果は独立backend利用または将来のjob並列化時に限られる。
 - 2026-10-10 計測補完: CPU/GPU aggregate と各 GPU lane の経過時間をnanosecondで累積し、summary/benchで小数msへ変換する。GPU失敗後にCPU fallbackが成功したframeは、失敗したGPU試行時間をCPU throughputへ混ぜず、CPU fallback区間だけを加算する。runtimeでの計測値照合は未実施。
 - 残: convert/scale/scope/proxy/encode 補助への本格接続、completion-driven pullが異種adapter間の速度差を十分吸収するか実測benchで確認（starvation/偏りが見つかった場合だけstatic weightを検討）、encoder上限の同時job runtime受入、PCIe 競合の backoff（失敗時は CPU/GPU-full へ fallback）。
-- 対象: `Artifact/src/Render/ArtifactRenderQueueService.cppm`（`xpuIgpuRole`/`buildXpuPlan`/`shouldIncludeIntegratedGpuWorkers`、preview assist 分岐、`xpuFrameTimer`/`xpuCpuMs`/`xpuGpuMs`）、`Artifact/src/Render/ArtifactRenderQueueEncoder.cppm`（`ARTIFACT_XPU_MAX_HW_ENCODERS` ログ）。
+- 対象: `Artifact/src/Render/ArtifactRenderQueueService.cpp`（`xpuIgpuRole`/`buildXpuPlan`/`shouldIncludeIntegratedGpuWorkers`、preview assist 分岐、`xpuFrameTimer`/`xpuCpuMs`/`xpuGpuMs`）、`Artifact/src/Render/ArtifactRenderQueueEncoder.cpp`（`ARTIFACT_XPU_MAX_HW_ENCODERS` ログ）。
 - DoD: iGPU on/off で破綻なし。律速が render→consumer へ移動しない（未受入・実機 bench 要）。
 
 ### P5: 観測・受入・文書化 — 2026-09-23 部分実装（DoD 未達）
@@ -263,7 +263,7 @@ parallel(連番のみ): ファイル書込（AsyncImageWriterManager）
 - 2026-10-10 補完: XPUを使わないCPU専用の逐次／MFR renderも成功したCPU frame数とelapsed timeに計上する。これによりCPU baselineとXPU mixedのjob summaryが同じ定義で比較できる。bench runtime値での確認は未実施。
 - 再現手順（固定条件・受入用）: 4K comp（3840x2160/30fps/100frames/png sequence または h264 mp4）で `ARTIFACT_XPU` 未設定（逐次）vs `ARTIFACT_XPU=mixed=on`/`asyncseq=on`/`parity=on`/`bench=on` の組合せを同一入力で実行し、`XPU job summary` の wallMs と bench JSON の hash 一致で parity と consumer 律速の内訳を比較する。`threads` は `ARTIFACT_XPU_ENCODER_THREADS`、`maxInFlight` は `ARTIFACT_XPU_MAX_IN_FLIGHT` で固定し、preset は変えない。動画pipelineは lookahead 実装済みのため `pipeline=on/off` の比較を追加できる（実機未実施）。
 - 残: 上記手順での実機 bench と数値目標の確定（M-IR-6 受入。harness 自体は上記 JSON で最小は揃う）。
-- 対象: `Artifact/src/Render/ArtifactRenderQueueService.cppm`（`xpuWallTimer`/`xpuCpuFrames`/`xpuGpuFrames`/`xpuParityCombined`/`xpuBenchEnabled`/`writeXpuBenchRecord`/`xpuPipelineEnabled`、`XPU job summary`）。
+- 対象: `Artifact/src/Render/ArtifactRenderQueueService.cpp`（`xpuWallTimer`/`xpuCpuFrames`/`xpuGpuFrames`/`xpuParityCombined`/`xpuBenchEnabled`/`writeXpuBenchRecord`/`xpuPipelineEnabled`、`XPU job summary`）。
 - DoD: M-IR-6 の「再現可能な bench」未達を本基盤で解消。数値目標はここで確定（未受入・実機 bench 要）。
 
 ### §7 予約: タイル内分散（本計画では実装しない）— 2026-09-23 再確認

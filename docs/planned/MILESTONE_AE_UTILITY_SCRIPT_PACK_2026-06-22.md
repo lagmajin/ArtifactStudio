@@ -1,5 +1,7 @@
 # Milestone: AE Utility Script Pack
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 > 状態: Partial (three utility scripts, C++ bridges, and Script menu entries implemented; Undo, confirmation, input UI, and shared registry remain incomplete or unverified)

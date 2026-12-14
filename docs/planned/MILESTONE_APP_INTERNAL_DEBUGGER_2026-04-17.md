@@ -1,5 +1,7 @@
 # App Internal Debugger Milestone
 
+**ステータス:** In Progress
+
 ArtifactStudio 本体に組み込む、アプリ専用の内蔵デバッガを定義するマイルストーン。
 
 このデバッガは「任意の外部プロセスをデバッグするもの」ではなく、

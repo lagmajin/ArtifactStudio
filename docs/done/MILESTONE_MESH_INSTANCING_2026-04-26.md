@@ -1,5 +1,7 @@
 # MILESTONE: Mesh Instancing Infrastructure for DiligentEngine
 
+**最終更新:** 2026-07-29
+
 **Date**: 2026-04-26
 **Status**: Completed for the documented infrastructure scope; runtime/GPU verification remains pending.
 **Priority**: High
@@ -162,7 +164,7 @@ Artifact/include/Layer/
 
 | Phase | 項目 | 対応 |
 |-------|------|------|
-| Ph1 | `MeshRenderer::createMeshBuffers()` | `ArtifactCore/src/Graphics/MeshRenderer.cppm` に vertex/index buffer 生成実装済み |
+| Ph1 | `MeshRenderer::createMeshBuffers()` | `ArtifactCore/src/Graphics/MeshRenderer.cpp` に vertex/index buffer 生成実装済み |
 | Ph1 | 最小シェーダー | `MeshVSSource`, `MeshPSSource` インラインシェーダー実装済み |
 | Ph2 | `InstanceData` 構造体 | `ArtifactCore/include/Graphics/InstanceData.h` 定義済み |
 | Ph2 | `MeshRenderer::createInstanceBuffer()` | Structured Buffer 生成 (`createBuffers()` 内) |

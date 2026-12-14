@@ -1,5 +1,7 @@
 # GPU Readback Notes (2026-03-26)
 
+**最終更新:** 2026-03-27
+
 ## Purpose
 
 This note exists to preserve the current GPU readback path before removing it
@@ -11,10 +13,10 @@ but using it during normal interactive viewport rendering.
 ## Current Path
 
 - Viewer-side call:
-  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+  - `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - current call site: `cachedBaseCompositeImage_ = renderer_->readbackToImage();`
 - Renderer-side implementation:
-  - `Artifact/src/Render/ArtifactIRenderer.cppm`
+  - `Artifact/src/Render/ArtifactIRenderer.cpp`
   - `ArtifactIRenderer::Impl::readbackToImage()`
 
 ## Why It Is Expensive

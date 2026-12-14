@@ -2,6 +2,8 @@
 
 # アセット管理改善 Milestone
 
+**最終更新:** 2026-11-10
+
 **作成日:** 2026-03-28  
 **ステータス:** Partial／継続中（import・cleanup・cache・relink 基盤実装済み、性能・metadata・batch 拡張と runtime 検証待ち、静的確認 2026-07-29）  
 **関連コンポーネント:** ArtifactAssetBrowser, ArtifactProjectManagerWidget, ArtifactProjectModel
@@ -18,7 +20,7 @@
 
 ### ★★★ 問題 1: 大量アセットでのパフォーマンス低下
 
-**場所:** `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+**場所:** `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 
 **問題:**
 - 1000 件以上のアセットで UI が重い
@@ -65,7 +67,7 @@
 
 ### ★★ 問題 4: メタデータの不足
 
-**場所:** `Artifact/src/Project/ArtifactProjectModel.cppm`
+**場所:** `Artifact/src/Project/ArtifactProjectModel.cpp`
 
 **問題:**
 - 解像度、フレームレート、 duration などの表示がない

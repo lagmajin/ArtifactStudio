@@ -1,3 +1,7 @@
+**ステータス:** In Progress
+
+**最終更新:** 2026-07-25
+
 ﻿# マイルストーン: 再生コントロール 機能監査 (2026-07-04)
 
 > 作成: 2026-07-04 / 更新: 2026-07-04 (JKL競合解決済み)
@@ -139,12 +143,12 @@ AE / Premiere / Resolve / Avid / Final Cut の全 NLE が採用する標準的�
 
 ## 関連文書
 
-- `docs/done/PLAYBACK_CONTROL_WIDGET_REFACTOR.md` — リファクタ完了メモ
-- `docs/done/MULTITHREADED_PLAYBACK_ENGINE.md` — マルチスレッド再生エンジン
+- `docs/archived/PLAYBACK_CONTROL_WIDGET_REFACTOR.md` — リファクタ完了メモ
+- `docs/archived/MULTITHREADED_PLAYBACK_ENGINE.md` — マルチスレッド再生エンジン
 - `docs/planned/MILESTONE_RAM_PREVIEW_SYSTEM_2026-05-01.md` — RAM プレビューシステム
 - `docs/planned/MILESTONE_AUDIO_SCRUBBING_2026-06-16.md` — 音声スクラブ
 - `Artifact/include/Widgets/Control/ArtifactPlaybackControlWidget.ixx` — インターフェース
-- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cppm` — メイン実装
+- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cpp` — メイン実装
 - `Artifact/include/Service/ArtifactPlaybackService.ixx` — 再生サービス
 - `docs/WIDGET_MAP.md` — ウィジェット責務
 以下、AE / Premiere / Resolve / Blender / Maya / DAW（Ableton/Logic/Pro Tools）/ Unity / Unreal / Avid / Final Cut / VLC の **12 アプリ群**から収集。

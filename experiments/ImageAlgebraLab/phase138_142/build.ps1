@@ -22,7 +22,7 @@ try {
     foreach($t in 4,32){
         foreach($i in 0..3){
             $pass=@(0,1,5,0)[$i]
-            $file=if($i -eq 3){'auto.hlsl'}else{"$lab/../phase135_137/Share.hlsl"}
+            $file=if($i -eq 3){"$lab/auto.hlsl"}else{"$lab/../phase135_137/Share.hlsl"}
             & $dxc -E main -T cs_6_0 -O3 "-DPASS=$pass" "-DTAPS=$t" -Fo "$t-$i.dxil" -Fc "$t-$i.asm" $file
             $count=(Select-String -Path "$t-$i.asm" -Pattern 'call .*@dx.op.sampleLevel').Count
             if($count -ne $t){throw "unexpected sample count $count"}

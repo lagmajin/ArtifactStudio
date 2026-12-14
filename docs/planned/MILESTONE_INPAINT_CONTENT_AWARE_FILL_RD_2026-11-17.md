@@ -20,7 +20,7 @@
 |---|---|---|
 | `docs/planned/MILESTONE_CONTENT_AWARE_FILL_2026-07-08.md` | DRAFT／未着手。静止 OpenCV inpaint → 動画伝播 → UI の段階案 | 実装側の親。本 R&D はその前に置く評価計画 |
 | `docs/planned/MILESTONE_IMAGE_EFFECT_AI_GAP_2026-08-18.md` | P0 として inpaint を指定。`ArtifactInpaintEffect` を提案 | 実装候補の出所。ここから実装判断を先に進めない |
-| `ArtifactCore/src/ImageProcessing/OpenCV/OpenCVRotoBrushEngine.cppm` | OpenCV バインディング／grabCut／optical flow の既存基盤 | 再利用対象の基盤。RotoBrush 自体は inpaint の証拠ではない |
+| `ArtifactCore/src/ImageProcessing/OpenCV/OpenCVRotoBrushEngine.cpp` | OpenCV バインディング／grabCut／optical flow の既存基盤 | 再利用対象の基盤。RotoBrush 自体は inpaint の証拠ではない |
 | `experiments/blur-rd/` | float32 NPY を測定源、PNG を表示用と分離し、hash 付き manifest を運用 | fixture 規約として踏襲する |
 | `docs/technical/IMAGE_EFFECT_RND_EVALUATION_RULES.md` | 画像評価の必須ルール | 本計画の準拠元 |
 

@@ -29,8 +29,8 @@
 実際の実装地点:
 
 - `ArtifactCore/include/Rig/Rig2D.ixx`
-- `ArtifactCore/src/Rig/Rig2D.cppm`
-- `Artifact/src/Layer/ArtifactAbstract2DLayer.cppm`
+- `ArtifactCore/src/Rig/Rig2D.cpp`
+- `Artifact/src/Layer/ArtifactAbstract2DLayer.cpp`
 
 ## まだやらないこと
 

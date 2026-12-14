@@ -1,9 +1,11 @@
 # CompositeEditor 入力バグ調査レポート
 
+**最終更新:** 2026-04-13
+
 **調査日:** 2026-04  
 **対象ファイル:**
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ---
 
@@ -185,5 +187,5 @@ mousePressEvent でグラブしても mouseMoveEvent でボタン状態が `Qt::
 
 | ファイル | 変更内容 |
 |---|---|
-| `Artifact/src/Widgets/Render/TransformGizmo.cppm` | Anchor/Rotate の `!isDragging_` → `isDragging_` (2箇所) |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | `isPanningWithMiddle_` 追加、pan release ロジック修正、フォールバック追加 |
+| `Artifact/src/Widgets/Render/TransformGizmo.cpp` | Anchor/Rotate の `!isDragging_` → `isDragging_` (2箇所) |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | `isPanningWithMiddle_` 追加、pan release ロジック修正、フォールバック追加 |

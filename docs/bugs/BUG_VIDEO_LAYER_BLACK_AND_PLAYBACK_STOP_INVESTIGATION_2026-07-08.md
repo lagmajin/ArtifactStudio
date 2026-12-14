@@ -1,5 +1,7 @@
 # Bug Investigation: ビデオレイヤーが黒く潰れる / 再生できなくなる (2026-07-08)
 
+**最終更新:** 2026-07-16
+
 > 状態: 長期修正を実装（2026-07-16、ビルド・実機確認は未実施）
 > 対象症状: ビデオレイヤーの表示が黒く潰れる（または黒点滅）、再生が止まる
 > 関連: `docs/done/MILESTONE_VIDEO_LAYER_PLAYBACK_STABILITY_2026-06-25.md`
@@ -83,9 +85,9 @@
 
 ## 5. 関連ファイル
 
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`（draw / decodeCurrentFrame / currentFrameImageBuffer / goToFrame）
-- `ArtifactCore/src/Media/MediaPlaybackController.cppm`（getNextVideoFrameRaw / getVideoFrameAtFrameDirectRaw）
-- `ArtifactCore/src/Media/MediaImageFrameDecoder.cppm`（setVulkanDevice / receiveFrameRaw / downloadHwFrameToCpuVideoFrame / chooseBestDecoderPixelFormat）
-- `ArtifactCore/src/Codec/FFMpegVideoDecoder.cppm`（decodeNextVideoFrameRaw / makeCpuVideoFrameFromFrame）
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`（draw / decodeCurrentFrame / currentFrameImageBuffer / goToFrame）
+- `ArtifactCore/src/Media/MediaPlaybackController.cpp`（getNextVideoFrameRaw / getVideoFrameAtFrameDirectRaw）
+- `ArtifactCore/src/Media/MediaImageFrameDecoder.cpp`（setVulkanDevice / receiveFrameRaw / downloadHwFrameToCpuVideoFrame / chooseBestDecoderPixelFormat）
+- `ArtifactCore/src/Codec/FFMpegVideoDecoder.cpp`（decodeNextVideoFrameRaw / makeCpuVideoFrameFromFrame）
 - `ArtifactCore/include/Video/VideoFrame.ixx`（DecodedVideoFrame variant / GpuVideoFrame / CpuVideoFrame）
 - 関連コミット: `a5e5dc4 feat_video_raw_decode_and_qimage_retirement`

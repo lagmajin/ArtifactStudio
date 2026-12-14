@@ -1,5 +1,7 @@
 # ショートカット・操作感改善 マイルストーン
 
+**ステータス:** In Progress
+
 > Generated: 2026-06-02
 
 **最終更新:** 2026-08-15
@@ -71,7 +73,7 @@ AEライクな操作感を目指しているが、ショートカット・キー
 ## 影響範囲
 
 - `ArtifactCore/include/UI/ShortcutBindings.ixx`  — enum拡張
-- `ArtifactCore/src/UI/ShortcutBindings.cppm` — デフォルト binding 追加
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm` — 矩形選択、レイヤー複製、重ね順
+- `ArtifactCore/src/UI/ShortcutBindings.cpp` — デフォルト binding 追加
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp` — 矩形選択、レイヤー複製、重ね順
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp` — Split
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp` — keyframes選択削除

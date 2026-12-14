@@ -1,5 +1,7 @@
 # Deferred UI Initialization / Lazy Load (2026-03-27)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **判定:** lazy dock／visible thumbnail warmup の基盤は実装済み。全 UI の遅延化と性能受入れは未完了。
 

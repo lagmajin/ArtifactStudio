@@ -93,9 +93,9 @@ B1/B3 は「キャッシュ判定前」に発生するため、**キャッシュ
 
 ## 6. 関連ファイル
 
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm` — `drawLayerForCompositionView` / `applySurfaceAndDraw` / `buildLayerSurfaceCacheKey`
-- `Artifact/src/Render/ArtifactIRenderer.cppm` — `readbackToImage` / `readbackToImageAsync`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm` — オフラインレンダパス（readback 多用、別スコープ）
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp` — `drawLayerForCompositionView` / `applySurfaceAndDraw` / `buildLayerSurfaceCacheKey`
+- `Artifact/src/Render/ArtifactIRenderer.cpp` — `readbackToImage` / `readbackToImageAsync`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp` — オフラインレンダパス（readback 多用、別スコープ）
 - `docs/analysis/REPORT_APP_PERF_BOTTLENECK_2026-06-16.md` — 既存 grep ベース調査（本報告の補完）
 
 ## 7. 注意

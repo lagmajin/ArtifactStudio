@@ -1,5 +1,7 @@
 # JS アニメーション出力 実現可能性レポート — 2026-06-16
 
+**最終更新:** 2026-06-18
+
 作成日: 2026-06-16
 目的: ArtifactStudio のソースコードを基にして、コンポジション / シェイプレイヤーを **Web 上の JS アニメーション形式** にエクスポートできるかを評価する。
 調査範囲: `Artifact/`, `ArtifactCore/`, `ArtifactPr/` の `.cppm` / `.ixx`。
@@ -8,7 +10,7 @@
 
 ## 1. TL;DR (要約)
 
-- **既存の SVG / CSS animation export は部分実装あり** (`ArtifactCore/src/IO/VectorExport.cppm`, 233 行)
+- **既存の SVG / CSS animation export は部分実装あり** (`ArtifactCore/src/IO/VectorExport.cpp`, 233 行)
 - **`ShapeLayer` ↔ `SVG` 双方向実装あり** (`ShapeLayer::toSvg / fromSvg`)
 - **ただし「フレームごとに SVG を書き出す SVG シーケンス」が主機能**。**JS アニメーション (Lottie / Three.js / GSAP / Web Animations API 等) の実装はゼロ**
 - **最も現実的な経路は SVG → Lottie の代替として SVG + CSS keyframes を使う方式**。これはすでに foundation あり。Phase 1 として着手可能
@@ -49,10 +51,10 @@
 | ファイル | 役割 | 評価 |
 |---|---|---|
 | `ArtifactCore/include/IO/VectorExport.ixx` | API 定義 | OK |
-| `ArtifactCore/src/IO/VectorExport.cppm` | **233 行実装**。`SvgFrameExporter` + `CssAnimationExporter` | **部分実装** |
+| `ArtifactCore/src/IO/VectorExport.cpp` | **233 行実装**。`SvgFrameExporter` + `CssAnimationExporter` | **部分実装** |
 | `ArtifactCore/src/Shape/ShapeLayer.cppm:687` | `ShapeLayer::toSvg()` / `fromSvg()` | **完全実装** (双方向) |
-| `ArtifactCore/src/Shape/ShapeGroup.cppm` | コンテナ | ベクター変換 OK |
-| `ArtifactCore/src/Shape/ShapePath.cppm` | パス (rect/ellipse/poly/star) | ベクター変換 OK |
+| `ArtifactCore/src/Shape/ShapeGroup.cpp` | コンテナ | ベクター変換 OK |
+| `ArtifactCore/src/Shape/ShapePath.cpp` | パス (rect/ellipse/poly/star) | ベクター変換 OK |
 
 ### 2.2 何が既に動くか
 
@@ -279,7 +281,7 @@ QString cssStr = CssAnimationExporter::generateCss(css, QSize(1920, 1080));
 
 ### 6.3 サブモジュール境界
 
-- `ArtifactCore/src/IO/VectorExport.cppm` は Core にあり直接編集可能
+- `ArtifactCore/src/IO/VectorExport.cpp` は Core にあり直接編集可能
 - `Artifact/` 側は Export ダイアログ統合のみ
 - `ArtifactWidgets` には触らない (明示依頼時のみ)
 - bump 手順は `.github/GIT_WORKFLOW_PARENT_CHILD.md` 準拠

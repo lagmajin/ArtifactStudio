@@ -43,7 +43,7 @@
 
 ### 1.2 現状（2026-09-07対応印）
 
-- `ArtifactCore/src/Asset/AssetManager.cppm` — 旧監査ではほぼ空のPImplスタブと判定していたが、現行コードではソース取得／解放、localize、version／health、decoded payload registry、snapshot復元を実装済み（runtime未確認）
+- `ArtifactCore/src/Asset/AssetManager.cpp` — 旧監査ではほぼ空のPImplスタブと判定していたが、現行コードではソース取得／解放、localize、version／health、decoded payload registry、snapshot復元を実装済み（runtime未確認）
 - `AssetImporter.cppm` / `AssetMetaFile.cppm` / `AssetDatabase.cppm` — import / meta / db のみ
 - `ArtifactAbstractLayer` 側に `sourcePath_` を保持する `ArtifactVideoLayer` / `ArtifactImageLayer` などは **それぞれが単独でロード**
 - **instance 概念なし**: 5 個の同じ image layer は 5 個の decode / 5 個の GPU texture upload
@@ -227,7 +227,7 @@
 ### 5.2 現状
 
 - `ArtifactTextLayer` は **text 内容（`text` プロパティ）はあるが**、時間変化の機構は無し
-- `ArtifactCore/src/Text/TextAnimator.cppm` は **glyph-level** アニメータ（位置 / 透明度 / scale）。文字列そのものの時間変化は別物
+- `ArtifactCore/src/Text/TextAnimator.cpp` は **glyph-level** アニメータ（位置 / 透明度 / scale）。文字列そのものの時間変化は別物
 - `setSourceText` / `getSourceText` API 不在
 - Timeline 上に text content track なし
 
@@ -290,7 +290,7 @@
 
 ### 6.3 設計の柱
 
-- `Artifact/src/Audio/ArtifactAudioScrubController.cppm` を新規追加
+- `Artifact/src/Audio/ArtifactAudioScrubController.cpp` を新規追加
   - `startScrub(sourceAudioFile, playheadFrame)`
   - `updateScrub(playheadFrame)` — 速度感で音量を調整
   - `stopScrub()`

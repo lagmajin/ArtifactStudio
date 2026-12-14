@@ -1,5 +1,7 @@
 # マイルストーン: アプリ層完成度向上
 
+**ステータス:** In Progress
+
 > 2026-03-20 作成
 
 **最終更新:** 2026-10-22
@@ -39,7 +41,7 @@ UI/UX やレンダリングパイプラインの新機能ではなく、**既に
 - [x] シグナル (editModeChanged, displayModeChanged, toolChanged)
 
 ### M-APP-3 ArtifactEffectService 実装 ✅（静的確認 2026-07-30）
-- `Artifact/include/Service/ArtifactEffectService.ixx` / `Artifact/src/Service/ArtifactEffectService.cppm`
+- `Artifact/include/Service/ArtifactEffectService.ixx` / `Artifact/src/Service/ArtifactEffectService.cpp`
 - [x] Effect factory、available effect 列挙
 - [x] レイヤー／Compositionへの追加・削除・enabled変更・並べ替え
 - [x] レイヤーEffectの複製とproperty更新
@@ -74,7 +76,7 @@ facade sliceと物理Audio device列挙・選択・設定永続化の公開契�
 ## Phase 2: Undo/Redo の穴埋め
 
 ### M-APP-6 AddLayerCommand / RemoveLayerCommand 実装 ✅
-- `Artifact/src/Undo/UndoManager.cppm`
+- `Artifact/src/Undo/UndoManager.cpp`
 - `SetPropertyCommand` と `MoveLayerCommand` は実装済み
 - [x] `AddLayerCommand::redo()` → `comp->appendLayerTop(layer)` / `appendLayerBottom(layer)`
 - [x] `AddLayerCommand::undo()` → `comp->removeLayer(layer->id())`
@@ -108,7 +110,7 @@ facade sliceと物理Audio device列挙・選択・設定永続化の公開契�
 ## Phase 4: エフェクトパイプライン接続
 
 ### M-APP-9 AbstractGeneratorEffector::apply() 実装
-- `Artifact/src/Generator/AbstractGeneratorEffector.cppm`
+- `Artifact/src/Generator/AbstractGeneratorEffector.cpp`
 - [x] legacy `Generator.Effector`の存廃決定 — **対象外／撤回**
 - [x] 現行`ArtifactAbstractEffect` generator群へのpreset / parameter移行 — **本契約では実施しない**
 - [x] 移行後に未使用stubを削除 — **対象外／撤回**
@@ -136,7 +138,7 @@ facade sliceと物理Audio device列挙・選択・設定永続化の公開契�
 - cycle／missing inputを含むruntime検証は未実施
 
 ### M-APP-11 PlaybackEngine::renderFrame() ✅（静的実装済み・runtime確認待ち）
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
 - [x] `generateCompositionThumbnail()` を介したcomposition canvas生成
 - [x] composition sizeへのpreview scalingとframe positionの一時切り替え・復元
 - [x] composition未提供／描画失敗時の明示的なpreview unavailable fallback
@@ -147,14 +149,14 @@ facade sliceと物理Audio device列挙・選択・設定永続化の公開契�
 ## Phase 5: データ/永続化層
 
 ### M-APP-12 PreCompose 時間変換 ✅（静的確認 2026-07-30）
-- `ArtifactCore/src/Composition/PreCompose.cppm`
+- `ArtifactCore/src/Composition/PreCompose.cpp`
 - [x] `convertTime()` → composition nesting hierarchyを使ったsource/target間変換
 - [x] `getRemappedTime()` / parent-child time helpers
 - [x] `unprecompose()` / `restorePrecompose()` → レイヤー復元処理
 - runtimeの複雑なnesting・undo/redo確認は未実施
 
 ### M-APP-13 VideoLayer::generateProxy() ✅（静的実装済み・runtime確認待ち）
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
 - [x] FFmpegプロセス呼び出しとquality別scale/H.264/AAC生成
 - [x] プロキシ生成・パス管理、batch/clear/has/info API
 - FFmpeg実行環境での生成・再生・失敗時cleanupは未検証
@@ -178,7 +180,7 @@ facade sliceと物理Audio device列挙・選択・設定永続化の公開契�
 - 優先度: 低い (サードパーティ効果の互換性)
 
 ### M-APP-16 ArtifactWebBridge 完成 ✅
-- `Artifact/src/Widgets/WebUI/ArtifactWebBridge.cppm`
+- `Artifact/src/Widgets/WebUI/ArtifactWebBridge.cpp`
 - [x] `selectLayer()` の LayerID構築とProjectService選択経路
 - [x] selected layer限定のeffect ID / display nameルックアップ
 - [x] JSON scalar / array / objectの型を保持したeffect property更新

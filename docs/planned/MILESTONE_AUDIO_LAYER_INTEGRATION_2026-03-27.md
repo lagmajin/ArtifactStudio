@@ -1,5 +1,7 @@
 # マイルストーン: オーディオレイヤー統合
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-12-09
 
 ## Update 2026-12-09 — Preserve Pitch / Pitch Shift（オーディオレイヤー拡充 第2弾）
@@ -35,13 +37,13 @@ Feature Expansion 側で「音声を制作能力として増やす」と定義�
 
 ## Scope
 
-- `Artifact/src/Layer/ArtifactAudioLayer.cppm`
+- `Artifact/src/Layer/ArtifactAudioLayer.cpp`
 - `Artifact/include/Layer/ArtifactAudioLayer.ixx`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
-- 必要に応じて `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- 必要に応じて `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
+- 必要に応じて `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- 必要に応じて `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cpp`
 
 ## Non-Goals
 

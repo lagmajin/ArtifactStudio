@@ -1,5 +1,7 @@
 # Debug Render Harness Report Template
 
+**最終更新:** 2026-06-04
+
 This template is the text-first report shape for smoke captures and failure bundles.
 
 Keep it short, copyable, and consistent across particle / video / blend / overlay scenes.

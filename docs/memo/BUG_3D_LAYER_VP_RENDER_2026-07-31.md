@@ -1,5 +1,7 @@
 # 3DレイヤーがVPに正常に描画されない不具合 調査メモ
 
+**最終更新:** 2026-08-06
+
 **日付**: 2026-07-31
 **状態**: 調査中 — 2026-08-04 追記で「フレームギズモは出る / メッシュ本体が不可視」に絞り込み。原因は MeshRenderer（三角形パイプライン）側、とくにバックフェイスカリングの巻き順不一致を最有力候補とする。
 
@@ -105,7 +107,7 @@ outcome の種類:
 
 ### MeshRenderer PSO 調査結果（2026-08-04 深掘り）
 
-`ArtifactCore/src/Graphics/MeshRenderer.cppm` を確認:
+`ArtifactCore/src/Graphics/MeshRenderer.cpp` を確認:
 
 1. **PSO に `RasterizerState.CullMode` が一切設定されていない（最重要）**
    - `createPSO()` (L870-1009) で CullMode / RasterizerState / FrontCounterClockwise を一度も設定せず。

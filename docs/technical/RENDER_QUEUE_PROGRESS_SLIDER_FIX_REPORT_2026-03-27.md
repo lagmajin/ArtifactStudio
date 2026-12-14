@@ -56,7 +56,7 @@
 
 ### 2.1 BUG-007: handleJobProgressChanged の 2 重コールバック修正
 
-**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cppm`  
+**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cpp`  
 **行番号:** 1434-1438
 
 #### 修正前
@@ -93,7 +93,7 @@ void handleJobProgressChanged(int index, int progress) {
 
 ### 2.2 BUG-002: setJobCompleted の順序変更
 
-**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cppm`  
+**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cpp`  
 **行番号:** 701-708
 
 #### 修正前
@@ -136,7 +136,7 @@ void setJobCompleted(int index) {
 
 ### 2.3 BUG-005: duplicateRenderQueueAt で jobProgressChanged 発火
 
-**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cppm`  
+**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cpp`  
 **行番号:** 1639-1652
 
 #### 修正前
@@ -180,7 +180,7 @@ void ArtifactRenderQueueService::duplicateRenderQueueAt(int index)
 
 ### 2.4 BUG-004: setJobFailed で progress リセット追加
 
-**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cppm`  
+**ファイル:** `Artifact/src/Render/ArtifactRenderQueueService.cpp`  
 **行番号:** 710-718
 
 #### 修正前
@@ -322,10 +322,10 @@ void setJobFailed(int index, const QString& message) {
 
 | ファイル | 修正箇所 | 行数 |
 |---------|---------|------|
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | `handleJobProgressChanged` | 1434-1438 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | `setJobCompleted` | 701-708 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | `duplicateRenderQueueAt` | 1639-1652 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | `setJobFailed` | 710-718 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | `handleJobProgressChanged` | 1434-1438 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | `setJobCompleted` | 701-708 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | `duplicateRenderQueueAt` | 1639-1652 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | `setJobFailed` | 710-718 |
 
 ### 修正コードの差分
 

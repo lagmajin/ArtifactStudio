@@ -39,7 +39,7 @@ mask を切らなくても effect 単体で範囲指定できる導線を先に�
 
 ### ★★★ 問題 2: エフェクトスタックの管理不足
 
-**場所:** `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
+**場所:** `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
 
 **問題:**
 - エフェクトの順序変更が困難
@@ -450,8 +450,8 @@ mask を切らなくても effect 単体で範囲指定できる導線を先に�
 
 ## 関連ドキュメント
 
-- `docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md` - GPU エフェクト対等
-- `docs/planned/MILESTONE_COLOR_CORRECTION_2026-03-27.md` - カラーコレクション
+- `docs/archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md` - GPU エフェクト対等
+- `docs/archived/MILESTONE_COLOR_CORRECTION_2026-03-27.md` - カラーコレクション
 - `docs/planned/MILESTONE_PLUGIN_SYSTEM_2026-03-28.md` - プラグインシステム
 
 ---

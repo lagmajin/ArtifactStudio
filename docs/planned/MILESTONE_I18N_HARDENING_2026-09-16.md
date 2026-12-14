@@ -1,5 +1,7 @@
 # MILESTONE: 翻訳システム作り込み (i18n Hardening)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-18
 
 前段 `MILESTONE_I18N_IMPLEMENTATION.md`（2026-08-15）の続編。エンジン統合は済んだが、
@@ -234,9 +236,9 @@ P0-2 ステータス: **対象4ファイル + RenderMenu（bonus）を完了**�
 | P0-1 | `tools/i18n/audit_translations.py`、`.github/workflows/i18n-check.yml` |
 | P0-2 | `Artifact/src/Widgets/Menu/*.cppm`、`Artifact/src/Widgets/Dialog/*.cppm`、`Artifact/translations/{en,ja}.json`、`Artifact/{src,include}/Translation/TranslationManager.*` |
 | P1-1 | `ArtifactCore/{include/Utils/Localization.ixx,src/Localization/Localization.cppm}`、設定ダイアログ、`Event.Bus` 系 |
-| P1-2 | `Artifact/src/AppMain.cppm` |
-| P1-3 | `ArtifactCore/src/Localization/Localization.cppm`、各ロケールJSON |
-| P2-1 | `ArtifactCore/src/Localization/Localization.cppm` |
+| P1-2 | `Artifact/src/AppMain.cpp` |
+| P1-3 | `ArtifactCore/src/Localization/Localization.cpp`、各ロケールJSON |
+| P2-1 | `ArtifactCore/src/Localization/Localization.cpp` |
 | P2-2 | `tools/i18n/audit_translations.py`、各ロケールJSON |
 | P2-3 | `ArtifactCore/include/Localization/LocaleFormatting.ixx`、各表示呼出し側 |
 

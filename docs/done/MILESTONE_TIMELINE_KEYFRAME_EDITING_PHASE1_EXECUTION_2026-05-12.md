@@ -1,5 +1,7 @@
 # Timeline Keyframe Editing - Phase 1 Execution
 
+**最終更新:** 2026-06-20
+
 **Date**: 2026-05-12
 
 **Source**: [`MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md`](./MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md)
@@ -54,7 +56,7 @@ selected layer の keyframe を timeline 上で見えるようにする。
 2. `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 3. `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
 4. `Artifact/src/Widgets/Timeline/ArtifactTimelineScene.cppm`
-5. `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+5. `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 
 ---
 

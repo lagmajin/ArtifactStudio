@@ -1,5 +1,7 @@
 # SoftBody GPU UV Deformation Progress
 
+**最終更新:** 2026-07-20
+
 > 2026-07-20
 
 `SoftBodyUVVertex` を GPU vertex stage で読むための独立 shader contract を追加した。

@@ -5,7 +5,7 @@
 **ステータス:** Draft
 **関連:**
 - `ArtifactCore/include/Audio/AudioAnalyzer.ixx`
-- `ArtifactCore/src/Audio/AudioAnalyzer.cppm`
+- `ArtifactCore/src/Audio/AudioAnalyzer.cpp`
 - `docs/planned/MILESTONE_MARKER_FOUNDATION_2026-06-16.md`
 - `docs/planned/MILESTONE_FRAME_BY_FRAME_ANIMATION_2026-07-03.md`
 

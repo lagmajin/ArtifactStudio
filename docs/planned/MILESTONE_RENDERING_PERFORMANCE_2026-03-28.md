@@ -1,5 +1,7 @@
 # レンダリング性能改善 Milestone
 
+**最終更新:** 2026-08-16
+
 **作成日:** 2026-03-28
 **更新日:** 2026-08-15
 **ステータス:** 性能基盤は大部分実装済み、数値目標と実機受入れは未完了
@@ -23,7 +25,7 @@
 
 ### ✅ ギズモ描画最適化（Phase 2）
 
-**実装場所:** `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+**実装場所:** `Artifact/src/Render/PrimitiveRenderer2D.cpp`
 
 **実装内容:**
 - `drawSolidCircle()` 新関数を実装（32 セグメントのファン状三角形）
@@ -60,8 +62,8 @@
 
 **実装場所:**
 - `ArtifactCore/include/Video/FFMpegEncoder.ixx`
-- `ArtifactCore/src/Image/FFmpegEncoder.cppm`
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+- `ArtifactCore/src/Image/FFmpegEncoder.cpp`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 
 **実装内容:**
 - `FFmpegEncoder` に `QImage` 直受けの高速経路を追加
@@ -92,7 +94,7 @@
 
 **実装場所:**
 - `ArtifactCore/include/UI/InputOperator.ixx`
-- `ArtifactCore/src/UI/InputOperator.cppm`
+- `ArtifactCore/src/UI/InputOperator.cpp`
 
 **実装内容:**
 - Widget 別キーマップ
@@ -118,7 +120,7 @@
 
 ### ★★ 問題 3: CompositionRenderController のシグナルストーム
 
-**場所:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**場所:** `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 **問題:**
 - プロパティ 1 回の変更で 2〜3 回のフルレンダリング

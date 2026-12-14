@@ -1,5 +1,7 @@
 # MILESTONE: 3D Viewport & Rendering Production Hardening
 
+**ステータス:** In Progress
+
 **日付**: 2026-08-15
 **最終更新:** 2026-09-21
 **現状**: 2D Gizmo と 3D Axis／Projected Frame Gizmo の描画・ヒットテスト・ドラッグ経路は実装済み。RayTracing は mesh の vertex/index buffer、content hash、BLAS create/update、TLAS build に加え、warmup 用 ray-generation／miss／closest-hit shader、PSO、SBT、出力 UAV、`TraceRays()` dispatch まで Core に実装されている。ただし最終描画／lighting 連携と実ジオメトリ用 shader 契約は未確認。CPU レイトレーサーは動いているがエディタ未接続。Volume レンダリングは CPU のみ。照明は shadow map の生成／SRV 接続まで部分実装で、全面的な寄与は未確認。DOF はカメラパラメータと shader 資産が存在するが Diligent の DOF pass は未統合。
@@ -462,13 +464,13 @@ Wicked Engine の DOF シェーダー資産（8 compute shader）を Diligent �
 |-------|---------|---------|
 | P1 | 新規 `Artifact/include/Widgets/Render/ArtifactProjectedFrameGizmo.ixx` | Frame Gizmo クラス |
 | P1 | 新規 `Artifact/src/Widgets/Render/ArtifactProjectedFrameGizmo.cppm` | 交差・ドラッグ変換実装 |
-| P1 | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | Frame Gizmo ハンドラ統合 |
+| P1 | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | Frame Gizmo ハンドラ統合 |
 | P1 | `Artifact/include/UI/GizmoMode.ixx` | 空→enum定義 |
-| P2 | `ArtifactCore/src/Render/GPURayTracer.cppm` | BLAS ジオメトリ投入 + TLAS 構築 |
+| P2 | `ArtifactCore/src/Render/GPURayTracer.cpp` | BLAS ジオメトリ投入 + TLAS 構築 |
 | P2 | `ArtifactCore/src/Render/Shaders/RayTrace.hlsl` | ray-gen/closest-hit/miss 実装 |
-| P3 | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 照明データ収集 + Ground Grid 描画 |
+| P3 | `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 照明データ収集 + Ground Grid 描画 |
 | P4 | 新規 `Artifact/shaders/volumeRenderCS.hlsl` | Volume レイマーチング |
-| P4 | `ArtifactCore/src/Render/VolumeRenderer.cppm` | GPU パス追加 |
+| P4 | `ArtifactCore/src/Render/VolumeRenderer.cpp` | GPU パス追加 |
 | P4 | 新規 `Artifact/src/Render/DepthOfFieldPass.cppm` | DOF compute chain |
 
 ## 優先度・工数

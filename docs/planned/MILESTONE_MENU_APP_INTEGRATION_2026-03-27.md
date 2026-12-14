@@ -1,5 +1,7 @@
 # Menu to App Integration Milestone
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -22,15 +24,15 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/Menu/ArtifactFileMenu.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactCompositionMenu.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactRenderMenu.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cppm`
+- `Artifact/src/Widgets/Menu/ArtifactFileMenu.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactCompositionMenu.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactEditMenu.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactRenderMenu.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cpp`
 - `Artifact/src/Widgets/Menu/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 - `Artifact/src/Service/*`
 
 ## Non-Goals

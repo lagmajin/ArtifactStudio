@@ -1,5 +1,7 @@
 # Long-Running Render Issues Report - 2026-04-29
 
+**最終更新:** 2026-04-30
+
 ## 1. Mask + Blend single-color fill
 
 ### Status
@@ -11,10 +13,10 @@
 - That breaks premultiplied RGBA consistency and can show up as flat or solid-color fills once the GPU blend path composites the surface.
 
 ### Fixed / aligned paths
-- `Artifact/src/Mask/LayerMask.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
-- `Artifact/src/Render/ShaderManager.cppm`
+- `Artifact/src/Mask/LayerMask.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
+- `Artifact/src/Render/ShaderManager.cpp`
 
 ### Notes
 - The fix was applied at the source of the mask / matte application rather than disabling GPU blending.

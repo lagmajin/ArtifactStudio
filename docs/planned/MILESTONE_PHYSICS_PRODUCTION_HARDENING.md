@@ -1,5 +1,9 @@
 # MILESTONE: Physics/Simulation Production Hardening
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 **日付**: 2026-08-04
 **現状**: 8 ソルバーすべてプロトタイプ品質（平均 45%）。MPM と SoftBody は `PhysicsSystem` 経由で layer 統合済み。他は孤立。
 **目標**: MPM + SoftBody を最初の production-ready ソルバーにし、Boids + Fluid + Pyro を後続で GPU 加速 + レンダリング統合する。
@@ -29,7 +33,7 @@
 
 ### 1.1 GPU Compute バックエンド
 
-`ArtifactCore/src/Physics/MpmSolver2D.cppm` を GPU 対応化。現行の CPU `stepOnce()` と並行して GPU パスを追加する。
+`ArtifactCore/src/Physics/MpmSolver2D.cpp` を GPU 対応化。現行の CPU `stepOnce()` と並行して GPU パスを追加する。
 
 ```cpp
 // 追加する enum
@@ -224,18 +228,18 @@ struct SpatialHashGrid {
 
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
-| P1 | `ArtifactCore/src/Physics/MpmSolver2D.cppm` | GPU backend 追加 |
+| P1 | `ArtifactCore/src/Physics/MpmSolver2D.cpp` | GPU backend 追加 |
 | P1 | `ArtifactCore/include/Physics/MpmSolver2D.ixx` | `MpmBackend` enum, GPU メソッド宣言 |
 | P1 | 新規 `ArtifactCore/src/Graphics/MpmCompute.hlsl` | P2G/Grid/G2P compute shaders |
 | P1 | 新規 `ArtifactRenderer/src/GPUParticleRenderer.*` | 点群レンダリングパス |
 | P1 | 新規 `Artifact/src/Widgets/Physics/MpmLayerDialog.*` | MPM Layer 作成 UI |
 | P2 | `ArtifactCore/src/Physics/SoftBodySolver.cppm` | 固定ステップ、frame cache、spatial hash grid |
 | P2 | 新規 `ArtifactCore/src/Graphics/SoftBodyDeformCS.hlsl` | テクスチャ変形 compute shader |
-| P3 | `ArtifactCore/src/Physics/FluidSolver2D.cppm` | GPU pressure solve, texture output |
+| P3 | `ArtifactCore/src/Physics/FluidSolver2D.cpp` | GPU pressure solve, texture output |
 | P3 | `ArtifactCore/src/Crowd/BoidsSwarmSystem.ixx` | `BoidsComputeInterface` 抽象化 |
 | P3 | 新規 `Artifact/src/Widgets/Physics/BoidsLayerDialog.*` | Boids Layer 作成 UI |
-| P4 | `ArtifactCore/src/Simulation/PyroSimulation.cppm` | GPU backend 実装 |
-| P4 | `ArtifactCore/src/Physics/SandSim2D.cppm` | PhysicsSystem 統合 |
+| P4 | `ArtifactCore/src/Simulation/PyroSimulation.cpp` | GPU backend 実装 |
+| P4 | `ArtifactCore/src/Physics/SandSim2D.cpp` | PhysicsSystem 統合 |
 | P4 | 新規 `Artifact/src/Widgets/Physics/SandPaintTool.*` | Sand ペイントツール |
 | P5 | `tests/physics/` | 全ソルバーのユニットテスト |
 

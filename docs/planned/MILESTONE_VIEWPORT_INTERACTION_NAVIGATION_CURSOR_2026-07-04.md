@@ -2,6 +2,8 @@
 
 # MILESTONE: Viewport Interaction / Navigation / 3D Cursor - 2026-07-04
 
+**最終更新:** 2026-11-10
+
 **ステータス:** In Progress
 
 作成日: 2026-07-04  
@@ -329,4 +331,4 @@ Phase 1-2 で C4D 的な触りやすさを先に成立させ、Phase 3-5 で Ble
 
 一方、仕様全体としては、cursor-under-point を共通 Point of Interest とする厳密な orbit / dolly 契約、pivot source / orbit source selector、surface snap、複数 viewport ごとの独立状態、3D Cursor の完全な project persistence、Phase 4〜5 の creation / snap 統合は確認できない。既存コードにある view-cube の 3D orientation や Work Cursor は、これら全要件の完了証拠とは分けて扱う。本マイルストーンは「ナビゲーション、preview-only、Frame、Work Cursor の基礎は実装済み、統合契約と高度な cursor workflow は未完了」と判定する。
 
-確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`。ビルド・実機操作による動作確認は未実施。

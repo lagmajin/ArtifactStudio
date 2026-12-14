@@ -27,7 +27,7 @@
 
 ### ★★★ 問題 1: 保存中のクラッシュ対策不足
 
-**場所:** `Artifact/src/Project/ArtifactProject.cppm`
+**場所:** `Artifact/src/Project/ArtifactProject.cpp`
 
 **問題:**
 - 保存中にクラッシュするとファイルが破損
@@ -61,7 +61,7 @@
 
 ### ★★ 問題 3: 参照切れの検出不足
 
-**場所:** `Artifact/src/Project/ArtifactProjectImporter.cppm`
+**場所:** `Artifact/src/Project/ArtifactProjectImporter.cpp`
 
 **問題:**
 - アセットへの参照が切れても検出されない
@@ -108,7 +108,7 @@
 
 ### ★ 問題 6: メタデータの不足
 
-**場所:** `Artifact/src/Project/ArtifactProject.cppm`
+**場所:** `Artifact/src/Project/ArtifactProject.cpp`
 
 **問題:**
 - 作成日時、更新日時の記録がない

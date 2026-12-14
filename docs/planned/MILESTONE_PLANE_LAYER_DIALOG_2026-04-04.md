@@ -52,7 +52,7 @@
 
 | ファイル | 変更種別 |
 |---------|---------|
-| `Artifact/src/Widgets/Dialog/CreatePlaneLayerDialog.cppm` | 大規模改修 |
+| `Artifact/src/Widgets/Dialog/CreatePlaneLayerDialog.cpp` | 大規模改修 |
 | `Artifact/include/Widgets/Dialog/CreatePlaneLayerDialog.ixx` | 変更なし（API 維持） |
 
 ## 優先度

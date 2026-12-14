@@ -1,5 +1,7 @@
 # Critical Render / Media Stability Issues
 
+**最終更新:** 2026-07-09
+
 **Date:** 2026-04-30  
 **Status:** Open  
 **Severity:** Critical  
@@ -50,7 +52,7 @@ Current diagnostics:
 - `docs/bugs/PARTICLE_LAYER_STATUS_AND_ISSUES_2026-03-27.md`
 - `Artifact/docs/MILESTONE_PARTICLE_RENDER_PATH_STABILIZATION_2026-04-21.md`
 - `Artifact/docs/MILESTONE_PARTICLE_LAYER_3D_MIGRATION_2026-03-25.md`
-- `docs/planned/RENDER_BOUNDARY_CHANGE_SAFETY_CHECKLIST_2026-04-21.md`
+- `docs/technical/RENDER_BOUNDARY_CHANGE_SAFETY_CHECKLIST_2026-04-21.md`
 
 ### Countermeasures
 
@@ -162,7 +164,7 @@ The composition render controller also retries failed non-Normal blends with `No
 ### Existing References
 
 - `docs/planned/MILESTONE_GPU_LAYER_BLEND_COMPUTE_2026-03-21.md`
-- `docs/planned/RENDER_BOUNDARY_CHANGE_SAFETY_CHECKLIST_2026-04-21.md`
+- `docs/technical/RENDER_BOUNDARY_CHANGE_SAFETY_CHECKLIST_2026-04-21.md`
 - `docs/technical/DX12_VULKAN_PARITY_MEMO_2026-05-07.md`
 - `docs/bugs/BUG_PLANE_LAYER_GPU_BLEND_ON_2026-05-16.md`
 

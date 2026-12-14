@@ -1,13 +1,17 @@
 # Milestone M-PR-STYLE-1: ArtifactPr Style 違反修正
 
+**ステータス:** Not Started
+
+**最終更新:** 2026-07-25
+
 | 項目 | 値 |
 |---|---|
 | Status | **ready to implement** |
 | Owner | (TBD) |
 | Target phase | Phase A-0 (1〜2 day) |
-| Subsystem | `ArtifactPr/src/ArtifactPrMainWindow.cppm`, `ArtifactPr/src/VideoPlayerWidget.cppm` |
+| Subsystem | `ArtifactPr/src/ArtifactPrMainWindow.cpp`, `ArtifactPr/src/VideoPlayerWidget.cpp` |
 | Created | 2026-06-16 |
-| Related | `REPORT_ARTIFACT_PR_IMPLEMENTABILITY_2026-06-16.md` / AGENTS.md / `Artifact/src/Widgets/CommonStyle.cppm` |
+| Related | `REPORT_ARTIFACT_PR_IMPLEMENTABILITY_2026-06-16.md` / AGENTS.md / `Artifact/src/Widgets/CommonStyle.cpp` |
 | Supersedes | (なし) |
 | Touches submodule | `ArtifactPr` のみ |
 
@@ -26,8 +30,8 @@
 
 | ファイル | 内容 |
 |---|---|
-| `Artifact/src/Widgets/CommonStyle.cppm` | QProxyStyle + Fusion ベース。`polish(QWidget*)` / `polish(QPalette*)` で全 widget を統一 |
-| `Artifact/src/Widgets/Dock/DockGlowStyle.cppm` | QProxyStyle で Dock の見た目調整 |
+| `Artifact/src/Widgets/CommonStyle.cpp` | QProxyStyle + Fusion ベース。`polish(QWidget*)` / `polish(QPalette*)` で全 widget を統一 |
+| `Artifact/src/Widgets/Dock/DockGlowStyle.cpp` | QProxyStyle で Dock の見た目調整 |
 | `ArtifactCore::currentDCCTheme()` | theme token を返す (color / borderColor / ...) |
 
 → **`ArtifactPr` でも `ArtifactCommonStyle` を `QApplication::setStyle()` で適用すれば、26 箇所の大部分が自動解決** する。
@@ -186,7 +190,7 @@ return QProxyStyle::drawControl(element, option, painter, widget);
 | タスク | 完了条件 |
 |---|---|
 | `ArtifactPr/src/main.cpp` で `QApplication::setStyle(new Artifact::ArtifactCommonStyle(...))` を追加 | 起動時に QProxyStyle が適用される |
-| `ArtifactPr/src/ArtifactPrMainWindow.cppm` の `setStyleSheet(QStringLiteral("ads::CDockWidget..."))` を **削除** し、`DockStyleManager::applyTheme(dockManager, theme())` に置換 | dockManager 違反が解消 |
+| `ArtifactPr/src/ArtifactPrMainWindow.cpp` の `setStyleSheet(QStringLiteral("ads::CDockWidget..."))` を **削除** し、`DockStyleManager::applyTheme(dockManager, theme())` に置換 | dockManager 違反が解消 |
 | `ArtifactCore::initDCCTheme(ArtifactCore::DCCTheme::Dark)` を main.cpp で呼ぶ | theme token が有効 |
 
 **触るファイル**:
@@ -202,8 +206,8 @@ return QProxyStyle::drawControl(element, option, painter, widget);
 | 既存テスト / ビルドが pass | CI green |
 
 **触るファイル**:
-- `ArtifactPr/src/ArtifactPrMainWindow.cppm` (19 箇所削除)
-- `ArtifactPr/src/VideoPlayerWidget.cppm` (1 箇所削除)
+- `ArtifactPr/src/ArtifactPrMainWindow.cpp` (19 箇所削除)
+- `ArtifactPr/src/VideoPlayerWidget.cpp` (1 箇所削除)
 
 ### 4.3 Phase 3: 半自動置換 (Day 2 午前)
 
@@ -214,7 +218,7 @@ return QProxyStyle::drawControl(element, option, painter, widget);
 | 既存 6 件の見た目確認 (volume slider / zoom slider / reverse check 等) | 全 widget の表示が既存と同等 |
 
 **触るファイル**:
-- `Artifact/src/Widgets/CommonStyle.cppm` (drawControl 拡張)
+- `Artifact/src/Widgets/CommonStyle.cpp` (drawControl 拡張)
 - `ArtifactPr/src/ArtifactPrMainWindow.cppm:702` (setProperty 化)
 - 残り 5 件の個別 palette / property 設定
 
@@ -235,7 +239,7 @@ return QProxyStyle::drawControl(element, option, painter, widget);
 
 | milestone / コード | 接続 |
 |---|---|
-| `Artifact/src/Widgets/CommonStyle.cppm` | **直接流用**。QProxyStyle + Fusion |
+| `Artifact/src/Widgets/CommonStyle.cpp` | **直接流用**。QProxyStyle + Fusion |
 | `ArtifactCore::currentDCCTheme()` | **直接流用**。theme token の source of truth |
 | `Artifact/src/Widgets/Dock/DockStyleManager.cppm:200` | 既存パターン。`QString()` でクリア + `applyTheme()` |
 | `MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-05-12` | diagnostics 文法と整合 |
@@ -306,9 +310,9 @@ widget->setStyleSheet("background-color: #2a2a2a; color: white;");
 | ファイル | 変更内容 |
 |---|---|
 | `ArtifactPr/src/main.cpp` | QApplication::setStyle() 追加 |
-| `ArtifactPr/src/ArtifactPrMainWindow.cppm` | 26 箇所中 25 箇所の setStyleSheet 削除 + property / palette 置換 |
+| `ArtifactPr/src/ArtifactPrMainWindow.cpp` | 26 箇所中 25 箇所の setStyleSheet 削除 + property / palette 置換 |
 | `ArtifactPr/src/VideoPlayerWidget.cppm:23` | 1 箇所の setStyleSheet 削除 + palette 化 |
-| `Artifact/src/Widgets/CommonStyle.cppm` | `drawControl(CE_PushButtonLabel, ...)` で `artifactAccentColor` property ハンドラ追加 |
+| `Artifact/src/Widgets/CommonStyle.cpp` | `drawControl(CE_PushButtonLabel, ...)` で `artifactAccentColor` property ハンドラ追加 |
 | `ArtifactPr/include/AppTheme.ixx` | 新規。theme override property の宣言 |
 
 ### 9.2 新規
@@ -316,7 +320,7 @@ widget->setStyleSheet("background-color: #2a2a2a; color: white;");
 | ファイル | 役割 |
 |---|---|
 | `ArtifactPr/include/AppTheme.ixx` | theme override property / helper |
-| `ArtifactPr/src/AppTheme.cppm` | 同上 実装 |
+| `ArtifactPr/src/AppTheme.cpp` | 同上 実装 |
 | `ArtifactPr/tests/StyleRemediationTest.cpp` | artifactAccentColor / theme override 検証 |
 
 ### 9.3 触らない

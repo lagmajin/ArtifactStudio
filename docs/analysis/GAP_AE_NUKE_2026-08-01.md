@@ -292,7 +292,7 @@
 
 ## 追補 2026-09-10: シェイプ再評価（20%→60%）
 
-再棚卸し根拠: `Artifact/include/Layer/ArtifactShapeLayer.ixx`(375行)、`Artifact/src/Layer/ArtifactShapeLayer.cppm`(7572行)、`ArtifactCore/include/Shape/`(8ファイル)、Solo View分割モジュール(`LayerEditorShape*`)、メインVP(`ArtifactCompositionRenderController.cppm`/`ArtifactCompositionRenderOverlay.cppm`)、`AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md:328-329`。
+再棚卸し根拠: `Artifact/include/Layer/ArtifactShapeLayer.ixx`(375行)、`Artifact/src/Layer/ArtifactShapeLayer.cpp`(7572行)、`ArtifactCore/include/Shape/`(8ファイル)、Solo View分割モジュール(`LayerEditorShape*`)、メインVP(`ArtifactCompositionRenderController.cppm`/`ArtifactCompositionRenderOverlay.cppm`)、`AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md:328-329`。
 
 ### 実装済み（AE対比で加点）
 - プリミティブ7種(Rect/Ellipse/Star/Polygon/Line/Triangle/Square)、fill単色+2色gradient(Linear/Radial/Conic)、stroke(幅/cap/join/align/dash/dashOffset/taper/gradient)、fillRule(Winding/EvenOdd)

@@ -70,7 +70,7 @@
 - `Artifact/include/Project/ArtifactProjectExporter.ixx` または新規 `ArtifactFontInventoryReporter`
 - `Artifact/include/Layer/ArtifactTextLayer.ixx`（使用フォント列挙は既存 fontFamily を利用）
 - `Artifact/include/Layer/ArtifactShapeLayer.ixx` / `ShapeLayer.ixx`（テキスト化シェイプのフォント）
-- `Artifact/src/Widgets/Menu/ArtifactFileMenu.cppm`（Export > Font Usage Report メニュー）
+- `Artifact/src/Widgets/Menu/ArtifactFileMenu.cpp`（Export > Font Usage Report メニュー）
 - ライセンスレジストリ: `ArtifactCore/include/Font/FontLicenseRegistry.ixx`（新規想定）
 
 ## Phases
@@ -158,9 +158,9 @@ family → ライセンス情報の紐付けを管理する。
 - `Artifact/include/Layer/ArtifactTextLayer.ixx`（`fontFamily()`）
 - `ArtifactCore/include/Font/FreeFont.ixx`（`FontManager`）
 - `ArtifactCore/include/Font/FontDescriptor.ixx`
-- `ArtifactCore/src/Text/GlyphAtlas.cppm`（`QRawFont::fromFont`）
+- `ArtifactCore/src/Text/GlyphAtlas.cpp`（`QRawFont::fromFont`）
 - `Artifact/include/Project/ArtifactProjectExporter.ixx`
-- `Artifact/src/Widgets/Menu/ArtifactFileMenu.cppm`
+- `Artifact/src/Widgets/Menu/ArtifactFileMenu.cpp`
 - `ArtifactCore/include/Font/FontLicenseRegistry.ixx`（新規想定）
 
 ## Validation Checklist

@@ -1,5 +1,7 @@
 # Text Layer Inline Editing Phase 1 Completion Note (2026-06-25)
 
+**最終更新:** 2026-06-25
+
 `M-CE-TEXT-1` の Phase 1 に相当する edit mode / commit flow は、既存の Composition Editor 実装で成立している。
 
 ## What exists now

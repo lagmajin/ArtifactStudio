@@ -1,20 +1,22 @@
 # CompositeEditor パフォーマンス調査レポート — 2026-04-11
 
+**最終更新:** 2026-04-13
+
 ## 概要
 
 CompositeEditor 周りの操作（マウス操作、ズーム、パン、レイヤー選択、プロパティ変更）が異常に遅い問題について、
 レンダリングパイプライン全体を4カテゴリに分けて調査を行った。
 
 **調査対象ファイル:**
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — レンダリング制御（4000行超）
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` — エディタ UI
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm` — ウィジェット入力処理
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm` — ギズモ操作
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm` — GPU 2D プリミティブ描画
-- `Artifact/src/Render/ArtifactIRenderer.cppm` — レンダラーファサード
-- `Artifact/src/Render/ShaderManager.cppm` — シェーダー管理
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm` — レイヤーモデル
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm` — コンポジションモデル
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — レンダリング制御（4000行超）
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` — エディタ UI
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp` — ウィジェット入力処理
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp` — ギズモ操作
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp` — GPU 2D プリミティブ描画
+- `Artifact/src/Render/ArtifactIRenderer.cpp` — レンダラーファサード
+- `Artifact/src/Render/ShaderManager.cpp` — シェーダー管理
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp` — レイヤーモデル
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp` — コンポジションモデル
 
 ---
 

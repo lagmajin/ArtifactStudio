@@ -1,5 +1,7 @@
 # マイルストーン: Asset Browser Navigator / Search / Presentation Surface
 
+**ステータス:** In Progress
+
 > 2026-04-03 作成
 
 **最終更新:** 2026-08-15
@@ -44,10 +46,10 @@ Unity 風の操作感を参考にしつつ、Artifact の既存の project / tim
 
 ## 現状資産
 
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
-- `Artifact/src/Asset/AssetDirectoryModel.cppm`
-- `Artifact/src/Asset/AssetMenuModel.cppm`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
+- `Artifact/src/Asset/AssetDirectoryModel.cpp`
+- `Artifact/src/Asset/AssetMenuModel.cpp`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 - `docs/planned/MILESTONE_ASSET_BROWSER_SEQUENCE_GROUPING_2026-03-31.md`
 - `docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md`

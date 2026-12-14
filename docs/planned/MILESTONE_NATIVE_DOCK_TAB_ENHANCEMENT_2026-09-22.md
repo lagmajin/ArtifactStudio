@@ -17,7 +17,7 @@
 - QADS の公式説明には、タブが多い場合のタブメニュー、ドック領域単位のドラッグ、フローティング領域内へのドッキング、キャンセル可能なドラッグ、挿入順を示すプレビューがある。これらは比較対象であり、全機能を同時に移植する要求ではない。
 - Visual Studio の公式ドキュメントでは、タブ配置は `Set tab layout` で **Top / Left / Right** を選べる（下端は無い）。タブ関連の公式機能には、複数行タブとピン留めタブの別行表示、タブドロップダウンでの非表示タブのイタリック表示、タブの色分け、閉じたタブの復元、プレビュータブ、未保存マーク（大きいドット）がある。このうちドックパネルのタブへ適用するのは**配置・複数行・ピン行・一覧表示・復元**であり、プレビュータブとプロジェクト基準の色分けはドキュメント専用のため対象外とする。未保存マークは M5 の対象外とし、コンポジションに 1 対 1 で対応するタブに限った例外として M6 で扱う。
 - 現行 Native の chrome 描画はタブバー上端を前提にしている。`DockTabBar::paintEvent` の選択タブ contour は下辺を開けて描き、`DockTabSurface::paintEvent` の `contentTop` は `tabBar()->geometry().bottom() + 1` を基準に外枠を組み立てる。タブ一覧ボタンは `Qt::TopRightCorner` に固定されている。下端配置はこの 3 箇所の反転を伴う。
-- タイムライン系のドックはコンポジション単位で生成される。`timeline::<compositionId>`、`dopesheet::<compositionId>`、`animation-timeline::<compositionId>`、`audio-mini::<compositionId>` があり、タイムラインのタブ名は解決時点のコンポジション名を使う（`Artifact/src/AppMain.cppm` の `timelineDockTitle` / `timelineDockObjectId` 系）。
+- タイムライン系のドックはコンポジション単位で生成される。`timeline::<compositionId>`、`dopesheet::<compositionId>`、`animation-timeline::<compositionId>`、`audio-mini::<compositionId>` があり、タイムラインのタブ名は解決時点のコンポジション名を使う（`Artifact/src/AppMain.cpp` の `timelineDockTitle` / `timelineDockObjectId` 系）。
 - 未保存の状態は現状プロジェクト全体でしか持たない。`UndoManager::hasUnsavedChanges()` は単一の `version_` と `savedVersion_` の比較で、`ArtifactProject::isDirty()` もプロジェクト単位。コンポジションごとの dirty は無く、`UndoCommand` の基底はコンポジションの scope を問い合わせる口を持たない（`compositionId_` は各サブクラスの private メンバ）。`Composition Viewer` の編集コンテキストタブは、このプロジェクト全体の値を `artifactDocumentDirty` として表示している。
 - `NativeDockSurface` に登録済みドックの `setDockTitle` API を追加した。タイトル変更は `titles_`、パネル widget、現在のタブ文字列、浮動ウィンドウ見出し、Auto-Hide サイドバー／フライアウト、`ArtifactMainWindow` の public wrapper を更新する。実装経路は静的確認のみ。
 - `AGENTS.md`、`docs/design/composition-viewport/README.md` のタブ責務、`MILESTONE_DOCK_ENHANCEMENT_PACK_2026-09-13.md` は「未保存マークを Dock タブに出さない」と定めている。タイムラインのコンポジションタブは `timeline::<compositionId>` の Dock タブであるため、M6 の実施には規則の扱いを決める必要がある。
@@ -245,7 +245,7 @@
 
 ## 実装上の制約
 
-- 変更対象は主に `Artifact/include/Widgets/ArtifactNativeDockSurface.ixx`、必要に応じて `Artifact/src/Widgets/ArtifactMainWindow.cppm` とドックレイアウト契約（`Artifact/include/Widgets/ArtifactDockManager.ixx`）。子リポジトリの変更は別途明示依頼を受けてから行う。
+- 変更対象は主に `Artifact/include/Widgets/ArtifactNativeDockSurface.ixx`、必要に応じて `Artifact/src/Widgets/ArtifactMainWindow.cpp` とドックレイアウト契約（`Artifact/include/Widgets/ArtifactDockManager.ixx`）。子リポジトリの変更は別途明示依頼を受けてから行う。
 - 既存のサービス／コマンド経路を使用し、新規 signal／slot、QtCSS、`QColorDialog` を導入しない。
 - パネルのドラッグ・タブ UI と Composition Viewer 内の描画、入力、ギズモは分離する。採用モックのキャンバス内表現を根拠に変更しない。
 - タブバー配置の切替は `QTabWidget::setTabPosition` と owner-draw chrome の上下反転を組で扱う。`DockTabBar`／`DockTabSurface`／`DockSurfaceStyle`／タブ一覧ボタンの corner の 4 箇所を同時に更新し、片側だけ反転した状態を残さない。

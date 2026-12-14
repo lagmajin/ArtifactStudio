@@ -1,11 +1,13 @@
 # MILESTONE: UI Theme Migration — QSS → Theme Tokens + QCommonStyle
 
+**ステータス:** In Progress
+
 **日付**: 2026-03-31〜2026-04-03（統合+実装詳細化: 2026-08-04）
 **最終更新:** 2026-08-15
 **今回の実装:** ArtifactCommonStyle を QCommonStyle 基底へ移行し、AppMain の Fusion 生成依存を撤去。QADS の組み込み stylesheet クリアは例外として明文化。
 **統合元**: `MILESTONE_QSS_REDUCTION` + `MILESTONE_QSS_EXORCISM_PROPERTY_THEME` + `MILESTONE_QSS_DECOMMISSION_COMMONSTYLE` + `MILESTONE_PROPERTY_WIDGET_UPDATE_CLEANUP_THEME` + `MILESTONE_UI_THEME_SYSTEM_ROLLOUT`
 **静的監査**: 2026-08-15 — Phase 1〜3 実装済み。Phase 4 の QCommonStyle 移行、Phase 5 の QADS 例外明文化、Phase 6 の Property Row 状態表示・コンテキスト操作は実装済み。現行 `Artifact/src` の `setStyleSheet()` は `DockStyleManager.cppm` の QADS 組み込み stylesheet クリア 1 箇所のみで、Legacy Knob 群には現行 PropertyEditor への移行先を示す deprecated 注記を追加。`ApplicationSettingDialog::saveSettings()` で選択した `DccStylePreset` を保存後に `applyDCCTheme()` へ渡し、アプリ palette を runtime 再適用する入口を追加した。全 surface の再描画と実行時確認は未完了。
-- 2026-08-15 QSS inventory: production source の `setStyleSheet()` は `Artifact/src/Widgets/Dock/DockStyleManager.cppm` にある QADS 組み込み stylesheet のクリアだけ。`*.bak` や `whole_file.txt` の旧スナップショットは現行実装の残存箇所として数えない。
+- 2026-08-15 QSS inventory: production source の `setStyleSheet()` は `Artifact/src/Widgets/Dock/DockStyleManager.cpp` にある QADS 組み込み stylesheet のクリアだけ。`*.bak` や `whole_file.txt` の旧スナップショットは現行実装の残存箇所として数えない。
 - `DockStyleManager` は `ApplicationPaletteChange`／`PaletteChange` を受けると border token を glow style に再適用し、dock decoration を queued refresh するようにした。
 
 ## 現状
@@ -15,9 +17,9 @@
 | 項目 | ファイル | 状態 |
 |------|---------|------|
 | QSS 新規追加停止 | 全 widget | ✅ `setStyleSheet()` 追加なし |
-| `ArtifactCommonStyle` | `Artifact/include/Widgets/CommonStyle.ixx` + `Artifact/src/Widgets/CommonStyle.cppm` | ✅ `QProxyStyle`+Fusion ベース、drawControl/drawPrimitive/drawComplexControl 実装 |
+| `ArtifactCommonStyle` | `Artifact/include/Widgets/CommonStyle.ixx` + `Artifact/src/Widgets/CommonStyle.cpp` | ✅ `QProxyStyle`+Fusion ベース、drawControl/drawPrimitive/drawComplexControl 実装 |
 | Theme token ソース | `ArtifactCore::currentDCCTheme()` → backgroundColor/secondaryBackgroundColor/textColor/accentColor/borderColor | ✅ 実装済み |
-| AppMain 設定 | `Artifact/src/AppMain.cppm` | ✅ `QApplication::setStyle(new ArtifactCommonStyle)` |
+| AppMain 設定 | `Artifact/src/AppMain.cpp` | ✅ `QApplication::setStyle(new ArtifactCommonStyle)` |
 | Property/Inspector 移行 | `ArtifactPropertyWidget.cppm`, `ArtifactInspectorWidget.cppm`, `PropertyEditor/` | ✅ QPalette+theme token+owner-draw |
 | Dock 移行 | `DockStyleManager.cppm` + `DockGlowStyle.ixx/.cppm` | ✅ QADS 再スタイル、`DockGlowStyle` |
 | Rebuild debounce | `ArtifactPropertyWidget` | ✅ revision/signature/frame cache 実装 |
@@ -129,7 +131,7 @@ QADS の stylesheet は QADS 内部でハードコードされているため、
 
 ### 6.1 Property Row の操作統一
 
-`Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` を中心に:
+`Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` を中心に:
 
 | 項目 | 現状 | やること |
 |------|------|---------|
@@ -200,9 +202,9 @@ class LegacyKnob : public QWidget { ... };
 
 | Phase | ファイル | 変更内容 |
 |-------|---------|---------|
-| P4 | `Artifact/src/Widgets/CommonStyle.cppm` | 基底を `QCommonStyle` に変更、drawControl/drawPrimitive/drawComplexControl 補完 |
-| P5 | `Artifact/src/Widgets/Dock/DockStyleManager.cppm` | `setStyleSheet(QString())` の削除または例外文書化 |
-| P6 | `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` | keyframe indicator、expression badge、pick-whip、copy/paste |
+| P4 | `Artifact/src/Widgets/CommonStyle.cpp` | 基底を `QCommonStyle` に変更、drawControl/drawPrimitive/drawComplexControl 補完 |
+| P5 | `Artifact/src/Widgets/Dock/DockStyleManager.cpp` | `setStyleSheet(QString())` の削除または例外文書化 |
+| P6 | `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` | keyframe indicator、expression badge、pick-whip、copy/paste |
 | P6 | `ArtifactWidgets/include/Knob/*` | 未使用クラス削除または deprecated 化 |
 | P7 | 全 surface | 目視検証、theme 切替テスト |
 

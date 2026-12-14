@@ -1,5 +1,7 @@
 # Render Center UI Draft (2026-03-28)
 
+**最終更新:** 2026-04-01
+
 ## Purpose
 
 現在の `RenderQueueManagerWidget` は、render queue の UI として情報密度と責務の分離が弱く、一覧・編集・監視・履歴・再実行が 1 パネルに競合している。

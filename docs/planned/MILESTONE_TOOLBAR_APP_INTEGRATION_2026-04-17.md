@@ -1,5 +1,7 @@
 # マイルストーン: Toolbar / App Integration
 
+**最終更新:** 2026-07-09
+
 > 2026-04-17 作成
 
 ## 目的
@@ -20,14 +22,14 @@ toolbar・menu・shortcut・view state の整合を取りやすくすること�
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactToolBar.cppm`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
-- `Artifact/src/Widgets/ArtifactMenuBar.cppm`
+- `Artifact/src/Widgets/ArtifactToolBar.cpp`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
+- `Artifact/src/Widgets/ArtifactMenuBar.cpp`
 - `Artifact/src/Widgets/ArtifactStatusBar.cpp`
-- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+- `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - `Artifact/src/Service/*`
 - `Artifact/src/Tool/*`
 

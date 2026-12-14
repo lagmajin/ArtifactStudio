@@ -1,5 +1,7 @@
 # マイルストーン: Image Sequence Workflow Completion
 
+**ステータス:** In Progress
+
 > 開始日: 2026-07-27
 > 状態: Implementation complete (runtime verification pending)
 

@@ -4,6 +4,8 @@
 
 # M-CAM: Camera Enhancement - Depth of Field / Lens Blur 設計マイルストーン（本格的移植版）
 
+**最終更新:** 2026-11-10
+
 カメラレイヤーのレンズ機能強化。被写界深度（DOF）とレンズボケ（bokeh）を実描画に繋げる。
 方針: **Wicked Engine 由来の tile-based DOF シェーダー資産を Diligent 向けに忠実移植する（本格的）**。
 

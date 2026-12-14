@@ -1,5 +1,7 @@
 # Design Workspace — Figma-style UI Design Features (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-08
 **状態:** Design／Animate と Auto Layout の基盤、既存 export は実装済み。Figma固有の Constraints／Components／Slice 等は未完了。
 
@@ -67,7 +69,7 @@ ArtifactStudio の Design ワークスペースに Figma の主要 UI デザイ�
 - Property Widget に制約エディタ（9パターンのトグルマトリクス UI）
 
 **ファイル**:
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 - `Artifact/include/Layer/ArtifactAbstractLayer.ixx`
 - Property Widget（既存）
 
@@ -100,8 +102,8 @@ Frame へのレイヤー追加:
 
 **ファイル**:
 - `Artifact/include/Tool/ArtifactToolManager.ixx` — `ToolType::Frame` 追加
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — ツールハンドラ
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` — UI 登録
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — ツールハンドラ
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` — UI 登録
 
 ---
 
@@ -134,8 +136,8 @@ Frame へのレイヤー追加:
 
 **ファイル**:
 - `third_party/Clipper2/`（新規）
-- `Artifact/src/Layer/ArtifactShapeLayer.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Layer/ArtifactShapeLayer.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ---
 
@@ -171,8 +173,8 @@ Inner Shadow プロパティ:
 4. Inner Shadow はレイヤーアルファを反転マスクとして使用し、内側のみにぼかしを適用
 
 **ファイル**:
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm` — レイヤー効果プロパティ追加
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` — 描画パス
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp` — レイヤー効果プロパティ追加
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` — 描画パス
 
 ---
 
@@ -218,7 +220,7 @@ Instance（インスタンス）:
 - `Artifact/src/Layer/ArtifactComponentLayer.cppm`（新規）
 - `Artifact/include/Layer/ArtifactComponentInstanceLayer.ixx`（新規）
 - `Artifact/src/Layer/ArtifactComponentInstanceLayer.cppm`（新規）
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
 
 ---
 
@@ -240,16 +242,16 @@ Phase 1〜3 完了時点で Figma 機能カバー率 **約70%**。Phase 5 で **
 
 | ファイル | Phase |
 |----------|-------|
-| `Artifact/src/Layer/ArtifactAbstractLayer.cppm` | 1, 4 |
+| `Artifact/src/Layer/ArtifactAbstractLayer.cpp` | 1, 4 |
 | `Artifact/include/Layer/ArtifactAbstractLayer.ixx` | 1 |
 | `Artifact/include/Tool/ArtifactToolManager.ixx` | 2 |
-| `Artifact/src/Tool/ArtifactToolManager.cppm` | 2 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 2, 3, 4 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` | 2 |
-| `Artifact/src/Layer/ArtifactShapeLayer.cppm` | 3 |
+| `Artifact/src/Tool/ArtifactToolManager.cpp` | 2 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 2, 3, 4 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` | 2 |
+| `Artifact/src/Layer/ArtifactShapeLayer.cpp` | 3 |
 | `third_party/Clipper2/`（新規） | 3 |
 | `Artifact/include/Layer/ArtifactComponentLayer.ixx`（新規） | 5 |
 | `Artifact/src/Layer/ArtifactComponentLayer.cppm`（新規） | 5 |
 | `Artifact/include/Layer/ArtifactComponentInstanceLayer.ixx`（新規） | 5 |
 | `Artifact/src/Layer/ArtifactComponentInstanceLayer.cppm`（新規） | 5 |
-| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` | 5 |
+| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` | 5 |

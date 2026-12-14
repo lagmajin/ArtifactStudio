@@ -14,12 +14,12 @@ AE 風の RAM preview を、`render -> frame cache -> playback` の流れで安�
 
 ## Scope
 
-- `Artifact/src/Render/ArtifactFrameCache.cppm`
+- `Artifact/src/Render/ArtifactFrameCache.cpp`
 - `Artifact/include/Render/ArtifactFrameCache.ixx`
-- `Artifact/src/Playback/ArtifactPlaybackEngine.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
-- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`
+- `Artifact/src/Playback/ArtifactPlaybackEngine.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
+- `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`
 - `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 
 ## Non-Goals

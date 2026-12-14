@@ -2,6 +2,8 @@
 
 # マイルストーン: Audio Mixer Surface Phase 2
 
+**最終更新:** 2026-11-10
+
 **作成日:** 2026-05-25  
 **ステータス:** Partial（Phase 1 mixer surface 基礎実装済み、routing／waveform／永続化と runtime 検証待ち、静的確認 2026-07-29）  
 **優先度:** 高  

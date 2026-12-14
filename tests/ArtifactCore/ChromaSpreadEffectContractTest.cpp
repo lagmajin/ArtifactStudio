@@ -4,7 +4,7 @@
 
 #include <opencv2/core.hpp>
 
-import ImageProcessing.ChromaSpread;
+import ImageProcessing;
 
 using namespace ArtifactCore;
 

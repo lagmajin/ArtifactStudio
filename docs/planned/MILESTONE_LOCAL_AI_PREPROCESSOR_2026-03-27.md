@@ -2,6 +2,8 @@
 
 # ローカル AI プリプロセッサー Milestone
 
+**最終更新:** 2026-11-10
+
 **作成日:** 2026-03-27  
 **ステータス:** 実装完了  
 **関連コンポーネント:** LlamaLocalAgent, AIClient, AIContext, AIChatWidget
@@ -34,11 +36,11 @@
 
 - `ArtifactCore/include/AI/LocalAIAgent.ixx`
 - `ArtifactCore/include/AI/LlamaLocalAgent.ixx`
-- `ArtifactCore/src/AI/LlamaLocalAgent.cppm`
+- `ArtifactCore/src/AI/LlamaLocalAgent.cpp`
 - `ArtifactCore/include/AI/AIContext.ixx`
-- `Artifact/src/AI/AIClient.cppm`
+- `Artifact/src/AI/AIClient.cpp`
 - `Artifact/include/Widgets/AIChatWidget.ixx`
-- `Artifact/src/Widgets/AIChatWidget.cppm`
+- `Artifact/src/Widgets/AIChatWidget.cpp`
 
 ---
 
@@ -310,8 +312,8 @@ QString LlamaLocalAgent::filterSensitiveInfo(const QString& text) {
 
 - `docs/technical/LOCAL_AI_PREPROCESSOR_IMPLEMENTATION_2026-03-27.md` - 実装詳細
 - `ArtifactCore/include/AI/LocalAIAgent.ixx` - インターフェース
-- `ArtifactCore/src/AI/LlamaLocalAgent.cppm` - 実装
-- `Artifact/src/AI/AIClient.cppm` - クライアント
+- `ArtifactCore/src/AI/LlamaLocalAgent.cpp` - 実装
+- `Artifact/src/AI/AIClient.cpp` - クライアント
 
 ---
 

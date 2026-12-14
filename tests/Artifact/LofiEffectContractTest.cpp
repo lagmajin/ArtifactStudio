@@ -2061,7 +2061,7 @@ TEST(LofiEffectContractTest,
                                  "flicker", "vignette", "stain"}) {
         animatedEffect.setPropertyValue(UniString(property), QVariant(0.0f));
     }
-    auto* gateWeave =
+    auto gateWeave =
         animatedEffect.editableProperty(QStringLiteral("gateWeave"));
     ASSERT_NE(gateWeave, nullptr);
     gateWeave->addKeyFrame(RationalTime(0, 30), 0.0);
@@ -2956,7 +2956,7 @@ TEST(LofiEffectContractTest,
     animatedEffect.setPropertyValue(UniString("grainSize"), QVariant(1.0f));
     animatedEffect.setPropertyValue(UniString("vignette"), QVariant(0.2f));
     animatedEffect.setPropertyValue(UniString("stain"), QVariant(0.15f));
-    auto* scratch =
+    auto scratch =
         animatedEffect.editableProperty(QStringLiteral("scratchAmount"));
     ASSERT_NE(scratch, nullptr);
     scratch->addKeyFrame(RationalTime(0, 30), 0.0);
@@ -3309,7 +3309,7 @@ TEST(LofiEffectContractTest,
     animatedEffect.setPropertyValue(UniString("grainSize"), QVariant(1.0f));
     animatedEffect.setPropertyValue(UniString("vignette"), QVariant(0.2f));
     animatedEffect.setPropertyValue(UniString("stain"), QVariant(0.15f));
-    auto* dust = animatedEffect.editableProperty(QStringLiteral("dustAmount"));
+    auto dust = animatedEffect.editableProperty(QStringLiteral("dustAmount"));
     ASSERT_NE(dust, nullptr);
     dust->addKeyFrame(RationalTime(0, 30), 0.0);
     dust->addKeyFrame(RationalTime(30, 30), 1.0);
@@ -3546,7 +3546,7 @@ TEST(LofiEffectContractTest,
                                  "gateWeave", "vignette", "stain"}) {
         animatedEffect.setPropertyValue(UniString(property), QVariant(0.0f));
     }
-    auto* flicker =
+    auto flicker =
         animatedEffect.editableProperty(QStringLiteral("flicker"));
     ASSERT_NE(flicker, nullptr);
     flicker->addKeyFrame(RationalTime(0, 30), 0.0);
@@ -4225,7 +4225,7 @@ TEST(LofiEffectContractTest, FilmGrungeAnimatesGrainAmountAcrossCompositionFrame
     effect.setPropertyValue(UniString("vignette"), QVariant(0.2f));
     effect.setPropertyValue(UniString("stain"), QVariant(0.15f));
     effect.setPropertyValue(UniString("grainSize"), QVariant(1.0f));
-    auto* grainAmount = effect.editableProperty(QStringLiteral("grainAmount"));
+    auto grainAmount = effect.editableProperty(QStringLiteral("grainAmount"));
     ASSERT_NE(grainAmount, nullptr);
     grainAmount->addKeyFrame(RationalTime(0, 30), 0.0);
     grainAmount->addKeyFrame(RationalTime(30, 30), 0.4);
@@ -4333,7 +4333,7 @@ TEST(LofiEffectContractTest, FilmGrungeAnimatesEmulsionStainAcrossCompositionFra
     effect.setPropertyValue(UniString("grainAmount"), QVariant(0.2f));
     effect.setPropertyValue(UniString("vignette"), QVariant(0.15f));
     effect.setPropertyValue(UniString("grainSize"), QVariant(1.0f));
-    auto* stain = effect.editableProperty(QStringLiteral("stain"));
+    auto stain = effect.editableProperty(QStringLiteral("stain"));
     ASSERT_NE(stain, nullptr);
     stain->addKeyFrame(RationalTime(0, 30), 0.0);
     stain->addKeyFrame(RationalTime(30, 30), 0.4);
@@ -4439,7 +4439,7 @@ TEST(LofiEffectContractTest, FilmGrungeAnimatesVignetteAcrossCompositionFrames)
     effect.setPropertyValue(UniString("stain"), QVariant(0.15f));
     effect.setPropertyValue(UniString("seed"), QVariant(1977));
     effect.setPropertyValue(UniString("grainSize"), QVariant(1.0f));
-    auto* vignette = effect.editableProperty(QStringLiteral("vignette"));
+    auto vignette = effect.editableProperty(QStringLiteral("vignette"));
     ASSERT_NE(vignette, nullptr);
     vignette->addKeyFrame(RationalTime(0, 30), 0.0);
     vignette->addKeyFrame(RationalTime(30, 30), 0.25);

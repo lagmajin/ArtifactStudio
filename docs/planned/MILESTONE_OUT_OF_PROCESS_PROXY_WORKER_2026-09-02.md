@@ -1,4 +1,4 @@
-**最終更新:** 2026-12-11
+**最終更新:** 2026-12-12
 
 # MILESTONE: Out-of-Process プロキシ生成ワーカー（ArtifactProxyWorker）
 
@@ -218,7 +218,7 @@ host は worker 起動前に既存 final proxy を job 固有の退避ファイ�
 - `MfH264Writer`: SinkWriter の生成、H.264 出力タイプ（偶数寸法、最小 64px/axis クランプ、bitrate、fps/PAR）、`BeginWriting`/`WriteSample`/`Finalize`。
 - nearest-neighbor リサイズ（BGRA 前提を明記）。
 
-Worker 側は `generateWithMediaFoundation()` を上記部品を呼ぶ薄いラッパにし、既存契約（逐次読み、フレーム毎 cancel、失敗・cancel 時の partial 削除、HRESULT 理由、映像のみ）をそのまま維持する。進捗コールバックが現行 MF 経路にない点は、共通化のついでに任意コールバックとして追加できる（必須ではない）。
+Worker 側は `generateWithMediaFoundation()` を上記部品を呼ぶ薄いラッパにし、既存契約（逐次読み、フレーム毎 cancel、失敗・cancel 時の partial 削除、HRESULT 理由、映像のみ）をそのまま維持する。進捗コールバックが現行 MF 経路にない点は、共通化のついでに任意コールバックとして追加できる（必須ではない）。（2026-12-12 追記: 実装済み。`reader.Duration()` に対する timestamp の割合を、1%増分で間引きながら `progress` メッセージとして送出する）
 
 ### 不採用案
 
@@ -241,7 +241,8 @@ Worker 側は `generateWithMediaFoundation()` を上記部品を呼ぶ薄いラ�
 
 ### 実装記録（2026-12-11）
 
-- 推奨案のライブラリ化ではなく、まず `ArtifactCore/include/Codec/MFSupport.hpp` のヘッダオンリー共通部品（`Session` / `VideoReader` / `H264Writer` / `ResizeNearestBGRARow` / `CodecNameForSubtype`）として実装した。子リポジトリをまたぐ新規 target の可視性と、ビルド検証なしでの CMake 変更リスクを避けるための逸脱であり、小さな1 TUの重複コンパイルを受け入れる。静的ライブラリへの昇格は、ビルド検証が通った後の別作業とする。
+- 推奨案のライブラリ化ではなく、まず `ArtifactCore/include/Codec/MFSupport.hpp` のヘッダオンリー共通部品（`Session` / `VideoReader` / `H264Writer` / `ResizeNearestBGRARow` / `CodecNameForSubtype`）として実装した。子リポジトリをまたぐ新規 target の可視性と、ビルド検証なしでの CMake 変更リスクを避けるための逸脱であり、小さな1 TUの重複コンパイルを受け入れる。静的ライブラリへの昇格は、ビルド検証が通った後の別作業とする。（2026-12-12 追記: ビルド検証に先んじて昇格を実施した。宣言は `MFSupport.hpp`、定義は `MFSupport.cpp` の `ArtifactMediaFoundation` 静的ライブラリとし、Core と Worker の両方がリンクする。Worker の単独 configure 用に、target が無い場合は `MFSupport.cpp` を直接コンパイルするフォールバックを残した。ビルド・テストは依然として未実施で、昇格に伴うCMakeエラーの可能性は未検証。）
 - Worker の `generateWithMediaFoundation()` と Core の `MFFrameExtractor::Impl` の両方を共通部品へ切り替え、Reader 生成・SinkWriter 生成・nearest-neighbor リサイズ・codec 名写像・COM/MF 解放の重複を除去した。Worker には `../ArtifactCore/include` の include ディレクトリを追加した（Core はリンクしない）。
 - 挙動の差分として、`VideoReader` は frame rate / duration の取得失敗を致命エラーにせず既定値で継続する（従来の Core 実装は失敗時に開けなかった。Worker の従来実装は frame rate 不在を 30/1 で代替していたため、そちらに寄せた）。
+- Media Foundation 経路に AAC パストスルー音声を追加した（2026-12-12）。`VideoReader::EnableAudioPassthrough()` が AAC ネイティブタイプがある場合のみ音声を有効化し、失敗時は従来の映像のみへ劣化する。`auto` + `audioReencode` では MF 経路をスキップし FFmpeg へ倒すようガードを追加した。明示 `mediaFoundation` + `audioReencode` の拒否は従来どおり。ビルド・実機検証は未実施。
 - ビルド・configure・テストは未実施（AGENTS.md のビルド禁止）。次に確認すべきことは、ArtifactCore と ArtifactProxyWorker のビルド、`tools/proxy_worker_smoke_test.py` の mediaFoundation 経路、および MF バックエンド再生のスモークである。

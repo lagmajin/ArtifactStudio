@@ -1,5 +1,7 @@
 # オーディオ終盤プチフリ/ノイズ原因分析 (2026-03-28)
 
+**最終更新:** 2026-03-29
+
 ## 症状
 
 オーディオレイヤーのプレビュー再生で、最後のほうになるほどプチフリ、ノイズが増える。
@@ -170,11 +172,11 @@ if (avail < frames && avail > 0) {
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `ArtifactCore/src/Audio/AudioRenderer.cppm` | 55-99 | audioCallback — 部分アンダーラン処理 |
-| `ArtifactCore/src/Audio/AudioRenderer.cppm` | 67 | memset buffer to 0 |
-| `ArtifactCore/src/Audio/AudioRingBuffer.cppm` | 83-113 | read — 部分読み取り |
-| `ArtifactCore/src/Audio/AudioRingBuffer.cppm` | 59-81 | write — SPSC 書き込み |
-| `ArtifactCore/src/Audio/WASAPIBackend.cppm` | 78-119 | renderLoop — ポーリング |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 373-391 | updateAudio — プロデューサループ |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 381 | getAudio 失敗時の break |
-| `Artifact/src/Playback/ArtifactPlaybackEngine.cppm` | 404-408 | 低バッファ警告 |
+| `ArtifactCore/src/Audio/AudioRenderer.cpp` | 55-99 | audioCallback — 部分アンダーラン処理 |
+| `ArtifactCore/src/Audio/AudioRenderer.cpp` | 67 | memset buffer to 0 |
+| `ArtifactCore/src/Audio/AudioRingBuffer.cpp` | 83-113 | read — 部分読み取り |
+| `ArtifactCore/src/Audio/AudioRingBuffer.cpp` | 59-81 | write — SPSC 書き込み |
+| `ArtifactCore/src/Audio/WASAPIBackend.cpp` | 78-119 | renderLoop — ポーリング |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 373-391 | updateAudio — プロデューサループ |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 381 | getAudio 失敗時の break |
+| `Artifact/src/Playback/ArtifactPlaybackEngine.cpp` | 404-408 | 低バッファ警告 |

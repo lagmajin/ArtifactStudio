@@ -220,7 +220,7 @@ TEST(VideoProxyQualityLodContractTest,
                   expectedDimension(sourceHeight, testCase.scale))
             << "quality=" << static_cast<int>(testCase.quality);
         const ArtifactCore::ImageF32x4_RGBA decodedFrame =
-            proxy.decodeFrameToImageBuffer(0);
+            proxy.decodeFrameToImageBuffer(std::int64_t{0});
         ASSERT_FALSE(decodedFrame.isEmpty())
             << "generated proxy should decode a frame at quality "
             << static_cast<int>(testCase.quality);
@@ -295,7 +295,7 @@ TEST(VideoProxyQualityLodContractTest,
         EXPECT_EQ(proxy.streamInfo().height, testCase.height)
             << "quality=" << static_cast<int>(testCase.quality);
         const ArtifactCore::ImageF32x4_RGBA decodedFrame =
-            proxy.decodeFrameToImageBuffer(0);
+            proxy.decodeFrameToImageBuffer(std::int64_t{0});
         ASSERT_FALSE(decodedFrame.isEmpty())
             << "generated odd-dimension proxy should decode at quality "
             << static_cast<int>(testCase.quality);
@@ -370,8 +370,8 @@ TEST(VideoProxyQualityLodContractTest,
                     0.1)
             << "quality=" << static_cast<int>(quality);
 
-        const auto firstFrame = proxy.decodeFrameToImageBuffer(0);
-        const auto lastFrame = proxy.decodeFrameToImageBuffer(3);
+        const auto firstFrame = proxy.decodeFrameToImageBuffer(std::int64_t{0});
+        const auto lastFrame = proxy.decodeFrameToImageBuffer(std::int64_t{3});
         ASSERT_FALSE(firstFrame.isEmpty());
         ASSERT_FALSE(lastFrame.isEmpty());
         const auto firstPixel =

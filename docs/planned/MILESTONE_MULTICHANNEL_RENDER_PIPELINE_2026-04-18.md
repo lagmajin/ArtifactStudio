@@ -1,5 +1,7 @@
 # マイルストーン: マルチチャンネルレンダーパイプライン (AE互換)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 作成日: 2026-04-18
@@ -160,9 +162,9 @@ RGBAに加え、深度、法線、速度、オブジェクトID、マテリア�
 
 ## 関連ファイル
 
-- [`ArtifactCore/include/Channel/Channel.ixx`](ArtifactCore/include/Channel/Channel.ixx)
-- [`Artifact/include/Render/ArtifactIRenderer.ixx`](Artifact/include/Render/ArtifactIRenderer.ixx)
-- [`ArtifactCore/include/ImageProcessing/AbstractImageEffect.ixx`](ArtifactCore/include/ImageProcessing/AbstractImageEffect.ixx)
+- [`../../ArtifactCore/include/Channel/Channel.ixx`](../../ArtifactCore/include/Channel/Channel.ixx)
+- [`../../Artifact/include/Render/ArtifactIRenderer.ixx`](../../Artifact/include/Render/ArtifactIRenderer.ixx)
+- [`../../ArtifactCore/include/ImageProcessing/AbstractImageEffect.ixx`](../../ArtifactCore/include/ImageProcessing/AbstractImageEffect.ixx)
 
 ---
 

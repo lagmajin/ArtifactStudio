@@ -75,7 +75,7 @@ Artifact の **「操作感の悪さ」と「安定性のなさ」** は、plann
 
 - 目的: `QImage::cacheKey()` ベースの毎フレーム texture 作成を停止
 - 対象:
-  - `Artifact/src/Render/PrimitiveRenderer2D.cppm`（`drawSprite` 1081, `drawSpriteTransformed(QTransform)` 1254, `drawSpriteTransformed(QMatrix4x4)` 1486）
+  - `Artifact/src/Render/PrimitiveRenderer2D.cpp`（`drawSprite` 1081, `drawSpriteTransformed(QTransform)` 1254, `drawSpriteTransformed(QMatrix4x4)` 1486）
   - `ArtifactCompositionRenderController.cppm`（`buildLayerSurfaceCacheKey()` 133-172）
 - 内容:
   - texture cache key を **layer ID + 内容ハッシュ** へ移行

@@ -1,5 +1,7 @@
 # Cross-Industry Inspection Tools - Phase 1 Execution
 
+**ステータス:** In Progress
+
 **Date**: 2026-06-02
 
 **最終更新:** 2026-08-15
@@ -94,10 +96,10 @@
 
 ## First Files
 
-1. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-2. `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cppm`
-3. `Artifact/src/Widgets/Diagnostics/FrameStateDiffWidget.cppm`
-4. `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`
+1. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+2. `Artifact/src/Widgets/Diagnostics/FrameDebugViewWidget.cpp`
+3. `Artifact/src/Widgets/Diagnostics/FrameStateDiffWidget.cpp`
+4. `Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`
 5. `Artifact/include/Render/ArtifactRenderROI.ixx`
 
 ---

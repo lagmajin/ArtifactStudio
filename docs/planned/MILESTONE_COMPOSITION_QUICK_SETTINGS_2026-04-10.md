@@ -1,5 +1,7 @@
 # コンポジションクイック設定メニューの実装
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **マイルストーン**: M-CO-1 Composition Quick Settings Menu
 **作成日**: 2026-04-10
@@ -59,7 +61,7 @@ After Effects ではコンポジションパネル上で右クリックすると
 - キーボードショートカット対応可能
 
 ### 実装場所
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 - 既存のコンテキストメニューに追加
 
 ## 技術的考慮

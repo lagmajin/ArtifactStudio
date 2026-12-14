@@ -1,5 +1,7 @@
 # Property Widget Row Alignment / Phase 1 Execution (2026-04-03)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 **Target:** `M-UI-23 Property Widget Row Alignment / Inspector Layout`
@@ -11,9 +13,9 @@
 
 ## Scope
 
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
-- `Artifact/src/Widgets/ArtifactInspectorWidget.cppm`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
+- `Artifact/src/Widgets/ArtifactInspectorWidget.cpp`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
 - `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditorRowWidget.cppm`
 
 ## Work Items

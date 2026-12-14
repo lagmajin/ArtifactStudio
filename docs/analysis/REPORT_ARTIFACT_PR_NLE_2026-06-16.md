@@ -1,5 +1,7 @@
 # ArtifactPr (Premiere-like NLE) 機能ギャップレポート — 2026-06-16
 
+**最終更新:** 2026-06-18
+
 作成日: 2026-06-16
 目的: `ArtifactPr` サブモジュールのソースコードを読み、Premiere Pro / Final Cut / DaVinci Resolve の NLE 機能に対する **実装済み / 未実装** を整理する。
 調査範囲: `ArtifactPr/` 配下のみ。`ArtifactCore` 共有は除く。

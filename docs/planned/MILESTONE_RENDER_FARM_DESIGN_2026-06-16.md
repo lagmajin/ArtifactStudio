@@ -1,10 +1,14 @@
 # M-RE-2 Render Farm Foundation Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: in-process／RPC／HTTP の基盤実装済み、実成果物・障害復旧・runtime 受入れ待ち
-対象: `ArtifactCore/src/Network/NetworkRPCServer.cppm`,
-      `ArtifactCore/src/Render/RendererQueueManager.cppm`,
+対象: `ArtifactCore/src/Network/NetworkRPCServer.cpp`,
+      `ArtifactCore/src/Render/RendererQueueManager.cpp`,
       `Artifact/src/Widgets/Render/RenderQueueManagerWidget.cppm`,
       `Artifact/src/Service/ArtifactRenderQueueService.cppm`,
       `ArtifactCore/src/Render/ArtifactJobContract*`,
@@ -50,8 +54,8 @@ Render Farm の **foundation** は 2 つの既存設計で薄く定義されて�
 
 ### 2.1 既存資産
 
-- `ArtifactCore/src/Network/NetworkRPCServer.cppm` — 低レベル RPC サーバ。実体はソケット 1 本
-- `ArtifactCore/src/Render/RendererQueueManager.cppm` — queue manager
+- `ArtifactCore/src/Network/NetworkRPCServer.cpp` — 低レベル RPC サーバ。実体はソケット 1 本
+- `ArtifactCore/src/Render/RendererQueueManager.cpp` — queue manager
 - `Artifact/src/Widgets/Render/RenderQueueManagerWidget.cppm` — queue UI
 - `Artifact/src/Service/ArtifactRenderQueueService.cppm` — queue service
 - `MILESTONE_RENDER_QUEUE_2026-03-22.md` — 既存の queue milestone
@@ -148,7 +152,7 @@ struct RenderJobResult : UtilityJobResult {
 ### 3.3 Worker 発見
 
 - **Phase 1〜3**: 固定 worker pool。`ArtifactProjectManager` の `farm.workers` 設定で `count` を指定
-- **Phase 4**: `WorkerRegistry` が `mDNS` または固定 IP list を `ArtifactCore/src/Network/NetworkRPCServer.cppm` の上に載せる
+- **Phase 4**: `WorkerRegistry` が `mDNS` または固定 IP list を `ArtifactCore/src/Network/NetworkRPCServer.cpp` の上に載せる
 - **Heartbeat**: 5 秒間隔。最後の heartbeat から 30 秒無応答で dead とみなす
 
 ### 3.4 Job 分配
@@ -175,7 +179,7 @@ struct RenderJobResult : UtilityJobResult {
 
 - `QMetaObject::invokeMethod` ベースで master → worker / worker → master の RPC を再現
 - payload は **必ず QVariant / QJsonDocument** に閉じ、`QObject*` や生ポインタを跨がない
-- `ArtifactCore/src/Network/NetworkRPCServer.cppm` の既存 transport を wrap する `InProcessTransport` を `ArtifactCore/src/Network/InProcessTransport.cppm` に追加
+- `ArtifactCore/src/Network/NetworkRPCServer.cpp` の既存 transport を wrap する `InProcessTransport` を `ArtifactCore/src/Network/InProcessTransport.cppm` に追加
 
 ### 3.8 Transport (out-of-process, Phase 4)
 
@@ -310,7 +314,7 @@ struct RenderJobResult : UtilityJobResult {
 
 ### 6.3 サブモジュール境界
 
-- `ArtifactCore/src/Network/NetworkRPCServer.cppm` は **既存 RPC を再利用**。破壊変更はしない
+- `ArtifactCore/src/Network/NetworkRPCServer.cpp` は **既存 RPC を再利用**。破壊変更はしない
 - `ArtifactCore/src/Render/ArtifactJobContract*` を **拡張** する破壊変更は禁止。新規ファイル追加で対応
 - `ArtifactWidgets` は触らない
 - `ArtifactCore/CMakeLists.txt` に新ファイルを登録するが、既存 target を壊さない

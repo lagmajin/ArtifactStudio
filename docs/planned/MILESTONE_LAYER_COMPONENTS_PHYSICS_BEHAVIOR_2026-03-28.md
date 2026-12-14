@@ -1,5 +1,7 @@
 # マイルストーン: Layer Components - Physics / Behavior
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)
@@ -147,11 +149,11 @@ Component の編集導線を layer workflow に組み込む。
 ## Related
 
 - `docs/planned/IMPLEMENTATION_ANIMATION_PHYSICS_2026-03-22.md`
-- `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+- `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 - `Artifact/include/Layer/ArtifactAbstractLayer.ixx`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
-- `Artifact/src/Layer/ArtifactAudioLayer.cppm`
-- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
+- `Artifact/src/Layer/ArtifactAudioLayer.cpp`
+- `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
 
 ## Current Status
 

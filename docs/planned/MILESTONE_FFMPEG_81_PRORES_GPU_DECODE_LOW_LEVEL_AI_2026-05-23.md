@@ -1,5 +1,7 @@
 # FFmpeg 8.1+ ProRes GPU Decode - Low Level AI Implementation Milestone
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-07
 
 ## 現行コード監査 (2026-08-15)
@@ -119,13 +121,13 @@ decode path is not implemented.
 Read these before editing:
 
 1. `ArtifactCore/include/Media/MediaPlaybackController.ixx`
-2. `ArtifactCore/src/Media/MediaPlaybackController.cppm`
-3. `ArtifactCore/src/Codec/FFMpegVideoDecoder.cppm`
+2. `ArtifactCore/src/Media/MediaPlaybackController.cpp`
+3. `ArtifactCore/src/Codec/FFMpegVideoDecoder.cpp`
 4. `ArtifactCore/include/Video/VideoFrame.ixx`
-5. `Artifact/src/Layer/ArtifactVideoLayer.cppm`
-6. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+5. `Artifact/src/Layer/ArtifactVideoLayer.cpp`
+6. `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 7. `Artifact/include/Render/GPUTextureCacheManager.ixx`
-8. `Artifact/src/Render/GPUTextureCacheManager.cppm`
+8. `Artifact/src/Render/GPUTextureCacheManager.cpp`
 
 ---
 
@@ -190,7 +192,7 @@ alone.
 
 Target files:
 
-- `ArtifactCore/src/Media/MediaPlaybackController.cppm`
+- `ArtifactCore/src/Media/MediaPlaybackController.cpp`
 - `ArtifactCore/include/Media/MediaPlaybackController.ixx`
 - Possibly a new small helper in `ArtifactCore/src/Media/`
 
@@ -214,7 +216,7 @@ Done criteria:
 
 Target files:
 
-- `ArtifactCore/src/Codec/FFMpegVideoDecoder.cppm`
+- `ArtifactCore/src/Codec/FFMpegVideoDecoder.cpp`
 - Or a new `ArtifactCore/src/Media/FFmpegGpuVideoDecoder.cppm` if isolation is
   cleaner.
 
@@ -272,9 +274,9 @@ Done criteria:
 
 Target files:
 
-- `Artifact/src/Render/GPUTextureCacheManager.cppm`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Render/GPUTextureCacheManager.cpp`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 Tasks:
 
@@ -294,8 +296,8 @@ Done criteria:
 
 Target files:
 
-- `ArtifactCore/src/Media/MediaPlaybackController.cppm`
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+- `ArtifactCore/src/Media/MediaPlaybackController.cpp`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
 
 Tasks:
 

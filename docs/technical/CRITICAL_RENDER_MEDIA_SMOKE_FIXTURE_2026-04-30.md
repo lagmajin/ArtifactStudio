@@ -1,5 +1,7 @@
 # Critical Render / Media Smoke Fixture
 
+**最終更新:** 2026-05-06
+
 This note defines the preferred short video fixture for the critical render / media stability smoke cases.
 
 ## Preferred Fixture Path

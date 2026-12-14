@@ -70,11 +70,11 @@ Capability／diagnosticsの基盤は実装されている。`DiligentDeviceManag
 
 確認対象:
 
-- `ArtifactCore/src/Graphics/RayTracingManager.cppm`
+- `ArtifactCore/src/Graphics/RayTracingManager.cpp`
 - `ArtifactCore/include/Graphics/RayTracingManager.ixx`
-- `ArtifactCore/src/Render/GPURayTracer.cppm`
-- `Artifact/src/Render/DiligentDeviceManager.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `ArtifactCore/src/Render/GPURayTracer.cpp`
+- `Artifact/src/Render/DiligentDeviceManager.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 - `ArtifactCore/src/Render/Shaders/RayTrace.hlsl`
 
 ## 現行コード監査 (2026-08-15)

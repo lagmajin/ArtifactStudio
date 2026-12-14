@@ -40,7 +40,7 @@ After Effects の「Fit」コマンドをより賢くし、コンポジション
 - 複数コンポジション対応
 
 ### 実装場所
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` (拡張)
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` (拡張)
 - メニュー: `View > Zoom > Fit`
 
 ## 技術的考慮
@@ -76,7 +76,7 @@ After Effects の「Fit」コマンドをより賢くし、コンポジション
 
 判定: **Composition Fit、Selection Fit、Visible Fit、Work Area Fit を実装。遷移アニメーション、指定ショートカット、runtime検証は pending。**
 
-確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`、`Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`、`ArtifactCore/src/UI/ShortcutBindings.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`、`Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`、`ArtifactCore/src/UI/ShortcutBindings.cpp`。ビルド・実機操作による動作確認は未実施。
 
 ### Shortcut audit (2026-07-29)
 
@@ -93,4 +93,4 @@ After Effects の「Fit」コマンドをより賢くし、コンポジション
 
 判定: **4種類のFit計算と基本UXは実装済み。複数選択の統合、遷移アニメーション、指定ショートカット、runtime検証は pending。**
 
-確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`、`Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm`、`ArtifactCore/src/UI/ShortcutBindings.cppm`。ビルド・実機操作による動作確認は未実施。
+確認範囲: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`、`Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`、`Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp`、`ArtifactCore/src/UI/ShortcutBindings.cpp`。ビルド・実機操作による動作確認は未実施。

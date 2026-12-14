@@ -1,5 +1,7 @@
 # 3D ギズモ非表示: 根本原因と修正 (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 コンポジションエディタでレイヤーを選択しても 3D ギズモ (Move/Rotate/Scale 軸) が描画されない。
@@ -75,7 +77,7 @@ primitiveRenderer3D_.setContext(deviceManager_.immediateContext(),
                                 deviceManager_.swapChain());
 ```
 
-**修正対象ファイル:** `Artifact/src/Render/ArtifactIRenderer.cppm`
+**修正対象ファイル:** `Artifact/src/Render/ArtifactIRenderer.cpp`
 **修正箇所:** 行 267 (initialize)、行 464 (ensureInitialized)、行 478 (recreateSwapChain)
 
 ---
@@ -157,7 +159,7 @@ void updateGizmoLineConstants()
 }
 ```
 
-**修正対象ファイル:** `Artifact/src/Render/PrimitiveRenderer3D.cppm`
+**修正対象ファイル:** `Artifact/src/Render/PrimitiveRenderer3D.cpp`
 
 ---
 

@@ -1,7 +1,9 @@
 # 調査報告書: WASAPI オーディオ再生 CPU 負荷異常
 
+**最終更新:** 2026-04-19
+
 **調査日**: 2026-04-18
-**対象ファイル**: `ArtifactCore/src/Audio/WASAPIBackend.cppm`
+**対象ファイル**: `ArtifactCore/src/Audio/WASAPIBackend.cpp`
 **重大度**: 🟥 致命的
 
 ---

@@ -1,5 +1,7 @@
 # Milestone: Critical Render / Media Stability Program
 
+**最終更新:** 2026-07-29
+
 **Date:** 2026-04-30  
 **Status:** Partial — diagnostics and smoke infrastructure exist; repeatable release-gate checks and runtime particle/video verification remain pending.
 **Priority:** Critical  
@@ -112,7 +114,7 @@ Done when:
 
 ## Related Execution Surface
 
-- [`MILESTONE_DEBUG_RENDER_HARNESS_2026-04-30.md`](./MILESTONE_DEBUG_RENDER_HARNESS_2026-04-30.md)
+- [`MILESTONE_DEBUG_RENDER_HARNESS_2026-04-30.md`](../planned/MILESTONE_DEBUG_RENDER_HARNESS_2026-04-30.md)
 - [`../verification/CRITICAL_RENDER_MEDIA_SMOKE_CHECKLIST_2026-06-03.md`](../verification/CRITICAL_RENDER_MEDIA_SMOKE_CHECKLIST_2026-06-03.md)
 
 ---
@@ -121,5 +123,5 @@ Done when:
 
 - [`../bugs/BUG_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md`](../bugs/BUG_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md)
 - [`../../Artifact/docs/MILESTONE_PARTICLE_RENDER_PATH_STABILIZATION_2026-04-21.md`](../../Artifact/docs/MILESTONE_PARTICLE_RENDER_PATH_STABILIZATION_2026-04-21.md)
-- [`MILESTONE_VIDEO_PROXY_IMPROVEMENT_2026-03-28.md`](./MILESTONE_VIDEO_PROXY_IMPROVEMENT_2026-03-28.md)
+- [`MILESTONE_VIDEO_PROXY_IMPROVEMENT_2026-03-28.md`](../planned/MILESTONE_VIDEO_PROXY_IMPROVEMENT_2026-03-28.md)
 - Phase 1 execution memo is absorbed into the parent milestone

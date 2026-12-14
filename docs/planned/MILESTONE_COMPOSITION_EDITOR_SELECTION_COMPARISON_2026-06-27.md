@@ -6,7 +6,7 @@
 ## 2026-09-17 実装予定の追記
 
 - **優先度:** 矩形指定の部分プレビュー（Interactive ROI）の後続。ユーザー依頼により比較表示の完成を実装予定として記録する。今回の作業は文書更新のみ。
-- **静的確認:** `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm` に Compare: Diff／Reference Pin の導線、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` に `setCompositionCompareMode` 等の状態管理がある。一方、今回の調査では Diff 状態・固定参照フレームを消費する VP 比較描画を確認できなかった。A/B の State Variant 切替は存在するため、比較機能全体を未実装とは扱わない。
+- **静的確認:** `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp` に Compare: Diff／Reference Pin の導線、`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` に `setCompositionCompareMode` 等の状態管理がある。一方、今回の調査では Diff 状態・固定参照フレームを消費する VP 比較描画を確認できなかった。A/B の State Variant 切替は存在するため、比較機能全体を未実装とは扱わない。
 - **予定範囲:** 比較元と比較先の契約を決め、固定フレームの画像保持・更新・解除と Diff の GPU 表示を既存 VP 経路へ接続する。色空間・解像度・alpha の扱いを合わせ、編集後のキャッシュ更新と参照側の固定を区別する。
 - **責務:** Contents Viewer の既存 Wipe／Split／Difference と VP の比較は別サーフェス。下絵用の参照画像 overlay と固定フレーム比較も区別する。Wipe 追加は [M-VP-F の F4](MILESTONE_VP_PLANE_IMAGE_DIRECT_EDIT_TODO_2026-09-04.md) と調整し、まず既存 Diff／Pin の表示を成立させる。
 - **受入条件:** 同一画像の差分がゼロ、変更箇所のみ差分が出る、シーク後も参照フレームが変わらない、解除で通常表示に戻る、比較表示が Render Queue 出力へ混入しない。保存／再読込時の扱いは実装前に決める。
@@ -103,10 +103,10 @@
 
 ## 参照
 
-- [`COMPOSITION_EDITOR_CONTRACT.md`](x:/Dev/ArtifactStudio/docs/COMPOSITION_EDITOR_CONTRACT.md)
-- [`WIDGET_MAP.md`](x:/Dev/ArtifactStudio/docs/WIDGET_MAP.md)
-- [`MILESTONE_COMPOSITION_EDITOR_RUBBER_BAND_MULTI_SELECTION_2026-03-26.md`](x:/Dev/ArtifactStudio/docs/planned/MILESTONE_COMPOSITION_EDITOR_RUBBER_BAND_MULTI_SELECTION_2026-03-26.md)
-- [`MILESTONE_COMPOSITION_EDITOR_PLAYBACK_FEEL_REFINEMENT_2026-04-23.md`](x:/Dev/ArtifactStudio/docs/planned/MILESTONE_COMPOSITION_EDITOR_PLAYBACK_FEEL_REFINEMENT_2026-04-23.md)
+- [`COMPOSITION_EDITOR_CONTRACT.md`](../technical/COMPOSITION_EDITOR_CONTRACT.md)
+- [`WIDGET_MAP.md`](../WIDGET_MAP.md)
+- [`MILESTONE_COMPOSITION_EDITOR_RUBBER_BAND_MULTI_SELECTION_2026-03-26.md`](../archived/MILESTONE_COMPOSITION_EDITOR_RUBBER_BAND_MULTI_SELECTION_2026-03-26.md)
+- [`MILESTONE_COMPOSITION_EDITOR_PLAYBACK_FEEL_REFINEMENT_2026-04-23.md`](MILESTONE_COMPOSITION_EDITOR_PLAYBACK_FEEL_REFINEMENT_2026-04-23.md)
 
 ---
 

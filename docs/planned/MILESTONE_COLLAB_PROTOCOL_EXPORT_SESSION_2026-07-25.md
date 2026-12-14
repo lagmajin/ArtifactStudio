@@ -2,7 +2,7 @@
 
 **最終更新:** 2026-08-15
 **ステータス:** protocol export、session ID、rule sync API は実装済み。server bridge、UI状態表示、競合解決、認証、runtime検証は未完了。
-**対象:** `ArtifactCore/src/Collaborate/CollaborationProtocol.cppm`, `ArtifactCore/include/Network/CollaborationWebSocket.ixx`, `ArtifactCore/src/Network/CollaborationWebSocket.cppm`
+**対象:** `ArtifactCore/src/Collaborate/CollaborationProtocol.cppm`, `ArtifactCore/include/Network/CollaborationWebSocket.ixx`, `ArtifactCore/src/Network/CollaborationWebSocket.cpp`
 **位置づけ:** M-COLLAB-1 の後続。孤立していた `CollaborationProtocol` を export 化し、`CollaborationWebSocket` と接続。セッション管理を追加する。
 **作成日:** 2026-07-25
 
@@ -32,7 +32,7 @@
 - `CollaborationProtocol` (`module Collaborate.Protocol`): `CollaborationMessage` (8種), `wrapRule()`, `unwrapRule()`, `serialize()`, `deserialize()`, `generateSessionId()` 完備
 - `Reactive.Events` module: `ReactiveRule` (TriggerCondition + vector<Reaction>), JSON シリアライズ完備。`CollaborationProtocol` が内部で利用
 - `tools/collaboration-server/server.js`: Node.js WebSocket サーバ。5種メッセージ対応済み。rule sync メッセージ種別は現状サーバ側に実装されていない（クライアント側定義のみ）
-- `docs/planned/MILESTONE_COLLAB_BACKEND_FOUNDATION_2026-07-21.md`: 前段階のマイルストーン。WebSocket クライアントと LayerLockManager を実装済み
+- `docs/done/MILESTONE_COLLAB_BACKEND_FOUNDATION_2026-07-21.md`: 前段階のマイルストーン。WebSocket クライアントと LayerLockManager を実装済み
 
 ## 3. 実装内容 (2026-07-25)
 
@@ -63,7 +63,7 @@ CollaborationWebSocket に以下を追加:
 |----------|------|
 | `ArtifactCore/src/Collaborate/CollaborationProtocol.cppm` | `struct CollaborationMessage` → `export struct`, `class CollaborationProtocol` → `export class`. `.ixx` は分離せず `.cppm` 内完結 |
 | `ArtifactCore/include/Network/CollaborationWebSocket.ixx` | `sessionId()` / `sendRuleSync()` API 追加。`ruleAdded`/`ruleRemoved`/`ruleUpdated`/`ruleExecuted` シグナル追加 |
-| `ArtifactCore/src/Network/CollaborationWebSocket.cppm` | セッションID生成 (`QUuid`)。`sendRuleSync()` 実装。`textMessageReceived` に rule sync ディスパッチ追加 |
+| `ArtifactCore/src/Network/CollaborationWebSocket.cpp` | セッションID生成 (`QUuid`)。`sendRuleSync()` 実装。`textMessageReceived` に rule sync ディスパッチ追加 |
 
 ## 5. 残タスク / 将来展望
 
@@ -87,7 +87,7 @@ CollaborationWebSocket (本 milestone)
 
 ## 7. 関連
 
-- `docs/planned/MILESTONE_COLLAB_BACKEND_FOUNDATION_2026-07-21.md` — 前段階。WebSocket クライアント基盤
-- `docs/planned/MILESTONE_COLLAB_WS_CLIENT_2026-07-02.md` — 設計ベース
+- `docs/done/MILESTONE_COLLAB_BACKEND_FOUNDATION_2026-07-21.md` — 前段階。WebSocket クライアント基盤
+- `docs/archived/MILESTONE_COLLAB_WS_CLIENT_2026-07-02.md` — 設計ベース
 - `docs/planned/MILESTONE_COLLABORATION_FEATURES_2026-03-28.md` — 機能要件
 - `tools/collaboration-server/server.js` — 接続先サーバ

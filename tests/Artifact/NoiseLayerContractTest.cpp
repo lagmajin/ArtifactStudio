@@ -190,11 +190,11 @@ TEST(NoiseLayerContractTest, SecondaryWarpPropertyRowsExistAndRoute)
     bool foundSecondaryEvolution = false;
     bool foundWarpKind = false;
     for (const auto& group : groups) {
-        for (const auto& property : group.properties()) {
-            if (property.getName() == QStringLiteral("noise.secondary.evolution")) {
+        for (const auto& property : group.allProperties()) {
+            if (property->getName() == QStringLiteral("noise.secondary.evolution")) {
                 foundSecondaryEvolution = true;
             }
-            if (property.getName() == QStringLiteral("noise.warp.kind")) {
+            if (property->getName() == QStringLiteral("noise.warp.kind")) {
                 foundWarpKind = true;
             }
         }

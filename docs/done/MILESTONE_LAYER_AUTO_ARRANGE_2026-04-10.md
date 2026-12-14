@@ -1,4 +1,6 @@
 # レイヤー自動配置ユーティリティの実装
+
+**最終更新:** 2026-11-10
 **ステータス:** Partial — layer order arrange actions and shortcuts exist; the full alignment set, parent-transform handling, and verified undo/redo coverage remain pending.
 **マイルストーン**: M-LA-2 Layer Auto-Arrange Utilities
 **作成日**: 2026-04-10
@@ -38,7 +40,7 @@ After Effects のレイヤーパネルで、複数のレイヤーを素早く整
 - undo/redo 対応
 
 ### 実装場所
-- `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cppm`
+- `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cpp`
 - キーボードショートカット対応
 
 ## 技術的考慮

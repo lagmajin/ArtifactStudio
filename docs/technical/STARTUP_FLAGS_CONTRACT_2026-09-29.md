@@ -32,7 +32,7 @@ IDE、Explorer、パッケージ済みの起動など、**環境変数を設定�
 
 - レイヤ: `System`（`LayeredConfigStore`）
 - 読み込み: `LayeredConfigStore::importSystemJson(path)`
-- 起動点: `Artifact/src/AppMain.cppm`（`QApplication` 構築後、`ArtifactAppSettings::instance()` 初回取得前）
+- 起動点: `Artifact/src/AppMain.cpp`（`QApplication` 構築後、`ArtifactAppSettings::instance()` 初回取得前）
 
 ## 4. タイミング（固定）
 
@@ -112,9 +112,9 @@ IDE、Explorer、パッケージ済みの起動など、**環境変数を設定�
 
 - `ArtifactCore/include/Configuration/LayeredConfigStore.ixx`（`importSystemJson`）
 - `ArtifactCore/src/Configuration/LayeredConfigStore.cpp`（`importSystemJson` 実装、`System` writable 化）
-- `ArtifactCore/src/Application/ArtifactAppSettings.cppm`（`Render/SolidRect*` スキーマ登録）
-- `Artifact/src/AppMain.cppm`（起動時 JSON 読込）
-- `Artifact/src/Render/DiligentImmediateSubmitter.cppm`（`solidRectBatchDebugFlag`、JSON > env > 既定の解決）
-- `Artifact/src/Render/ArtifactIRenderer.cppm`（`Render/ClonerGpuPlacement`、初期化時に一度だけ解決）
+- `ArtifactCore/src/Application/ArtifactAppSettings.cpp`（`Render/SolidRect*` スキーマ登録）
+- `Artifact/src/AppMain.cpp`（起動時 JSON 読込）
+- `Artifact/src/Render/DiligentImmediateSubmitter.cpp`（`solidRectBatchDebugFlag`、JSON > env > 既定の解決）
+- `Artifact/src/Render/ArtifactIRenderer.cpp`（`Render/ClonerGpuPlacement`、初期化時に一度だけ解決）
 - `Artifact/ArtifactStartup.template.json`
 - `docs/technical/HOT_PATH_RULES.md`

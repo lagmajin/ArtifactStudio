@@ -1,5 +1,7 @@
 # Diligent Engine Trap Notes
 
+**最終更新:** 2026-06-15
+
 このメモは、Artifact で Diligent Engine を触るときに再発しやすい罠を短くまとめたものです。
 
 ## 1. static shader variable は `CreateShaderResourceBinding(true)` だけでは安心しない
@@ -51,8 +53,8 @@ Artifact では同じ Diligent 周りでも、すでに動いている経路が�
 
 まず見る候補:
 - `ArtifactCore/src/Graphics/Shader/Compute/Compute.cppm`
-- `Artifact/src/Effects/Blur/BlurEffect.cppm`
-- `ArtifactCore/src/Render/GPURayTracer.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Effects/Blur/BlurEffect.cpp`
+- `ArtifactCore/src/Render/GPURayTracer.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
 
 新しい書き方を試すより、既存の成功パターンに寄せるほうが事故が少ないです。

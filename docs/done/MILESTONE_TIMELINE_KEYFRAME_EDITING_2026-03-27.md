@@ -1,5 +1,7 @@
 # Timeline Keyframe Editing Milestone
 
+**最終更新:** 2026-06-20
+
 `ArtifactTimelineWidget` の右ペインと inspector 周辺をつなぎ、property keyframe を timeline 上で見て・触って・移動できるようにするためのマイルストーン。
 
 この milestone は `AbstractProperty` を keyframe の source of truth とする前提に立ち、`Timeline` 側の編集面だけを切り出して整理する。
@@ -18,9 +20,9 @@
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 - `Artifact/src/Widgets/Timeline/ArtifactTimelineScene.cppm`
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
 - `ArtifactCore/src/Property/*`
-- 必要に応じて `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+- 必要に応じて `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ## Non-Goals
 
@@ -49,7 +51,7 @@ Inspector 側の keyframe 周辺は `Property / Keyframe 統合 実行計画` �
   - `Ctrl+PageUp` / `Ctrl+PageDown` で keyframe navigation を行える
   - selection と keyframe state の同期導線が既に入っている
   - header 側に search / mode / count を寄せる土台もあるので、診断表示を同じ surface にまとめやすい
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
   - property row 側の keyframe toggle が source of truth に繋がっている
 - `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`
   - `Keyframes Only` / presentation 寄りの整理と相性がよく、flat view と組み合わせやすい
@@ -267,11 +269,11 @@ Phase 2 では、選択レイヤーの keyframe を「見える」だけでな�
   - layer search と keyframe visibility の干渉整理
 - `Artifact/include/Widgets/Timeline/ArtifactLayerPanelWidget.ixx`
   - search mode / match result / selection 状態の公開
-- `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`
+- `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`
   - inspector 側の keyframe action と timeline 側の差分確認
 - `ArtifactCore/src/Property/*`
   - keyframe source of truth と action API
-- `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cppm`
+- `Artifact/src/Widgets/Timeline/ArtifactTimeCodeWidget.cpp`
   - search input / jump shortcut / header controls の接続
 
 ## Recommended Order
@@ -288,5 +290,5 @@ Phase 2 では、選択レイヤーの keyframe を「見える」だけでな�
 ## Related Execution Memos
 
 - Phase 1 execution memo is absorbed into the parent milestone
-- [`MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03_EXECUTION.md`](./MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03_EXECUTION.md)
-- [`MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03_EXECUTION.md`](./MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03_EXECUTION.md)
+- [`MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03_EXECUTION.md`](../archived/MILESTONE_TIMELINE_OPERATION_FEEL_REFINEMENT_2026-04-03_EXECUTION.md)
+- [`MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03_EXECUTION.md`](../archived/MILESTONE_TIMELINE_FLAT_KEYFRAME_VIEW_2026-04-03_EXECUTION.md)

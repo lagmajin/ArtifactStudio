@@ -1,5 +1,7 @@
 # 調査メモ: ソースコードから見た AE 機能ギャップ & Qt signal/slot ホットスポット
 
+**最終更新:** 2026-06-18
+
 作成日: 2026-06-16
 目的: `docs/analysis/WORKFLOW_GAP_DEEP_DIVE_2026-06-16.md` の痛点メモと、`docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md` の機能 audit を、**ソースコード上の実体** で再確認する。同時に、AGENTS.md / `MILESTONE_RENDER_BOUNDARY_SAFETY_GATE_2026-04-21.md` の方針で排除し続けている Qt signal/slot のホットスポットを列挙する。
 調査範囲: `Artifact/`, `ArtifactCore/` 配下の `.cppm / .ixx` のみ。`third_party / libs / ArtifactWidgets` は対象外（サブモジュール境界）。

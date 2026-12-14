@@ -1,10 +1,12 @@
 # MILESTONE: Motion Path Editing
 
+**ステータス:** In Progress
+
 **Date**: 2026-04-29
 **最終更新:** 2026-08-20
 **Status**: Phase 1〜4 および複数キーの translate / rotate / scale を静的実装、runtime／ビルド受入れ待ち
 **Priority**: Medium
-**Related**: `docs/worklog/MOTION_PATH_EDITING_WORKLOG_2026-04-29.md`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**Related**: `docs/worklog/MOTION_PATH_EDITING_WORKLOG_2026-04-29.md`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ---
 

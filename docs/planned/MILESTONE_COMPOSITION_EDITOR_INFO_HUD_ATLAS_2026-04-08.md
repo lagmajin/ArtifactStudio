@@ -87,10 +87,10 @@ HUD に出す文字列を controller 側の state として持つ
 
 ## 対象候補
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- 必要に応じて `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- 必要に応じて `Artifact/src/Render/ArtifactIRenderer.cpp`
 - 必要に応じて `Artifact/src/Render/TextRenderer.ixx`
 
 ## 2026-08-15 現行コード照合

@@ -1,5 +1,7 @@
 # Particle Layer Status and Open Issues (2026-03-27)
 
+**最終更新:** 2026-08-23
+
 ## Current State
 
 `ArtifactParticleLayer` is now routed like this:
@@ -18,9 +20,9 @@ So the live composition / preview path is currently GPU billboard first, and the
 
 Relevant files:
 
-- [`Artifact/src/Layer/ArtifactParticleLayer.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Layer/ArtifactParticleLayer.cppm)
-- [`Artifact/src/Render/ArtifactIRenderer.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Render/ArtifactIRenderer.cppm)
-- [`ArtifactCore/src/Graphics/ParticleRenderer.cppm`](x:/Dev/ArtifactStudio/ArtifactCore/src/Graphics/ParticleRenderer.cppm)
+- [`Artifact/src/Layer/ArtifactParticleLayer.cpp`](../../Artifact/src/Layer/ArtifactParticleLayer.cpp)
+- [`Artifact/src/Render/ArtifactIRenderer.cpp`](../../Artifact/src/Render/ArtifactIRenderer.cpp)
+- [`ArtifactCore/src/Graphics/ParticleRenderer.cpp`](../../ArtifactCore/src/Graphics/ParticleRenderer.cpp)
 
 ## What Has Already Been Addressed
 
@@ -114,5 +116,5 @@ If particles still look wrong, the next checks are:
 
 The earlier focused investigation is here:
 
-- [`docs/bugs/PARTICLE_BILLBOARD_NOT_RENDERING_2026-03-26.md`](x:/Dev/ArtifactStudio/docs/bugs/PARTICLE_BILLBOARD_NOT_RENDERING_2026-03-26.md)
+- [`docs/bugs/PARTICLE_BILLBOARD_NOT_RENDERING_2026-03-26.md`](PARTICLE_BILLBOARD_NOT_RENDERING_2026-03-26.md)
 

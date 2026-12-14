@@ -1,5 +1,7 @@
 # Accessibility Foundation (2026-08-08)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-21
 **状態:** 設定・UI・一部入力統合に加え、各 menu の標準 QAction セマンティクス（Phase 7 初期実装）を追加。Composition Viewport の常設操作にキーボード活性化、大ターゲット、主要状態のアクセシブル通知を追加。ビューポート拡大鏡（Phase 5）を実装（静的・実機受入れは未完了）。
 
@@ -127,10 +129,10 @@ ArtifactStudio のアクセシビリティ基盤。既存の `AccessibilitySetti
 **実装方針**: `Accessibility::contrastScale()` を各描画パスのスタイル定数に掛ける。新規シグナル不要（静的な設定値の読み取りのみ）。
 
 **ファイル**:
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm`
-- `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm`
-- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp`
+- `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp`
+- `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 
 ---
 
@@ -172,9 +174,9 @@ CapsLock ライクな挙動だが、次の通常キー入力で自動解除す�
 ```
 
 **ファイル**:
-- `Artifact/src/Settings/AccessibilitySettings.cppm` — スティッキーキー設定追加
-- `Artifact/src/Widgets/ArtifactStatusBar.cppm` — 修飾キー状態表示
-- `Artifact/src/AppMain.cppm` — グローバルイベントフィルタ登録
+- `Artifact/src/Settings/AccessibilitySettings.cpp` — スティッキーキー設定追加
+- `Artifact/src/Widgets/ArtifactStatusBar.cpp` — 修飾キー状態表示
+- `Artifact/src/AppMain.cpp` — グローバルイベントフィルタ登録
 
 ---
 
@@ -201,9 +203,9 @@ CapsLock ライクな挙動だが、次の通常キー入力で自動解除す�
 ```
 
 **ファイル**:
-- `Artifact/src/AppMain.cppm` — グローバルマウスフィルタ
-- `ArtifactCore/src/UI/ShortcutBindings.cppm` — マウスボタンバインディング追加
-- `Artifact/src/Settings/AccessibilitySettings.cppm` — シングルハンド設定
+- `Artifact/src/AppMain.cpp` — グローバルマウスフィルタ
+- `ArtifactCore/src/UI/ShortcutBindings.cpp` — マウスボタンバインディング追加
+- `Artifact/src/Settings/AccessibilitySettings.cpp` — シングルハンド設定
 
 ---
 
@@ -233,8 +235,8 @@ CapsLock ライクな挙動だが、次の通常キー入力で自動解除す�
 ```
 
 **ファイル**:
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp`
 
 ---
 
@@ -300,15 +302,15 @@ Effect menu の QAction 呼び出しを toolTip / statusTip へ移行した。
 
 | ファイル | Phase |
 |----------|-------|
-| `Artifact/src/Settings/AccessibilitySettings.cppm` | 3, 4 |
+| `Artifact/src/Settings/AccessibilitySettings.cpp` | 3, 4 |
 | `Artifact/include/Settings/AccessibilitySettings.ixx` | 3, 4 |
-| `Artifact/src/AppMain.cppm` | 3, 4 |
-| `Artifact/src/Widgets/ArtifactStatusBar.cppm` | 2, 3 |
-| `Artifact/src/Widgets/Render/TransformGizmo.cppm` | 1 |
-| `Artifact/src/Widgets/Render/Artifact3DGizmo.cppm` | 1 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm` | 1, 5 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 5 |
-| `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm` | 1, 2 |
-| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm` | 3, 4 |
+| `Artifact/src/AppMain.cpp` | 3, 4 |
+| `Artifact/src/Widgets/ArtifactStatusBar.cpp` | 2, 3 |
+| `Artifact/src/Widgets/Render/TransformGizmo.cpp` | 1 |
+| `Artifact/src/Widgets/Render/Artifact3DGizmo.cpp` | 1 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp` | 1, 5 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 5 |
+| `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp` | 1, 2 |
+| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp` | 3, 4 |
 | `ArtifactCore/include/UI/ShortcutBindings.ixx` | 4 |
-| `ArtifactCore/src/UI/ShortcutBindings.cppm` | 4 |
+| `ArtifactCore/src/UI/ShortcutBindings.cpp` | 4 |

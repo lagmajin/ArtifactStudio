@@ -2,6 +2,10 @@
 
 # マイルストーン: Asset Browser Navigator Phase 4 Execution
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 ステータス: Phase 4 実装済み（folder workflow の runtime 検証待ち、静的確認 2026-07-29）
 
 > 2026-04-03 作成
@@ -22,8 +26,8 @@
 
 対象:
 
-- `Artifact/src/Asset/AssetDirectoryModel.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/Asset/AssetDirectoryModel.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 完了条件:
 
@@ -36,8 +40,8 @@
 
 対象:
 
-- `Artifact/src/Asset/AssetDirectoryModel.cppm`
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/Asset/AssetDirectoryModel.cpp`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 完了条件:
 
@@ -50,7 +54,7 @@
 
 対象:
 
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 完了条件:
 
@@ -63,7 +67,7 @@ Asset Browser から次の操作へ迷わず進める。
 
 対象:
 
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 完了条件:
 

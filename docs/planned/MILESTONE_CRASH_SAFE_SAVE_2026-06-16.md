@@ -1,15 +1,19 @@
 # M-CRASH-1 Crash-safe Save Foundation Milestone
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: QSaveFile／backup rotation／autosave recovery prompt は実装済み、crash-safe loader／size limit／diagnostics は未完了
-対象: `Artifact/src/Project/ArtifactProjectManager.cppm`,
+対象: `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `Artifact/src/Project/ArtifactProjectSerializer.cppm`,
-      `Artifact/src/Project/ArtifactProjectImporter.cppm`,
-      `Artifact/src/Service/ArtifactProjectService.cppm`,
+      `Artifact/src/Project/ArtifactProjectImporter.cpp`,
+      `Artifact/src/Service/ArtifactProjectService.cpp`,
       `Artifact/src/Service/ArtifactRevisionService.cppm`,
       `Artifact/src/AutoSave/ArtifactAutoSaveManager.cppm`,
-      `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`,
+      `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`,
       `ArtifactCore/src/Project/*`,
       `ArtifactCore/src/Utils/File*.ixx`
 位置づけ: クラッシュ / 電源断 / 強制終了から **プロジェクトを救出** できる foundation。現状は `Auto-save 3 hit / Crash recovery 6 hit` の最低限のみ。

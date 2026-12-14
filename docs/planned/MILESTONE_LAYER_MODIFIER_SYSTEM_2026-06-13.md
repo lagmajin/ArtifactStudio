@@ -1,5 +1,7 @@
 # 実装案: M-LYR-MOD Layer Modifier System (Blender-style Deformers)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 現行コード監査 (2026-08-15)

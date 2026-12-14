@@ -1,5 +1,7 @@
 # Animation Dynamics Core Milestone
 
+**ステータス:** In Progress
+
 > 2026-03-28 作成
 
 **進捗状態:** Phase 0〜3 の主要基盤は実装済み。高度な layer/channel UI と runtime／回帰検証が残る。

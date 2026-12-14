@@ -11,7 +11,7 @@
 
 ## 初回実装
 
-`Artifact/src/Widgets/Render/Artifact3DGizmo.cppm` の専用2D回転モードに限定。
+`Artifact/src/Widgets/Render/Artifact3DGizmo.cpp` の専用2D回転モードに限定。
 投影から半径85 viewport px相当を算出し、表示と当たり判定で共有する。
 青リング3px、暗い輪郭5px、不可視ヒット幅は半径方向±10px。ホバー強調・グリップ・中心十字・ドラッグ位置マーカーを追加。
 既存の角度差分・扇形・15度目盛り・Undoを再利用。新規キー・接続は追加していない。

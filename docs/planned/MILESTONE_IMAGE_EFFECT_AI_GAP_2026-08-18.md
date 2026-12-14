@@ -16,7 +16,7 @@
 
 | 項目 | 現状 | 根拠 |
 |---|---|---|
-| 顔検出 | ✅ 実装済み | `ArtifactCore/src/ImageProcessing/OpenCV/FaceDetectionEngine.cppm` — Haar Cascade + OpenCV DNN（TensorFlow/Caffe）両対応 |
+| 顔検出 | ✅ 実装済み | `ArtifactCore/src/ImageProcessing/OpenCV/FaceDetectionEngine.cpp` — Haar Cascade + OpenCV DNN（TensorFlow/Caffe）両対応 |
 | ロトブラシ | ✅ 実装済み | `OpenCVRotoBrushEngine.cppm` — grabCut（前景/背景ストローク）+ Farneback optical flow によるフレーム伝播 |
 | ONNX 画像推論 | ❌ 未接続 | `OnnxDmlLocalAgent.cppm` / `AIChatWidget.cppm` — LLM チャット用途のみ。画像のセグメンテーション・スタイル転送には未使用 |
 | 超解像 | ❌ 実体なし | `AIAnalysisDescriptions.cppm` に Anime4K / upscale の説明文字列のみ |

@@ -1,5 +1,7 @@
 # マルチフレームレンダリング（MFR）実装マイルストーン
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-21
 **日付**: 2026-08-01
 **ベース**: After Effects 2022 "Multi-Frame Rendering" (MFR) + Artifact の既存レンダリング基盤
@@ -269,7 +271,7 @@ MFRJobResult MFRDispatcher::executeBlocking(
 
 ### Step 2.1 — ArtifactRenderJob に MFR サポート追加
 
-**変更**: `Artifact/src/Render/ArtifactRenderQueueService.cppm`
+**変更**: `Artifact/src/Render/ArtifactRenderQueueService.cpp`
 
 ```cpp
 class ArtifactRenderJob {

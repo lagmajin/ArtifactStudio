@@ -2,6 +2,10 @@
 
 # 3D 選択時ワイヤーフレームオーバーレイ（Maya/Blender ライク）
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 > 2026-07-06 作成
 > スコープ: コンポジションエディタのビューポートで 3D レイヤー選択時にメッシュエッジを重ね描画する
 
@@ -23,9 +27,9 @@
 
 | 資産 | 状態 | 部位 |
 |------|------|------|
-| `Artifact3DLayer`（メッシュデータ保有、Solid/Wireframe 描画） | ✅ | `Artifact/src/Layer/Artifact3DModelLayer.cppm` |
+| `Artifact3DLayer`（メッシュデータ保有、Solid/Wireframe 描画） | ✅ | `Artifact/src/Layer/Artifact3DModelLayer.cpp` |
 | `ArtifactIRenderer::draw3DLine()`（3D ライン描画） | ✅ | `Artifact/include/Render/ArtifactIRenderer.ixx` |
-| `drawSelectionOverlay()`（選択時オーバーレイ描画） | ✅ | `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm` |
+| `drawSelectionOverlay()`（選択時オーバーレイ描画） | ✅ | `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp` |
 | 3D カメラ行列（`set3DCameraMatrices`） | ✅ | `ArtifactIRenderer` |
 | `Polygon` / `getPolygonVertices()`（メッシュポリゴン構造） | ✅ | `Mesh` モジュール |
 | Cloner フレームオーバーレイ / Anchor オーバーレイ（既存オーバーレイ実装パターン） | ✅ | `ArtifactCompositionRenderOverlay.cppm` |

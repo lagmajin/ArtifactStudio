@@ -13,8 +13,8 @@ ArtifactPr の制作中ワークスペースを、既存の NLE 編集責務を�
 ## 現状確認
 
 - `ArtifactPr/README.md` は ArtifactPr を独立した NLE アプリとし、sequence / track / clip 編集モデルを Artifact 側の Composition / Layer 編集面から分離すると説明している。共通基盤は ArtifactCore と共有する。
-- `ArtifactPr/src/ArtifactPrMainWindow.cppm` は dock shell を組み立てる一方、TimelineClipWidget、TimelineRulerWidget、TimelinePanel など Timeline UI の複数クラスも同じ実装ファイル内に定義している。
-- `ArtifactPr/src/ArtifactPrEditorEngine.cppm` にはシーケンス編集状態、永続化、再生・書き出し連携などが集約されている。`ArtifactPr/CMakeLists.txt` は個々の `.ixx` / `.cppm` を登録しているが、Timeline 専用モジュールは現時点で見当たらない。
+- `ArtifactPr/src/ArtifactPrMainWindow.cpp` は dock shell を組み立てる一方、TimelineClipWidget、TimelineRulerWidget、TimelinePanel など Timeline UI の複数クラスも同じ実装ファイル内に定義している。
+- `ArtifactPr/src/ArtifactPrEditorEngine.cpp` にはシーケンス編集状態、永続化、再生・書き出し連携などが集約されている。`ArtifactPr/CMakeLists.txt` は個々の `.ixx` / `.cppm` を登録しているが、Timeline 専用モジュールは現時点で見当たらない。
 - 既存の詳細な構成比較は `docs/analysis/REPORT_ARTIFACTPR_VP_RENDERING_VS_ARTIFACT_2026-08-31.md` と `docs/analysis/REPORT_ARTIFACT_PR_IMPLEMENTABILITY_2026-06-16.md` にある。いずれも現状把握資料であり、分割済みであることを示すものではない。
 
 ## モックの範囲

@@ -1,5 +1,7 @@
 # タイムライン左ペイン レイヤー順序変更 D&D 調査 (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 タイムライン左ペイン（レイヤーパネル）でドラッグ＆ドロップでレイヤーの順番を変更できない。
@@ -256,4 +258,4 @@ drag.setHotSpot(event->pos() - impl_->dragStartPos);
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | 2007-2087 | dropEvent — moveLayer 呼び出し |
 | `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` | 1053-1059 | mousePressEvent — dragCandidate 設定 |
 | `Artifact/src/Service/ArtifactProjectService.cpp` | 559-576 | moveLayerInCurrentComposition |
-| `Artifact/src/Composition/ArtifactAbstractComposition.cppm` | 239-247 | moveLayerToIndex |
+| `Artifact/src/Composition/ArtifactAbstractComposition.cpp` | 239-247 | moveLayerToIndex |

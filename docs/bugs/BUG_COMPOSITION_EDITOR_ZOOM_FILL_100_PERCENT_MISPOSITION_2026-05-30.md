@@ -1,5 +1,7 @@
 # Bug Report - Composition Editor Zoom / Fill Misposition (2026-05-30)
 
+**最終更新:** 2026-06-01
+
 ## Summary
 
 `Composition Editor` で `Fill` または `100%` を選ぶと、コンポジション画面が期待どおりの大きさ・位置にならない。
@@ -105,6 +107,6 @@
 
 ## Related Files
 
-- [ArtifactCompositionEditor.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm)
-- [ArtifactCompositionRenderController.cppm](X:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm)
-- [ArtifactCore/ViewportTransformer.cppm](X:/Dev/ArtifactStudio/ArtifactCore/src/Transform/ViewportTransformer.cppm)
+- [ArtifactCompositionEditor.cppm](../../Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp)
+- [ArtifactCompositionRenderController.cppm](../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp)
+- [ArtifactCore/ViewportTransformer.cppm](../../ArtifactCore/src/Transform/ViewportTransformer.cpp)

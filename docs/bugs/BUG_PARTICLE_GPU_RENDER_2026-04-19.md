@@ -1,14 +1,16 @@
 # BUG: ArtifactParticleLayer GPU Particle Rendering Failure
 
+**最終更新:** 2026-04-19
+
 **Date:** 2026-04-19  
 **Status:** Fixed  
 **Severity:** High — particles completely invisible in GPU path  
 **Files changed:**
 - `Artifact/include/Render/PrimitiveRenderer2D.ixx`
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
-- `ArtifactCore/src/Graphics/ParticleRenderer.cppm`
-- `Artifact/src/Layer/ArtifactParticleLayer.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
+- `ArtifactCore/src/Graphics/ParticleRenderer.cpp`
+- `Artifact/src/Layer/ArtifactParticleLayer.cpp`
 
 ---
 

@@ -48,7 +48,7 @@ AutoMosaicEffect (新規エフェクト)
 | ファイル | 内容 |
 |---------|------|
 | `ArtifactCore/include/ImageProcessing/OpenCV/FaceDetectionEngine.ixx` | ヘッダー |
-| `ArtifactCore/src/ImageProcessing/OpenCV/FaceDetectionEngine.cppm` | 実装 |
+| `ArtifactCore/src/ImageProcessing/OpenCV/FaceDetectionEngine.cpp` | 実装 |
 | `ArtifactCore/resources/haarcascade_frontalface_default.xml` | カスケードファイル |
 
 ### 見積: 4h
@@ -66,7 +66,7 @@ AutoMosaicEffect (新規エフェクト)
 | ファイル | 内容 |
 |---------|------|
 | `Artifact/include/Effects/AutoMosaicEffect.ixx` | ヘッダー |
-| `Artifact/src/Effects/AutoMosaicEffect.cppm` | 実装 |
+| `Artifact/src/Effects/AutoMosaicEffect.cpp` | 実装 |
 
 ### 見積: 4h
 
@@ -83,7 +83,7 @@ AutoMosaicEffect (新規エフェクト)
 | ファイル | 内容 |
 |---------|------|
 | `ArtifactCore/include/ImageProcessing/OpenCV/FaceTracker.ixx` | ヘッダー |
-| `ArtifactCore/src/ImageProcessing/OpenCV/FaceTracker.cppm` | 実装 |
+| `ArtifactCore/src/ImageProcessing/OpenCV/FaceTracker.cpp` | 実装 |
 
 ### 見積: 4h
 

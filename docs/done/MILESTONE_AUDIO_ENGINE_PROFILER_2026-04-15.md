@@ -1,5 +1,7 @@
 # Audio Engine Profiler
 
+**最終更新:** 2026-07-07
+
 **Date**: 2026-04-15
 **Status**: Completed
 **Parent**: `AudioEngineProfiler` / `ProfilerPanelWidget`
@@ -11,7 +13,7 @@ lock-free singleton、callback timing、fill-loop timing、buffer level の可�
 
 - `docs/planned/MILESTONES_BACKLOG.md`
 - `ArtifactCore/include/Utils/PerformanceProfiler.ixx`
-- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cpp`
 
 ## Result
 

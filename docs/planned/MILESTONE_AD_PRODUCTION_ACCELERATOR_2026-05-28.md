@@ -1,5 +1,7 @@
 # MILESTONE: Ad Production Accelerator
 
+**ステータス:** In Progress
+
 日付: 2026-05-28
 
 **最終更新:** 2026-08-15

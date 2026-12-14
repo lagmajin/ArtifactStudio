@@ -56,13 +56,13 @@
 
 ## 3. 実装対象ファイル
 
-- `ArtifactCore/src/Audio/AudioMixer.cppm`（routing/sends/process: `:68-72`, `:558`, `:609`）
+- `ArtifactCore/src/Audio/AudioMixer.cpp`（routing/sends/process: `:68-72`, `:558`, `:609`）
 - `ArtifactCore/include/Audio/AudioMixer.ixx`（`SideChainSend`, `AudioBusKind`, `AudioRoutingResult`）
-- `ArtifactCore/src/Audio/AudioBus.cppm`（process/sidechain: `:303-310`, `:535-552`）
+- `ArtifactCore/src/Audio/AudioBus.cpp`（process/sidechain: `:303-310`, `:535-552`）
 - `ArtifactCore/include/Audio/AudioBus.ixx`（sidechainSource API の統合）
 - `ArtifactCore/include/Audio/AudioCompressor.ixx`（sidechain 消費確認）
-- `Artifact/src/Widgets/AudioMixerWidget.cppm`（route コンボ・SC メニュー: `:400`, `:417`, `:785`）
-- `Artifact/src/Composition/ArtifactAbstractComposition.cppm`（`ensureLayerBus` のみの自動生成をグループ作成ヘルパへ拡張: `:3131`）
+- `Artifact/src/Widgets/AudioMixerWidget.cpp`（route コンボ・SC メニュー: `:400`, `:417`, `:785`）
+- `Artifact/src/Composition/ArtifactAbstractComposition.cpp`（`ensureLayerBus` のみの自動生成をグループ作成ヘルパへ拡張: `:3131`）
 
 ---
 

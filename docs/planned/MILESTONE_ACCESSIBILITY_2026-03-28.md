@@ -2,6 +2,8 @@
 
 # アクセシビリティ改善 Milestone
 
+**最終更新:** 2026-11-10
+
 **作成日:** 2026-03-28  
 **ステータス:** 部分実装（キーボードフォーカス基盤・スクリーンリーダーラベルは主要UIへ適用、全操作検証待ち）  
 実装追加: TimelineとComposition ViewをStrongFocusおよびAccessible Name/Description対応。

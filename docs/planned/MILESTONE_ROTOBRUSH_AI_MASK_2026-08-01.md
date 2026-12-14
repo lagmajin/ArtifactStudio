@@ -1,5 +1,7 @@
 # Rotobrush級 AIマスク 実装マイルストーン
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 **日付**: 2026-08-01
 **ベース**: AE Rotobrush 3.0 / RunwayML / SAM (Segment Anything Model)

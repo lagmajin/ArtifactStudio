@@ -1,10 +1,12 @@
 # DX12 / Vulkan Parity Memo - 2026-05-07
 
+**最終更新:** 2026-07-16
+
 This memo records the current parity work for the Diligent-based render path.
 
 ## What was tightened
 
-- `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+- `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`
   - fixed `blendDirect()` so the destination texture is passed explicitly as `DstTex`
   - kept the legacy overload only for compatibility, with a warning
 - `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendPipeline.ixx`
@@ -13,9 +15,9 @@ This memo records the current parity work for the Diligent-based render path.
   - added backend-neutral aliases:
     - `RenderDevice()`
     - `DeviceContext()`
-- `ArtifactCore/src/Graphics/GPUcomputeContext.cppm`
+- `ArtifactCore/src/Graphics/GPUcomputeContext.cpp`
   - implemented the backend-neutral aliases and kept the old `D3D12*` names for compatibility
-- `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`
+- `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`
   - switched internal device lookup to the backend-neutral `RenderDevice()`
 - several Core compute/render helpers were also moved from `D3D12RenderDevice()` / `D3D12DeviceContext()` to the neutral aliases
 

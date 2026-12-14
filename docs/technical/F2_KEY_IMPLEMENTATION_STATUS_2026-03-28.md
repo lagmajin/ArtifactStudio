@@ -1,5 +1,7 @@
 # F2 キー レイヤー名編集 実装状況
 
+**最終更新:** 2026-03-30
+
 **調査日:** 2026-03-28  
 **ステータス:** 実装済み  
 **実装場所:** `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp:2243-2260`

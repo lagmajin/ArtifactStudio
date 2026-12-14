@@ -32,7 +32,7 @@
 ### 対象ファイル
 | ファイル | 内容 |
 |---------|------|
-| `ArtifactCore/src/AI/LlamaLocalAgent.cppm` | 実装 |
+| `ArtifactCore/src/AI/LlamaLocalAgent.cpp` | 実装 |
 
 ### 外部依存
 - llama.cpp (vcpkg または submodule)
@@ -52,7 +52,7 @@
 ### 対象ファイル
 | ファイル | 内容 |
 |---------|------|
-| `Artifact/src/Widgets/AIChatWidget.cppm` | 改善 |
+| `Artifact/src/Widgets/AIChatWidget.cpp` | 改善 |
 | `ArtifactWidgets/src/AI/AIChatSettingsDialog.cppm` | 設定ダイアログ |
 
 ### 見積: 4h
@@ -69,7 +69,7 @@
 ### 対象ファイル
 | ファイル | 内容 |
 |---------|------|
-| `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cppm` | チャット起動項目追加 |
+| `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cpp` | チャット起動項目追加 |
 | `Artifact/src/Widgets/MainWindow.cppm` | ドッキング統合 |
 
 ### 見積: 3h

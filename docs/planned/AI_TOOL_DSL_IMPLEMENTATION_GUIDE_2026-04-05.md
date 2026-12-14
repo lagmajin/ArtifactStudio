@@ -1,5 +1,9 @@
 # AI Tool DSL Implementation Guide
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-04-10
+
 **Status**: Architecture Defined - Partial Implementation In Progress  
 **Date**: 2026-04-05  
 **Module**: `Artifact/Tool/AIDSL`

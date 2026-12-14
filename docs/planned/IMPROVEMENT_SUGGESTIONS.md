@@ -1,5 +1,7 @@
 # Artifact ドラッグ&ドロップ・ワークフロー改善提案
 
+**最終更新:** 2026-03-20
+
 ## 現在の状況
 - ✅ `ArtifactProjectView`: ドラッグ&ドロップハンドラー実装済み
 - ✅ `ArtifactLayerPanelWidget`: ドラッグ&ドロップハンドラー実装済み

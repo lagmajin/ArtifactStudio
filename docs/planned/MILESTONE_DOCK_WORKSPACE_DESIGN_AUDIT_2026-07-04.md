@@ -1,5 +1,7 @@
 # マイルストーン: Dock / Workspace 機能監査 (2026-07-04)
 
+**ステータス:** In Progress
+
 > 状態: Partial（Ctrl+1〜4、Shift+Space 最大化、デフォルトレイアウトリセット、pin を実装、ダブルクリック最大化・runtime 検証は未完了）
 
 **最終更新:** 2026-08-15

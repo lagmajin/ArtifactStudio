@@ -39,7 +39,7 @@ Domain Warp、Secondary Blend、オフセットのキーフレーム駆動によ
 
 ## 対象範囲
 
-- `ArtifactSolidImageLayer`（`Artifact/src/Layer/ArtifactSolidImageLayer.cppm`）と `ArtifactSolidLayerInitParams`（`Artifact/include/Layer/ArtifactLayerInitParams.ixx` / `.cppm`）。
+- `ArtifactSolidImageLayer`（`Artifact/src/Layer/ArtifactSolidImageLayer.cpp`）と `ArtifactSolidLayerInitParams`（`Artifact/include/Layer/ArtifactLayerInitParams.ixx` / `.cppm`）。
 - `ArtifactSolidFillType` への `Noise` 追加と、ノイズパラメータの保持・JSON 保存・プロパティグループ・プロパティ値設定。
 - `draw()` / `toQImage()` / `getThumbnail()` のノイズ経路。
 - ノイズ生成は `ProceduralTextureGenerator`（CPU）と `ProceduralTextureComputePipeline`（GPU）を再利用。

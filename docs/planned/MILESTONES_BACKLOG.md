@@ -393,18 +393,18 @@
 - **M-DIAG-1** Audio Engine Profiler ✅ (2026-04-15)
   - `AudioEngineProfiler` lock-free singleton, callback timing, fill-loop timing, buffer level
   - `ProfilerPanelWidget` に "Audio Engine" セクション + Reset ボタン追加 (Ctrl+Shift+D)
-  - 主要ファイル: `ArtifactCore/include/Utils/PerformanceProfiler.ixx`, `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cppm`
+  - 主要ファイル: `ArtifactCore/include/Utils/PerformanceProfiler.ixx`, `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cpp`
 
 - **M-DIAG-2** EventBus Debugger ✅ (2026-04-15)
   - `EventBus`: PublishHook, type-name registry, `forEachRegisteredType`, `registerTypeNameRaw`
   - `EventBusDebugger`: attach/detach, fire log (ring buffer), subscriber snapshot, frequency snapshot
   - `EventBusDebuggerWidget`: 3-tab UI — Fire Log / Subscribers / Frequency (Ctrl+Shift+E)
-  - 主要ファイル: `ArtifactCore/include/Event/EventBusDebugger.ixx`, `Artifact/src/Widgets/Diagnostics/EventBusDebuggerWidget.cppm`
+  - 主要ファイル: `ArtifactCore/include/Event/EventBusDebugger.ixx`, `Artifact/src/Widgets/Diagnostics/EventBusDebuggerWidget.cpp`
 
 - **M-DIAG-3** Lightweight Tracer / Frame Timeline
   - crash stack / scope tracer / frame timeline / thread trace を超軽量でまとめる
   - `Render / Decode / UI / Event` を frame ごとに並べる
-  - 主要ファイル: `ArtifactCore/include/Diagnostics/*`, `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cppm`
+  - 主要ファイル: `ArtifactCore/include/Diagnostics/*`, `Artifact/src/Widgets/Diagnostics/ProfilerPanelWidget.cpp`
   - 詳細: `docs/planned/MILESTONE_LIGHTWEIGHT_TRACER_FRAME_TIMELINE_2026-04-21.md`
   - 実行メモは親文書へ統合済み
 
@@ -412,28 +412,28 @@
   - Pass DAG / RT・Texture・Buffer lifetime / barrier hazard を常時追う
   - 任意 resource のライブ inspector と pixel inspect を持つ
   - 前フレームとの差分から壊れ始めた瞬間を自動検出する
-  - 主要ファイル: `ArtifactCore/include/Render/*`, `Artifact/src/Widgets/Diagnostics/*`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+  - 主要ファイル: `ArtifactCore/include/Render/*`, `Artifact/src/Widgets/Diagnostics/*`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - 詳細: `docs/planned/MILESTONE_LIVE_FRAME_PIPELINE_RESOURCE_DIFF_2026-04-21.md`
   - 実行メモは親文書へ統合済み
 
 ### Project View / Asset System
 - **M-PV-1** Project View Basic Operations ✅ (verified 2026-04-14)
   - selection center/quick actions/sync chip/inline rename 実装済み
-  - 主要ファイル: `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
   - マイルストーン文書 `MILESTONE_PROJECT_VIEW_INTERACTION_POLISH` は内容完了につき `docs/done/` へ移動済み (2026-06-23)
 
 - **M-PV-2** Project View Asset Presentation ✅ (verified 2026-04-14)
   - selection summary/detail、HoverThumbnailPopup 実装済み
-  - 主要ファイル: `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`
 
 - **M-AS-4** Asset System Integration ✅ (verified 2026-04-14)
   - sync chip両方向に配置済み、Asset Browser↔Project View 往復同期
-  - 主要ファイル: `Artifact/src/Widgets/ArtifactProjectManagerWidget.cppm`, `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/ArtifactProjectManagerWidget.cpp`, `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 ### UI / Property Editor
 - **M-UI-23** Property Widget Row Alignment ✅ (verified 2026-04-14)
   - Phase 1-2完了、row bg/hover/keyframe chromeをowner-draw化
-  - 主要ファイル: `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`
 
 - **M-ACC-1** 基盤実装完了・Phase 3/runtime受入れ pending（2026-09-19）
   - 主要 Asset Browser 操作（検索、表示切替、フォルダ移動、種類／状態フィルター）の Accessible Name / Description を静的実装済み（2026-07-30）
@@ -452,11 +452,11 @@
 
 - **M-UI-3** Inspector Usability ✅ (verified 2026-04-14)
   - キーボードショートカット/ステータスバー/レイヤーラベルカラー/整列分布機能
-  - 主要ファイル: `Artifact/src/Widgets/ArtifactAlignmentWidget.cppm`, `Artifact/src/Widgets/ArtifactStatusBar.cpp`
+  - 主要ファイル: `Artifact/src/Widgets/ArtifactAlignmentWidget.cpp`, `Artifact/src/Widgets/ArtifactStatusBar.cpp`
 
 - **M-UI-5** Contents Viewer Expansion ✅ (verified 2026-04-14)
   - テキストレイヤーインライン編集実装済み、Ctrl+Enter commit shortcutあり
-  - 主要ファイル: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
 
 ### Layer Editing
 - **M-LE-1** Layer Solo View 編集機能強化（平面・シェイプ） ✅ 全 Phase 完了 (2026-06-26)
@@ -466,13 +466,13 @@
   - Phase 4: ギズモ XYWH 数値 HUD オーバーレイ ✅ 完了 (2026-06-26)
   - Phase 5: シェイプ頂点ベジェカーブ編集 ✅ 完了 (2026-06-26)
   - 詳細: `docs/done/MILESTONE_LAYER_EDIT_2026-04-25.md`
-  - 主要ファイル: `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`, `Artifact/src/Layer/ArtifactShapeLayer.cppm`, `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm`, `Artifact/src/Widgets/Render/TransformGizmo.cppm`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`, `Artifact/src/Layer/ArtifactShapeLayer.cpp`, `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp`, `Artifact/src/Widgets/Render/TransformGizmo.cpp`, `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp`
 
 - **M-LE-2** Layer Transform からの Crop / Pan 導線と Source Reframe 透明化 ✅ (2026-06-24 完了)
   - `Layer Transform` 直下に `Add Crop / Pan` を出し、既存の `Source Reframe` を再利用する
   - `SourceCrop` の crop 外側を透明として扱い、元サイズのレイヤー寸法を維持する
   - 詳細: `docs/done/MILESTONE_LAYER_SOURCE_REFRAME_NLE_2026-06-24.md`
-  - 主要ファイル: `Artifact/src/Widgets/ArtifactPropertyWidget.cppm`, `Artifact/src/Layer/ArtifactImageLayer.cppm`, `Artifact/src/Layer/ArtifactVideoLayer.cppm`, `Artifact/src/Layer/ArtifactSourceCrop.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/ArtifactPropertyWidget.cpp`, `Artifact/src/Layer/ArtifactImageLayer.cpp`, `Artifact/src/Layer/ArtifactVideoLayer.cpp`, `Artifact/src/Layer/ArtifactSourceCrop.cpp`
 
 - **M-LE-3** ✅ 実装済み（2026-08-15 現行コード再確認、runtime/build 未確認）
   - `ArtifactShapeLayer` を primitive layer から `editable path + modifier stack` を持つ 2D モデリング対象へ昇格させる
@@ -483,7 +483,7 @@
 ### Composition Editor / Cache
 - **M-CE-1** Composition Editor Cache System ✅ (verified 2026-04-14)
   - Surface cache / render key suppression / ROIシステム実装済み
-  - 主要ファイル: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 - **M-CE-2** ✅ 実装済み（Phase 1〜5 source/static verified 2026-08-15、runtime性能確認待ち）
   - `ArtifactCompositionViewDrawing` の layer/source/effect/mask/resolution cache signature と source revision を GPU cache key に反映済み
@@ -510,7 +510,7 @@
 ### M-DIAG-6 Harness Engineering / Goal-First Loop（部分実装、2026-08-15 更新）
 - `Debug Render Harness` と `App Debugger` の report vocabulary を goal-first に揃える
 - `goal / expected / actual / next action` を共通の作業単位にする
-- 詳細: `docs/planned/MILESTONE_HARNESS_ENGINEERING_2026-05-12.md`
+- 詳細: `docs/archived/MILESTONE_HARNESS_ENGINEERING_2026-05-12.md`
 - 実行メモは親文書へ統合済み
 - Debug Render Harness の report Summary に `goal / expected / actual / nextAction` と `ok / failed / pending / degraded` を追加済み。App Debugger との完全テンプレート統合、runtime smoke checklist は未完了。
 - App Debugger の Capture Details にも `goal / expected / actual / nextAction` を追加し、Harness と同じ text-first 語彙で比較状況を表示する。status taxonomy の完全統合、runtime smoke checklist は未完了。
@@ -523,7 +523,7 @@ active milestone の重複名としては扱わない。
 - `M-OPS-1` Active Implementation Triad
 - `M-OPS-2` Continuation Sprint
 - 詳細: `docs/planned/MILESTONE_ACTIVE_IMPLEMENTATION_TRIAD_2026-05-12.md`
-- 詳細: `docs/planned/MILESTONE_CONTINUATION_SPRINT_2026-05-20.md`
+- 詳細: `docs/archived/MILESTONE_CONTINUATION_SPRINT_2026-05-20.md`
 
 ### Render Execution / Isolation
 - **M-RE-1** External Renderer Design ✅ Phase 1 closeout
@@ -617,7 +617,7 @@ active milestone の重複名としては扱わない。
 ### Asset Browser
 - **M-AB** Asset Browser Improvement (Unity風) ✅ (verified 2026-04-14)
   - Icon/List切替実装済み（viewModeButton）、Name/Date/Size/Typeソート、Status filter
-  - 主要ファイル: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+  - 主要ファイル: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 - **M-AB-SEQ-2** ✅ 実装完了（2026-08-15 現行コード再確認、runtime検証待ち）
   - sequenceの展開表示、欠番／読込失敗のsequence単位診断、preview/import/relink導線、bounded cache、時刻依存フレーム切替を実装済み
@@ -645,7 +645,7 @@ active milestone の重複名としては扱わない。
 - まずは無挙動変更で入れやすい read-only registry / adapter を優先する
 - 詳細は `docs/planned/MILESTONE_HOST_CONTEXT_ROI_PROPERTY_CORE_2026-04-20.md`
 - AE 1.0 向けの必須/重要/後回し仕分けと 6 か月順は `docs/planned/MILESTONE_AE1_0_PRIORITY_AND_ROADMAP_2026-04-20.md`
-- Month 1 の実行順は `docs/planned/MILESTONE_AE1_0_MONTH1_EXECUTION_2026-04-20.md`
+- Month 1 の実行順は `docs/archived/MILESTONE_AE1_0_MONTH1_EXECUTION_2026-04-20.md`
 - 実行メモは親文書へ統合済み
 - `RenderContextRegistry`／purpose snapshot、`RenderROI`／effect ROI hint、`globalPropertyRegistry`／read-only adapter、`EffectHostContext`／legacy adapter の基盤を確認済み。全 property owner の単一 registry 化、全 effect 共通 capability／dependency 契約、tiled runtime、plugin adapter の統一受入は未完了。
 
@@ -687,7 +687,7 @@ active milestone の重複名としては扱わない。
 - harness report と同じ語彙でフレーム単位の判断を読めるようにする
 - **部分完了（2026-08-15 現行コード再確認）**: FrameDebugView の上部要約を `goal / frame / warning / next` に統一し、Harness の `goal / expected / actual / nextAction` report と共通の判断先行構造を確認。compare／pin 操作の統一、saved bundle の再参照、runtime 表示確認は未完了。
 - **実装完了確認（Update 2026-09-19）**: 上部要約の `goal / frame / warning / next` 統一と Harness との判断先行構造をコード上で再確認した。残件は compare／pin 操作の統一、saved bundle の再参照、および runtime 表示確認。
-- 詳細: `docs/planned/MILESTONE_FRAME_DEBUG_GOAL_FIRST_SUMMARY_2026-05-12.md`
+- 詳細: `docs/archived/MILESTONE_FRAME_DEBUG_GOAL_FIRST_SUMMARY_2026-05-12.md`
 - 実行メモは親文書へ統合済み
 
 ### M-APP-4 App Debugger Visual Hierarchy / Color Semantics — 基盤実装完了・token統一/runtime視認性 pending（2026-09-19）
@@ -703,13 +703,13 @@ active milestone の重複名としては扱わない。
 - harness report と同じ語彙で作業面を読めるようにする
 - **部分完了（2026-08-15 実装）**: Overview／State summary に `GOAL / NOW / WARNING / NEXT` の順序を追加し、失敗フレーム時は goal を `inspect the failed frame` に切り替える。copy／pin／compare／filter の横断配置と Harness との完全な語彙統一、runtime 表示確認は未完了。
 - **実装完了確認（Update 2026-09-19）**: `GOAL / NOW / WARNING / NEXT` の順序と失敗フレーム時のgoal切替をコード上で再確認した。残件は copy／pin／compare／filter の横断配置、Harnessとの完全な語彙統一、および runtime 表示確認。
-- 詳細: `docs/planned/MILESTONE_APP_DEBUGGER_GOAL_FIRST_SUMMARY_2026-05-12.md`
+- 詳細: `docs/archived/MILESTONE_APP_DEBUGGER_GOAL_FIRST_SUMMARY_2026-05-12.md`
 - 実行メモは親文書へ統合済み
 
 ### M-APP-5 Project Health / Problem View Wiring — 基盤実装完了・failure vocabulary/runtime更新 pending（2026-09-19）
 - `ArtifactProjectHealthChecker` と `ArtifactProblemViewWidget` / `ArtifactProjectHealthDashboard` の語彙を揃える
 - `DiagnosticEngine` と smoke gate の failure vocabulary を合わせる
-- 詳細は `docs/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md`
+- 詳細は `docs/planned/MILESTONE_PROJECT_HEALTH_PROBLEM_VIEW_2026-04-14.md`
 - 実行メモは親文書へ統合済み
 - **部分完了（2026-08-15 実装）**: Project Health Service の summary を Problem View／Dashboard と同じ `goal / now / warning / next` 文法へ統一。HealthChecker→ProjectDiagnostic 変換、DiagnosticEngine の検証経路、Problem View の一覧・severity 表示は確認済み。smoke gate の完全な failure vocabulary 統一、runtime 更新確認は未完了。
 - **実装完了確認（Update 2026-09-19）**: summary文法、HealthChecker→ProjectDiagnostic変換、DiagnosticEngine経路、Problem Viewの一覧・severity表示をコード上で再確認した。残件は smoke gate の failure vocabulary 完全統一と runtime 更新確認。
@@ -717,7 +717,7 @@ active milestone の重複名としては扱わない。
 ### M-APP-6 App Surface Cohesion
 - Project / Asset / Timeline / Composition / Contents Viewer / Inspector / Debugger の current / recent / selection / status を揃える
 - empty state と summary strip の文法をアプリ全体で統一する
-- 詳細は `docs/planned/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md`
+- 詳細は `docs/archived/MILESTONE_APP_SURFACE_COHESION_2026-05-13.md`
 
 ### M-APP-7 App Diagnostic Cohesion — 基盤実装完了・全surface/runtime統一 pending（2026-09-19）
 - Project Health / Problem View / App Debugger / Frame Debug View / harness report の diagnostics 文法を揃える
@@ -768,7 +768,7 @@ active milestone の重複名としては扱わない。
 - AI の読み取り、提案、安全な write tool、自動化を一本化するマスター方針
 - まずは `AIContext` / description catalog / inspection tool を強化し、その後に safe write tool と creative assist を広げる
 - creative assist は `keyframe suggestion` と `color grading suggestion` を先行させる
-- 詳細は `docs/planned/MILESTONE_AI_TOOLING_EXPANSION_2026-04-21.md`
+- 詳細は `docs/archived/MILESTONE_AI_TOOLING_EXPANSION_2026-04-21.md`
 - 推奨順は `read -> safe write -> keyframe suggestion -> color grading suggestion -> automation`
 - **部分実装（2026-08-15）**: 既存の `workspaceSnapshot`／composition／selection／render queue read surface に、`get_project_overview`、`get_active_composition`、`get_selected_layers`、`get_render_queue_summary` の read-only inspection 名を追加。DescriptionRegistry と WorkspaceAutomation から共通利用できる。提案／safe write／creative assist／runtime検証は未完了。
 - **実装完了確認（Update 2026-09-19）**: `workspaceSnapshot`／composition／selection／render queue read surface、4種のread-only inspection、DescriptionRegistry、WorkspaceAutomationからの共通利用をコード上で再確認した。残件は提案、safe write、creative assist、自動化の統合、および runtime 検証。
@@ -836,7 +836,7 @@ active milestone の重複名としては扱わない。
 - `AIBasicAssistant` でクエリに応答し、MCP経由で外部AIと連携
 - **機能:** 質問応答、ドキュメント/コード検索、UI統合
 - **見積:** 35-50h
-- **詳細:** `docs/planned/MILESTONE_AI_BASIC_ASSISTANT_2026-04-11.md`
+- **詳細:** `docs/archived/MILESTONE_AI_BASIC_ASSISTANT_2026-04-11.md`
 - **統合済み（2026-08-15 現行コード整理）**: 旧 `AIBasicAssistant` 計画は `docs/planned/MILESTONE_LOCAL_AI_CHAT_2026-04-01.md` に統合。AIChatWidget／AIClient／LlamaLocalAgent／MCP／WorkspaceAutomation の静的実装は確認済み。実モデル受入れ、モデル配布、検索契約、runtime検証は統合先で継続。
 
 ## Feature Expansion Support
@@ -930,7 +930,7 @@ active milestone の重複名としては扱わない。
 ### M-FE-9 Motion Tracking Workflow — 基盤実装完了・editor/bake/runtime受入れ pending（2026-09-19）
 - tracker editor / overlay / stabilize / bake を制作導線としてまとめる
 - 詳細は `docs/planned/MILESTONE_MOTION_TRACKING_SYSTEM_2026-03-25.md`
-- Phase 1 実装順は `docs/planned/MILESTONE_MOTION_TRACKING_PHASE1_EXECUTION_2026-03-28.md`
+- Phase 1 実装順は `docs/archived/MILESTONE_MOTION_TRACKING_PHASE1_EXECUTION_2026-03-28.md`
 - **部分完了（2026-08-15 現行コード再確認）**: Core の MotionTracker／保存復元／複数 tracking mode／homography／camera solve／非同期進捗・キャンセル、Artifact の tracker tool／overlay／stabilizer を確認。tracker editor、layer／mask／cameraへの統一 bake、長時間処理のUI／Undo／runtime受入れは未完了。
 - **実装完了確認（Update 2026-09-19）**: Core の MotionTracker、保存復元、複数 tracking mode、homography／camera solve、非同期進捗・キャンセル、Artifact の tracker tool／overlay／stabilizer をコード上で再確認した。残件は tracker editor、layer／mask／camera への統一 bake、長時間処理のUI／Undo、および runtime 受入れ。
 
@@ -969,7 +969,7 @@ active milestone の重複名としては扱わない。
 
 ### M-UI-14 QSS Reduction / Style Ownership — 基盤実装完了・全widget状態回帰 pending（2026-09-19）
 - `QSS` を主責務から外し、theme tokens / palette / 共通 widget / owner-draw へ移す
-- 詳細は `docs/planned/MILESTONE_QSS_REDUCTION_2026-03-31.md`
+- 詳細は `docs/archived/MILESTONE_QSS_REDUCTION_2026-03-31.md`
 - **部分完了（Update 2026-08-15）**: 統合先 `MILESTONE_UI_THEME_MIGRATION.md` の静的監査と一致。production source の新規 QSS 追加はなく、残存呼び出しは QADS の組み込み stylesheet クリアのみ（旧 `.bak`／`whole_file.txt` は除外）。実行時テーマ切替入口は追加済みだが、全 widget の状態表示回帰は未確認。
 - **実装完了確認（Update 2026-09-19）**: production sourceの新規QSS追加なし、残存呼び出しはQADS組み込みstylesheet clearのみ、theme token／QPalette／ArtifactCommonStyle／owner-draw／QProxyStyleによる移行、実行時テーマ切替入口をコード上で再確認した。残件は全widgetのhover／selection／disabled状態回帰。
 
@@ -1045,13 +1045,13 @@ active milestone の重複名としては扱わない。
 
 ### M-APP-5 Render Preflight / Output Safety Check — 静的完了・runtime全組合せ pending（2026-09-19）
 - render queue / export dialog / debugger / problem view に出力前検査を共通文法で流す
-- 完了記録は `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02.md`
+- 完了記録は `docs/done/MILESTONE_RENDER_PREFLIGHT_2026-06-02_DONE.md`
 - **完了確認（Update 2026-08-15）**: Queue Service の preflight／error block、Output dialog の summary／details、Problem View／AppDebugger の warning／error 語彙を現行コードと完了記録で再確認。runtime 全組み合わせは別途未検証だが、マイルストーンの静的完了条件は満たしている。
 - **実装完了確認（Update 2026-09-19）**: Queue Serviceのpreflight／error block、Output dialogのsummary／details、Problem View／AppDebuggerのwarning／error語彙をコードと完了記録で再確認した。残件は runtime 全組み合わせの受入れ。
 
 ### M-CLIP-1 Keyframe Copy & Paste — 基盤実装完了・型変換/clipboard/runtime受入れ pending（2026-09-19）
 - timeline から keyframe を copy / paste できるようにする
-- 完了記録は `docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16.md`
+- 完了記録は `docs/done/MILESTONE_KEYFRAME_COPY_PASTE_2026-06-16_DONE.md`
 - **実装確認（Update 2026-08-15）**: Timeline widget／Track Painter の選択キーフレーム copy、playhead基準 paste、cut、`ClipboardManager` のJSON記録、複数property／layerの参照復元、既存keyframe merge、選択更新、Undo snapshot、Animation menu／shortcut／context menu接続を確認。異なるcomposition間の全型変換、実ファイルruntime受入、外部clipboard互換は未完了または未検証。
 - **実装完了確認（Update 2026-09-19）**: 選択keyframeのcopy、playhead基準paste、cut、JSON clipboard記録、複数property／layer復元、merge、選択更新、Undo snapshot、menu／shortcut／context menu接続をコード上で再確認した。残件は異なるcomposition間の全型変換、実ファイルruntime受入れ、外部clipboard互換。
 
@@ -1155,13 +1155,13 @@ active milestone の重複名としては扱わない。
 ### M-UI-20 Contents Viewer DCC Surface Layout / A-B / Wipe — 基盤実装完了・runtime視認性/異種compare pending（2026-09-19）
 - viewer を 4 段構成の DCC surface として整理し、title / viewer badge / transport / channel-meta を統一する
 - recent source dropdown / multi-viewer assignment / wipe compare を 1 つの導線として扱う
-- 詳細は `docs/planned/MILESTONE_CONTENTS_VIEWER_DCC_SURFACE_LAYOUT_2026-04-03.md`
+- 詳細は `docs/archived/MILESTONE_CONTENTS_VIEWER_DCC_SURFACE_LAYOUT_2026-04-03.md`
 - **部分完了確認（Update 2026-08-15）**: 現行コードで title／viewer badge／recent source、transport、channel-meta、viewer assignment、A/B source、swap、Wipe／Split／Difference canvas、wipe 状態の保存・復元を確認。GPU／`ImageF32x4_RGBA` 表示経路への移行、surface の責務分割、runtime 視認性・stale frame・異種 media compare の受入れ確認、screenshot／export polish は未完了または未確認。
 - **実装完了確認（Update 2026-09-19）**: title／viewer badge／recent source、transport、channel-meta、viewer assignment、A/B source／swap、Wipe／Split／Difference canvas、wipe状態の保存／復元をコード上で再確認した。残件はGPU／`ImageF32x4_RGBA`表示経路移行、surface責務分割、runtime視認性、stale frame、異種media compare、screenshot／export polish。
 
 ### M-UI-9 3D Model Review in Contents Viewer — 基盤実装完了・compare/runtime受入 pending（2026-09-19）
 - OBJ / FBX を Contents Viewer で確認し、model inspection の導線を固める
-- 詳細は `docs/planned/MILESTONE_3D_MODEL_REVIEW_IN_CONTENTS_VIEWER_2026-03-28.md`
+- 詳細は `docs/archived/MILESTONE_3D_MODEL_REVIEW_IN_CONTENTS_VIEWER_2026-03-28.md`
 - **部分完了確認（Update 2026-08-15）**: `Artifact3DModelViewer` の Diligent 表示、OBJ／FBX の読み込み、Solid／Wireframe／Solid + Wire 切替、Reset 3D／Ctrl+0、vertex／polygon／bounds／backend／error status、Contents Viewer の3D metadata・mode表示、Asset Browser／Project View からのpreview導線を確認。3Dのsource／final／compareルール、runtime視認性、実機受入は未完了または未確認。
 - **実装完了確認（Update 2026-09-19）**: `Artifact3DModelViewer` のDiligent表示、OBJ／FBX読み込み、Solid／Wireframe／Solid + Wire切替、Reset 3D／Ctrl+0、vertex／polygon／bounds／backend／error status、Contents Viewerの3D metadata／mode表示、Asset Browser／Project Viewからのpreview導線をコード上で再確認した。残件は3D source／final／compareルール、runtime視認性、実機受入。
 
@@ -1219,7 +1219,7 @@ active milestone の重複名としては扱わない。
 - 高度なタイポグラフィ制御とアニメーションシステムを UI/プリセット化
 - **機能:** プリセットライブラリ・文字単位インスペクタ・パス追従 UI
 - **見積:** 30-40h
-- **詳細:** `docs/planned/MILESTONE_TYPOGRAPHY_PRESET_UI_2026-03-30.md`
+- **詳細:** `docs/archived/MILESTONE_TYPOGRAPHY_PRESET_UI_2026-03-30.md`
 - **部分完了確認（Update 2026-08-15）**: `ArtifactTextLayer` に Typewriter／Fade／Slide／Glitch 系の animator preset生成・推定・JSON／Property Editor 適用、Text Animator の Timeline表示、path text の start／end／reverse／align 設定を確認。独立した preset gallery／browser、文字単位専用 inspector、drag&drop適用、motion easing preset連携は未完了または未確認。
 - **実装完了確認（Update 2026-09-19）**: animator preset生成・推定・JSON／Property Editor適用、Timeline表示、path textのstart／end／reverse／align設定をコード上で再確認した。残件は独立preset gallery／browser、文字単位専用inspector、drag&drop適用、motion easing preset連携、および runtime 受入れ。
 
@@ -1232,7 +1232,7 @@ active milestone の重複名としては扱わない。
 - プロフェッショナルなグレーディング環境の構築
 - **機能:** リアルタイムスコープ (Waveform/RGB Parade/Vectorscope)・比較表示・専用パネル
 - **見積:** 32h
-- **詳細:** `docs/planned/MILESTONE_COLOR_GRADING_WORKSPACE_2026-03-30.md`
+- **詳細:** `docs/archived/MILESTONE_COLOR_GRADING_WORKSPACE_2026-03-30.md`
 - **部分完了確認（Update 2026-08-15）**: ColorScopeRenderer の Waveform／Vectorscope／Histogram／RGB Parade、HDR解析、ColorWheels／Curves／GradingEngine、LUT管理基盤を確認。専用workspace layout、継続scope更新、Inspector双方向同期、LUT browser preview、Wipe比較、mask partial application UI、runtime受入は未完了または未確認。
 - **実装完了確認（Update 2026-09-19）**: ColorScopeRenderer の Waveform／Vectorscope／Histogram／RGB Parade、HDR解析、ColorWheels／Curves／GradingEngine、LUT管理基盤をコード上で再確認した。残件は専用workspace layout、継続scope更新、Inspector双方向同期、LUT browser preview、Wipe比較、mask partial application UI、および runtime 受入れ。
 
@@ -1293,7 +1293,7 @@ active milestone の重複名としては扱わない。
 - 右ペイン `ArtifactTimelineTrackPainterView` に Blender 風の proportional editing を導入する
 - Phase 1 は selected keyframes の time move のみに絞る
 - `O` で on/off、`[` `]` で半径変更
-- 詳細は `docs/planned/MILESTONE_TIMELINE_PROPORTIONAL_KEYFRAME_EDITING_2026-07-06.md`
+- 詳細は `docs/archived/MILESTONE_TIMELINE_PROPORTIONAL_KEYFRAME_EDITING_2026-07-06.md`
 - Phase 1-2: marker drag／area body drag／edge resize と preview／Undo の比例編集 ✅
 - 残件: value direction、inline F-curve／Graph Editor 共有、advanced falloff／pivot
 
@@ -1325,9 +1325,9 @@ active milestone の重複名としては扱わない。
 
 ### M-LG-2 Layer Components: Physics / Behavior — 基盤実装完了・Behavior surface/lifecycle parity/runtime回帰 pending（2026-09-19）
 - layer 側に軽量 component system を追加し、追従・減衰・トリガーの受け皿を作る
-- 詳細は `docs/planned/MILESTONE_LAYER_COMPONENT_SYSTEM_UNITY_LIKE_2026-04-08.md`
+- 詳細は `docs/archived/MILESTONE_LAYER_COMPONENT_SYSTEM_UNITY_LIKE_2026-04-08.md`
 - 固定評価順と Cloner / Layout / Crowd / Physics / Fracture / Particle の統合契約:
-  `docs/planned/MILESTONE_LAYER_COMPONENT_EVALUATION_PIPELINE_2026-06-28.md`
+  `docs/archived/MILESTONE_LAYER_COMPONENT_EVALUATION_PIPELINE_2026-06-28.md`
 - **部分完了確認（Update 2026-08-15）**: `LayerComponentHost` のdescriptor／attach・upsert・remove・enable／phase順／scope／validation／JSON、layer側host、compositionのcomponent simulation・runtime snapshot・bake／restore、Inspector validation、Cloner／Physics／Fracture／Particle等の統合経路、Motion Dynamics の追従・減衰・プリセットを確認。Behavior trigger／rule／note の独立共通surface、全componentのlifecycle parity、依存競合・性能・runtime回帰は未完了または未検証。
 - **実装完了確認（Update 2026-09-19）**: `LayerComponentHost` のdescriptor、attach／upsert／remove／enable、phase順／scope／validation／JSON、layer host、composition simulation、runtime snapshot、bake／restore、Inspector validation、Cloner／Physics／Fracture／Particle統合、Motion Dynamicsの追従・減衰・presetをコード上で再確認した。残件はBehavior trigger／rule／note共通surface、全component lifecycle parity、依存競合・性能、runtime回帰。
 
@@ -1374,7 +1374,7 @@ active milestone の重複名としては扱わない。
 ### M-RD-10 Deep Compositing Support
 - OpenEXR ベースの deep sample / deep merge / deep read-write の基盤を作る
 - flat RGBA compositing と分離し、deep 用 buffer と IO を別系統で持つ
-- 詳細は `docs/planned/MILESTONE_DEEP_COMPOSITING_2026-03-31.md`
+- 詳細は `docs/archived/MILESTONE_DEEP_COMPOSITING_2026-03-31.md`
 - Update 2026-08-15: 旧文書は `MILESTONE_DEEP_COMPOSITE_2026-08-01.md` へ統合。DeepImageBuffer、depth sort／over／holdout／DoF、OpenEXR deep read/write、packed GPU契約とshaderを確認。通常Composition／Render QueueへのGPU binding、専用UI、大規模runtime parityは未完了または未検証。
 - **部分完了確認（Update 2026-08-15）**: `DeepImageBuffer` の可変長サンプル、depth sort／flatten／Deep over／holdout、flat↔Deep変換、CPU depth DoF、OpenEXR Deep RGBA32F read/write、packed GPU契約／往復変換、DirectCompute front-to-back shaderを確認。通常のComposition Render Controller／Render QueueへのGPU resource binding、Deep専用制作UI、大規模runtimeおよびflat／deep parity検証は未完了または未確認。
 
@@ -1388,10 +1388,10 @@ active milestone の重複名としては扱わない。
 - 主要ファイル:
   - `ArtifactCore/include/Graphics/Shader/Compute/HLSL/MaskPathRasterizer.ixx`
   - `ArtifactCore/include/Graphics/Shader/Compute/MaskPathRasterizerPipeline.ixx`
-  - `ArtifactCore/src/Graphics/Shader/Compute/MaskPathRasterizerPipeline.cppm`
+  - `ArtifactCore/src/Graphics/Shader/Compute/MaskPathRasterizerPipeline.cpp`
   - `ArtifactCore/include/Graphics/Shader/Compute/HLSL/MaskCutout.ixx`
   - `ArtifactCore/include/Graphics/Shader/Compute/MaskCutoutPipeline.ixx`
-  - `ArtifactCore/src/Graphics/Shader/Compute/MaskCutoutPipeline.cppm`
+  - `ArtifactCore/src/Graphics/Shader/Compute/MaskCutoutPipeline.cpp`
 - 詳細は `docs/planned/MILESTONE_GPU_MASK_COMPUTE_PIPELINE_2026-04-03.md`
 
 ### M-RD-6 FFmpeg GPU Decode Backend — 実装完了・playback受入 pending（2026-09-19）
@@ -1403,7 +1403,7 @@ active milestone の重複名としては扱わない。
 
 ### M-RD-7 Unified Audio / Video Render Output — 実装完了・runtime受入 pending（2026-09-19）
 - video render の後段で audio を mux し、音声付き出力を render queue から扱えるようにする
-- 詳細は `docs/planned/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md`
+- 詳細は `docs/archived/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md`
 - Update 2026-08-15: Render Queue の integratedRenderEnabled／audio source、Render Output の Include Audio UI、FFmpegAudioEncoder::muxAudioWithVideo、失敗時のvideo-only保持と診断を確認。multi-layer audio mix、codec／container parity、長尺・cancel・runtime受入は未完了または未検証。旧文書は `MILESTONE_AUDIO_PLAYBACK_STABILIZATION_2026-03-28.md` へ統合済み。
 - 実装済みのjob契約、Include Audio設定、mux経路、video-only fallback、diagnostics、JSON永続化を再確認した。multi-layer mix、codec／container parity、長尺・cancelのruntime確認だけを残課題とする。
 
@@ -1417,7 +1417,7 @@ active milestone の重複名としては扱わない。
 
 ### M-RD-8 Integrated Rendering Engine — 実装完了・runtime受入 pending（2026-09-19）
 - video / audio を同一 job として扱う render 本体の統合骨格を作る
-- 詳細は `docs/planned/MILESTONE_INTEGRATED_RENDERING_ENGINE_2026-03-28.md`
+- 詳細は `docs/archived/MILESTONE_INTEGRATED_RENDERING_ENGINE_2026-03-28.md`
 - Update 2026-08-15: 旧文書は `MILESTONE_BATCH_RENDERING_2026-03-28.md` へ統合済み。現行 `RenderQueueService` で integratedRenderEnabled／audio source／codec／bitrate のjob契約、video temp→audio mux→final出力、mux失敗時のvideo-only保持とdiagnostics、JSON永続化を確認。composition音声の一時生成、multi-layer mix、audio range／seek parity、runtime受入は未完了または未検証。
 - job契約、audio source、video temp→audio mux→final出力、video-only fallback、diagnostics、JSON永続化の実装を再確認した。composition音声の一時生成、multi-layer mix、audio range／seek parity、runtime確認だけを残課題とする。
 
@@ -1528,13 +1528,13 @@ active milestone の重複名としては扱わない。
 - temporal / history effect は history の read/write 契約を固定してから MT 化する
 - GPU 失敗時は結果契約を変えず CPU reference へ fallback する
 - 実装・runtime 検証状況は `docs/analysis/EFFECT_MAP_2026-07-16.md` を正本にする
-- 詳細は `docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
+- 詳細は `docs/archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
 - Update 2026-08-15: `ArtifactAbstractEffect` の CPU／GPU／AUTO選択、GPU実装のHLSL／compute dispatch、各effectのCPU fallbackを確認。多数のColorCorrection／Blur／Glow／Keying等に実GPU経路がある一方、effect map上のCPU-only／declared-only／parity pending、GPUチェーン内readback、PSO／resource再生成、runtime pixel parityは未完了または未検証。詳細は統合先 `MILESTONE_GPU_EFFECT_PERF_FIXES_2026-07-22.md` を参照。
 - **部分完了確認（Update 2026-08-15）**: Brightness／Blur／Glow／Color Correction／Mosaic等の一部でGPU context／executor／output resource保持とCPU fallback方向を確認。複数effectに `CopyTexture`→`Flush`→`WaitForIdle`→staging readbackが残り、GPU chain ping-pong、末尾一回readback、PSO共有、pointwise fusion、CPU／GPU parity測定、runtime既定GPU化は未完了または未検証。
 
 ### M-FX-6 Color Correction / Grading — 実装完了・GPU chain/runtime parity pending（2026-09-19）
 - CPU reference を残しつつ、GPU 側の color correction / grading を実装する
-- 詳細は `docs/planned/MILESTONE_COLOR_CORRECTION_2026-03-27.md`
+- 詳細は `docs/archived/MILESTONE_COLOR_CORRECTION_2026-03-27.md`
 - **実装確認（Update 2026-08-15）**: `ColorWheelsEffect`／`CurvesEffect` の CPU／GPU実装、Inspector catalog／factory、`ArtifactColorGradingEngine` の wheels／curves／Hue-Sat-Luma／LUT／preset／sample analysis、`ArtifactColorScienceManager` の LUT load／builtin／intensity／GPU参照を確認。GPU effect chainの恒常利用、grading engineと通常effect stackの状態統合、専用suite UI／scope／LUT browser、CPU／GPU parityのruntime受入れは未完了または未検証。
 - **実装完了確認（Update 2026-09-19）**: `ColorWheelsEffect`／`CurvesEffect` のCPU・GPU実装、Inspector catalog／factory、`ArtifactColorGradingEngine` のcolor wheels／RGB curves／Hue-Sat-Luma／LUT／preset／sample analysis、および `ArtifactColorScienceManager` のLUT load／builtin／intensity／GPU参照をコード上で再確認した。残件はGPU effect chainの恒常利用、grading engineと通常effect stackの状態統合、専用suite UI／scope／LUT browser、CPU／GPU parityのruntime受入れ。
 
@@ -1830,7 +1830,7 @@ active milestone の重複名としては扱わない。
 
 ### M-RP-2 Disk Cache System — 基盤実装完了・再起動/横断契約 pending（2026-09-19）
 - 永続 preview cache / manifest / eviction / diagnostics
-- 詳細は `docs/planned/MILESTONE_DISK_CACHE_SYSTEM_2026-03-26.md`
+- 詳細は `docs/archived/MILESTONE_DISK_CACHE_SYSTEM_2026-03-26.md`
 - **実装確認（Update 2026-08-15）**: 本項目は `MILESTONE_HIERARCHICAL_CACHE_SYSTEM_2026-07-21.md` へ統合済み。現行 Playback Service には composition namespace、manifest v1、state/contract hash、非同期 PNG 書込、RAM hydrate、generation invalidation、namespace/global budget、LRU eviction、orphan cleanup、clear/diagnostic 導線がある。再起動後の実動作、上位 cache facade との横断 key 契約、intermediate promotion、Render Queue 共有は未完了・未検証。
 - **実装完了確認（Update 2026-09-19）**: composition namespace、manifest v1、state／contract hash、非同期PNG書込、RAM hydrate、generation invalidation、namespace／global budget、LRU eviction、orphan cleanup、clear／diagnostic導線をコード上で再確認した。残件は再起動後の実動作、上位cache facadeとの横断key契約、intermediate promotion、Render Queue共有。
 
@@ -1920,7 +1920,7 @@ active milestone の重複名としては扱わない。
 
 ### M-TXT-1 Text Animator Next Gen — 基盤実装完了・UI/複雑shaping/runtime pending（2026-09-19）
 - AE 風 Text Animator の残タスクを UI / selector / preset / timeline まで詰める
-- 詳細は `docs/planned/MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md`
+- 詳細は `docs/archived/MILESTONE_TEXT_ANIMATOR_NEXT_GEN_2026-04-18.md`
 - Update 2026-08-15: 個別文書は 2026-08-04 に `MILESTONE_TEXT_ANIMATOR_SYSTEM_2026-03-25.md` へ統合済み。現行コードでは selector／per-glyph evaluation／rendering／JSON／Property Editor／preset の基盤を確認し、専用 UI の操作深度、複雑な shaping 組合せ、大量文字性能、runtime 検証を残課題として扱う。
 - 実装完了確認（Update 2026-09-19）: selector／per-glyph evaluation／rendering／JSON／Property Editor／presetの基盤をコード上で再確認した。残件は専用UIの操作深度、複雑なshaping組合せ、大量文字性能、runtime検証。
 - 実行メモは親文書へ統合済み
@@ -1928,7 +1928,7 @@ active milestone の重複名としては扱わない。
 ### M-TXT-2 Text Animator Range Color Editing — 基盤実装完了・履歴/Undo/runtime pending（2026-09-19）
 - テキスト上の範囲選択から直接 color property を割り当てる
 - 文字ごとの色変更を、複製 + マスクや expression に逃げずに扱えるようにする
-- 詳細は `docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_WORKFLOW_GAPS_2026-06-07.md`
+- 詳細は `docs/archived/MILESTONE_AFTER_EFFECTS_PARITY_WORKFLOW_GAPS_2026-06-07.md`
 - Update 2026-08-15: `ArtifactTextAnimatorColorEditor` の selection→grapheme range 判定、承認済み `FloatColorPicker`、`applyColorToSelectorRange()`、Animator の `colorEnabled/fillColor`、per-glyph override／JSON 保存を確認。複数範囲の統合、既存色の履歴、timeline 表示、色適用専用 Undo、runtime 受入は未完了・未検証。
 - 実装完了確認（Update 2026-09-19）: `ArtifactTextAnimatorColorEditor`のselection→grapheme range判定、`FloatColorPicker`、`applyColorToSelectorRange()`、Animatorの`colorEnabled/fillColor`、per-glyph override／JSON保存をコード上で再確認した。残件は複数範囲の統合、既存色の履歴、timeline表示、色適用専用Undo、runtime受入れ。
 
@@ -1975,7 +1975,7 @@ active milestone の重複名としては扱わない。
 - 詳細は `docs/planned/MILESTONE_CONSTRUCTION_LAYER_2026-06-05.md`
 
 ### M-AB Asset Browser Improvement (Unity 風) — 基盤実装完了・性能/runtime pending（2026-09-19）
-- 詳細は `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
+- 詳細は `docs/archived/MILESTONE_ASSET_BROWSER_IMPROVEMENT.md`
 - Update 2026-08-15: 個別文書は 2026-08-04 に統合先 `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT_2026-04-01.md` へ supersede。検索／フィルタ、Icon／List、sort、Favorites／Unused／Missing、sequence detection、非同期 thumbnail／waveform、hover preview、breadcrumb、内部D&D、Browser↔Project sync、Undo／Redo は実装済み。TBB並列thumbnail、差分型 imported cache、性能／runtime受入は未確認。
 - 実装完了確認（Update 2026-09-19）: 検索／filter、Icon／List、sort、Favorites／Unused／Missing、sequence detection、非同期thumbnail／waveform、hover preview、breadcrumb、内部D&D、Browser↔Project sync、Undo／Redoをコード上で再確認した。残件はTBB並列thumbnail、差分型imported cache、性能／runtime受入れ。
 - Phase 0: 左ペイン owner-draw 化の基盤作り
@@ -2030,14 +2030,14 @@ active milestone の重複名としては扱わない。
 ### M-CP-2 Camera Overlay Experiment ⭐ **統合済み（2026-09-19）**
 - Composition Editor 縺ｧ camera frustum / frame overlay 繧帝∈謚槭〒縺阪ｋ experimental mode
 - 2D composition view 縺ｯ縺ｿ縺ｿ螳夂ｾ｡縲・3D editing 縺ｯ縺ゅｊ縺ｪ縺・
-- **隧ｳ邏ｰ:** `docs/planned/MILESTONE_CAMERA_OVERLAY_EXPERIMENT_2026-04-02.md`
+- **隧ｳ邏ｰ:** `docs/archived/MILESTONE_CAMERA_OVERLAY_EXPERIMENT_2026-04-02.md`
 - Update 2026-08-15: 個別文書は 2026-08-04 に `MILESTONE_CAMERA_PROJECTION_2026-03-31.md` へ supersede。現行 Composition Editor には Camera Frustum toggle、shortcut、設定同期、camera-aware overlay が存在するため、旧項目は独立実装対象ではなく統合先で管理する。
 - 統合完了確認（Update 2026-09-19）: Camera Projection側でCamera Frustum toggle、shortcut、設定同期、camera-aware overlayをコード上で再確認した。旧項目としての独立作業は完了し、3D editingや実機runtime parityは統合先の残課題として扱う。
 
 ### M-UI-11a UI Theme System Rollout — 基盤実装完了・全widget統一/runtime視認性 pending（2026-09-19）
 - `UI Theme System` 繧貞ｫｸ蜿ｳ縺ｮ螳御ｺ・task 繧定ｵｷ繧後ｋ
 - `ArtifactInspectorWidget` / `ArtifactPropertyWidget` / `Render Queue` / `Dock` 縺ｮ謨ｴ逅・priorities 繧偵ｃ縺九■繧阪ｋ
-- 隧ｳ邏ｰ縺ｯ `docs/planned/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md`
+- 隧ｳ邏ｰ縺ｯ `docs/archived/MILESTONE_UI_THEME_SYSTEM_ROLLOUT_2026-04-02.md`
 - Update 2026-08-15: 個別文書は 2026-08-04 に `MILESTONE_UI_THEME_MIGRATION.md` へ supersede。現行コードでは DCC theme／QPalette／owner-draw の導入が進んでいるが、全対象 widget の統一と runtime 視認性は統合先で管理する。
 - **実装完了確認（Update 2026-09-19）**: DCC theme／QPalette／owner-draw の導入経路をコード上で再確認した。残件は Inspector／Property／Render Queue／Dockを含む全対象widgetの統一と runtime 視認性確認。
 
@@ -2059,14 +2059,14 @@ active milestone の重複名としては扱わない。
 ### M-TL-13 Timeline Curve Editor Mode — 基盤実装完了・host/runtime回帰 pending（2026-09-19）
 - `ArtifactTimelineWidget` 繧帝ｸ縺､縺ｮ mode 縺ｫ縺吶ｋ縲ゅΝ繝ｼ繝・ヨ timeline / curve editor 繧偵→縺ｪ縺｣縺ｦ縺ｯ縺薙→縺後ｒ謹ｭ縺｣縺励※縺上□縺輔＞
 - `U` / `Tab` 繧ｷ繝ｧ繝ｼ繝･縺ｧ playhead / selection / zoom 繧堤舌・縺励※遉ｾ縺ｦ縺薙・繧ｹ繝医Ο繝・ヱ繝ｫ
-- 隧ｳ邏ｰ縺ｯ `docs/planned/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md`
+- 隧ｳ邏ｰ縺ｯ `docs/archived/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md`
 - Update 2026-08-15: 個別文書は 2026-08-04 に `MILESTONE_CURVE_EDITOR_DCC_IMPROVEMENTS_2026-07-22.md` へ統合。Tab／graph editor切替、Value／Speed、Bezier、key移動・削除、tangent操作、Undo経路を確認。任意host property／Speed編集／runtime回帰は未完了または未検証。
 - 実装完了確認（Update 2026-09-19）: Tab／graph editor切替、Value／Speed、Bezier、key移動・削除、tangent操作、Undo経路をコード上で再確認した。残件は任意host property、Speed編集、runtime回帰。
 
 ### M-EAS-1 EasingLab — 基盤実装完了・境界/runtime受入れ pending（2026-09-19）
 - Compare easing presets side by side for a selected keyframe segment.
 - Keep the first slice read-only, then wire apply through the existing undo path.
-- Details: `docs/planned/MILESTONE_EASING_LAB_2026-04-21.md`
+- Details: `docs/archived/MILESTONE_EASING_LAB_2026-04-21.md`
 - Update 2026-08-15: 個別文書は `MILESTONE_EASING_LAB.md` へ統合済み。6 preset、preview grid、同期scrub、Timeline／Animation menuの起動、選択keyframeへのApply、Undo／Redo経路を確認。数値境界、selection切替、複数composition、未選択時のruntime受入は未検証。
 - 実装完了確認（Update 2026-09-19）: 6 preset、preview grid、同期scrub、Timeline／Animation menu起動、選択keyframeへのApply、Undo／Redo経路をコード上で再確認した。残件は数値境界、selection切替、複数composition、未選択時のruntime受入れ。
 - execution memo は親文書へ統合済み
@@ -2144,7 +2144,7 @@ active milestone の重複名としては扱わない。
 ### Legacy Note: Timeline Curve Editor Mode
 - `ArtifactTimelineWidget` 縺ｧ normal timeline / curve editor 繧偵→縺ｪ縺｣縺ｦ縺ｯ縺薙→縺後ｒ謹ｭ縺｣縺励※縺上□縺輔＞
 - `U` 繧ｷ繝ｧ繝ｼ繝･縺ｧ mode toggle, `Tab` / `Shift+Tab` 縺ｧ curve editor 内 focus traversal
-- 隧ｳ邏ｰ縺ｯ `docs/planned/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md`
+- 隧ｳ邏ｰ縺ｯ `docs/archived/MILESTONE_TIMELINE_CURVE_EDITOR_MODE_2026-04-10.md`
 
 ## Timeline / Layer (new)
 
@@ -2160,7 +2160,7 @@ active milestone の重複名としては扱わない。
 - タイムラインの Audio Layer 行で波形(peak min/max)をトラック内に描画
 - ズームに応じた粗密制御、フェードハンドル/音量オートメーション keyframe 可視化
 - 波形クリックでの seek、trim/gain/fade のドラッグ編集、Undo 対応
-- 完了: `docs/done/MILESTONE_TIMELINE_AUDIO_WAVEFORM_2026-06-01.md`
+- 完了: `docs/done/MILESTONE_TIMELINE_AUDIO_WAVEFORM_2026-06-01_DONE.md`
 - **実装完了確認（Update 2026-09-19）**: `ArtifactTimelineTrackPainterView` のAudio Layer波形描画、peak／RMSデータ、waveform render cache、Diligent timeline側の波形bar生成、Audio Layer presentation表示をコード上で再確認した。残件はズーム連動の粗密、fade／gain／automation編集、波形クリックseek、Undo／Redo、runtime受入。
 
 ## Multi-Viewport / Preview
@@ -2229,7 +2229,7 @@ active milestone の重複名としては扱わない。
 - proxy の生成と切り替えを 1 つの workflow にまとめる
 - Update 2026-08-15: Asset Browser の Interpret Footage preflight／frame-rate・color interpretation適用、VideoLayerの proxy quality/path、ProxyManagerの生成・batch・clear・metadata保存を確認。time-remap影響の包括表示、非同期proxy生成、UI workflow統合、Undo／runtime受入は未完了または未検証。
 - **実装完了確認（Update 2026-09-19）**: Interpret Footage preflight、frame-rate／color interpretation適用、VideoLayerのproxy quality／path、ProxyManagerの生成・batch・clear・metadata保存をコード上で再確認した。残件は time-remap影響の包括表示、非同期proxy生成、UI workflow統合、Undo、および runtime 受入れ。
-- 詳細は `docs/planned/MILESTONE_AFTER_EFFECTS_PARITY_WORKFLOW_GAPS_2026-06-07.md`
+- 詳細は `docs/archived/MILESTONE_AFTER_EFFECTS_PARITY_WORKFLOW_GAPS_2026-06-07.md`
 
 ### M-MASK-2 Mask Feather Directional / Render FPS Safety — 基盤実装完了・UI/export/runtime受入 pending（2026-09-19）
 - mask feather を horizontal / vertical / inner / outer に分ける

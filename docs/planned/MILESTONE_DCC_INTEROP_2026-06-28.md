@@ -1,5 +1,7 @@
 # M-DCC-1: DCCツール連携完全強化マスタープラン
 
+**ステータス:** In Progress
+
 **マイルストーンID**: M-DCC-1-2026-06-28  
 **優先度**: P0 (Critical)  
 **カテゴリ**: Interoperability / DCC Integration / Export/Import  
@@ -1094,6 +1096,6 @@ Artifact:
 ---
 
 **参照文書:**
-- [DESIRED_IMPORT_FORMATS_2026-04-19.md](../DESIRED_IMPORT_FORMATS_2026-04-19.md)
-- [REPORT_JS_ANIMATION_EXPORT_2026-06-16.md](../../analysis/REPORT_JS_ANIMATION_EXPORT_2026-06-16.md)
-- [REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md](../../analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md)
+- [DESIRED_IMPORT_FORMATS_2026-04-19.md](../analysis/DESIRED_IMPORT_FORMATS_2026-04-19.md)
+- [REPORT_JS_ANIMATION_EXPORT_2026-06-16.md](../analysis/REPORT_JS_ANIMATION_EXPORT_2026-06-16.md)
+- [REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md](../analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md)

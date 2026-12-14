@@ -1,5 +1,7 @@
 # After Effects Parity P0 Checklist
 
+**最終更新:** 2026-06-01
+
 > 2026-05-31
 
 ## Preview / Cache / Playback

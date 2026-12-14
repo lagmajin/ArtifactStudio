@@ -1,5 +1,7 @@
 # Critical Render / Media Stability - Phase 1 Triage Ledger
 
+**最終更新:** 2026-07-29
+
 **Status:** Partial — failure buckets and first-signal guidance are documented; compact state reports, fixtures, and explicit regression-gate execution remain pending.
 
 **Date:** 2026-04-30  
@@ -56,13 +58,13 @@ The immediate goal is not a broad rewrite. The goal is to make every failure lan
 
 Existing useful signals:
 
-- `Artifact/src/Layer/ArtifactParticleLayer.cppm`
+- `Artifact/src/Layer/ArtifactParticleLayer.cpp`
   - `[ParticleLayer]` frame number, alive particle count, renderer state
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
   - `[ParticleRenderer] Initialized`
   - `[ParticleRenderer] Drawing`
   - `[ParticleRenderer] No active RTV`
-- `ArtifactCore/src/Graphics/ParticleRenderer.cppm`
+- `ArtifactCore/src/Graphics/ParticleRenderer.cpp`
   - PSO creation success / failure
   - missing constant buffer warning
   - prepare skipped when PSO/SRB is null
@@ -78,15 +80,15 @@ Gaps:
 
 Existing useful signals:
 
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
   - load path and initial decode failure
   - `[VideoLayerT] decodeCurrentFrame starting bg decode`
   - async decode null frame
   - sync fallback success / failure via `decodeFrameToQImage`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - `[VideoLayerT] drawLayerForCompositionView`
   - has frame buffer / fallback path visibility
-- `ArtifactCore/src/Media/MediaPlaybackController.cppm`
+- `ArtifactCore/src/Media/MediaPlaybackController.cpp`
   - direct decode invalid state
   - direct decode seek failure
   - direct decode packet / frame failure
@@ -102,11 +104,11 @@ Gaps:
 
 Existing useful signals:
 
-- `Artifact/src/Widgets/Diagnostics/DebugRenderHarnessWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/DebugRenderHarnessWidget.cpp`
   - smoke report text bundle
   - preset summary, report identity, viewport, status, and capture notes
   - clipboard / file save path for regression bundles
-- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cppm`
+- `Artifact/src/Widgets/Diagnostics/AppDebuggerWidget.cpp`
   - `ramPreview ready / requested / cached / hit`
   - frame debug snapshot summary
 - `Artifact/src/Widgets/Render/ArtifactCompositionViewerFooter.cpp`

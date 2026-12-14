@@ -17,6 +17,7 @@
 
 import Core.Thread.BackgroundTaskRuntime;
 import Core.Thread.BackgroundTaskWorkerPool;
+import Core.ArtifactFunctionRef;
 import Memory.SharedPtr;
 
 namespace {

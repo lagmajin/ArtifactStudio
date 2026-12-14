@@ -1,8 +1,10 @@
 # Composition Background Confusion Note
 
+**最終更新:** 2026-04-06
+
 ## Summary
 
-`Artifact/src/Composition/ArtifactAbstractComposition.cppm` line 57 contains only the default initializer:
+`Artifact/src/Composition/ArtifactAbstractComposition.cpp` line 57 contains only the default initializer:
 
 ```cpp
 FloatColor backgroundColor_ = { 0.1f, 0.1f, 0.1f, 1.0f };

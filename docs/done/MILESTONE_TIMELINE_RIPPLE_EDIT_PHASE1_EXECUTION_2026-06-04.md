@@ -1,5 +1,7 @@
 # Timeline Ripple Edit - Phase 1 Execution
 
+**最終更新:** 2026-06-25
+
 > 2026-06-04 作成
 
 ## 目的
@@ -82,7 +84,7 @@ Phase 1 の「Out」のうち、`Trim In` / `Delete` の ripple 対応を実装�
 
 1. `Artifact/src/Widgets/ArtifactTimelineWidget.cpp`
 2. `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
-3. `Artifact/src/Undo/UndoManager.cppm`
+3. `Artifact/src/Undo/UndoManager.cpp`
 4. `Artifact/src/Service/ArtifactProjectService.cpp`
 
 ---

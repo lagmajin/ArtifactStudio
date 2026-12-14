@@ -1,5 +1,7 @@
 # レンダーキューマネージャー ％スライダーバグレポート (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 レンダーキューマネージャーの進捗率（％スライダー）が、特定の経路でリセットされない、または不正な値を表示する。
@@ -399,15 +401,15 @@ if (std::abs(progress - lastProgress) >= 5) {  // ← 5% 以上変化した場�
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 694-698 | `setJobProgress` |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 701-707 | `setJobCompleted` |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 710-715 | `setJobFailed` (progress リセットなし) |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 889-928 | `resetJobForRerun` |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 1623-1635 | `duplicateRenderQueueAt` |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 1435-1437 | `handleJobProgressChanged` (2 重発火) |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 1844 | ジョブ開始時の progress=0 更新 |
-| `Artifact/src/Render/ArtifactRenderQueueService.cppm` | 1928-1930 | フレームごとの進捗更新 |
-| `ArtifactCore/src/Render/RenderJobModel.cppm` | 143-145 | `RenderJobModel::setJobProgress` |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 694-698 | `setJobProgress` |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 701-707 | `setJobCompleted` |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 710-715 | `setJobFailed` (progress リセットなし) |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 889-928 | `resetJobForRerun` |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 1623-1635 | `duplicateRenderQueueAt` |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 1435-1437 | `handleJobProgressChanged` (2 重発火) |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 1844 | ジョブ開始時の progress=0 更新 |
+| `Artifact/src/Render/ArtifactRenderQueueService.cpp` | 1928-1930 | フレームごとの進捗更新 |
+| `ArtifactCore/src/Render/RenderJobModel.cpp` | 143-145 | `RenderJobModel::setJobProgress` |
 
 ---
 

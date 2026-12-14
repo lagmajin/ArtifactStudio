@@ -1,5 +1,7 @@
 # Milestone: Script Menu / menu.py Loader (M-PY-2)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## Static Audit (2026-07-25)
@@ -63,9 +65,9 @@ Build a script entry point that starts as a stable built-in menu and later grows
 - Define a reload workflow for developers.
 
 ## First Targets
-- `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cppm`
-- `Artifact/src/AppMain.cppm`
-- `Artifact/src/Script/ArtifactPythonHookManager.cppm`
+- `Artifact/src/Widgets/Menu/ArtifactScriptMenu.cpp`
+- `Artifact/src/AppMain.cpp`
+- `Artifact/src/Script/ArtifactPythonHookManager.cpp`
 - `Artifact/include/Script/ArtifactPythonHookManager.ixx`
 
 ## Recommended Order

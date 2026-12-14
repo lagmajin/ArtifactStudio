@@ -214,7 +214,7 @@ R0 で機材・GPU 構成を記録した上で、最低限、同じ scene／came
 - camera pass dispatch／input contract: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - camera physical parameter mapping: `Artifact/src/Layer/ArtifactCameraLayer.cpp`、`Artifact/include/Render/ArtifactDepthOfFieldPass.ixx`
 - 2.5D layer approximation: `Artifact/src/Layer/ArtifactLayerTransformSupport.cpp`
-- historical design references: `docs/IMPL_DOF.md`、`docs/planned/MILESTONE_CAMERA_ENHANCEMENT_DOF_2026-07-09.md`、`docs/planned/MILESTONE_3D_VIEWPORT_HARDENING.md`
+- historical design references: `docs/technical/IMPL_DOF.md`、`docs/planned/MILESTONE_CAMERA_ENHANCEMENT_DOF_2026-07-09.md`、`docs/planned/MILESTONE_3D_VIEWPORT_HARDENING.md`
 
 ## 未確認・リスク
 

@@ -1,5 +1,7 @@
 # CompositionEditor / 低レベル Render / ROI 適合調査 — 2026-06-16
 
+**最終更新:** 2026-06-20
+
 作成日: 2026-06-16
 目的: `docs/analysis/REPORT_APP_PERF_BOTTLENECK_2026-06-16.md` を補完する形で、`Artifact/src` の **CompositionEditor の viewport / 入力系** と **Diligent 低レベル API の利用度**、および **ROI (Region of Interest) の適合** を走査。
 調査範囲: `Artifact/src + Artifact/include` のみ。

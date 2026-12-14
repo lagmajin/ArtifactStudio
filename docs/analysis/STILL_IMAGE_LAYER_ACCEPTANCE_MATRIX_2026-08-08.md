@@ -31,7 +31,7 @@
 
 | 段階 | 正規経路 | 現在の静的根拠 | 状態 |
 |---|---|---|---|
-| Header preflight | OIIO `ImageInput::open()` / `ImageSpec` | `Artifact/src/Layer/ArtifactImageLayer.cppm` `loadFromPath()` | 実装済・runtime未確認 |
+| Header preflight | OIIO `ImageInput::open()` / `ImageSpec` | `Artifact/src/Layer/ArtifactImageLayer.cpp` `loadFromPath()` | 実装済・runtime未確認 |
 | Full decode | `AsyncAssetReadScheduler` → OIIO float decode | 同 `loadImagePairViaAsyncReader()` / `startPrefetch()` | 実装済・runtime未確認 |
 | Working-space変換 | `ImageF32x4_RGBA` + `ArtifactOCIOManager` | 同 `applyInputInterpretation()` | 実装済・runtime未確認 |
 | CPU frame供給 | `currentFrameBuffer()` | Composition View / Render Controllerから参照 | 実装済・runtime未確認 |

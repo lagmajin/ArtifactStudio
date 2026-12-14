@@ -2,7 +2,8 @@
 
 #include <array>
 
-import ImageProcessing.MotionTrail;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

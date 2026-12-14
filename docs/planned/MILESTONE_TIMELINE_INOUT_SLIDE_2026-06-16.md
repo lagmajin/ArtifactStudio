@@ -1,12 +1,14 @@
 # M-TL-16 In/Out Slide Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-06-16
 **最終更新:** 2026-08-15
 ステータス: Slide 操作の主要実装済み、実行時の source 境界／複数選択保存復元検証が未完了
 対象: `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactTimelineWidget.cpp`,
-      `Artifact/src/Widgets/Timeline/ArtifactWorkAreaControlWidget.cppm`,
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
+      `Artifact/src/Widgets/Timeline/ArtifactWorkAreaControlWidget.cpp`,
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
       `Artifact/src/Service/ArtifactLayerService.cppm`,
       `Artifact/src/Undo/*`,
       `ArtifactCore/include/Frame/FrameRange.ixx`,

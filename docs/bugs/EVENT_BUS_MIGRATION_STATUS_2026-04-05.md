@@ -1,5 +1,7 @@
 # Internal EventBus Migration Status
 
+**最終更新:** 2026-04-06
+
 **Date**: 2026-04-05  
 **Status**: Partial Implementation – Migration Incomplete  
 **Owner**: Core Architecture Team

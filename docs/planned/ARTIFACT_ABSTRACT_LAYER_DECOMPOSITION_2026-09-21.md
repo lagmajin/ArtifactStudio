@@ -1,5 +1,7 @@
 # ArtifactAbstractLayer 段階分割計画
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-23
 
 ## 2026-09-23 実装単位の追加分割

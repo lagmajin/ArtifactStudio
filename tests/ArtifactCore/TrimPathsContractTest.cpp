@@ -9,6 +9,8 @@
 #include <vector>
 
 import Shape.TrimPaths;
+import Shape.Path;
+import Shape.Operator;
 
 namespace {
 

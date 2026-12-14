@@ -10,11 +10,11 @@
 
 ## 現状確認（事実）
 
-- `WorkspaceMode`は10種実装済み：`Default / Import / Layout / Animation / VFX / Compositing / Text / Export / Debug / Audio`（`Artifact/src/Core/ArtifactWorkspaceModes.cppm`、`workspaceModeInfos()`）。`kWorkspaceModeCount = 10`。
+- `WorkspaceMode`は10種実装済み：`Default / Import / Layout / Animation / VFX / Compositing / Text / Export / Debug / Audio`（`Artifact/src/Core/ArtifactWorkspaceModes.cpp`、`workspaceModeInfos()`）。`kWorkspaceModeCount = 10`。
 - Ctrl+1〜4＝Default／Animation／Compositing／Audioのみ対応。残り6modeはメニュー経由。Shift+Space＝focused dockのimmersive切替あり（`MILESTONE_DOCK_WORKSPACE_DESIGN_AUDIT_2026-07-04.md`）。
 - portable JSON＝versioned envelope、旧配列互換、入力検証あり。`DockLayoutDocument`／registryにarea／tab group／visible／pinned／floating geometry記録（`MILESTONE_INDEPENDENT_DOCK_MANAGER_2026-08-13.md`）。
 - `+`追加導線＝登録済みDockのみ列挙、既存dockの`show()／raise()／setAsCurrentTab()`で再表示、IDベースRecent／Favorite（`MILESTONE_DOCK_PANEL_ADD_MENU_2026-08-15.md`）。
-- Command Palette＝`ArtifactCommandPaletteWidget`（`Artifact/src/Widgets/CommandPalette/ArtifactCommandPaletteWidget.cppm`）にMRU・fuzzy検索あり。Dock再表示コマンドは未登録。
+- Command Palette＝`ArtifactCommandPaletteWidget`（`Artifact/src/Widgets/CommandPalette/ArtifactCommandPaletteWidget.cpp`）にMRU・fuzzy検索あり。Dock再表示コマンドは未登録。
 - pin＝閉じる操作の抑止として実装済み。パネル単位の `closable` / `movable` / `floatable` / Auto-Hide可否と、移動・フロートを抑止する Lock も Native に追加済みで、portable layout JSON へ保存する。
 
 ## 共通制約
@@ -165,6 +165,6 @@ pin（閉じられない）だけで、誤ドラッグ・誤floatを防げない
 - `docs/planned/MILESTONE_INDEPENDENT_DOCK_MANAGER_2026-08-13.md`
 - `docs/planned/MILESTONE_DOCK_WORKSPACE_DESIGN_AUDIT_2026-07-04.md`
 - `docs/planned/MILESTONE_WORKSPACE_MANAGER_2026-03-29.md`
-- `docs/planned/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`
+- `docs/archived/MILESTONE_WORKSPACE_PRESETS_2026-04-10.md`
 - `docs/planned/MILESTONE_DOCK_EMPTY_STATE_2026-09-13.md`
 - `docs/WIDGET_MAP.md`

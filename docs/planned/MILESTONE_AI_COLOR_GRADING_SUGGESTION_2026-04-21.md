@@ -1,5 +1,7 @@
 # MILESTONE: AI Color Grading Suggestion
 
+**最終更新:** 2026-08-16
+
 作成日: 2026-04-21
 最終更新: 2026-08-15
 
@@ -50,7 +52,7 @@
 - `ColorGradingSuggestionRequest`
 
 ### Related
-- `Artifact/src/Color/ArtifactColorGradingEngine.cppm`
+- `Artifact/src/Color/ArtifactColorGradingEngine.cpp`
 
 ---
 
@@ -72,7 +74,7 @@ color grading の候補を返せるようにする。
 - `ColorGradingSuggestionCandidate`
 
 ### Related
-- `docs/planned/MILESTONE_AI_COLOR_GRADING_SUGGESTION_2026-04-11.md`
+- `docs/archived/MILESTONE_AI_COLOR_GRADING_SUGGESTION_2026-04-11.md`
 
 ---
 
@@ -93,8 +95,8 @@ color grading の候補を返せるようにする。
 - apply 前に元設定へ戻せる
 
 ### Related
-- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm`
-- `Artifact/src/Color/ArtifactColorSettings.cppm`
+- `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cpp`
+- `Artifact/src/Color/ArtifactColorSettings.cpp`
 
 ---
 

@@ -124,7 +124,7 @@ ArtifactShapeLayer (新規レイヤータイプ)
 | ファイル | 内容 |
 |---------|------|
 | `Artifact/include/Layer/ArtifactShapeLayer.ixx` | Shape レイヤー |
-| `Artifact/src/Layer/ArtifactShapeLayer.cppm` | 実装 |
+| `Artifact/src/Layer/ArtifactShapeLayer.cpp` | 実装 |
 | `Artifact/shaders/ShapeVS.hlsl` | シェイプ頂点シェーダー |
 | `Artifact/shaders/ShapePS.hlsl` | シェイプピクセルシェーダー |
 
@@ -135,6 +135,6 @@ ArtifactShapeLayer (新規レイヤータイプ)
 | ファイル | 行 | 内容 |
 |---|---|---|
 | `Artifact/src/Layer/ArtifactSolid2DLayer.cppm` | - | Solid レイヤー (参考) |
-| `Artifact/src/Layer/ArtifactSvgLayer.cppm` | - | SVG レイヤー (パス描画参考) |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 867 | drawCircle (参考) |
+| `Artifact/src/Layer/ArtifactSvgLayer.cpp` | - | SVG レイヤー (パス描画参考) |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 867 | drawCircle (参考) |
 | `ArtifactCore/include/Effetcs/Clone/BasicEffectors.ixx` | - | シェイプエフェクタ (参考) |

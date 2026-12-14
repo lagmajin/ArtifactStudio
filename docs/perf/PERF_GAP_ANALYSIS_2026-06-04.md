@@ -1,5 +1,7 @@
 # ArtifactStudio 性能ギャップ分析レポート (2026-06-04)
 
+**最終更新:** 2026-06-04
+
 > **方法論**: ソースコード調査のみ。ドキュメント参照なし。
 > **調査範囲**: `Artifact/src/`, `ArtifactCore/src/`, `ArtifactCore/include/` の全 48 モジュール。
 
@@ -154,14 +156,14 @@ if (layer->isAdjustmentLayer()) {
 ### 新規発見のクリティカルパス
 | ファイル | 行 | 問題 ID | 内容 |
 |---------|-----|--------|------|
-| `Artifact\src\Render\ArtifactRenderLayerPipeline.cppm` | 197-216 | A1 | `renderComposition()` が layers/currentFrame を黙殺 |
-| `Artifact\src\Render\ArtifactOffscreenRenderer2D.cppm` | 296-334 | A1 | blendLayer/renderFrame/drawImage が空 |
+| `Artifact\src\Render\ArtifactRenderLayerPipeline.cpp` | 197-216 | A1 | `renderComposition()` が layers/currentFrame を黙殺 |
+| `Artifact\src\Render\ArtifactOffscreenRenderer2D.cpp` | 296-334 | A1 | blendLayer/renderFrame/drawImage が空 |
 | `Artifact\src\Preview\ArtifactLayerPreviewPipeline.cpp` | 8-15 | A1 | Impl が空クラス |
 | `Artifact\src\Render\ArtifactSoftwareImageCompositor.cppm` | 全行 | A1 | ファイル自体が空 |
-| `ArtifactCore\src\Media\MediaPlaybackController.cppm` | 176-332 | B3 | フレーム精度シーク O(N) seek |
-| `Artifact\src\Playback\ArtifactPlaybackEngine.cppm` | 178-366 | B5 | 再生ループ + QImage 配送 |
-| `ArtifactCore\src\Image\ImageF32x4_RGBA.cppm` | 441-475, 312-320 | B6 | OpenCV split/merge チャンネル分解 |
-| `Artifact\src\Render\ArtifactFrameCache.cppm` | 101-168 | C1 | O(N) eviction |
+| `ArtifactCore\src\Media\MediaPlaybackController.cpp` | 176-332 | B3 | フレーム精度シーク O(N) seek |
+| `Artifact\src\Playback\ArtifactPlaybackEngine.cpp` | 178-366 | B5 | 再生ループ + QImage 配送 |
+| `ArtifactCore\src\Image\ImageF32x4_RGBA.cpp` | 441-475, 312-320 | B6 | OpenCV split/merge チャンネル分解 |
+| `Artifact\src\Render\ArtifactFrameCache.cpp` | 101-168 | C1 | O(N) eviction |
 
 ### 既存レポートとの差分
 - `STRUCTURAL_PERF_ISSUES_2026-04-25.md` に **A1, A2, B3-6, C1-4 を追加**

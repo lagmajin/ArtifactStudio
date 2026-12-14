@@ -249,8 +249,8 @@ GPU EXR candidate normalization は `blur-rd-fixtures/normalize_exr_capture.py` 
 
 - `docs/analysis/EFFECT_MAP_2026-07-16.md`
 - `docs/planned/MILESTONE_TEMPORAL_EFFECTS_RD_2026-11-12.md`
-- `docs/planned/MILESTONE_APERTURE_SHAPE_BLUR_2026-06-13.md`
-- `docs/planned/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md`
+- `docs/archived/MILESTONE_APERTURE_SHAPE_BLUR_2026-06-13.md`
+- `docs/archived/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md`
 - `docs/planned/MILESTONE_REACTION_DIFFUSION_BLUR_2026-06-13.md`
 - `docs/planned/MILESTONE_PHYSICAL_MOTION_BLUR_2026-06-07.md`
 - `docs/technical/HOT_PATH_RULES.md`

@@ -16,11 +16,11 @@
 
 ## 現状と変更候補
 
-実体は `ArtifactWidgets/src/Dialog/KeyboardOverlayDialog.cppm`。現在のプレビューはキーボード図ではなく件数とカテゴリのテキストであり、5列の一覧と検索を備える。
+実体は `ArtifactWidgets/src/Dialog/KeyboardOverlayDialog.cpp`。現在のプレビューはキーボード図ではなく件数とカテゴリのテキストであり、5列の一覧と検索を備える。
 
 外観変更は同ファイル内の既存実装を優先し、公開モジュールや CMake の変更、新規 signal/slot、QtCSS を追加しない。描画は通常の UI 部品の owner-draw と QPalette を用い、画像合成経路には介入しない。
 
-呼び出し元は `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cppm`。既存メニューには Ctrl+/ と HelpContents が登録されるが、呼び出しは表示のみでトグルではない。閉じる側の切替実装は既存バインド経路を確認して行う。
+呼び出し元は `Artifact/src/Widgets/Menu/ArtifactHelpMenu.cpp`。既存メニューには Ctrl+/ と HelpContents が登録されるが、呼び出しは表示のみでトグルではない。閉じる側の切替実装は既存バインド経路を確認して行う。
 
 ArtifactWidgets の変更はユーザーの「続けて」により承認済み。既存実装にヘッダー、閉じるボタン、ANSI キー図、検索結果からのキー強調と割り当てツールチップ、件数フッターを追加した。5列の実割り当て一覧は維持し、モックの固定操作一覧は転記していない。呼び出し元の既存 QAction は表示／非表示を切り替え、同じ QAction をダイアログにも追加してフォーカス中の切替に使用する。
 

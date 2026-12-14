@@ -126,9 +126,9 @@ Qt CompositionMode / QImage / QColorDialog 禁止」「RenderScheduler / DX12 �
 
 ## 4. 確認範囲
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`
-- `Artifact/src/Widgets/Render/TransformGizmo.cppm` (Phase 1-2 改変済み)
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cppm` (関数一覧のみ)
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`
+- `Artifact/src/Widgets/Render/TransformGizmo.cpp` (Phase 1-2 改変済み)
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderOverlay.cpp` (関数一覧のみ)
 - 関連マイルストーン文書
 
 ビルド・runtime 検証は未実施。

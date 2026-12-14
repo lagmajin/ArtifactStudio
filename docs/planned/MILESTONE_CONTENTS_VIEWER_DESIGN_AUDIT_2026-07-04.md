@@ -128,11 +128,11 @@
 ## 関連文書
 
 - `docs/done/MILESTONE_CONTENTS_VIEWER_EXPANSION_2026-03-27.md` — Phase 1〜5 の完了マイルストーン
-- `docs/planned/MILESTONE_3D_MODEL_REVIEW_IN_CONTENTS_VIEWER_2026-03-28.md` — 3D モデルレビュー連携
+- `docs/archived/MILESTONE_3D_MODEL_REVIEW_IN_CONTENTS_VIEWER_2026-03-28.md` — 3D モデルレビュー連携
 - `docs/planned/MILESTONE_3D_MODEL_IMPORT_AND_CONTENTS_VIEWER_2026-03-29.md` — 3D モデルインポート連携
 - `docs/planned/MILESTONES_BACKLOG.md` — 全体バックログ
-- `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cppm` — メイン実装 (現行 3,752行)
-- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cppm` — 3D モデルビューア
+- `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp` — メイン実装 (現行 3,752行)
+- `Artifact/src/Widgets/Render/Artifact3DModelViewer.cpp` — 3D モデルビューア
 - `docs/WIDGET_MAP.md` — ウィジェット責務マップ
 
 ---

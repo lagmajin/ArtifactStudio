@@ -1,5 +1,7 @@
 # プロフェッショナルレンダリング基盤 要件定義
 
+**最終更新:** 2026-08-03
+
 **日付**: 2026-08-01
 **比較対象**: Thinkbox Deadline, Pixar Tractor, Smedge, HQueue, AFANASY
 **現状**: 基本的な Master/Worker + RPC + チェックポイントはあるが、プロダクションで使うには不足多数

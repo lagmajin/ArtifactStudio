@@ -1,5 +1,7 @@
 # M-AR-4 Standard Library Replacement Scale-Out
 
+**ステータス:** In Progress
+
 作成日: 2026-06-19  
 **最終更新:** 2026-08-15
 ステータス: Result／Status／Optional／String／Path／Id の基盤は実装済み、公開APIのstdコンテナ縮約は未完了

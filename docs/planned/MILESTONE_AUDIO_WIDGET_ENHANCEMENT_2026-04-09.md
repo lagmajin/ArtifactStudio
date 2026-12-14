@@ -4,6 +4,8 @@
 
 # マイルストーン: Audio Widget Enhancement / Mixer Surface
 
+**ステータス:** In Progress
+
 作成日: 2026-04-09
 対象: `ArtifactCompositionAudioMixerWidget` / `ArtifactInspectorWidget` / `ArtifactTimelineWidget`
 状態: Partial（主要 Audio UI 部品実装済み、横断統一・常設 waveform・runtime 検証待ち、静的確認 2026-07-29）
@@ -81,10 +83,10 @@
 
 ## ■ 関連ドキュメント
 
-- [`docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md`](x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md)
-- [`docs/planned/MILESTONE_AUDIO_PLAYBACK_STABILIZATION_2026-03-28.md`](x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AUDIO_PLAYBACK_STABILIZATION_2026-03-28.md)
-- [`docs/planned/MILESTONE_AUDIO_WAVEFORM_2026-03-29.md`](x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AUDIO_WAVEFORM_2026-03-29.md)
-- [`docs/planned/MILESTONE_AUDIO_WAVEFORM_THUMBNAIL_PREVIEW_2026-03-31.md`](x:/Dev/ArtifactStudio/docs/planned/MILESTONE_AUDIO_WAVEFORM_THUMBNAIL_PREVIEW_2026-03-31.md)
+- [`docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md`](MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md)
+- [`docs/planned/MILESTONE_AUDIO_PLAYBACK_STABILIZATION_2026-03-28.md`](MILESTONE_AUDIO_PLAYBACK_STABILIZATION_2026-03-28.md)
+- [`docs/planned/MILESTONE_AUDIO_WAVEFORM_2026-03-29.md`](MILESTONE_AUDIO_WAVEFORM_2026-03-29.md)
+- [`docs/planned/MILESTONE_AUDIO_WAVEFORM_THUMBNAIL_PREVIEW_2026-03-31.md`](MILESTONE_AUDIO_WAVEFORM_THUMBNAIL_PREVIEW_2026-03-31.md)
 
 ## 2026-07-25 現状確認
 

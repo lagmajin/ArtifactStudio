@@ -1,5 +1,7 @@
 # マイルストーン: VideoLayer Playback Stability
 
+**最終更新:** 2026-07-09
+
 > 2026-06-06 作成
 > **Status:** Archived reference
 > **コードレビュー元:** `ArtifactVideoLayer.cppm` (Artifact 子リポジトリ)
@@ -12,7 +14,7 @@
 **優先度:** 🔴 高 — ユーザーが触ってすぐ気づく操作感の欠陥
 
 **関連ファイル:**
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm`
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp`
 - `Artifact/include/Layer/ArtifactVideoLayer.ixx`
 
 **依存:**

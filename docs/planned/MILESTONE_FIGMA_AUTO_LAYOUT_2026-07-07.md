@@ -1,20 +1,22 @@
 # M-FIGMA-1 Auto Layout + Constraints System Milestone
 
+**ステータス:** In Progress
+
 作成日: 2026-07-07
 **最終更新:** 2026-08-15
 ステータス: Layer component の簡易Auto Layoutは実装済み、ShapeGroup／Figma Constraintsの専用契約は未完了
 対象: `ArtifactCore/include/Shape/ShapeGroup.ixx`,
-      `ArtifactCore/src/Shape/ShapeGroup.cppm`,
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
-      `Artifact/src/Layer/ArtifactShapeLayer.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`,
+      `ArtifactCore/src/Shape/ShapeGroup.cpp`,
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
+      `Artifact/src/Layer/ArtifactShapeLayer.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`,
       `Artifact/src/Widgets/Inspector/ArtifactInspectorWidget.cppm`
 位置づけ: Figma の Auto Layout + Constraints を ArtifactStudio に移植。テキスト変更時の自動リサイズ、
           レスポンシブなレイアウト、制約ベースのアンカーを実現。
           既存の `ShapeGroup` 階層 + `ShapeTransform` に上積みする。
 参照:
 - `docs/planned/MILESTONE_BEYOND_AE_DIFFERENTIATION_2026-06-02.md` (Z-C3)
-- `ae_maturity_additional_analysis.md` #44 (Responsive Layout)
+- `docs/analysis/ae_maturity_additional_analysis.md` #44 (Responsive Layout)
 - `ArtifactCore/include/Shape/ShapeGroup.ixx`
 - `docs/done/MILESTONE_2D_SHAPE_MODELING_EDITING_2026-06-29.md`
 
@@ -49,7 +51,7 @@ AE には完全に存在しない機能。
 | `ShapeTransform` | `Shape.Types` | position, rotation, scale の2D変換 |
 | `RectanglePathShape` | `ShapeGroup.ixx:207` | cornerRadius プロパティ完備 |
 | `ArtifactShapeLayer` | `ArtifactShapeLayer.cppm` | customPolygonPoints, operator stack |
-| `ResponsiveLayout` 構想 | `ae_maturity_additional_analysis.md` #44 | LayoutVariant データ構造案 |
+| `ResponsiveLayout` 構想 | `docs/analysis/ae_maturity_additional_analysis.md` #44 | LayoutVariant データ構造案 |
 
 ### 2.2 不足
 

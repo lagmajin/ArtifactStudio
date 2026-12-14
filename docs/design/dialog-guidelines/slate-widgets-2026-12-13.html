@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact Studio · Slate 見本帳</title>
+<style>
+*{box-sizing:border-box}body{--in:inset 0 1px 0 rgb(0 0 0 / 16%);--gap:10px;--pad:20px;--blue:#8bcfff;--line:#3a5066;margin:0;background:#0e1520;color:#e6edf6;font:14px/1.5 "Segoe UI","Yu Gothic UI",sans-serif;color-scheme:dark}
+body.compact{--gap:6px;--pad:16px}body.flat{--in:none}
+main{max-width:1200px;margin:auto;padding:24px}header,nav,.row,footer,h2,.cell,.prop,.pair{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+header{justify-content:space-between}strong{letter-spacing:2px;color:var(--blue)}small,p,label{color:#b5c6da;font-size:13px}nav{margin:22px 0;border-bottom:1px solid var(--line)}
+a{padding:10px;color:#b5c6da;text-decoration:none;border-bottom:2px solid transparent}a:hover,a.on{color:var(--blue);border-color:currentColor}
+button,input,select,.cell{font:inherit;border:1px solid #40556d;border-radius:4px;min-height:32px;padding:4px 9px;color:inherit;min-width:0;background:#304258}
+input,select,.cell{background:#121d2a;box-shadow:var(--in);width:100%}
+input[type=checkbox]{width:16px;min-height:16px;vertical-align:middle;accent-color:#65bcfa;box-shadow:none}button,select,summary{cursor:pointer}
+button:hover,input:hover,select:hover,.hover{border-color:#7697b6}
+:focus-visible,.focus{outline:2px solid #68caff;outline-offset:1px}
+button:active,.down{background:#153e62;border-color:#68caff}
+.off{opacity:.38}.primary{background:#1463ad;border-color:#418bd6}
+article{max-width:590px;margin:28px auto;background:#202d3d;border:1px solid #43566f;border-radius:7px;box-shadow:0 14px 30px #0003}
+h2,footer{font-size:15px;margin:0;background:#192433;padding:12px var(--pad);border-radius:6px 6px 0 0}
+h2:before{content:"";width:15px;height:11px;border:2px solid var(--blue);box-shadow:inset 0 2px var(--blue);border-radius:2px}
+h2 span{margin-left:auto;font-weight:400;color:#98adc2}
+footer{justify-content:flex-end;border-radius:0 0 6px 6px}footer button{min-width:88px}
+section{padding:var(--pad)}.row{align-items:end;margin-bottom:var(--gap)}.row>*{flex:1 1 128px;min-width:0}
+label input,label select{display:block;margin-top:4px;color:#e6edf6}label input[type=checkbox]{display:inline;margin:0 6px 0 0}
+.num,.amber{color:#ffd18b;font:14px Consolas,monospace}h3,summary{font-size:14px;font-weight:600;border-top:1px solid var(--line);padding-top:10px;margin:18px 0 10px}
+.compact :is(h3,summary){margin:10px 0 6px;padding-top:6px}
+summary::marker{color:var(--blue)}.prop{flex-wrap:nowrap;margin:var(--gap) 0}.prop>span{flex:0 0 24%;color:#bdd0e2}.prop>div{flex:1;min-width:0;flex-wrap:nowrap}
+.prop button{color:#83caff;padding:4px 6px}.cell{font-size:13px;flex-wrap:nowrap;overflow:hidden;white-space:nowrap}
+i{display:inline-block;width:30px;height:18px;border-radius:3px;background:#4899f5}
+.scroll{overflow:auto}table{width:100%;border-spacing:0 8px;min-width:880px;table-layout:fixed}
+th{color:#a7bdd3;font-size:13px;text-align:left}td,th{padding:2px 6px}
+td .cell{height:34px}.track{height:4px;background:linear-gradient(90deg,#74c6ff 60%,#40556d 60%);width:100%;border-radius:4px}
+.track:after{content:"";display:block;width:10px;height:10px;background:#caeaff;transform:translateY(-3px);margin-left:57%;border-radius:5px}
+.tab{border:0;border-radius:0;border-bottom:2px solid #67c4ff;background:#192433;box-shadow:none}
+.tip{background:#0c141e;border-color:#55718b;width:max-content;max-width:100%}
+.rail{padding:0;min-height:10px;height:10px}.rail b{background:#6d859f;width:44%;height:8px;border-radius:5px}
+.preview{height:116px;border:1px solid #455970;border-radius:4px;margin:12px 0;overflow:hidden}
+.preview svg{width:100%;height:100%;display:block}
+@media(max-width:620px){main{padding:12px}a{padding:6px}nav{gap:3px}.prop>span{font-size:12px}.prop input{padding:4px}}
+.compact td{padding:0 4px}.compact table{border-spacing:0 4px}.cell.hover{border-color:#7697b6}.cell.down{background:#153e62;border-color:#68caff}.cell.action{background:#304258;justify-content:center;box-shadow:none}.action.down{background:#153e62}.cell:not(.amber):not(.hover):not(.focus):not(.down):not(.off){font-size:13px}
+article:has(.prop){max-width:670px;container-type:inline-size}
+.prop>span{flex-basis:20%}.prop .actions{display:flex;flex:0 0 auto;align-items:center;gap:1px}
+.prop .actions button{padding:0;width:24px;height:26px;min-height:0;background:transparent;border:1px solid transparent;color:#b1c6dd;font:17px "Segoe UI Symbol",sans-serif}
+.actions button:hover{background:#304258;border-color:#50647c}
+.actions button:disabled{opacity:.3;cursor:default}
+.actions button.mark{color:#72caff}
+.actions button:nth-child(4){margin-left:5px}
+.actions button:nth-child(5){font:italic 14px Georgia}
+@container(max-width:520px){.prop{flex-wrap:wrap}.prop>span{flex-basis:auto}.prop .pair{order:3;flex-basis:100%}.actions{margin-left:auto}}
+</style>
+<main><header><strong>ARTIFACT  /  SLATE</strong><div class="pair"><select aria-label="密度" style="width:auto" id="density"><option>B　コンパクト</option><option selected>C　標準</option></select><label><input type="checkbox" checked id="shadow">内影 1 px</label></div></header>
+<nav></nav><div id="stage"></div>
+<p>2026.12.13　デザイン検討用。入力値は表示例です。設定の連動やプレビューは一部のみの表現です。作成・保存・出力は行いません。画面を移ると入力は初期値に戻ります。</p></main>
+<script>
+const row=(...items)=>'<div class="row">'+items.join('')+'</div>'
+const field=(name,value,num=false)=>`<label>${name}<input class="${num?'num':''}" value="${value}"></label>`
+const n=(name,v)=>field(name,v,true)
+const choice=(name,...items)=>'<label>'+name+'<select>'+items.map(i=>'<option>'+i+'</option>').join('')+'</select></label>'
+const check=(t,on=true)=>'<label><input type="checkbox" '+(on?'checked':'')+'>'+t+'</label>'
+const group=(t,content,open=true)=>'<details '+(open?'open':'')+'><summary>'+t+'</summary>'+content+'</details>'
+const panel=(title,body,ok='作成')=>'<article><h2>'+title+'<span>×</span></h2><section>'+body+'</section>'+(ok?'<footer><button class="primary">'+ok+'</button><button>キャンセル</button></footer>':'')+'</article>'
+const swatch=(hex)=>'<div class="cell"><i style="background:'+hex+'"></i>'+hex+'</div>'
+const states=['通常','ホバー','フォーカス','押下中','無効']
+const controls=[
+['DragSpinBox','↔　96.00 px','amber'],['テキスト','Aurora 01'],['コンボボックス','標準　　　 ⌄'],['チェックボックス','☑　有効'],['スライダー','<div class="track"></div>'],['カラー','<i></i> #4899F5'],['タブ','プロパティ','tab'],['折り畳み','▾　変形'],['スクロールバー','<b></b>','rail'],['検索','⌕　検索…'],['メニュー項目','複製　 Ctrl+D'],['ツールチップ','値を調整','tip'],['ボタン','適用','action']]
+const catalog='<h2>01　共通ウィジェット</h2><p>入力欄の上端に黒 16% の内影。青は操作位置、アンバーは編集できる数値。各列は状態を固定した見本です。</p><div class="scroll"><table><tr><th>部品</th>'+states.map(s=>'<th>'+s+'</th>').join('')+'</tr>'+controls.map(([t,v,c=''])=>'<tr><th>'+t+'</th>'+['','hover','focus','down','off'].map((s,j)=>'<td>'+(c==='tip'&&j!==1&&j!==2?'—':'<div class="cell '+c+' '+s+'">'+v+'</div>')+'</td>').join('')+'</tr>').join('')+'</table></div>'
+
+const actions=['前のキーフレームへ','キーフレームを追加・削除','次のキーフレームへ','初期値に戻す','エクスプレッション','お気に入り']
+const strip=t=>'<div class="actions">'+['‹','◇','›','↺','fx','☆'].map((icon,i)=>'<button aria-label="'+t+' '+actions[i]+'" title="'+actions[i]+'">'+icon+'</button>').join('')+'</div>'
+const prop=(t,...values)=>'<div class="prop"><span>'+t+'</span><div class="pair">'+values.map(v=>'<input aria-label="'+t+'" class="num" value="'+v+'">').join('')+'</div>'+strip(t)+'</div>'
+const properties=panel('プロパティ　 /　 Aurora 01',row(field('プロパティを検索',''),'<output id="frame" class="amber"></output>')+group('変形',prop('アンカー','X  960','Y  540')+prop('位置','X  960','Y  540')+prop('スケール','100 %','100 %')+prop('回転','0.00°')+prop('不透明度','85 %'))+group('平面の塗り',row(choice('種類','グラデーション','単色'))+row(swatch('#4899F5'),swatch('#243653'))+prop('角度','35°')),'')
+const size=row(n('幅  /  px','1920'),n('高さ  /  px','1080'))
+const layer=(t,body)=>panel(t+'レイヤーを作成',row(field('名前',t+' 01'))+body)
+const plane=layer('平面',size+group('塗り',row(choice('種類','グラデーション','単色'),check('反転',false))+'<div class="preview" style="background:linear-gradient(35deg,#4899f5,#243653)"></div>'+row(swatch('#4899F5'),swatch('#243653'))+row(n('角度','35°'),n('スケール','1.00'),n('オフセット','0.00'))+row(n('中心 X','0.50'),n('中心 Y','0.50'))))
+const camera=layer('カメラ',group('レンズ',row(n('焦点距離  /  mm','50.0'),n('画角','39.60°')))+group('被写界深度',row(check('被写界深度を有効化'))+row(n('焦点距離（被写体まで）','1200'),n('ぼかし量','25 %'))))
+const light=layer('ライト',row(choice('種類','スポット','ポイント','平行','環境','エリア'),n('強度','100 %'))+row('<div>色'+swatch('#FFE2BB')+'</div>')+group('スポットの設定',row(n('円錐の長さ','1200'),n('範囲','1800'))+row(n('円錐角','45°'),n('境界のぼかし','10°'))))
+const noise=layer('ノイズ',row(choice('種類','Perlin','Simplex','FBM','Voronoi','White','Value','Gradient','Ridged','Billow'),n('シード','42'))+size+'<h3>プレビュー　<small>質感の参考例</small></h3><div class="preview"><svg><filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="4" seed="42"/><feColorMatrix type="saturate" values="0"/></filter><rect width="100%" height="100%" filter="url(#grain)"/></svg></div>')
+const prefs=panel('環境設定',group('言語と外観',row(choice('表示言語','日本語','English','简体中文','繁體中文'),choice('テーマ案','Slate'))+row(field('UI フォント','Segoe UI'),n('文字サイズ  /  pt','10'))+row(n('メニューバー','100 %'),n('ドックタブ  /  pt','10')))+group('操作',row(choice('利き手','右','左'),choice('ダイアログボタン','右揃え','左揃え')))+group('保存',row(check('自動保存'),n('保存間隔  /  分','5'))),'適用')
+const output=panel('レンダー出力設定',row(field('出力先','D:/Renders/Aurora_01.mp4'))+group('形式とエンコード',row(choice('コンテナ','MP4','MOV'),choice('コーデック','H.264','HEVC'))+row(choice('エンコーダー','自動','ソフトウェア'),choice('レンダー方式','自動','GPU')))+group('映像',size+row(n('フレームレート','30.00 fps'),n('ビットレート','16000 kbps')))+group('詳細設定',row(n('開始タイムコード','00:00:00:00'),check('ドロップフレーム',false))+row(n('連番の桁数','4')),false)+'<p>事前チェック　・　未実行</p>','OK')
+const pages=[['01　見本帳',catalog],['02　プロパティ',properties],['03　平面',plane],['カメラ',camera],['ライト',light],['ノイズ',noise],['04　環境設定',prefs],['05　出力',output]]
+const nav=document.querySelector('nav'),density=document.querySelector('#density'),shadow=document.querySelector('#shadow')
+nav.innerHTML=pages.map(([title],i)=>'<a href="#'+i+'">'+title+'</a>').join('')
+function stylePage(){
+ document.body.classList.toggle('compact',density.selectedIndex===0)
+ document.body.classList.toggle('flat',!shadow.checked)
+}
+function keyDemo(){
+ const rows=Array.from(document.querySelectorAll('.prop'))
+ let frame=24
+ const keys=rows.map((_,i)=>new Set([0,12+i*4,48+i*4,96]))
+ function paint(){
+  document.querySelector('#frame').textContent='現在位置（デモ）　'+frame+' f'
+  rows.forEach((r,i)=>{
+   const [prev,key,next,reset,expr,fav]=r.querySelectorAll('button')
+   const sorted=[...keys[i]].sort((a,b)=>a-b)
+   const before=sorted.filter(x=>x<frame).pop(),after=sorted.find(x=>x>frame)
+   prev.disabled=before===undefined
+   next.disabled=after===undefined
+   prev.onclick=()=>{frame=before;paint()}
+   next.onclick=()=>{frame=after;paint()}
+   key.textContent=keys[i].has(frame)?'◆':'◇'
+   key.classList.toggle('mark',keys[i].has(frame))
+   key.onclick=()=>{if(keys[i].has(frame))keys[i].delete(frame);else keys[i].add(frame);paint()}
+   reset.onclick=()=>r.querySelectorAll('input').forEach(el=>el.value=el.defaultValue)
+   expr.onclick=()=>expr.classList.toggle('mark')
+   fav.onclick=()=>fav.textContent=fav.classList.toggle('mark')?'★':'☆'
+  })
+ }
+ paint()
+}
+function render(){
+ const i=pages[+location.hash.slice(1)]?+location.hash.slice(1):0
+ document.querySelector('#stage').innerHTML=pages[i][1]
+ if(i===1)keyDemo()
+ Array.from(nav.children).forEach((a,j)=>a.classList.toggle('on',i===j))
+ density.selectedIndex=i===1?0:1
+ stylePage()
+ const seed=document.querySelector('feTurbulence')
+ if(seed)document.querySelector('input.num').oninput=e=>seed.setAttribute('seed',Number(e.target.value)||0)
+}
+density.onchange=shadow.onchange=stylePage
+window.onhashchange=render
+render()
+</script></html>

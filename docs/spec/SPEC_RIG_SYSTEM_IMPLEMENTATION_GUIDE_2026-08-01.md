@@ -1,5 +1,7 @@
 # リグシステム UI 実装手順書
 
+**最終更新:** 2026-08-03
+
 **日付**: 2026-08-01
 **前提**: `Rig2D.ixx` / `Rig2D.cppm` / `CompositionRenderController.cppm` に SmartBone, SkinMesh, Pose, 描画関数 実装済み
 
@@ -22,7 +24,7 @@
     RigWeight
 ```
 
-**ファイル**: `Artifact/src/Tool/ArtifactToolManager.cppm`
+**ファイル**: `Artifact/src/Tool/ArtifactToolManager.cpp`
 
 `toolName()` の switch に追加:
 ```cpp
@@ -33,7 +35,7 @@ case ToolType::RigWeight: return QStringLiteral("Weight Paint");
 ---
 
 ### Step 0.2 — Impl にリグ関連メンバー追加
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 `class CompositionRenderController::Impl` 内のメンバー変数エリアに追加:
 ```cpp
@@ -68,7 +70,7 @@ void setRigEditActive(bool active);
 bool rigEditActive() const;
 ```
 
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 ```cpp
 void CompositionRenderController::setShowRigOverlay(bool show) {
@@ -99,7 +101,7 @@ bool CompositionRenderController::rigEditActive() const {
 ## Phase 1: ボーン・コントロールの表示（まず見えるようにする）
 
 ### Step 1.1 — 描画呼び出しを drawViewportCanvasOverlay に追加
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 `drawViewportCanvasOverlay` の末尾（grid 描画の前後どこでもOK）に追加:
 
@@ -152,7 +154,7 @@ if (showRigOverlay_ && activeRig_) {
 ## Phase 2: ボーン・コントロールのピックとドラッグ
 
 ### Step 2.1 — ボーンヒットテスト関数
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 `drawViewportCanvasOverlay` の前（同じ名前空間か Impl の private メソッドとして）:
 
@@ -215,7 +217,7 @@ Id hitTestRigControl(ArtifactCore::Rig2D* rig, const QPointF& canvasPos,
 ```
 
 ### Step 2.3 — handleMousePress に Rig ドラッグ開始を追加
-**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+**ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 
 `handleMousePress` の先頭近く（MotionSketch / Puppet の後、Pen tool の前あたり）に追加:
 
@@ -395,12 +397,12 @@ virtual void setRig(std::unique_ptr<ArtifactCore::Rig2D> rig) {}
 virtual bool hasRig() const { return false; }
 ```
 
-**ファイル**: `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+**ファイル**: `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 （基底は abstract virtual で定義のみ、実際の実装は派生クラスまたは Impl に追加）
 
 ### Step 4.2 — Impl に Rig2D 所有を追加
-**ファイル**: `Artifact/src/Layer/ArtifactAbstractLayer.cppm`
+**ファイル**: `Artifact/src/Layer/ArtifactAbstractLayer.cpp`
 
 `ArtifactAbstractLayer::Impl` に追加:
 ```cpp
@@ -415,7 +417,7 @@ bool ArtifactAbstractLayer::hasRig() const { return impl_->rig_ != nullptr; }
 ```
 
 ### Step 4.3 — リグレイヤー描画を drawLayerForCompositionView に追加
-**ファイル**: `Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`
+**ファイル**: `Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`
 
 `drawLayerForCompositionView` の fallback `layer->draw(renderer)` の前に追加:
 
@@ -804,7 +806,7 @@ void ArtifactRigHierarchyPanel::onContextMenu(const QPoint& pos) {
 ## Phase 7: レイヤーとの連携（リグ作成メニュー）
 
 ### Step 7.1 — レイヤーメニューに追加
-**ファイル**: `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cppm`
+**ファイル**: `Artifact/src/Widgets/Menu/ArtifactLayerMenu.cpp`
 
 ```cpp
 // "New" サブメニューに追加:
@@ -822,7 +824,7 @@ connect(newRigAction, &QAction::triggered, [this]() {
 ## Phase 8: タイムライン連携
 
 ### Step 8.1 — リグレイヤーのトラック表示
-**ファイル**: `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cppm`
+**ファイル**: `Artifact/src/Widgets/Timeline/ArtifactTimelineTrackPainterView.cpp`
 
 既存のレイヤートラック描画に、リグレイヤーの場合の特別処理を追加:
 
@@ -846,7 +848,7 @@ if (layer->hasRig()) {
 ## Phase 9: ArtifactMainWindow への Dock 登録
 
 ### Step 9.1 — Dock 追加
-**ファイル**: `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+**ファイル**: `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 
 ```cpp
 // setupDockWidgets() 内:

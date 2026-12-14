@@ -14,10 +14,10 @@
 
 - Core: `TextAnimatorEngine`（Range/Wiggly/Expression セレクター、`AnimatorSelectorSet`、`applyAnimatorSets`）。
 - レイヤー: `addAnimator()` / `removeAnimator()` / `setAnimatorCount()`（最大16）、プリセット7種（`buildTextAnimatorPreset`）、Undo 用 `textAnimatorStackSnapshot()` / `restoreTextAnimatorStack()`。
-- 評価: `perGlyphMode_` で `resolvedTextAnimatorStackAtTime()` → `applyAnimatorSets()` をタイムライン時刻で評価し、`animatedGlyphBounds()` でバウンズを更新（`Artifact/src/Layer/ArtifactTextLayer.cppm`）。
+- 評価: `perGlyphMode_` で `resolvedTextAnimatorStackAtTime()` → `applyAnimatorSets()` をタイムライン時刻で評価し、`animatedGlyphBounds()` でバウンズを更新（`Artifact/src/Layer/ArtifactTextLayer.cpp`）。
 - Inspector: `text.animatorCount` は `ArtifactAnimatorCountPropertyEditor`（Add ボタン＋プリセットメニュー）、`text.animators.N.*` は `getLayerPropertyGroups()` で公開（`Artifact/src/Widgets/ArtifactPropertyWidgetShared.cppm:1117` → `createPropertyEditorWidget`）。
-- Timeline 左ペイン右クリック: `Text Animator` サブメニュー（プリセット7種＋Clear Animators、`Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cppm` 4974 行付近）。
-- VP 右クリック: `Add Text Animator`（`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cppm` 1148 行付近）。
+- Timeline 左ペイン右クリック: `Text Animator` サブメニュー（プリセット7種＋Clear Animators、`Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp` 4974 行付近）。
+- VP 右クリック: `Add Text Animator`（`Artifact/src/Widgets/Render/ArtifactCompositionRenderWidget.cpp` 1148 行付近）。
 - VP ギズモ: `ArtifactTextGizmo` が `text.animators.N.*` をドラッグで編集する。
 - Timeline キーフレームモデル: `collectAnimatablePropertyRefs()` が `text.animators.N.*` を収集し、`parseAnimatorPropertyPath()` ＋ `setLayerPropertyValue()` で書き込み、`displayLabelForPropertyPath()` で表示ラベルを解決する。
 
@@ -60,7 +60,7 @@
 - 候補: (a) テキストレイヤー選択時のみ「Animators」のサブツイストを出す、(b) 既存の「Text Animator」右クリックに「Timeline に表示」を追加し、表示状態をレイヤー単位で保持する。
 - 露出する場合は表示名ではなくプロパティパス `text.animators.*` で識別し、AGENTS.md の Text Animator 動的グループ規約に従う。
 - **実装メモ（2026-09-22 中断）:** `ArtifactAbstractLayer.ixx` に `isTimelineTextAnimatorLayerPropertyGroup(const ArtifactCore::PropertyGroup&)` の宣言だけを追加した（実装・呼出しは未配置のためリンク影響なし）。実装（述語本体＋9箇所の呼出し例外: `ArtifactLayerPanelWidget.cppm` 3箇所、`ArtifactTimelineKeyframeModel.cppm` 2箇所、`ArtifactTimelineTrackPainterView.cppm` 4箇所。いずれも `group.name()` 判定の前にパス判定を挟む形）を入れようとした時点で、別セッションが `ArtifactAbstractLayer.cppm` を `ArtifactAbstractLayer*Support.cppm` 群へ分割中であることを検出した。`isTimelineHiddenLayerPropertyGroup` など既存述語の定義が一時的にどのファイルにも存在しないため、分割完了後に新しい定義場所へ追従してから実装を再開する。
-- **実装メモ（2026-09-26 完了）:** 上記の分割は完了し、述語定義は `Artifact/src/Layer/ArtifactAbstractLayerPropertyGroups.cppm` に戻っている。AGENTS.md の例外承認も同日得られた（本文にも追記済み）。`isTimelineHiddenLayerPropertyGroup` はグループ名文字列でしか判定できないため、`ArtifactTimelineKeyframeModel::shouldHideTimelinePropertyGroup` に `PropertyGroup` 版オーバーロードを追加し、Text Animator グループなら非表示にせず、それ以外は既存判定へ委譲する形で実装した。呼出し 9 箇所すべてを `group` 全体を渡す形へ置換済み。名引版は温存している。ビルド・実機は未確認。
+- **実装メモ（2026-09-26 完了）:** 上記の分割は完了し、述語定義は `Artifact/src/Layer/ArtifactAbstractLayerPropertyGroups.cpp` に戻っている。AGENTS.md の例外承認も同日得られた（本文にも追記済み）。`isTimelineHiddenLayerPropertyGroup` はグループ名文字列でしか判定できないため、`ArtifactTimelineKeyframeModel::shouldHideTimelinePropertyGroup` に `PropertyGroup` 版オーバーロードを追加し、Text Animator グループなら非表示にせず、それ以外は既存判定へ委譲する形で実装した。呼出し 9 箇所すべてを `group` 全体を渡す形へ置換済み。名引版は温存している。ビルド・実機は未確認。
 - **静的レビュー（2026-09-26）:** Timeline 内の `getLayerPropertyGroups()` 消費箇所を再検索し、左ペイン3箇所、右ペイン4箇所、キーフレームモデル2箇所の計9箇所が `PropertyGroup` 版へ統一されていることを確認した。例外述語はグループ内の全プロパティが厳密に `text.animators.<数値index>.*` 配下の場合だけ true とするため、他レイヤーの非 Transform グループを誤って露出しない。
 
 ### P3 — プリセット拡充・ユーザー保存プリセット
@@ -84,5 +84,5 @@
 - `docs/spec/SPEC_TEXT_TOOL_REQUIREMENTS_2026-07-31.md`
 - `docs/done/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md`
 - `ArtifactCore/docs/MILESTONE_TEXT_SYSTEM_2026-03-12.md`
-- `docs/analysis/ae_maturity_additional_analysis_p3.md`（M-3: Text Animator timeline 未配線の指摘）
+- `docs/analysis/docs/analysis/ae_maturity_additional_analysis_p3.md`（M-3: Text Animator timeline 未配線の指摘）
 - `Insight.md`（2026-09-21 の項目）

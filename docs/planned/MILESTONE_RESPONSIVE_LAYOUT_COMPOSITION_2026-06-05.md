@@ -1,5 +1,9 @@
 # MILESTONE Responsive Layout Composition
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 ## Goal
 
 `ResponsiveComposition` を別のコンポ種別として増やすのではなく、`Composition` に `Responsive Layout` 機能を付ける。1つの composition の中で複数の layout variant を持ち、出力先の aspect ratio に応じてレイアウトを切り替えられるようにする。

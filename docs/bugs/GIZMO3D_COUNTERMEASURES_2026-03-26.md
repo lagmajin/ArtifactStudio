@@ -1,5 +1,7 @@
 # 3D Gizmo 対策メモ (2026-03-26)
 
+**最終更新:** 2026-03-27
+
 ## 目的
 
 3D gizmo が表示されない問題について、これまでに試した対策と、原因切り分けの結果をまとめる。
@@ -43,8 +45,8 @@
 
 関連ファイル:
 
-- [`Artifact/include/Render/ArtifactIRenderer.ixx`](x:/Dev/ArtifactStudio/Artifact/include/Render/ArtifactIRenderer.ixx)
-- [`Artifact/src/Render/ArtifactIRenderer.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Render/ArtifactIRenderer.cppm)
+- [`Artifact/include/Render/ArtifactIRenderer.ixx`](../../Artifact/include/Render/ArtifactIRenderer.ixx)
+- [`Artifact/src/Render/ArtifactIRenderer.cpp`](../../Artifact/src/Render/ArtifactIRenderer.cpp)
 
 ### 2. `setViewMatrix()` / `setProjectionMatrix()` を 3D 側にも forward
 
@@ -54,7 +56,7 @@
 
 関連ファイル:
 
-- [`Artifact/src/Render/ArtifactIRenderer.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Render/ArtifactIRenderer.cppm)
+- [`Artifact/src/Render/ArtifactIRenderer.cpp`](../../Artifact/src/Render/ArtifactIRenderer.cpp)
 
 ### 3. `Artifact3DGizmo::draw()` 側でも 3D camera matrices をセット
 
@@ -68,7 +70,7 @@
 
 関連ファイル:
 
-- [`Artifact/src/Widgets/Render/Artifact3DGizmo.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/Artifact3DGizmo.cppm)
+- [`Artifact/src/Widgets/Render/Artifact3DGizmo.cpp`](../../Artifact/src/Widgets/Render/Artifact3DGizmo.cpp)
 
 ### 4. 3D gizmo の見た目を少し太くした
 
@@ -80,13 +82,13 @@
 
 関連ファイル:
 
-- [`Artifact/src/Widgets/Render/Artifact3DGizmo.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/Artifact3DGizmo.cppm)
+- [`Artifact/src/Widgets/Render/Artifact3DGizmo.cpp`](../../Artifact/src/Widgets/Render/Artifact3DGizmo.cpp)
 
 ---
 
 ## 追加確認
 
-この問題は `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` 側で作っている view / proj とも関係する。
+この問題は `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` 側で作っている view / proj とも関係する。
 
 現在は gizmo 描画前に viewport サイズから以下を組んでいる。
 
@@ -97,7 +99,7 @@
 
 関連ファイル:
 
-- [`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`](x:/Dev/ArtifactStudio/Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm)
+- [`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`](../../Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp)
 
 ---
 

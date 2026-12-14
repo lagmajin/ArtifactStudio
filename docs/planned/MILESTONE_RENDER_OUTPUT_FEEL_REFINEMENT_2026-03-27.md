@@ -31,12 +31,12 @@
 
 ## Scope
 
-- `Artifact/src/Render/ArtifactRenderQueueService.cppm`
-- `Artifact/src/Render/ArtifactRenderQueuePresets.cppm`
+- `Artifact/src/Render/ArtifactRenderQueueService.cpp`
+- `Artifact/src/Render/ArtifactRenderQueuePresets.cpp`
 - `ArtifactWidgets/include/Render/RenderQueueManagerWidget.ixx`
-- `ArtifactWidgets/src/Render/RenderQueueManagerWidget.cppm`（新規作成）
+- `ArtifactWidgets/src/Render/RenderQueueManagerWidget.cpp`（新規作成）
 - `Artifact/include/Widgets/Render/ArtifactRenderQueueJobPanel.ixx`
-- `Artifact/src/Widgets/Render/ArtifactRenderQueueJobPanel.cppm`
+- `Artifact/src/Widgets/Render/ArtifactRenderQueueJobPanel.cpp`
 
 ---
 

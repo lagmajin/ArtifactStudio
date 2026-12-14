@@ -10,8 +10,8 @@ Open the UI supplied by an inserted VST3 or CLAP effect in a normal floating des
 
 ## Pre-implementation code evidence
 
-- `Artifact/src/VST/VSTHost.cppm` had a VST2 editor path but its `effEditOpen` / `effEditClose` numeric opcodes did not match the VST2 ABI. The path explicitly excludes VST3 instances.
-- `Artifact/src/Widgets/AudioMixerWidget.cppm` offered “Open Editor” for `VSTEffect`, but called `openEditor(nullptr)`. `VSTHost::openEditor()` requires a non-null native window handle, so this UI action could not open an editor.
+- `Artifact/src/VST/VSTHost.cpp` had a VST2 editor path but its `effEditOpen` / `effEditClose` numeric opcodes did not match the VST2 ABI. The path explicitly excludes VST3 instances.
+- `Artifact/src/Widgets/AudioMixerWidget.cpp` offered “Open Editor” for `VSTEffect`, but called `openEditor(nullptr)`. `VSTHost::openEditor()` requires a non-null native window handle, so this UI action could not open an editor.
 - The same audio effect menu has no CLAP insertion or editor action. The current visible route inserts VST effects only.
 - `ArtifactCore/include/VST3/VST3Interfaces.ixx` declares `IEditController::createView()` and an opaque `IPlugView`, but does not declare the full `IPlugView` / `IPlugFrame` contract needed to attach, resize, focus, and detach a VST3 editor.
 - `ArtifactCore/include/CLAP/CLAPHost.ixx` exposes plugin processing and parameter access, but no GUI extension contract or window lifecycle API.

@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Artifact Studio · 3画面比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#121418;color:#e8eaef;font:13px "Segoe UI","Yu Gothic UI",sans-serif;color-scheme:dark}
+main{max-width:1632px;margin:auto;padding:32px 24px}header{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}header b{font:600 14px Segoe UI;letter-spacing:2px;color:#88baff}small,aside{color:#a4abb8;font-size:12px}header small{margin-left:auto}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,455px),1fr));gap:24px;align-items:start}
+article{max-width:560px;background:#25282e;border:1px solid #444953;border-radius:10px;box-shadow:0 12px 26px #0004;overflow:hidden}
+h2,footer,nav,.row,.field,.bar{display:flex;align-items:center;gap:10px}h2,footer{margin:0;background:#202329;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #383d45}h2 i{width:18px;height:14px;border:2px solid #85baff;border-radius:3px;box-shadow:inset 0 3px #85baff}h2 span{margin-left:auto;color:#aab1bd;font:20px Arial}
+.body{padding:18px 22px;min-height:568px}footer{height:66px;border-top:1px solid #393e46;border-bottom:0;justify-content:flex-end}
+button,.btn,.field{font:inherit;background:#343840;border:1px solid #494f5a;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+.btn{min-width:88px;font-weight:600}.primary,.grid .active{background:#3070d6;color:white;border-color:#538fea}
+.field{background:#191c21;border-color:#40454f;justify-content:space-between;padding:0 10px;min-width:0;font:14px Consolas,monospace;color:#ffc77a}.plain{font:inherit;color:#edf0f5}.field em{font:12px Segoe UI;color:#9ca5b5}
+label{display:block;color:#bcc3ce;font-size:12px;margin-bottom:5px}.row>*{flex:1;min-width:0}.row{margin-bottom:12px;align-items:end}.row>strong{flex:0 0 24px;text-align:center;line-height:34px;color:#89baff}
+h3{display:flex;align-items:center;gap:12px;font-size:13px;margin:17px 0 12px}h3:after{content:"";height:1px;background:#41454d;flex:1}
+.grid{display:grid;grid-template-columns:repeat(3,32px);gap:3px;flex:0 0 auto}.grid div{border-radius:4px;background:#353a42;text-align:center;line-height:30px;font:18px/30px "Segoe UI Symbol";color:#bdc6d4}
+nav{border-bottom:1px solid #424750;margin-bottom:16px;gap:6px}button{cursor:pointer;border:0;background:none;border-radius:0;color:#b7beca;border-bottom:2px solid transparent}button:hover{background:#ffffff09}button.on{border-color:#71acff;color:#97c4ff}
+.sw{height:20px;width:42px;border-radius:3px;box-shadow:inset 0 0 0 1px #ffffff24}.field .sw{margin-right:auto}.pick{margin-left:auto;color:#98c2ff;font:12px Segoe UI}
+.wheel{width:min(100%,218px);aspect-ratio:1;border-radius:100%;margin:auto;background:radial-gradient(circle closest-side,white,transparent),conic-gradient(red,yellow,lime,cyan,blue,magenta,red);position:relative;filter:brightness(.96)}
+.wheel:after,.bar i:after,.value:after{content:"";position:absolute;border:2px solid white;box-shadow:0 0 0 1px #141518,0 1px 4px #0009;border-radius:50%;width:11px;height:11px;left:31.4%;top:80%;transform:translate(-50%,-50%)}
+.value{position:relative;background:linear-gradient(#4b9fff,black);height:212px;flex:0 0 18px;border-radius:4px}.value:after{left:50%;top:4%;border-radius:2px;width:22px;height:3px}
+.bar{margin:9px 0;font:14px Consolas}.bar i{height:23px;flex:1;position:relative;border-radius:4px}.bar i:after{left:var(--x);top:50%;border-radius:2px;width:3px;height:25px}.bar .field{width:75px;justify-content:end;height:30px}
+aside{margin-top:20px;line-height:1.8}.history{display:flex;gap:5px}.history i{flex:1;height:26px;border-radius:4px;border:1px solid #ffffff16}
+@media(max-width:520px){main{padding:12px 6px}.body{padding:14px 10px}button{padding:0 8px}.row{gap:5px}.field{padding:0 6px;font-size:12px}}
+section{align-items:stretch}article{display:flex;flex-direction:column}footer{margin-top:auto}
+
+html[data-theme="Graphite"] body{margin:0;background:#101010;color:#e8eaef;font:13px "Segoe UI","Yu Gothic UI",sans-serif;color-scheme:dark}
+html[data-theme="Graphite"] header b{font:600 14px Segoe UI;letter-spacing:2px;color:#c2cede}
+html[data-theme="Graphite"] article{max-width:560px;background:#242424;border:1px solid #484848;border-radius:10px;box-shadow:0 12px 26px #0004;overflow:hidden}
+html[data-theme="Graphite"] h2{margin:0;background:#1c1c1c;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #383838}
+html[data-theme="Graphite"] footer{margin:0;background:#1c1c1c;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #383838}
+html[data-theme="Graphite"] h2 i{width:18px;height:14px;border:2px solid #c2cede;border-radius:3px;box-shadow:inset 0 3px #c2cede}
+html[data-theme="Graphite"] footer{height:66px;border-top:1px solid #393939;border-bottom:0;justify-content:flex-end}
+html[data-theme="Graphite"] button{font:inherit;background:#343434;border:1px solid #505050;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Graphite"] .btn{font:inherit;background:#343434;border:1px solid #505050;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Graphite"] .field{font:inherit;background:#343434;border:1px solid #505050;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Graphite"] .primary{background:#505967;color:white;border-color:#78889b}
+html[data-theme="Graphite"] .grid .active{background:#505967;color:white;border-color:#78889b}
+html[data-theme="Graphite"] .field{background:#161616;border-color:#454545;justify-content:space-between;padding:0 10px;min-width:0;font:14px Consolas,monospace;color:#ffce89}
+html[data-theme="Graphite"] .row>strong{flex:0 0 24px;text-align:center;line-height:34px;color:#c2cede}
+html[data-theme="Graphite"] h3:after{content:"";height:1px;background:#414141;flex:1}
+html[data-theme="Graphite"] .grid div{border-radius:4px;background:#353535;text-align:center;line-height:30px;font:18px/30px "Segoe UI Symbol";color:#bdc6d4}
+html[data-theme="Graphite"] nav{border-bottom:1px solid #424242;margin-bottom:16px;gap:6px}
+html[data-theme="Graphite"] button.on{border-color:#cad6e6;color:#e5edf7}
+html[data-theme="Graphite"] .pick{margin-left:auto;color:#c2cede;font:12px Segoe UI}
+
+html[data-theme="Slate"] body{margin:0;background:#0e1520;color:#e8eaef;font:13px "Segoe UI","Yu Gothic UI",sans-serif;color-scheme:dark}
+html[data-theme="Slate"] header b{font:600 14px Segoe UI;letter-spacing:2px;color:#8bcfff}
+html[data-theme="Slate"] article{max-width:560px;background:#202d3d;border:1px solid #43566f;border-radius:10px;box-shadow:0 12px 26px #0004;overflow:hidden}
+html[data-theme="Slate"] h2{margin:0;background:#192433;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #33455a}
+html[data-theme="Slate"] footer{margin:0;background:#192433;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #33455a}
+html[data-theme="Slate"] h2 i{width:18px;height:14px;border:2px solid #8bcfff;border-radius:3px;box-shadow:inset 0 3px #8bcfff}
+html[data-theme="Slate"] footer{height:66px;border-top:1px solid #35475a;border-bottom:0;justify-content:flex-end}
+html[data-theme="Slate"] button{font:inherit;background:#304258;border:1px solid #50647c;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Slate"] .btn{font:inherit;background:#304258;border:1px solid #50647c;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Slate"] .field{font:inherit;background:#304258;border:1px solid #50647c;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Slate"] .primary{background:#1463ad;color:white;border-color:#418bd6}
+html[data-theme="Slate"] .grid .active{background:#1463ad;color:white;border-color:#418bd6}
+html[data-theme="Slate"] .field{background:#121d2a;border-color:#42556b;justify-content:space-between;padding:0 10px;min-width:0;font:14px Consolas,monospace;color:#ffd18b}
+html[data-theme="Slate"] .row>strong{flex:0 0 24px;text-align:center;line-height:34px;color:#8bcfff}
+html[data-theme="Slate"] h3:after{content:"";height:1px;background:#41566e;flex:1}
+html[data-theme="Slate"] .grid div{border-radius:4px;background:#35495f;text-align:center;line-height:30px;font:18px/30px "Segoe UI Symbol";color:#bdc6d4}
+html[data-theme="Slate"] nav{border-bottom:1px solid #425970;margin-bottom:16px;gap:6px}
+html[data-theme="Slate"] button.on{border-color:#68caff;color:#9cdbff}
+html[data-theme="Slate"] .pick{margin-left:auto;color:#8bcfff;font:12px Segoe UI}
+
+html[data-theme="Teal"] body{margin:0;background:#101818;color:#e8eaef;font:13px "Segoe UI","Yu Gothic UI",sans-serif;color-scheme:dark}
+html[data-theme="Teal"] header b{font:600 14px Segoe UI;letter-spacing:2px;color:#80e2d2}
+html[data-theme="Teal"] article{max-width:560px;background:#222e30;border:1px solid #44595a;border-radius:10px;box-shadow:0 12px 26px #0004;overflow:hidden}
+html[data-theme="Teal"] h2{margin:0;background:#192425;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #384949}
+html[data-theme="Teal"] footer{margin:0;background:#192425;padding:0 20px;height:48px;font-size:14px;border-bottom:1px solid #384949}
+html[data-theme="Teal"] h2 i{width:18px;height:14px;border:2px solid #80e2d2;border-radius:3px;box-shadow:inset 0 3px #80e2d2}
+html[data-theme="Teal"] footer{height:66px;border-top:1px solid #394a4b;border-bottom:0;justify-content:flex-end}
+html[data-theme="Teal"] button{font:inherit;background:#304143;border:1px solid #496062;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Teal"] .btn{font:inherit;background:#304143;border:1px solid #496062;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Teal"] .field{font:inherit;background:#304143;border:1px solid #496062;color:inherit;border-radius:5px;padding:0 12px;height:34px;display:flex;align-items:center;justify-content:center}
+html[data-theme="Teal"] .primary{background:#096f68;color:white;border-color:#399d92}
+html[data-theme="Teal"] .grid .active{background:#096f68;color:white;border-color:#399d92}
+html[data-theme="Teal"] .field{background:#142021;border-color:#405253;justify-content:space-between;padding:0 10px;min-width:0;font:14px Consolas,monospace;color:#ffc77a}
+html[data-theme="Teal"] .row>strong{flex:0 0 24px;text-align:center;line-height:34px;color:#80e2d2}
+html[data-theme="Teal"] h3:after{content:"";height:1px;background:#415657;flex:1}
+html[data-theme="Teal"] .grid div{border-radius:4px;background:#354a4b;text-align:center;line-height:30px;font:18px/30px "Segoe UI Symbol";color:#bdc6d4}
+html[data-theme="Teal"] nav{border-bottom:1px solid #425758;margin-bottom:16px;gap:6px}
+html[data-theme="Teal"] button.on{border-color:#59dac8;color:#91ebdc}
+html[data-theme="Teal"] .pick{margin-left:auto;color:#80e2d2;font:12px Segoe UI}
+header{margin-bottom:12px}.themes{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:24px}.themes button{background:#ffffff09;border-radius:4px}.themes i{width:12px;height:12px;border-radius:50%}a{color:inherit;margin-right:14px}html[data-theme] .themes button[aria-pressed=true]{outline:1px solid currentColor;color:white}.field{box-shadow:inset 0 1px 0 rgb(0 0 0 / 16%)}
+</style>
+<main><header><b>ARTIFACT STUDIO</b> 3画面比較 <small>2026.12.13　 /　 配色検討案</small></header><div class="themes"><button data-mode="Studio"><i style="background:#71acff"></i>Studio</button><button data-mode="Graphite"><i style="background:#cad6e6"></i>Graphite</button><button data-mode="Slate"><i style="background:#68caff"></i>Slate</button><button data-mode="Teal"><i style="background:#59dac8"></i>Teal</button></div><section></section>
+<aside><a href="create.html">コンポジション新規作成</a><a href="settings.html">コンポジション設定</a><a href="picker.html">FloatColorPicker</a><br>数値・色は表示例です。入力、確定、ベイクなどの操作は行いません。<br>作成時の色選択では比較欄を「作成色」に、確定ボタンを「この色を使う」に変更します。</aside></main>
+<script>
+const row=(...x)=>'<div class="row">'+x.join('')+'</div>', f=(l,v,u='',p=false)=>`<div><label>${l}</label><div class="field ${p?'plain':''}">${v}<em>${u}</em></div></div>`,select=(l,v)=>f(l,v,'⌄',true),h=t=>'<h3>'+t+'</h3>',btn=t=>'<div class="btn">'+t+'</div>'
+const dialog=(title,body,ok,extra='')=>`<article><h2><i></i>${title}<span>×</span></h2><div class="body">${body}</div><footer>${extra}${btn('キャンセル')}<div class="btn primary">${ok}</div></footer></article>`
+const tabs=(labels,panels,active=0)=>'<nav>'+labels.map((t,i)=>`<button class="${i===active?'on':''}">${t}</button>`).join('')+'</nav><div>'+panels.map((p,i)=>`<div ${i===active?'':'hidden'}>${p}</div>`).join('')+'</div>'
+const nameRow=row(f('コンポジション名','Aurora 01','',true)),size=locked=>row(f('幅','1920','px'),locked?'<strong>⛓</strong>':'',f('高さ','1080','px')),bg=c=>row(f('背景色',`<i class="sw" style="background:#${c}"></i>#${c}<span class="pick">変更…</span>`)),fps=f('フレームレート','30.00','fps')
+const create=dialog('コンポジションを作成',nameRow+h('解像度')+row(select('プリセット','Full HD  ·  1920 × 1080'),select('ピクセル縦横比','正方形  (1.0)'))+size(true)+h('時間')+row(fps,f('開始タイムコード','00:00:00:00'),f('デュレーション','10.00','秒'))+h('背景とアンカーポイント')+bg('4899F5')+row('<div class="grid">'+[...'↖↑↗←◎→↙↓↘'].map((a,i)=>'<div class="'+(i===4?'active':'')+'">'+a+'</div>').join('')+'</div>',f('X','0.500'),f('Y','0.500')),'作成')
+const settings=dialog('コンポジション設定',nameRow+tabs(['基本','レイアウト','ステート','物理'],[
+h('解像度')+size(false)+h('時間')+row(fps,f('開始フレーム','0','f'),f('終了フレーム','299','f'))+h('背景')+bg('243653')+h('識別情報')+'<small>ID　7a43c810-5f92-4daa-8432-7f48312bd912</small>',
+h('レスポンシブレイアウト')+row(select('バリアント','横長  ·  1920 × 1080'))+'<small>選択中のバリアントをプレビュー</small>',
+h('コンポジションステート')+row(select('選択中','なし（基本状態）'),select('操作','変更しない'))+row(f('ステート名','—'))+row(select('対象プロパティ','不透明度'),f('上書き値','1.000'))+h('マスタープロパティ')+row(select('操作','変更しない'),f('名前','—')),
+h('2D 物理シミュレーション')+row(f('開始フレーム','0','f'))+row(f('重力 X','0.00','px/s²'),f('重力 Y','980.00','px/s²'))+h('シミュレーションキャッシュ')+'<p>未評価</p>'+row(btn('ベイク'),btn('ベイクを消去'))
+]),'OK')
+const channels=(letters,values,pos,colors)=>[...letters].map((l,i)=>`<div class="bar">${l}<i style="--x:${pos[i]}%;background:linear-gradient(90deg,${colors[i]})"></i><div class="field">${values[i]}</div></div>`).join('')
+const hue='red,yellow,lime,cyan,blue,magenta,red',alpha=channels('A',['1.000'],[100],['#343840,#4899f5'])
+const models=tabs(['HSV','RGB','HSL','Lab','XYZ'],[
+channels('HSV',['211.9°','70.6%','96.1%'],[59,71,96],[hue,'#f5f5f5,#0082f5','black,#4b9fff']),
+channels('RGB',['0.282','0.600','0.961'],[28,60,96],['#0099f5,#ff99f5','#4800f5,#48fff5','#489900,#4899ff']),
+channels('HSL',['211.9°','89.6%','62.2%'],[59,90,62],[hue,'#9e9e9e,#3d98ff','black,#0087ff,white']),
+row(f('L*','62.37'),f('a*','5.30'),f('b*','−52.88'))+'<small>CIELAB · D65 · sRGB 基準</small>',
+row(f('X','0.306'),f('Y','0.308'),f('Z','0.907'))+'<small>CIE XYZ · D65 · Y = 1</small>'
+],1)
+const preview=(t,c)=>`<label>${t}</label><div style="background:#${c};height:62px;border-radius:5px;margin-bottom:10px"></div>`
+const picker=dialog('背景色', '<div class="row" style="align-items:center;gap:18px"><div style="flex:2"><div class="wheel"></div></div><div class="value"></div><div>'+preview('変更前','243653')+preview('変更後','4899F5')+'</div></div>'+models+alpha+row(f('HEX','#4899F5FF','8 桁でアルファを含む'))+h('最近使った色')+'<div class="history">'+ '243653 485b86 4899f5 59cee0 71d1b1 c8db89 ffd081 eb845c cd6685 9875d9 f0f2f6 15171b'.split(' ').map(c=>'<i style="background:#'+c+'"></i>').join('')+'</div>','変更を確定','<span style="margin-right:auto">リセット</span>')
+document.querySelector('section').innerHTML=create+settings+picker
+for(const nav of document.querySelectorAll('nav'))Array.from(nav.children).forEach((button,i)=>button.onclick=()=>{Array.from(nav.children).forEach((b,j)=>{b.classList.toggle('on',i===j);nav.nextElementSibling.children[j].hidden=i!==j})})
+function theme(n){
+document.documentElement.dataset.theme=n
+for(const b of document.querySelectorAll('[data-mode]')){
+b.setAttribute('aria-pressed',b.dataset.mode===n)
+b.onclick=()=>{location.hash=b.dataset.mode}
+}
+for(const a of document.links)a.hash=n
+}
+function sync(){theme(Array.from(document.querySelectorAll('[data-mode]')).find(b=>b.dataset.mode===location.hash.slice(1))?.dataset.mode||'Studio')}
+window.onhashchange=sync
+sync()
+</script></html>

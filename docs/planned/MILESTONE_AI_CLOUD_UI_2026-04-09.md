@@ -1,5 +1,7 @@
 # MILESTONE_AI_CLOUD_UI_2026-04-09.md
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 ## 概要

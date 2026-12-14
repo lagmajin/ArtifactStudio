@@ -1,5 +1,7 @@
 # Keyframe Nudge / Temp Snap Override Milestone
 
+**最終更新:** 2026-06-27
+
 **作成日:** 2026-06-07  
 **ステータス:** ✅ 完了 (2026-06-15 確認・補完)  
 **関連コンポーネント:** Timeline, Keyframe Editing, Snap System, Shortcut Handling

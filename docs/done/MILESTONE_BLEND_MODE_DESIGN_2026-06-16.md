@@ -1,12 +1,14 @@
 # M-BLEND-1 Blend Mode Design
 
+**最終更新:** 2026-07-29
+
 作成日: 2026-06-16
-対象: `ArtifactCore/include/Layer/LayerBlend.ixx`, `ArtifactCore/src/Color/ColorBlendMode.cppm`,
+対象: `ArtifactCore/include/Layer/LayerBlend.ixx`, `ArtifactCore/src/Color/ColorBlendMode.cpp`,
       `ArtifactCore/include/Graphics/Shader/HLSL/Blend/`, `ArtifactCore/include/Graphics/Shader/Compute/LayerBlendComputeShader.ixx`,
-      `ArtifactCore/src/Graphics/LayerBlendPipeline.cppm`,
+      `ArtifactCore/src/Graphics/LayerBlendPipeline.cpp`,
       `Artifact/src/Widgets/Timeline/ArtifactLayerPanelWidget.cpp`,
-      `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm`,
-      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+      `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp`,
+      `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 位置づけ: BlendMode の **実装・接続・UI・契約** を 1 つの milestone に束ねる設計書。
 ステータス: Partial — catalog／一部の適用経路／テスト基盤は存在するが、全 Done Criteria の実装・ランタイム検証は未完了。
 実行方針メモ (2026-06-17 更新):

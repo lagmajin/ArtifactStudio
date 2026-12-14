@@ -1,5 +1,7 @@
 # Milestone: Asset Browser AI Support (M-AB-15)
 
+**ステータス:** Not Started
+
 **マイルストーンID**: M-AB-15
 **作成日**: 2026-06-28
 **優先度**: P3 (Low)
@@ -66,7 +68,7 @@
 | **新規** | `Artifact/src/Widgets/AI/AIAutoTagDialog.ixx/cppm` | 自動タグ付けダイアログ |
 | **新規** | `Artifact/src/Widgets/AI/SimilarAssetsWidget.ixx/cppm` | 類似アセットウィジェット |
 | **新規** | `Artifact/src/Widgets/AI/AISettingsDialog.ixx/cppm` | AI設定ダイアログ |
-| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | AI機能統合 |
+| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | AI機能統合 |
 | **新規** | `ArtifactCore/include/Event/AIAnalysisCompletedEvent.ixx` | AI解析完了イベント |
 
 ---
@@ -403,7 +405,7 @@
 
 ## 関連文書
 
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 - `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT_2026-04-01.md`
 - `docs/planned/MILESTONES_BACKLOG.md`
 - `docs/planned/MILESTONE_AI_*` - AI関連マイルストーン

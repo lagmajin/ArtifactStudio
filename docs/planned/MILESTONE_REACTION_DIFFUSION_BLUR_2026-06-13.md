@@ -1,5 +1,9 @@
 # Milestone: ReactionDiffusionBlur (自己組織化・細胞分裂ブラー)
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 > 2026-06-13
 
 ## Purpose
@@ -22,9 +26,9 @@
 - `ArtifactCore/include/Physics/FluidSolver2D.ixx` に低解像度格子系の反復計算の土台がある
 - `ArtifactCore/include/ImageProcessing/AnisotropicFlowBlur.ixx` に方向性のある局所サンプリングの土台がある
 - `ArtifactCore/include/ImageProcessing/Distortion.ixx` に画像変形の基盤がある
-- `ArtifactCore/src/ImageProcessing/NoiseImageGenerator.cppm` にパターンの初期化や乱流の雰囲気がある
-- `ArtifactCore/src/ImageProcessing/ProceduralTexture.cppm` に有機的なマテリアル生成の雰囲気がある
-- `docs/planned/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md` に近縁の反応拡散系マイルストーンがある
+- `ArtifactCore/src/ImageProcessing/NoiseImageGenerator.cpp` にパターンの初期化や乱流の雰囲気がある
+- `ArtifactCore/src/ImageProcessing/ProceduralTexture.cpp` に有機的なマテリアル生成の雰囲気がある
+- `docs/archived/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md` に近縁の反応拡散系マイルストーンがある
 
 ## Core Idea
 
@@ -104,16 +108,16 @@
 
 ## Likely Touch Points
 
-- [ArtifactCore/include/Physics/FluidSolver2D.ixx](X:/Dev/ArtifactStudio/ArtifactCore/include/Physics/FluidSolver2D.ixx)
-- [ArtifactCore/include/ImageProcessing/AnisotropicFlowBlur.ixx](X:/Dev/ArtifactStudio/ArtifactCore/include/ImageProcessing/AnisotropicFlowBlur.ixx)
-- [ArtifactCore/include/ImageProcessing/Distortion.ixx](X:/Dev/ArtifactStudio/ArtifactCore/include/ImageProcessing/Distortion.ixx)
-- [ArtifactCore/src/ImageProcessing/NoiseImageGenerator.cppm](X:/Dev/ArtifactStudio/ArtifactCore/src/ImageProcessing/NoiseImageGenerator.cppm)
-- [ArtifactCore/src/ImageProcessing/ProceduralTexture.cppm](X:/Dev/ArtifactStudio/ArtifactCore/src/ImageProcessing/ProceduralTexture.cppm)
+- [ArtifactCore/include/Physics/FluidSolver2D.ixx](../../ArtifactCore/include/Physics/FluidSolver2D.ixx)
+- [ArtifactCore/include/ImageProcessing/AnisotropicFlowBlur.ixx](../../ArtifactCore/include/ImageProcessing/AnisotropicFlowBlur.ixx)
+- [ArtifactCore/include/ImageProcessing/Distortion.ixx](../../ArtifactCore/include/ImageProcessing/Distortion.ixx)
+- [ArtifactCore/src/ImageProcessing/NoiseImageGenerator.cppm](../../ArtifactCore/src/ImageProcessing/NoiseImageGenerator.cpp)
+- [ArtifactCore/src/ImageProcessing/ProceduralTexture.cppm](../../ArtifactCore/src/ImageProcessing/ProceduralTexture.cpp)
 
 ## Related
 
-- [docs/planned/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md)
-- [docs/planned/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md)
+- [docs/archived/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md](../archived/MILESTONE_REACTION_DIFFUSION_STYLIZER_2026-06-13.md)
+- [docs/archived/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md](../archived/MILESTONE_ANISOTROPIC_FLOW_BLUR_2026-06-13.md)
 
 ## 2026-07-25 実装監査
 

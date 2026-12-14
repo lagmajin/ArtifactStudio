@@ -1,5 +1,7 @@
 # Deepコンポジット 実装マイルストーン
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-09-12
 **日付**: 2026-08-01
 **ベース**: Nuke Deep Compositing / Foundry Deep EXR 仕様
@@ -327,8 +329,8 @@ void renderDeepFrame() {
 | P2 | `ArtifactCore/src/Image/Deep/DeepCompositorGPU.cppm` | 新規 | GPU 合成 |
 | P2 | `shaders/DeepComposite.hlsl` | 新規 | HLSL シェーダー |
 | P3 | `ArtifactCore/include/Image/OpenEXR.ixx` | 変更 | Deep EXR 追加 |
-| P3 | `ArtifactCore/src/Image/OpenEXR.cppm` | 変更 | Deep EXR 実装 |
-| P4 | `Artifact/src/Render/ArtifactIRenderer.cppm` | 変更 | Deep 出力パス |
+| P3 | `ArtifactCore/src/Image/OpenEXR.cpp` | 変更 | Deep EXR 実装 |
+| P4 | `Artifact/src/Render/ArtifactIRenderer.cpp` | 変更 | Deep 出力パス |
 | P4 | `ArtifactCompositionRenderController.cppm` | 変更 | Deep 合成統合 |
 | P5 | `Artifact/include/Effects/Deep/DeepFromImageEffect.ixx` | 新規 | Flat→Deepノード |
 | P5 | `Artifact/src/Effects/Deep/DeepFromImageEffect.cppm` | 新規 | 実装 |

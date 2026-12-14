@@ -1,5 +1,7 @@
 # マイルストーン: Feature Expansion Focus Trio
 
+**ステータス:** In Progress
+
 > 2026-03-28 作成
 
 **最終更新:** 2026-08-15

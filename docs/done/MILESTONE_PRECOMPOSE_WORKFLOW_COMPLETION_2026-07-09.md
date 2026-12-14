@@ -2,6 +2,8 @@
 
 # M-PRECOMP-2: Precompose Workflow Completion (2026-07-09)
 
+**最終更新:** 2026-08-16
+
 `M-PRECOMP-1` で `PreCompose.ixx/cppm` の実装が前進したあとに残っている、**実務上の finish line** をまとめた専用マイルストーン。
 ここでは「プリコンポーズ自体を呼べる」ことではなく、**戻せる・壊れない・後続機能の前提になる**ことを完了条件に置く。
 
@@ -15,7 +17,7 @@
 
 - `docs/analysis/REPORT_AE_GAP_UPDATE_2026-07-03.md` で **Precompose 完成 (unprecompose)** が未完了として残っている
 - `docs/planned/MILESTONE_MASTER_PROPERTIES_2026-07-08.md` が、`Precompose` 完了をブロック依存として持っている
-- `docs/planned/COMPOSITION_PRECOMPOSE_ANALYSIS_2026-04-17.md` でも、UI と command はあるが内部の composition 操作が未完成と整理されている
+- `docs/analysis/COMPOSITION_PRECOMPOSE_ANALYSIS_2026-04-17.md` でも、UI と command はあるが内部の composition 操作が未完成と整理されている
 
 ## 3. 現状整理
 
@@ -110,13 +112,13 @@
 ## 7. リスク / 注意点
 
 - composition 階層と layer ownership が曖昧なまま広く触ると、undo/redo と save/load の両方に波及しやすい
-- `ArtifactCore/src/Composition/PreCompose.cppm` は後続機能の依存点になっているため、finish line の定義なしに広く変更しない
+- `ArtifactCore/src/Composition/PreCompose.cpp` は後続機能の依存点になっているため、finish line の定義なしに広く変更しない
 - まずは `unprecompose()` の責務を閉じ、その後に `Master Properties` へ進む
 - ここまでの進捗は source / diff ベースで確認済み。runtime / build の最終確認のみ保留
 
 ## 8. 関連文書
 
-- `docs/planned/COMPOSITION_PRECOMPOSE_ANALYSIS_2026-04-17.md`
+- `docs/analysis/COMPOSITION_PRECOMPOSE_ANALYSIS_2026-04-17.md`
 - `docs/analysis/REPORT_AE_GAP_UPDATE_2026-07-03.md`
 - `docs/analysis/AFTER_EFFECTS_MISSING_FEATURES_CURRENT_2026-05-28.md`
 - `docs/planned/MILESTONE_MASTER_PROPERTIES_2026-07-08.md`

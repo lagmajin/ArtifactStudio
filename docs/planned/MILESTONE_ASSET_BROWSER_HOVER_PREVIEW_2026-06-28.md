@@ -1,5 +1,7 @@
 # Milestone: Asset Browser Hover Preview (M-AB-4)
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 2026-07-30 implementation loop: generation-mismatched image／video／audio thumbnail watchers are now disconnected, cancelled, and scheduled for deletion before replacement. Async preview UX and runtime verification remain pending.
 
@@ -67,7 +69,7 @@
 | **新規** | `Artifact/include/Widgets/Asset/ArtifactHoverPreviewPopup.ixx` | ヘッダー |
 | **新規** | `Artifact/src/Widgets/Asset/HoverPreviewManager.cppm` | プレビュー管理クラス |
 | **新規** | `Artifact/include/Widgets/Asset/HoverPreviewManager.ixx` | ヘッダー |
-| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` | ホバーイベント処理、マウス追跡 |
+| **変更** | `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` | ホバーイベント処理、マウス追跡 |
 | **変更** | `Artifact/include/Widgets/ArtifactAssetBrowser.ixx` | シグナル/スロット追加 |
 | **新規** | `ArtifactCore/include/Asset/HoverPreviewCache.ixx` | プレビューキャッシュ |
 | **新規** | `ArtifactCore/src/Asset/HoverPreviewCache.cppm` | プレビューキャッシュ実装 |
@@ -683,7 +685,7 @@ bool HoverPreviewManager::eventFilter(QObject* watched, QEvent* event) {
 
 ### 4. ArtifactAssetBrowser への統合
 
-**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+**ファイル**: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 
 ```cpp
 // Impl クラスにフィールド追加
@@ -1001,7 +1003,7 @@ void ArtifactAssetBrowser::Impl::handleLeaveEvent(QEvent* event) {
 
 ## 関連文書
 
-- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm` - 統合先メインファイル
+- `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp` - 統合先メインファイル
 - `Artifact/include/Asset/AssetMenuModel.ixx` - アイテム構造
 - `docs/planned/MILESTONE_ASSET_BROWSER_IMPROVEMENT_2026-04-01.md` - 元のロードマップ
 - `docs/planned/MILESTONES_BACKLOG.md` - マイルストーンバックログ

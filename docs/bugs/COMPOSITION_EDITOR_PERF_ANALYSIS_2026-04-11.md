@@ -1,5 +1,7 @@
 # コンポジットエディタ パフォーマンス分析レポート
 
+**最終更新:** 2026-04-13
+
 ## 調査日時
 2026-04-11
 
@@ -26,7 +28,7 @@ QImage frame = gpuRenderer_->readbackToImage();
 ---
 
 ### 2. テクスチャキャッシュの完全無効化
-**場所:** [`PrimitiveRenderer2D.cppm:1254`](Artifact/src/Render/PrimitiveRenderer2D.cppm:1254)  
+**場所:** [`PrimitiveRenderer2D.cppm:1254`](../../Artifact/src/Render/PrimitiveRenderer2D.cpp)  
 **原因:**
 ```cpp
 qint64 cacheKey = image.cacheKey();

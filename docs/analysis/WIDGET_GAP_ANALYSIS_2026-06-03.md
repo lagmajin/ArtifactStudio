@@ -1,5 +1,7 @@
 # 各ウィジェット 不足機能分析 — 2026-06-03
 
+**最終更新:** 2026-06-04
+
 **分析手法**: 実ソースコード検証。各ウィジェットのファイルサイズ、TODO/FIXME/stub コメント、実装の深さを確認。
 
 ---
@@ -31,14 +33,14 @@
 ## 🔴 空のシェル（機能がほぼないもの）
 
 ### 1. ArtifactQuickToolBox — 基本タブを実装
-- **ファイル**: `Artifact/src/Widgets/ArtifactQuickToolBox.cppm` (55行)
+- **ファイル**: `Artifact/src/Widgets/ArtifactQuickToolBox.cpp` (55行)
 - **状態**: `AnchorPointTool` と `AlignmentWidget` を直接タブ化し、`Transform` / `Calc` も案内パネルとして実体化
 - **残課題**:
   - Transform / Calculator の専用機能はまだ薄い
   - 必要なら後続で専用 widget に差し替える
 
 ### 2. ArtifactSnapshotCompareWidget — UIは完成、RevisionService 連携を実装
-- **ファイル**: `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cppm` (215行)
+- **ファイル**: `Artifact/src/Widgets/ArtifactSnapshotCompareWidget.cpp` (215行)
 - **状態**: 
   - UI（ComboBox / ボタン / ListWidget / Splitter）は完全に組んである
   - `loadSnapshots()` は `ArtifactRevisionService::revisions()` を読み、selector/list を実データで埋める
@@ -50,14 +52,14 @@
 ## 🟡 部分的に未実装
 
 ### 3. ArtifactPropertyEditor — ObjectReference はピッカー連携済み
-- **ファイル**: `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` (2657行)
+- **ファイル**: `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` (2657行)
 - **ObjectReferencePropertyEditor**:
   - `ArtifactObjectPickerDialog` を開き、選択結果を `commitValue()` に流す
   - 値表示は `None` / 数値 ID / レイヤー名付き表示のいずれかで更新される
   - クリアボタンは現在値を `-1` に戻す
 
 ### 4. ArtifactCurveEditorWidget — Speed Graph sampling を実装
-- **ファイル**: `Artifact/src/Widgets/ArtifactCurveEditorWidget.cppm` (818行)
+- **ファイル**: `Artifact/src/Widgets/ArtifactCurveEditorWidget.cpp` (818行)
 - Value Graph（値グラフ）の描画・編集・ハンドル操作は完備
 - Speed Graph（速度グラフ）のサンプル関数 `sampleSpeedGraph()` を追加し、`setSpeedGraph(...)` で `CurveTrack` へ変換できる
 - Menu の toggle Value/Speed は既存の経路のままなので、後続で実際の表示切替へつなげられる
@@ -69,7 +71,7 @@
   - 既存の Advanced Screenshot ダイアログはそのまま維持される
 
 ### 6. ApplicationSettingDialog — Importページは実装済み
-- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm`
+- `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp`
   - `ImportSettingPage::loadSettings()` / `saveSettings()` は実装済み
 
 ## ✅ 実装完了しているウィジェット（TODO/FIXMEなし）

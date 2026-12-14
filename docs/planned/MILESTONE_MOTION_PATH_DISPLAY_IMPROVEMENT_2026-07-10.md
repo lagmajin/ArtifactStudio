@@ -2,6 +2,8 @@
 
 # MILESTONE: モーションパス表示改善（Spatial Bezier / 速度可視化 / 適応サンプリング）
 
+**最終更新:** 2026-11-10
+
 > 2026-07-10 作成
 
 **ステータス:** Phase 1-5 Completed (static verified 2026-07-29; multi-key selection/runtime/build verification pending)
@@ -18,7 +20,7 @@ After Effects 相当の「編集できる・速度が分かる」表示を最低
 
 ## 背景
 
-現状の実装（`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`）:
+現状の実装（`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`）:
 
 - 有効化: `showMotionPathOverlay_` フラグ（ツールバー / Shading メニュー /
   タイムライングローバルスイッチ）。設定は `compositionShowMotionPathOverlay`
@@ -83,7 +85,7 @@ After Effects 相当の「編集できる・速度が分かる」表示を最低
 
 ## Scope（想定する変更ファイル）
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
   - `buildMotionPathSamples()` / `motionPathPositionKeyTimes()` /
     `motionPathPositionInterpolation()` / `motionPathInterpolationColor()`
   - 描画ループ（`showMotionPathOverlay_` セクション, おおよそ `:25839` 付近）
@@ -242,10 +244,10 @@ AE にない強みとして、元キーを維持した procedural stack を追�
 
 ## 連携先
 
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx`
-- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm`（コンテキストメニュー / toggle）
-- `Artifact/src/Widgets/ArtifactTimelineGlobalSwitches.cppm`（表示切替）
+- `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp`（コンテキストメニュー / toggle）
+- `Artifact/src/Widgets/ArtifactTimelineGlobalSwitches.cpp`（表示切替）
 - `ArtifactCore` transform / property の spatial 補間情報
 - 関連: `docs/planned/MILESTONE_3D_VIEWPORT_SOLID_CAMERA_OVERLAY_2026-04-10.md`（overlay 経路）
 - 参照: `docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md`（監査記述の更新も検討）

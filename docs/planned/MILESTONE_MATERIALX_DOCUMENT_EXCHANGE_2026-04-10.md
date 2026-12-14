@@ -1,5 +1,7 @@
 # MILESTONE: MaterialX Document / Exchange Bridge
 
+**ステータス:** In Progress
+
 > 2026-04-10 作成
 
 **最終更新:** 2026-08-15

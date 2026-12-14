@@ -9,7 +9,7 @@
 
 ## 実装
 
-- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cppm` の既存部品を再配置。
+- `Artifact/src/Widgets/Control/ArtifactPlaybackControlWidget.cpp` の既存部品を再配置。
 - 再生／時刻／ループ／速度／ミュートを上段に集約。速度の3ボタンは1つのメニューから既存操作を呼び出す。
 - スクラブ欄を118pxから68pxへ縮小。スライダーはFusionスタイルを局所指定し、標準の操作部を表示する。
 - In／Outの設定・時刻表示を再生範囲の行に集約。設定ボタンは現在フレームを境界にする既存動作を維持する。

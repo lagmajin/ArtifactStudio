@@ -1,5 +1,7 @@
 # Virtual Pointer Core Milestone
 
+**最終更新:** 2026-08-16
+
 > 2026-03-28 作成
 
 ## 目的

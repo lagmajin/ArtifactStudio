@@ -1,5 +1,7 @@
 # Critical Render / Media Smoke Checklist
 
+**最終更新:** 2026-06-04
+
 This checklist is the short manual gate for the `M-CE-CRIT-1` stability program.
 Use it together with `DebugRenderHarnessWidget` and `AppDebuggerWidget`.
 

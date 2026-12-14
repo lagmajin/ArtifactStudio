@@ -1,5 +1,7 @@
 # マイルストーン: 機能追加 / Feature Expansion
 
+**ステータス:** In Progress
+
 > 2026-03-25 作成
 
 **最終更新:** 2026-08-15
@@ -53,8 +55,8 @@
 - `docs/planned/MILESTONE_MOTION_TRACKING_SYSTEM_2026-03-25.md`
 - `docs/planned/MILESTONE_AUDIO_LAYER_INTEGRATION_2026-03-27.md`
 - `docs/planned/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md`
-- `docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
-- `docs/planned/MILESTONE_COLOR_CORRECTION_2026-03-27.md`
+- `docs/archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
+- `docs/archived/MILESTONE_COLOR_CORRECTION_2026-03-27.md`
 - `docs/planned/MILESTONE_MENU_APP_INTEGRATION_2026-03-27.md`
 - `docs/planned/MILESTONE_CONTENTS_VIEWER_EXPANSION_2026-03-27.md`
 - `docs/planned/MILESTONE_PROJECT_ASSET_WORKFLOW_2026-03-27.md`
@@ -83,7 +85,7 @@
 ### 連携先
 
 - `Artifact/src/Widgets/Menu/*`
-- `Artifact/src/Widgets/ArtifactMainWindow.cppm`
+- `Artifact/src/Widgets/ArtifactMainWindow.cpp`
 - `Artifact/src/Service/*`
 - `docs/planned/MILESTONE_MENU_APP_INTEGRATION_2026-03-27.md`
 
@@ -503,7 +505,7 @@
 
 - `docs/planned/MILESTONE_OPERATION_FEEL_REFINEMENT_2026-03-25.md`
 - `docs/planned/MILESTONE_MOTION_TRACKING_SYSTEM_2026-03-25.md`
-- `docs/planned/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
+- `docs/archived/MILESTONE_UNDO_AND_AUDIO_PIPELINE_COMPLETION_2026-03-25.md`
 - `docs/planned/MILESTONE_PROPERTY_KEYFRAME_UNIFICATION_2026-03-25.md`
 - `docs/planned/MILESTONE_APP_LAYER_COMPLETENESS.md`
 - `docs/planned/MILESTONE_MENU_APP_INTEGRATION_2026-03-27.md`

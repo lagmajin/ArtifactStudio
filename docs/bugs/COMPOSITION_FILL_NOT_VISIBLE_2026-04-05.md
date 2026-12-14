@@ -1,7 +1,9 @@
 # 調査報告書: コンポジット領域の塗り潰し不可視問題
 
+**最終更新:** 2026-04-06
+
 **調査日**: 2026-04-05  
-**対象ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`  
+**対象ファイル**: `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`  
 **報告者**: Copilot (調査のみ、修正は別作業)
 
 ---
@@ -37,7 +39,7 @@ composition 領域は `bgColor` で塗り潰されているが、外側の `clea
 
 ### 根本原因 C — チェッカーボードの描画順序が逆 (仕様違反)
 
-**docs/done/COORDINATE_SYSTEMS.md** 仕様:
+**docs/archived/COORDINATE_SYSTEMS.md** 仕様:
 ```
 // 2. チェッカーボード描画（Composition Space）
 //    コンポジション全体をカバー

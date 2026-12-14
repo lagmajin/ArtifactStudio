@@ -119,13 +119,13 @@ MCP host が resource update / notification を正式に扱える場合のみ、
 
 ## 主要ファイル
 
-- `Artifact/src/AppMain.cppm`
+- `Artifact/src/AppMain.cpp`
 - `ArtifactCore/include/Diagnostics/CoreDiagnosticRecorder.ixx`
 - `ArtifactCore/include/Diagnostics/CoreDiagnosticSnapshot.ixx`
-- `Artifact/src/Render/ArtifactRamPreviewController.cppm`
-- `ArtifactCore/src/Media/MediaPlaybackController.cppm`
+- `Artifact/src/Render/ArtifactRamPreviewController.cpp`
+- `ArtifactCore/src/Media/MediaPlaybackController.cpp`
 - `tools/debug-mcp-server/server.js`
-- `docs/DEBUG_MCP_PSEUDO_BREAKPOINT_PLAN_2026-06-04.md`
+- `docs/planned/DEBUG_MCP_PSEUDO_BREAKPOINT_PLAN_2026-06-04.md`
 
 ## リスクと確認事項
 

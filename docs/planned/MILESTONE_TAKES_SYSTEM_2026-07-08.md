@@ -1,5 +1,7 @@
 # Milestone: Takes System（レンダーバリエーション / パラメータオーバーライド一括） (2026-07-08)
 
+**ステータス:** Not Started
+
 > 状態: DRAFT（新規・専用マイルストーン未作成を確認済み。CROSS_APP 文書で FOUNDATION 提案のみ）
 
 **最終更新:** 2026-08-15

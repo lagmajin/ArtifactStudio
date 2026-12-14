@@ -118,7 +118,7 @@ AI 経路も既存である。`AIClient::postMessage` は別スレッドを起�
 
 ### 3.4 Undo の実態
 
-`Artifact/src/Undo/UndoManager.cppm` を確認した結果、次のとおり。
+`Artifact/src/Undo/UndoManager.cpp` を確認した結果、次のとおり。
 
 - `push()` は常に `undoStack` に積む（`:4799`）。**記録中でも同じ**（1 コマンド = 1 履歴）
 - `beginActionRecording(label)`（`:4822`）/ `endActionRecording()`（`:4831`）は、**シリアライズ可能なコマンドを 5〜10 件集めてリプレイ用 JSON を作る観測機構**であり、Undo 履歴をまとめる機構ではない
@@ -269,20 +269,20 @@ AwaitingApproval は実行前の待機状態とし、行に操作内容のサマ
 | `ArtifactCore/include/Thread/BackgroundTaskWorkerPool.ixx` | `SetSnapshotSink` 追加、コメントアウトされた publish をシンク呼び出しへ置換 |
 | `ArtifactCore/include/AI/CommandIR.ixx` | `isReadOnlyType()` を追加 |
 | `ArtifactCore/include/UI/ShortcutBindings.ixx` | `ShortcutId::ViewDetachedTasks` を追加し `Count` を +1 |
-| `ArtifactCore/src/UI/ShortcutBindings.cppm` | 表示名 2 か所と `allShortcutIds()`。既定キーは空のまま |
-| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cppm` | `shortcutContext()` に明示マッピングを追加 |
+| `ArtifactCore/src/UI/ShortcutBindings.cpp` | 表示名 2 か所と `allShortcutIds()`。既定キーは空のまま |
+| `Artifact/src/Widgets/Dialog/ApplicationSettingDialog.cpp` | `shortcutContext()` に明示マッピングを追加 |
 | `Artifact/include/Widgets/Render/ArtifactCompositionRenderController.ixx` | `isInteractionBusy()` を宣言 |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 集約式を `computeInteractionBusy()` へ抽出し `isInteractionBusy()` を実装 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 集約式を `computeInteractionBusy()` へ抽出し `isInteractionBusy()` を実装 |
 | `Artifact/include/AI/AgentApprovalPolicy.ixx` | 新規（`ToolApprovalMode` と read-only 判定の共有定義） |
-| `Artifact/src/Widgets/AI/ArtifactAICloudWidget.cppm` | 匿名 namespace の定義を共有定義参照へ置換 |
+| `Artifact/src/Widgets/AI/ArtifactAICloudWidget.cpp` | 匿名 namespace の定義を共有定義参照へ置換 |
 | `Artifact/include/Service/ArtifactDetachedTaskService.ixx` | 新規 |
-| `Artifact/src/Service/ArtifactDetachedTaskService.cppm` | 新規 |
+| `Artifact/src/Service/ArtifactDetachedTaskService.cpp` | 新規 |
 | `Artifact/src/AI/DetachedCommandTask.cppm` ほか Task アダプタ | 新規（3 種） |
 | `Artifact/include/Widgets/Tasks/ArtifactDetachedTaskTray.ixx` | 新規 |
-| `Artifact/src/Widgets/Tasks/ArtifactDetachedTaskTray.cppm` | 新規 |
+| `Artifact/src/Widgets/Tasks/ArtifactDetachedTaskTray.cpp` | 新規 |
 | `Artifact/include/Event/ArtifactEventTypes.ixx` | Detached Task イベント 3 種を追加 |
 | `Artifact/cmake/ArtifactSources.cmake` | 新規モジュールを 2 リストへ追加 |
-| `Artifact/src/Widgets/Menu/ArtifactViewMenu.cppm` | トグルアクションと遅延生成を追加 |
+| `Artifact/src/Widgets/Menu/ArtifactViewMenu.cpp` | トグルアクションと遅延生成を追加 |
 | `Insight.md` | 承認ポリシーの閉塞、read-only 判定の二重基準、`beginActionRecording` の実体、push 保留機構の不在を記録 |
 | `docs/WIDGET_MAP.md` | 「Tasks / Detached」を追加 |
 

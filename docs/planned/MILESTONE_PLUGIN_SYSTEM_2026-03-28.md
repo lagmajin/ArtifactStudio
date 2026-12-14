@@ -1,5 +1,7 @@
 # プラグインシステム Milestone
 
+**最終更新:** 2026-08-16
+
 **作成日:** 2026-03-28  
 **ステータス:** 計画中  
 **関連コンポーネント:** Effect System, Layer System, Tool System, Scripting

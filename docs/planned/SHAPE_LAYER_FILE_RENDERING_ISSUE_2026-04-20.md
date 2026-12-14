@@ -1,5 +1,7 @@
 # ShapeLayer File Rendering Issue
 
+**最終更新:** 2026-04-20
+
 ## 概要
 - ファイルレンダリング経路で `ArtifactShapeLayer` の描画が不安定、または未対応に見える。
 - 画面表示系では `layer->draw(renderer)` まで到達するが、書き出し系では明示的な ShapeLayer 分岐が薄い。
@@ -20,7 +22,7 @@
 4. 必要なら `getThumbnail()` 依存を減らし、ShapeLayer のレンダリング責務を明示化する。
 
 ## 関連ファイル
-- [`Artifact/src/Render/ArtifactRenderQueueService.cppm`](../../Artifact/src/Render/ArtifactRenderQueueService.cppm)
-- [`Artifact/src/Layer/ArtifactShapeLayer.cppm`](../../Artifact/src/Layer/ArtifactShapeLayer.cppm)
-- [`Artifact/src/Render/ArtifactCompositionViewDrawing.cppm`](../../Artifact/src/Render/ArtifactCompositionViewDrawing.cppm)
+- [`../../Artifact/src/Render/ArtifactRenderQueueService.cpp`](../../Artifact/src/Render/ArtifactRenderQueueService.cpp)
+- [`../../Artifact/src/Layer/ArtifactShapeLayer.cpp`](../../Artifact/src/Layer/ArtifactShapeLayer.cpp)
+- [`../../Artifact/src/Render/ArtifactCompositionViewDrawing.cpp`](../../Artifact/src/Render/ArtifactCompositionViewDrawing.cpp)
 

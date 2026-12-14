@@ -1,15 +1,17 @@
 # M-SCOPES-1 Scopes Milestone (Vector / Waveform / Parade)
 
+**ステータス:** In Progress
+
 作成日: 2026-06-16
 **最終更新:** 2026-09-08
 ステータス: Color Science 内の統合 2×2 scope dashboard と viewport preview 同期は実装済み。typed-buffer live path／OCIO／保存・診断は未完了
 対象: `Artifact/src/Widgets/Viewer/ArtifactContentsViewer.cpp`,
-      `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cppm`,
-      `Artifact/src/Widgets/Color/ArtifactColorSwatchWidget.cppm`,
-      `Artifact/src/Widgets/ArtifactMainWindow.cppm`,
-      `ArtifactCore/src/Color/ColorLuminance.cppm`,
-      `ArtifactCore/src/Color/ColorSpace.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`
+      `Artifact/src/Widgets/Color/ArtifactColorSciencePanel.cpp`,
+      `Artifact/src/Widgets/Color/ArtifactColorSwatchWidget.cpp`,
+      `Artifact/src/Widgets/ArtifactMainWindow.cpp`,
+      `ArtifactCore/src/Color/ColorLuminance.cpp`,
+      `ArtifactCore/src/Color/ColorSpace.cpp`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`
 位置づけ: DaVinci 的な **3 種の scope** を、現 composition frame に **ライブ表示** する panel として追加。`MILESTONE_CROSS_INDUSTRY_INSPECTION_TOOLS_2026-06-02.md` を 1 段具体化。
 参照:
 - `docs/analysis/REPORT_LATE_STAGE_AND_DCC_GAP_2026-06-16.md` §2.8
@@ -48,7 +50,7 @@ DaVinci Resolve / Premiere Pro の **Scopes** は露出 / 色相 / 彩度の基�
 
 - `ArtifactContentsViewer.cpp:968` — `ParadeScope` 関連コード（部分実装の可能性）
 - `Artifact/src/Render/ArtifactHDRMonitor.cppm:153-190` — `Vectorscope` 関連
-- `ArtifactCore/src/Color/ColorLuminance.cppm` — luminance 計算
+- `ArtifactCore/src/Color/ColorLuminance.cpp` — luminance 計算
 - `MILESTONE_CROSS_INDUSTRY_INSPECTION_TOOLS_2026-06-02.md` — 親構想
 - `MILESTONE_CROSS_INDUSTRY_INSPECTION_TOOLS_PHASE1_EXECUTION_2026-06-02.md` — Phase 1 実行メモ
 

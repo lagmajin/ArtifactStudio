@@ -1,7 +1,9 @@
 # BUG: アセットブラウザでサムネイルが正常に取得できない（透明化）
 
+**最終更新:** 2026-07-09
+
 > 作成: 2026-07-08 / 状態: 診断済み（未修正）
-> 対象: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`
+> 対象: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`
 > 症状: アセットブラウザで画像のサムネイルが空白（透明）で表示される / またはファイル型アイコンのままになる。
 
 ---
@@ -88,7 +90,7 @@ if (channelCount == 1) {
 
 ## 影響範囲・制約
 
-- 変更ファイル: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cppm`（既存行の編集のみ）。
+- 変更ファイル: `Artifact/src/Widgets/Asset/ArtifactAssetBrowser.cpp`（既存行の編集のみ）。
 - CRLF 維持: `edit` ツールで該当箇所のみ書き換え（行末を維持）。
 - OIIO は直接シンボル参照（dlopen ではない）のため、リンク時点で OIIO は利用可能。本バグは実行時にも確実に発現する。
 - `QImage` 新規採用禁止ルールには抵触しない（既存の `loadImageThumbnailViaOIIO` 内でのみ使用）。

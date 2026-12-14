@@ -1,5 +1,7 @@
 # コンポジットエディタ パフォーマンス問題レポート (2026-03-26)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 コンポジットエディタが重い。画像1枚でもラグがある。
@@ -247,12 +249,12 @@ opacity 変更
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 675 | composition->changed → renderOneFrame |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 780,783 | layerCreated → 二重呼び出し |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 849 | frameChanged → 毎フレーム |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 1027,1085,1088 | setComposition → 三重呼び出し |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 1636-1682 | renderOneFrame スロットリング |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 2087 | readbackToImage 呼び出し |
-| `Artifact/src/Render/ArtifactIRenderer.cppm` | 318-416 | readbackToImage 実装 (GPU ストール) |
-| `Artifact/src/Render/PrimitiveRenderer2D.cppm` | 67 | m_spriteTexCache |
-| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm` | 335-367 | OpenCV 変換 |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 675 | composition->changed → renderOneFrame |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 780,783 | layerCreated → 二重呼び出し |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 849 | frameChanged → 毎フレーム |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 1027,1085,1088 | setComposition → 三重呼び出し |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 1636-1682 | renderOneFrame スロットリング |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 2087 | readbackToImage 呼び出し |
+| `Artifact/src/Render/ArtifactIRenderer.cpp` | 318-416 | readbackToImage 実装 (GPU ストール) |
+| `Artifact/src/Render/PrimitiveRenderer2D.cpp` | 67 | m_spriteTexCache |
+| `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp` | 335-367 | OpenCV 変換 |

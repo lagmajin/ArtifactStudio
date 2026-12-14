@@ -5,7 +5,8 @@
 #include <cmath>
 #include <cstddef>
 
-import ImageProcessing.Emboss;
+import ImageProcessing;
+import Particle;
 
 using namespace ArtifactCore;
 

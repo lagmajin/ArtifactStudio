@@ -1,5 +1,7 @@
 # GPU Text and Shape Rendering Report
 
+**最終更新:** 2026-04-19
+
 **Date**: 2026-04-19  
 **Scope**: `Artifact` / `ArtifactCore` rendering path for text and shape layers
 
@@ -17,22 +19,22 @@ Implemented pieces:
 
 - `Artifact/include/Render/ArtifactIRenderer.ixx`
   - `drawTextTransformed(...)` is declared
-- `Artifact/src/Render/ArtifactIRenderer.cppm`
+- `Artifact/src/Render/ArtifactIRenderer.cpp`
   - `drawTextTransformed(...)` delegates to `PrimitiveRenderer2D`
 - `Artifact/include/Render/PrimitiveRenderer2D.ixx`
   - `drawTextTransformed(...)` declaration exists
-- `Artifact/src/Render/PrimitiveRenderer2D.cppm`
+- `Artifact/src/Render/PrimitiveRenderer2D.cpp`
   - builds a `GlyphTextXformPkt` and pushes it into the command buffer
 - `Artifact/include/Render/RenderCommandBuffer.ixx`
   - `GlyphTextXformPkt` was added
 - `Artifact/include/Render/DiligentImmediateSubmitter.ixx`
   - `submitGlyphTextTransformed(...)` was added
-- `Artifact/src/Render/DiligentImmediateSubmitter.cppm`
+- `Artifact/src/Render/DiligentImmediateSubmitter.cpp`
   - submits transformed glyph quads using the glyph atlas
 
 Text layer integration:
 
-- `Artifact/src/Layer/ArtifactTextLayer.cppm`
+- `Artifact/src/Layer/ArtifactTextLayer.cpp`
   - plain text can now go through the GPU path directly
   - rich text, paragraph spacing, and other complex layout cases still fall back to the old raster path
   - shadow and stroke are approximated by multiple GPU passes
@@ -41,7 +43,7 @@ Public API type alignment:
 
 - `Artifact/include/Layer/ArtifactTextLayer.ixx`
   - public color API now uses `ArtifactCore::FloatColor`
-- `Artifact/src/Layer/ArtifactTextLayer.cppm`
+- `Artifact/src/Layer/ArtifactTextLayer.cpp`
   - internal storage still uses `FloatRGBA`
   - conversion is done at the boundary
 
@@ -54,10 +56,10 @@ Shape rendering has been moved toward GPU primitives, but the path is less stabl
 Relevant pieces:
 
 - `ArtifactCore/include/Shape/ShapePath.ixx`
-- `ArtifactCore/src/Shape/ShapePath.cppm`
-- `ArtifactCore/src/Shape/ShapeGroup.cppm`
-- `ArtifactCore/src/Shape/ShapeLayer.cppm`
-- `Artifact/src/Layer/ArtifactShapeLayer.cppm`
+- `ArtifactCore/src/Shape/ShapePath.cpp`
+- `ArtifactCore/src/Shape/ShapeGroup.cpp`
+- `ArtifactCore/src/Shape/ShapeLayer.cpp`
+- `Artifact/src/Layer/ArtifactShapeLayer.cpp`
 
 Current behavior:
 
@@ -91,24 +93,24 @@ Safe fallback path:
 
 ### Text
 
-- [`Artifact/include/Render/ArtifactIRenderer.ixx`](/x:/Dev/ArtifactStudio/Artifact/include/Render/ArtifactIRenderer.ixx)
-- [`Artifact/src/Render/ArtifactIRenderer.cppm`](/x:/Dev/ArtifactStudio/Artifact/src/Render/ArtifactIRenderer.cppm)
-- [`Artifact/include/Render/PrimitiveRenderer2D.ixx`](/x:/Dev/ArtifactStudio/Artifact/include/Render/PrimitiveRenderer2D.ixx)
-- [`Artifact/src/Render/PrimitiveRenderer2D.cppm`](/x:/Dev/ArtifactStudio/Artifact/src/Render/PrimitiveRenderer2D.cppm)
-- [`Artifact/include/Render/RenderCommandBuffer.ixx`](/x:/Dev/ArtifactStudio/Artifact/include/Render/RenderCommandBuffer.ixx)
-- [`Artifact/include/Render/DiligentImmediateSubmitter.ixx`](/x:/Dev/ArtifactStudio/Artifact/include/Render/DiligentImmediateSubmitter.ixx)
-- [`Artifact/src/Render/DiligentImmediateSubmitter.cppm`](/x:/Dev/ArtifactStudio/Artifact/src/Render/DiligentImmediateSubmitter.cppm)
-- [`Artifact/include/Layer/ArtifactTextLayer.ixx`](/x:/Dev/ArtifactStudio/Artifact/include/Layer/ArtifactTextLayer.ixx)
-- [`Artifact/src/Layer/ArtifactTextLayer.cppm`](/x:/Dev/ArtifactStudio/Artifact/src/Layer/ArtifactTextLayer.cppm)
+- [`Artifact/include/Render/ArtifactIRenderer.ixx`](../../Artifact/include/Render/ArtifactIRenderer.ixx)
+- [`Artifact/src/Render/ArtifactIRenderer.cpp`](../../Artifact/src/Render/ArtifactIRenderer.cpp)
+- [`Artifact/include/Render/PrimitiveRenderer2D.ixx`](../../Artifact/include/Render/PrimitiveRenderer2D.ixx)
+- [`Artifact/src/Render/PrimitiveRenderer2D.cpp`](../../Artifact/src/Render/PrimitiveRenderer2D.cpp)
+- [`Artifact/include/Render/RenderCommandBuffer.ixx`](../../Artifact/include/Render/RenderCommandBuffer.ixx)
+- [`Artifact/include/Render/DiligentImmediateSubmitter.ixx`](../../Artifact/include/Render/DiligentImmediateSubmitter.ixx)
+- [`Artifact/src/Render/DiligentImmediateSubmitter.cpp`](../../Artifact/src/Render/DiligentImmediateSubmitter.cpp)
+- [`Artifact/include/Layer/ArtifactTextLayer.ixx`](../../Artifact/include/Layer/ArtifactTextLayer.ixx)
+- [`Artifact/src/Layer/ArtifactTextLayer.cpp`](../../Artifact/src/Layer/ArtifactTextLayer.cpp)
 
 ### Shape
 
-- [`ArtifactCore/include/Shape/ShapePath.ixx`](/x:/Dev/ArtifactStudio/ArtifactCore/include/Shape/ShapePath.ixx)
-- [`ArtifactCore/src/Shape/ShapePath.cppm`](/x:/Dev/ArtifactStudio/ArtifactCore/src/Shape/ShapePath.cppm)
-- [`ArtifactCore/src/Shape/ShapeGroup.cppm`](/x:/Dev/ArtifactStudio/ArtifactCore/src/Shape/ShapeGroup.cppm)
-- [`ArtifactCore/src/Shape/ShapeLayer.cppm`](/x:/Dev/ArtifactStudio/ArtifactCore/src/Shape/ShapeLayer.cppm)
-- [`Artifact/include/Layer/ArtifactShapeLayer.ixx`](/x:/Dev/ArtifactStudio/Artifact/include/Layer/ArtifactShapeLayer.ixx)
-- [`Artifact/src/Layer/ArtifactShapeLayer.cppm`](/x:/Dev/ArtifactStudio/Artifact/src/Layer/ArtifactShapeLayer.cppm)
+- [`ArtifactCore/include/Shape/ShapePath.ixx`](../../ArtifactCore/include/Shape/ShapePath.ixx)
+- [`ArtifactCore/src/Shape/ShapePath.cpp`](../../ArtifactCore/src/Shape/ShapePath.cpp)
+- [`ArtifactCore/src/Shape/ShapeGroup.cpp`](../../ArtifactCore/src/Shape/ShapeGroup.cpp)
+- [`ArtifactCore/src/Shape/ShapeLayer.cpp`](../../ArtifactCore/src/Shape/ShapeLayer.cpp)
+- [`Artifact/include/Layer/ArtifactShapeLayer.ixx`](../../Artifact/include/Layer/ArtifactShapeLayer.ixx)
+- [`Artifact/src/Layer/ArtifactShapeLayer.cpp`](../../Artifact/src/Layer/ArtifactShapeLayer.cpp)
 
 ## 5. Recommended Next Step
 

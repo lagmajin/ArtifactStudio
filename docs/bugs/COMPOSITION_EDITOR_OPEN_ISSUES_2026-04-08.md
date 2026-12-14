@@ -1,9 +1,11 @@
 # コンポジションエディタ Open Issues まとめ (2026-04-08)
 
+**最終更新:** 2026-04-10
+
 コンポジションエディタ周辺で、いま挙がっている不具合を 3 件に整理したメモ。
 
-対象の主戦場は `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cppm` と
-`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`。
+対象の主戦場は `Artifact/src/Widgets/Render/ArtifactCompositionEditor.cpp` と
+`Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`。
 
 ---
 
@@ -135,9 +137,9 @@ Issue 1 と見た目が似るが、こちらは「色は合っていても描画
 
 ### 関連候補
 
-- `Artifact/src/Widgets/Render/ArtifactRenderLayerEditor.cppm`
+- `Artifact/src/Widgets/Render/ArtifactRenderLayerEditor.cpp`
 - `Artifact/src/Widgets/Render/ArtifactRenderLayerWidgetv2.cppm`
-- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cppm`
+- `Artifact/src/Widgets/Render/ArtifactCompositionRenderController.cpp`
 - `docs/planned/MILESTONE_LAYER_SOLO_VIEW_DILIGENT_2026-03-26.md`
 - `docs/bugs/BUG_INVESTIGATION_COMPOSITION_VIEW_DILIGENT.md`
 

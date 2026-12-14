@@ -14,10 +14,10 @@
 
 | 確認したファイル | 確認した内容／注意 |
 |---|---|
-| `Artifact/src/Effects/LinearWipe/LinearWipeEffect.cppm` | resident HLSLとCPU実装がある。現行例はalphaだけを変更しており、新Revealのpremultiplied契約をそのまま満たす雛形とはしない |
+| `Artifact/src/Effects/LinearWipe/LinearWipeEffect.cpp` | resident HLSLとCPU実装がある。現行例はalphaだけを変更しており、新Revealのpremultiplied契約をそのまま満たす雛形とはしない |
 | `Artifact/include/Effects/ArtifactAbstractEffect.ixx` | 固定容量の `GpuSpatialEffectNode` 配列とeffect mask APIがある。Reveal入力SRVへの転用可否は未確認 |
-| `Artifact/src/Render/ArtifactRenderLayerPipeline.cppm` | resident surfaceがlinear-premultipliedである。調整レイヤーのmask mixも存在し、通常レイヤーRevealと混同しない |
-| `Artifact/src/Layer/ArtifactAbstractLayerPropertyRouting.cppm`、`ArtifactAbstractLayerPropertyPresentation.cppm`、`ArtifactAbstractLayerPersistence.cppm` | レイヤープロパティ・表示・保存の調査候補。今回その詳細経路は未調査 |
+| `Artifact/src/Render/ArtifactRenderLayerPipeline.cpp` | resident surfaceがlinear-premultipliedである。調整レイヤーのmask mixも存在し、通常レイヤーRevealと混同しない |
+| `Artifact/src/Layer/ArtifactAbstractLayerPropertyRouting.cpp`、`ArtifactAbstractLayerPropertyPresentation.cppm`、`ArtifactAbstractLayerPersistence.cppm` | レイヤープロパティ・表示・保存の調査候補。今回その詳細経路は未調査 |
 | `docs/WIDGET_MAP.md` | Properties、Effects、Componentsは独立した面。通常プロパティはレイヤー主要項目を優先する |
 | `docs/planned/MILESTONE_LAYER_EFFECT_WIPE_SLIDE_DISSOLVE_ZOOM_2026-08-30.md` | GradientWipe等の計画がある。共通Revealとの重複を実装前に整理する |
 

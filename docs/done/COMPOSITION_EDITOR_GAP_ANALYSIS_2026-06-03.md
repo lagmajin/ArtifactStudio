@@ -1,5 +1,7 @@
 # コンポジションエディタ 不足機能分析 — 2026-06-03
 
+**最終更新:** 2026-11-10
+
 **分析手法**: ドキュメント調査（COMPOSITION_EDITOR_CONTRACT, FEATURE_AUDIT_MOTION_DESIGN, MILESTONE類）＋  
 実ソースコード検証（ArtifactCompositionRenderController.cppm 8476行, ArtifactCompositionEditor.cppm 4580行, ArtifactCurveEditorWidget.cppm 818行, ArtifactTextGizmo.cppm 210行, TransformGizmo.cppm, ShapeGroup.cppm 等）
 
@@ -48,7 +50,7 @@
 - `ArtifactTextLayer` に `animators_` ベクター、追加/削除/個数管理、JSON保存復元、property path接続は完了
 - Inspectorからのproperty編集は動作する
 - **タイムラインのキーフレームトラックとしてアニメータープロパティを露出するコードがない**
-- Phase 4（`MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md`）の未完了部分
+- Phase 4（`docs/archived/MILESTONE_TEXT_ANIMATOR_INTEGRATION_2026-04-27.md`）の未完了部分
 
 ---
 

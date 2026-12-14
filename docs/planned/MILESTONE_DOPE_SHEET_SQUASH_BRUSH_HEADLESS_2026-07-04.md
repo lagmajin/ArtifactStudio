@@ -1,17 +1,19 @@
 # M-ANIM-HEADLESS-1 Dope Sheet / Squash & Stretch / Bitmap Brush Engine (UI統合なし)
 
+**ステータス:** In Progress
+
 作成日: 2026-07-04  
 **最終更新:** 2026-08-15
 ステータス: Dope Sheet の既存 keyframe 操作と PaintLayer／BrushTool は部分実装、Squash & Stretch／Bitmap Brush Engine の headless contract は未実装
 方針: **UI 統合はこの milestone では行わない**。`Timeline` / `Composition Editor` / `Property Panel` への常設導線は後続 slice に分離し、今回は **core / service / model / serialization / diagnostics / test seam** のみを整備する。
 
 参照:
-- [docs/planned/MILESTONE_TIMELINE_INDEX_2026-04-22.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_TIMELINE_INDEX_2026-04-22.md)
-- [docs/done/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md](/x:/Dev/ArtifactStudio/docs/done/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md)
-- [docs/planned/MILESTONE_PAINT_LAYER_2026-06-16.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_PAINT_LAYER_2026-06-16.md)
-- [docs/planned/MILESTONE_FRAME_BY_FRAME_ANIMATION_2026-07-03.md](/x:/Dev/ArtifactStudio/docs/planned/MILESTONE_FRAME_BY_FRAME_ANIMATION_2026-07-03.md)
-- [docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md](/x:/Dev/ArtifactStudio/docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md)
-- [docs/analysis/REPORT_AE_GAP_UPDATE_2026-07-03.md](/x:/Dev/ArtifactStudio/docs/analysis/REPORT_AE_GAP_UPDATE_2026-07-03.md)
+- [docs/planned/MILESTONE_TIMELINE_INDEX_2026-04-22.md](MILESTONE_TIMELINE_INDEX_2026-04-22.md)
+- [docs/done/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md](../done/MILESTONE_TIMELINE_KEYFRAME_EDITING_2026-03-27.md)
+- [docs/planned/MILESTONE_PAINT_LAYER_2026-06-16.md](MILESTONE_PAINT_LAYER_2026-06-16.md)
+- [docs/planned/MILESTONE_FRAME_BY_FRAME_ANIMATION_2026-07-03.md](MILESTONE_FRAME_BY_FRAME_ANIMATION_2026-07-03.md)
+- [docs/analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md](../analysis/FEATURE_AUDIT_MOTION_DESIGN_2026-06-02.md)
+- [docs/analysis/REPORT_AE_GAP_UPDATE_2026-07-03.md](../analysis/REPORT_AE_GAP_UPDATE_2026-07-03.md)
 
 ---
 

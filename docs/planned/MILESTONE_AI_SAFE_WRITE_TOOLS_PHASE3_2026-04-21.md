@@ -2,6 +2,10 @@
 
 # MILESTONE: AI Safe Write Tools - Phase 3 Execution
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-11-10
+
 作成日: 2026-04-21
 
 **進捗状態:** 既存 Logger／AuditLog の基盤と tool policy／confirmation の説明は存在するが、Safe Write 専用の operation／confirmation／failure log 統合は未完了。
@@ -67,7 +71,7 @@ AI の write 実行を、あとから追跡できる形で運用可能にする�
 
 ## File Tickets
 
-- [`docs/planned/MILESTONE_AI_SAFE_WRITE_TOOLS_PHASE3_2026-04-21.md`](X:/Dev/ArtifactStudio/docs/planned/MILESTONE_AI_SAFE_WRITE_TOOLS_PHASE3_2026-04-21.md)
+- [`docs/planned/MILESTONE_AI_SAFE_WRITE_TOOLS_PHASE3_2026-04-21.md`](MILESTONE_AI_SAFE_WRITE_TOOLS_PHASE3_2026-04-21.md)
 - `WriteToolResult`
 - `WriteToolConfirmation`
 - `WriteToolExecutionPlan`

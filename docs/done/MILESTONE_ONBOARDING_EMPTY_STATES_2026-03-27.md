@@ -1,5 +1,7 @@
 # Onboarding / Empty States (2026-03-27)
 
+**最終更新:** 2026-07-30
+
 **Status:** Complete (static implementation verified; runtime and localization/accessibility verification pending).
 
 ## Goal

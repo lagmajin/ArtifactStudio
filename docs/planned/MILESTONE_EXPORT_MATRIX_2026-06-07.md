@@ -75,9 +75,9 @@ render queue → 出力設定ダイアログ → ジョブ永続化 → エン�
 - `ArtifactCore/include/Video`
 - `ArtifactCore/include/Render`
 - `ArtifactCore/src/Video`
-- `docs/planned/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
-- `docs/planned/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
-- `docs/done/EXPORT_PIPELINE_INVESTIGATION_2026-03-20.md`
+- `docs/archived/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
+- `docs/archived/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
+- `docs/archived/EXPORT_PIPELINE_INVESTIGATION_2026-03-20.md`
 
 ## Non-Goals
 
@@ -233,10 +233,10 @@ UI の標準案内は `迷ったら MP4 + H.264 + AAC` を基本にし、
 ## Related Milestones
 
 - `docs/planned/MILESTONE_RENDER_QUEUE_2026-03-22.md`
-- `docs/planned/MILESTONE_RENDER_QUEUE_ENCODING_2026-04-01.md`
-- `docs/planned/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md`
-- `docs/planned/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
-- `docs/planned/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
+- `docs/archived/MILESTONE_RENDER_QUEUE_ENCODING_2026-04-01.md`
+- `docs/archived/MILESTONE_UNIFIED_AUDIO_VIDEO_RENDER_OUTPUT_2026-03-28.md`
+- `docs/archived/MILESTONE_AE_FEATURE_ENHANCEMENT_ROADMAP_2026-04-12.md`
+- `docs/archived/MILESTONE_AE_PARITY_BACKLOG_2026-04-29.md`
 - `docs/done/MILESTONE_CRITICAL_RENDER_MEDIA_STABILITY_2026-04-30.md`
 
 ## Acceptance Checklist

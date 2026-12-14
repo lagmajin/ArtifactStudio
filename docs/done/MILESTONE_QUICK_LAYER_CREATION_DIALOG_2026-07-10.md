@@ -1,5 +1,7 @@
 # Quick Layer Creation Dialog
 
+**最終更新:** 2026-07-25
+
 **作成日:** 2026-07-10  
 **ステータス:** ✅ Complete（MVP source/static verified 2026-07-25; runtime/build verification pending）  
 **対象:** 素材・平面レイヤーの短時間作成、マスク同時生成、Layer Effect Envelope 適用

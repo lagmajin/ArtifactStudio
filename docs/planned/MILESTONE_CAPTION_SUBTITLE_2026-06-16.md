@@ -1,14 +1,18 @@
 # M-CAPTION-1 Caption / Subtitle Milestone (SRT / WebVTT)
 
+**ステータス:** In Progress
+
+**最終更新:** 2026-08-16
+
 作成日: 2026-06-16
 最終更新: 2026-08-15
 ステータス: 部分実装（NLE の SRT／WebVTT と保存・検証基盤あり、UI／TextLayer 接続は未完了）
-対象: `Artifact/src/Layer/ArtifactTextLayer.cppm`,
+対象: `Artifact/src/Layer/ArtifactTextLayer.cpp`,
       `Artifact/src/Widgets/ArtifactCompositionEditor.cppm`,
       `Artifact/src/Service/ArtifactRenderQueueService.cppm`,
       `Artifact/src/Widgets/Render/ArtifactRenderOutputSettingDialog.cppm`,
-      `Artifact/src/Widgets/Menu/ArtifactCompositionMenu.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
+      `Artifact/src/Widgets/Menu/ArtifactCompositionMenu.cpp`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `ArtifactCore/include/Time/TimeCode.ixx`
 位置づけ: 字幕 (caption) を **SRT / WebVTT 経由でインポート / エクスポート** する foundation。AE の字幕機能 / Premiere の Caption Panel 互換。
 
@@ -50,7 +54,7 @@
 ### 2.1 既存資産
 
 - `ArtifactCore/include/Time/TimeCode.ixx` — timecode 表現
-- `Artifact/src/Layer/ArtifactTextLayer.cppm` — text layer (default text のみ、keyframe は M-TXT-3 で対応予定)
+- `Artifact/src/Layer/ArtifactTextLayer.cpp` — text layer (default text のみ、keyframe は M-TXT-3 で対応予定)
 - `MILESTONE_TEXT_LAYER_INLINE_EDIT_2026-03-27.md` — text インライン編集
 - `MILESTONE_SOURCE_TEXT_KEYFRAME_2026-06-16.md` — Source Text keyframe
 - `MILESTONE_RENDER_FORMAT_EXPANSION_2026-06-16.md` — encoder 拡張

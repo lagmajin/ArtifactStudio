@@ -1,5 +1,7 @@
 # プロパティウィジェット パフォーマンス問題レポート (2026-03-27)
 
+**最終更新:** 2026-03-27
+
 ## 症状
 
 プロパティウィジェット（インスペクター）が重い。レイヤー選択切り替え時にラグがある。
@@ -199,13 +201,13 @@ mutable std::optional<std::vector<PropertyGroup>> cachedGroups_;
 
 | ファイル | 行 | 内容 |
 |---|---|---|
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | 717-723 | rebuildUI — 全ウィジェット破棄 |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | 575-595 | setLayer — changed() → scheduleRebuild |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | 440-445 | projectChanged → scheduleRebuild(0) |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | 422-433 | frameChanged → updatePropertyValues |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | 657-688 | updatePropertyValues — 全エディタ更新 |
-| `Artifact/src/Widgets/ArtifactPropertyWidget.cppm` | 773,874 | getLayerPropertyGroups — 2回呼び出し |
-| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` | 901-1067 | RowWidget コンストラクタ |
-| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cppm` | 923-927 | アイコンディスク読み込み |
-| `Artifact/src/Layer/ArtifactAbstractLayer.cppm` | 52-59 | notifyLayerMutation — changed() 発火 |
-| `Artifact/src/Layer/ArtifactAbstractLayer.cppm` | 1008-1027 | persistentLayerProperty — キャッシュ |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | 717-723 | rebuildUI — 全ウィジェット破棄 |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | 575-595 | setLayer — changed() → scheduleRebuild |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | 440-445 | projectChanged → scheduleRebuild(0) |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | 422-433 | frameChanged → updatePropertyValues |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | 657-688 | updatePropertyValues — 全エディタ更新 |
+| `Artifact/src/Widgets/ArtifactPropertyWidget.cpp` | 773,874 | getLayerPropertyGroups — 2回呼び出し |
+| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` | 901-1067 | RowWidget コンストラクタ |
+| `Artifact/src/Widgets/PropertyEditor/ArtifactPropertyEditor.cpp` | 923-927 | アイコンディスク読み込み |
+| `Artifact/src/Layer/ArtifactAbstractLayer.cpp` | 52-59 | notifyLayerMutation — changed() 発火 |
+| `Artifact/src/Layer/ArtifactAbstractLayer.cpp` | 1008-1027 | persistentLayerProperty — キャッシュ |

@@ -1,25 +1,27 @@
 # M-ASSET-1 Asset Instance Sharing Milestone
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 作成日: 2026-06-16
 ステータス: Foundation 実装済み・runtime 検証待ち
 対象: `ArtifactCore/include/Asset/AssetImporter.ixx`,
       `ArtifactCore/include/Asset/AssetDatabase.ixx`,
-      `ArtifactCore/src/Asset/AssetManager.cppm`,
-      `ArtifactCore/src/Asset/AssetImporter.cppm`,
-      `Artifact/src/Layer/ArtifactAbstractLayer.cppm`,
-      `Artifact/src/Layer/ArtifactVideoLayer.cppm`,
-      `Artifact/src/Layer/ArtifactImageLayer.cppm`,
+      `ArtifactCore/src/Asset/AssetManager.cpp`,
+      `ArtifactCore/src/Asset/AssetImporter.cpp`,
+      `Artifact/src/Layer/ArtifactAbstractLayer.cpp`,
+      `Artifact/src/Layer/ArtifactVideoLayer.cpp`,
+      `Artifact/src/Layer/ArtifactImageLayer.cpp`,
       `Artifact/src/Service/ArtifactAssetService.cppm`,
-      `Artifact/src/Render/GPUTextureCacheManager.cppm`,
-      `Artifact/src/Project/ArtifactProjectManager.cppm`,
+      `Artifact/src/Render/GPUTextureCacheManager.cpp`,
+      `Artifact/src/Project/ArtifactProjectManager.cpp`,
       `Artifact/src/Undo/*`
 位置づけ: 同じ source を参照する複数 layer が **1 個の decoded payload を共有** する foundation を、`ArtifactCore` 側の `AssetInstance` 抽象と `Artifact/` 側の UI 導線で導入する。
 参照:
 - `docs/analysis/MOTION_GRAPHICS_ARTIST_PAIN_POINTS_2026-04-19.md` (🟠)
 - `docs/analysis/CORE_MODULE_MISSING_FEATURES_2026-04-19.md` (🟠)
 - `docs/analysis/WORKFLOW_GAP_DEEP_DIVE_2026-06-16.md` §1
-- `docs/planned/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
+- `docs/archived/MILESTONE_GPU_EFFECT_PARITY_2026-03-27.md`
 - `docs/planned/MILESTONE_HIERARCHICAL_CACHE_SYSTEM_2026-05-16.md`
 - `docs/technical/RENDER_FORMAT_CONTRACT_2026-05-16.md` (linear premultiplied canonical)
 - `docs/technical/BLEND_MASK_COMPOSITION_CONTRACT_2026-05-08.md`
@@ -134,10 +136,10 @@ AE の挙動は:
   - `AssetInfo { id (QUuid), name, absolutePath, type, metadata }`
   - `registerAsset(path, type) -> id`
   - `findAssetByPath(path) -> id` — **同じ path に対して同じ id を返す**（=ここで「source 共有」の下地はある）
-- `ArtifactCore/src/Asset/AssetManager.cppm` (24 行) — ほぼ空の PImpl
-- `Artifact/src/Layer/ArtifactVideoLayer.cppm` — `sourcePath_` を持つ。**独自に decode** する
-- `Artifact/src/Layer/ArtifactImageLayer.cppm` — 同様
-- `Artifact/src/Render/GPUTextureCacheManager.cppm` — GPU texture cache
+- `ArtifactCore/src/Asset/AssetManager.cpp` (24 行) — ほぼ空の PImpl
+- `Artifact/src/Layer/ArtifactVideoLayer.cpp` — `sourcePath_` を持つ。**独自に decode** する
+- `Artifact/src/Layer/ArtifactImageLayer.cpp` — 同様
+- `Artifact/src/Render/GPUTextureCacheManager.cpp` — GPU texture cache
 
 ### 2.2 不足
 
@@ -441,7 +443,7 @@ public:
 
 ### 6.3 サブモジュール境界
 
-- `ArtifactCore/src/Asset/AssetManager.cppm` (24 行) は PImpl の素体。本 milestone で `AssetInstanceRegistry` とは別ファイルで共存させる
+- `ArtifactCore/src/Asset/AssetManager.cpp` (24 行) は PImpl の素体。本 milestone で `AssetInstanceRegistry` とは別ファイルで共存させる
 - `ArtifactCore/CMakeLists.txt` に新規ファイルを登録。既存 target を壊さない
 - `ArtifactWidgets` は触らない
 - bump 手順は `.github/GIT_WORKFLOW_PARENT_CHILD.md` 準拠

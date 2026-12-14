@@ -1,5 +1,7 @@
 # マイルストーン: Vector / SVG Layer Import
 
+**ステータス:** In Progress
+
 **最終更新:** 2026-08-15
 
 > 2026-03-25 作成
