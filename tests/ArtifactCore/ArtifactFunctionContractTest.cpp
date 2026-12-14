@@ -404,3 +404,19 @@ TEST(ArtifactFunctionContractTest, CallableAssignmentFromLvalueCopiesCallable)
     ASSERT_TRUE(function);
     EXPECT_EQ(function(), 33);
 }
+
+TEST(ArtifactFunctionContractTest, ConstFunctionInvokesCallable)
+{
+    const ArtifactFunction<int()> function([value = 44] { return value; });
+
+    EXPECT_TRUE(function);
+    EXPECT_EQ(function(), 44);
+}
+
+TEST(ArtifactFunctionContractTest, ConstFunctionInvokesMutableCallableStatefully)
+{
+    const ArtifactFunction<int()> function([value = 0]() mutable { return ++value; });
+
+    EXPECT_EQ(function(), 1);
+    EXPECT_EQ(function(), 2);
+}

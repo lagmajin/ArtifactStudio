@@ -1738,6 +1738,15 @@
 - **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionContractTest` と `EmptyCompositionOverlayWidget` 使用ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) メンバ監査の精密化（包含クラス単位の使用解析）により移行可能集合を広げるか判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
 - **未検証:** ビルド・テスト全て（禁止指示のため）。検証は使用箇所の全数grepと文脈確認、差分レビューのみ。
 
+## 2026-12-15: Std置換Slice 16 — LayerEditorコールバック構造体群の移行（29メンバ）
+
+- **関連:** `ArtifactCore/include/Core/ArtifactFunction.ixx`（const呼び出し演算子）、`Artifact/include/Widgets/LayerEditor{EventSubscriptions,KeyInputController,ReleaseController,ViewKeyInputController,ViewportChromeInteractionController,ViewPressController}.ixx`、契約テスト `tests/ArtifactCore/ArtifactFunctionContractTest.cpp`。
+- **確認できた事実:** (1) 包含クラス単位の精密監査では、LayerEditor系コールバック構造体6種（計29メンバ）が候補に残った。いずれも構築は指定初期化子またはラムダ代入、受け渡しは値渡し＋呼び出し側 `std::move` 済みか `const&`、使用はboolチェックと同期呼び出しのみで、構造体のコピーやメンバのコピーは存在しなかった。(2) 一方 `PropertyLink`（`std::vector<PropertyLink>` へのコピー挿入）と `PieMenuItem`（`setModel` でのモデルコピー）はコピーが実在するため除外した。凍結対象モジュール内のサイトも除外した。(3) `ArtifactFunction` の呼び出し演算子は非constのみだったため、`const&` 経由の呼び出しにはconstオーバーロードが前提条件になる。
+- **実施したこと:** `ArtifactFunction` へconst呼び出し演算子を追加（`std::function` のconst呼び出しセマンティクスに合わせ、保存callableを非constポインタ経由で呼ぶ）し、契約テストへconst呼び出しのケースを追加。上記6構造体の全メンバを `ArtifactCore::ArtifactFunction` へ移行し、各ヘッダへ `import Core.ArtifactFunction;` を追加した。呼び出し側・実装側のシグネチャ本文は無変更（構造体型は不変のため）。
+- **価値または懸念:** コールバック構造体は所有型メンバのまま `std::function` への依存を断て、boolチェック・指定初期化・move受け渡しは従来通り書ける。残余リスクは将来この構造体をコピーする実装が追加された場合にmove-only契約で検出される点で、これは意図した防御でもある。
+- **次に確認すべきこと:** (a) ビルド許可後に `ArtifactFunctionContractTest` と LayerEditor系ターゲットでコンパイル確認（「ビルド一切禁止」の指示により未実施。特にconst呼び出し演算子と既存の非const呼び出しの曖昧性が無いこと）。(b) 作業中ブロッカーのコミット後にブロック中ヘッダ77件を再実行。(c) 残りのメンバサイト（精密候補の残りとコピー使用があるもの）の扱い判断。(d) `NamedVector<T>`/`Array<T>` 中核化の実装（ビルド許可後）。
+- **未検証:** ビルド・テスト全て（禁止指示のため）。検証は包含クラス単位の使用監査（構築・受け渡し・コピー有無の全数確認）と差分レビューのみ。
+
 ## 2026-12-15: Std置換Slice 10 — ブロック中ヘッダの再判定（BOM判定修正で10件解消）
 
 - **関連:** ブロック中だった `<functional>` 12件・`<vector>` 8件・`<string>` 23件・`<memory>` 42件の再判定。今回解消したのは `SpatialGrid.ixx`/`FallbackPolicy.ixx` の `<functional>`、`CreativeEffectManager.ixx`/`GauusianBlur.ixx`/`DropShadowEffect.ixx` の `<string>`、`AudioBackend.ixx`/`AudioRenderer.ixx`/`ArtifactLayerSearchQuery.ixx`/`ArtifactProjectModel.ixx`/`ArtifactProjectRoles.ixx` の `<memory>`。
