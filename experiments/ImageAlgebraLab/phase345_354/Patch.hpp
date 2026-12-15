@@ -37,6 +37,7 @@ struct PatchUpdate {
     bool local=false;
 };
 class PatchStream {
+    friend class iae355::Adaptive;
     const int w,h;
     const size_t budget;
     const std::string code;

@@ -5,6 +5,7 @@
 #include <memory>
 
 namespace iae345 { class PatchStream; }
+namespace iae355 { class Adaptive; }
 namespace iae335 {
 using namespace iae305;
 using Changes=std::vector<Span>; // inclusive rows
@@ -101,6 +102,7 @@ public:
     }
 private:
     friend class iae345::PatchStream;
+    friend class iae355::Adaptive;
     template<class Local>
     Update apply(Job job,const Edit& edit,std::shared_ptr<const FrozenMap> map,Local local){
         if(edit.next<=edit.base) throw std::invalid_argument("non-increasing revision");
