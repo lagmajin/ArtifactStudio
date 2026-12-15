@@ -243,3 +243,5 @@ E は実数上で元の離散式と同値。中間丸めを含む Exact は別�
 次の対抗案は 8×8 出力で b の各軸 span=max−min を計算し (spanX+6)(spanY+6) 個の入力を共同読出し。平行移動なら13²×16=2704 bytes、約2.64 loads/画素（halo 重複込み）。展開後の値域が固定容量を超える group は一様分岐で Fold へ。部分 group の無効 lane も barrier に参加。比較対象には横縦の共有タイル版も追加する。変形振幅・周波数を独立に振り、span と実時間の相関が弱い場合は span 単独での選択を棄却する。
 
 [Phase 261–300 — 40 grading experiments and D3D12 measurements](phase261_300/README.md)
+
+[Phase 301–305 — CUDA exposure and white balance reductions](phase301_305/README.md)
