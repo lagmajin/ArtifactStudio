@@ -31,7 +31,9 @@ struct History {
     }
 };
 
+struct BandAccess;
 class Rows {
+    friend struct BandAccess;
     struct Stage {
         char op;
         int lines=0;
@@ -44,6 +46,7 @@ class Rows {
     std::string code;
     std::vector<Stage> stages;
     History history;
+    const Span* externalNeed=nullptr; // team-owned only during a band run
     Buffer workspace;
     size_t zeroOffset=0;
     bool skipDark;
@@ -168,7 +171,7 @@ class Rows {
         vertical<S>(taps,center,out,w);
     }
     void warp(int i,int y,Pixel* out){
-        const auto span=history.need[y];
+        const auto span=externalNeed?externalNeed[y]:history.need[y];
         ensure(i-1,span.last);
         if(i) (void)previous(i,span.first);
         const Pixel* image=i ? workspace.data()+stages[i-1].output : job.src;
@@ -182,6 +185,15 @@ class Rows {
             const Pixel* hi=image+(std::min(r+1,h-1)%lines)*w;
             out[x]=mix(mix(lo[a],lo[b],u-a),mix(hi[a],hi[b],u-a),v-r);
         }
+    }
+    void allocatePixels(size_t need){
+        if(need>workspace.size()){
+            // Release before growth so old and new pixel allocations never overlap.
+            Buffer{}.swap(workspace);
+            workspace.resize(need);
+        }
+        if(skipDark && code.find('G')!=code.npos)
+            std::fill_n(workspace.data()+zeroOffset,w,Pixel{});
     }
 public:
     Rows(std::string_view text,int width,int height,size_t budget,bool skip=true)
@@ -199,13 +211,7 @@ public:
         job=in;
         if(code.find('W')!=code.npos) history.scan(in.flow,w,h);
         size_t need=layout();
-        if(need>workspace.size()){
-            // Release before growth so old and new pixel allocations never overlap.
-            Buffer{}.swap(workspace);
-            workspace.resize(need);
-        }
-        if(skipDark && code.find('G')!=code.npos)
-            std::fill_n(workspace.data()+zeroOffset,w,Pixel{});
+        allocatePixels(need);
         ensure(int(stages.size())-1,h-1);
         return need*sizeof(Pixel);
     }
