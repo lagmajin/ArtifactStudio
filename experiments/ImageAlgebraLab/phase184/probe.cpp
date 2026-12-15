@@ -5,6 +5,7 @@
 //   1 detect  : GPU compares the whole frame, then expands the changed tiles
 //   2 flags   : the changed tile flags are already resident on the GPU
 //   3 rect    : an editor supplied rectangle list is expanded to tiles on the GPU
+#include "TileBands.hpp"
 #include <chrono>
 #include <algorithm>
 #include <vector>
@@ -25,17 +26,17 @@ static void require(bool ok,int line){
     if(!ok){std::fprintf(stderr,"failure at %d\n",line);std::exit(3);}
 }
 #define CHECK(x) require(bool(x),__LINE__)
-static constexpr Uint32 kMaxRects=64;
+static constexpr Uint32 kMaxRects=tile_bands::capacity;
 static constexpr int kRadius=12;      // blur+glow+unsharp dependency radius in pixels
 int main(int argc,char** argv){
-    CHECK(argc==5||argc==6);
+    CHECK(argc>=5 && argc<=7);
     int fixture=std::atoi(argv[4]);CHECK(fixture>=0 && fixture<=22);
-    // Optional mode list: "0,1,2,3,4,5". The indirect paths (modes 1 to 4) need the
+    // Optional mode list: "0,1,2,3,4,5". The indirect paths (modes 1 to 3) need the
     // tile count to fit into the 65535 group limit of a one dimensional indirect
-    // dispatch, so 8K runs the full update and the predicate path only.
+    // dispatch, so 8K runs the full update and the predicate path (including adaptive mode 4).
     bool modeOn[6]={true,true,true,true,true,true};
     int modeCount=6;
-    if(argc==6){
+    if(argc>=6){
         modeCount=0;
         modeOn[0]=modeOn[1]=modeOn[2]=modeOn[3]=modeOn[4]=modeOn[5]=false;
         const char* p=argv[5];
@@ -238,37 +239,8 @@ int main(int argc,char** argv){
             }
         }
     }
-    // Analytic coverage: per tile row, merge the dilated x intervals of the rects
-    // that meet the row, then count the tiles those intervals touch.
-    Uint32 analyticAffected=0;
     auto coverageByIntervals=[&](){
-        Uint32 count=0;
-        int lo[64],hi[64];
-        for(Uint32 ty=0;ty<(h+15)/16;ty++){
-            int y0=int(ty*16),y1=int(std::min(h-1,ty*16+15));
-            int n=0;
-            for(Uint32 r=0;r<rectCount;r++){
-                int dy0=int(rectData[5+r*4])-kRadius,dy1=int(rectData[7+r*4])+kRadius;
-                if(y1<dy0||y0>dy1)continue;
-                int a=std::max(0,int(rectData[4+r*4])-kRadius);
-                int b=std::min(int(w)-1,int(rectData[6+r*4])+kRadius);
-                if(b<a)continue;
-                lo[n]=a;hi[n]=b;n++;
-            }
-            for(int i=1;i<n;i++){
-                int kl=lo[i],kh=hi[i],j=i-1;
-                while(j>=0&&lo[j]>kl){lo[j+1]=lo[j];hi[j+1]=hi[j];j--;}
-                lo[j+1]=kl;hi[j+1]=kh;
-            }
-            int curA=-1,curB=-1;
-            for(int i=0;i<n;i++){
-                if(curA<0){curA=lo[i];curB=hi[i];continue;}
-                if(lo[i]<=curB+1){if(hi[i]>curB)curB=hi[i];}
-                else{count+=Uint32(curB/16-curA/16+1);curA=lo[i];curB=hi[i];}
-            }
-            if(curA>=0)count+=Uint32(curB/16-curA/16+1);
-        }
-        return count;
+        return tile_bands::visit(w,h,rectData+4,rectCount,kRadius,[](tile_bands::Box){});
     };
     auto t0=std::chrono::steady_clock::now();
     Uint32 analytic=coverageByIntervals();
@@ -293,7 +265,15 @@ int main(int argc,char** argv){
         CHECK(analytic==affected);
     }
     const double coverage=double(analytic)/double(tiles);
-    const double kThreshold=0.90;
+    double kThreshold=0.90; // Preserve the historical control without calibration.
+    if(argc==7){
+        char* end=nullptr;
+        kThreshold=std::strtod(argv[6],&end);
+        CHECK(end!=argv[6] && !*end && std::isfinite(kThreshold) &&
+              kThreshold>=0.0 && kThreshold<=1.0);
+    }
+    std::printf("route %u %u %d\n",analytic,tiles,
+                coverage>=kThreshold ? 0 : (tiles<=65535 ? 3 : 5));
     Ptr<IQuery> queries[2];
     for(auto& q:queries){
         QueryDesc desc;desc.Name="Local timestamp";desc.Type=QUERY_TYPE_TIMESTAMP;
