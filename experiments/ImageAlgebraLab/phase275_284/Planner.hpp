@@ -25,7 +25,13 @@ inline size_t workspace(std::string_view s,int w,int h,int r){
 inline int cost(std::string_view s){
     return s=="B"||s=="G"||s=="U" ? 2 : 1;
 }
-inline Plan compile(std::string_view code,int w,int h,int r,size_t budget,bool fuse=true){
+struct Policy {
+    bool specializeCM=false;
+    bool denseGlow=false;
+    bool splitWarp=false;
+    bool splitGlow=false;
+};
+inline Plan compile(std::string_view code,int w,int h,int r,size_t budget,bool fuse=true,Policy policy={}){
     dimension(w); dimension(h);
     if(code.empty()||code.size()>256||code.find_first_not_of("CMBGUW")!=code.npos||
        r<0||r>h) throw std::invalid_argument("chain or bound");
@@ -39,6 +45,7 @@ inline Plan compile(std::string_view code,int w,int h,int r,size_t budget,bool f
             auto s=code.substr(i,end-i);
             size_t ping=(i==0 && end==n)?0:size_t(w)*h*sizeof(Pixel);
             size_t peak=std::max(dp[end].peak,ping+workspace(s,w,h,r));
+            if((policy.splitWarp && s=="CMBW") || (policy.splitGlow && s=="BGU")) return;
             int score=cost(s)+dp[end].score;
             if(peak<=budget && (score<dp[i].score || (score==dp[i].score && peak<dp[i].peak)))
                 dp[i]={score,end,peak};
@@ -83,7 +90,7 @@ inline void cmb(const Job& j,int w,int h){
     }
 }
 
-inline Plan execute(std::string_view code,int w,int h,const Job& input,size_t budget,bool fuse=true){
+inline Plan execute(std::string_view code,int w,int h,const Job& input,size_t budget,bool fuse=true,Policy policy={}){
     dimension(w); dimension(h);
     if(!input.src||!input.dst||input.src==input.dst||
        (code.find('M')!=code.npos && !input.mask)) throw std::invalid_argument("buffers");
@@ -98,7 +105,7 @@ inline Plan execute(std::string_view code,int w,int h,const Job& input,size_t bu
         }
         r=int(std::ceil(std::min(maxY,float(h))));
     }
-    auto plan=compile(code,w,h,r,budget,fuse);
+    auto plan=compile(code,w,h,r,budget,fuse,policy);
     Buffer ping(plan.steps.size()>1 ? size_t(w)*h : 0);
     Job j=input;
     size_t left=plan.steps.size();
@@ -106,7 +113,13 @@ inline Plan execute(std::string_view code,int w,int h,const Job& input,size_t bu
         j.dst=(left--%2)?input.dst:ping.data();
         if(s=="CMBW") Streamed(w,h,r).run(j);
         else if(s=="CMB") cmb(j,w,h);
-        else if(s=="BGU") Stream(w,h).run<true>(j.src,j.dst);
+        else if(s=="BGU"){
+            if(policy.denseGlow) Stream(w,h).run<false>(j.src,j.dst);
+            else Stream(w,h).run<true>(j.src,j.dst);
+        }
+        else if(s=="CM" && policy.specializeCM){
+            for(int y=0;y<h;++y) j.prepare(y,w,j.dst+y*w);
+        }
         else if(s=="B") filter<0>(j,w,h);
         else if(s=="G") filter<1>(j,w,h);
         else if(s=="U") filter<2>(j,w,h);
