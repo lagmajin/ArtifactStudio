@@ -69,7 +69,15 @@ private:
     bool mapped;
     WarpIndex current;
     std::vector<Worker> workers;
-    BandResults dispatch(Job j,const FrozenMap* frozen){
+    struct Whole {
+        std::vector<Span> operator()(const History&,int n,int height) const {
+            std::vector<Span> bands;
+            for(int i=0;i<n;++i) bands.push_back({height*i/n,height*(i+1)/n-1});
+            return bands;
+        }
+    };
+    template<class Select>
+    BandResults dispatch(Job j,const FrozenMap* frozen,Select&& select){
         auto& first=workers.front().rows;
         if(!j.src||!j.dst||j.src==j.dst||
            (!j.mask&&first.code.find('M')!=std::string::npos))
@@ -87,6 +95,15 @@ private:
         size_t each=first.layout();
         int n=each?int(std::min(size_t(maxBands),cap/sizeof(Pixel)/each)):maxBands;
         if(n<1) throw std::length_error("no band fits");
+        auto ranges=select(shared,n,h);
+        if(ranges.size()>size_t(n)) throw std::invalid_argument("too many ranges");
+        int prev=-1;
+        for(auto part:ranges){
+            if(part.first<=prev||part.last>=h||part.first>part.last)
+                throw std::invalid_argument("overlapping or invalid ranges");
+            prev=part.last;
+        }
+        if(ranges.empty()) return {};
         // Release unused workers first, then all undersized allocations before
         // any replacement. If large old buffers would violate the cap, trim.
         size_t limit=cap/sizeof(Pixel);
@@ -96,11 +113,12 @@ private:
             if(i>=n||b.size()<each||b.size()-each>excess) Buffer{}.swap(b);
             else excess-=b.size()-each;
         }
+        n=int(ranges.size());
         BandResults result{each*n*sizeof(Pixel),0,n};
         for(int i=0;i<n;++i){
             auto& item=workers[i];
-            item.first=h*i/n;
-            item.last=h*(i+1)/n;
+            item.first=ranges[i].first;
+            item.last=ranges[i].last+1;
             item.work=0;
             item.failure=nullptr;
             BandAccess::bind(item,shared,j);
@@ -132,8 +150,12 @@ public:
         workers.reserve(maxBands);
         for(int k=0;k<maxBands;++k) workers.emplace_back(code,w,h,budget,0,h);
     }
-    BandResults run(Job j){return dispatch(j,nullptr);}
-    BandResults run(Job j,const FrozenMap& frozen){return dispatch(j,&frozen);}
+    BandResults run(Job j){return dispatch(j,nullptr,Whole{});}
+    BandResults run(Job j,const FrozenMap& frozen){return dispatch(j,&frozen,Whole{});}
+    template<class Select>
+    BandResults selected(Job j,const FrozenMap* frozen,Select&& select){
+        return dispatch(j,frozen,select);
+    }
     size_t retainedBytes() const {
         size_t sum=0;
         for(const auto& item:workers) sum+=item.rows.retainedBytes();
