@@ -1,4 +1,5 @@
 """Windows: run phase184/build.ps1 first. No overwrites of the old probe."""
+import argparse
 import hashlib
 import json
 import math
@@ -38,41 +39,52 @@ def stats(ms):
                 p95=sorted(ms)[math.ceil(len(ms)*.95)-1])
 
 
-def gate(records):
+def gate(records, control="baseline", candidates=None):
     if len(records)!=6:
         raise ValueError('need all six resolution/fixture combinations')
-    return {v: all(t[v]['p50']<t['baseline']['p50'] and
-                   t[v]['p95']<=1.1*t['baseline']['p95'] for t in records)
-            for v in variants[1:]}
+    return {v: all(t[v]['p50']<t[control]['p50'] and
+                   t[v]['p95']<=1.1*t[control]['p95'] for t in records)
+            for v in (candidates or variants[1:])}
+
+
+def layout(name):
+    return {'border':1, 'panel':2}.get(name.split('_')[0],0)
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--layouts',action='store_true')
+    extended = parser.parse_args().layouts
+    added = ['border','panel','border_all','panel_all']
+    names = variants + added if extended else variants
+    destination = out.with_name('phase245_254') if extended else out
     sdk = Path(os.environ['VULKAN_SDK']) / 'Bin'
     pix = root / 'out/build/x64-Debug-Agent-Clang24SLOC/WinPixEventRuntime/bin/x64'
     env = dict(os.environ, PATH=os.pathsep.join([str(pix),str(sdk),os.environ['PATH']]))
-    out.mkdir(parents=True,exist_ok=True)
+    destination.mkdir(parents=True,exist_ok=True)
     records = []
-    summary = out/'gate.json'
+    summary = destination/'gate.json'
     summary.unlink(missing_ok=True)
-    with tempfile.TemporaryDirectory(dir=out) as work:
+    with tempfile.TemporaryDirectory(dir=destination) as work:
         d = Path(work)
         for path in old.glob('*.dxil'):
             shutil.copy2(path,d/path.name)
         shutil.copy2(old/'probe.exe',d/'probe.exe')
-        for name in variants:
+        for name in names:
             src = lab/'Compact.hlsl' if name!='baseline' else lab.parent/'phase161_165/Cached.hlsl'
             subprocess.run([str(sdk/'dxc.exe'),'-E','PairCS','-T','cs_6_0','-O3','-Gis',
                             '-DSKIP='+str(int(not name.endswith('_all'))),
+                            '-DLAYOUT='+str(layout(name)),
                             '-DSPLIT='+str(int(name.startswith('split'))),
                             '-Fo',str(d/(name+'.dxil')),str(src)],check=True)
         frames = 12
         for w,h in [(1920,1080),(3840,2160)]:
             for case in (0,2,4):
-                samples = {v:[] for v in variants}
+                samples = {v:[] for v in names}
                 hashes = None
                 adapter = None
-                for cycle in range(len(variants)):
-                    for name in variants[cycle:]+variants[:cycle]:
+                for cycle in range(len(names)):
+                    for name in names[cycle:]+names[:cycle]:
                         shutil.copyfile(d/(name+'.dxil'),d/'skip.dxil')
                         outputs = [d/'A.bin',d/'B.bin']
                         for p in outputs:
@@ -81,7 +93,7 @@ def main():
                                               str(case),'0'],cwd=d,env=env,check=True,
                                              stdout=subprocess.PIPE)
                         text = run.stdout.decode(errors='replace')
-                        (out/f'{w}-{case}-{cycle}-{name}.log').write_bytes(run.stdout)
+                        (destination/f'{w}-{case}-{cycle}-{name}.log').write_bytes(run.stdout)
                         device = next(line for line in text.splitlines() if line.startswith('gpu '))
                         if adapter is None:
                             adapter = device
@@ -95,10 +107,13 @@ def main():
                         samples[name].extend(parse(text,frames))
                 times = {k:stats(v) for k,v in samples.items()}
                 result = dict(device=adapter,sha256=hashes,ms=times,frames=len(samples['baseline']))
-                (out/f'{w}-{case}.json').write_text(json.dumps(result,indent=2),encoding='utf8')
+                (destination/f'{w}-{case}.json').write_text(json.dumps(result,indent=2),encoding='utf8')
                 records.append(times)
                 print(w,case,times,flush=True)
-    summary.write_text(json.dumps(gate(records),indent=2),encoding='utf8')
+    result = gate(records)
+    if extended:
+        result = {control:gate(records,control,added) for control in ('baseline','compact')}
+    summary.write_text(json.dumps(result,indent=2),encoding='utf8')
 
 
 if __name__=='__main__':

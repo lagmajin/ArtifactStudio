@@ -24,6 +24,13 @@ class Probe(unittest.TestCase):
         with self.assertRaises(ValueError):
             gpu.gate([record]*5)
 
+    def test_layouts(self):
+        self.assertEqual([gpu.layout(k) for k in ('compact','border_all','panel')],[0,1,2])
+        record = dict(baseline=dict(p50=3,p95=4),compact=dict(p50=1,p95=2),
+                      panel=dict(p50=2,p95=3))
+        for control,expected in [('baseline',True),('compact',False)]:
+            self.assertEqual(gpu.gate([record]*6,control,['panel']),{'panel':expected})
+
     def test_hash(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)/'test'

@@ -7,7 +7,7 @@
 #include <cmath>
 #include <exception>
 using namespace iae225;
-#define CHECK(x) do {if(!(x)){std::fprintf(stderr,"failure line %d\n",__LINE__); std::abort();}}while(false)
+#define CHECK(x) do {if(!(x)){std::fprintf(stderr,"failure line %d: %s\n",__LINE__,#x); std::abort();}}while(false)
 using uint=unsigned;
 using std::clamp;
 struct uint3 {uint x,y;};
@@ -93,6 +93,11 @@ void dispatch(uint x,uint y){
         }
         if(!line){
             CHECK(round<10);
+            int expected=SPLIT?4:(LAYOUT==2?5:(LAYOUT==1?6:7));
+#if SKIP
+            expected=activeTile ? expected+1 : (SPLIT || LAYOUT ? 3 : 4);
+#endif
+            CHECK(round==expected);
             ++barriers[round];
             break;
         }
@@ -101,14 +106,21 @@ void dispatch(uint x,uint y){
 }
 int main(){
     std::mt19937 rng(235);
+    bool used[1024]{};
+    for(int k=0;k<384;++k){
+        int index=borderIndex(k);
+        CHECK(index>=0 && index<1024 && !used[index]);
+        CHECK(index/32<4 || index/32>=28 || index%32<4 || index%32>=28);
+        used[index]=true;
+    }
     int images=0;
-    for(uint w:{1u,7u,16u,17u,35u,65u}) for(uint h:{1u,9u,16u,19u,34u}){
+    for(uint w:{1u,7u,15u,16u,17u,31u,32u,33u,35u,65u}) for(uint h:{1u,9u,15u,16u,17u,19u,34u}){
         Size={w,h};
         Buffer src(w*h),g(w*h),want(w*h);
         Reference ref(w,h);
         Background.src=src.data();
         got.resize(w*h);
-        for(int m=0;m<7;++m){
+        for(int m=0;m<11;++m){
             for(uint i=0;i<w*h;++i){
                 float t=float(rng()%4096)/4096;
                 auto& p=src[i];
@@ -118,6 +130,8 @@ int main(){
                 if(m==3 && i%w==std::min(w-1,16u)) p={{2,3,4,1}};
                 if(m==4) p={{1,std::nextafter(1.f,2.f),std::nextafter(1.f,0.f),.25f}};
                 if(m==5) p={{0,0,0,-0.f}};
+                if(m>=7 && i%w==std::min(w-1,16u+(m==7?3u:m==8?4u:m==9?7u:8u)))
+                    p={{128,0,0,0}};
                 if(m==6 && i==0) p={{0,32,0,1}};
             }
             ref.stage<1>(src.data(),g.data());
@@ -131,7 +145,7 @@ int main(){
             ++images;
         }
     }
-    std::printf("split=%d skip=%d images=%d groups=%d",SPLIT,SKIP,images,group);
+    std::printf("layout=%d split=%d skip=%d images=%d groups=%d",LAYOUT,SPLIT,SKIP,images,group);
     for(int i=0;i<10;++i) if(barriers[i]) std::printf(" sync%d=%d",i,barriers[i]);
     std::puts("");
 }

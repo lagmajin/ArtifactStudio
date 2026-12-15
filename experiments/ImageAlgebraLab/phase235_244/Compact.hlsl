@@ -6,11 +6,31 @@
 #ifndef SKIP
 #define SKIP 1
 #endif
+// LAYOUT 0: original; 1: unsharp rows in border; 2: disjoint glow panel.
+#ifndef LAYOUT
+#define LAYOUT 0
+#endif
+#if LAYOUT && SPLIT
+#error LAYOUT requires SPLIT=0
+#endif
 cbuffer Params { uint2 Size; };
 Texture2D<float4> Background;
 RWTexture2D<float4> Output;
 static const float W[9]={1,8,28,56,70,56,28,8,1};
+#if LAYOUT == 2
+groupshared float3 tile[1344];
+#else
 groupshared float3 tile[1024];
+#endif
+
+// Outside the live 24x24 center: four top rows, four bottom rows,
+// then 16 pairs of left/right four-pixel margins.
+int borderIndex(int k){
+    if(k<128) return k;
+    if(k<256) return k+768;
+    int t=k-256;
+    return (4+t/8)*32+t%8+(t%8>=4 ? 24 : 0);
+}
 #if SPLIT
 groupshared float3 rows[768];
 #else
@@ -25,7 +45,7 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
     int ox=int(gid.x)*16, oy=int(gid.y)*16;
     int xmax=int(Size.x)-1, ymax=int(Size.y)-1;
     int lx=int(lane)%16, ly=int(lane)/16;
-    int mid=(ly+8)*32+lx+8;
+
     float alpha=0;
 #if SKIP
     if(lane==0) activeTile=0;
@@ -43,10 +63,19 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
 #endif
     }
     GroupMemoryBarrierWithGroupSync();
+    int start=132, pitch=32;
+#if LAYOUT
+    bool packed=false;
+#endif
 #if SKIP
     if(bright) InterlockedOr(activeTile,1);
     GroupMemoryBarrierWithGroupSync();
     [branch] if(activeTile!=0){
+#endif
+#if LAYOUT == 2
+        start=768;
+        pitch=24;
+        packed=true;
 #endif
         float3 h[3], center[3], glow[3];
         [unroll] for(int j=0;j<3;++j){
@@ -73,39 +102,52 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
                 glow[j]=g;
             }
         }
-#if !SPLIT
+#if !SPLIT && LAYOUT != 2
         GroupMemoryBarrierWithGroupSync();
 #endif
         [unroll] for(int j=0;j<3;++j){
             int k=int(lane)+256*j;
-            if(k<576) tile[(k/24+4)*32+k%24+4]=glow[j];
+            if(k<576) tile[start+(k/24)*pitch+k%24]=glow[j];
         }
         GroupMemoryBarrierWithGroupSync();
 #if SKIP
     }
 #endif
-    float3 base=tile[mid];
+    float3 base=tile[start+(ly+4)*pitch+lx+4];
     float3 u[2];
     [unroll] for(int j=0;j<2;++j){
         int k=int(lane)+256*j;
         if(k<384){
             precise float3 s=0;
             [unroll] for(int i=0;i<9;++i)
-                s+=W[i]*tile[(k/16+4)*32+k%16+4+i];
+                s+=W[i]*tile[start+(k/16)*pitch+k%16+i];
             u[j]=s/256;
         }
     }
-#if !SPLIT
+#if !SPLIT && LAYOUT == 0
     GroupMemoryBarrierWithGroupSync();
 #endif
     [unroll] for(int j=0;j<2;++j){
         int k=int(lane)+256*j;
-        if(k<384) rows[k]=u[j];
+        if(k<384){
+#if LAYOUT
+            rows[packed ? k : borderIndex(k)]=u[j];
+#else
+            rows[k]=u[j];
+#endif
+        }
     }
     GroupMemoryBarrierWithGroupSync();
     if(id.x>=Size.x || id.y>=Size.y) return;
     precise float3 s=0;
-    [unroll] for(int i=0;i<9;++i) s+=W[i]*rows[int(lane)+16*i];
+    [unroll] for(int i=0;i<9;++i){
+        int k=int(lane)+16*i;
+#if LAYOUT
+        s+=W[i]*rows[packed ? k : borderIndex(k)];
+#else
+        s+=W[i]*rows[k];
+#endif
+    }
     precise float3 rgb=base+0.75f*(base-s/256);
     Output[id.xy]=float4(rgb,alpha);
 }

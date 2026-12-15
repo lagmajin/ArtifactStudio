@@ -16,6 +16,7 @@ for before, after in [
     ('InterlockedOr(activeTile,1)', 'activeTile |= 1'),
     ('return;', 'co_return;'),
     ('Output[id.xy]=float4(rgb,alpha);', 'store(id,rgb,alpha);'),
+    ('float3 tile[1344];','Shared<1344> tile;'),
     ('float3 tile[1024];','Shared<1024> tile;'),
     ('float3 rows[768];','Shared<768> rows;')]:
     if before not in body:
@@ -24,11 +25,27 @@ for before, after in [
 with tempfile.TemporaryDirectory() as temp:
     tmp = Path(temp)
     (tmp/'body.inc').write_text(body+'\n#undef rows\n')
-    for split in (0,1):
+    for layout, split in [(0,0),(0,1),(1,0),(2,0)]:
         for skip in (0,1):
             exe = tmp/'test'
             flags = ['-fsanitize=undefined','-fno-sanitize-recover=all'] if '--ubsan' in sys.argv else []
             subprocess.run(['g++','-std=c++20','-O2','-ffp-contract=off','-Wall','-Wextra',
-                            *flags, f'-DSPLIT={split}',f'-DSKIP={skip}','-I',temp,
+                            *flags, f'-DLAYOUT={layout}',f'-DSPLIT={split}',f'-DSKIP={skip}','-I',temp,
                             str(root/'simulate.cpp'),'-o',str(exe)],check=True)
             subprocess.run([str(exe)],check=True)
+
+    if '--negative' in sys.argv:
+        # Each fault must be caught by the intended invariant.
+        for old,new,reason in [
+            ('return k+768;', 'return k+652;', 'index/32<4'),
+            ('#if !SPLIT && LAYOUT != 2', '#if 0', 'written!=epoch')]:
+            if body.count(old)!=1:
+                raise ValueError(old)
+            (tmp/'body.inc').write_text(body.replace(old,new)+'\n#undef rows\n')
+            subprocess.run(['g++','-std=c++20','-O1','-ffp-contract=off','-DLAYOUT=1',
+                            '-DSPLIT=0','-DSKIP=0','-I',temp,str(root/'simulate.cpp'),
+                            '-o',str(exe)],check=True)
+            result = subprocess.run([str(exe)],cwd=temp,capture_output=True,text=True)
+            if not result.returncode or reason not in result.stderr:
+                raise RuntimeError(result.stderr)
+            print('caught injected fault:',reason)
