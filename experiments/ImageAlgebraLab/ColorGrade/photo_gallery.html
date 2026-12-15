@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>色調補正の比較</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1300px;color:#edf1ef;background:#141818;font:15px/1.65 system-ui}
+h1{font-size:clamp(22px,4vw,38px);margin:.2em 0}p,small{color:#bdc8c7}nav,section{display:flex;gap:14px;flex-wrap:wrap;margin:16px 0;align-items:center}
+select,button{font:inherit;border:1px solid #657472;border-radius:6px;background:#202929;color:inherit;padding:6px 12px}
+button{cursor:pointer}button:hover{background:#35524a}input{accent-color:#8ee4c0;width:min(45vw,420px)}
+figure{position:relative;margin:0;background:#080909;overflow:hidden}img{display:block;width:100%;height:auto}
+#overlay{position:absolute;inset:0}#rule{position:absolute;top:0;bottom:0;width:1px;background:white}
+b{font-size:19px;color:#9fe3c9}article{background:#202727;padding:12px 18px;flex:1;min-width:165px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:8px}
+.grid button{padding:4px;font-size:12px}.grid img{margin-bottom:4px}.grid [aria-pressed=true]{border-color:#8ee4c0;background:#294539}
+</style>
+<header><small>IMAGE ALGEBRA LAB　 /　D3D12</small><h1>実写で見る色調補正</h1><p id="meta"></p></header>
+<nav><label>素材 <select id="subject"></select></label><label>補正 <select id="look"></select></label>
+<label>条件 <select id="step"></select></label><button id="swap">左右を入れ替え</button></nav>
+<figure><img id="base" alt="比較の右側"><img id="overlay" alt="比較の左側"><div id="rule"></div></figure>
+<section><span id="left"></span><input type="range" min="0" max="100" value="50" aria-label="境界位置" id="split"><span id="right"></span></section>
+<small>静止画は黒背景。露出変化時は黒背景と白背景を横に並べています。両側とも基準のぼかし・グロー・アンシャープを適用済みです。</small>
+<section id="stats"></section>
+<p id="note"></p><h2>中央部の比較</h2><div class="grid" id="grid"></div>
+<script>
+const data=/*REPORT*/null;
+const get=id=>document.getElementById(id);
+const add=(id,label,val)=>get(id).add(new Option(label,val));
+let flip=false;
+function split(){
+ const pos=get('split').value+'%';
+ get('overlay').style.clipPath='inset(0 calc(100% - '+pos+') 0 0)';
+ get('rule').style.left=pos;
+}
+function draw(){
+ const p=get('subject').value,k=get('look').value,t=get('step').value||'0';
+ const card=data.cards[p+'-'+k];
+ if(!card)return;
+ const pair=flip?[k,0]:[0,k];
+ get('base').src=p+'-'+pair[1]+'-'+t+'.png';
+ get('overlay').src=p+'-'+pair[0]+'-'+t+'.png';
+ get('left').textContent=data.names[pair[0]];get('right').textContent=data.names[pair[1]];
+ get('stats').replaceChildren();
+ for(const [name,value] of [['数値合格',card.passed+' / '+card.n],['融合時間',card.fused.toFixed(4)+' ms'],['独立段',card.stage.toFixed(4)+' ms'],['短縮の中央値',card.saved.toFixed(4)+' ms'],['最大絶対差',card.worst.toExponential(2)]]){
+ const cell=document.createElement('article');cell.innerHTML=name+'<br><b>'+value+'</b>';get('stats').append(cell)}
+ get('note').textContent='計測値はこの素材と補正の全時刻集計。静止画の線形RGB成分のうち、負値 '+card.negative.toFixed(2)+'%、1超 '+card.high.toFixed(2)+'%。表示では範囲外をクリップ。';
+ get('grid').replaceChildren();
+ data.names.forEach((n,i)=>{
+ if(!data.cards[p+'-'+i]?.steps.includes(+t))return;
+ const b=document.createElement('button'),img=new Image();img.src=p+'-'+i+'-'+t+'-crop.png';img.alt='';
+ b.append(img,n);b.setAttribute('aria-pressed',i===+k);b.onclick=()=>{get('look').value=i;draw();window.scrollTo(0,0)};get('grid').append(b)});
+ split();
+}
+function setup(){
+ const p=get('subject').value,k=get('look').value||'5',t=get('step').value;
+ get('look').replaceChildren();data.names.forEach((n,i)=>{if(data.cards[p+'-'+i])add('look',n,i)});
+ if(data.cards[p+'-'+k])get('look').value=k;
+ get('step').replaceChildren();for(const [i,n] of [[0,'静止画'],[3,'+1 EV'],[7,'−1 EV']]){
+ if([0,get('look').value].every(j=>data.cards[p+'-'+j].steps.includes(i)))add('step',n,i)}
+ if([...get('step').options].some(o=>o.value===t))get('step').value=t;
+ draw();
+}
+get('meta').textContent=data.count+' 件の計測　・　'+data.cycles+' 巡完了　・　境界を動かして中立と比較';
+data.subjects.forEach((n,i)=>{if(data.cards[i+'-0'])add('subject',n,i)});
+get('subject').onchange=setup;get('look').onchange=setup;get('step').onchange=draw;
+get('swap').onclick=()=>{flip=!flip;draw()};get('split').oninput=split;setup();
+</script></html>
