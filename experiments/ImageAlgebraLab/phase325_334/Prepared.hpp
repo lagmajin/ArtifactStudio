@@ -56,6 +56,9 @@ public:
     }
     FrozenMap(const FrozenMap&)=delete;
     FrozenMap& operator=(const FrozenMap&)=delete;
+    int width() const {return w;}
+    int height() const {return h;}
+    const Offset* data() const {return field.data();}
     size_t dataBytes() const {return field.size()*sizeof(Offset);}
 };
 

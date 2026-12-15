@@ -4,6 +4,7 @@
 #include <cstdint>
 #include <memory>
 
+namespace iae345 { class PatchStream; }
 namespace iae335 {
 using namespace iae305;
 using Changes=std::vector<Span>; // inclusive rows
@@ -96,6 +97,12 @@ public:
     void invalidate(){valid=false;snapshot.reset();}
     size_t retainedBytes() const {return executor.retainedBytes();}
     Update run(Job job,const Edit& edit,std::shared_ptr<const FrozenMap> map={}){
+        return apply(job,edit,std::move(map),[](Update&){return false;});
+    }
+private:
+    friend class iae345::PatchStream;
+    template<class Local>
+    Update apply(Job job,const Edit& edit,std::shared_ptr<const FrozenMap> map,Local local){
         if(edit.next<=edit.base) throw std::invalid_argument("non-increasing revision");
         bool reset=!valid || revision!=edit.base || job.dst!=last.dst || job.src!=last.src ||
             job.mask!=last.mask || job.flow!=last.flow || map!=snapshot ||
@@ -103,7 +110,7 @@ public:
         valid=false;
         Update result{};
         result.reset=reset;
-        if(reset || !edit.source.empty() || !edit.mask.empty() || !edit.flow.empty()){
+        if(reset || ((!edit.source.empty() || !edit.mask.empty() || !edit.flow.empty()) && !local(result))){
             auto select=[&](const History& history,int n,int height){
                 Bits dirty=propagate(code,height,edit,history);
                 if(reset) std::fill(dirty.begin(),dirty.end(),1);
