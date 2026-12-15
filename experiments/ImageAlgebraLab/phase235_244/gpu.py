@@ -51,13 +51,28 @@ def layout(name):
     return {'border':1, 'panel':2}.get(name.split('_')[0],0)
 
 
+def support(name):
+    return {'row':1,'xy':2}.get(name.split('_')[-1],0)
+
+
+def support_gate(records):
+    return {v:gate(records,v.split('_')[0],[v])[v]
+            for prefix in ('border','panel') for v in (prefix+'_row',prefix+'_xy')}
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument('--layouts',action='store_true')
-    extended = parser.parse_args().layouts
+    options = parser.add_mutually_exclusive_group()
+    options.add_argument('--layouts',action='store_true')
+    options.add_argument('--support',action='store_true')
+    args = parser.parse_args()
+    extended = args.layouts
     added = ['border','panel','border_all','panel_all']
     names = variants + added if extended else variants
     destination = out.with_name('phase245_254') if extended else out
+    if args.support:
+        names = ['baseline','border','panel','border_row','border_xy','panel_row','panel_xy']
+        destination = out.with_name('phase255_264')
     sdk = Path(os.environ['VULKAN_SDK']) / 'Bin'
     pix = root / 'out/build/x64-Debug-Agent-Clang24SLOC/WinPixEventRuntime/bin/x64'
     env = dict(os.environ, PATH=os.pathsep.join([str(pix),str(sdk),os.environ['PATH']]))
@@ -74,6 +89,7 @@ def main():
             src = lab/'Compact.hlsl' if name!='baseline' else lab.parent/'phase161_165/Cached.hlsl'
             subprocess.run([str(sdk/'dxc.exe'),'-E','PairCS','-T','cs_6_0','-O3','-Gis',
                             '-DSKIP='+str(int(not name.endswith('_all'))),
+                            '-DSUPPORT='+str(support(name)),
                             '-DLAYOUT='+str(layout(name)),
                             '-DSPLIT='+str(int(name.startswith('split'))),
                             '-Fo',str(d/(name+'.dxil')),str(src)],check=True)
@@ -110,7 +126,7 @@ def main():
                 (destination/f'{w}-{case}.json').write_text(json.dumps(result,indent=2),encoding='utf8')
                 records.append(times)
                 print(w,case,times,flush=True)
-    result = gate(records)
+    result = support_gate(records) if args.support else gate(records)
     if extended:
         result = {control:gate(records,control,added) for control in ('baseline','compact')}
     summary.write_text(json.dumps(result,indent=2),encoding='utf8')

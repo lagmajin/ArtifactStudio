@@ -13,6 +13,13 @@
 #if LAYOUT && SPLIT
 #error LAYOUT requires SPLIT=0
 #endif
+// 1: row support, 2: conservative Cartesian product of row and column support.
+#ifndef SUPPORT
+#define SUPPORT 0
+#endif
+#if SUPPORT && !SKIP
+#error SUPPORT requires SKIP
+#endif
 cbuffer Params { uint2 Size; };
 Texture2D<float4> Background;
 RWTexture2D<float4> Output;
@@ -38,6 +45,9 @@ groupshared float3 rows[768];
 #endif
 #if SKIP
 groupshared uint activeTile;
+#if SUPPORT == 2
+groupshared uint activeCols;
+#endif
 #endif
 
 [numthreads(16,16,1)]
@@ -49,7 +59,15 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
     float alpha=0;
 #if SKIP
     if(lane==0) activeTile=0;
+#if SUPPORT
+    uint rowBits=0u;
+#if SUPPORT == 2
+    if(lane==0) activeCols=0u;
+    uint colBits=0u;
+#endif
+#else
     bool bright=false;
+#endif
 #endif
     // Center, opposite x, opposite y, opposite corner. No extra alpha load.
     [unroll] for(int q=0;q<4;++q){
@@ -59,7 +77,16 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
         tile[y*32+x]=v.rgb;
         if(q==0) alpha=v.a;
 #if SKIP
+#if SUPPORT
+        if(any(v.rgb>1)){
+            rowBits|=1u<<y;
+#if SUPPORT == 2
+            colBits|=1u<<x;
+#endif
+        }
+#else
         bright=bright||any(v.rgb>1);
+#endif
 #endif
     }
     GroupMemoryBarrierWithGroupSync();
@@ -68,7 +95,14 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
     bool packed=false;
 #endif
 #if SKIP
+#if SUPPORT
+    if(rowBits!=0u) InterlockedOr(activeTile,rowBits);
+#if SUPPORT == 2
+    if(colBits!=0u) InterlockedOr(activeCols,colBits);
+#endif
+#else
     if(bright) InterlockedOr(activeTile,1);
+#endif
     GroupMemoryBarrierWithGroupSync();
     [branch] if(activeTile!=0){
 #endif
@@ -82,8 +116,17 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
             int k=int(lane)+256*j;
             int x=clamp(ox+k%24-4,0,xmax)-ox+4;
             precise float3 s=0;
-            [unroll] for(int i=0;i<9;++i)
-                s+=W[i]*max(tile[(k/24)*32+x+i]-1,0);
+#if SUPPORT
+            bool useH=(activeTile & (1u<<(k/24)))!=0u;
+#if SUPPORT == 2
+            useH=useH && (activeCols & (511u<<x))!=0u;
+#endif
+            [branch] if(useH)
+#endif
+            {
+                [unroll] for(int i=0;i<9;++i)
+                    s+=W[i]*max(tile[(k/24)*32+x+i]-1,0);
+            }
             h[j]=s/256;
             if(k<576) center[j]=tile[(k/24+4)*32+k%24+4];
         }
@@ -97,7 +140,17 @@ void PairCS(uint3 gid:SV_GroupID,uint lane:SV_GroupIndex,uint3 id:SV_DispatchThr
             if(k<576){
                 int y=clamp(oy+k/24-4,0,ymax)-oy+4;
                 precise float3 s=0;
-                [unroll] for(int i=0;i<9;++i) s+=W[i]*rows[(y+i)*24+k%24];
+#if SUPPORT
+                bool useV=(activeTile & (511u<<y))!=0u;
+#if SUPPORT == 2
+                int x0=clamp(ox+k%24-4,0,xmax)-ox+4;
+                useV=useV && (activeCols & (511u<<x0))!=0u;
+#endif
+                [branch] if(useV)
+#endif
+                {
+                    [unroll] for(int i=0;i<9;++i) s+=W[i]*rows[(y+i)*24+k%24];
+                }
                 precise float3 g=center[j]+0.5f*(s/256);
                 glow[j]=g;
             }

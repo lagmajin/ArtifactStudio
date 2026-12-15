@@ -31,6 +31,15 @@ class Probe(unittest.TestCase):
         for control,expected in [('baseline',True),('compact',False)]:
             self.assertEqual(gpu.gate([record]*6,control,['panel']),{'panel':expected})
 
+    def test_support(self):
+        self.assertEqual([gpu.support(n) for n in ('panel','border_row','panel_xy')],[0,1,2])
+        record = {prefix+suffix:dict(p50=2,p95=3)
+                  for prefix in ('border','panel') for suffix in ('','_row','_xy')}
+        record['panel']['p50']=3
+        result = gpu.support_gate([record]*6)
+        self.assertTrue(result['panel_xy'])
+        self.assertFalse(result['border_row'])
+
     def test_hash(self):
         with tempfile.TemporaryDirectory() as d:
             p = Path(d)/'test'

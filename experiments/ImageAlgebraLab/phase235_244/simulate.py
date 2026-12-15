@@ -13,6 +13,10 @@ for before, after in [
      'Task PairCS(uint3 gid,uint lane,uint3 id)'),
     ('[unroll]', ''), ('[branch]', ''), ('groupshared ', ''), ('precise ', ''),
     ('GroupMemoryBarrierWithGroupSync();', 'co_yield __LINE__;'),
+    ('InterlockedOr(activeTile,rowBits)', 'activeTile |= rowBits'),
+    ('InterlockedOr(activeCols,colBits)', 'activeCols |= colBits'),
+    ('s+=W[i]*max(tile[', '++horizontalTaps, s+=W[i]*max(tile['),
+    ('s+=W[i]*rows[(y+i)', '++verticalTaps, s+=W[i]*rows[(y+i)'),
     ('InterlockedOr(activeTile,1)', 'activeTile |= 1'),
     ('return;', 'co_return;'),
     ('Output[id.xy]=float4(rgb,alpha);', 'store(id,rgb,alpha);'),
@@ -25,12 +29,15 @@ for before, after in [
 with tempfile.TemporaryDirectory() as temp:
     tmp = Path(temp)
     (tmp/'body.inc').write_text(body+'\n#undef rows\n')
-    for layout, split in [(0,0),(0,1),(1,0),(2,0)]:
-        for skip in (0,1):
+    trials = [(0,0,0),(0,1,0),(1,0,0),(2,0,0)]
+    if '--support' in sys.argv:
+        trials = [(i,0,j) for i in (1,2) for j in (0,1,2)]
+    for layout, split, support in trials:
+        for skip in ((1,) if '--support' in sys.argv else (0,1)):
             exe = tmp/'test'
             flags = ['-fsanitize=undefined','-fno-sanitize-recover=all'] if '--ubsan' in sys.argv else []
             subprocess.run(['g++','-std=c++20','-O2','-ffp-contract=off','-Wall','-Wextra',
-                            *flags, f'-DLAYOUT={layout}',f'-DSPLIT={split}',f'-DSKIP={skip}','-I',temp,
+                            *flags, f'-DSUPPORT={support}', f'-DLAYOUT={layout}',f'-DSPLIT={split}',f'-DSKIP={skip}','-I',temp,
                             str(root/'simulate.cpp'),'-o',str(exe)],check=True)
             subprocess.run([str(exe)],check=True)
 

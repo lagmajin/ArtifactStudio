@@ -73,10 +73,15 @@ template<int N> struct Shared {
     } slots[N];
     Slot& operator[](int i){CHECK(i>=0 && i<N);return slots[i];}
 };
+unsigned long long horizontalTaps=0,verticalTaps=0;
+#ifndef SUPPORT
+#define SUPPORT 0
+#endif
 #include "body.inc"
 
 int barriers[10]{};
 void dispatch(uint x,uint y){
+    auto h0=horizontalTaps,v0=verticalTaps;
     ++group;
     std::array<Task,256> tasks{};
     for(uint l=0;l<256;++l)
@@ -102,6 +107,10 @@ void dispatch(uint x,uint y){
             break;
         }
     }
+    CHECK(horizontalTaps-h0<=768*9 && verticalTaps-v0<=576*9);
+#if SKIP
+    if(!activeTile) CHECK(horizontalTaps==h0 && verticalTaps==v0);
+#endif
     for(auto& t:tasks)t.h.destroy();
 }
 int main(){
@@ -113,6 +122,7 @@ int main(){
         CHECK(index/32<4 || index/32>=28 || index%32<4 || index%32>=28);
         used[index]=true;
     }
+    unsigned long long counts[24]{};
     int images=0;
     for(uint w:{1u,7u,15u,16u,17u,31u,32u,33u,35u,65u}) for(uint h:{1u,9u,15u,16u,17u,19u,34u}){
         Size={w,h};
@@ -120,7 +130,8 @@ int main(){
         Reference ref(w,h);
         Background.src=src.data();
         got.resize(w*h);
-        for(int m=0;m<11;++m){
+        for(int m=0;m<24;++m){
+            auto before=horizontalTaps+verticalTaps;
             for(uint i=0;i<w*h;++i){
                 float t=float(rng()%4096)/4096;
                 auto& p=src[i];
@@ -130,8 +141,11 @@ int main(){
                 if(m==3 && i%w==std::min(w-1,16u)) p={{2,3,4,1}};
                 if(m==4) p={{1,std::nextafter(1.f,2.f),std::nextafter(1.f,0.f),.25f}};
                 if(m==5) p={{0,0,0,-0.f}};
-                if(m>=7 && i%w==std::min(w-1,16u+(m==7?3u:m==8?4u:m==9?7u:8u)))
+                if(m>=7 && m<=10 && i%w==std::min(w-1,16u+(m==7?3u:m==8?4u:m==9?7u:8u)))
                     p={{128,0,0,0}};
+                if((m==11 && i/w==h/2) || (m==12 && i/w==i%w) ||
+                   (m==13 && i%257==0) || (m==14 && (i==w-1 || i==(h-1)*w)) ||
+                   (m==15 && i==(w*h)/2) || (m>=16 && i==((m-16)*7u%h)*w+(m-16)*11u%w)) p={{0,0,16,.25f}};
                 if(m==6 && i==0) p={{0,32,0,1}};
             }
             ref.stage<1>(src.data(),g.data());
@@ -142,10 +156,13 @@ int main(){
                 CHECK(writes[i]==1);
                 CHECK(!std::memcmp(&got[i],&want[i],sizeof(Pixel)));
             }
+            counts[m]+=horizontalTaps+verticalTaps-before;
             ++images;
         }
     }
     std::printf("layout=%d split=%d skip=%d images=%d groups=%d",LAYOUT,SPLIT,SKIP,images,group);
     for(int i=0;i<10;++i) if(barriers[i]) std::printf(" sync%d=%d",i,barriers[i]);
+    std::printf(" support=%d H=%llu V=%llu cases",SUPPORT,horizontalTaps,verticalTaps);
+    for(auto n:counts) std::printf(" %llu",n);
     std::puts("");
 }
