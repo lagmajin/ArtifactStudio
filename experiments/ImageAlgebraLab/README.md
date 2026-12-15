@@ -241,3 +241,5 @@ E は実数上で元の離散式と同値。中間丸めを含む Exact は別�
 算式 N×16×(Load+Store)/10⁹、CSE 前、座標定数を除外。横縦版中間は寿命により出力と再利用可能。1面 132.7104 / 530.8416 MB。RGBA16F は半分。Fold は行積和36＋縦6の float4 積和と重み生成、Inline は100＋4、横縦は10＋4。全方式明示的 groupshared 0。DRAM 実量は cache、coalescing、spill に依存。中間を一度書き一度読むだけでも論理上 265.4208 / 1061.6832 MB、削減できる実転送量は未確定。
 
 次の対抗案は 8×8 出力で b の各軸 span=max−min を計算し (spanX+6)(spanY+6) 個の入力を共同読出し。平行移動なら13²×16=2704 bytes、約2.64 loads/画素（halo 重複込み）。展開後の値域が固定容量を超える group は一様分岐で Fold へ。部分 group の無効 lane も barrier に参加。比較対象には横縦の共有タイル版も追加する。変形振幅・周波数を独立に振り、span と実時間の相関が弱い場合は span 単独での選択を棄却する。
+
+[Phase 261–300 — 40 grading experiments and D3D12 measurements](phase261_300/README.md)

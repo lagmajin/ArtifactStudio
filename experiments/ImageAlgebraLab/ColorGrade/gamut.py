@@ -76,15 +76,17 @@ def metrics(a,b,p):
     return regions
 
 
-def compile_case(work,k):
+def compile_case(work,k,code=None):
     source = 'Gamut.hlsl' if k>=30 else ('Color.hlsl' if k<6 else 'Extended.hlsl')
+    if code is None:
+        code = (here/source).read_text()
     for file,entry,stem,expr in [('FusedGrade','PairCS','alu','rgb'),('Grade','GradeCS','alugrade','c.rgb')]:
         text = (here.parent/'phase188'/(file+'.hlsl')).read_text()
         token = expr+'*GRADE_GAIN+GRADE_LIFT'
         if text.count(token)!=1:
             raise ValueError(file)
         shader = work/(stem+'.hlsl')
-        shader.write_text((here/source).read_text()+'\n'+text.replace(token,'correctColor('+expr+',c.a)'),encoding='utf8')
+        shader.write_text(code+'\n'+text.replace(token,'correctColor('+expr+',c.a)'),encoding='utf8')
         subprocess.run([sdk/'dxc.exe','-E',entry,'-T','cs_6_0','-O3','-Gis','-DSKIP=1',
                         '-DGRADE=1',f'-DLOOK={k}','-Fo',work/f'{stem}.dxil',shader],check=True)
 
