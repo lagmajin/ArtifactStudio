@@ -32,8 +32,11 @@ struct History {
 };
 
 struct BandAccess;
+struct ReusableAccess;
 class Rows {
     friend struct BandAccess;
+    friend struct ReusableAccess;
+    const int* slotOffsets=nullptr; // optional immutable row table, indexed by clamped y
     struct Stage {
         char op;
         int lines=0;
@@ -181,8 +184,15 @@ class Rows {
             float u=std::clamp(x+d.x,0.f,float(w-1));
             float v=std::clamp(y+d.y,0.f,float(h-1));
             int a=int(u),b=std::min(a+1,w-1),r=int(v);
-            const Pixel* lo=image+(r%lines)*w;
-            const Pixel* hi=image+(std::min(r+1,h-1)%lines)*w;
+            const Pixel* lo;
+            const Pixel* hi;
+            if(slotOffsets && i){
+                lo=image+slotOffsets[r];
+                hi=image+slotOffsets[r+1];
+            }else{
+                lo=image+(r%lines)*w;
+                hi=image+(std::min(r+1,h-1)%lines)*w;
+            }
             out[x]=mix(mix(lo[a],lo[b],u-a),mix(hi[a],hi[b],u-a),v-r);
         }
     }
