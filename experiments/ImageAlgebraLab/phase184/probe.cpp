@@ -28,14 +28,14 @@ static void require(bool ok,int line){
 static constexpr Uint32 kMaxRects=64;
 static constexpr int kRadius=12;      // blur+glow+unsharp dependency radius in pixels
 int main(int argc,char** argv){
-    CHECK(argc==5||argc==6);
+    CHECK(argc>=5 && argc<=7);
     int fixture=std::atoi(argv[4]);CHECK(fixture>=0 && fixture<=22);
-    // Optional mode list: "0,1,2,3,4,5". The indirect paths (modes 1 to 4) need the
+    // Optional mode list: "0,1,2,3,4,5". The indirect paths (modes 1 to 3) need the
     // tile count to fit into the 65535 group limit of a one dimensional indirect
-    // dispatch, so 8K runs the full update and the predicate path only.
+    // dispatch, so 8K runs the full update and the predicate path (including adaptive mode 4).
     bool modeOn[6]={true,true,true,true,true,true};
     int modeCount=6;
-    if(argc==6){
+    if(argc>=6){
         modeCount=0;
         modeOn[0]=modeOn[1]=modeOn[2]=modeOn[3]=modeOn[4]=modeOn[5]=false;
         const char* p=argv[5];
@@ -293,7 +293,15 @@ int main(int argc,char** argv){
         CHECK(analytic==affected);
     }
     const double coverage=double(analytic)/double(tiles);
-    const double kThreshold=0.90;
+    double kThreshold=0.90; // Preserve the historical control without calibration.
+    if(argc==7){
+        char* end=nullptr;
+        kThreshold=std::strtod(argv[6],&end);
+        CHECK(end!=argv[6] && !*end && std::isfinite(kThreshold) &&
+              kThreshold>=0.0 && kThreshold<=1.0);
+    }
+    std::printf("route %u %u %d\n",analytic,tiles,
+                coverage>=kThreshold ? 0 : (tiles<=65535 ? 3 : 5));
     Ptr<IQuery> queries[2];
     for(auto& q:queries){
         QueryDesc desc;desc.Name="Local timestamp";desc.Type=QUERY_TYPE_TIMESTAMP;
