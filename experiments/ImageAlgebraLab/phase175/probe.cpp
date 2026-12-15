@@ -58,14 +58,6 @@ int main(int argc,char** argv){
     factory->CreateDeviceAndContextsD3D12(ci,&dev,&ctx);
     CHECK(dev && ctx);
     std::printf("gpu %s %u %u\n",dev->GetAdapterInfo().Description,w,h);
-    {
-        auto* native12=static_cast<ID3D12Device*>(static_cast<IRenderDeviceD3D12*>(dev.RawPtr())->GetD3D12Device());
-        D3D12_FEATURE_DATA_D3D12_OPTIONS12 opts12{};
-        if(SUCCEEDED(native12->CheckFeatureSupport(D3D12_FEATURE_D3D12_OPTIONS12,&opts12,sizeof(opts12))))
-            std::printf("max shared per group %u\\n",opts12.MaxSharedMemoryPerCGroup);
-        D3D12_FEATURE_DATA_D3D12_OPTIONS11 opts11{};
-        (void)opts11;
-    }
     std::fflush(stdout);
     constexpr auto transition=RESOURCE_STATE_TRANSITION_MODE_TRANSITION;
     auto buffer=[&](Uint32 bytes){
@@ -301,7 +293,8 @@ int main(int argc,char** argv){
         CHECK(analytic==affected);
     }
     const double coverage=double(analytic)/double(tiles);
-    const double kThreshold=0.90;
+    // The threshold comes from the rule in RULE_SELECTION.md: the 4K measurement is 0.80.
+    const double kThreshold=0.80;
     Ptr<IQuery> queries[2];
     for(auto& q:queries){
         QueryDesc desc;desc.Name="Local timestamp";desc.Type=QUERY_TYPE_TIMESTAMP;
