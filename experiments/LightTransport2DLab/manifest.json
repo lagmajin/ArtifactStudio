@@ -1,7 +1,7 @@
 {
   "lab": "LightTransport2DLab",
   "created": "2026-12-14",
-  "status": "Phase 1 着手: 理論整理とCPU参照実装の区間代数検証まで。GPU/HLSLは骨格のみ未検証",
+  "status": "Phase 2/3 プロトタイプまで: 簡略RCとHRC-liteをCPU参照実装でBrute-forceと比較。論文再現とGPU検証は未着手",
   "parent_repository_only": true,
   "child_repositories_modified": false,
   "evaluation_plan": "EVALUATION_PLAN.md",
