@@ -321,6 +321,66 @@ def value_precision(folder=None, stride=8):
         print(f'value fixed point {m:2d} bits: max {d.max():.3e} rms {np.sqrt((d * d).mean()):.3e}')
 
 
+def grid_family(folder=None, stride=8):
+    """Does the fp16 grid property generalise across the sampled dumps?
+
+    lut16, lut8 and accum end in a hardware sample, lutrev ends in arithmetic
+    after the sample, grade has no sample at all. Then the one-ulp mismatch of
+    lut16 against fp16(exact) is characterised by axis fraction and magnitude.
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('grid family: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+
+    def surf(name):
+        return np.memmap(path / f'{name}.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride]
+
+    print('fraction of the RGB output exactly representable in fp16:')
+    for name in ['grade', 'lut16', 'lut8', 'lutrev', 'accum']:
+        a = surf(name)[..., :3].astype(np.float64)
+        print(f'  {name:7s} {np.mean(np.float16(a).astype(np.float64) == a):.3f}')
+    # One-ulp mismatch of lut16 against fp16(exact), by axis fraction and value.
+    c = surf('grade')[..., :3].astype(np.float64)
+    got = surf('lut16')[..., :3].astype(np.float64)
+    half = np.fromfile(path / 'table16.bin', dtype=np.uint16).view(np.float16).astype(np.float64)
+    table = half.reshape(SIZE, SIZE, SIZE, 4)
+    t = np.clip(c, 0, 1) * (SIZE - 1)
+    lo = np.floor(t).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t - lo
+
+    def at(x, y, z):
+        return table[z, y, x, :3]
+
+    def mix(a, b, w):
+        return a + (b - a) * w[..., None]
+
+    x0, y0, z0 = lo[..., 0], lo[..., 1], lo[..., 2]
+    x1, y1, z1 = hi[..., 0], hi[..., 1], hi[..., 2]
+    c00 = mix(at(x0, y0, z0), at(x1, y0, z0), f[..., 0])
+    c10 = mix(at(x0, y1, z0), at(x1, y1, z0), f[..., 0])
+    c01 = mix(at(x0, y0, z1), at(x1, y0, z1), f[..., 0])
+    c11 = mix(at(x0, y1, z1), at(x1, y1, z1), f[..., 0])
+    ref = mix(mix(c00, c10, f[..., 1]), mix(c01, c11, f[..., 1]), f[..., 2])
+    mismatch = (np.float16(ref).astype(np.float64) != got)
+    names = 'xyz'
+    print('one-ulp mismatch rate by axis fraction (8 bins):')
+    for axis in range(3):
+        bins = np.clip((f[..., axis] * 8).astype(np.int64), 0, 7)
+        row = [f'{mismatch[bins == b].mean():.2f}' if np.any(bins == b) else 'n/a' for b in range(8)]
+        print(f'  {names[axis]}: ' + ' '.join(row))
+    mag = np.abs(ref)
+    edges = [0, .125, .25, .5, 1]
+    row = []
+    for a, b in zip(edges[:-1], edges[1:]):
+        m = (mag >= a) & (mag < b)
+        row.append(f'[{a},{b}):{mismatch[m].mean():.2f}' if m.any() else f'[{a},{b}):n/a')
+    print('one-ulp mismatch rate by |value|: ' + '  '.join(row))
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -330,3 +390,4 @@ if __name__ == '__main__':
         p5_search()
         axis_decomposition()
         value_precision()
+        grid_family()
