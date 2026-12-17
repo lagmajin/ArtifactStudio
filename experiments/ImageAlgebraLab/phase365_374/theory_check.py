@@ -408,7 +408,7 @@ def p5c_direction(folder=None, stride=8):
     corners = np.stack([table[np.minimum(lo[..., 2] + k, SIZE - 1), np.minimum(lo[..., 1] + j, SIZE - 1),
                               np.minimum(lo[..., 0] + i, SIZE - 1), :3] for i, j, k in offsets])
 
-    def combine(cn, frac, half_steps=False, order=(0, 1, 2)):
+    def combine(cn, frac, half_steps=False, order=(0, 1, 2), acc_bits=None):
         cn = list(cn)
         index = {o: p for p, o in enumerate(offsets)}
         for axis in order:
@@ -420,6 +420,8 @@ def p5c_direction(folder=None, stride=8):
                 r = a + (b - a) * frac[..., axis, None]
                 if half_steps:
                     r = np.float16(r).astype(np.float64)
+                if acc_bits:
+                    r = np.round(r * (1 << acc_bits)) / (1 << acc_bits)
                 cn[index[o]] = r
         return cn[index[(0, 0, 0)]]
 
@@ -437,8 +439,34 @@ def p5c_direction(folder=None, stride=8):
         agree = np.mean(np.sign(m - ref)[mismatch] == np.sign(got - ref)[mismatch])
         match = np.mean(np.float16(m).astype(np.float64) == got)
         print(f'  {name:22s} fp16 match {match:.3f}, direction agreement {agree:.3f}')
-    # E|delta| per magnitude bin: mismatch rate times the fp16 ulp of R.
-    _, e = np.frexp(np.abs(ref))
+    # Independently rounded w0 and w1 (their sum is not exactly 1).
+    w1 = np.round(f * 256) / 256
+    w0 = np.round((1 - f) * 256) / 256
+    cn = list(corners)
+    index = {o: p for p, o in enumerate(offsets)}
+    for axis in (0, 1, 2):
+        for o in list(index):
+            if o[axis]:
+                continue
+            other = tuple(1 if d == axis else o[d] for d in range(3))
+            cn[index[o]] = cn[index[o]] * w0[..., axis, None] + cn[index[other]] * w1[..., axis, None]
+    m = cn[index[(0, 0, 0)]]
+    print(f'  {"weights 8bit independent":22s} fp16 match {np.mean(np.float16(m).astype(np.float64) == got):.3f}')
+    # Internal fixed point accumulator: quantize once at the end or after each
+    # lerp, and see whether any width closes the remaining 8%.
+    weights8 = np.round(f * 256) / 256
+    y8 = combine(corners, weights8)
+    print('accumulator sweep on the 8bit weight model (fp16 match):')
+    for k in range(8, 17):
+        q = np.round(y8 * (1 << k)) / (1 << k)
+        per = combine(corners, weights8, acc_bits=k)
+        print(f'  {k:2d} bits: final {np.mean(np.float16(q).astype(np.float64) == got):.3f}, '
+              f'per lerp {np.mean(np.float16(per).astype(np.float64) == got):.3f}')
+    for m in range(8, 17):
+        qc = np.round(corners * (1 << m)) / (1 << m)
+        q = combine(qc, weights8)
+        print(f'  value {m:2d} bits + weights 8bit: fp16 match {np.mean(np.float16(q).astype(np.float64) == got):.3f}')
+    # E|delta| per magnitude bin: mismatch rate times the fp16 ulp of R.    _, e = np.frexp(np.abs(ref))
     ulp = 2.0 ** (e - 11)
     mag = np.abs(ref)
     edges = [0, .125, .25, .5, 1]
