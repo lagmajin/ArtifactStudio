@@ -466,6 +466,45 @@ def p5c_direction(folder=None, stride=8):
         qc = np.round(corners * (1 << m)) / (1 << m)
         q = combine(qc, weights8)
         print(f'  value {m:2d} bits + weights 8bit: fp16 match {np.mean(np.float16(q).astype(np.float64) == got):.3f}')
+    # P5d: axis-wise weight bits and the fp16 rounding mode.
+    def to_half_mode(v, mode):
+        u = v.astype(np.float32).view(np.uint32)
+        sign = (u >> 31) & 1
+        exp = ((u >> 23) & 0xff).astype(np.int64)
+        mant = (u & 0x7fffff).astype(np.int64)
+        e = exp - 127 + 15
+        keep = mant >> 13
+        rem = mant & 0x1fff
+        if mode == 'rne':
+            inc = (rem > 0x1000) | ((rem == 0x1000) & ((keep & 1) == 1))
+        elif mode == 'rna':
+            inc = rem >= 0x1000
+        else:
+            inc = np.zeros_like(rem, bool)
+        out = (sign << 15) | (np.clip(e, 0, 30) << 10) | keep
+        out = out + np.where((e > 0) & (e < 31), inc.astype(np.int64), 0)
+        h = out.astype(np.uint16).view(np.float16)
+        return np.where(e <= 0, np.float16(0), h)
+    print('axis-wise weight bits (x,y,z) with fp16 RNE output:')
+    best = None
+    for bx in (7, 8, 9):
+        row = []
+        for by in (7, 8, 9):
+            for bz in (7, 8, 9):
+                ff = np.stack([np.round(f[..., 0] * (1 << bx)) / (1 << bx),
+                               np.round(f[..., 1] * (1 << by)) / (1 << by),
+                               np.round(f[..., 2] * (1 << bz)) / (1 << bz)], -1)
+                m = combine(corners, ff)
+                match = np.mean(np.float16(m).astype(np.float64) == got)
+                row.append(f'{bx}{by}{bz}:{match:.3f}')
+                if best is None or match > best[0]:
+                    best = (match, (bx, by, bz))
+        print('  ' + ' '.join(row))
+    print(f'  best {best[1]} {best[0]:.3f}')
+    ff8 = np.round(f * 256) / 256
+    m8 = combine(corners, ff8)
+    for mode in ('rne', 'rna', 'rz'):
+        print(f'  fp16 mode {mode}: match {np.mean(to_half_mode(m8, mode) == got):.3f}')
     # E|delta| per magnitude bin: mismatch rate times the fp16 ulp of R.    _, e = np.frexp(np.abs(ref))
     ulp = 2.0 ** (e - 11)
     mag = np.abs(ref)
