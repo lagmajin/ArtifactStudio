@@ -115,9 +115,96 @@ def hardware_models(folder=None, stride=8):
         print(f'{name:34s} max {d.max():.3e} rms {np.sqrt((d * d).mean()):.3e}')
 
 
+def p5_search(folder=None, stride=8):
+    """Brute force the filter model family against the 16F hardware sample.
+
+    Dimensions: weight bits (exact, 6..12), lerp accumulation (fp32 or rounded
+    to half after every lerp), texel coordinate (exact or the fp32 uvw path the
+    shader computes), and the lerp axis order. The residual is also correlated
+    with the local corner range to tell an interpolation artifact (grows with
+    the range) from a value precision artifact (grows with the value).
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('P5: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    got = np.memmap(path / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    half = np.fromfile(path / 'table16.bin', dtype=np.uint16).view(np.float16).astype(np.float64)
+    table = half.reshape(SIZE, SIZE, SIZE, 4)
+
+    def interp(lo, hi, f, order, half_steps):
+        def at(i, j, k):
+            p = (lo[..., 0] + i, lo[..., 1] + j, lo[..., 2] + k)
+            p = tuple(np.minimum(q, SIZE - 1) for q in p)
+            return table[p[2], p[1], p[0], :3]
+        corners = {(i, j, k): at(i, j, k) for i in (0, 1) for j in (0, 1) for k in (0, 1)}
+        for axis in order:
+            for key in [key for key in corners if key[axis] == 0]:
+                other = tuple(1 if d == axis else key[d] for d in range(3))
+                r = corners[key] + (corners[other] - corners[key]) * f[..., axis, None]
+                if half_steps:
+                    r = np.float16(r).astype(np.float64)
+                corners[key] = r
+        return corners[(0, 0, 0)]
+
+    t_exact = np.clip(c, 0, 1) * (SIZE - 1)
+    uvw = (np.float32(t_exact) + np.float32(.5)) / np.float32(SIZE)
+    t_fp32 = np.clip((uvw * np.float32(SIZE) - np.float32(.5)).astype(np.float64), 0, SIZE - 1)
+    results = []
+    for coord_name, t in [('exact', t_exact), ('fp32uvw', t_fp32)]:
+        lo = np.floor(t).astype(np.int64)
+        hi = np.minimum(lo + 1, SIZE - 1)
+        f = t - lo
+        for order in [(0, 1, 2), (2, 1, 0), (0, 2, 1)]:
+            for bits in [None, 6, 7, 8, 9, 10, 11, 12]:
+                ff = f if bits is None else np.round(f * (1 << bits)) / (1 << bits)
+                for half_steps in (False, True):
+                    err = np.abs(interp(lo, hi, ff, order, half_steps) - got)
+                    results.append((float(np.sqrt((err * err).mean())), float(err.max()),
+                                    f'{coord_name} order{order} bits{bits} half{int(half_steps)}'))
+    results.sort()
+    print(f'P5 search: {len(results)} models, best by rms:')
+    for rms, mx, name in results[:5]:
+        print(f'  {name:34s} rms {rms:.3e} max {mx:.3e}')
+    print(f'P5 family range: rms {results[0][0]:.3e}..{results[-1][0]:.3e}')
+    # Maybe the filtering accumulates in fp32 but the final sample is stored
+    # with a reduced mantissa. Sweep the kept mantissa bits of the result.
+    def round_mantissa(v, bits):
+        u = v.astype(np.float32).view(np.uint32)
+        shift = 23 - bits
+        add = (1 << (shift - 1)) - 1 + ((u >> shift) & 1)
+        u = (u + add) & ~np.uint32((1 << shift) - 1)
+        return u.view(np.float32).astype(np.float64)
+    lo = np.floor(t_exact).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t_exact - lo
+    exact_model = interp(lo, hi, f, (0, 1, 2), False)
+    for bits in [8, 9, 10, 11, 12, 13]:
+        d = np.abs(round_mantissa(exact_model, bits) - got)
+        print(f'final mantissa {bits:2d} bits: max {d.max():.3e} rms {np.sqrt((d * d).mean()):.3e}')
+    # Is the residual an interpolation artifact or a value precision one?
+    lo = np.floor(t_exact).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t_exact - lo
+    corners = np.stack([table[np.minimum(lo[..., 2] + k, SIZE - 1), np.minimum(lo[..., 1] + j, SIZE - 1),
+                              np.minimum(lo[..., 0] + i, SIZE - 1), :3]
+                        for i in (0, 1) for j in (0, 1) for k in (0, 1)])
+    spread = corners.max(0) - corners.min(0)
+    ref = interp(lo, hi, f, (0, 1, 2), False)
+    res = np.abs(ref - got)
+    ratio = res[spread > 1e-3] / spread[spread > 1e-3]
+    print(f'residual vs 8-corner spread: corr {np.corrcoef(spread.ravel(), res.ravel())[0, 1]:.3f}, '
+          f'ratio p50 {np.median(ratio):.3e} p99 {np.percentile(ratio, 99):.3e} (2^-11={2 ** -11:.3e})')
+    print(f'residual vs value: corr {np.corrcoef(np.abs(ref).ravel(), res.ravel())[0, 1]:.3f}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
     cost_model()
     if '--dump' in sys.argv:
         hardware_models()
+        p5_search()
