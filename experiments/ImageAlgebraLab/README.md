@@ -245,3 +245,5 @@ E は実数上で元の離散式と同値。中間丸めを含む Exact は別�
 [Phase 261–300 — 40 grading experiments and D3D12 measurements](phase261_300/README.md)
 
 [Phase 301–305 — CUDA exposure and white balance reductions](phase301_305/README.md)
+
+[phase365_374　第5段（記憶クラス別）と 3D LUT の CPU 数値研究・GPU 計画](phase365_374/README.md)
