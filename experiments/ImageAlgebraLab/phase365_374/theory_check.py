@@ -201,6 +201,126 @@ def p5_search(folder=None, stride=8):
     print(f'residual vs value: corr {np.corrcoef(np.abs(ref).ravel(), res.ravel())[0, 1]:.3f}')
 
 
+def axis_decomposition(folder=None, stride=8):
+    """Where inside the cell does the 16F filter residual live?
+
+    Bins the fractional coordinate per axis and reports max/RMS of the
+    residual against the fp64 trilinear. A residual that vanishes at f=0 and
+    peaks at f=0.5 is an interpolation artifact. A flat one is a value or table
+    artifact. Single-axis subsets isolate the 1D lerp from the 3D combination.
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('axis decomposition: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    got = np.memmap(path / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    t = np.clip(c, 0, 1) * (SIZE - 1)
+    lo = np.floor(t).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t - lo
+    half = np.fromfile(path / 'table16.bin', dtype=np.uint16).view(np.float16).astype(np.float64)
+    table = half.reshape(SIZE, SIZE, SIZE, 4)
+
+    def at(x, y, z):
+        return table[z, y, x, :3]
+
+    def mix(a, b, w):
+        return a + (b - a) * w[..., None]
+
+    x0, y0, z0 = lo[..., 0], lo[..., 1], lo[..., 2]
+    x1, y1, z1 = hi[..., 0], hi[..., 1], hi[..., 2]
+    c00 = mix(at(x0, y0, z0), at(x1, y0, z0), f[..., 0])
+    c10 = mix(at(x0, y1, z0), at(x1, y1, z0), f[..., 0])
+    c01 = mix(at(x0, y0, z1), at(x1, y0, z1), f[..., 0])
+    c11 = mix(at(x0, y1, z1), at(x1, y1, z1), f[..., 0])
+    ref = mix(mix(c00, c10, f[..., 1]), mix(c01, c11, f[..., 1]), f[..., 2])
+    res = np.abs(ref - got)
+    names = 'xyz'
+    print('in-cell position (8 bins per axis), residual max / rms:')
+    for axis in range(3):
+        bins = np.clip((f[..., axis] * 8).astype(np.int64), 0, 7)
+        row = []
+        for b in range(8):
+            d = res[bins == b]
+            row.append(f'{d.max():.1e}/{np.sqrt((d * d).mean()):.1e}' if d.size else 'n/a')
+        print(f'  {names[axis]}: ' + '  '.join(row))
+    for axis in range(3):
+        others = [a for a in range(3) if a != axis]
+        single = (f[..., axis] > 0.02) & (f[..., others[0]] < 0.01) & (f[..., others[1]] < 0.01)
+        d = res[single]
+        print(f'  single axis {names[axis]}: n {d.size} max {d.max(initial=0):.3e} rms {(np.sqrt((d * d).mean()) if d.size else 0):.3e}')
+    # Residual versus the mixed term of the cell fractions: the product is the
+    # part that trilinear reproduces exactly and tetrahedral does not.
+    mixed = (f[..., 0] * f[..., 1] * f[..., 2])
+    for lo_q, hi_q in [(0, .05), (.05, .15), (.15, 1)]:
+        m = (mixed >= lo_q) & (mixed < hi_q)
+        d = res[m]
+        print(f'  fxyz in [{lo_q},{hi_q}): n {d.size} max {d.max(initial=0):.3e} rms {(np.sqrt((d * d).mean()) if d.size else 0):.3e}')
+    # Signed residual and exact grid matches: a truncating filter would bias
+    # the sign, and an fp16 (or fixed mantissa) result would land exactly on
+    # that grid for most components.
+    signed = (got - ref)
+    print(f'signed residual: mean {signed.mean():.3e}, positive {np.mean(signed > 0):.3f}, zero {np.mean(signed == 0):.3f}')
+    for bits in [10, 11, 12, 13]:
+        u = ref.astype(np.float32).view(np.uint32)
+        shift = 23 - bits
+        grid = ((u >> shift) << shift).view(np.float32).astype(np.float64)
+        print(f'  exact match with {bits:2d}-bit mantissa grid: {np.mean(grid == got):.3f}')
+    r16 = np.float16(ref).astype(np.float64)
+    print(f'  exact match with fp16 rounding: {np.mean(r16 == got):.3f}')
+    # Reference independent: is the GPU output itself on the fp16 grid?
+    on_grid = np.float16(got).astype(np.float64) == got
+    print(f'  GPU output on the fp16 grid: {on_grid.mean():.3f}')
+    for bits in [11, 12, 13]:
+        u = got.astype(np.float32).view(np.uint32)
+        shift = 23 - bits
+        grid = ((u >> shift) << shift).view(np.float32).astype(np.float64)
+        print(f'  GPU output on the {bits:2d}-bit mantissa grid: {np.mean(grid == got):.3f}')
+
+
+def value_precision(folder=None, stride=8):
+    """Quantize the table values instead of the weights.
+
+    The residual is flat across the in-cell position, which points away from
+    an interpolation artifact and towards the precision of the values the
+    filter works on. Sweep a fixed point quantization of the texel values and
+    keep the precision whose model is closest to the GPU output.
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('value precision: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    got = np.memmap(path / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    half = np.fromfile(path / 'table16.bin', dtype=np.uint16).view(np.float16).astype(np.float64)
+    table = half.reshape(SIZE, SIZE, SIZE, 4)
+    t = np.clip(c, 0, 1) * (SIZE - 1)
+    lo = np.floor(t).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t - lo
+    offsets = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1)]
+    corners = np.stack([table[np.minimum(lo[..., 2] + k, SIZE - 1), np.minimum(lo[..., 1] + j, SIZE - 1),
+                              np.minimum(lo[..., 0] + i, SIZE - 1), :3] for i, j, k in offsets])
+
+    def combine(cn):
+        fx, fy, fz = f[..., 0, None], f[..., 1, None], f[..., 2, None]
+        c00 = cn[0] + (cn[1] - cn[0]) * fx
+        c10 = cn[2] + (cn[3] - cn[2]) * fx
+        c01 = cn[4] + (cn[5] - cn[4]) * fx
+        c11 = cn[6] + (cn[7] - cn[6]) * fx
+        return (c00 + (c10 - c00) * fy) + ((c01 + (c11 - c01) * fy) - (c00 + (c10 - c00) * fy)) * fz
+
+    for m in range(8, 18):
+        q = np.round(corners * (1 << m)) / (1 << m)
+        d = np.abs(combine(q) - got)
+        print(f'value fixed point {m:2d} bits: max {d.max():.3e} rms {np.sqrt((d * d).mean()):.3e}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -208,3 +328,5 @@ if __name__ == '__main__':
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
+        axis_decomposition()
+        value_precision()
