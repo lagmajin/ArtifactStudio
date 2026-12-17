@@ -559,6 +559,62 @@ def error_budget(folder=None, stride=8):
     print(f'  correlation of the two components: {np.corrcoef(e_table.ravel(), e_filter.ravel())[0, 1]:.3f}')
 
 
+def p5e_boundary(folder=None, stride=8):
+    """How far is the 8-bit weight model from the fp16 rounding boundary?
+
+    For every mismatch between fp16(model) and the GPU output, the boundary is
+    the midpoint between the two fp16 values. The distance to it, in ulp and in
+    absolute value, says whether a sub-ulp perturbation would explain the
+    mismatch (accumulation detail) or whether the model value is far from it
+    (a different weight derivation).
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('P5e: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    got = np.memmap(path / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    half = np.fromfile(path / 'table16.bin', dtype=np.uint16).view(np.float16).astype(np.float64)
+    table = half.reshape(SIZE, SIZE, SIZE, 4)
+    t = np.clip(c, 0, 1) * (SIZE - 1)
+    lo = np.floor(t).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t - lo
+    offsets = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1)]
+    corners = np.stack([table[np.minimum(lo[..., 2] + k, SIZE - 1), np.minimum(lo[..., 1] + j, SIZE - 1),
+                              np.minimum(lo[..., 0] + i, SIZE - 1), :3] for i, j, k in offsets])
+
+    def combine(cn, frac):
+        cn = list(cn)
+        index = {o: p for p, o in enumerate(offsets)}
+        for axis in (0, 1, 2):
+            for o in list(index):
+                if o[axis]:
+                    continue
+                other = tuple(1 if d == axis else o[d] for d in range(3))
+                cn[index[o]] = cn[index[o]] + (cn[index[other]] - cn[index[o]]) * frac[..., axis, None]
+        return cn[index[(0, 0, 0)]]
+
+    y8 = combine(corners, np.round(f * 256) / 256)
+    y9 = combine(corners, np.round(f * 512) / 512)
+    y7 = combine(corners, np.round(f * 128) / 128)
+    h1 = np.float16(y8).astype(np.float64)
+    mismatch = h1 != got
+    mid = (h1 + got) / 2
+    need = mid - y8
+    _, e = np.frexp(np.abs(h1))
+    ulp = 2.0 ** (e - 11)
+    ratio = np.abs(need)[mismatch] / ulp[mismatch]
+    print(f'P5e: mismatches {mismatch.mean():.3f}, needed perturbation:')
+    for q in (50, 90, 99):
+        print(f'  p{q}: {np.percentile(ratio, q):.3f} ulp, {np.percentile(np.abs(need)[mismatch], q):.2e} absolute')
+    print(f'  median |y9-y8| {np.median(np.abs(y9 - y8)):.2e}, median |y7-y8| {np.median(np.abs(y7 - y8)):.2e}')
+    side9 = np.sign(y9 - y8)[mismatch] == np.sign(need)[mismatch]
+    print(f'  the 9-bit model moves toward the boundary in {side9.mean():.3f} of the mismatches')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -571,3 +627,4 @@ if __name__ == '__main__':
         grid_family()
         p5c_direction()
         error_budget()
+        p5e_boundary()
