@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-from reference import trilinear, tetrahedral, table32, SIZE
+from reference import trilinear, tetrahedral, table32, lut_continuous, SIZE
 
 DUMP = Path(__file__).resolve().parents[3] / 'output/ImageAlgebraLab/phase365_374'
 
@@ -41,7 +41,7 @@ def capacity():
     from reference import lut_continuous
     truth = lut_continuous(x, y, z)
     print(f'{"n":>3} {"KiB":>7} {"max err":>9}')
-    for n in [5, 9, 13, 15, 17, 33]:
+    for n in [5, 9, 13, 15, 16, 17, 33]:
         coarse = table32()[::SIZE // (n - 1), ::SIZE // (n - 1), ::SIZE // (n - 1), :3]
         if coarse.shape[0] != n:
             # resample the fp64 function on the coarse grid instead
@@ -505,7 +505,8 @@ def p5c_direction(folder=None, stride=8):
     m8 = combine(corners, ff8)
     for mode in ('rne', 'rna', 'rz'):
         print(f'  fp16 mode {mode}: match {np.mean(to_half_mode(m8, mode) == got):.3f}')
-    # E|delta| per magnitude bin: mismatch rate times the fp16 ulp of R.    _, e = np.frexp(np.abs(ref))
+    # E|delta| per magnitude bin: mismatch rate times the fp16 ulp of R.
+    _, e = np.frexp(np.abs(ref))
     ulp = 2.0 ** (e - 11)
     mag = np.abs(ref)
     edges = [0, .125, .25, .5, 1]
@@ -515,6 +516,47 @@ def p5c_direction(folder=None, stride=8):
             continue
         print(f'  |value| in [{a},{b}): mismatch {mismatch[m].mean():.2f}, '
               f'mean ulp {ulp[m].mean():.2e}, E|delta| ~ {mismatch[m].mean() * ulp[m].mean():.2e}')
+
+
+def error_budget(folder=None, stride=8):
+    """Does the end-to-end error equal the table error plus the filter error?
+
+    Components, all against the continuous LUT function:
+      table  = fp64 trilinear of the 16F table - truth
+      filter = GPU output - fp64 trilinear
+      total  = GPU output - truth
+    The linear sum and the quadrature sum are compared with the measured
+    total, and the correlation between the two components is reported.
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('error budget: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    got = np.memmap(path / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    half = np.fromfile(path / 'table16.bin', dtype=np.uint16).view(np.float16).astype(np.float64)
+    table = half.reshape(SIZE, SIZE, SIZE, 4)
+    # The shader saturates before the lookup, so the truth uses clipped input.
+    cc = np.clip(c, 0, 1)
+    truth = lut_continuous(cc[..., 0], cc[..., 1], cc[..., 2])
+    ref = trilinear(table, c)
+    e_table = ref - truth
+    e_filter = got - ref
+    e_total = got - truth
+
+    def stat(e, name):
+        d = np.abs(e)
+        print(f'  {name:8s} max {d.max():.3e} rms {np.sqrt((d * d).mean()):.3e}')
+
+    print('error budget (16F hardware sample against the continuous LUT):')
+    stat(e_table, 'table')
+    stat(e_filter, 'filter')
+    stat(e_total, 'total')
+    stat(e_table + e_filter, 'linear')
+    stat(np.sign(e_table) * np.sqrt(e_table ** 2 + e_filter ** 2), 'quadrature')
+    print(f'  correlation of the two components: {np.corrcoef(e_table.ravel(), e_filter.ravel())[0, 1]:.3f}')
 
 
 if __name__ == '__main__':
@@ -528,3 +570,4 @@ if __name__ == '__main__':
         value_precision()
         grid_family()
         p5c_direction()
+        error_budget()
