@@ -381,6 +381,75 @@ def grid_family(folder=None, stride=8):
     print('one-ulp mismatch rate by |value|: ' + '  '.join(row))
 
 
+def p5c_direction(folder=None, stride=8):
+    """Separate the pre-rounding offset by predicting the mismatch direction.
+
+    The output G is fp16(y), so the mismatch against fp16(R) means y differs
+    from R by enough to cross a rounding boundary. A model that reproduces the
+    direction of (G - R) at those points explains the offset, even when its
+    own max error is not smaller. E|delta| per magnitude bin follows from the
+    mismatch rate times the fp16 ulp.
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('P5c: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    got = np.memmap(path / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    half = np.fromfile(path / 'table16.bin', dtype=np.uint16).view(np.float16).astype(np.float64)
+    table = half.reshape(SIZE, SIZE, SIZE, 4)
+    t = np.clip(c, 0, 1) * (SIZE - 1)
+    lo = np.floor(t).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t - lo
+    offsets = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1)]
+    corners = np.stack([table[np.minimum(lo[..., 2] + k, SIZE - 1), np.minimum(lo[..., 1] + j, SIZE - 1),
+                              np.minimum(lo[..., 0] + i, SIZE - 1), :3] for i, j, k in offsets])
+
+    def combine(cn, frac, half_steps=False, order=(0, 1, 2)):
+        cn = list(cn)
+        index = {o: p for p, o in enumerate(offsets)}
+        for axis in order:
+            for o in list(index):
+                if o[axis]:
+                    continue
+                other = tuple(1 if d == axis else o[d] for d in range(3))
+                a, b = cn[index[o]], cn[index[other]]
+                r = a + (b - a) * frac[..., axis, None]
+                if half_steps:
+                    r = np.float16(r).astype(np.float64)
+                cn[index[o]] = r
+        return cn[index[(0, 0, 0)]]
+
+    ref = combine(corners, f)
+    mismatch = np.float16(ref).astype(np.float64) != got
+    print(f'P5c: mismatch fraction {mismatch.mean():.3f}')
+    models = {}
+    for bits in range(6, 13):
+        models[f'weights {bits}bit'] = (np.round(f * (1 << bits)) / (1 << bits), False, (0, 1, 2))
+    models['weights 8bit trunc'] = (np.floor(f * 256) / 256, False, (0, 1, 2))
+    models['half steps'] = (f, True, (0, 1, 2))
+    models['half steps order zyx'] = (f, True, (2, 1, 0))
+    for name, (frac, half_steps, order) in models.items():
+        m = combine(corners, frac, half_steps, order)
+        agree = np.mean(np.sign(m - ref)[mismatch] == np.sign(got - ref)[mismatch])
+        match = np.mean(np.float16(m).astype(np.float64) == got)
+        print(f'  {name:22s} fp16 match {match:.3f}, direction agreement {agree:.3f}')
+    # E|delta| per magnitude bin: mismatch rate times the fp16 ulp of R.
+    _, e = np.frexp(np.abs(ref))
+    ulp = 2.0 ** (e - 11)
+    mag = np.abs(ref)
+    edges = [0, .125, .25, .5, 1]
+    for a, b in zip(edges[:-1], edges[1:]):
+        m = (mag >= a) & (mag < b)
+        if not m.any():
+            continue
+        print(f'  |value| in [{a},{b}): mismatch {mismatch[m].mean():.2f}, '
+              f'mean ulp {ulp[m].mean():.2e}, E|delta| ~ {mismatch[m].mean() * ulp[m].mean():.2e}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -391,3 +460,4 @@ if __name__ == '__main__':
         axis_decomposition()
         value_precision()
         grid_family()
+        p5c_direction()
