@@ -615,6 +615,78 @@ def p5e_boundary(folder=None, stride=8):
     print(f'  the 9-bit model moves toward the boundary in {side9.mean():.3f} of the mismatches')
 
 
+def p8_family(folder=None, stride=8):
+    """The same model family on the RGBA8 sampling path.
+
+    The 16F path returns fp16 quantized values. The RGBA8 path does not, so
+    this checks first whether its output sits on a fixed point grid, then
+    sweeps the weight precision and the accumulator width against the fp64
+    trilinear of the same table.
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'lut8.bin').exists():
+        print('P8: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    got = np.memmap(path / 'lut8.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    table = np.fromfile(path / 'table8.bin', dtype=np.uint8).astype(np.float64).reshape(SIZE, SIZE, SIZE, 4) / 255.
+    t = np.clip(c, 0, 1) * (SIZE - 1)
+    lo = np.floor(t).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t - lo
+    offsets = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1)]
+    corners = np.stack([table[np.minimum(lo[..., 2] + k, SIZE - 1), np.minimum(lo[..., 1] + j, SIZE - 1),
+                              np.minimum(lo[..., 0] + i, SIZE - 1), :3] for i, j, k in offsets])
+
+    def combine(cn, frac, acc_bits=None):
+        cn = list(cn)
+        index = {o: p for p, o in enumerate(offsets)}
+        for axis in (0, 1, 2):
+            for o in list(index):
+                if o[axis]:
+                    continue
+                other = tuple(1 if d == axis else o[d] for d in range(3))
+                r = cn[index[o]] + (cn[index[other]] - cn[index[o]]) * frac[..., axis, None]
+                if acc_bits:
+                    r = np.round(r * (1 << acc_bits)) / (1 << acc_bits)
+                cn[index[o]] = r
+        return cn[index[(0, 0, 0)]]
+
+    ref = combine(corners, f)
+    d = np.abs(ref - got)
+    print(f'P8: exact fp64 trilinear vs GPU: max {d.max():.3e} rms {np.sqrt((d * d).mean()):.3e}')
+    print('  output on a fixed point grid (fraction of components):')
+    for m in (8, 10, 12, 14, 16, 18, 20, 24):
+        q = got * (1 << m)
+        print(f'    {m:2d} bits: {np.mean(q == np.round(q)):.3f}')
+    print('  weight precision (max / rms):')
+    best = None
+    for bits in range(6, 13):
+        for mode, frac in [('round', np.round(f * (1 << bits)) / (1 << bits)),
+                           ('trunc', np.floor(f * (1 << bits)) / (1 << bits))]:
+            e = np.abs(combine(corners, frac) - got)
+            stat = (float(np.sqrt((e * e).mean())), float(e.max()))
+            if best is None or stat[0] < best[0][0]:
+                best = (stat, f'{bits}bit {mode}')
+            print(f'    {bits:2d}bit {mode}: {stat[1]:.3e} / {stat[0]:.3e}')
+    print(f'  best weights: {best[1]} rms {best[0][0]:.3e} max {best[0][1]:.3e}')
+    print('  accumulator width on the exact weights (max / rms):')
+    for k in (10, 12, 14, 16, 18, 20, 24):
+        e = np.abs(combine(corners, f, acc_bits=k) - got)
+        print(f'    {k:2d} bits: {e.max():.3e} / {np.sqrt((e * e).mean()):.3e}')
+    print('  joint: 8bit round weights with an accumulator (max / rms):')
+    best = None
+    for k in range(10, 25, 2):
+        e = np.abs(combine(corners, np.round(f * 256) / 256, acc_bits=k) - got)
+        stat = (float(np.sqrt((e * e).mean())), float(e.max()))
+        if best is None or stat[0] < best[0][0]:
+            best = (stat, k)
+        print(f'    {k:2d} bits: {stat[1]:.3e} / {stat[0]:.3e}')
+    print(f'  best joint: accumulator {best[1]} bits rms {best[0][0]:.3e} max {best[0][1]:.3e}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -628,3 +700,4 @@ if __name__ == '__main__':
         p5c_direction()
         error_budget()
         p5e_boundary()
+        p8_family()
