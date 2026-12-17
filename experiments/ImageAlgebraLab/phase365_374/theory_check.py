@@ -687,10 +687,52 @@ def p8_family(folder=None, stride=8):
     print(f'  best joint: accumulator {best[1]} bits rms {best[0][0]:.3e} max {best[0][1]:.3e}')
 
 
+def p5b_design():
+    """Design of the controlled LUT cases and their discriminating power.
+
+    An impulse table (one texel set to 1, all others 0) makes the GPU output
+    equal the weight of that corner. Eight impulses recover all eight weights.
+    This computes how far the candidate weight models are apart, in units of
+    the fp16 output ulp, to show which models the experiment can separate.
+    """
+    n = 4000
+    i = np.arange(n)
+    f = np.stack([(i * 0.6180339887) % 1, (i * 0.7548776662) % 1, (i * 0.5698402910) % 1], -1)
+
+    def weights(bits, independent):
+        w1 = np.round(f * (1 << bits)) / (1 << bits)
+        w0 = np.round((1 - f) * (1 << bits)) / (1 << bits) if independent else 1 - w1
+        return w0, w1
+
+    base = weights(8, False)
+    models = {f'{b}bit{" indep" if i else ""}': weights(b, i)
+              for b in (7, 8, 9) for i in (False, True)}
+    print('P5b design: impulse table recovers the weights directly.')
+    print('  corner weight difference against the 8bit normalised model,')
+    print('  median fp16 ulp (detectable if > 0.5), and the weight sum defect:')
+    for name, (w0, w1) in models.items():
+        if name == '8bit':
+            continue
+        diffs = []
+        for idx in range(8):
+            wt = np.ones(n)
+            wb = np.ones(n)
+            for axis in range(3):
+                wt = wt * (w1 if (idx >> axis) & 1 else w0)[:, axis]
+                wb = wb * (base[1] if (idx >> axis) & 1 else base[0])[:, axis]
+            ulp = 2.0 ** (np.frexp(np.abs(wb))[1] - 11)
+            diffs.append(np.abs(wt - wb) / ulp)
+        d = np.concatenate(diffs)
+        defect = np.abs((w0 + w1).prod(-1) - 1)
+        print(f'    {name:10s} median {np.median(d):5.2f}  frac>0.5ulp {np.mean(d > 0.5):.3f}  '
+              f'mean |sum-1| {defect.mean():.2e}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
     cost_model()
+    p5b_design()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
