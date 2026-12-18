@@ -1382,6 +1382,101 @@ def filter_families():
           f'max diff {np.abs(o_st - o_pm).max():.2f}')
 
 
+def resampling_ops():
+    """Geometric resampling: one gather, but the filter choice changes error.
+
+    A warp costs one dependent read per output pixel whatever the filter, so
+    its memory class is the same as a LUT fetch. Nearest/bilinear/bicubic and
+    prefiltered downscaling are compared against the analytic function.
+    """
+    n = 256
+    y, x = np.mgrid[0:n, 0:n]
+    X = (x + 0.5) / n
+    Y = (y + 0.5) / n
+
+    def f(a, b):
+        return np.sin(2 * np.pi * a) * np.cos(3 * np.pi * b) + 0.3 * np.sin(6 * np.pi * (a + b))
+
+    img = f(X, Y)
+
+    def sample(img, xc, yc, mode):
+        n = img.shape[0]
+        u = xc * n - 0.5
+        v = yc * n - 0.5
+
+        def at(i, j):
+            return img[np.clip(j, 0, n - 1), np.clip(i, 0, n - 1)]
+        i0 = np.floor(u).astype(int)
+        j0 = np.floor(v).astype(int)
+        fu, fv = u - i0, v - j0
+        if mode == 'nearest':
+            return at(np.floor(u + 0.5).astype(int), np.floor(v + 0.5).astype(int))
+        if mode == 'bilinear':
+            return (at(i0, j0) * (1 - fu) * (1 - fv) + at(i0 + 1, j0) * fu * (1 - fv) +
+                    at(i0, j0 + 1) * (1 - fu) * fv + at(i0 + 1, j0 + 1) * fu * fv)
+
+        def w(t):
+            t = np.abs(t)
+            return np.where(t <= 1, 1.5 * t ** 3 - 2.5 * t ** 2 + 1,
+                            np.where(t < 2, -0.5 * t ** 3 + 2.5 * t ** 2 - 4 * t + 2, 0))
+        out = np.zeros_like(u)
+        for dj in range(-1, 3):
+            for di in range(-1, 3):
+                out += w(u - (i0 + di)) * w(v - (j0 + dj)) * at(i0 + di, j0 + dj)
+        return out
+
+    th = np.deg2rad(20.0)
+    s = 1.3
+    cx = (x + 0.5) / n - 0.5
+    cy = (y + 0.5) / n - 0.5
+    sx = (np.cos(th) * cx + np.sin(th) * cy) / s + 0.5
+    sy = (-np.sin(th) * cx + np.cos(th) * cy) / s + 0.5
+    exact = f(sx, sy)
+    inside = (sx >= 0) & (sx <= 1) & (sy >= 0) & (sy <= 1)
+    print('geometric warp (rotate 20 deg, scale 1.3), error vs exact:')
+    for mode in ('nearest', 'bilinear', 'bicubic'):
+        e = np.abs(sample(img, sx, sy, mode) - exact)[inside]
+        print(f'  {mode:8s} max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+
+    # 4x downscale: compare with the exact target-pixel integral (16x supersample).
+    m = n // 4
+    sub = (np.arange(16) + 0.5) / 16 * 4
+    ideal = np.zeros((m, m))
+    for a in sub:
+        for b in sub:
+            gx = (np.arange(m)[None, :] * 4 + b) / n
+            gy = (np.arange(m)[:, None] * 4 + a) / n
+            ideal += f(gx, gy)
+    ideal /= 16 * 16
+    U = (np.arange(m) + 0.5) * 4 - 0.5  # block centre in source index units
+    xs = np.arange(-8, 9)
+    gauss = np.exp(-xs ** 2 / (2 * 2.0 ** 2))
+    gauss /= gauss.sum()
+    for name in ('point', 'bilinear', 'box 4x4', 'gauss s=2'):
+        out = np.zeros((m, m))
+        for j in range(m):
+            for i in range(m):
+                uu, vv = U[i], U[j]
+                if name == 'point':
+                    out[j, i] = img[int(np.floor(vv + 0.5)), int(np.floor(uu + 0.5))]
+                elif name == 'bilinear':
+                    i0, j0 = int(np.floor(uu)), int(np.floor(vv))
+                    fu, fv = uu - i0, vv - j0
+                    out[j, i] = (img[j0, i0] * (1 - fu) * (1 - fv) + img[j0, i0 + 1] * fu * (1 - fv) +
+                                 img[j0 + 1, i0] * (1 - fu) * fv + img[j0 + 1, i0 + 1] * fu * fv)
+                elif name == 'box 4x4':
+                    out[j, i] = img[j * 4:j * 4 + 4, i * 4:i * 4 + 4].mean()
+                else:
+                    acc = 0.0
+                    for dj, wv in zip(range(-8, 9), gauss):
+                        for di, wu in zip(range(-8, 9), gauss):
+                            acc += wv * wu * img[np.clip(j * 4 + 2 + dj, 0, n - 1),
+                                                np.clip(i * 4 + 2 + di, 0, n - 1)]
+                    out[j, i] = acc
+        e = np.abs(out - ideal)
+        print(f'  downscale 4x {name:9s}: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -1394,6 +1489,7 @@ if __name__ == '__main__':
     separable_blur()
     precision_chain()
     filter_families()
+    resampling_ops()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
