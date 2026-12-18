@@ -1133,6 +1133,12 @@ def p5b_weights(folder=None, stride=8):
     qok = (qlo < qhi).reshape(interior.shape)
     lines.append(f'  y weight: some real q fits a half-up product at '
                  f'{np.mean(qok[interior]):.6f} of interior pixels')
+    ygrid = []
+    for bits in range(8, 17):
+        step = 2.0 ** -(bits - 8)
+        fits = (np.ceil(qlo / step) * step < qhi) & (qlo < qhi)
+        ygrid.append(f'{bits}:{np.mean(fits[interior.ravel()]):.4f}')
+    lines.append('  y weight grid (bits: interior coverage) ' + ' '.join(ygrid))
 
     # Largest-remainder normalisation of the eight real axis products.
     prod = np.empty((2, 2, 2) + C.shape[2:])
@@ -1299,7 +1305,8 @@ def p5b_full(folder=None, rows=128):
                 hu = float(np.nextafter(np.float16(val), np.float16(np.inf)))
                 recs.append((ch, val, float(hp[rr, cc, ch]), hu - hf,
                              float(out[rr, cc, ch]) - 0.5 * (hf + hu),
-                             float(c[rr, cc, 0]), float(c[rr, cc, 1]), float(c[rr, cc, 2])))
+                             float(c[rr, cc, 0]), float(c[rr, cc, 1]), float(c[rr, cc, 2]),
+                             y0 + rr, cc))
                 rec_k.append(K[:, :, :, rr, cc].reshape(8) / 256.0)
                 rec_v.append([film_table[np.minimum(lo[rr, cc, 2] + l, size - 1),
                                         np.minimum(lo[rr, cc, 1] + j, size - 1),
@@ -1325,6 +1332,27 @@ def p5b_full(folder=None, rows=128):
               f'max {delta.max():.3e}; exact ties {int((delta == 0).sum())}')
         for ax, nm in enumerate('xyz'):
             print(f'    c_{nm} range {a[:, 5 + ax].min():.4f}..{a[:, 5 + ax].max():.4f}')
+        rows = a[:, 8].astype(int)
+        cols = a[:, 9].astype(int)
+        pixels = len(set(zip(rows.tolist(), cols.tolist())))
+        print(f'    unique pixels {pixels} of {len(rows)} components; '
+              f'unique rows {len(np.unique(rows))}, cols {len(np.unique(cols))}')
+        for nm, vv in (('row', rows), ('col', cols)):
+            vals, cnts = np.unique(vv, return_counts=True)
+            top = np.argsort(cnts)[::-1][:5]
+            print(f'    top {nm}s ' + ' '.join(f'{int(vals[t])}:{int(cnts[t])}' for t in top))
+        tiles = (rows // 64) * 100 + cols // 64
+        vals, cnts = np.unique(tiles, return_counts=True)
+        top = np.argsort(cnts)[::-1][:5]
+        print(f'    occupied 64x64 tiles {len(vals)}; top ' +
+              ' '.join(f'{int(vals[t])}:{int(cnts[t])}' for t in top))
+        for ax, nm in enumerate('xyz'):
+            vals, cnts = np.unique(a[:, 5 + ax], return_counts=True)
+            top = np.argsort(cnts)[::-1][:3]
+            print(f'    unique c_{nm} {len(vals)}; top ' +
+                  ' '.join(f'{float(vals[t]):.6f}:{int(cnts[t])}' for t in top))
+        trip = len(set(zip(a[:, 5].tolist(), a[:, 6].tolist(), a[:, 7].tolist())))
+        print(f'    unique (c_x,c_y,c_z) triples {trip}')
         # All 8! fp32 accumulation orders on the residual terms.
         terms = (np.stack(rec_k).astype(np.float32) * np.stack(rec_v).astype(np.float32)).astype(np.float32)
         mid = np.array(rec_mid)
