@@ -1231,6 +1231,9 @@ def p5b_full(folder=None, rows=128):
     nonfinite = 0
     ksum_bad = 0
     recs = []
+    rec_k = []
+    rec_v = []
+    rec_mid = []
     ties = {n: 0 for n in names}
     tie_up = {n: 0 for n in names}
     for y0 in range(0, h, rows):
@@ -1297,6 +1300,12 @@ def p5b_full(folder=None, rows=128):
                 recs.append((ch, val, float(hp[rr, cc, ch]), hu - hf,
                              float(out[rr, cc, ch]) - 0.5 * (hf + hu),
                              float(c[rr, cc, 0]), float(c[rr, cc, 1]), float(c[rr, cc, 2])))
+                rec_k.append(K[:, :, :, rr, cc].reshape(8) / 256.0)
+                rec_v.append([film_table[np.minimum(lo[rr, cc, 2] + l, size - 1),
+                                        np.minimum(lo[rr, cc, 1] + j, size - 1),
+                                        np.minimum(lo[rr, cc, 0] + i, size - 1), ch]
+                              for i, j, l in offsets])
+                rec_mid.append(0.5 * (hf + hu))
     print(f'P5b full resolution ({folder.name}, all {h}x{w} pixels):')
     print(f'  K sum != 256 pixels: {ksum_bad}; alpha changed: {alpha_bad}; nonfinite: {nonfinite}')
     for n in names:
@@ -1316,6 +1325,24 @@ def p5b_full(folder=None, rows=128):
               f'max {delta.max():.3e}; exact ties {int((delta == 0).sum())}')
         for ax, nm in enumerate('xyz'):
             print(f'    c_{nm} range {a[:, 5 + ax].min():.4f}..{a[:, 5 + ax].max():.4f}')
+        # All 8! fp32 accumulation orders on the residual terms.
+        terms = (np.stack(rec_k).astype(np.float32) * np.stack(rec_v).astype(np.float32)).astype(np.float32)
+        mid = np.array(rec_mid)
+        ref = terms.astype(np.float64).sum(axis=1)
+        from itertools import permutations
+        perms = np.array(list(permutations(range(8))), dtype=np.int64)
+        anyflip = np.zeros(terms.shape[0], dtype=bool)
+        maxdev = 0.0
+        for s0 in range(0, len(perms), 2000):
+            pp = perms[s0:s0 + 2000]
+            acc = terms[:, pp[:, 0]].copy()
+            for step in range(1, 8):
+                acc = (acc + terms[:, pp[:, step]]).astype(np.float32)
+            maxdev = max(maxdev, float(np.abs(acc.astype(np.float64) - ref[:, None]).max()))
+            anyflip |= (acc.astype(np.float64) < mid[:, None]).any(axis=1)
+        print(f'    all 8! fp32 accumulation orders: max |sum-fp64| {maxdev:.3e}; '
+              f'components pushed below midpoint {int(anyflip.sum())} of {terms.shape[0]} '
+              f'(fp64 gap to midpoint min {delta.min():.3e})')
 
 
 def p2_two_level():
