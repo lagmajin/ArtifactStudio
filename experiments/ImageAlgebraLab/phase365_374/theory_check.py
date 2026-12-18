@@ -13,6 +13,22 @@ from reference import trilinear, tetrahedral, table32, lut_continuous, SIZE
 DUMP = Path(__file__).resolve().parents[3] / 'output/ImageAlgebraLab/phase365_374'
 
 
+def _halton(n, base):
+    out = np.zeros(n)
+    for i in range(n):
+        f, r, j = 1.0, 0.0, i + 1
+        while j > 0:
+            f /= base
+            r += f * (j % base)
+            j //= base
+        out[i] = r
+    return out
+
+
+def _sample_points(n=20000):
+    return np.stack([_halton(n, 2), _halton(n, 3), _halton(n, 5)], -1)
+
+
 def mixed_term():
     """Trilinear reproduces multilinear functions exactly, tetrahedral does not."""
     n = 2
@@ -1089,11 +1105,101 @@ def p5b_weights(folder=None, stride=8):
     print('\n'.join(lines))
 
 
+def p2_two_level():
+    """Two-level LUT (coarse + residual): does the residual compress?
+
+    Both levels are uniform n^3 RGBA16F tables in the hardware layout, so each
+    is sampled with reference.trilinear. The coarse table holds the 33^3 LUT
+    interpolated at its grid points; the residual table holds the difference
+    between the 33^3 LUT and the coarse reconstruction at its grid points.
+    Storage is n^3 * 8 bytes per level and each level costs one read.
+    """
+    pts = _sample_points()
+    truth = lut_continuous(pts[..., 0], pts[..., 1], pts[..., 2])
+    table = table32()[..., :3]
+
+    def grid(k):
+        u = np.arange(k) / (k - 1)
+        b, g, r = np.meshgrid(u, u, u, indexing='ij')
+        return np.stack([r, g, b], -1).reshape(-1, 3)
+
+    print('P2 two-level LUT (Halton 20000, 16F storage n^3*8 B):')
+    for k in (9, 16, 17, 20, 33):
+        vals = trilinear(table, grid(k)).reshape(k, k, k, 3)
+        e = trilinear(vals, pts) - truth
+        print(f'  single n={k:2d} {k ** 3 * 8:7d} B max {np.abs(e).max():.3e} '
+              f'rms {np.sqrt((e * e).mean()):.3e}')
+    for kc, kr in ((15, 9), (15, 15), (17, 15), (15, 33), (9, 17), (9, 33)):
+        coarse_tab = trilinear(table, grid(kc)).reshape(kc, kc, kc, 3)
+        res_tab = (trilinear(table, grid(kr)).reshape(kr, kr, kr, 3) -
+                   trilinear(coarse_tab, grid(kr)).reshape(kr, kr, kr, 3))
+        e = trilinear(coarse_tab, pts) + trilinear(res_tab, pts) - truth
+        print(f'  coarse {kc:2d} + residual {kr:2d} {kc ** 3 * 8 + kr ** 3 * 8:7d} B '
+              f'max {np.abs(e).max():.3e} rms {np.sqrt((e * e).mean()):.3e}')
+
+
+def p3_gather():
+    """Tetrahedral corners vs Gather4: a 3D lookup needs two gathers.
+
+    Gather4 fetches a 2x2 footprint from a 2D texture. The eight corners of a
+    3D cell live in two z slices, and tetrahedral interpolation always uses
+    corners from both slices (000 and 111), so one 2D gather cannot cover its
+    four corners while two gathers (one per slice) can. The function counts
+    the tetrahedral corners per slice and checks that the four-read result is
+    numerically as good as the eight-read trilinear on the 33^3 LUT.
+    """
+    pts = _sample_points()
+    table = table32()
+    f = np.clip(pts, 0, 1) * (SIZE - 1)
+    fr = f - np.floor(f)
+    order = np.argsort(-fr, axis=-1)
+    a1, a2 = order[..., 0], order[..., 1]
+    # z of the four tetrahedral corners: 000, 111, one flip of a1, flips a1+a2.
+    nz1 = 1 + (a1 == 2).astype(np.int64) + ((a1 == 2) | (a2 == 2)).astype(np.int64)
+    dist = {int(v): int((nz1 == v).sum()) for v in np.unique(nz1)}
+    tri = trilinear(table, pts)
+    tet = tetrahedral(table, pts)
+    exact = lut_continuous(pts[..., 0], pts[..., 1], pts[..., 2])
+    print('P3 Gather4 for tetrahedral (3D LUT):')
+    print(f'  corners in the upper z slice: {dist} (max {int(nz1.max())}; both slices always used)')
+    print(f'  minimum gathers for a 3D cell: 2 (one 2x2 footprint per z slice); '
+          f'Texture3D has no Gather4')
+    print(f'  2 gathers return 8 texels (vs 4 manual tetrahedral loads): the saving is '
+          f'instruction count, not fetched data')
+    print(f'  tetrahedral 4 reads vs trilinear 8 on the film LUT: max |tet-tri| '
+          f'{np.abs(tet - tri).max():.3e} (the LUT is additively separable, so this '
+          f'cannot discriminate); max err vs truth {np.abs(tet - exact).max():.3e} vs '
+          f'{np.abs(tri - exact).max():.3e}')
+    u = np.arange(SIZE) / (SIZE - 1)
+    bb, gg, rr = np.meshgrid(u, u, u, indexing='ij')
+    tab = np.ones((SIZE, SIZE, SIZE, 4))
+    tab[..., 0] = rr * gg * bb
+    ex = pts[..., 0] * pts[..., 1] * pts[..., 2]
+    print(f'  non-separable xyz: trilinear max '
+          f'{np.abs(trilinear(tab, pts)[..., 0] - ex).max():.3e}, tetrahedral max '
+          f'{np.abs(tetrahedral(tab, pts)[..., 0] - ex).max():.3e}')
+
+
+def p4_capacity():
+    """Exact 16F/32F capacity limits for groupshared and constant buffers."""
+    print('P4 storage limits (exact):')
+    for name, cap in (('groupshared', 32 * 1024), ('cbuffer', 64 * 1024)):
+        for fmt, bpt in (('RGBA16F', 8), ('RGBA32F', 16)):
+            n = 1
+            while (n + 1) ** 3 * bpt <= cap:
+                n += 1
+            print(f'  {name:11s} {fmt}: max n={n:2d} ({n ** 3 * bpt} B of {cap} B)')
+    print(f'  1D curve 1024 x RGBA32F in cbuffer: {1024 * 16} B of {64 * 1024} B')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
     cost_model()
     p5b_design()
+    p2_two_level()
+    p3_gather()
+    p4_capacity()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
