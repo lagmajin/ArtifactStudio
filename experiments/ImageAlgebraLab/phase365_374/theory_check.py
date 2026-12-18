@@ -1137,6 +1137,30 @@ def p2_two_level():
         print(f'  coarse {kc:2d} + residual {kr:2d} {kc ** 3 * 8 + kr ** 3 * 8:7d} B '
               f'max {np.abs(e).max():.3e} rms {np.sqrt((e * e).mean()):.3e}')
 
+    def rank_energy(field, rank):
+        tab = np.stack([field] * 3, -1)
+        coarse = trilinear(tab, grid(15)).reshape(15, 15, 15, 3)
+        res = tab - trilinear(coarse, grid(SIZE)).reshape(SIZE, SIZE, SIZE, 3)
+        out = []
+        for mode in range(3):
+            m = np.moveaxis(res[..., 0], mode, 0).reshape(SIZE, -1)
+            sv = np.linalg.svd(m, compute_uv=False)
+            out.append(np.cumsum(sv ** 2)[rank - 1] / np.sum(sv ** 2))
+        return min(out)
+
+    u = np.arange(SIZE) / (SIZE - 1)
+    bb, gg, rr = np.meshgrid(u, u, u, indexing='ij')
+
+    def sm(v):
+        v = np.clip(v, 0, 1)
+        return np.where(v < 0.5, 2 * v * v, 1 - 2 * (1 - v) * (1 - v))
+
+    film = lut_continuous(rr, gg, bb)[..., 0]
+    generic = sm(rr) * sm(gg + 0.3 * bb) + 0.5 * sm(gg) * sm(bb)
+    for rank in (1, 2, 4):
+        print(f'  residual (coarse 15) rank-{rank} energy, min over modes: '
+              f'film {rank_energy(film, rank):.4f}, generic {rank_energy(generic, rank):.4f}')
+
 
 def p3_gather():
     """Tetrahedral corners vs Gather4: a 3D lookup needs two gathers.
