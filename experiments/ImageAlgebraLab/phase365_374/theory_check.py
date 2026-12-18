@@ -1608,6 +1608,51 @@ def storage_formats():
               f'PSNR {10 * np.log10(1 / mse):.1f} dB')
 
 
+def temporal_ops():
+    """Temporal kernels for sequences and accumulation precision.
+
+    Motion blur / temporal denoise are 1D convolutions along time: the box
+    kernel has large frequency sidelobes, a tent or Gaussian decays faster.
+    Averaging many frames is then checked in fp16 and fp32 against fp64.
+    """
+    n = 9
+    xs = np.arange(n) - (n - 1) / 2
+    kernels = {'box': np.ones(n), 'tent': (n + 1) / 2 - np.abs(xs),
+               'gauss s=2': np.exp(-xs ** 2 / (2 * 2.0 ** 2))}
+    w = np.linspace(0, np.pi, 8192)
+    print('temporal kernels of length 9 (normalised frequency response):')
+    for name, k in kernels.items():
+        k = k / k.sum()
+        H = np.abs(np.exp(-1j * np.outer(w, np.arange(n))) @ k)
+        z = np.where(H < 1e-3)[0]
+        fz = w[z[0]] / np.pi if z.size else np.nan
+        side = H[z[0]:].max() if z.size else H.max()
+        half = w[np.where(H < 0.5)[0][0]] / np.pi
+        print(f'  {name:9s} H(pi) {H[-1]:.4f} half-cutoff {half:.3f}pi '
+              f'first zero {fz:.3f}pi max sidelobe {side:.4f}')
+
+    m = 64
+    y, x = np.mgrid[0:m, 0:m]
+
+    def frame(k, total):
+        return (0.5 + 0.4 * np.sin(2 * np.pi * (x / m + k / total)) *
+                np.cos(2 * np.pi * (y / m - k / (total + 7))) + 0.01 * np.sin(k * 0.7))
+
+    def mean_seq(frames, dt):
+        acc = np.zeros_like(frames[0], dtype=dt)
+        for k, fr in enumerate(frames, 1):
+            acc = (acc * (k - 1) + fr.astype(dt)) / np.array(k, dtype=dt)
+        return acc.astype(np.float64)
+
+    print('sequential frame average vs fp64:')
+    for total in (16, 64, 256):
+        frames = [frame(k, total) for k in range(total)]
+        ref = np.mean(np.stack(frames), axis=0)
+        for name, dt in (('fp16', np.float16), ('fp32', np.float32)):
+            e = np.abs(mean_seq(frames, dt) - ref)
+            print(f'  N={total:3d} {name}: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -1623,6 +1668,7 @@ if __name__ == '__main__':
     resampling_ops()
     color_spaces()
     storage_formats()
+    temporal_ops()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
