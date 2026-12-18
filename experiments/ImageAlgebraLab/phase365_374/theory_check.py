@@ -1354,7 +1354,9 @@ def p5b_full(folder=None, rows=128):
         trip = len(set(zip(a[:, 5].tolist(), a[:, 6].tolist(), a[:, 7].tolist())))
         print(f'    unique (c_x,c_y,c_z) triples {trip}')
         # All 8! fp32 accumulation orders on the residual terms.
-        terms = (np.stack(rec_k).astype(np.float32) * np.stack(rec_v).astype(np.float32)).astype(np.float32)
+        Ks = np.stack(rec_k).astype(np.float32)
+        Vs = np.stack(rec_v).astype(np.float32)
+        terms = (Ks * Vs).astype(np.float32)
         mid = np.array(rec_mid)
         ref = terms.astype(np.float64).sum(axis=1)
         from itertools import permutations
@@ -1371,6 +1373,45 @@ def p5b_full(folder=None, rows=128):
         print(f'    all 8! fp32 accumulation orders: max |sum-fp64| {maxdev:.3e}; '
               f'components pushed below midpoint {int(anyflip.sum())} of {terms.shape[0]} '
               f'(fp64 gap to midpoint min {delta.min():.3e})')
+        # Required axis-weight correction, in 8-bit weight units.
+        idx = np.array(offsets)
+        fr = (a[:, 5:8] * 32.0)
+        fr = (fr - np.floor(fr)) / 256.0
+        G = np.zeros((terms.shape[0], 3))
+        for ax in range(3):
+            fac = np.where(idx[:, ax] == 1, 1.0, -1.0)
+            base = np.ones((terms.shape[0], 8))
+            for o in range(3):
+                if o != ax:
+                    base *= np.where(idx[:, o] == 1, fr[:, o][:, None], 1 - fr[:, o][:, None])
+            G[:, ax] = ((fac[None, :] * base / 256.0) * Vs).sum(axis=1)
+        req = -delta[:, None] / np.where(G == 0, np.nan, G)
+        for ax, nm in enumerate('xyz'):
+            okax = np.abs(req[:, ax]) <= 0.5
+            print(f'    axis {nm}: |delta| <= 0.5 feasible for {int(okax.sum())}/{len(req)}; '
+                  f'median |delta| {np.nanmedian(np.abs(req[okax, ax])):.4f} (8bit units)')
+        groups = {}
+        for i, t in enumerate(map(tuple, np.round(a[:, 5:8], 6))):
+            groups.setdefault(t, []).append(i)
+        groups = [v for v in groups.values() if len(v) > 1]
+        inter_ok = 0
+        for grp in groups:
+            okany = False
+            for ax in range(3):
+                qlo_a, qhi_a = -0.5, 0.5
+                for i in grp:
+                    if G[i, ax] == 0:
+                        continue
+                    b = -delta[i] / G[i, ax]
+                    if G[i, ax] < 0:
+                        qlo_a = max(qlo_a, b)
+                    else:
+                        qhi_a = min(qhi_a, b)
+                if qlo_a < qhi_a:
+                    okany = True
+            inter_ok += okany
+        print(f'    shared-c groups with m>1: {len(groups)}; one axis correction satisfies all '
+              f'members: {inter_ok}')
 
 
 def p2_two_level():
