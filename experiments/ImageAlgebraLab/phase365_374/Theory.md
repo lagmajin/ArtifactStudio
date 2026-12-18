@@ -363,6 +363,7 @@ P2・P4 は数値で棄却、P3 は 3D では 2 gather が必要という構造�
 |処理の族|アクセス|記憶クラス|費用・精度の帰結|
 |---|---|---|---|
 |grade・色相回転・彩度・行列|pointwise|ALU|融合段末尾なら 0（測定済み 0.011 ms）。3D LUT 化は過剰（下記 rank）|
+|色空間変換（sRGB↔線形↔OKLab）|pointwise|ALU|費用 0。結果は空間で変わる（下記）|
 |1D 曲線 LUT（gamma 等）|pointwise + 1 read|テクスチャ/cbuffer|依存読み出し 1 回。3D LUT にする理由はない（rank 1）|
 |3D LUT 色変換|pointwise + 1 filtered read|16F テクスチャ|+0.118 ms（4K）。出力は fp16 量子化 5.6e-4|
 |手動三線形／四面体|4〜8 loads|テクスチャ|+0.404／+0.219 ms。厳密経路|
@@ -400,6 +401,13 @@ P2・P4 は数値で棄却、P3 は 3D では 2 gather が必要という構造�
   nearest 3.71e-2、bilinear 6.44e-4、bicubic 4.53e-6。
   4×縮小の厳密な目標画素積分に対し、point 3.85e-2、bilinear 2.80e-3、4×4 box 2.02e-4、
   σ=2 ガウス 4.17e-2。**prefilter は目標画素の足跡に合わせる**必要があり、広いガウスは box より悪い。
+- **色空間**: 合成を sRGB で行うか線形で行うかで最大 1.44e-1（RMS 3.54e-2）、彩度は最大 2.87e-1
+  （RMS 1.65e-1）の差。8bit 量子化の OKLab ΔE は sRGB が最大 2.07e-3・RMS 9.24e-4、
+  線形 8bit は最大 5.47e-3・RMS 8.26e-4（最大は sRGB が良いが RMS は同程度）、
+  10bit 線形 1.87e-3／2.06e-4、12bit 線形 4.14e-4／5.12e-5。
+  hue 回転を RGB 行列で行うか OKLab で行うかは ΔE 最大 1.26e-1・RMS 4.92e-2 で、
+  OKLab の結果は -0.30..1.28 と値域外へ出るため gamut mapping が要る。
+  住み分け: **合成・grade は線形光、hue・彩度は知覚空間、保存・LUT は sRGB エンコード**。
 
 **まとめ.** 第5段として融合できるのは pointwise と（分離可能な）近傍の一部で、費用を決めるのは
 依存読み出しの回数。global reduction と scatter は別パスに分ける。精度は中間形式で決まり、

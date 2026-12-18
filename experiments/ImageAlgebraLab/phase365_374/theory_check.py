@@ -1477,6 +1477,68 @@ def resampling_ops():
         print(f'  downscale 4x {name:9s}: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
 
 
+def color_spaces():
+    """Where a colour op runs changes the result: sRGB vs linear vs OKLab.
+
+    Blending and saturation are compared in encoded sRGB and in linear light,
+    8/10/12-bit quantisation is measured as OKLab distance, and hue rotation
+    in RGB is compared with hue rotation in OKLab.
+    """
+    pts = _sample_points()
+
+    def s2l(v):
+        v = np.asarray(v, dtype=np.float64)
+        return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+    def l2s(v):
+        v = np.asarray(v, dtype=np.float64)
+        return np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 0) ** (1 / 2.4) - 0.055)
+
+    m1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929],
+                   [0.2119034982, 0.6806995451, 0.1073969566],
+                   [0.0883024619, 0.2817188376, 0.6299787005]])
+    m2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468],
+                   [1.9779984951, -2.4285922050, 0.4505937099],
+                   [0.0259040371, 0.7827717662, -0.8086757660]])
+
+    def oklab(c):
+        return np.cbrt(c @ m1.T) @ m2.T
+
+    def oklab_inv(lab):
+        return (lab @ np.linalg.inv(m2).T) ** 3 @ np.linalg.inv(m1).T
+
+    lum = np.array([0.2126, 0.7152, 0.0722])
+    naive = s2l(0.5 * (l2s(pts) + l2s(pts[::-1])))
+    correct = 0.5 * (pts + pts[::-1])
+    e = np.abs(naive - correct)
+    print(f'blend in sRGB vs linear: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+
+    def sat(v, s):
+        return lum + s * (v - lum)
+    e = np.abs(sat(pts, 0.5) - s2l(sat(l2s(pts), 0.5)))
+    print(f'saturation in sRGB vs linear: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+
+    for bits, space in ((8, 'sRGB'), (8, 'linear'), (10, 'linear'), (12, 'linear')):
+        q = 2 ** bits - 1
+        enc = l2s(pts) if space == 'sRGB' else pts
+        dec = s2l(np.round(enc * q) / q) if space == 'sRGB' else np.round(enc * q) / q
+        de = np.linalg.norm(oklab(dec) - oklab(pts), axis=-1)
+        print(f'{bits:2d}-bit {space:6s}: OKLab dE max {de.max():.2e} rms {np.sqrt((de * de).mean()):.2e}')
+
+    th = np.deg2rad(20.0)
+    m = np.array([[0.90, 0.10, 0.00], [0.05, 0.90, 0.05], [0.00, 0.10, 0.90]])
+    rgb_h = pts @ m.T
+    lab = oklab(pts)
+    ca, sa = np.cos(th), np.sin(th)
+    lab2 = lab.copy()
+    lab2[..., 1] = lab[..., 1] * ca - lab[..., 2] * sa
+    lab2[..., 2] = lab[..., 1] * sa + lab[..., 2] * ca
+    ok_h = oklab_inv(lab2)
+    de = np.linalg.norm(oklab(rgb_h) - oklab(ok_h), axis=-1)
+    print(f'hue rotation RGB vs OKLab: dE max {de.max():.2e} rms {np.sqrt((de * de).mean()):.2e}; '
+          f'OKLab result range {ok_h.min():.2f}..{ok_h.max():.2f} (needs gamut mapping)')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -1490,6 +1552,7 @@ if __name__ == '__main__':
     precision_chain()
     filter_families()
     resampling_ops()
+    color_spaces()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
