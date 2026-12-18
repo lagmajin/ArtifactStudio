@@ -106,3 +106,53 @@ $env:PATH="C:\Users\kukul\AppData\Local\Programs\Python\Python314;$env:VULKAN_SD
 & ./experiments/ImageAlgebraLab/phase365_374/build.ps1
 python -B experiments/ImageAlgebraLab/phase365_374/run.py
 ```
+
+## 追加評価 P5b: 制御 LUT による 16F フィルタ機序の分離（2026-12-18 実施）
+
+**目的と対象.** 既存の 4K ダンプで残った 16F ハードウェアフィルタの不一致 8% の機序を分離する。
+対象は同じ `FusedFifth.hlsl` の `STAGE5=3`（ハードウェア三線形、RGBA16F テーブル）1 経路のみ。
+対象外: 性能比較・8K・画像の見た目評価（数値機序の同定が目的であり、画質達成の主張はしない）。
+
+**比較対象.** 候補は 7/8/9bit 丸め重み＋fp16 出力のモデル。参照は
+- parity テーブル: パリティで選ばれるコーナー重みそのもの（全 8 種 `par0..par7`）
+- linear `T=(x,y,z)`: 理想三線形＝飽和入力
+- constant `T=0.25`: 厳密に 0.25
+- axisx/y/z: 1 軸のみ smoothstep した既知関数の fp64 三線形
+
+**評価素材と画像条件.** 既存 fixture 0（3840×2160、RGBA32F、premultiplied、乱数なし）。
+LUT は 33³ RGBA16F、入力はシェーダで [0,1] に飽和。出力は float32 `.bin`（`grade.bin` が入力、
+`ctl_<case>.bin` が出力、`ctl_<case>_table16.bin` が実テーブル）。各ケース 1 ダンプ、決定性は再実行で確認。
+
+**評価と合否.**
+- 数値合否: `p5b_predict` の予測（parity の 7-8bit 差 0.593〜0.866、8-9bit 差 0.541〜0.776、
+  linear の fp16 不一致 0.160、constant 厳密 0.25）に対し、実測が 7/8/9bit を分離できるか。
+- 棄却条件は `Theory.md` 第 5d 節の表（parity の 8bit 積から 0.5 ulp 超が 5% 超、linear が
+  重み量子化上限 6.1e-5 を超える、constant がずれる、特定軸のみ悪い）。
+- α は全ケースで入力から不変、非有限値 0 を確認。画質・時間安定性・性能の目視評価は
+  機序同定と無関係なためこの追加評価では適用外（既存の 4K 性能測定は変更しない）。
+
+**実行条件.** 本機のフォールバック環境（RTX 3060、D3D12、`out/build/x64-Debug-Agent`、
+VS 付属 clang-cl、Windows SDK dxc）で実行し、非標準環境として記録する。
+
+**実行結果（2026-12-18）.** フォールバック環境で 13 ケース（par0..par7、linear、constant、axisx/y/z）を実行した。
+標準環境（4070 Ti、`x64-Debug-Agent-Clang24SLOC`、Vulkan SDK）は本機にないため未実施。
+
+- parity 8枚: 全出力が 1/256 格子に載り（K は整数、0..256）、8 重みの和は厳密に 256。
+- 制御ケース: 回収した K でテーブルを重み付き和し、fp16 へ ties-up で丸めると
+  linear / constant / axisx / axisy / axisz は**残差 0（一致 1.000000）**。
+  RNE では linear 0.9306、axisx/y/z 0.9857 / 0.9859 / 0.9969。旧 8bit 積モデル RNE は
+  0.8960 / 0.9772 / 0.8470 / 0.9963。**7/8/9bit と丸めモードを分離した。**
+- film16: ties-up 0.999970（pixel-all 0.999909、残差 47 成分）。RNE 0.998231、旧モデル RNE 0.920059。
+  α は全ケースで入力から不変、非有限値 0。par0 / linear / axisy の再実行はバイト一致（決定性）。
+- 重み構造: `C = sum_y K` は自身の周辺重みから作る balanced 三線形と厳密に一致（0/129600）。
+  x-z 座標の固定小数点モデル（fp32 の uvw を 21bit 切り捨て）で C は内部 8 画素のみ不一致、
+  z 周辺は厳密。y 分割は `K1 = round(C*qy/256)` で約 97% 一致、`qy-1..qy` の区間で 99.5% が整合し、
+  同点（.5）の丸め方向は未確定。
+
+**合否.** 数値合否は満たす（制御ケースでビット数を分離し、8bit 整数重み＋ties-up が厳密）。
+棄却条件「8bit 積から 0.5 ulp 超が 5% 超」は旧 8bit 積モデルに成立し、**旧モデルは棄却**。
+一方、film16 の残差 47 成分と y 重みの同点処理が残るため、**機序の完全な同定は未達**。
+
+**残る不確実性.** 座標量子化の正確な方式（21bit 切り捨ては候補で未証明）、y 重みの復元不能性、
+film16 の 47 成分、1 GPU・非標準ツールチェーン・4K fixture のみという範囲。
+性能・8K・見た目の評価は本追加評価では対象外。

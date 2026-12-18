@@ -18,9 +18,11 @@
 |GPU 実測（8K）|1回のみ（2回目は監査のメモリ不足で中断、その後ユーザー指示で実験停止）|
 |8K の数値監査|未実施（停止のため。4K 監査は実施済み）|
 |理論ノート（費用モデル・補間・誤差予算・提案）|作成済み ✓（[Theory.md](Theory.md)、数値は `theory_check.py` で再現）|
-|P5b 制御 LUT（par/linear/constant/axis）|`probe.cpp` に実装済み（未ビルド・未実行）、予測値は `theory_check.py` で計算済み|
+|P5b 制御 LUT（par/linear/constant/axis）|実施済み ✓（13ケース、非標準環境。8bit 整数重み・階層丸め・fp16 ties-up で制御5ケースは残差 0、film16 は残差 47 成分）|
 
 **2026-12-17 追記:** ユーザー指示により実験はここで停止した。以降は提案・理論・数値計算・考察のみ。
+
+**2026-12-18 追記:** ユーザー指示で P5b の制御 LUT 実験を再開し、フォールバック環境で実行した（下記「P5b 制御 LUT の結果」）。
 
 ## 測定環境（重要）
 
@@ -111,6 +113,29 @@ GPU の実測は 5.65e-04 で超えた。同じテーブルの手動経路は 1.
 上限は実測最大の約2倍かつ最悪値未満の 1e-3 へ変更した（変更前 3e-4、影響する結果は上の3行のみ、
 測定値は不変）。この変更はユーザー承認待ちで、厳しい上限での不合格も記録として残す。
 
+### P5b 制御 LUT の結果（2026-12-18、RTX 3060・非標準環境）
+
+13 ケース（par0..par7、linear、constant、axisx/y/z）を実行した。ダンプは
+`output/ImageAlgebraLab/phase365_374/controlled-20261218/`。
+
+|case|K 重み＋fp16 ties-up|RNE|旧 8bit 積 RNE|
+|---|---:|---:|---:|
+|linear|**1.000000**|0.9306|0.8960|
+|constant|**1.000000**|1.0000|1.0000|
+|axisx|**1.000000**|0.9857|0.9772|
+|axisy|**1.000000**|0.9859|0.8470|
+|axisz|**1.000000**|0.9969|0.9963|
+|film16|**0.999970**（pixel-all 0.999909、残差 47 成分）|0.9982|0.9201|
+
+- parity 8 枚から回収したコーナー重みは **1/256 格子の整数 K**（0..256、8 個の和は厳密に 256）。
+- 制御 5 ケースは K 重み付き和＋**fp16 ties-up** で残差 0。RNE に替えると落ちるので、同点は +∞ 側。
+- film16 の残差は 47 成分のみ。間引き stride 8 の 17 成分はすべて小さい値の 1 ulp 差。旧 8bit 積モデル（0.9201）は棄却。
+- `C = sum_y K` は自身の周辺から作る balanced 三線形と厳密一致。x-z 座標の固定小数点モデル
+  （fp32 の uvw を 21bit 切り捨て）で C は内部 8 画素のみ不一致、z 周辺は厳密。
+  y 分割は `qy-1..qy` の区間で 99.5% 整合するが、同点（.5）の丸め方向は未確定。
+- α は全ケース不変、非有限値 0、par0/linear/axisy の再実行はバイト一致（決定性）。
+- 範囲: 1 GPU・非標準ツールチェーン・4K fixture のみ。座標量子化の方式と film16 の 47 成分は**未検証**。
+
 ## 理論: 第5段の費用モデル
 
 [理論ノート](Theory.md) に費用モデル・補間の命題・誤差予算・提案をまとめた。
@@ -185,6 +210,7 @@ dxc -E PairCS -T cs_6_0 -O3 -Gis -DSKIP=1 -DSTAGE5=3 experiments/ImageAlgebraLab
 
 # 数値予測（GPU 不要、既存 4K ダンプの grade 入力を使用）
 python -B experiments/ImageAlgebraLab/phase365_374/theory_check.py --dump
-# P5b 制御 LUT の実行（実験再開時、例: par0。出力は ctl_par0.bin）
-probe.exe 3840 2160 0 4 dump par0
+# P5b 制御 LUT（実行済み: output/ImageAlgebraLab/phase365_374/controlled-20261218/<case>）
+# case = par0..par7, linear, constant, axisx/y/z
+probe.exe 3840 2160 0 4 dump <case>
 ```

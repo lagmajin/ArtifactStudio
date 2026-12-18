@@ -830,6 +830,265 @@ def p5b_predict(folder=None, stride=8):
               f'd8-exact {np.mean(h16(y8) != ref):.3f}')
 
 
+def _p5b_recover(folder=None, stride=4):
+    """Load a controlled dump and recover the eight integer sampler weights.
+
+    Returns (folder, grade, c, clip, lo, f, K, grid_ok, sums_ok) or None when
+    the dump is missing. K[i, j, l] is the weight times 256 of corner (i, j, l)
+    along (x, y, z); axes are (x, y, z, row, col).
+    """
+    root = DUMP
+    if folder is None:
+        dirs = sorted(root.glob('controlled-*'))
+        folder = dirs[-1] if dirs else None
+    folder = Path(folder) if folder else None
+    if not folder or not (folder / 'par0' / 'ctl_par0.bin').exists():
+        return None
+    size = SIZE
+    h, w = 2160, 3840
+    grade = np.memmap(folder / 'par0' / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))
+    c = grade[::stride, ::stride, :3].astype(np.float64)
+    clip = np.clip(c, 0, 1)
+    t = clip * (size - 1)
+    lo = np.floor(t).astype(np.int64)
+    f = t - lo
+    par_out = []
+    grid_ok = True
+    sums_ok = True
+    for k in range(8):
+        d = folder / f'par{k}'
+        full = np.memmap(d / f'ctl_par{k}.bin', dtype='<f4', mode='r', shape=(h, w, 4))
+        got = full[::stride, ::stride, :3].astype(np.float64)
+        par_out.append(got)
+        grid_ok = grid_ok and bool(np.array_equal(got * 256.0, np.round(got * 256.0)))
+        if k == 7:
+            sums_ok = bool(np.allclose(sum(par_out), 1.0, rtol=0, atol=1e-7))
+    K = np.zeros((2, 2, 2) + f.shape[:2], dtype=np.int16)
+    for k in range(8):
+        ci, cj, ck = k & 1, (k >> 1) & 1, (k >> 2) & 1
+        i = ci ^ (lo[..., 0] & 1)
+        j = cj ^ (lo[..., 1] & 1)
+        l = ck ^ (lo[..., 2] & 1)
+        for ii in range(2):
+            for jj in range(2):
+                for ll in range(2):
+                    m = (i == ii) & (j == jj) & (l == ll)
+                    vals = np.rint(par_out[k][..., 0] * 256.0).astype(np.int16)
+                    K[ii, jj, ll] = np.where(m, vals, K[ii, jj, ll])
+    return folder, grade, c, clip, lo, f, K, grid_ok, sums_ok
+
+
+def p5b_eval(folder=None, stride=4):
+    """Evaluate the P5b controlled LUT dumps against the measured weight model.
+
+    The parity tables recover the eight integer weights K/256 that the 16F
+    sampler applies at every pixel (K in 0..256, sum exactly 256). This
+    function checks that reconstruction and tests it on the remaining tables:
+    the weighted sum of the eight half corners must reproduce linear, the
+    three axes, constant, and the ordinary film16 LUT. Output conversion is
+    fp16 with ties toward +infinity (hardware does not use numpy's RNE at
+    exact midpoints). The older axis-quantized product model is printed for
+    comparison on film16.
+    """
+    rec = _p5b_recover(folder, stride)
+    if rec is None:
+        print('P5b eval: no controlled dump, skipped')
+        return
+    folder, grade, c, clip, lo, f, K, grid_ok, sums_ok = rec
+    root = DUMP
+    size = SIZE
+    h, w = 2160, 3840
+    offsets = [(i, j, l) for i in range(2) for j in range(2) for l in range(2)]
+    index = {o: p for p, o in enumerate(offsets)}
+    ksum_ok = bool(np.all(K.sum(axis=(0, 1, 2)) == 256))
+
+    def h16(a):
+        return np.float16(a).astype(np.float64)
+
+    def h16_ties_up(a):
+        x = np.asarray(a, dtype=np.float64)
+        hhalf = np.float16(x)
+        hf = hhalf.astype(np.float64)
+        hup = np.nextafter(hhalf, np.float16(np.inf)).astype(np.float64)
+        tie = (x == 0.5 * (hf + hup)) & (x > hf)
+        return np.where(tie, hup, hf)
+
+    def nearest_corner_values(table):
+        return [table[np.minimum(lo[..., 2] + l, size - 1),
+                      np.minimum(lo[..., 1] + j, size - 1),
+                      np.minimum(lo[..., 0] + i, size - 1), :3]
+                for i, j, l in offsets]
+
+    def weighted_k(table):
+        out = np.zeros_like(c)
+        for p, (i, j, l) in enumerate(offsets):
+            cv = table[np.minimum(lo[..., 2] + l, size - 1),
+                       np.minimum(lo[..., 1] + j, size - 1),
+                       np.minimum(lo[..., 0] + i, size - 1), :3]
+            out += (K[i, j, l].astype(np.float64) / 256.0)[..., None] * cv
+        return out
+
+    def old_axis_product(table, bits=8):
+        # Earlier model: independent rounded axis weights multiplied out,
+        # accumulated in double, converted with RNE fp16.
+        w1 = np.round(f * (1 << bits)) / (1 << bits)
+        cn = nearest_corner_values(table)
+        cn = [v.astype(np.float64) for v in cn]
+        for axis in (0, 1, 2):
+            for o in list(index):
+                if o[axis]:
+                    continue
+                other = tuple(1 if d == axis else o[d] for d in range(3))
+                a, b = cn[index[o]], cn[index[other]]
+                cn[index[o]] = a + (b - a) * w1[..., axis, None]
+        return cn[index[(0, 0, 0)]]
+
+    print(f'P5b controlled experiments: {folder.name} (stride {stride})')
+    print(f'  parity outputs on 1/256 grid exactly: {grid_ok}; sum of 8 weights == 1: {sums_ok}; '
+          f'K sum == 256: {ksum_ok}; K range {int(K.min())}..{int(K.max())}')
+    cases = ['linear', 'constant', 'axisx', 'axisy', 'axisz']
+    for name in cases:
+        d = folder / name
+        got_full = np.memmap(d / f'ctl_{name}.bin', dtype='<f4', mode='r', shape=(h, w, 4))
+        alpha_ok = bool(np.array_equal(grade[..., 3], got_full[..., 3]))
+        nonfinite = int((~np.isfinite(got_full)).sum())
+        got = got_full[::stride, ::stride, :3].astype(np.float64)
+        raw = np.fromfile(d / f'ctl_{name}_table16.bin', dtype=np.uint16)
+        table = raw.view(np.float16).astype(np.float64).reshape(size, size, size, 4)
+        out = weighted_k(table)
+        hp = h16_ties_up(out)
+        old = h16(old_axis_product(table, 8))
+        extra = ''
+        if name == 'constant':
+            extra = f' max|got-0.25| {np.max(np.abs(got - 0.25)):.3e}'
+        elif name == 'linear':
+            extra = f' exact fp16(clip) {np.mean(h16(clip) == got):.3f}'
+        print(f'  {name:8s} K-weighted ties-up match {np.mean(hp == got):.6f} '
+              f'(residual {int((hp != got).sum())}); RNE {np.mean(h16(out) == got):.6f}; '
+              f'old axis-q8 product RNE {np.mean(old == got):.6f}; '
+              f'alpha {alpha_ok} nonfinite {nonfinite}{extra}')
+
+    # Evaluate the ordinary film16 table and its existing 4K dump with the
+    # reconstructed weights. Find the measurement dump with the same input.
+    film_dir = None
+    for cand in sorted(root.glob('measure-*')):
+        p = cand / f'{w}x{h}'
+        if (p / 'lut16.bin').exists() and (p / 'table16.bin').exists() and (p / 'grade.bin').exists():
+            film_dir = p
+            break
+    if film_dir:
+        got_full = np.memmap(film_dir / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))
+        alpha_ok = bool(np.array_equal(grade[..., 3], got_full[..., 3]))
+        nonfinite = int((~np.isfinite(got_full)).sum())
+        got = got_full[::stride, ::stride, :3].astype(np.float64)
+        raw = np.fromfile(film_dir / 'table16.bin', dtype=np.uint16)
+        table = raw.view(np.float16).astype(np.float64).reshape(size, size, size, 4)
+        out = weighted_k(table)
+        rne = h16(out)
+        hp = h16_ties_up(out)
+        old = h16(old_axis_product(table, 8))
+        tie_frac = float(np.mean(rne != hp))
+        print(f'  film16   K-weighted ties-up match {np.mean(hp == got):.6f} pixel-all '
+              f'{np.mean((hp == got).all(-1)):.6f} (residual {int((hp != got).sum())}); '
+              f'RNE {np.mean(rne == got):.6f}; exact-midpoint frac {tie_frac:.4f}; '
+              f'old axis-q8 product RNE {np.mean(old == got):.6f}; '
+              f'alpha {alpha_ok} nonfinite {nonfinite}')
+
+
+def p5b_weights(folder=None, stride=8):
+    """Check the structure of the recovered 16F sampler weights.
+
+    Established from the parity dumps: every corner weight is K/256 with
+    integer K and the eight K sum to 256. The x-z table C = sum_y K satisfies
+    the balanced bilinear rule built from its own margins kx, kz. Margins are
+    then compared with a fixed-point model of the sampler coordinate:
+    uvw = (clip(c)*(n-1)+0.5)/n evaluated in fp32, truncated to 21 fractional
+    bits, converted back to a texel coordinate, and rounded to 8-bit axis
+    weights. The y weight is not directly observable, so the y split is
+    checked against q_y and the interval q_y-1..q_y, and the full corner set
+    against a z-x-y rounding tree.
+    """
+    rec = _p5b_recover(folder, stride)
+    if rec is None:
+        print('P5b weights: no controlled dump, skipped')
+        return
+    folder, grade, c, clip, lo, f, K, grid_ok, sums_ok = rec
+    K = K.astype(np.int64)
+    size = SIZE
+    interior = (clip[..., 0] > 0) & (clip[..., 0] < 1) & (clip[..., 1] > 0) & \
+               (clip[..., 1] < 1) & (clip[..., 2] > 0) & (clip[..., 2] < 1)
+    ksum_ok = bool(np.all(K.sum(axis=(0, 1, 2)) == 256))
+
+    def qh(n, bias=128):
+        return (n + bias) // 256
+
+    C = K.sum(axis=1)  # axes (x, z, row, col)
+    kx = C.sum(axis=1)[1]
+    kz = C.sum(axis=0)[1]
+    c11 = qh(kx * kz)
+    Cpred = np.array([[256 - kx - kz + c11, kz - c11], [kx - c11, c11]])
+    balanced_mis = int((Cpred != C).sum())
+
+    # Fixed-point sampler coordinate model.
+    uvw = ((clip.astype(np.float32) * np.float32(size - 1) + np.float32(0.5)) /
+           np.float32(size)).astype(np.float32).astype(np.float64)
+    scale = float(1 << 21)
+    q = np.floor(uvw * scale)
+    t = q * (size / scale) - 0.5
+    ih = np.floor(t).astype(np.int64)
+    fr = t - ih
+    qa = []
+    for axis in range(3):
+        w1 = np.where(lo[..., axis] + 1 == ih[..., axis], 1.0 - fr[..., axis],
+                      np.where(lo[..., axis] + 1 == ih[..., axis] + 1, fr[..., axis], 0.0)) * 256.0
+        qa.append(np.floor(np.clip(w1, 0, 256) + 0.5).astype(np.int64))
+    qx, qy, qz = qa
+    ideal = np.clip(np.rint((clip * (size - 1) - lo) * 256), 0, 256).astype(np.int64)
+    cell_shift = [int((ih[..., a] != lo[..., a])[interior].sum()) for a in range(3)]
+    cq11 = qh(qx * qz)
+    cq10 = qh(qx * (256 - qz))
+    Cq = np.array([[256 - qz - cq10, qz - cq11], [cq10, cq11]])
+    cq_mis = int(((Cq != C).any(axis=(0, 1)) & interior).sum())
+
+    lines = [
+        f'P5b weight structure: {folder.name} (stride {stride})',
+        f'  K integer grid: {grid_ok}; sum of 8 == 256: {sums_ok and ksum_ok}; '
+        f'range {int(K.min())}..{int(K.max())}',
+        f'  C=sum_y K balanced from its own margins: {balanced_mis == 0} '
+        f'({balanced_mis} mismatches); sum C == 256: '
+        f'{bool(np.all(C.sum(axis=(0, 1)) == 256))}',
+        f'  margins vs round(ideal frac): kx {np.mean(kx == ideal[..., 0]):.6f} '
+        f'kz {np.mean(kz == ideal[..., 2]):.6f}',
+        f'  fixed-point uvw 21bit floor: C from qx,qz {cq_mis} interior pixels; '
+        f'kz vs qz {np.mean((qz == kz)[interior]):.6f}; interior cell shifts x/y/z {cell_shift}',
+    ]
+    for bias in (127, 128):
+        pred1 = (C * qy[None, None] + bias) // 256
+        mis = (pred1 != K[:, 1]) & interior[None, None]
+        lines.append(f'  y split K1=round(C*qy) bias {bias}: '
+                     f'{int((mis.any(axis=(0, 1)) & interior).sum()) / int(interior.sum()):.6f} '
+                     f'of interior pixels')
+    ok = np.zeros(C.shape[2:], dtype=bool)
+    for off in (-1, 0):
+        qq = np.clip(qy + off, 0, 256)
+        for bias in (127, 128):
+            ok |= (((C * qq[None, None] + bias) // 256) == K[:, 1]).all(axis=(0, 1))
+    lines.append(f'  y split consistent with qy-1..qy: miss '
+                 f'{int((~ok & interior).sum()) / int(interior.sum()):.6f} of interior pixels')
+    Kp = np.zeros_like(K)
+    for l, wz in ((1, qz), (0, 256 - qz)):
+        hx = (wz * qx + 128) // 256
+        for i, wxs in ((1, hx), (0, wz - hx)):
+            hy = (wxs * qy + 127) // 256
+            Kp[i, 1, l] = hy
+            Kp[i, 0, l] = wxs - hy
+    mis = (Kp != K) & interior[None, None, None]
+    lines.append(f'  hierarchical z-x-y prediction: '
+                 f'{int((mis.any(axis=(0, 1, 2)) & interior).sum()) / int(interior.sum()):.6f} '
+                 f'of interior pixels; sum K == 256: {bool(np.all(Kp.sum(axis=(0, 1, 2)) == 256))}')
+    print('\n'.join(lines))
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -846,3 +1105,5 @@ if __name__ == '__main__':
         p5e_boundary()
         p8_family()
         p5b_predict()
+        p5b_eval()
+        p5b_weights()
