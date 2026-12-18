@@ -201,6 +201,7 @@ GPU の実測は 5.65e-04 で超えた。同じテーブルの手動経路は 1.
 - α は premultiplied を契約にしないとフィルタで不可視色が混ざる（straight と premultiplied の合成差 0.25）。
 - 幾何ワープは 1 gather でもフィルタで誤差が変わる（nearest 3.7e-2 → bilinear 6.4e-4 → bicubic 4.5e-6）。縮小は目標画素に合った prefilter が必須（4×4 box 2.0e-4、なし 3.9e-2）。
 - 色空間で結果が変わる: sRGB 合成 vs 線形 最大 0.144、彩度 0.287、RGB hue vs OKLab hue ΔE 0.126。住み分けは「合成・grade は線形、hue・彩度は知覚空間、保存・LUT は sRGB」。
+- 格納形式: 8bit は 256 レベル（PSNR 59.0 dB）、16F は 3073 レベル（79.1 dB）、4×4 ブロック 4bpp は 26.9 dB。小さい LUT は 16F、大きい画像レイヤーは BC の交換。
 
 
 ## 実験提案（再開時）

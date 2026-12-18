@@ -29,6 +29,32 @@ def _sample_points(n=20000):
     return np.stack([_halton(n, 2), _halton(n, 3), _halton(n, 5)], -1)
 
 
+def _srgb_to_linear(v):
+    v = np.asarray(v, dtype=np.float64)
+    return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+
+
+def _linear_to_srgb(v):
+    v = np.asarray(v, dtype=np.float64)
+    return np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 0) ** (1 / 2.4) - 0.055)
+
+
+_M1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929],
+                [0.2119034982, 0.6806995451, 0.1073969566],
+                [0.0883024619, 0.2817188376, 0.6299787005]])
+_M2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468],
+                [1.9779984951, -2.4285922050, 0.4505937099],
+                [0.0259040371, 0.7827717662, -0.8086757660]])
+
+
+def _oklab(c):
+    return np.cbrt(c @ _M1.T) @ _M2.T
+
+
+def _oklab_inv(lab):
+    return (lab @ np.linalg.inv(_M2).T) ** 3 @ np.linalg.inv(_M1).T
+
+
 def mixed_term():
     """Trilinear reproduces multilinear functions exactly, tetrahedral does not."""
     n = 2
@@ -1487,25 +1513,16 @@ def color_spaces():
     pts = _sample_points()
 
     def s2l(v):
-        v = np.asarray(v, dtype=np.float64)
-        return np.where(v <= 0.04045, v / 12.92, ((v + 0.055) / 1.055) ** 2.4)
+        return _srgb_to_linear(v)
 
     def l2s(v):
-        v = np.asarray(v, dtype=np.float64)
-        return np.where(v <= 0.0031308, v * 12.92, 1.055 * np.maximum(v, 0) ** (1 / 2.4) - 0.055)
-
-    m1 = np.array([[0.4122214708, 0.5363325363, 0.0514459929],
-                   [0.2119034982, 0.6806995451, 0.1073969566],
-                   [0.0883024619, 0.2817188376, 0.6299787005]])
-    m2 = np.array([[0.2104542553, 0.7936177850, -0.0040720468],
-                   [1.9779984951, -2.4285922050, 0.4505937099],
-                   [0.0259040371, 0.7827717662, -0.8086757660]])
+        return _linear_to_srgb(v)
 
     def oklab(c):
-        return np.cbrt(c @ m1.T) @ m2.T
+        return _oklab(c)
 
     def oklab_inv(lab):
-        return (lab @ np.linalg.inv(m2).T) ** 3 @ np.linalg.inv(m1).T
+        return _oklab_inv(lab)
 
     lum = np.array([0.2126, 0.7152, 0.0722])
     naive = s2l(0.5 * (l2s(pts) + l2s(pts[::-1])))
@@ -1539,6 +1556,58 @@ def color_spaces():
           f'OKLab result range {ok_h.min():.2f}..{ok_h.max():.2f} (needs gamut mapping)')
 
 
+def storage_formats():
+    """Texture formats: precision formats vs 4x4 block compression.
+
+    A 4096-step linear ramp shows the number of distinct levels each format
+    keeps. A smooth colour image compares 8-bit, 16F and a BC1-like 4x4 block
+    code (min/max endpoints, four palette levels, 2-bit indices = 4 bpp).
+    """
+    ramp = np.linspace(0, 1, 4096)
+    formats = (
+        ('8-bit sRGB', _srgb_to_linear(np.round(_linear_to_srgb(ramp) * 255) / 255)),
+        ('8-bit linear', np.round(ramp * 255) / 255),
+        ('10-bit linear', np.round(ramp * 1023) / 1023),
+        ('12-bit linear', np.round(ramp * 4095) / 4095),
+        ('16F', np.float16(ramp).astype(np.float64)),
+    )
+    print('4096-step linear ramp (OKLab step, max is at the dark end):')
+    for name, dec in formats:
+        lab = _oklab(np.stack([dec, dec, dec], -1))
+        step = np.linalg.norm(np.diff(lab, axis=0), axis=-1)
+        step = step[step > 1e-12]
+        print(f'  {name:13s} levels {len(np.unique(dec)):5d} OKLab step max {step.max():.2e} '
+              f'median {np.median(step):.2e}')
+
+    n = 64
+    y, x = np.mgrid[0:n, 0:n]
+    X, Y = (x + 0.5) / n, (y + 0.5) / n
+    img = np.clip(np.stack([0.5 + 0.5 * np.sin(6 * X + 2 * Y),
+                           0.5 + 0.5 * np.cos(12 * X * Y),
+                           0.5 + 0.5 * np.sin(10 * X * Y)], -1), 0, 1)
+
+    def block4(img):
+        out = np.zeros_like(img)
+        for by in range(0, img.shape[0], 4):
+            for bx in range(0, img.shape[1], 4):
+                blk = img[by:by + 4, bx:bx + 4]
+                lo = blk.reshape(-1, 3).min(0)
+                hi = blk.reshape(-1, 3).max(0)
+                pal = np.array([lo, lo + (hi - lo) / 3, lo + 2 * (hi - lo) / 3, hi])
+                idx = ((blk[..., None, :] - pal[None, None, :, :]) ** 2).sum(-1).argmin(-1)
+                out[by:by + 4, bx:bx + 4] = pal[idx]
+        return out
+
+    print('smooth 64x64 colour image:')
+    for name, dec in (('8-bit', np.round(img * 255) / 255),
+                      ('16F', np.float16(img).astype(np.float64)),
+                      ('4x4 block 4bpp', block4(img))):
+        e = np.abs(dec - img)
+        mse = (e ** 2).mean()
+        print(f'  {name:15s} max {e.max():.2e} rms {np.sqrt(mse):.2e} '
+              f'PSNR {10 * np.log10(1 / mse):.1f} dB')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -1553,6 +1622,7 @@ if __name__ == '__main__':
     filter_families()
     resampling_ops()
     color_spaces()
+    storage_formats()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
