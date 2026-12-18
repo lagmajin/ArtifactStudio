@@ -1165,6 +1165,117 @@ def p5b_weights(folder=None, stride=8):
     print('\n'.join(lines))
 
 
+def p5b_full(folder=None, rows=128):
+    """Full-resolution residual counts for the controlled 16F LUT dumps.
+
+    p5b_eval uses a stride; this walks the 4K dump in row strips so every
+    pixel is checked while memory stays O(rows * width). The parity outputs
+    recover K, then each controlled table and the ordinary film16 table are
+    evaluated with the fp16 ties-up conversion.
+    """
+    root = DUMP
+    if folder is None:
+        dirs = sorted(root.glob('controlled-*'))
+        folder = dirs[-1] if dirs else None
+    folder = Path(folder) if folder else None
+    if not folder or not (folder / 'par0' / 'ctl_par0.bin').exists():
+        print('P5b full: no controlled dump, skipped')
+        return
+    h, w = 2160, 3840
+    size = SIZE
+    offsets = [(i, j, l) for i in range(2) for j in range(2) for l in range(2)]
+    grade = np.memmap(folder / 'par0' / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))
+    par = [np.memmap(folder / f'par{k}' / f'ctl_par{k}.bin', dtype='<f4', mode='r',
+                     shape=(h, w, 4)) for k in range(8)]
+    cases = ['linear', 'constant', 'axisx', 'axisy', 'axisz']
+    got = {n: np.memmap(folder / n / f'ctl_{n}.bin', dtype='<f4', mode='r', shape=(h, w, 4))
+           for n in cases}
+    tables = {}
+    for n in cases:
+        raw = np.fromfile(folder / n / f'ctl_{n}_table16.bin', dtype=np.uint16)
+        tables[n] = raw.view(np.float16).astype(np.float64).reshape(size, size, size, 4)
+    film_dir = None
+    for cand in sorted(root.glob('measure-*')):
+        p = cand / f'{w}x{h}'
+        if (p / 'lut16.bin').exists() and (p / 'table16.bin').exists():
+            film_dir = p
+            break
+    if film_dir is not None:
+        film_lut = np.memmap(film_dir / 'lut16.bin', dtype='<f4', mode='r', shape=(h, w, 4))
+        raw = np.fromfile(film_dir / 'table16.bin', dtype=np.uint16)
+        film_table = raw.view(np.float16).astype(np.float64).reshape(size, size, size, 4)
+    else:
+        film_lut = film_table = None
+
+    def h16_ties_up(a):
+        x = np.asarray(a, dtype=np.float64)
+        hhalf = np.float16(x)
+        hf = hhalf.astype(np.float64)
+        hup = np.nextafter(hhalf, np.float16(np.inf)).astype(np.float64)
+        tie = (x == 0.5 * (hf + hup)) & (x > hf)
+        return np.where(tie, hup, hf)
+
+    names = cases + (['film16'] if film_table is not None else [])
+    resid = {n: 0 for n in names}
+    maxdiff = {n: 0.0 for n in names}
+    alpha_bad = 0
+    nonfinite = 0
+    ksum_bad = 0
+    for y0 in range(0, h, rows):
+        y1 = min(h, y0 + rows)
+        r = y1 - y0
+        g = grade[y0:y1]
+        c = g[..., :3].astype(np.float64)
+        clip = np.clip(c, 0, 1)
+        t = clip * (size - 1)
+        lo = np.floor(t).astype(np.int64)
+        f = t - lo
+        K = np.zeros((2, 2, 2, r, w), dtype=np.int16)
+        for k in range(8):
+            out = par[k][y0:y1, :, :3].astype(np.float64)
+            ci, cj, ck = k & 1, (k >> 1) & 1, (k >> 2) & 1
+            i = ci ^ (lo[..., 0] & 1)
+            j = cj ^ (lo[..., 1] & 1)
+            l = ck ^ (lo[..., 2] & 1)
+            vals = np.rint(out[..., 0] * 256.0).astype(np.int16)
+            for ii in range(2):
+                for jj in range(2):
+                    for ll in range(2):
+                        m = (i == ii) & (j == jj) & (l == ll)
+                        K[ii, jj, ll] = np.where(m, vals, K[ii, jj, ll])
+        ksum_bad += int((K.sum(axis=(0, 1, 2)) != 256).sum())
+
+        def weighted(table):
+            out = np.zeros((r, w, 3))
+            for i, j, l in offsets:
+                cv = table[np.minimum(lo[..., 2] + l, size - 1),
+                           np.minimum(lo[..., 1] + j, size - 1),
+                           np.minimum(lo[..., 0] + i, size - 1), :3]
+                out += (K[i, j, l].astype(np.float64) / 256.0)[..., None] * cv
+            return out
+
+        for n in cases:
+            gf = got[n][y0:y1]
+            alpha_bad += int((gf[..., 3] != g[..., 3]).sum())
+            nonfinite += int((~np.isfinite(gf)).sum())
+            hp = h16_ties_up(weighted(tables[n]))
+            gv = gf[..., :3].astype(np.float64)
+            resid[n] += int((hp != gv).sum())
+            maxdiff[n] = max(maxdiff[n], float(np.abs(hp - gv).max()))
+        if film_table is not None:
+            gf = film_lut[y0:y1]
+            alpha_bad += int((gf[..., 3] != g[..., 3]).sum())
+            nonfinite += int((~np.isfinite(gf)).sum())
+            hp = h16_ties_up(weighted(film_table))
+            gv = gf[..., :3].astype(np.float64)
+            resid['film16'] += int((hp != gv).sum())
+            maxdiff['film16'] = max(maxdiff['film16'], float(np.abs(hp - gv).max()))
+    print(f'P5b full resolution ({folder.name}, all {h}x{w} pixels):')
+    print(f'  K sum != 256 pixels: {ksum_bad}; alpha changed: {alpha_bad}; nonfinite: {nonfinite}')
+    for n in names:
+        print(f'  {n:8s} K-weighted ties-up residual {resid[n]} components, max diff {maxdiff[n]:.3e}')
+
+
 def p2_two_level():
     """Two-level LUT (coarse + residual): does the residual compress?
 
@@ -1746,3 +1857,4 @@ if __name__ == '__main__':
         p5b_predict()
         p5b_eval()
         p5b_weights()
+        p5b_full()
