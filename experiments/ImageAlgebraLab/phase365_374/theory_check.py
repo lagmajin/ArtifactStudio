@@ -1080,10 +1080,12 @@ def p5b_weights(folder=None, stride=8):
     ih = np.floor(t).astype(np.int64)
     fr = t - ih
     qa = []
+    wa = []
     for axis in range(3):
         w1 = np.where(lo[..., axis] + 1 == ih[..., axis], 1.0 - fr[..., axis],
                       np.where(lo[..., axis] + 1 == ih[..., axis] + 1, fr[..., axis], 0.0)) * 256.0
-        qa.append(np.floor(np.clip(w1, 0, 256) + 0.5).astype(np.int64))
+        wa.append(np.clip(w1, 0, 256))
+        qa.append(np.floor(wa[-1] + 0.5).astype(np.int64))
     qx, qy, qz = qa
     ideal = np.clip(np.rint((clip * (size - 1) - lo) * 256), 0, 256).astype(np.int64)
     cell_shift = [int((ih[..., a] != lo[..., a])[interior].sum()) for a in range(3)]
@@ -1117,6 +1119,38 @@ def p5b_weights(folder=None, stride=8):
             ok |= (((C * qq[None, None] + bias) // 256) == K[:, 1]).all(axis=(0, 1))
     lines.append(f'  y split consistent with qy-1..qy: miss '
                  f'{int((~ok & interior).sum()) / int(interior.sum()):.6f} of interior pixels')
+    # Interval of a real y weight q with K1 = round(C*q/256) (half-up).
+    cf = C.reshape(4, -1).astype(np.float64)
+    kf = K[:, 1].reshape(4, -1).astype(np.float64)
+    qlo = np.zeros(cf.shape[1])
+    qhi = np.full(cf.shape[1], 256.0)
+    for i in range(4):
+        pos = cf[i] > 0
+        lo_i = np.where(kf[i] > 0, (kf[i] - 0.5) * 256 / np.maximum(cf[i], 1e-9), 0.0)
+        hi_i = (kf[i] + 0.5) * 256 / np.maximum(cf[i], 1e-9)
+        qlo = np.where(pos, np.maximum(qlo, lo_i), qlo)
+        qhi = np.where(pos, np.minimum(qhi, hi_i), qhi)
+    qok = (qlo < qhi).reshape(interior.shape)
+    lines.append(f'  y weight: some real q fits a half-up product at '
+                 f'{np.mean(qok[interior]):.6f} of interior pixels')
+
+    # Largest-remainder normalisation of the eight real axis products.
+    prod = np.empty((2, 2, 2) + C.shape[2:])
+    for i in (0, 1):
+        for j in (0, 1):
+            for l in (0, 1):
+                prod[i, j, l] = ((wa[0] if i else 256 - wa[0]) *
+                                 (wa[1] if j else 256 - wa[1]) *
+                                 (wa[2] if l else 256 - wa[2]) / 65536.0)
+    base = np.floor(prod).astype(np.int64)
+    rem = (prod - base).reshape(8, -1)
+    deficit = (256 - base.sum(axis=(0, 1, 2))).reshape(-1)
+    order = np.argsort(-rem, axis=0, kind='stable')
+    rank = np.empty_like(order)
+    np.put_along_axis(rank, order, np.arange(8)[:, None], axis=0)
+    lr = base.reshape(8, -1) + (rank < deficit[None, :])
+    lr_mis = int((lr != K.reshape(8, -1)).any(axis=0).reshape(interior.shape)[interior].sum())
+    lines.append(f'  largest-remainder 8-corner normalisation: {lr_mis} interior pixels mismatch')
     Kp = np.zeros_like(K)
     for l, wz in ((1, qz), (0, 256 - qz)):
         hx = (wz * qx + 128) // 256
