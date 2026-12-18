@@ -1653,6 +1653,35 @@ def temporal_ops():
             print(f'  N={total:3d} {name}: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
 
 
+def global_ops():
+    """Global statistics are not per-pixel stages.
+
+    Histogram equalisation and auto-levels reduce over the whole image, so
+    their curve depends on content and cannot be fused into the fifth-stage
+    tail. Two deterministic images show the curve spread and the error of
+    applying the other image's curve.
+    """
+    n = 128
+    y, x = np.mgrid[0:n, 0:n]
+    X, Y = (x + 0.5) / n, (y + 0.5) / n
+    a = np.stack([0.5 + 0.5 * np.sin(4 * X) * np.cos(3 * Y), X, 0.5 + 0.5 * X * Y], -1)
+    b = np.stack([np.where(X < 0.5, 0.05, 0.95), np.where(Y < 0.3, 0.1, 0.8), X * Y], -1)
+
+    def curve(img, ch, bins=256):
+        h, _ = np.histogram(img[..., ch], bins=bins, range=(0, 1))
+        return (np.arange(bins) + 0.5) / bins, np.cumsum(h) / h.sum()
+
+    print('global statistics (histogram equalisation):')
+    for ch in range(3):
+        ca, ha = curve(a, ch)
+        cb, hb = curve(b, ch)
+        e = np.abs(np.interp(a[..., ch], ca, ha) - np.interp(a[..., ch], cb, hb))
+        print(f'  ch{ch}: max curve diff {np.abs(ha - hb).max():.3f}; other curve on A '
+              f'max {e.max():.3f} rms {np.sqrt((e * e).mean()):.3f}; auto-level range '
+              f'A {a[..., ch].min():.2f}..{a[..., ch].max():.2f} '
+              f'B {b[..., ch].min():.2f}..{b[..., ch].max():.2f}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -1669,6 +1698,7 @@ if __name__ == '__main__':
     color_spaces()
     storage_formats()
     temporal_ops()
+    global_ops()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
