@@ -1216,6 +1216,104 @@ def p4_capacity():
     print(f'  1D curve 1024 x RGBA32F in cbuffer: {1024 * 16} B of {64 * 1024} B')
 
 
+def op_family():
+    """Pointwise colour ops as 33^3 LUTs: multilinear mode rank.
+
+    A 3D LUT is the right memory class only when an op genuinely mixes the
+    three axes. Affine, matrix, per-channel curve, and additively separable
+    ops have mode rank 1-2; a low rank means the op is cheaper as ALU than as
+    a LUT fetch, while a full-rank op needs the LUT.
+    """
+    u = np.arange(SIZE) / (SIZE - 1)
+    bb, gg, rr = np.meshgrid(u, u, u, indexing='ij')
+    c = np.stack([rr, gg, bb], -1)
+    lum = np.array([0.2126, 0.7152, 0.0722])
+    hue = np.array([[0.90, 0.10, 0.00], [0.05, 0.90, 0.05], [0.00, 0.10, 0.90]])
+    sat = lum[None, :] + 0.6 * (np.eye(3) - lum[None, :])
+    fields = {
+        'identity': c,
+        'hue matrix': c @ hue.T,
+        'saturation': c @ sat.T,
+        'grade affine': c * np.array([1.02, 0.98, 0.95]) + np.array([0.01, 0, 0]),
+        'gamma 2.2': c ** 2.2,
+        'film LUT': lut_continuous(rr, gg, bb),
+        'product xyz': (rr * gg * bb)[..., None] * np.ones(3),
+    }
+    print('pointwise colour ops as 33^3 LUTs (max mode rank at 1e-12 energy):')
+    for name, v in fields.items():
+        ranks = []
+        for ch in range(3):
+            for mode in range(3):
+                m = np.moveaxis(v[..., ch], mode, 0).reshape(SIZE, -1)
+                sv = np.linalg.svd(m, compute_uv=False)
+                e = np.cumsum(sv ** 2) / np.sum(sv ** 2)
+                ranks.append(int(np.searchsorted(e, 1 - 1e-12) + 1))
+        print(f'  {name:14s} {max(ranks)}')
+
+
+def separable_blur():
+    """Separable vs direct 2D convolution: numerically identical, fewer taps."""
+    n = 96
+    y, x = np.mgrid[0:n, 0:n]
+    img = np.sin(x * 0.21) * np.cos(y * 0.17) + 0.5 * np.sin((x + y) * 0.08) + 0.1 * x / n
+
+    def conv(img, k, axes):
+        r = k.size // 2
+        p = np.pad(img, [(r, r) if a in axes else (0, 0) for a in range(2)], mode='edge')
+        out = np.zeros_like(img)
+        for j in range(k.size):
+            if axes == (0,):
+                out += k[j] * p[j:j + n, :]
+            elif axes == (1,):
+                out += k[j] * p[:, j:j + n]
+            else:
+                for l in range(k.size):
+                    out += k[j] * k[l] * p[j:j + n, l:l + n]
+        return out
+
+    print('separable neighbourhood ops (2D Gaussian):')
+    for r in (1, 2, 4, 8):
+        xs = np.arange(-r, r + 1)
+        k = np.exp(-xs ** 2 / (2 * (r / 2 if r > 1 else 0.6) ** 2))
+        k /= k.sum()
+        direct = conv(img, k, (0, 1))
+        sep = conv(conv(img, k, (0,)), k, (1,))
+        print(f'  r={r}: taps direct {(2 * r + 1) ** 2:3d} separable {2 * (2 * r + 1):3d}; '
+              f'max|direct-sep| {np.abs(direct - sep).max():.2e}')
+
+
+def precision_chain():
+    """Three pointwise stages under fp32/fp16/fixed-point intermediates."""
+    pts = _sample_points()
+
+    def stage(p, dt):
+        a = p.astype(dt)
+        a = a * np.array([1.02, 0.98, 0.95], dtype=dt) + np.array([0.01, 0.0, 0.002], dtype=dt)
+        m = np.array([[0.90, 0.10, 0.00], [0.05, 0.90, 0.05], [0.00, 0.10, 0.90]], dtype=dt)
+        a = a @ m.T
+        lum = np.array([0.2126, 0.7152, 0.0722], dtype=dt)
+        y = (a * lum).sum(-1, keepdims=True)
+        return y + np.array(0.6, dtype=dt) * (a - y)
+
+    ref = pts
+    for _ in range(3):
+        ref = stage(ref, np.float64)
+    print('three pointwise stages (grade, hue, saturation):')
+    for name, dt in (('fp32', np.float32), ('fp16', np.float16)):
+        a = pts
+        for _ in range(3):
+            a = stage(a, dt)
+        e = np.abs(a.astype(np.float64) - ref)
+        print(f'  {name}: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+    for bits in (8, 10, 12, 16):
+        q = 2 ** bits - 1
+        a = pts
+        for _ in range(3):
+            a = np.round(np.clip(stage(a, np.float64), 0, 1) * q) / q
+        e = np.abs(a - ref)
+        print(f'  {bits:2d}-bit intermediate: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -1224,6 +1322,9 @@ if __name__ == '__main__':
     p2_two_level()
     p3_gather()
     p4_capacity()
+    op_family()
+    separable_blur()
+    precision_chain()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
