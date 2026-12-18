@@ -76,7 +76,7 @@ static Uint16 toHalf(float v){
     return Uint16(h);
 }
 int main(int argc,char** argv){
-    CHECK(argc>=4 && argc<=6);
+    CHECK(argc>=4 && argc<=7);
     Uint32 w=std::atoi(argv[1]),h=std::atoi(argv[2]),frames=std::atoi(argv[3]);
     CHECK(w>=32 && w<=7680 && h>=32 && h<=4320 && frames<=1000);
     bool modeOn[kModes];
@@ -150,10 +150,62 @@ int main(int argc,char** argv){
         TextureData init3{&s,1};
         Ptr<ITexture> t;dev->CreateTexture(d,&init3,&t);CHECK(t);return t;
     };
+    // Controlled tables for the P5b design: the same lut shader with a table
+    // whose exact answer is known. The kind is argv[6] so no mode is added;
+    // dumps carry the table name.
+    //   par0..par7  parity impulse: 1 on texels whose (x mod 2, y mod 2, z mod 2)
+    //               matches the corner index (x + 2y + 4z). Every sample then
+    //               outputs the weight of the corner of its own cell that has
+    //               that parity, so all 8 weights are exercised densely.
+    //   linear      T(x,y,z) = (x,y,z) (exact trilinear is the clipped input)
+    //   constant    T = 0.25
+    //   axisx/y/z   T = h(u) with u along one axis and h = smoothstep
+    const char* tableName="film";
+    int tableKind=-1;
+    if(argc>=7){
+        const char* q=argv[6];
+        tableName=q;
+        if(std::strcmp(q,"linear")==0)tableKind=8;
+        else if(std::strcmp(q,"constant")==0)tableKind=9;
+        else if(std::strcmp(q,"axisx")==0)tableKind=10;
+        else if(std::strcmp(q,"axisy")==0)tableKind=11;
+        else if(std::strcmp(q,"axisz")==0)tableKind=12;
+        else{
+            CHECK(std::strncmp(q,"par",3)==0 && q[3]>='0' && q[3]<='7' && q[4]=='\0');
+            tableKind=q[3]-'0';
+        }
+    }
     Ptr<ITexture> lut[4];
     lut[1]=texture3D("lut16",TEX_FORMAT_RGBA16_FLOAT,table16.data(),8);
     lut[2]=texture3D("lut8",TEX_FORMAT_RGBA8_UNORM,table8.data(),4);
     lut[3]=texture3D("lut32",TEX_FORMAT_RGBA32_FLOAT,table32.data(),16);
+    std::vector<Uint16> controlled;
+    if(tableKind>=0){
+        controlled.resize(cells*4);
+        for(int b=0;b<kLutSize;b++)for(int g=0;g<kLutSize;g++)for(int r=0;r<kLutSize;r++){
+            int i=((b*kLutSize+g)*kLutSize+r)*4;
+            double v[3];
+            if(tableKind<8){
+                int ci=tableKind&1,cj=(tableKind>>1)&1,ck=(tableKind>>2)&1;
+                double on=((r&1)==ci && (g&1)==cj && (b&1)==ck)?1.0:0.0;
+                v[0]=v[1]=v[2]=on;
+            }
+            else if(tableKind==8){
+                v[0]=double(r)/double(kLutSize-1);
+                v[1]=double(g)/double(kLutSize-1);
+                v[2]=double(b)/double(kLutSize-1);
+            }
+            else if(tableKind==9){v[0]=v[1]=v[2]=0.25;}
+            else{
+                int axis=tableKind-10;
+                double u=(axis==0?double(r):axis==1?double(g):double(b))/double(kLutSize-1);
+                v[0]=v[1]=v[2]=u*u*(3-2*u);
+            }
+            for(int ch=0;ch<3;ch++)controlled[i+ch]=toHalf(float(v[ch]));
+            controlled[i+3]=toHalf(1.f);
+        }
+        lut[1]=texture3D(tableName,TEX_FORMAT_RGBA16_FLOAT,controlled.data(),8);
+    }
     Ptr<ISampler> lutSampler;
     dev->CreateSampler(SamplerDesc{FILTER_TYPE_LINEAR,FILTER_TYPE_LINEAR,FILTER_TYPE_LINEAR},
                        &lutSampler);
@@ -258,17 +310,32 @@ int main(int argc,char** argv){
         dump("table32.bin",table32.data(),table32.size()*4);
         dump("table16.bin",table16.data(),table16.size()*2);
         dump("table8.bin",table8.data(),table8.size());
+        if(tableKind>=0){
+            char name[64];
+            std::snprintf(name,sizeof(name),"ctl_%s_table16.bin",tableName);
+            dump(name,controlled.data(),controlled.size()*2);
+        }
     }
     // One dump per tail mode. The audit needs the grade output as its input.
     // Dumps dominate the disk footprint, so the caller can turn them off (8K).
     const bool dump=argc<6 || std::strcmp(argv[5],"dump")==0;
     if(dump){
-        for(int m=0;m<kModes;m++){
+        // A controlled table only needs the hardware LUT mode (4) and the grade
+        // value that feeds it (mode 1). The grade output is always written so a
+        // run with modes "4" still gives grade.bin as the LUT input.
+        int modes[kModes];int n=0;
+        for(int m=0;m<kModes;m++)
+            if(tableKind>=0 ? (m==1 || (m==4 && modeOn[4])) : modeOn[m])modes[n++]=m;
+        for(int mi=0;mi<n;mi++){
+            int m=modes[mi];
             dispatch(0);
             dispatch(1+m);
             ctx->WaitForIdle();
             char name[64];
-            std::snprintf(name,sizeof(name),"%s.bin",kTails[m].dump);
+            if(tableKind>=0 && m==4)
+                std::snprintf(name,sizeof(name),"ctl_%s.bin",tableName);
+            else
+                std::snprintf(name,sizeof(name),"%s.bin",kTails[m].dump);
             read(mid,name);
             std::printf("dumped %s\n",name);
             std::fflush(stdout);

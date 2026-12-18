@@ -728,6 +728,108 @@ def p5b_design():
               f'mean |sum-1| {defect.mean():.2e}')
 
 
+def p5b_predict(folder=None, stride=8):
+    """Expected outcomes of the controlled tables on the actual 4K input.
+
+    Uses the existing grade dump as the LUT input distribution and the exact
+    controlled tables implemented in probe.cpp. For each case it reports how
+    often candidate weight models (7/8/9bit, fp16 output) disagree, and for
+    linear/axis/constant how far the model is from the exact trilinear.
+    """
+    folder = folder or next(iter(sorted(DUMP.glob('measure-*'))), None)
+    path = folder / '3840x2160' if folder else None
+    if not path or not (path / 'grade.bin').exists():
+        print('P5b predictor: no 4K dump, skipped')
+        return
+    w, h = 3840, 2160
+    c = np.memmap(path / 'grade.bin', dtype='<f4', mode='r', shape=(h, w, 4))[::stride, ::stride, :3].astype(np.float64)
+    t = np.clip(c, 0, 1) * (SIZE - 1)
+    lo = np.floor(t).astype(np.int64)
+    hi = np.minimum(lo + 1, SIZE - 1)
+    f = t - lo
+    offsets = [(0, 0, 0), (1, 0, 0), (0, 1, 0), (1, 1, 0), (0, 0, 1), (1, 0, 1), (0, 1, 1), (1, 1, 1)]
+    index = {o: p for p, o in enumerate(offsets)}
+    axis_coords = np.meshgrid(np.arange(SIZE), np.arange(SIZE), np.arange(SIZE), indexing='ij')
+    zz, yy, xx = axis_coords
+
+    def controlled_table(kind):
+        tbl = np.zeros((SIZE, SIZE, SIZE, 4), np.float64)
+        if kind < 8:
+            ci, cj, ck = kind & 1, (kind >> 1) & 1, (kind >> 2) & 1
+            mask = ((xx & 1) == ci) & ((yy & 1) == cj) & ((zz & 1) == ck)
+            tbl[..., 0:3] = mask[..., None]
+        elif kind == 8:
+            tbl[..., 0] = xx / (SIZE - 1)
+            tbl[..., 1] = yy / (SIZE - 1)
+            tbl[..., 2] = zz / (SIZE - 1)
+        elif kind == 9:
+            tbl[..., 0:3] = 0.25
+        else:
+            ax = kind - 10
+            u = (xx if ax == 0 else yy if ax == 1 else zz) / (SIZE - 1)
+            tbl[..., 0:3] = (u * u * (3 - 2 * u))[..., None]
+        tbl[..., 3] = 1.0
+        # probe converts double -> float -> half before upload.
+        return np.float16(tbl.astype(np.float32)).astype(np.float64)
+
+    def corners_of(table):
+        return np.stack([table[np.minimum(lo[..., 2] + k, SIZE - 1), np.minimum(lo[..., 1] + j, SIZE - 1),
+                               np.minimum(lo[..., 0] + i, SIZE - 1), :3] for i, j, k in offsets])
+
+    def combine(cn, w1):
+        cn = list(cn)
+        for axis in (0, 1, 2):
+            for o in list(index):
+                if o[axis]:
+                    continue
+                other = tuple(1 if d == axis else o[d] for d in range(3))
+                a, b = cn[index[o]], cn[index[other]]
+                cn[index[o]] = a + (b - a) * w1[..., axis, None]
+        return cn[index[(0, 0, 0)]]
+
+    def model(table, bits):
+        w1 = f if bits is None else np.round(f * (1 << bits)) / (1 << bits)
+        return combine(corners_of(table), w1)
+
+    def h16(a):
+        return np.float16(a).astype(np.float64)
+
+    interior = np.mean((c > 0) & (c < 1))
+    print(f'P5b predictor on 4K grade input (stride {stride}; interior {interior:.3f}):')
+    print('  parity tables (8bit round weights; disagreement vs 7/9bit and fp16 exact):')
+    for kind in range(8):
+        tbl = controlled_table(kind)
+        y7, y8, y9 = model(tbl, 7), model(tbl, 8), model(tbl, 9)
+        # Exact weight of the parity-selected corner in each cell.
+        bx = kind & 1 ^ (lo[..., 0] & 1)
+        by = ((kind >> 1) & 1) ^ (lo[..., 1] & 1)
+        bz = ((kind >> 2) & 1) ^ (lo[..., 2] & 1)
+        exact = np.stack([np.where(bx, f[..., 0], 1 - f[..., 0]),
+                          np.where(by, f[..., 1], 1 - f[..., 1]),
+                          np.where(bz, f[..., 2], 1 - f[..., 2])], -1).prod(-1)[..., None]
+        h7, h8, h9 = h16(y7), h16(y8), h16(y9)
+        print(f'    par{kind}  d7-8 {np.mean(h7 != h8):.3f}  d8-9 {np.mean(h8 != h9):.3f}  '
+              f'd8-exact {np.mean(h8 != h16(exact)):.3f}  nonzero {np.mean(h8 != 0):.3f}')
+    tbl = controlled_table(8)
+    exact_lin = np.clip(c, 0, 1)
+    y7, y8, y9 = model(tbl, 7), model(tbl, 8), model(tbl, 9)
+    e = np.abs(y8 - exact_lin)
+    print('  linear T=(x,y,z): pre-round 8bit error max %.2e rms %.2e (bound 6.1e-05), '
+          'fp16(y8)!=fp16(exact) %.3f, d7-8 %.3f d8-9 %.3f' %
+          (e.max(), np.sqrt((e * e).mean()), np.mean(h16(y8) != h16(exact_lin)),
+           np.mean(h16(y7) != h16(y8)), np.mean(h16(y8) != h16(y9))))
+    tbl = controlled_table(9)
+    y7, y8, y9 = model(tbl, 7), model(tbl, 8), model(tbl, 9)
+    print('  constant 0.25: max deviation %.2e (8bit), d7-8 %.3f d8-9 %.3f' %
+          (np.max(np.abs(y8 - 0.25)), np.mean(h16(y7) != h16(y8)), np.mean(h16(y8) != h16(y9))))
+    for kind, name in ((10, 'axisx'), (11, 'axisy'), (12, 'axisz')):
+        tbl = controlled_table(kind)
+        ref = h16(model(tbl, None))
+        y7, y8, y9 = model(tbl, 7), model(tbl, 8), model(tbl, 9)
+        print(f'  {name}: d7-8 {np.mean(h16(y7) != h16(y8)):.3f}  d8-9 {np.mean(h16(y8) != h16(y9)):.3f}  '
+              f'd8-exact {np.mean(h16(y8) != ref):.3f}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -743,3 +845,4 @@ if __name__ == '__main__':
         error_budget()
         p5e_boundary()
         p8_family()
+        p5b_predict()

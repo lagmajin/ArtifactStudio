@@ -18,6 +18,7 @@
 |GPU 実測（8K）|1回のみ（2回目は監査のメモリ不足で中断、その後ユーザー指示で実験停止）|
 |8K の数値監査|未実施（停止のため。4K 監査は実施済み）|
 |理論ノート（費用モデル・補間・誤差予算・提案）|作成済み ✓（[Theory.md](Theory.md)、数値は `theory_check.py` で再現）|
+|P5b 制御 LUT（par/linear/constant/axis）|`probe.cpp` に実装済み（未ビルド・未実行）、予測値は `theory_check.py` で計算済み|
 
 **2026-12-17 追記:** ユーザー指示により実験はここで停止した。以降は提案・理論・数値計算・考察のみ。
 
@@ -181,4 +182,9 @@ python -B experiments/ImageAlgebraLab/phase365_374/reference.py --selftest
 
 # HLSL のコンパイル確認（Windows SDK の dxc でも可）
 dxc -E PairCS -T cs_6_0 -O3 -Gis -DSKIP=1 -DSTAGE5=3 experiments/ImageAlgebraLab/phase365_374/FusedFifth.hlsl -Fo lut.dxil
+
+# 数値予測（GPU 不要、既存 4K ダンプの grade 入力を使用）
+python -B experiments/ImageAlgebraLab/phase365_374/theory_check.py --dump
+# P5b 制御 LUT の実行（実験再開時、例: par0。出力は ctl_par0.bin）
+probe.exe 3840 2160 0 4 dump par0
 ```
