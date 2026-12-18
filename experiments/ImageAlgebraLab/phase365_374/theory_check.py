@@ -1215,12 +1215,24 @@ def p5b_full(folder=None, rows=128):
         tie = (x == 0.5 * (hf + hup)) & (x > hf)
         return np.where(tie, hup, hf)
 
+    def tie_info(a):
+        x = np.asarray(a, dtype=np.float64)
+        hh = np.float16(x)
+        hf = np.where(hh.astype(np.float64) <= x, hh, np.nextafter(hh, np.float16(-np.inf)))
+        hu = np.nextafter(hf, np.float16(np.inf))
+        hf = hf.astype(np.float64)
+        hu = hu.astype(np.float64)
+        return hf, hu, x == 0.5 * (hf + hu)
+
     names = cases + (['film16'] if film_table is not None else [])
     resid = {n: 0 for n in names}
     maxdiff = {n: 0.0 for n in names}
     alpha_bad = 0
     nonfinite = 0
     ksum_bad = 0
+    recs = []
+    ties = {n: 0 for n in names}
+    tie_up = {n: 0 for n in names}
     for y0 in range(0, h, rows):
         y1 = min(h, y0 + rows)
         r = y1 - y0
@@ -1258,22 +1270,52 @@ def p5b_full(folder=None, rows=128):
             gf = got[n][y0:y1]
             alpha_bad += int((gf[..., 3] != g[..., 3]).sum())
             nonfinite += int((~np.isfinite(gf)).sum())
-            hp = h16_ties_up(weighted(tables[n]))
+            out = weighted(tables[n])
+            hp = h16_ties_up(out)
             gv = gf[..., :3].astype(np.float64)
             resid[n] += int((hp != gv).sum())
             maxdiff[n] = max(maxdiff[n], float(np.abs(hp - gv).max()))
+            _, hu, tie = tie_info(out)
+            ties[n] += int(tie.sum())
+            tie_up[n] += int((tie & (gv == hu)).sum())
         if film_table is not None:
             gf = film_lut[y0:y1]
             alpha_bad += int((gf[..., 3] != g[..., 3]).sum())
             nonfinite += int((~np.isfinite(gf)).sum())
-            hp = h16_ties_up(weighted(film_table))
+            out = weighted(film_table)
+            hp = h16_ties_up(out)
             gv = gf[..., :3].astype(np.float64)
             resid['film16'] += int((hp != gv).sum())
             maxdiff['film16'] = max(maxdiff['film16'], float(np.abs(hp - gv).max()))
+            _, hu, tie = tie_info(out)
+            ties['film16'] += int(tie.sum())
+            tie_up['film16'] += int((tie & (gv == hu)).sum())
+            for rr, cc, ch in np.argwhere(hp != gv):
+                val = float(gv[rr, cc, ch])
+                hf = float(np.float16(val))
+                hu = float(np.nextafter(np.float16(val), np.float16(np.inf)))
+                recs.append((ch, val, float(hp[rr, cc, ch]), hu - hf,
+                             float(out[rr, cc, ch]) - 0.5 * (hf + hu),
+                             float(c[rr, cc, 0]), float(c[rr, cc, 1]), float(c[rr, cc, 2])))
     print(f'P5b full resolution ({folder.name}, all {h}x{w} pixels):')
     print(f'  K sum != 256 pixels: {ksum_bad}; alpha changed: {alpha_bad}; nonfinite: {nonfinite}')
     for n in names:
-        print(f'  {n:8s} K-weighted ties-up residual {resid[n]} components, max diff {maxdiff[n]:.3e}')
+        print(f'  {n:8s} K-weighted ties-up residual {resid[n]} components, max diff {maxdiff[n]:.3e}; '
+              f'exact midpoints {ties[n]}, rounded up {tie_up[n]}')
+    if recs:
+        a = np.array(recs)
+        ulp = a[:, 3]
+        delta = a[:, 4]
+        updiff = (a[:, 2] - a[:, 1]) / np.maximum(ulp, 1e-30)
+        print(f'  film16 residual detail ({len(recs)} components):')
+        print(f'    channels {dict(zip(*[v.tolist() for v in np.unique(a[:, 0].astype(int), return_counts=True)]))}')
+        print(f'    value min/median/max {a[:, 1].min():.3e} / {np.median(a[:, 1]):.3e} / {a[:, 1].max():.3e}')
+        print(f'    ulp min/median/max {ulp.min():.3e} / {np.median(ulp):.3e} / {ulp.max():.3e}')
+        print(f'    predicted-got in ulp {dict(zip(*[v.tolist() for v in np.unique(np.round(updiff, 3), return_counts=True)]))}')
+        print(f'    pre-round minus midpoint: min {delta.min():.3e} median {np.median(delta):.3e} '
+              f'max {delta.max():.3e}; exact ties {int((delta == 0).sum())}')
+        for ax, nm in enumerate('xyz'):
+            print(f'    c_{nm} range {a[:, 5 + ax].min():.4f}..{a[:, 5 + ax].max():.4f}')
 
 
 def p2_two_level():
