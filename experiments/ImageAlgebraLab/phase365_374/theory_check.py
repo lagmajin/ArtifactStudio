@@ -1314,6 +1314,74 @@ def precision_chain():
         print(f'  {bits:2d}-bit intermediate: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
 
 
+def filter_families():
+    """Non-linear neighbourhoods, frequency domain, and the alpha contract."""
+    pts = _sample_points()
+    u = np.arange(SIZE) / (SIZE - 1)
+    bb, gg, rr = np.meshgrid(u, u, u, indexing='ij')
+    med = np.median(np.stack([rr, gg, bb], -1), axis=-1)
+    exact = np.median(pts, axis=-1)
+    for k in (SIZE, 65):
+        if k != SIZE:
+            uu = np.arange(k) / (k - 1)
+            bb, gg, rr = np.meshgrid(uu, uu, uu, indexing='ij')
+            med = np.median(np.stack([rr, gg, bb], -1), axis=-1)
+        tab = np.stack([med, med, med, np.ones_like(med)], -1)
+        e = np.abs(trilinear(tab, pts)[..., 0] - exact)
+        print(f'median as {k}^3 LUT: max {e.max():.2e} rms {np.sqrt((e * e).mean()):.2e}')
+
+    n = 96
+    y, x = np.mgrid[0:n, 0:n]
+    img = np.sin(x * 0.21) * np.cos(y * 0.17) + 0.5 * np.sin((x + y) * 0.08) + 0.1 * x / n
+
+    def maxfilt(a, r, axes):
+        p = np.pad(a, [(r, r) if ax in axes else (0, 0) for ax in range(2)], mode='edge')
+        out = np.full_like(a, -np.inf)
+        for dy in range(2 * r + 1):
+            for dx in range(2 * r + 1):
+                if axes == (0, 1):
+                    out = np.maximum(out, p[dy:dy + n, dx:dx + n])
+                elif axes == (0,):
+                    out = np.maximum(out, p[dy:dy + n, :])
+                else:
+                    out = np.maximum(out, p[:, dx:dx + n])
+        return out
+    for r in (2, 4):
+        direct = maxfilt(img, r, (0, 1))
+        sep = maxfilt(maxfilt(img, r, (0,)), r, (1,))
+        print(f'box max r={r}: taps direct {(2 * r + 1) ** 2} separable {2 * (2 * r + 1)}; '
+              f'max|direct-sep| {np.abs(direct - sep).max():.2e}')
+
+    r = 8
+    xs = np.arange(-r, r + 1)
+    k = np.exp(-xs ** 2 / (2 * (r / 2) ** 2))
+    k /= k.sum()
+    K2 = np.outer(k, k)
+    p = np.pad(img, r, mode='constant')
+    m = n + 2 * r
+    sp = np.zeros((m, m))
+    for dy in range(2 * r + 1):
+        for dx in range(2 * r + 1):
+            sp[dy:, dx:] += K2[dy, dx] * p[:m - dy, :m - dx]
+    sp = sp[r:r + n, r:r + n]
+    Kf = np.zeros((m, m))
+    Kf[:2 * r + 1, :2 * r + 1] = K2
+    ff = np.fft.irfft2(np.fft.rfft2(p) * np.fft.rfft2(Kf), s=p.shape)[r:r + n, r:r + n]
+    print(f'frequency-domain blur vs spatial: max {np.abs(ff - sp).max():.2e}; '
+          f'FFT needs forward + multiply + inverse passes over the full image')
+
+    a = np.array([1.0, 0, 0, 0])
+    b = np.array([0, 1.0, 0, 1.0])
+    bg = np.array([0, 0, 1.0])
+    st = 0.5 * a + 0.5 * b
+    pm = 0.5 * a[:3] * a[3] + 0.5 * b[:3] * b[3]
+    pa = 0.5 * a[3] + 0.5 * b[3]
+    o_st = st[:3] * st[3] + bg * (1 - st[3])
+    o_pm = pm + bg * (1 - pa)
+    print(f'filtering RGBA before compositing: straight {o_st} vs premultiplied {o_pm}; '
+          f'max diff {np.abs(o_st - o_pm).max():.2f}')
+
+
 if __name__ == '__main__':
     mixed_term()
     capacity()
@@ -1325,6 +1393,7 @@ if __name__ == '__main__':
     op_family()
     separable_blur()
     precision_chain()
+    filter_families()
     if '--dump' in sys.argv:
         hardware_models()
         p5_search()
