@@ -1139,6 +1139,20 @@ def p5b_weights(folder=None, stride=8):
         fits = (np.ceil(qlo / step) * step < qhi) & (qlo < qhi)
         ygrid.append(f'{bits}:{np.mean(fits[interior.ravel()]):.4f}')
     lines.append('  y weight grid (bits: interior coverage) ' + ' '.join(ygrid))
+    bad = ~qok & interior
+    if bad.any():
+        for ax, nm in enumerate('xyz'):
+            vv, cn = np.unique(clip[..., ax][bad], return_counts=True)
+            top = np.argsort(cn)[::-1][:3]
+            lines.append(f'  no-q pixels c_{nm}: {len(vv)} unique, '
+                         f'{vv.min():.4f}..{vv.max():.4f}, top ' +
+                         ' '.join(f'{vv[t]:.6f}:{cn[t]}' for t in top))
+        shift = ((ih[..., 0] != lo[..., 0]) | (ih[..., 1] != lo[..., 1]) |
+                 (ih[..., 2] != lo[..., 2]))
+        trip = len(set(zip(clip[..., 0][bad].tolist(), clip[..., 1][bad].tolist(),
+                           clip[..., 2][bad].tolist())))
+        lines.append(f'  no-q pixels: {int(bad.sum())}; with a cell shift '
+                     f'{int((bad & shift).sum())}; unique c triples {trip}')
 
     # Largest-remainder normalisation of the eight real axis products.
     prod = np.empty((2, 2, 2) + C.shape[2:])
@@ -1169,6 +1183,91 @@ def p5b_weights(folder=None, stride=8):
                  f'{int((mis.any(axis=(0, 1, 2)) & interior).sum()) / int(interior.sum()):.6f} '
                  f'of interior pixels; sum K == 256: {bool(np.all(Kp.sum(axis=(0, 1, 2)) == 256))}')
     print('\n'.join(lines))
+
+
+def signed_lerp_scan(stride=8, step=3):
+    """Signed lerp network models: 6 orders x 7 rounding rules x 4 widths.
+
+    A hardware lerp computes a + round((b - a) * q / 256). With signed
+    differences the rounding rule (half-up, half-down, half-away, half-zero,
+    half-even, trunc, floor) and the accumulator width change which integer
+    corner weights come out. The parity tables give K; this scans the family
+    and prints the best agreement. The q axes use the 21-bit fixed-point model.
+    """
+    rec = _p5b_recover(None, stride)
+    if rec is None:
+        print('P5b signed lerp: no controlled dump, skipped')
+        return
+    folder, grade, c, clip, lo, f, K, grid_ok, sums_ok = rec
+    K = K.astype(np.int64)
+    hh, ww = K.shape[3:]
+    interior = (clip[..., 0] > 0) & (clip[..., 0] < 1) & (clip[..., 1] > 0) & \
+               (clip[..., 1] < 1) & (clip[..., 2] > 0) & (clip[..., 2] < 1)
+    size = SIZE
+    uvw = ((clip.astype(np.float32) * np.float32(size - 1) + np.float32(0.5)) /
+           np.float32(size)).astype(np.float32).astype(np.float64)
+    scale = float(1 << 21)
+    Q = np.floor(uvw * scale)
+    T = Q * (size / scale) - 0.5
+    ih = np.floor(T).astype(np.int64)
+    fr = T - ih
+
+    def axis_w(axis):
+        w1 = np.where(lo[..., axis] + 1 == ih[..., axis], 1.0 - fr[..., axis],
+                      np.where(lo[..., axis] + 1 == ih[..., axis] + 1, fr[..., axis], 0.0)) * 256.0
+        return np.floor(np.clip(w1, 0, 256) + 0.5).astype(np.int64)
+    q = [axis_w(a) for a in range(3)]
+
+    sub = (slice(None, None, step), slice(None, None, step))
+    mask = interior[sub]
+    P = int(mask.sum())
+    qs = [q[a][sub][mask] for a in range(3)]
+    Kf = K.reshape(8, hh, ww).transpose(1, 2, 0)[sub][mask].T
+
+    def rdiv(d, den, rule):
+        if rule == 'half_up':
+            return (d + den // 2) // den
+        if rule == 'half_down':
+            return -((-d + den // 2) // den)
+        if rule == 'floor':
+            return d // den
+        if rule == 'trunc':
+            return np.trunc(d / den).astype(np.int64)
+        if rule == 'half_away':
+            return np.sign(d) * ((np.abs(d) + den // 2) // den)
+        if rule == 'half_zero':
+            return np.sign(d) * ((np.abs(d) + (den // 2 - 1)) // den)
+        base = d // den
+        rem = d - base * den
+        return base + ((rem > den // 2) | ((rem == den // 2) & (base % 2 == 1)))
+
+    rules = ['half_up', 'half_down', 'floor', 'trunc', 'half_away', 'half_zero', 'half_even']
+    results = []
+    for F in (0, 4, 8, 16):
+        S = 1 << F
+        for order in ((0, 1, 2), (0, 2, 1), (1, 0, 2), (1, 2, 0), (2, 0, 1), (2, 1, 0)):
+            for rule in rules:
+                V = np.zeros((8, 2, 2, 2, P), dtype=np.int64)
+                for b in range(8):
+                    V[b, (b >> 2) & 1, (b >> 1) & 1, b & 1] = 256 * S
+                done = set()
+                for ax in order:
+                    def sel(val):
+                        ind = [slice(None)]
+                        for a in range(3):
+                            ind.append(val if a == ax else (0 if a in done else slice(None)))
+                        return tuple(ind + [slice(None)])
+                    A = V[sel(0)]
+                    B = V[sel(1)]
+                    V[sel(0)] = A + rdiv((B - A) * qs[ax][None], 256, rule)
+                    done.add(ax)
+                mis = rdiv(V[:, 0, 0, 0], S, 'half_up') != Kf
+                results.append((int(mis.any(axis=0).sum()), int(mis.sum()), F, order, rule))
+    results.sort()
+    print(f'P5b signed lerp network scan ({P} pixels; 6 orders x 7 rules x 4 widths):')
+    for m, bits, F, order, rule in results[:5]:
+        print(f'  order {order} rule {rule:9s} width F={F:2d}: {m}/{P} pixels, {bits} corner bits')
+    print(f'  best mismatch rate {results[0][0] / P:.4f}; no model is exact')
 
 
 def p5b_full(folder=None, rows=128):
@@ -1995,4 +2094,5 @@ if __name__ == '__main__':
         p5b_predict()
         p5b_eval()
         p5b_weights()
+        signed_lerp_scan()
         p5b_full()
