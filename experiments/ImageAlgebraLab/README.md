@@ -245,3 +245,15 @@ E は実数上で元の離散式と同値。中間丸めを含む Exact は別�
 [Phase 261–300 — 40 grading experiments and D3D12 measurements](phase261_300/README.md)
 
 [Phase 301–305 — CUDA exposure and white balance reductions](phase301_305/README.md)
+
+[Phase 365–368 — D3D12 auto exposure and the rectangle notification path](phase365_368/README.md)
+
+[Phase 369–372 — D3D12 auto exposure, five modes, compared with the CUDA version](phase369_372/README.md)
+
+[Phase 373–376 — the five exposure modes on four photographic plates](phase373_376/README.md)
+
+[Phase 377–380 — rectangle notification combined with auto exposure](phase377_380/README.md)
+
+[Phase 381–384 — the real cost of the incremental update at 4K and 8K](phase381_384/README.md)
+
+[Phase 385–388 — the parallel reduction of the exposure sums](phase385_388/README.md)

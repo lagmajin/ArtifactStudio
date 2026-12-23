@@ -1832,3 +1832,11 @@
 - **価値または懸念:** テスト統合はMSVCレーンでもリンク検証まで到達した。Rasterizerの実行時失敗25件は、モジュール移行で単体ビルド自体が不可能だったテスト側の期待値陳腐化の可能性が高く、製品側の意図確認なしにテストを直すべきではない。
 - **次に確認すべきこと:** ユーザー作業中の3TU復旧後にAppRuntimeグループをリンク・実行。ClangレーンでのRasterizerグループ再検証（closure拡張はレーン共通だが未確認）。
 - **未検証:** AppRuntimeグループexeのリンク・実行、ClangレーンでのRasterizerグループリンク、ArtifactAllTests全体ビルド（ユーザーWIPに依存）。
+
+## 2026-12-15: コンパイル負荷削減の最終検証（カスケード分離・Agent Diligent Unity・競合修正）
+
+- **関連:** `Artifact/include/Render/MpmSurfaceVertex.hpp`（新規分離）、`Artifact/src/Layer/ArtifactMpmSand2DLayer.cpp`（砂シェーディング）、`CMakeLists.txt`（Diligent UnityはClang時force、OpenUSDは既定OFF、PCH除外sccache）、`ArtifactCore/CMakeLists.txt`（REAL_PATH全廃＋事前マップ）、`Artifact/src/AppMain.cpp`（import 110→108）。
+- **確認できた事実:** (1) 上記すべてを適用したワイド構成で土テストexeのフルリンクに成功し、通常検証PASSを確認した（exe 2026-12-15 18:50、シェーディング版キャプチャPASS取得済み）。(2) `MpmSurfaceVertex.hpp` を触っての再ビルドは716エッジ中コンパイル606行で、分離前の `RenderCommandBuffer.ixx` 変更時カスケード（約890エッジ）より縮小した。計測区間中にマシンサスペンドを挟んだため経過時間は無効で、エッジ数のみを根拠とする。(3) AgentツリーでもClang時はDiligent Unityがforceされ、再構成成功＋Vkクリーンビルド成功を確認した。ただしAgentでのwall 246〜324秒は依存287TUの再ビルドを含む一回目計測であり、sccache状態も異なる（AgentはDiligent sccache OFF、WideはON）ため、Wide実測のVk ON 45秒/OFF 54秒との横比較はできない。(4) 検証の過程で発見・修正した他作業由来のコンパイルエラー: ArtifactMarker::toJson/fromJson未定義（InOutPointsの既存JSONスキーマで実装）、LayerDirtyFlag::PropertyChanged（存在しない列挙子→Property）、QStringLiteral/<memory>/<atomic>不足、QPalette::PlaceHolderText綴り、GridDescriptorのArtifactFunction化によるコピー削除問題（std::functionへ戻して復旧）、EventBus::subscribeのmove-only callable対応（shared_ptr保持）、AudioMixerWidgetの引数コピー（アダプタlambda化）。
+- **価値または懸念:** シェーディングのような頂点構造体変更のカスケードは縮小したが、IRenderer等のインターフェース経由の波及は残る（606行）。AgentでのUnity/sccacheの真のデルタは、条件を揃えたA/B（同一ツリー・同一sccache状態）で測り直す必要がある。
+- **次に確認すべきこと:** Agentツリーでsccache状態を揃えたVk A/Bの再計測。変更のコミット要否はユーザー判断（現時点では全て作業ツリーのみ）。
+- **未検証:** MSVCレーンでの既定ワークフロー、プリセットツリーでのエンドツーエンド・クリーンビルド差分、モジュールTUへのsccache（接続リセットで不採用のまま）。
