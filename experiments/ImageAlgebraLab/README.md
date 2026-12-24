@@ -259,3 +259,5 @@ E は実数上で元の離散式と同値。中間丸めを含む Exact は別�
 [Phase 381–384 — the real cost of the incremental update at 4K and 8K](phase381_384/README.md)
 
 [Phase 385–388 — the parallel reduction of the exposure sums](phase385_388/README.md)
+
+[第五段（3D LUT）数値研究・GPU計画（元 phase365–374）](phase365_374_fifth_stage_lut/README.md)
