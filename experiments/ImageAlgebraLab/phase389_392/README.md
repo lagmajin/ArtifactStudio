@@ -97,3 +97,43 @@ python experiments/ImageAlgebraLab/phase389_392/statistics.py
 
 生成物（素材の raw 入力、ログ、report.json）は `output/ImageAlgebraLab/phase389_392/` に出、
 Git 追跡外 ✓。
+
+---
+
+## 訂正ノート 2026-12-24（mode304 の「二重 α」結論について）
+
+phase393_396 の GPU 実測（[`../phase393_396/README.md`](../phase393_396/README.md)、
+`output/ImageAlgebraLab/phase393_396/report.json`）により、本フェーズの mode304 に
+関する以下の結論は**出荷コードの欠陥を示すものではない**と訂正する。元の測定値と
+2026-12-17 の記述は履歴として残し、削除・上書きはしない。
+
+- 本 README 68–76 行の「参照定義（CUDA 版）が Σ(luma·α)/Σα で α² 重み」「方式304 の
+  α は二重に掛かる」は誤り。正本の定義は `Σ premul luma / Σα`（α>0）で、CUDA
+  （`phase301_305/meter.cu:38,66`、`measure.py:24-27`）も D3D12（`tilesum.hlsl:26`、
+  `reduce.hlsl:28`、`phase369_372/reference.py:33-35`）も単一 premul 加重で一致する。
+  `Σ(luma·α)/Σα` は本フェーズの `evaluate.py:32` が独自に使った oracle であり正本には
+  無い。正しい単一版は同 `evaluate.py:30` の `weighted_once=True` 枝にあったが、既定の
+  合否比較（`:72,:86`）は二重側だった。
+- 同 73–78 行の「半透明・HDR では方式301 を既定のままにしてはいけない / clamp と key の
+  再設計が必要」は、不整合な素材とクランプに基づく過剰な一般化だった。phase393_396 で
+  正しく premul された半透明素材 grayRamp と cutout grayHole では、mode301 と mode304 は
+  ともにゲイン 0.360000 で一致した（GPU diff 1.4e-8）。本フェーズの alphaRamp は RGB が
+  ramp α で再 premul されておらず（`run.py:36` が α=ones、`:43-44` が α 上書きのみ）、
+  0.8855/1.7989/非 premul luma 27.4 は不整合素材と 0.25 クランプによるアーティファクト
+  である。「15/15 一致」の mode304 部分は全ゲインが 0.25 にクランプされ、非クランプ
+  統計も dump されていなかったため、二つの式を弁別できていなかった（vacuous）。
+- clamp 0.25–4.0 と key 0.18 は CUDA 参照から継承した意図的な安全範囲であり、明るい合成
+  チャートで下限に張り付くのはその設計どおり。実写4点（phase373_376、α=1）では方式301
+  が妥当な既定候補で、302/305 に実画像上の破綻があった。clamp/key/既定値の変更は製品挙動
+  と CUDA 参照互換に関わる製品判断であり、本フェーズの極端・不整合素材でその必要性は
+  確立されていない。
+- 78 行目末尾の破損「微小に_{{}}」と 82 行目に混入した「Ratings」を含む文字化けは、
+  欠落した元の意味が復元不能なため原文を残す。訂正された技術的結論はこのノートと
+  phase393_396/README による。`Plan.md:12-13` の「二重 α の疑点」は測定前の仮説であり、
+  phase393_396 で実測検証されて棄却されたため、歴史的な計画記録として Plan.md は変更しない。
+
+実測証拠（phase393_396、RTX 4070 Ti / D3D12 / DXC 1.10）: grayRamp-304 GPU ゲイン
+0.360000014 = 単一 0.360000（diff 1.4e-8）、二重 oracle 0.539930 との差 0.180。
+301=304=0.360000 が grayRamp/grayHole で一致、graded 全画素 RGB diff ≤7.6e-9、
+α bit 差 0、非有限 0、ALL PASS。再現は `phase393_396/build.ps1` → `run.py` →
+`evaluate.py`。

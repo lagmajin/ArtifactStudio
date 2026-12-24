@@ -260,4 +260,28 @@ E は実数上で元の離散式と同値。中間丸めを含む Exact は別�
 
 [Phase 385–388 — the parallel reduction of the exposure sums](phase385_388/README.md)
 
+[Phase 389–392 — the five exposure modes on translucent and HDR material](phase389_392/README.md)
+
+[自動露出の測光・premultiplied alpha 契約](AE_METERING_CONTRACT.md)
+
+[Phase 393–396 — valid premultiplied materials refute the mode304 double-alpha diagnosis on GPU](phase393_396/README.md)
+
+[Phase 397–400 — fold a luma-preserving hue rotation into the glow+unsharp kernel; cost and CPU match](phase397_400/README.md)
+
+[Phase 401–404 — sample a curves LUT in the glow+unsharp kernel; folded vs independent cost and CPU match](phase401_404/README.md)
+
+[Phase 405–408 — luma-preserving saturation folded into the glow+unsharp kernel; cost and CPU match](phase405_408/README.md)
+
+[Phase 409–412 — per-channel RGB Curves LUT in the glow+unsharp kernel; folded vs independent cost and CPU match](phase409_412/README.md)
+
+[Phase 413–416 — 8K isolated output-directory run and dump/PATH notes for the Curves LUT harness](phase413_416/README.md)
+
+[Phase 417–420 — coordinate vignette folded into the glow+unsharp kernel; cost and CPU match](phase417_420/README.md)
+
+[Phase 421–424 — white-balance / colour-temperature R/B gains folded into the glow+unsharp kernel; cost and CPU match](phase421_424/README.md)
+
+[Phase 425–428 — sepia / channel-mixer matrix folded into the glow+unsharp kernel; cost and CPU match](phase425_428/README.md)
+
+[Phase 397–428 — user color effect cost summary and 8K run notes](EFFECT_COST_SUMMARY_2026-12-24.md)
+
 [第五段（3D LUT）数値研究・GPU計画（元 phase365–374）](phase365_374_fifth_stage_lut/README.md)
