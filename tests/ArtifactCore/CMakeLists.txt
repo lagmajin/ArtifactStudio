@@ -2633,6 +2633,44 @@ if(ARTIFACT_BUILD_TRANSITION_TEST)
     )
 endif()
 
+# ---------------------------------------------------------------------------
+# DSlab C ABI interop: optional LDC/betterC leaf kernel linked into a test.
+# ArtifactCore itself is unchanged; the LDC object is added to this test only.
+# ---------------------------------------------------------------------------
+find_program(LDC2_EXECUTABLE
+    NAMES ldc2
+    HINTS
+        "$ENV{LOCALAPPDATA}/Programs/ldc2-1.43.0-windows-x64/bin"
+    DOC "LDC D compiler (optional, for the DSlab C ABI interop test)"
+)
+if(WIN32 AND LDC2_EXECUTABLE)
+    set(_dslab_frame_d "${CMAKE_CURRENT_SOURCE_DIR}/DSlabFrameAbi.d")
+    set(_dslab_frame_obj
+        "${CMAKE_CURRENT_BINARY_DIR}/DSlabFrameAbi${CMAKE_CXX_OUTPUT_EXTENSION}")
+    add_custom_command(
+        OUTPUT "${_dslab_frame_obj}"
+        COMMAND "${LDC2_EXECUTABLE}" -betterC -c -g -O0
+                "${_dslab_frame_d}"
+                "-of=${_dslab_frame_obj}"
+        DEPENDS "${_dslab_frame_d}"
+        COMMENT "Compiling DSlabFrameAbi.d with LDC (betterC, C ABI)"
+        VERBATIM
+    )
+    set_source_files_properties("${_dslab_frame_obj}" PROPERTIES
+        GENERATED TRUE
+        EXTERNAL_OBJECT TRUE
+    )
+    artifact_add_test(ArtifactCoreDSlabFrameInteropContractTest
+        SOURCES
+            DSlabFrameInteropContractTest.cpp
+            "${_dslab_frame_obj}"
+    )
+    set_tests_properties(ArtifactCoreDSlabFrameInteropContractTest PROPERTIES
+        LABELS "dslab;interop;c-abi;cpu;contract;core"
+        TIMEOUT 120
+    )
+endif()
+
 # Build the grouped ArtifactCore contract-test executable before the
 # uniform-option passes below so it receives the same arch/std-ifc
 # options as every other target in this directory.
