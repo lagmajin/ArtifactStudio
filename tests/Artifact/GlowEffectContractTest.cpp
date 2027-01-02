@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -78,7 +79,7 @@ TEST(GlowEffectContractTest, ZeroGainPreservesInputAndAlpha)
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_NEAR(actual[channel], pixels[channel], 1.0e-6f)
+        EXPECT_NEAR(effect_test::rgbaChannel(actual, channel), pixels[channel], 1.0e-6f)
             << "channel=" << channel;
     }
 }

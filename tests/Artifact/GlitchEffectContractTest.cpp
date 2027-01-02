@@ -8,7 +8,7 @@
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Creative;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.Glitch;
+import Artifact.Effect.Rasterizer.Digital;
 import Graphics.SurfaceColorContract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;

@@ -6,7 +6,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.BassTreble;
+import Audio.Effect.Filters;
 import Audio.Segment;
 
 using namespace ArtifactCore;
@@ -240,4 +240,3 @@ TEST(AudioBassTrebleStandaloneTest, UnequalChannelLengthsPreserveLongerChannelTa
     EXPECT_FLOAT_EQ(segment.channelData[0][2], 99.0f);
     EXPECT_EQ(segment.channelData[1].size(), 2);
 }
-

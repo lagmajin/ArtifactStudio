@@ -5,7 +5,7 @@
 #include <limits>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Voronoi;
+import Artifact.Effect.Rasterizer.Patterns;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

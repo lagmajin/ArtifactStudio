@@ -521,6 +521,23 @@ TEST(MeshImporterFbxTest, EvaluatesAnimatedSkinPoseAcrossClipTimes)
         ASSERT_EQ(middlePositions.size(), mesh->vertexCount());
         ASSERT_TRUE(hasFiniteMatrices(middlePose));
         ASSERT_TRUE(hasFinitePositions(middlePositions));
+        // Full timed import evaluates the complete ufbx scene independently.
+        if (sampleTime >= 0.0) {
+            MeshImporter referenceImporter;
+            const auto reference = referenceImporter.importMeshFromFileAtTime(
+                UniString(path), sampleTime, static_cast<int>(clipIndex));
+            ASSERT_NE(reference, nullptr) << referenceImporter.lastError().toStdString();
+            const auto expected = reference->skinPoseMatrices();
+            ASSERT_EQ(expected.size(), middlePose.size());
+            ASSERT_TRUE(hasFiniteMatrices(expected));
+            for (qsizetype b = 0; b < expected.size(); ++b) {
+                for (int c = 0; c < 16; ++c) {
+                    const float v = expected[b].constData()[c];
+                    EXPECT_NEAR(middlePose[b].constData()[c], v, 1e-4f+1e-5f*std::abs(v))
+                        << "clip " << clipIndex << " bone " << b << " element " << c;
+                }
+            }
+        }
         observedPoseChange = observedPoseChange ||
             matricesDiffer(startPose, middlePose);
         observedVertexDeformation = observedVertexDeformation ||

@@ -18,19 +18,41 @@ artifact_add_standalone_module_interface(AudioDelayModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Audio/AudioEffect.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactArray.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactString.ixx"
-        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioDelay.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioTimeFXEffects.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS Qt6::Core
 )
 
+# The unified Audio.Effect.TimeFX module declares every time-domain effect
+# class, so its interface object references all of their vtables. Link the
+# whole group's implementation units even though the test targets Delay.
+set(_audio_timefx_implementation_sources
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioDelay.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioPingPongDelay.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioPlateReverb.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioReverb.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioSpringReverb.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioWaveform.cpp"
+)
+
 artifact_add_standalone_module_implementation(AudioDelayUnderTest
-    SOURCES "${ARTIFACT_CORE_ROOT}/src/Audio/AudioDelay.cpp"
+    SOURCES ${_audio_timefx_implementation_sources}
     LINK_LIBS AudioDelayModuleInterfaces Qt6::Core
-    INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
+    # include/Audio resolves the sources' relative "../Define/DllExportMacro.hpp"
+    # to the real include/Define/DllExportMacro.hpp.
+    INCLUDE_DIRS
+        "${ARTIFACT_CORE_ROOT}/include"
+        "${ARTIFACT_CORE_ROOT}/include/Audio"
 )
 
 if(MSVC)
     add_dependencies(AudioDelayUnderTest AudioDelayModuleInterfaces)
+    if(CMAKE_GENERATOR MATCHES "^Ninja")
+        # The helper disables module scanning on implementation sources;
+        # re-enable it so Ninja dyndep supplies the Audio.Effect.TimeFX BMI.
+        set_source_files_properties(${_audio_timefx_implementation_sources}
+            PROPERTIES CXX_SCAN_FOR_MODULES ON)
+    endif()
 endif()
 
 artifact_add_standalone_gtest(ArtifactCoreAudioDelayStandaloneTest

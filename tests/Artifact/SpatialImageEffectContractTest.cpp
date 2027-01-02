@@ -7,7 +7,7 @@
 #include <cmath>
 #include <cstdint>
 
-import Artifact.Effect.Rasterizer.ApertureShapeBlur;
+import Artifact.Effect.Rasterizer.LensBlur;
 import Artifact.Effect.Context;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;

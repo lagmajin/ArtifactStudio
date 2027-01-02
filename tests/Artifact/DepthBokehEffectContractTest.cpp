@@ -8,7 +8,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.ApertureShapeBlur;
+import Artifact.Effect.Rasterizer.LensBlur;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import Utils.String.UniString;

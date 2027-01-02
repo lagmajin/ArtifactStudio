@@ -11,7 +11,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.TimeBlur;
+import Artifact.Effect.Rasterizer.TemporalSampling;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

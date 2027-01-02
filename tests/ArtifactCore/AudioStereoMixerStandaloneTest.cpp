@@ -6,7 +6,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.StereoMixer;
+import Audio.Effect.Spatial;
 import Audio.Segment;
 import Core.ArtifactString;
 

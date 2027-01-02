@@ -3,8 +3,7 @@
 #include <array>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Halftone;
-import Artifact.Effect.Rasterizer.HexGrid;
+import Artifact.Effect.Rasterizer.Patterns;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

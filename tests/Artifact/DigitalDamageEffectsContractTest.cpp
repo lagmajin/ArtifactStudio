@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -7,8 +8,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.FilmDamage;
-import Artifact.Effect.Rasterizer.Glitch;
+import Artifact.Effect.Rasterizer.Digital;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import Utils.String.UniString;
@@ -124,7 +124,7 @@ TEST(DigitalDamageEffectsContractTest, GlitchRepeatsForFixedFrameAndSeed)
     for (std::size_t pixel = 0; pixel < kChannelCount; pixel += 4) {
         EXPECT_FLOAT_EQ(first[pixel + 3], pixels[pixel + 3])
             << "pixel=" << pixel / 4;
-        EXPECT_FLOAT_EQ(original[pixel], pixels[pixel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(original, pixel), pixels[pixel])
             << "source pixel=" << pixel / 4;
     }
 }

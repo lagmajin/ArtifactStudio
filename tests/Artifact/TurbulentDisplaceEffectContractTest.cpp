@@ -1,10 +1,11 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
 #include <cmath>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.TurbulentDisplace;
+import Artifact.Effect.Rasterizer.Distortion;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -112,7 +113,7 @@ TEST(TurbulentDisplaceEffectContractTest, ZeroAmountPreservesEveryRgbaChannel)
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_NEAR(actual[channel], pixels[channel], 1.0e-6f)
+        EXPECT_NEAR(effect_test::rgbaChannel(actual, channel), pixels[channel], 1.0e-6f)
             << "channel=" << channel;
     }
 }

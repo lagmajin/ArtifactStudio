@@ -3,7 +3,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import AutoExposureEffect;
+import Artifact.Effect.ColorCorrection.Display;
 import Utils.String.UniString;
 
 TEST(AutoExposureEffectContractTest, DefaultsMatchThePublishedPropertySurface)

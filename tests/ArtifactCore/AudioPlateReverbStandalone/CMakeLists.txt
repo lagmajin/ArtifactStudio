@@ -17,7 +17,8 @@ artifact_add_standalone_module_interface(AudioPlateReverbModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Audio/AudioEffect.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactArray.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactString.ixx"
-        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioPlateReverb.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioRingBuffer.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioTimeFXEffects.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS Qt6::Core
 )

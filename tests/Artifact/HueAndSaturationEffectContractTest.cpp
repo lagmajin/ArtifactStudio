@@ -9,28 +9,16 @@
 
 import FloatRGBA;
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
-import ChannelMixerEffect;
-import ColoramaEffect;
-import ColorBalanceEffect;
-import ColorWheelsEffect;
-import CurvesEffect;
-import FillEffect;
-import GradientRampEffect;
-import GrayscaleEffect;
-import HueAndSaturation;
+import Artifact.Effect.ColorCorrection.Channels;
+import Artifact.Effect.ColorCorrection.Palette;
+import Artifact.Effect.ColorCorrection.Grading;
+import Artifact.Effect.ColorCorrection.Tonal;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import ImageProcessing.ColorTransform.Colorama;
 import ImageProcessing.ColorTransform.SelectiveColor;
-import InvertEffect;
-import LevelsEffect;
 import Math.Vec;
-import PhotoFilterEffect;
 import Artifact.Render.PointwiseEffectFusion;
-import SelectiveColorEffect;
-import ShadowHighlightEffect;
-import TritoneEffect;
 import Utils.String.UniString;
 import Graphics.SurfaceColorContract;
 

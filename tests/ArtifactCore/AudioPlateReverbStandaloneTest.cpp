@@ -10,7 +10,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.PlateReverb;
+import Audio.Effect.TimeFX;
 import Audio.Segment;
 import Core.ArtifactString;
 

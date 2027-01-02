@@ -9,7 +9,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.DifferenceMatte;
+import Artifact.Effect.Rasterizer.Contextual;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

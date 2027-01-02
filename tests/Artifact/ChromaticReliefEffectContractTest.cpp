@@ -6,7 +6,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.ChromaticRelief;
+import Artifact.Effect.Rasterizer.Chromatic;
 import Property.Abstract;
 import Utils.String.UniString;
 import Image.ImageF32x4RGBAWithCache;

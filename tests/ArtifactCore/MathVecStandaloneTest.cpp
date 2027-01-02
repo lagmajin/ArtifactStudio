@@ -86,7 +86,8 @@ TEST(MathVecStandaloneTest, LayerLocalPointAndVectorRoundTripSeparately)
 {
     const LayerLocalPoint3 point{2.0f, 3.0f, 4.0f};
     const auto pointBack = layerLocalPoint3FromQVector3D(toQVector3D(point));
-    const auto vectorBack = layerLocalVector3FromQVector3D(QVector3D(-1.0f, 0.5f, 8.0f));
+    const LayerLocalVector3 vector{-1.0f, 0.5f, 8.0f};
+    const auto vectorBack = layerLocalVector3FromQVector3D(toQVector3D(vector));
     EXPECT_FLOAT_EQ(pointBack.x, point.x);
     EXPECT_FLOAT_EQ(pointBack.y, point.y);
     EXPECT_FLOAT_EQ(pointBack.z, point.z);

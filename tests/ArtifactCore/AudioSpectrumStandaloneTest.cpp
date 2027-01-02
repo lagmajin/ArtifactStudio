@@ -6,7 +6,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.Spectrum;
+import Audio.Effect.Filters;
 import Audio.Segment;
 import Core.ArtifactString;
 
@@ -335,4 +335,3 @@ TEST(AudioSpectrumStandaloneTest, BypassLeavesInputAndPreviousMeasurementsUnchan
     EXPECT_EQ(bypassed.channelData[0], (QVector<float>{0.1f, -0.2f, 0.3f}));
     EXPECT_FLOAT_EQ(spectrum.getIntegratedLufs(), previousLufs);
 }
-

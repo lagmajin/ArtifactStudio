@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -10,7 +11,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.TimeWarp;
+import Artifact.Effect.Rasterizer.TemporalSampling;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -94,9 +95,9 @@ TEST(TimeWarpEffectContractTest, BrightDriverSelectsFutureFrame)
     EXPECT_EQ(sampler.requestedOffsets, (std::vector<std::int64_t>{1}));
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
-    EXPECT_FLOAT_EQ(result[0], 0.9f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 0), 0.9f);
     EXPECT_FLOAT_EQ(result[1], 0.8f);
-    EXPECT_FLOAT_EQ(result[2], 0.7f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 2), 0.7f);
     EXPECT_FLOAT_EQ(result[3], 0.6f);
 }
 
@@ -116,7 +117,7 @@ TEST(TimeWarpEffectContractTest, DarkDriverSelectsPastFrameAndMissingSampleKeeps
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t channel = 0; channel < current.size(); ++channel) {
-        EXPECT_FLOAT_EQ(result[channel], current[channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, channel), current[channel]);
     }
 }
 

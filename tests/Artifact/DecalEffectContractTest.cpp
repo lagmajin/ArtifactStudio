@@ -3,7 +3,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import DecalEffect;
+import Artifact.Effect.Rasterizer.Surface;
 import Utils.String.UniString;
 
 TEST(DecalEffectContractTest, DirectSettersClampOpacityAndNormalFade)

@@ -14,6 +14,7 @@
 import ImageProcessing;
 import Graphics.SurfaceColorContract;
 import Artifact.Effect.Abstract;
+import FloatRGBA;
 import Artifact.Effect.Keying.ChromaKey;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
@@ -287,10 +288,12 @@ TEST(ChromaKeyEffectContractTest, ChromaKeyRemovesConfiguredScreenColorAndKeepsF
         0.0f, 1.0f, 0.0f, 0.8f,
         1.0f, 0.0f, 0.0f, 0.8f,
     };
-    const auto source = makeSurface(pixels.data(), 2, 1);
+    ImageF32x4_RGBA image;
+    image.setFromRGBA32F(pixels.data(), 2, 1);
+    const ImageF32x4RGBAWithCache source(image);
     ImageF32x4RGBAWithCache output;
     ChromaKeyEffect effect;
-    effect.setKeyColor(FloatRGBA(0.0f, 1.0f, 0.0f, 1.0f));
+    effect.setKeyColor(ArtifactCore::FloatRGBA(0.0f, 1.0f, 0.0f, 1.0f));
     effect.setHueTolerance(0.1f);
     effect.setEdgeSoftness(0.1f);
     effect.setDespillStrength(0.0f);

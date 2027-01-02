@@ -5,11 +5,10 @@
 #include <vector>
 
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
+import Artifact.Effect.ColorCorrection.Channels;
 import FloatRGBA;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
-import InvertEffect;
 import Memory.SharedPtr;
 
 using namespace Artifact;

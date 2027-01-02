@@ -17,7 +17,10 @@ artifact_add_standalone_module_interface(AudioToneModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Audio/AudioEffect.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactArray.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactString.ixx"
-        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioTone.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Container/ContainerDebug.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Container/ContainerDebugRegistry.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Container/NamedVector.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioFiltersEffects.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS Qt6::Core
 )

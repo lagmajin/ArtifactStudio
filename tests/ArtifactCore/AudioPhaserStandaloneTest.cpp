@@ -9,7 +9,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.Phaser;
+import Audio.Effect.Spatial;
 import Audio.Segment;
 import Core.ArtifactString;
 

@@ -12,8 +12,8 @@ import Audio.Mixer;
 import Audio.Bus;
 import Audio.Segment;
 import Audio.Effect;
-import Audio.Effect.Tremolo;
-import Audio.Effect.PingPongDelay;
+import Audio.Effect.Spatial;
+import Audio.Effect.TimeFX;
 import Core.ArtifactString;
 import Memory.SharedPtr;
 

@@ -6,7 +6,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Sharpen;
+import Artifact.Effect.Rasterizer.Filters;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import Utils.String.UniString;

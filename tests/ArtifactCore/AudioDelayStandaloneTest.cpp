@@ -8,7 +8,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.Delay;
+import Audio.Effect.TimeFX;
 import Audio.Segment;
 import Core.ArtifactString;
 

@@ -1,0 +1,15 @@
+{
+  "dx": {
+    "agility": "../../temp/agilitysdk-1.621.0"
+  },
+  "vk": {
+    "instance": {
+      "VK_EXT_debug_utils": "optional"
+    },
+    "device": {
+      "VK_EXT_memory_budget": "required",
+      "VK_KHR_maintenance1": "off"
+    },
+    "reflect": true
+  }
+}

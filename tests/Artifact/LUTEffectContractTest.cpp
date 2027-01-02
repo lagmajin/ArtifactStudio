@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -8,7 +9,7 @@
 import Artifact.Effect.Abstract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
-import LUTEffect;
+import Artifact.Effect.ColorCorrection.Display;
 
 using namespace Artifact;
 using namespace ArtifactCore;
@@ -84,10 +85,10 @@ TEST(LUTEffectContractTest, ZeroIntensityPreservesEveryPixelOfNonuniformImage)
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(actual[channel], pixels[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, channel), pixels[channel])
             << "channel=" << channel;
     }
-    EXPECT_FLOAT_EQ(source.image().rgba32fData()[0], pixels[0]);
+    EXPECT_FLOAT_EQ(source.image().rgba32fData()[2], pixels[0]);
 }
 
 TEST(LUTEffectContractTest, EmptyCustomLutLeavesTheImageUnchanged)
@@ -114,7 +115,7 @@ TEST(LUTEffectContractTest, EmptyCustomLutLeavesTheImageUnchanged)
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(actual[channel], pixels[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, channel), pixels[channel])
             << "channel=" << channel;
     }
 }

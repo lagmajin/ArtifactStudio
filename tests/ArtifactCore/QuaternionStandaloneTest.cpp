@@ -289,3 +289,19 @@ TEST(QuaternionStandaloneTest, SquadWithIdenticalControlsRemainsThatOrientation)
     const Quaternion result = squad(value, value, value, value, 0.37f);
     EXPECT_NEAR(std::abs(result.dot(value)), 1.0f, 1e-6f);
 }
+
+TEST(QuaternionStandaloneTest, NonUnitHamiltonProductAndConjugateRotation)
+{
+    const Quaternion a(1, 2, 3, 4);
+    const Quaternion b(-2, 1, 0, 3);
+    const Quaternion c = a * b;
+    EXPECT_FLOAT_EQ(c.x, -8.f);
+    EXPECT_FLOAT_EQ(c.y, 4.f);
+    EXPECT_FLOAT_EQ(c.z, 14.f);
+    EXPECT_FLOAT_EQ(c.w, 12.f);
+    float x, y, z;
+    Quaternion(0, 0, 0, 2).rotatePoint(1, -2, 3, x, y, z);
+    EXPECT_FLOAT_EQ(x, 4.f);
+    EXPECT_FLOAT_EQ(y, -8.f);
+    EXPECT_FLOAT_EQ(z, 12.f);
+}

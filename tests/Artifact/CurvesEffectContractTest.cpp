@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <QVariant>
@@ -9,28 +10,16 @@
 
 import FloatRGBA;
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
-import ChannelMixerEffect;
-import ColoramaEffect;
-import ColorBalanceEffect;
-import ColorWheelsEffect;
-import CurvesEffect;
-import FillEffect;
-import GradientRampEffect;
-import GrayscaleEffect;
-import HueAndSaturation;
+import Artifact.Effect.ColorCorrection.Channels;
+import Artifact.Effect.ColorCorrection.Palette;
+import Artifact.Effect.ColorCorrection.Grading;
+import Artifact.Effect.ColorCorrection.Tonal;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import ImageProcessing.ColorTransform.Colorama;
 import ImageProcessing.ColorTransform.SelectiveColor;
-import InvertEffect;
-import LevelsEffect;
 import Math.Vec;
-import PhotoFilterEffect;
 import Artifact.Render.PointwiseEffectFusion;
-import SelectiveColorEffect;
-import ShadowHighlightEffect;
-import TritoneEffect;
 import Utils.String.UniString;
 import Graphics.SurfaceColorContract;
 
@@ -81,7 +70,7 @@ TEST(CurvesEffectContractTest, CurvesInvertHandlesPremultipliedAndTransparentPix
 
     expectPixelNear(output, 0, 0, FloatRGBA(0.13f, 0.17f, 0.21f, 0.0f));
     expectPixelNear(output, 1, 0, FloatRGBA(0.3f, 0.4f, 0.45f, 0.5f), 2e-5f);
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
     expectPixelNear(source, 1, 0, FloatRGBA(0.2f, 0.1f, 0.05f, 0.5f));
 }
 
@@ -109,8 +98,8 @@ TEST(CurvesEffectContractTest, IdentityPresetPreservesEntirePremultipliedImage)
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < std::size(pixels); ++channel) {
-        EXPECT_FLOAT_EQ(actual[channel], pixels[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, channel), pixels[channel])
             << "channel=" << channel;
     }
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }

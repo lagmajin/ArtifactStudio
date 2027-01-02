@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -9,7 +10,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.VHSTape;
+import Artifact.Effect.Rasterizer.Digital;
 import Graphics.SurfaceColorContract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
@@ -130,7 +131,7 @@ TEST(VHSTapeEffectContractTest,
     ASSERT_NE(original, nullptr);
     for (std::size_t channel = 0; channel < pixel.size(); ++channel) {
         EXPECT_TRUE(std::isfinite(actual[channel])) << "channel=" << channel;
-        EXPECT_FLOAT_EQ(original[channel], pixel[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(original, channel), pixel[channel])
             << "source channel=" << channel;
     }
 }
@@ -192,7 +193,7 @@ TEST(VHSTapeEffectContractTest,
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t pixel = 0; pixel < pixelCount; ++pixel) {
-        EXPECT_FLOAT_EQ(result[pixel * 4 + 3], pixels[pixel * 4 + 3])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, pixel * 4 + 3), pixels[pixel * 4 + 3])
             << "scanline intensity must not change alpha at pixel=" << pixel;
     }
 }
@@ -317,12 +318,12 @@ TEST(VHSTapeEffectContractTest,
     ASSERT_NE(original, nullptr);
     ASSERT_NE(inPlacePixels, nullptr);
     ASSERT_NE(outOfPlacePixels, nullptr);
-    EXPECT_EQ(source.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(inPlace.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(outOfPlace.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(source.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(inPlace.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(outOfPlace.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
     EXPECT_NE(inPlacePixels, original);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(original[channel], pixels[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(original, channel), pixels[channel])
             << "source channel=" << channel;
         EXPECT_FLOAT_EQ(inPlacePixels[channel], outOfPlacePixels[channel])
             << "output channel=" << channel;
@@ -369,7 +370,7 @@ TEST(VHSTapeEffectContractTest, NumericPropertiesClampAndRecoverFromNonFiniteVal
 
     effect.setPropertyValue(UniString(QStringLiteral("Tracking Error")),
                             std::numeric_limits<double>::quiet_NaN());
-    EXPECT_DOUBLE_EQ(value(QStringLiteral("Tracking Error")), 0.3);
+    EXPECT_FLOAT_EQ(static_cast<float>(value(QStringLiteral("Tracking Error"))), 0.3f);
 }
 
 TEST(VHSTapeEffectContractTest,
@@ -515,7 +516,7 @@ TEST(VHSTapeEffectContractTest,
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t pixel = 0; pixel < pixelCount; ++pixel) {
-        EXPECT_FLOAT_EQ(result[pixel * 4 + 3], pixels[pixel * 4 + 3])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, pixel * 4 + 3), pixels[pixel * 4 + 3])
             << "noise must not alter alpha at pixel=" << pixel;
     }
 }
@@ -570,9 +571,9 @@ TEST(VHSTapeEffectContractTest,
                 std::abs(firstPixels[offset + channel] -
                          differentSeedPixels[offset + channel]) > 1.0e-6f;
         }
-        EXPECT_FLOAT_EQ(firstPixels[offset + 3], pixels[offset + 3]);
-        EXPECT_FLOAT_EQ(repeatedPixels[offset + 3], pixels[offset + 3]);
-        EXPECT_FLOAT_EQ(differentSeedPixels[offset + 3], pixels[offset + 3]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(firstPixels, offset + 3), pixels[offset + 3]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(repeatedPixels, offset + 3), pixels[offset + 3]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(differentSeedPixels, offset + 3), pixels[offset + 3]);
     }
     EXPECT_TRUE(seedChangedOutput)
         << "changing the configured seed should change tape noise";
@@ -757,7 +758,7 @@ TEST(VHSTapeEffectContractTest,
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t pixel = 0; pixel < pixelCount; ++pixel) {
-        EXPECT_FLOAT_EQ(result[pixel * 4 + 3], pixels[pixel * 4 + 3])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, pixel * 4 + 3), pixels[pixel * 4 + 3])
             << "sharpness must not blur alpha at pixel=" << pixel;
     }
 }

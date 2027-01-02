@@ -11,7 +11,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.Reverb;
+import Audio.Effect.TimeFX;
 import Audio.Segment;
 import Core.ArtifactString;
 

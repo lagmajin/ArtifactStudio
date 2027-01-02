@@ -12,7 +12,7 @@ import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import Property.Abstract;
 import Utils.String.UniString;
-import VibranceEffect;
+import Artifact.Effect.ColorCorrection.Tonal;
 
 using namespace Artifact;
 using namespace ArtifactCore;

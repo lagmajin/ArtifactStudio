@@ -9,7 +9,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.DCBlocker;
+import Audio.Effect.Filters;
 import Audio.Segment;
 import Core.ArtifactString;
 

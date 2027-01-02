@@ -42,7 +42,7 @@ import Artifact.Layer.InitParams;
 import Artifact.Layer.Composition;
 import Artifact.Layers.Selection.Manager;
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
+import Artifact.Effect.ColorCorrection.Channels;
 import Artifact.Mask.LayerMask;
 import Artifact.Mask.Path;
 import Artifact.Layer.Matte;

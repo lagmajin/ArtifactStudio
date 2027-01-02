@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -9,7 +10,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.FrameAccumulation;
+import Artifact.Effect.Rasterizer.TemporalSampling;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -87,9 +88,9 @@ TEST(FrameAccumulationEffectContractTest, AppliesPersistenceThenCurrentFrameBlen
     EXPECT_EQ(sampler.requestedOffset, -1);
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
-    EXPECT_NEAR(result[0], 0.65f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 0), 0.65f, 1.0e-6f);
     EXPECT_NEAR(result[1], 0.45f, 1.0e-6f);
-    EXPECT_NEAR(result[2], 0.55f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 2), 0.55f, 1.0e-6f);
     EXPECT_NEAR(result[3], 0.35f, 1.0e-6f);
 }
 
@@ -109,7 +110,7 @@ TEST(FrameAccumulationEffectContractTest, SeedsFromCurrentFrameWhenHistoryIsUnav
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t channel = 0; channel < current.size(); ++channel) {
-        EXPECT_NEAR(result[channel], current[channel], 1.0e-6f);
+        EXPECT_NEAR(effect_test::rgbaChannel(result, channel), current[channel], 1.0e-6f);
     }
 }
 

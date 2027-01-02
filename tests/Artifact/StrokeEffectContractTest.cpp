@@ -7,7 +7,7 @@
 #include <QColor>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Stroke;
+import Artifact.Effect.Rasterizer.Finishing;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

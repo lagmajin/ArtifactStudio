@@ -6,7 +6,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.HighLowPass;
+import Audio.Effect.Filters;
 import Audio.Segment;
 import Core.ArtifactString;
 

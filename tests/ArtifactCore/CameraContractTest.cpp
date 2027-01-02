@@ -2,7 +2,6 @@
 
 #include <QMatrix4x4>
 #include <QVector3D>
-#include <glm/glm.hpp>
 
 #include <cmath>
 #include <initializer_list>
@@ -123,10 +122,11 @@ TEST(CameraContractTest, LookAtDerivesOrbitStateAndZeroOrbitReconstructsEye)
     expectNear(camera.target().y, target.y);
     expectNear(camera.target().z, target.z);
     expectNear(camera.distance().value, std::sqrt(38.0f));
+    // Orbit angles describe the offset from target to eye, matching setViewFront().
     expectNear(camera.yaw().value,
-               std::atan2(-2.0f, -5.0f) * 180.0f / 3.14159265358979323846f);
+               std::atan2(2.0f, 5.0f) * 180.0f / 3.14159265358979323846f);
     expectNear(camera.pitch().value,
-               std::atan2(-3.0f, std::sqrt(29.0f)) *
+               std::atan2(3.0f, std::sqrt(29.0f)) *
                    180.0f / 3.14159265358979323846f);
 
     camera.orbit(Degrees{0.0f}, Degrees{0.0f});
@@ -222,4 +222,36 @@ TEST(CameraContractTest, StereoEyesUseSymmetricHalfIpdOffsets)
     expectNear(stereo.ipd.value, ipd);
     expectNear(stereo.nearPlane.value, 0.2f);
     expectNear(stereo.farPlane.value, 250.0f);
+}
+
+TEST(CameraContractTest, ViewProjectionUsesColumnMajorProduct)
+{
+    ArtifactCore::Camera camera;
+    camera.orbit(ArtifactCore::Units::Degrees{37.f}, ArtifactCore::Units::Degrees{-15.f});
+    camera.pan(ArtifactCore::Units::WorldLength{2.f}, ArtifactCore::Units::WorldLength{-7.f});
+    const auto expected = camera.projectionMatrix() * camera.viewMatrix();
+    const auto actual = camera.viewProjectionMatrix();
+    for (int c = 0; c < 4; ++c)
+        for (int r = 0; r < 4; ++r)
+            EXPECT_NEAR(actual[c][r], expected[c][r], 1e-5f);
+}
+
+TEST(CameraContractTest, CameraMatricesMatchQtReference)
+{
+    Camera camera;
+    camera.lookAt({3.f, 2.f, 5.f}, {1.f, -1.f, 0.f}, {0.1f, 1.f, 0.f});
+    camera.setPerspective(Degrees{57.f}, 1.77f, ArtifactCore::Units::Pixels{0.25f},
+                          ArtifactCore::Units::Pixels{500.f});
+    QMatrix4x4 view, projection;
+    view.lookAt(QVector3D(3.f, 2.f, 5.f), QVector3D(1.f, -1.f, 0.f),
+                QVector3D(0.1f, 1.f, 0.f));
+    projection.perspective(57.f, 1.77f, 0.25f, 500.f);
+    const auto compare = [](const auto& actual, const QMatrix4x4& reference) {
+        for (int column = 0; column < 4; ++column)
+            for (int row = 0; row < 4; ++row)
+                EXPECT_NEAR(actual[column][row], reference(row, column), 1e-5f);
+    };
+    compare(camera.viewMatrix(), view);
+    compare(camera.projectionMatrix(), projection);
+    compare(camera.viewProjectionMatrix(), projection * view);
 }

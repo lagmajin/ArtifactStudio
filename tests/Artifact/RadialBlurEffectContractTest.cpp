@@ -4,7 +4,7 @@
 #include <limits>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.RadialBlur;
+import Artifact.Effect.Rasterizer.Finishing;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

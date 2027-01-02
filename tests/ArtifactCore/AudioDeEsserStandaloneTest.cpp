@@ -10,7 +10,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.DeEsser;
+import Audio.Effect.Dynamics;
 import Audio.Segment;
 import Core.ArtifactString;
 

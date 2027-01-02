@@ -1,0 +1,21 @@
+group,target,count,old_pcm,new_pcm,saved_pcm,old_obj,new_obj,modules
+Color1,ArtifactEffectsColor.dir,6,242110872,43392836,198718036,8418805,6342850,PhotoFilterEffect GradientRampEffect TritoneEffect SelectiveColorEffect ColoramaEffect ColorBalanceEffect
+Raster1,ArtifactEffectsTemporal.dir,6,237414804,39794072,197620732,6205674,4527293,Artifact.Effect.Rasterizer.TemporalDenoise Artifact.Effect.Rasterizer.Feedback Artifact.Effect.Rasterizer.TemporalSmear Artifact.Effect.Rasterizer.SlitScan Artifact.Effect.Rasterizer.TemporalMedian Artifact.Effect.Rasterizer.TrailFade
+Raster2,ArtifactEffectsTemporal.dir,6,237163000,39548460,197614540,6112954,4434812,Artifact.Effect.Rasterizer.TimeWarp Artifact.Effect.Rasterizer.TimeBlur Artifact.Effect.Rasterizer.Echo Artifact.Effect.Rasterizer.FrameAccumulation Artifact.Effect.Rasterizer.Strobe Artifact.Effect.Rasterizer.FrameAverage
+Raster3,ArtifactEffectsDigital.dir,6,237163980,39550904,197613076,6545473,4868182,Artifact.Effect.Rasterizer.DeBlink Artifact.Effect.Rasterizer.DataMosh Artifact.Effect.Rasterizer.Glitch Artifact.Effect.Rasterizer.Deflicker Artifact.Effect.Rasterizer.VHSTape Artifact.Effect.Rasterizer.FilmDamage
+Color2,ArtifactEffectsColor.dir,6,239074716,40523536,198551180,8257087,6210943,FillEffect BlackAndWhiteEffect ColorTintEffect PosterizeEffect ThresholdEffect VibranceEffect
+Raster4,ArtifactEffectsPatterns.dir,5,198104104,39706148,158397956,5028418,3540713,Artifact.Effect.Rasterizer.Bricks Artifact.Effect.Rasterizer.HexGrid Artifact.Effect.Rasterizer.Voronoi Artifact.Effect.Rasterizer.Stripes Artifact.Effect.Rasterizer.Halftone
+Raster5,ArtifactEffectsDistort.dir,5,198400328,39709280,158691048,5301334,3704749,Artifact.Effect.Rasterizer.TurbulentDisplace Artifact.Effect.Rasterizer.Ripple Artifact.Effect.Rasterizer.PolarCoordinates Artifact.Effect.Rasterizer.Magnify Artifact.Effect.Rasterizer.PinchBulge
+Raster6,ArtifactEffectsMotion.dir,5,197636768,39546288,158090480,5280088,3937570,Artifact.Effect.Rasterizer.OpticalFlowBlur Artifact.Effect.Rasterizer.MotionTrail Artifact.Effect.Rasterizer.LightTrails Artifact.Effect.Rasterizer.VectorBlur Artifact.Effect.Rasterizer.VectorFlowGlitch
+Raster7,ArtifactEffectsFilters.dir,4,158681700,39800380,118881320,5317040,4130400,Artifact.Effect.Rasterizer.FindEdges Artifact.Effect.Rasterizer.Mosaic Artifact.Effect.Rasterizer.LinearWipe Artifact.Effect.Rasterizer.Sharpen
+Raster8,ArtifactEffectsFinishing.dir,4,157876816,39832292,118044524,4588421,3527389,Artifact.Effect.Rasterizer.Vignette Artifact.Effect.Rasterizer.RadialBlur Artifact.Effect.Rasterizer.Satin Artifact.Effect.Rasterizer.Stroke
+Raster9,ArtifactEffectsContextual.dir,4,158475128,39844708,118630420,4519112,3511344,Artifact.Effect.Rasterizer.Edge Artifact.Effect.Rasterizer.DifferenceMatte Artifact.Effect.Rasterizer.Ghost Artifact.Effect.Rasterizer.PixelSort
+Color3,ArtifactAppRuntime.dir,3,119494720,40403948,79090772,2098240,1264036,LUTEffect AutoExposureEffect HDRDisplayEffect
+Raster10,ArtifactEffectsBlur.dir,3,118903052,39707356,79195696,3437373,2720177,Artifact.Effect.Rasterizer.ApertureShapeBlur Artifact.Effect.Rasterizer.AnisotropicFlowBlur Artifact.Effect.Rasterizer.ReactionDiffusionBlur
+Raster11,ArtifactEffectsShadows.dir,3,122516208,43352424,79163784,3910347,3166828,Artifact.Effect.Rasterizer.DropShadow Artifact.Effect.Rasterizer.InnerShadow Artifact.Effect.Rasterizer.RadialShadow
+Raster12,ArtifactAppRuntime.dir,2,80516536,40892668,39623868,2245833,1784217,Artifact.Effect.Rasterizer.Blur DecalEffect
+Raster13,ArtifactEffectsTemporalContext.dir,2,79056852,39536572,39520280,1775485,1440061,Artifact.Effect.Rasterizer.ScreenShake Artifact.Effect.Rasterizer.PosterizeTime
+Raster14,ArtifactEffectsTemporal.dir,2,79051556,39528900,39522656,1760859,1425483,Artifact.Effect.Rasterizer.FrameBlend Artifact.Effect.Rasterizer.FreezeFrame
+Raster15,ArtifactEffectsChromatic.dir,2,79203756,39680980,39522776,2263145,1927751,Artifact.Effect.Rasterizer.ChromaticAberration Artifact.Effect.Rasterizer.ChromaticRelief
+Color4,ArtifactEffectsColor.dir,6,239251388,40437916,198813472,7735059,5791426,ChannelMixerEffect ExposureEffect BrightnessEffect HueAndSaturation InvertEffect GrayscaleEffect
+Color5,ArtifactEffectsColor.dir,4,160450132,41520148,118929984,5626238,4477706,LevelsEffect ColorWheelsEffect CurvesEffect ShadowHighlightEffect

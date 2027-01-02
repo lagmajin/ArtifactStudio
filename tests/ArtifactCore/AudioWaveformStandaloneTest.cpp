@@ -7,7 +7,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.Waveform;
+import Audio.Effect.TimeFX;
 import Audio.Segment;
 import Core.ArtifactString;
 
@@ -243,4 +243,3 @@ TEST(AudioWaveformStandaloneTest, ChannelsWithoutSamplesProduceSilenceBins)
     for (const float value : waveform.getWaveformData())
         EXPECT_FLOAT_EQ(value, 0.0f);
 }
-

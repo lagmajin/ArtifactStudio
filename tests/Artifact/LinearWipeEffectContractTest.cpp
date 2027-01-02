@@ -1,10 +1,11 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
 #include <cstddef>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.LinearWipe;
+import Artifact.Effect.Rasterizer.Filters;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -40,9 +41,9 @@ TEST(LinearWipeEffectContractTest, HorizontalWipePreservesRgbAndReducesAlphaAcro
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t pixel = 0; pixel < 4; ++pixel) {
-        EXPECT_FLOAT_EQ(actual[pixel * 4], pixels[pixel * 4]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, pixel * 4), pixels[pixel * 4]);
         EXPECT_FLOAT_EQ(actual[pixel * 4 + 1], pixels[pixel * 4 + 1]);
-        EXPECT_FLOAT_EQ(actual[pixel * 4 + 2], pixels[pixel * 4 + 2]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, pixel * 4 + 2), pixels[pixel * 4 + 2]);
     }
     EXPECT_GE(actual[3], actual[7]);
     EXPECT_GE(actual[7], actual[11]);

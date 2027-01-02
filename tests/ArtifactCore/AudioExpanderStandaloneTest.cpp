@@ -8,7 +8,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.Expander;
+import Audio.Effect.Dynamics;
 import Audio.Segment;
 import Core.ArtifactString;
 

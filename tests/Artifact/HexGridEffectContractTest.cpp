@@ -5,7 +5,7 @@
 #include <limits>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.HexGrid;
+import Artifact.Effect.Rasterizer.Patterns;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -71,7 +71,9 @@ TEST(HexGridEffectContractTest, GpuDescriptorCarriesCellGeometryAndResolutionSca
 
     ASSERT_TRUE(effect.appendGpuSpatialNodes(stack));
     ASSERT_EQ(stack.count, 1u);
-    EXPECT_EQ(stack.nodes[0].kind, Artifact::GpuSpatialEffectKind::HexGrid);
+    EXPECT_EQ(stack.nodes[0].kind, Artifact::GpuSpatialEffectKind::Generic);
+    EXPECT_EQ(stack.nodes[0].genericKey, effect.gpuGenericKey());
+    EXPECT_NE(stack.nodes[0].genericKey, 0u);
     EXPECT_FLOAT_EQ(stack.nodes[0].parameters[0], 48.0f);
     EXPECT_FLOAT_EQ(stack.nodes[0].parameters[1], 3.0f);
     EXPECT_FLOAT_EQ(stack.nodes[0].parameters[2], 30.0f);

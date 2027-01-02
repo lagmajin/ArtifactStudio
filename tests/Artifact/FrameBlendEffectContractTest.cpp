@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -9,7 +10,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.FrameBlend;
+import Artifact.Effect.Rasterizer.FrameControl;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -91,13 +92,13 @@ TEST(FrameBlendEffectContractTest, BlendsAllChannelsAndExtendsSmallerPreviousFra
     EXPECT_EQ(sampler.requestedOffset, -1);
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
-    EXPECT_NEAR(result[0], 0.3f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 0), 0.3f, 1.0e-6f);
     EXPECT_NEAR(result[1], 0.35f, 1.0e-6f);
-    EXPECT_NEAR(result[2], 0.55f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 2), 0.55f, 1.0e-6f);
     EXPECT_NEAR(result[3], 0.7f, 1.0e-6f);
-    EXPECT_NEAR(result[4], 0.75f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 4), 0.75f, 1.0e-6f);
     EXPECT_NEAR(result[5], 0.5f, 1.0e-6f);
-    EXPECT_NEAR(result[6], 0.4f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 6), 0.4f, 1.0e-6f);
     EXPECT_NEAR(result[7], 0.25f, 1.0e-6f);
 }
 
@@ -116,7 +117,7 @@ TEST(FrameBlendEffectContractTest, ZeroBlendDoesNotSampleHistory)
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(result[channel], pixels[channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, channel), pixels[channel]);
     }
 }
 
@@ -136,7 +137,7 @@ TEST(FrameBlendEffectContractTest, MissingPreviousFrameLeavesCurrentPixelsUnchan
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(result[channel], pixels[channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, channel), pixels[channel]);
     }
 }
 

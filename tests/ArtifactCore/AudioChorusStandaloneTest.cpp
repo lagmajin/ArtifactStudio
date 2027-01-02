@@ -8,7 +8,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.Chorus;
+import Audio.Effect.Spatial;
 import Audio.Segment;
 import Core.ArtifactString;
 
@@ -291,4 +291,3 @@ TEST(AudioChorusStandaloneTest, JsonRoundTripPreservesModeParametersAndBypass)
     EXPECT_FLOAT_EQ(restored.getParameterValue(String("delay_ms")), 7.5f);
     EXPECT_TRUE(restored.isBypassed());
 }
-

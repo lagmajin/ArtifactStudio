@@ -1,14 +1,38 @@
 #include <gtest/gtest.h>
+#include "../../ArtifactCore/include/Graphics/Resource/NativePrimitive.hpp"
 
+#include "../../Artifact/include/Render/LegacySurfaceFormat.hpp"
 #include <Texture.h>
 #include <TextureView.h>
 #include <Buffer.h>
 #include <DeviceContext.h>
 #include <PipelineState.h>
 #include <RenderDevice.h>
+#ifdef ARTIFACT_TEST_GRID_VK
+#include <vulkan/vulkan.h>
+#include <DiligentCore/Graphics/GraphicsEngineVulkan/interface/RenderDeviceVk.h>
+#include "../../Artifact/include/Render/DiligentUploadCoordinator.hpp"
+extern "C" unsigned long long dg_vk_cache_descriptor_writes();
+extern "C" unsigned long long dg_vk_sprite_draws();
+extern "C" unsigned long long dg_vk_sprite_view_writes();
+extern "C" unsigned long long dg_vk_target_view_writes();
+extern "C" unsigned long long dg_vk_sample_barriers();
+extern "C" unsigned long long dg_vk_quad_draws();
+extern "C" unsigned long long dg_vk_direct_lists();
+extern "C" unsigned long long dg_vk_primitive_draws(unsigned);
+#endif
+#ifdef ARTIFACT_TEST_GRID_DX
+extern "C" unsigned long long dg_dx_sprite_draws();
+extern "C" unsigned long long dg_dx_primitive_batches(unsigned);
+extern "C" unsigned long long dg_dx_quad_batches();
+extern "C" unsigned long long dg_dx_direct_lists();
+extern "C" unsigned long long dg_dx_sprite_view_writes();
+extern "C" unsigned long long dg_dx_sample_barriers();
+#endif
 #include <Sampler.h>
 #include <Shader.h>
 #include <QColor>
+#include <QPointF>
 #include <QCoreApplication>
 #include <QDir>
 #include <QFile>
@@ -22,6 +46,7 @@
 #include <QSize>
 #include <QTemporaryDir>
 #include <QUuid>
+#include <QVector2D>
 #include <QVector3D>
 
 #include <algorithm>
@@ -41,10 +66,14 @@
 #include "DiligentHeadlessRenderer.hpp"
 import Color.Float;
 import Graphics.ParticleData;
+import Graphics.Fence.Tracker;
 import Image.ImageF32x4_RGBA;
 import Image.UploadConversion;
 import Artifact.Render.DiligentImmediateSubmitter;
 import Artifact.Render.ShaderManager;
+import Artifact.Render.RenderCommandBuffer;
+import Artifact.Render.PrimitiveRenderer3D;
+import Text.GlyphAtlas;
 import Artifact.Render.Config;
 import Artifact.Render.Pipeline;
 import Artifact.Layer.FluidRuntimeState;
@@ -54,6 +83,73 @@ import Memory.SharedPtr;
 import Render.VolumeRenderer;
 
 namespace {
+constexpr auto kMainTargetFormat =
+    Artifact::legacyTextureFormat(Artifact::RenderConfig::MainRTVFormat);
+static_assert(kMainTargetFormat == Diligent::TEX_FORMAT_RGBA8_UNORM_SRGB);
+static_assert(Artifact::legacyTextureFormat(Artifact::RenderConfig::PipelineFormatF16) ==
+              Diligent::TEX_FORMAT_RGBA16_FLOAT);
+static_assert(Artifact::legacyTextureFormat(Artifact::RenderConfig::LinearColorFormat) ==
+              Diligent::TEX_FORMAT_RGBA32_FLOAT);
+
+TEST(ReadbackFenceContract, RetiresBeforeReuseAndDoesNotPublishFailedSignals)
+{
+    using Tracker = ArtifactCore::FenceTracker;
+    struct State {
+        int result = 0;
+        int polls = 0;
+        int signals = 0;
+        int destroys = 0;
+        bool accept = true;
+        bool waited = false;
+    } state;
+    const Tracker::Operations ops{
+        [](void* device) -> void* { return device; },
+        [](void*, void* handle) { ++static_cast<State*>(handle)->destroys; },
+        [](void*, void* handle, void*, Tracker::Value, Tracker::Publish) -> int {
+            auto& s = *static_cast<State*>(handle);
+            ++s.signals;
+            return s.accept ? 1 : 0;
+        },
+        [](void*, void* handle, Tracker::Value, int wait) -> int {
+            auto& s = *static_cast<State*>(handle);
+            ++s.polls;
+            s.waited = wait != 0;
+            return s.result;
+        }
+    };
+    Tracker tracker;
+    EXPECT_FALSE(tracker.open(nullptr, ops));
+    EXPECT_FALSE(tracker.open(&state, {}));
+    ASSERT_TRUE(tracker.open(&state, ops));
+    EXPECT_FALSE(tracker.open(&state, ops));
+    EXPECT_TRUE(tracker.IsSignaled());
+    EXPECT_FALSE(tracker.Signal(&state, 0));
+    EXPECT_FALSE(tracker.Signal(&state, ~Tracker::Value{0}));
+    ASSERT_TRUE(tracker.Signal(&state, 1));
+    EXPECT_FALSE(tracker.Signal(&state, 2));
+    EXPECT_EQ(state.signals, 1);
+    EXPECT_FALSE(state.waited);
+    state.result = -1;
+    EXPECT_FALSE(tracker.Wait());
+    EXPECT_TRUE(state.waited);
+    EXPECT_FALSE(tracker.IsSignaled());
+    state.result = 1;
+    ASSERT_TRUE(tracker.Wait());
+    const int polls = state.polls;
+    EXPECT_TRUE(tracker.IsSignaled());
+    EXPECT_EQ(state.polls, polls);
+    state.accept = false;
+    EXPECT_FALSE(tracker.Signal(&state, 2));
+    EXPECT_EQ(tracker.CurrentValue(), 1u);
+    state.accept = true;
+    EXPECT_TRUE(tracker.Signal(&state, 2));
+    EXPECT_FALSE(tracker.Signal(&state, 2));
+    tracker.reset();
+    EXPECT_EQ(state.polls, polls + 1);
+    EXPECT_TRUE(state.waited);
+    tracker.reset();
+    EXPECT_EQ(state.destroys, 1);
+}
 
 struct Bounds {
     int left;
@@ -233,32 +329,64 @@ void expectDeferredVideoTextureReuseOrder(
 
 } // namespace
 
-TEST(ClonerGpuRenderContractTest,
-     DiligentHeadlessPlacementBufferRendersThreeScaledSprites)
+enum class SpriteScenario { HostPrefix, NativePrefix, Plain, Mixed, Atlas };
+static void checkScaledClonerSprites(SpriteScenario scenario)
 {
+    const bool nativePrefix = scenario != SpriteScenario::HostPrefix;
+    const bool atlas = scenario == SpriteScenario::Atlas;
+    const bool plain = scenario == SpriteScenario::Plain || atlas;
+    const bool mixed = scenario == SpriteScenario::Mixed;
     ArtifactTest::HeadlessRenderer renderer;
-    if (!renderer.initialize(128, 128, true)) {
+    if (!renderer.initialize(128, 128, !plain)) {
         GTEST_SKIP() << "Diligent headless renderer is unavailable on this host";
     }
-    if (!renderer.clonerGridPlacementGpuReady()) {
+    if (!plain && !renderer.clonerGridPlacementGpuReady()) {
         GTEST_SKIP() << "Diligent backend could not create the Cloner GPU pipelines";
     }
 
     auto device = renderer.device();
     ASSERT_NE(device, nullptr);
+    using Counter = unsigned long long (*)();
+    Counter draws = nullptr, quadDraws = nullptr, directLists = nullptr;
+    if (nativePrefix) {
+#ifdef ARTIFACT_TEST_GRID_DX
+        if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12) {
+            draws = dg_dx_sprite_draws;
+            quadDraws = dg_dx_quad_batches;
+            directLists = dg_dx_direct_lists;
+        }
+#endif
+#ifdef ARTIFACT_TEST_GRID_VK
+        if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_VULKAN) {
+            Diligent::RefCntAutoPtr<Diligent::IRenderDeviceVk> vk{device.RawPtr(), Diligent::IID_RenderDeviceVk};
+            ASSERT_TRUE(vk);
+            Diligent::DeviceFeaturesVk features{};
+            vk->GetDeviceFeaturesVk(features);
+            if (features.DynamicRendering != Diligent::DEVICE_FEATURE_STATE_ENABLED)
+                GTEST_SKIP() << "Vulkan dynamic rendering is unavailable";
+            draws = dg_vk_sprite_draws;
+            quadDraws = dg_vk_quad_draws;
+            directLists = dg_vk_direct_lists;
+        }
+#endif
+        if (!draws) GTEST_SKIP() << "Native sprite renderer is not built for this backend";
+    }
+    const auto before = draws ? draws() : 0;
     constexpr std::array<std::uint8_t, 4> texel{255, 255, 255, 255};
+    constexpr std::array<std::uint8_t, 16> strip{
+        255, 0, 0, 255, 255, 0, 0, 255, 0, 0, 255, 255, 0, 0, 255, 255};
     Diligent::TextureDesc textureDesc;
     textureDesc.Name = "Cloner GPU render contract source";
     textureDesc.Type = Diligent::RESOURCE_DIM_TEX_2D;
-    textureDesc.Width = 1;
+    textureDesc.Width = atlas ? 4 : 1;
     textureDesc.Height = 1;
     textureDesc.MipLevels = 1;
     textureDesc.Format = Diligent::TEX_FORMAT_RGBA8_UNORM;
     textureDesc.Usage = Diligent::USAGE_IMMUTABLE;
     textureDesc.BindFlags = Diligent::BIND_SHADER_RESOURCE;
     Diligent::TextureSubResData subresource;
-    subresource.pData = texel.data();
-    subresource.Stride = texel.size();
+    subresource.pData = atlas ? strip.data() : texel.data();
+    subresource.Stride = atlas ? strip.size() : texel.size();
     Diligent::TextureData initialData;
     initialData.pSubResources = &subresource;
     initialData.NumSubresources = 1;
@@ -271,9 +399,115 @@ TEST(ClonerGpuRenderContractTest,
 
     renderer.setClearColor(ArtifactCore::FloatColor(0.0f, 0.0f, 0.0f, 0.0f));
     renderer.clear();
+    QMatrix4x4 identity;
+    identity.setToIdentity();
+    if (atlas) {
+        renderer.drawSpriteTransformed(8, 8, 32, 32, identity, sourceView, 1.0f,
+                                       QRectF(0.5, 0.0, 0.5, 1.0));
+        QMatrix4x4 triangle;
+        triangle.translate(64, 8);
+        triangle.scale(48, 48, 1);
+        using Point = Artifact::Detail::float2;
+        renderer.drawTexturedTriangleTransformed(
+            Point(0, 0), Point(1, 0), Point(0, 1),
+            Point(0, 0), Point(0.5f, 0), Point(0, 1), triangle, sourceView);
+        renderer.flushAndWait();
+        ASSERT_EQ(draws() - before, 2u);
+        const auto frame = renderer.readbackToImageF32();
+        ASSERT_EQ(frame.width(), 128);
+        ASSERT_EQ(frame.height(), 128);
+        EXPECT_GT(frame.getPixel(24, 24).b(), 0.95f);
+        EXPECT_LT(frame.getPixel(24, 24).r(), 0.05f);
+        EXPECT_GT(frame.getPixel(76, 20).r(), 0.95f);
+        EXPECT_LT(frame.getPixel(76, 20).b(), 0.05f);
+        EXPECT_LT(frame.getPixel(104, 48).a(), 0.05f);
+        return;
+    }
+    if (plain) {
+        // Exercise a short stream before the normal 16-packet threshold.
+        renderer.drawSprite(4, 4, 16, 16, sourceView, 1.0f);
+        renderer.drawSpriteTransformed(34, 4, 16, 16, identity, sourceView, 0.75f);
+        renderer.flushAndWait();
+        ASSERT_EQ(draws() - before, 2u);
+        renderer.clear();
+        for (unsigned i = 0; i < 16; ++i) {
+            const float x = 4.0f + 30.0f * (i % 4);
+            const float y = 4.0f + 30.0f * (i / 4);
+            if (i % 2)
+                renderer.drawSpriteTransformed(x, y, 16, 16, identity, sourceView, 0.75f);
+            else
+                renderer.drawSprite(x, y, 16, 16, sourceView, 1.0f);
+        }
+        renderer.flushAndWait();
+        ASSERT_EQ(draws() - before, 18u);
+        const auto frame = renderer.readbackToImageF32();
+        ASSERT_EQ(frame.width(), 128);
+        ASSERT_EQ(frame.height(), 128);
+        EXPECT_EQ(findVisibleComponents(frame).size(), 16u);
+        EXPECT_NEAR(frame.getPixel(12, 12).a(), 1.0f, 0.02f);
+        EXPECT_NEAR(frame.getPixel(42, 12).a(), 0.75f, 0.02f);
+        renderer.clear();
+        const auto batchStart = draws();
+        // Check both ends of the first upload and both records after discard.
+        for (unsigned i = 0; i < 1026; ++i) {
+            const float x = i == 0 || i == 1023 ? 4.0f :
+                            i == 1024 ? 34.0f : i == 1025 ? 64.0f : 160.0f;
+            renderer.drawSprite(x, 4, 16, 16, sourceView,
+                                i == 1025 ? 1.0f : i == 1024 ? 0.75f : 0.5f);
+        }
+        renderer.flushAndWait();
+        ASSERT_EQ(draws() - batchStart, 2u);
+        const auto batches = renderer.readbackToImageF32();
+        ASSERT_EQ(batches.width(), 128);
+        ASSERT_EQ(batches.height(), 128);
+        EXPECT_NEAR(batches.getPixel(12, 12).a(), 0.75f, 0.02f);
+        EXPECT_NEAR(batches.getPixel(42, 12).a(), 0.75f, 0.02f);
+        EXPECT_NEAR(batches.getPixel(72, 12).a(), 1.0f, 0.02f);
+        ASSERT_NE(quadDraws, nullptr);
+        renderer.clear();
+        const auto quadStart = quadDraws();
+        const auto spriteStart = draws();
+        const ArtifactCore::FloatColor red(1.0f, 0.0f, 0.0f, 1.0f);
+        const ArtifactCore::FloatColor blue(0.0f, 0.0f, 1.0f, 1.0f);
+        // Fill a complete 64 KiB batch, start a new batch with a
+        // different color, then alternate pipelines on overlapping pixels.
+        for (unsigned i = 0; i < 512; ++i)
+            renderer.drawSolidRect(i == 0 ? 4.0f : 34.0f, 4, 16, 16, red);
+        renderer.drawSolidRect(64, 4, 16, 16, blue);
+        renderer.drawSprite(34, 4, 16, 16, sourceView, 1.0f);
+        renderer.drawSolidRect(42, 4, 8, 16, blue);
+        renderer.flushAndWait();
+        EXPECT_EQ(quadDraws() - quadStart, 3u);
+        EXPECT_EQ(draws() - spriteStart, 1u);
+        const auto pixels = renderer.readbackToImageF32();
+        ASSERT_EQ(pixels.width(), 128);
+        ASSERT_EQ(pixels.height(), 128);
+        EXPECT_GT(pixels.getPixel(12, 12).r(), 0.95f);
+        EXPECT_LT(pixels.getPixel(12, 12).b(), 0.05f);
+        EXPECT_GT(pixels.getPixel(38, 12).g(), 0.95f);
+        EXPECT_GT(pixels.getPixel(46, 12).b(), 0.95f);
+        EXPECT_LT(pixels.getPixel(46, 12).r(), 0.05f);
+        EXPECT_GT(pixels.getPixel(72, 12).b(), 0.95f);
+
+        renderer.clear();
+        const auto shortStart = quadDraws();
+        const auto directStart = directLists ? directLists() : 0;
+        renderer.drawSolidRect(4, 4, 16, 16, red);
+        renderer.flushAndWait();
+        EXPECT_EQ(quadDraws() - shortStart, 1u);
+        if (directLists) EXPECT_EQ(directLists() - directStart, 1u);
+        const auto single = renderer.readbackToImageF32();
+        ASSERT_EQ(single.width(), 128);
+        ASSERT_EQ(single.height(), 128);
+        EXPECT_GT(single.getPixel(12, 12).r(), 0.95f);
+        EXPECT_LT(single.getPixel(46, 12).a(), 0.05f);
+        return;
+    }
+    const auto placementLists = directLists ? directLists() : 0;
+    if (mixed) renderer.drawSprite(4, 4, 12, 12, sourceView, 0.75f);
     // Keep the following dispatch and instance draws together in one packet
     // recording pass, while crossing the submitter's 16-packet deferred path.
-    for (int index = 0; index < 12; ++index) {
+    for (int index = 0; !nativePrefix && index < 12; ++index) {
         renderer.drawSolidRect(-40.0f - static_cast<float>(index) * 3.0f,
                                -40.0f, 2.0f, 2.0f,
                                ArtifactCore::FloatColor(1.0f, 1.0f, 1.0f, 1.0f));
@@ -286,20 +520,28 @@ TEST(ClonerGpuRenderContractTest,
         placementRange));
     ASSERT_EQ(placementRange.count, 3u);
     ASSERT_TRUE(placementRange.rotationAware);
-
-    QMatrix4x4 identity;
-    identity.setToIdentity();
     for (std::uint32_t index = 0; index < placementRange.count; ++index) {
         ASSERT_TRUE(renderer.drawSpriteTransformedClonerGrid(
             64.0f, 64.0f, 12.0f, 8.0f, identity, identity, sourceView,
             1.0f, placementRange,
             placementRange.firstIndex + index)) << "placement=" << index;
     }
+    if (mixed) renderer.drawSpriteTransformed(4, 4, 12, 12, identity, sourceView, 0.5f);
     renderer.flushAndWait();
+    if (draws) EXPECT_EQ(draws() - before, mixed ? 3u : 1u);
+    // A short stream must keep placement compute and every sprite in one
+    // standalone list, including sprites on both sides of the grid packet.
+    if (directLists) EXPECT_EQ(directLists() - placementLists, 1u);
 
     const auto image = renderer.readbackToImageF32();
     ASSERT_EQ(image.width(), 128);
     ASSERT_EQ(image.height(), 128);
+    if (mixed) {
+        // Both sprite passes must preserve the intervening cloner output.
+        EXPECT_NEAR(image.getPixel(10, 10).a(), 0.875f, 0.02f);
+        for (int x : {53, 70, 93}) EXPECT_GT(image.getPixel(x, 67).a(), 0.95f);
+        return;
+    }
     const auto components = findVisibleComponents(image);
     ASSERT_EQ(components.size(), 3u);
     constexpr std::array<float, 3> expectedCenterX{53.0f, 70.0f, 93.0f};
@@ -312,6 +554,618 @@ TEST(ClonerGpuRenderContractTest,
                     1.5f);
         EXPECT_NEAR((component.top + component.bottom) * 0.5f, 67.0f, 1.5f);
     }
+}
+
+TEST(ClonerGpuRenderContractTest, DiligentHeadlessPlacementBufferRendersThreeScaledSprites)
+{
+    checkScaledClonerSprites(SpriteScenario::HostPrefix);
+}
+
+TEST(ClonerGpuRenderContractTest, NativePrefixRendersThreeScaledSprites)
+{
+    checkScaledClonerSprites(SpriteScenario::NativePrefix);
+}
+
+TEST(ClonerGpuRenderContractTest, NativeAtlasSpritesAndTexturedTriangle)
+{
+    checkScaledClonerSprites(SpriteScenario::Atlas);
+}
+
+TEST(ClonerGpuRenderContractTest, NativePlainSpritesWithoutPlacementBuffers)
+{
+    checkScaledClonerSprites(SpriteScenario::Plain);
+}
+
+#if defined(ARTIFACT_TEST_GRID_DX) || defined(ARTIFACT_TEST_GRID_VK)
+TEST(ClonerGpuRenderContractTest, NativeParticleBlendAndStreamBoundary)
+{
+    ArtifactTest::HeadlessRenderer renderer;
+    if (!renderer.initialize(128, 128, false)) GTEST_SKIP() << "No headless device";
+    auto device = renderer.device();
+    ASSERT_NE(device, nullptr);
+    unsigned long long (*draws)() = nullptr;
+    unsigned long long (*lists)() = nullptr;
+#ifdef ARTIFACT_TEST_GRID_DX
+    if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12) {
+        draws = dg_dx_sprite_draws;
+        lists = dg_dx_direct_lists;
+    }
+#endif
+#ifdef ARTIFACT_TEST_GRID_VK
+    if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_VULKAN) {
+        Diligent::RefCntAutoPtr<Diligent::IRenderDeviceVk> vk{device.RawPtr(), Diligent::IID_RenderDeviceVk};
+        ASSERT_TRUE(vk);
+        Diligent::DeviceFeaturesVk features{};
+        vk->GetDeviceFeaturesVk(features);
+        if (features.DynamicRendering != Diligent::DEVICE_FEATURE_STATE_ENABLED) GTEST_SKIP();
+        draws = dg_vk_sprite_draws;
+        lists = dg_vk_direct_lists;
+    }
+#endif
+    if (!draws) GTEST_SKIP();
+    renderer.setCanvasSize(128.f, 128.f);
+    renderer.setClearColor(ArtifactCore::FloatColor(0.5f, 0.5f, 0.5f, 1.f));
+    // Source red 0.5 at alpha 0.5 over opaque mid-gray.
+    constexpr float expected[] = {0.75f, 0.25f, 0.5f, 0.625f, 0.375f};
+    for (unsigned blend = 0; blend < 5; ++blend) {
+        ArtifactCore::ParticleRenderData data;
+        data.options.blend = static_cast<ArtifactCore::ParticleBlendPolicy>(blend);
+        data.options.falloff = ArtifactCore::ParticleFalloffMode::HardCircle;
+        // Four stream chunks exceed the regular 128 KiB DX upload page.
+        data.particles.resize(blend == 3 ? 1530 : blend == 2 ? 510 : 1);
+        for (auto& particle : data.particles) particle.px = -1024.f;
+        auto& visible = data.particles.back();
+        visible.px = visible.py = 64.f;
+        visible.r = 0.5f;
+        visible.g = 1.f;
+        visible.b = 0.f;
+        visible.a = 0.5f;
+        renderer.clear();
+        const auto beforeLists = lists();
+        const auto beforeDraws = draws();
+        renderer.drawParticles(std::move(data));
+        renderer.flushAndWait();
+        EXPECT_EQ(lists() - beforeLists, 1u);
+        EXPECT_EQ(draws() - beforeDraws, blend == 3 ? 4u : blend == 2 ? 2u : 1u);
+        const auto image = renderer.readbackToImageF32();
+        ASSERT_EQ(image.width(), 128);
+        ASSERT_EQ(image.height(), 128);
+        const auto center = image.getPixel(64, 64);
+        EXPECT_NEAR(center.r(), expected[blend], 0.02f) << blend;
+        EXPECT_NEAR(center.a(), 1.f, 0.02f);
+        if (blend == 2) EXPECT_NEAR(center.g(), 0.75f, 0.02f);
+        EXPECT_NEAR(image.getPixel(8, 8).r(), 0.5f, 0.02f);
+    }
+    // Only the final live particle is visible. An expired green particle
+    // sits at the same pixel, including in a one-element tail batch.
+    renderer.setClearColor(ArtifactCore::FloatColor(0.f, 0.f, 0.f, 0.f));
+    for (unsigned count : {64u, 509u, 510u, 1019u}) {
+        ArtifactCore::ParticleRenderData data;
+        data.options.blend = ArtifactCore::ParticleBlendPolicy::Additive;
+        data.options.falloff = ArtifactCore::ParticleFalloffMode::HardCircle;
+        data.particles.resize(count);
+        for (auto& particle : data.particles) {
+            particle.px = particle.py = 64.f;
+            particle.g = particle.a = 1.f;
+            particle.age = particle.lifetime;
+        }
+        auto& live = data.particles[count == 510u ? 508u : count - 1];
+        live.age = live.g = 0.f;
+        live.r = 1.f;
+        renderer.clear();
+        const auto beforeLists = lists();
+        const auto beforeDraws = draws();
+        renderer.drawParticles(std::move(data));
+        renderer.flushAndWait();
+        EXPECT_EQ(lists() - beforeLists, 1u);
+        EXPECT_EQ(draws() - beforeDraws, (count + 508u) / 509u);
+        EXPECT_TRUE(renderer.particleDebugState().contains(QStringLiteral("gpu-cull-indirect")));
+        EXPECT_TRUE(renderer.particleDebugState().contains(QStringLiteral("hostBuffers=0")));
+        const auto image = renderer.readbackToImageF32();
+        ASSERT_EQ(image.width(), 128);
+        ASSERT_EQ(image.height(), 128);
+        EXPECT_GT(image.getPixel(64, 64).r(), 0.95f);
+        EXPECT_LT(image.getPixel(64, 64).g(), 0.05f);
+    }
+    // Particle depth uses LESS. At identical Z, the second particle wins
+    // only when the first one left the depth attachment unchanged.
+    QMatrix4x4 view, projection;
+    view.translate(0.f, 0.f, -5.f);
+    projection.perspective(60.f, 1.f, 0.1f, 100.f);
+    renderer.set3DCameraMatrices(view, projection);
+    for (bool write : {false, true}) {
+        renderer.clear();
+        ArtifactCore::ParticleRenderData data;
+        data.options.blend = ArtifactCore::ParticleBlendPolicy::Alpha;
+        data.options.falloff = ArtifactCore::ParticleFalloffMode::HardCircle;
+        data.options.depthTest = true;
+        data.options.depthWrite = write;
+        auto& particle = data.particles.emplace_back();
+        particle.size = 0.1f;
+        particle.r = particle.a = 1.f;
+        const auto listStart = lists();
+        const auto drawStart = draws();
+        renderer.drawParticles(data);
+        particle.r = 0.f;
+        particle.g = 1.f;
+        renderer.drawParticles(data);
+        renderer.flushAndWait();
+        EXPECT_GT(lists(), listStart);
+        EXPECT_EQ(draws() - drawStart, 2u);
+        const auto image = renderer.readbackToImageF32();
+        ASSERT_EQ(image.width(), 128);
+        ASSERT_EQ(image.height(), 128);
+        const auto center = image.getPixel(64, 64);
+        EXPECT_NEAR(center.r(), write ? 1.f : 0.f, 0.02f);
+        EXPECT_NEAR(center.g(), write ? 0.f : 1.f, 0.02f);
+        EXPECT_TRUE(renderer.particleDebugState().contains(QStringLiteral("depthTest=1")));
+        EXPECT_TRUE(renderer.particleDebugState().contains(QStringLiteral("hostBuffers=0")));
+    }
+}
+
+TEST(ClonerGpuRenderContractTest, NativeSpritesKeepMipAndChannelMappingsPerView)
+{
+    ArtifactTest::HeadlessRenderer renderer;
+    if (!renderer.initialize(128, 128, false)) GTEST_SKIP() << "No headless device";
+    auto device = renderer.device();
+    ASSERT_NE(device, nullptr);
+    using Counter = unsigned long long (*)();
+    Counter countDraws = nullptr, countViews = nullptr, countTargets = nullptr;
+    Counter countBarriers = nullptr, countLists = nullptr;
+#ifdef ARTIFACT_TEST_GRID_DX
+    if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12) {
+        countDraws = dg_dx_sprite_draws;
+        countViews = dg_dx_sprite_view_writes;
+        countBarriers = dg_dx_sample_barriers;
+        countLists = dg_dx_direct_lists;
+    }
+#endif
+#ifdef ARTIFACT_TEST_GRID_VK
+    if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_VULKAN) {
+        Diligent::RefCntAutoPtr<Diligent::IRenderDeviceVk> vk{device.RawPtr(), Diligent::IID_RenderDeviceVk};
+        ASSERT_TRUE(vk);
+        Diligent::DeviceFeaturesVk features{};
+        vk->GetDeviceFeaturesVk(features);
+        if (features.DynamicRendering != Diligent::DEVICE_FEATURE_STATE_ENABLED) GTEST_SKIP();
+        countDraws = dg_vk_sprite_draws;
+        countViews = dg_vk_sprite_view_writes;
+        countTargets = dg_vk_target_view_writes;
+        countBarriers = dg_vk_sample_barriers;
+        countLists = dg_vk_direct_lists;
+    }
+#endif
+    if (!countDraws || !countViews) GTEST_SKIP();
+    const bool swizzle = device->GetDeviceInfo().Features.TextureComponentSwizzle ==
+                         Diligent::DEVICE_FEATURE_STATE_ENABLED;
+    Diligent::TextureDesc desc;
+    desc.Name = "Sprite mip selection";
+    desc.Type = Diligent::RESOURCE_DIM_TEX_2D;
+    desc.Width = desc.Height = 2;
+    desc.MipLevels = 2;
+    desc.Format = Diligent::TEX_FORMAT_RGBA8_UNORM;
+    desc.Usage = Diligent::USAGE_IMMUTABLE;
+    desc.BindFlags = Diligent::BIND_SHADER_RESOURCE;
+    constexpr std::uint8_t green[] = {0,255,0,255, 0,255,0,255, 0,255,0,255, 0,255,0,255};
+    constexpr std::uint8_t red[] = {255,0,0,255};
+    Diligent::TextureSubResData mips[2]{};
+    mips[0].pData = green;
+    mips[0].Stride = 8;
+    mips[1].pData = red;
+    mips[1].Stride = 4;
+    Diligent::TextureData data;
+    data.pSubResources = mips;
+    data.NumSubresources = 2;
+    Diligent::RefCntAutoPtr<Diligent::ITexture> texture;
+    device->CreateTexture(desc, &data, &texture);
+    ASSERT_NE(texture, nullptr);
+    auto* full = texture->GetDefaultView(Diligent::TEXTURE_VIEW_SHADER_RESOURCE);
+    ASSERT_NE(full, nullptr);
+    Diligent::TextureViewDesc view;
+    view.ViewType = Diligent::TEXTURE_VIEW_SHADER_RESOURCE;
+    view.MostDetailedMip = 1;
+    view.NumMipLevels = 1;
+    Diligent::RefCntAutoPtr<Diligent::ITextureView> lower, mapped;
+    texture->CreateView(view, &lower);
+    ASSERT_NE(lower, nullptr);
+    if (swizzle) {
+        view.Swizzle.R = Diligent::TEXTURE_COMPONENT_SWIZZLE_ZERO;
+        view.Swizzle.B = Diligent::TEXTURE_COMPONENT_SWIZZLE_R;
+        view.Swizzle.A = Diligent::TEXTURE_COMPONENT_SWIZZLE_ONE;
+        texture->CreateView(view, &mapped);
+        ASSERT_NE(mapped, nullptr);
+    }
+    ASSERT_NE(countBarriers, nullptr);
+    auto immediate = renderer.immediateContext();
+    ASSERT_TRUE(immediate);
+    const auto targets = countTargets ? countTargets() : 0;
+    const auto writes = countViews();
+    for (const bool copySource : {false, true}) {
+        renderer.clear();
+        // Start from a write state to prevent D3D12 from merging the previous
+        // frame's shader read into the initial COPY_SOURCE state.
+        Diligent::StateTransitionDesc transitions[] = {
+            {texture.RawPtr(), Diligent::RESOURCE_STATE_UNKNOWN, Diligent::RESOURCE_STATE_COPY_DEST,
+             Diligent::STATE_TRANSITION_FLAG_UPDATE_STATE},
+            {texture.RawPtr(), Diligent::RESOURCE_STATE_COPY_DEST, Diligent::RESOURCE_STATE_COPY_SOURCE,
+             Diligent::STATE_TRANSITION_FLAG_UPDATE_STATE}
+        };
+        immediate->TransitionResourceStates(copySource ? 2u : 1u, transitions);
+        immediate->Flush();
+        ASSERT_EQ(texture->GetState(), copySource ? Diligent::RESOURCE_STATE_COPY_SOURCE
+                                                  : Diligent::RESOURCE_STATE_COPY_DEST);
+        const auto barriers = countBarriers();
+        const auto draws = countDraws();
+        // The first packet selects mip one. Its transition must also cover mip
+        // zero, and switching views must not trigger another image barrier.
+        renderer.drawSprite(34, 4, 16, 16, lower.RawPtr(), 1.0f);
+        renderer.drawSprite(4, 4, 16, 16, full, 1.0f);
+        if (swizzle) renderer.drawSprite(64, 4, 16, 16, mapped.RawPtr(), 1.0f);
+        renderer.drawSprite(94, 4, 16, 16, lower.RawPtr(), 1.0f);
+        renderer.flushAndWait();
+        EXPECT_EQ(countBarriers() - barriers, 1u);
+        auto expected = Diligent::RESOURCE_STATE_SHADER_RESOURCE;
+        if (copySource && device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12)
+            expected |= Diligent::RESOURCE_STATE_COPY_SOURCE;
+        EXPECT_EQ(texture->GetState(), expected);
+        EXPECT_EQ(countDraws() - draws, swizzle ? 4u : 3u);
+        EXPECT_EQ(countViews() - writes, swizzle ? 3u : 2u);
+        if (countTargets) {
+            EXPECT_EQ(countTargets() - targets, 1u);
+        }
+    }
+    const auto image = renderer.readbackToImageF32();
+    ASSERT_EQ(image.width(), 128);
+    ASSERT_EQ(image.height(), 128);
+    EXPECT_GT(image.getPixel(12, 12).g(), 0.95f);
+    EXPECT_GT(image.getPixel(42, 12).r(), 0.95f);
+    EXPECT_GT(image.getPixel(102, 12).r(), 0.95f);
+    if (swizzle) {
+        EXPECT_LT(image.getPixel(72, 12).r(), 0.05f);
+        EXPECT_GT(image.getPixel(72, 12).b(), 0.95f);
+        EXPECT_GT(image.getPixel(72, 12).a(), 0.95f);
+    }
+#if defined(ARTIFACT_TEST_GRID_DX) || defined(ARTIFACT_TEST_GRID_VK)
+    if (countLists) {
+        // Drive the immediate owner explicitly so the worker cannot consume
+        // this stream before the standalone recorder gets it.
+        Diligent::RefCntAutoPtr<Diligent::IDeviceContext> deferred;
+        device->CreateDeferredContext(&deferred);
+        ASSERT_NE(deferred, nullptr);
+        Artifact::ShaderManager shaders(device, kMainTargetFormat);
+        ASSERT_TRUE(shaders.isInitialized());
+        shaders.createShaders();
+        shaders.createPSOs();
+        Artifact::DiligentImmediateSubmitter submitter;
+        submitter.createBuffers(device, kMainTargetFormat, immediate.RawPtr());
+        submitter.setPSOs(shaders);
+        submitter.setDeferredContext(deferred);
+        renderer.setClearColor(ArtifactCore::FloatColor(0.f, 0.f, 0.f, 0.f));
+        // Sample two views of one image first, then replace only the mask.
+        // One transition per image is sufficient across all three draws.
+        constexpr std::uint8_t halfAlpha[] = {0, 0, 255, 128};
+        auto maskDesc = desc;
+        maskDesc.Name = "Masked sprite alpha";
+        maskDesc.Width = maskDesc.Height = maskDesc.MipLevels = 1;
+        Diligent::TextureSubResData maskMip{};
+        maskMip.pData = halfAlpha;
+        maskMip.Stride = 4;
+        Diligent::TextureData maskData{};
+        maskData.pSubResources = &maskMip;
+        maskData.NumSubresources = 1;
+        Diligent::RefCntAutoPtr<Diligent::ITexture> maskTexture;
+        device->CreateTexture(maskDesc, &maskData, &maskTexture);
+        ASSERT_NE(maskTexture, nullptr);
+        auto* halfMask = maskTexture->GetDefaultView(Diligent::TEXTURE_VIEW_SHADER_RESOURCE);
+        ASSERT_NE(halfMask, nullptr);
+        renderer.clear();
+        Diligent::StateTransitionDesc resetImages[] = {
+            {texture.RawPtr(), Diligent::RESOURCE_STATE_UNKNOWN, Diligent::RESOURCE_STATE_COPY_DEST,
+             Diligent::STATE_TRANSITION_FLAG_UPDATE_STATE},
+            {maskTexture.RawPtr(), Diligent::RESOURCE_STATE_UNKNOWN, Diligent::RESOURCE_STATE_COPY_DEST,
+             Diligent::STATE_TRANSITION_FLAG_UPDATE_STATE}
+        };
+        immediate->TransitionResourceStates(2, resetImages);
+        Artifact::RenderCommandBuffer masks;
+        masks.setTargetRTV(renderer.layerRenderTargetView());
+        Artifact::MaskedSpritePkt masked{};
+        masked.sceneSRV = lower.RawPtr();
+        masked.maskSRV = full;
+        masked.xform.screenSize = {128, 128};
+        masked.xform.scale = {32, 32};
+        masked.xform.offset = {0, 0};
+        masks.append(masked);
+        masked.maskSRV = halfMask;
+        masked.xform.offset.x = 32;
+        masks.append(masked);
+        masked.opacity = 0.5f;
+        masked.xform.offset.x = 64;
+        masks.append(masked);
+        const auto maskLists = countLists();
+        const auto maskDraws = countDraws();
+        const auto maskBarriers = countBarriers();
+        submitter.submit(masks, immediate.RawPtr());
+        renderer.flushAndWait();
+        EXPECT_EQ(countLists() - maskLists, 1u);
+        EXPECT_EQ(countDraws() - maskDraws, 3u);
+        EXPECT_EQ(countBarriers() - maskBarriers, 2u);
+        const auto maskedPixels = renderer.readbackToImageF32();
+        ASSERT_EQ(maskedPixels.width(), 128);
+        ASSERT_EQ(maskedPixels.height(), 128);
+        EXPECT_GT(maskedPixels.getPixel(16, 16).r(), 0.95f);
+        EXPECT_NEAR(maskedPixels.getPixel(48, 16).a(), 128.f / 255.f, 0.01f);
+        EXPECT_NEAR(maskedPixels.getPixel(80, 16).a(), 64.f / 255.f, 0.01f);
+        EXPECT_LT(maskedPixels.getPixel(112, 16).a(), 0.01f);
+
+        // Translation is applied before roll, then homogeneous division
+        // halves the size. A quarter turn makes the long side vertical.
+        Artifact::PrimitiveRenderer3D camera;
+        QMatrix4x4 cameraView, cameraProjection;
+        cameraView.translate(0.5f, 0.f, 0.f);
+        cameraProjection(3, 3) = 2.f;
+        camera.setCameraMatrices(cameraView, cameraProjection);
+        submitter.setPrimitiveRenderer3D(&camera);
+        renderer.clear();
+        Artifact::RenderCommandBuffer boards;
+        boards.setTargetRTV(renderer.layerRenderTargetView());
+        Artifact::BillboardPkt board{};
+        board.center = QVector3D(0.f, 0.f, 0.5f);
+        board.size = QVector2D(1.f, 0.5f);
+        board.pSRV = lower.RawPtr();
+        board.rollDegrees = 90.f;
+        board.tint = {1.f, 1.f, 1.f, 0.5f};
+        board.opacity = 0.5f;
+        boards.append(board);
+        const auto boardLists = countLists();
+        const auto boardDraws = countDraws();
+        submitter.submit(boards, immediate.RawPtr());
+        renderer.flushAndWait();
+        submitter.setPrimitiveRenderer3D(nullptr);
+        EXPECT_EQ(countLists() - boardLists, 1u);
+        EXPECT_EQ(countDraws() - boardDraws, 1u);
+        const auto boardPixels = renderer.readbackToImageF32();
+        ASSERT_EQ(boardPixels.width(), 128);
+        ASSERT_EQ(boardPixels.height(), 128);
+        EXPECT_NEAR(boardPixels.getPixel(80, 52).a(), 0.25f, 0.01f);
+        EXPECT_GT(boardPixels.getPixel(80, 64).r(), 0.2f);
+        EXPECT_LT(boardPixels.getPixel(68, 64).a(), 0.01f);
+        EXPECT_LT(boardPixels.getPixel(80, 84).a(), 0.01f);
+
+        // Both cards cover the same Y range. Only the left half writes
+        // depth, so the later green background wins on the right.
+        Diligent::TextureDesc depthDesc{};
+        depthDesc.Name = "Native card depth";
+        depthDesc.Type = Diligent::RESOURCE_DIM_TEX_2D;
+        depthDesc.Width = depthDesc.Height = 128;
+        depthDesc.MipLevels = 1;
+        depthDesc.Format = Diligent::TEX_FORMAT_D32_FLOAT;
+        depthDesc.BindFlags = Diligent::BIND_DEPTH_STENCIL;
+        Diligent::RefCntAutoPtr<Diligent::ITexture> depthImage;
+        device->CreateTexture(depthDesc, nullptr, &depthImage);
+        ASSERT_NE(depthImage, nullptr);
+        auto* depthView = depthImage->GetDefaultView(Diligent::TEXTURE_VIEW_DEPTH_STENCIL);
+        ASSERT_NE(depthView, nullptr);
+        renderer.clear();
+        immediate->ClearDepthStencil(depthView, Diligent::CLEAR_DEPTH_FLAG, 1.f, 0,
+                                     Diligent::RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+        camera.createBuffers(device, kMainTargetFormat);
+        submitter.setPrimitiveRenderer3D(&camera);
+        Artifact::RenderCommandBuffer cards;
+        cards.setTargetRTV(renderer.layerRenderTargetView());
+        Artifact::TexturedCardPkt front{};
+        front.depthDSV = depthView;
+        front.localRect = QRectF(-1, -1, 1, 2);
+        front.modelMatrix.translate(0.f, 0.f, 0.25f);
+        front.pSRV = lower.RawPtr();
+        cards.append(front);
+        front.localRect.translate(1, 0);
+        front.opacity = 0.5f;
+        cards.append(front);
+        Artifact::CardPkt back{};
+        back.depthDSV = depthView;
+        back.localRect = QRectF(-1, -1, 2, 2);
+        back.modelMatrix.translate(0.f, 0.f, 0.75f);
+        back.tint = {0.f, 1.f, 0.f, 1.f};
+        cards.append(back);
+        const auto cardLists = countLists();
+        const auto cardDraws = countDraws();
+        submitter.submit(cards, immediate.RawPtr());
+        renderer.flushAndWait();
+        submitter.setPrimitiveRenderer3D(nullptr);
+        EXPECT_EQ(countLists() - cardLists, 1u);
+        EXPECT_EQ(countDraws() - cardDraws, 5u);
+        const auto cardPixels = renderer.readbackToImageF32();
+        ASSERT_EQ(cardPixels.width(), 128);
+        ASSERT_EQ(cardPixels.height(), 128);
+        EXPECT_GT(cardPixels.getPixel(32, 64).r(), 0.95f);
+        EXPECT_LT(cardPixels.getPixel(32, 64).g(), 0.05f);
+        EXPECT_GT(cardPixels.getPixel(96, 64).g(), 0.95f);
+        EXPECT_LT(cardPixels.getPixel(96, 64).r(), 0.05f);
+
+        // Capture a narrow projector then reset the owner before submission.
+        // The source and projector are different mip views of one texture.
+        for (const bool behind : {false, true}) {
+            renderer.clear();
+            immediate->ClearDepthStencil(depthView, Diligent::CLEAR_DEPTH_FLAG, 1.f, 0,
+                                         Diligent::RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+            QMatrix4x4 projection;
+            projection.scale(2.f, 1.f, 1.f);
+            if (behind) projection(3, 3) = -1.f;
+            camera.setProjectorSource(full);
+            camera.setProjectorMatrices(QMatrix4x4(), projection);
+            camera.setProjectorEnabled(true);
+            Artifact::RenderCommandBuffer projected;
+            projected.setTargetRTV(renderer.layerRenderTargetView());
+            Artifact::TexturedCardPkt sheet{};
+            sheet.localRect = QRectF(-1, -1, 2, 2);
+            sheet.modelMatrix.translate(0.f, 0.f, 0.25f);
+            sheet.pSRV = lower.RawPtr();
+            sheet.depthDSV = depthView;
+            sheet.projector = camera.captureProjector();
+            projected.append(std::move(sheet));
+            camera.resetProjector();
+            submitter.setPrimitiveRenderer3D(&camera);
+            const auto projectedLists = countLists();
+            const auto projectedDraws = countDraws();
+            submitter.submit(projected, immediate.RawPtr());
+            renderer.flushAndWait();
+            submitter.setPrimitiveRenderer3D(nullptr);
+            EXPECT_EQ(countLists() - projectedLists, 1u);
+            EXPECT_EQ(countDraws() - projectedDraws, 2u);
+            const auto pixels = renderer.readbackToImageF32();
+            ASSERT_EQ(pixels.width(), 128);
+            ASSERT_EQ(pixels.height(), 128);
+            EXPECT_GT(pixels.getPixel(12, 64).r(), 0.95f);
+            EXPECT_GT(pixels.getPixel(116, 64).r(), 0.95f);
+            EXPECT_NEAR(pixels.getPixel(64, 64).g(), behind ? 0.f : 1.f, 0.05f);
+            EXPECT_NEAR(pixels.getPixel(64, 64).r(), behind ? 1.f : 0.f, 0.05f);
+        }
+
+        // Place the visible triangle after 4095 degenerate vertices.
+        // A farther card must only overwrite the read-only depth variant.
+        unsigned long long (*triangleDraws)(unsigned) = nullptr;
+#ifdef ARTIFACT_TEST_GRID_DX
+        if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12)
+            triangleDraws = dg_dx_primitive_batches;
+#endif
+#ifdef ARTIFACT_TEST_GRID_VK
+        if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_VULKAN)
+            triangleDraws = dg_vk_primitive_draws;
+#endif
+        ASSERT_NE(triangleDraws, nullptr);
+        for (const bool writeDepth : {true, false}) {
+            renderer.clear();
+            immediate->ClearDepthStencil(depthView, Diligent::CLEAR_DEPTH_FLAG, 1.f, 0,
+                                         Diligent::RESOURCE_STATE_TRANSITION_MODE_TRANSITION);
+            Artifact::RenderCommandBuffer shapes;
+            shapes.setTargetRTV(renderer.layerRenderTargetView());
+            Artifact::ShapeTrianglesPkt shape{};
+            shape.vertices.resize(4095);
+            shape.vertices.emplace_back(-0.4f, -0.4f);
+            shape.vertices.emplace_back(0.4f, -0.4f);
+            shape.vertices.emplace_back(0.f, 0.4f);
+            shape.modelMatrix.translate(0.5f, 0.f, 0.25f);
+            shape.depthDSV = depthView;
+            shape.writeDepth = writeDepth;
+            shape.tint = {0.f, 0.f, 1.f, 1.f};
+            shapes.append(std::move(shape));
+            shapes.append(back);
+            submitter.setPrimitiveRenderer3D(&camera);
+            const auto shapeLists = countLists();
+            const auto shapeDraws = triangleDraws(1);
+            submitter.submit(shapes, immediate.RawPtr());
+            renderer.flushAndWait();
+            submitter.setPrimitiveRenderer3D(nullptr);
+            EXPECT_EQ(countLists() - shapeLists, 1u);
+            EXPECT_EQ(triangleDraws(1) - shapeDraws, 2u);
+            const auto pixels = renderer.readbackToImageF32();
+            ASSERT_EQ(pixels.width(), 128);
+            ASSERT_EQ(pixels.height(), 128);
+            EXPECT_GT(pixels.getPixel(32, 64).g(), 0.95f);
+            EXPECT_NEAR(pixels.getPixel(96, 64).b(), writeDepth ? 1.f : 0.f, 0.05f);
+            EXPECT_NEAR(pixels.getPixel(96, 64).g(), writeDepth ? 0.f : 1.f, 0.05f);
+        }
+
+        // A synthetic two-pixel atlas keeps coverage and color-preserving
+        // glyph tests independent of OS font selection and rasterization.
+        renderer.clear();
+        Artifact::RenderCommandBuffer textPackets;
+        textPackets.reservePreparedGlyphs();
+        textPackets.setTargetRTV(renderer.layerRenderTargetView());
+        textPackets.setPreparedGlyphAtlasSRV(full);
+        Artifact::PreparedGlyphSubmission glyph{};
+        glyph.rect.valid = true;
+        glyph.rect.width = glyph.rect.height = 2;
+        glyph.offsetScale = 8;
+        textPackets.preparedGlyphs().append(glyph);
+        glyph.basePosition = QPointF(24, 0);
+        glyph.rect.colorPreserved = true;
+        textPackets.preparedGlyphs().append(glyph);
+        Artifact::GlyphTextPkt text{};
+        text.text = QStringLiteral("AB");
+        text.rect = QRectF(0, 0, 128, 128);
+        text.prepared = true;
+        text.preparedGlyphCount = 2;
+        text.xform.offset = {8, 8};
+        text.xform.scale = {1, 1};
+        text.xform.screenSize = {128, 128};
+        text.color = {0, 0, 1, 1};
+        text.outlineColor = {1, 0, 0, 1};
+        text.outlineThickness = 2;
+        textPackets.append(text);
+        Artifact::GlyphTextXformPkt projectedText{};
+        projectedText.text = QStringLiteral("A");
+        projectedText.rect = text.rect;
+        projectedText.prepared = true;
+        projectedText.preparedGlyphCount = 1;
+        projectedText.devicePixelRatio = 2;
+        projectedText.color = {1, 0, 0, 1};
+        projectedText.transform.setToIdentity();
+        projectedText.transform.scale(1.f / 64, -1.f / 64, 1);
+        textPackets.append(projectedText);
+        const auto glyphLists = countLists();
+        const auto glyphDraws = countDraws();
+        submitter.submit(textPackets, immediate.RawPtr());
+        renderer.flushAndWait();
+        EXPECT_EQ(countLists() - glyphLists, 1u);
+        EXPECT_EQ(countDraws() - glyphDraws, 2u);
+        const auto textPixels = renderer.readbackToImageF32();
+        ASSERT_EQ(textPixels.width(), 128);
+        ASSERT_EQ(textPixels.height(), 128);
+        EXPECT_GT(textPixels.getPixel(7, 14).r(), 0.9f);
+        EXPECT_GT(textPixels.getPixel(10, 14).b(), 0.9f);
+        EXPECT_GT(textPixels.getPixel(38, 14).g(), 0.9f);
+        EXPECT_GT(textPixels.getPixel(64, 64).r(), 0.9f);
+        EXPECT_LT(textPixels.getPixel(70, 64).a(), 0.05f);
+
+        for (const unsigned rectangles : {1u, 1025u}) {
+            renderer.clear();
+            Diligent::StateTransitionDesc copy{texture.RawPtr(), Diligent::RESOURCE_STATE_UNKNOWN,
+                Diligent::RESOURCE_STATE_COPY_DEST, Diligent::STATE_TRANSITION_FLAG_UPDATE_STATE};
+            immediate->TransitionResourceStates(1, &copy);
+            Artifact::RenderCommandBuffer packets;
+            packets.reserve(rectangles + 2);
+            packets.setTargetRTV(renderer.layerRenderTargetView());
+            Artifact::SpritePkt sprite{};
+            sprite.xform.offset = {4, 4};
+            sprite.xform.scale = {16, 16};
+            sprite.xform.screenSize = {128, 128};
+            sprite.pSRV = full;
+            sprite.opacity = 0.5f;
+            packets.append(sprite);
+            Artifact::SolidRectPkt rect{};
+            rect.xform = sprite.xform;
+            rect.xform.offset = {36, 4};
+            rect.color = {0, 0, 1, 1};
+            for (unsigned i = 0; i < rectangles; ++i) packets.append(rect);
+            sprite.xform.offset = {68, 4};
+            sprite.pSRV = lower.RawPtr();
+            packets.append(sprite);
+            const auto submitted = countLists();
+            const auto barriers = countBarriers();
+            submitter.submit(packets, immediate.RawPtr());
+            renderer.flushAndWait();
+            // Only DX uses a 128 KiB upload page. Its overflow must replay
+            // the barrier without submitting the partially recorded list.
+            const bool replay = rectangles > 1024 &&
+                device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12;
+            EXPECT_EQ(countLists() - submitted, replay ? 0u : 1u);
+            EXPECT_EQ(countBarriers() - barriers, replay ? 2u : 1u);
+            EXPECT_EQ(texture->GetState(), Diligent::RESOURCE_STATE_SHADER_RESOURCE);
+            const auto result = renderer.readbackToImageF32();
+            ASSERT_EQ(result.width(), 128);
+            ASSERT_EQ(result.height(), 128);
+            EXPECT_NEAR(result.getPixel(12, 12).a(), 0.5f, 0.02f);
+            EXPECT_GT(result.getPixel(44, 12).b(), 0.95f);
+            EXPECT_NEAR(result.getPixel(76, 12).a(), 0.5f, 0.02f);
+        }
+    }
+#endif
+}
+#endif
+
+TEST(ClonerGpuRenderContractTest, NativeMixedSpritesPreserveColorAcrossPipelineChanges)
+{
+    checkScaledClonerSprites(SpriteScenario::Mixed);
 }
 
 TEST(ClonerGpuRenderContractTest,
@@ -498,6 +1352,546 @@ TEST(ClonerGpuRenderContractTest,
 
 }
 
+#ifdef ARTIFACT_TEST_GRID_VK
+struct VulkanAdapterSnapshot {
+    unsigned vendor, device, kind, rayTracing;
+    unsigned long long localBytes, unifiedBytes;
+    char name[256];
+};
+static_assert(sizeof(VulkanAdapterSnapshot) == 288);
+extern "C" unsigned dg_vk_adapters(VulkanAdapterSnapshot*, unsigned, unsigned);
+extern "C" void* dg_vk_lists_open_shared(VkDevice, unsigned, void*,
+    unsigned long long (*)(void*, const VkSubmitInfo*),
+    unsigned long long (*)(void*), void (*)(void*));
+static_assert(sizeof(VkDeviceCreateInfo) == 72 &&
+              offsetof(VkDeviceCreateInfo, pQueueCreateInfos) == 24 &&
+              offsetof(VkDeviceCreateInfo, pEnabledFeatures) == 64);
+extern "C" int dg_vk_open_graphics(VkPhysicalDevice, const VkDeviceCreateInfo*,
+                                   unsigned*, VkDevice*, VkQueue*);
+extern "C" void* dg_vk_lists_open_native(VkDevice, unsigned, VkQueue);
+extern "C" VkCommandBuffer dg_vk_lists_begin(void*, unsigned long long);
+extern "C" int dg_vk_lists_finish(void*, int, void*, unsigned long long (*)(void*, const VkSubmitInfo*));
+extern "C" void dg_vk_lists_drop(void*);
+
+TEST(ClonerGpuRenderContractTest, NativeVulkanQueueRecyclesListsWithoutHostSerial)
+{
+    struct Progress {
+        unsigned long long published = 0, completed = 0;
+        unsigned polls = 0, releases = 0;
+    } progress;
+    struct Resources {
+        VkInstance instance{};
+        VkDevice device{};
+        void* lists{};
+        ~Resources() {
+            if (lists) dg_vk_lists_drop(lists);
+            if (device) vkDestroyDevice(device, nullptr);
+            if (instance) vkDestroyInstance(instance, nullptr);
+        }
+    } owner;
+    VkInstanceCreateInfo instance{VK_STRUCTURE_TYPE_INSTANCE_CREATE_INFO};
+    if (vkCreateInstance(&instance, nullptr, &owner.instance) != VK_SUCCESS)
+        GTEST_SKIP() << "Vulkan unavailable";
+    VkPhysicalDevice physical{};
+    uint32_t count = 1;
+    const auto result = vkEnumeratePhysicalDevices(owner.instance, &count, &physical);
+    ASSERT_TRUE(result == VK_SUCCESS || result == VK_INCOMPLETE);
+    if (!count) GTEST_SKIP() << "No Vulkan adapter";
+    VulkanAdapterSnapshot snapshots[32]{};
+    EXPECT_EQ(dg_vk_adapters(snapshots, 32, sizeof(snapshots[0]) - 1), 0u);
+    const auto found = dg_vk_adapters(snapshots, 32, sizeof(snapshots[0]));
+    ASSERT_GT(found, 0u);
+    ASSERT_LE(found, 32u);
+    VkPhysicalDeviceProperties properties{};
+    vkGetPhysicalDeviceProperties(physical, &properties);
+    EXPECT_EQ(snapshots[0].vendor, properties.vendorID);
+    EXPECT_EQ(snapshots[0].device, properties.deviceID);
+    EXPECT_EQ(snapshots[0].kind, static_cast<unsigned>(properties.deviceType));
+    EXPECT_STREQ(snapshots[0].name, properties.deviceName);
+    EXPECT_LE(snapshots[0].rayTracing, 1u);
+    VkQueueFamilyProperties families[64]{};
+    count = 64;
+    vkGetPhysicalDeviceQueueFamilyProperties(physical, &count, families);
+    unsigned family = 0;
+    VkQueue queue{};
+    VkDeviceCreateInfo invalid{VK_STRUCTURE_TYPE_DEVICE_CREATE_INFO};
+    invalid.flags = 1;
+    EXPECT_EQ(dg_vk_open_graphics(physical, &invalid, &family, &owner.device, &queue), 0);
+    EXPECT_EQ(owner.device, VK_NULL_HANDLE);
+    EXPECT_EQ(queue, VK_NULL_HANDLE);
+    ASSERT_EQ(dg_vk_open_graphics(physical, nullptr, &family, &owner.device, &queue), 1);
+    ASSERT_LT(family, count);
+    EXPECT_NE(families[family].queueFlags & VK_QUEUE_GRAPHICS_BIT, 0u);
+    VkQueue expected{};
+    vkGetDeviceQueue(owner.device, family, 0, &expected);
+    ASSERT_NE(queue, VK_NULL_HANDLE);
+    EXPECT_EQ(queue, expected);
+    // Model delayed host completion without sending these empty lists to the GPU.
+    owner.lists = dg_vk_lists_open_shared(owner.device, family, &progress,
+        [](void* p, const VkSubmitInfo* batch) -> unsigned long long {
+            EXPECT_EQ(batch->commandBufferCount, 1u);
+            return ++static_cast<Progress*>(p)->published;
+        },
+        [](void* p) -> unsigned long long {
+            auto& state = *static_cast<Progress*>(p);
+            ++state.polls;
+            return state.completed;
+        },
+        [](void* p) { ++static_cast<Progress*>(p)->releases; });
+    ASSERT_NE(owner.lists, nullptr);
+    for (unsigned i = 0; i < 8; ++i) {
+        ASSERT_NE(dg_vk_lists_begin(owner.lists, 0), nullptr);
+        ASSERT_EQ(dg_vk_lists_finish(owner.lists, 1, nullptr, nullptr), 1);
+    }
+    EXPECT_EQ(progress.polls, 0u);
+    EXPECT_EQ(dg_vk_lists_begin(owner.lists, 100), nullptr);
+    progress.completed = 8;
+    for (unsigned i = 0; i < 8; ++i) {
+        ASSERT_NE(dg_vk_lists_begin(owner.lists, 0), nullptr);
+        ASSERT_EQ(dg_vk_lists_finish(owner.lists, 1, nullptr, nullptr), 1);
+    }
+    EXPECT_EQ(progress.polls, 2u);
+    dg_vk_lists_drop(owner.lists);
+    owner.lists = nullptr;
+    EXPECT_EQ(progress.releases, 1u);
+    owner.lists = dg_vk_lists_open_native(owner.device, family, queue);
+    ASSERT_NE(owner.lists, nullptr);
+    const auto before = dg_vk_direct_lists();
+    for (unsigned pass = 0; pass < 3; ++pass) {
+        for (unsigned slot = 0; slot < 8; ++slot) {
+            auto command = dg_vk_lists_begin(owner.lists, 0);
+            ASSERT_NE(command, nullptr);
+            EXPECT_EQ(dg_vk_lists_begin(owner.lists, 0), nullptr);
+            ASSERT_EQ(dg_vk_lists_finish(owner.lists, 0, nullptr, nullptr), 0);
+            ASSERT_EQ(dg_vk_lists_begin(owner.lists, 0), command);
+            ASSERT_EQ(dg_vk_lists_finish(owner.lists, 1, nullptr, nullptr), 1);
+            EXPECT_EQ(dg_vk_lists_finish(owner.lists, 1, nullptr, nullptr), 0);
+        }
+        // Leave the last wave in flight to exercise teardown.
+        if (pass < 2) ASSERT_EQ(vkQueueWaitIdle(queue), VK_SUCCESS);
+    }
+    EXPECT_EQ(dg_vk_direct_lists() - before, 24u);
+}
+
+TEST(ClonerGpuRenderContractTest, VulkanCachedSpritesReuseDescriptorAfterImageRetirement)
+{
+    ArtifactTest::HeadlessRenderer renderer;
+    if (!renderer.initialize(128, 128, false)) GTEST_SKIP() << "No headless device";
+    auto device = renderer.device();
+    auto immediate = renderer.immediateContext();
+    ASSERT_NE(device, nullptr);
+    ASSERT_NE(immediate, nullptr);
+    if (device->GetDeviceInfo().Type != Diligent::RENDER_DEVICE_TYPE_VULKAN) GTEST_SKIP();
+    Diligent::RefCntAutoPtr<Diligent::IRenderDeviceVk> vk{device.RawPtr(), Diligent::IID_RenderDeviceVk};
+    ASSERT_TRUE(vk);
+    Diligent::DeviceFeaturesVk features{};
+    vk->GetDeviceFeaturesVk(features);
+    if (features.DynamicRendering != Diligent::DEVICE_FEATURE_STATE_ENABLED) GTEST_SKIP();
+
+    Artifact::DiligentUploadCoordinator uploads;
+    uploads.setDevice(device, immediate);
+    Artifact::DiligentTextureUploadRequest request;
+    request.key = QStringLiteral("cached-sprite");
+    request.width = request.height = 1;
+    request.stride = 4;
+    request.format = Diligent::TEX_FORMAT_RGBA8_UNORM;
+    const auto writes = dg_vk_cache_descriptor_writes();
+    const auto draws = dg_vk_sprite_draws();
+    for (int pass = 0; pass < 2; ++pass) {
+        request.generation = pass + 1;
+        request.bytes = QByteArray::fromHex(pass ? "0000ffff" : "ff0000ff");
+        const auto ticket = uploads.enqueue(request);
+        ASSERT_TRUE(ticket.isValid());
+        ASSERT_EQ(uploads.processPending(), 1u);
+        {
+            Artifact::DiligentTextureUploadResult uploaded;
+            ASSERT_TRUE(uploads.tryTakeResult(ticket, uploaded));
+            ASSERT_TRUE(uploaded.succeeded());
+            renderer.clear();
+            renderer.drawSprite(8, 8, 32, 32, uploaded.srv.RawPtr(), 1.0f);
+            renderer.flushAndWait();
+            const auto image = renderer.readbackToImageF32();
+            ASSERT_EQ(image.width(), 128);
+            ASSERT_EQ(image.height(), 128);
+            EXPECT_NEAR(image.getPixel(24, 24).r(), pass ? 0.0f : 1.0f, 0.02f);
+            EXPECT_NEAR(image.getPixel(24, 24).b(), pass ? 1.0f : 0.0f, 0.02f);
+        }
+        EXPECT_EQ(dg_vk_sprite_draws() - draws, pass + 1u);
+        EXPECT_EQ(dg_vk_cache_descriptor_writes() - writes, 1u);
+        // Force the asynchronous upload and last-read markers to complete
+        // independently. The second texture wrapper must see new pixel data.
+        immediate->WaitForIdle();
+        uploads.processPending();
+        uploads.retireImageReads(false);
+        immediate->WaitForIdle();
+    }
+}
+
+#endif
+
+TEST(ClonerGpuRenderContractTest, NativePipelineOwnsTargetFormatWithoutHostBindings)
+{
+    using ArtifactCore::Gpu::NativePrimitive;
+    unsigned first = 1, second = 1;
+    auto retain = [](void* p) { ++*static_cast<unsigned*>(p); };
+    auto release = [](void* p) { --*static_cast<unsigned*>(p); };
+    {
+        NativePrimitive a(&first, retain, release, 1);
+        NativePrimitive b(&second, retain, release, 2);
+        auto copy = a;
+        EXPECT_EQ(first, 2u);
+        EXPECT_TRUE(copy.accepts(1));
+        EXPECT_FALSE(copy.accepts(2));
+        b = std::move(copy);
+        EXPECT_FALSE(copy.accepts(1));
+        EXPECT_TRUE(b.accepts(1));
+        EXPECT_FALSE(b.accepts(2));
+        EXPECT_EQ(first, 2u);
+        EXPECT_EQ(second, 0u);
+        a = {};
+        EXPECT_EQ(first, 1u);
+        EXPECT_FALSE(a.accepts(1));
+        EXPECT_FALSE(a.accepts(0));
+    }
+    EXPECT_EQ(first, 0u);
+}
+
+#if defined(ARTIFACT_TEST_GRID_VK) || defined(ARTIFACT_TEST_GRID_DX)
+TEST(ClonerGpuRenderContractTest, NativePrimitiveTransfersPreserveBatchBoundariesAndDrawOrder)
+{
+    ArtifactTest::HeadlessRenderer renderer;
+    if (!renderer.initialize(128, 128, false)) GTEST_SKIP() << "No headless device";
+    auto device = renderer.device();
+    auto immediate = renderer.immediateContext();
+    ASSERT_NE(device, nullptr);
+    ASSERT_NE(immediate, nullptr);
+    unsigned long long (*listCount)() = nullptr;
+    unsigned long long (*draws)(unsigned) = nullptr;
+#ifdef ARTIFACT_TEST_GRID_DX
+    if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12) {
+        draws = dg_dx_primitive_batches;
+        listCount = dg_dx_direct_lists;
+    }
+#endif
+#ifdef ARTIFACT_TEST_GRID_VK
+    if (device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_VULKAN) {
+        Diligent::RefCntAutoPtr<Diligent::IRenderDeviceVk> vk{device.RawPtr(), Diligent::IID_RenderDeviceVk};
+        ASSERT_TRUE(vk);
+        Diligent::DeviceFeaturesVk features{};
+        vk->GetDeviceFeaturesVk(features);
+        if (features.DynamicRendering != Diligent::DEVICE_FEATURE_STATE_ENABLED) GTEST_SKIP();
+        draws = dg_vk_primitive_draws;
+        listCount = dg_vk_direct_lists;
+    }
+#endif
+    if (!draws) GTEST_SKIP();
+    Diligent::RefCntAutoPtr<Diligent::IDeviceContext> deferred;
+    device->CreateDeferredContext(&deferred);
+    ASSERT_NE(deferred, nullptr);
+
+    Artifact::ShaderManager shaders(device, kMainTargetFormat);
+    ASSERT_TRUE(shaders.isInitialized());
+    shaders.createShaders();
+    shaders.createPSOs();
+    Artifact::DiligentImmediateSubmitter submitter;
+    submitter.createBuffers(device, kMainTargetFormat, immediate.RawPtr());
+    submitter.setPSOs(shaders);
+    submitter.setDeferredContext(deferred);
+
+    renderer.setClearColor(ArtifactCore::FloatColor(0.0f, 0.0f, 0.0f, 0.0f));
+    renderer.clear();
+    Artifact::RenderCommandBuffer packets;
+    packets.reserve(2052);
+    {
+        Artifact::PrimitiveRenderer3D overlay;
+        overlay.createBuffers(device, kMainTargetFormat);
+        overlay.setPSOs(shaders);
+        overlay.setCameraMatrices(QMatrix4x4{}, QMatrix4x4{});
+        overlay.draw3DLine({-1.f, 0.f, 0.5f}, {1.f, 0.f, 0.5f},
+                           ArtifactCore::FloatColor(1.f, 0.f, 0.f, 1.f));
+        overlay.draw3DQuad({-0.5f, -0.5f, 0.5f}, {0.5f, -0.5f, 0.5f},
+                           {0.5f, 0.5f, 0.5f}, {-0.5f, 0.5f, 0.5f},
+                           ArtifactCore::FloatColor(0.f, 1.f, 0.f, 1.f));
+        overlay.draw3DLine({0.f, -1.f, 0.5f}, {0.f, 1.f, 0.5f},
+                           ArtifactCore::FloatColor(0.f, 0.f, 1.f, 1.f));
+        const unsigned lineKind = device->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12 ? 37u : 3u;
+        const auto lines = draws(lineKind), triangles = draws(lineKind + 1);
+        const auto before = listCount();
+        submitter.setPrimitiveRenderer3D(&overlay);
+        packets.setTargetRTV(renderer.layerRenderTargetView());
+        submitter.submit(packets, immediate.RawPtr());
+        submitter.setPrimitiveRenderer3D(nullptr);
+        renderer.flushAndWait();
+        EXPECT_EQ(overlay.pendingGizmoVertexCount(), 0u);
+        EXPECT_EQ(listCount() - before, 1u);
+        EXPECT_EQ(draws(lineKind) - lines, 2u);
+        EXPECT_EQ(draws(lineKind + 1) - triangles, 1u);
+        const auto image = renderer.readbackToImageF32();
+        ASSERT_EQ(image.width(), 128);
+        ASSERT_EQ(image.height(), 128);
+        for (int y : {63, 64}) EXPECT_GT(image.getPixel(48, y).g(), 0.95f);
+        EXPECT_GT(std::max(image.getPixel(63, 48).b(), image.getPixel(64, 48).b()), 0.95f);
+        EXPECT_GT(std::max(image.getPixel(16, 63).r(), image.getPixel(16, 64).r()), 0.95f);
+        // Reuse the recorder with a borrowed list at the 4096-vertex boundary.
+        // Finishing the list must not consume the geometry before execution.
+        renderer.clear();
+        packets.setTargetRTV(renderer.layerRenderTargetView());
+        submitter.setPrimitiveRenderer3D(&overlay, true);
+        for (int n = 0; n < 2045; ++n)
+            overlay.draw3DLine({-2.f, -2.f, 0.5f}, {-2.f, -1.f, 0.5f},
+                               ArtifactCore::FloatColor(1.f, 0.f, 0.f, 1.f));
+        overlay.draw3DQuad({-0.5f, -0.5f, 0.5f}, {0.5f, -0.5f, 0.5f},
+                           {0.5f, 0.5f, 0.5f}, {-0.5f, 0.5f, 0.5f},
+                           ArtifactCore::FloatColor(0.f, 1.f, 0.f, 1.f));
+        const auto borrowedLines = draws(lineKind), borrowedTriangles = draws(lineKind + 1);
+        Diligent::RefCntAutoPtr<Diligent::ICommandList> commandList;
+        ASSERT_TRUE(submitter.recordDeferred(packets, immediate->GetDesc().ContextId, commandList));
+        EXPECT_EQ(overlay.pendingGizmoVertexCount(), 4096u);
+        auto* rawList = commandList.RawPtr();
+        immediate->ExecuteCommandLists(1, &rawList);
+        submitter.retireDrawUploads(immediate.RawPtr());
+        submitter.finishDeferredFrame();
+        submitter.setPrimitiveRenderer3D(nullptr);
+        renderer.flushAndWait();
+        EXPECT_EQ(overlay.pendingGizmoVertexCount(), 0u);
+        EXPECT_EQ(draws(lineKind) - borrowedLines, 1u);
+        EXPECT_EQ(draws(lineKind + 1) - borrowedTriangles, 1u);
+        const auto borrowedImage = renderer.readbackToImageF32();
+        ASSERT_EQ(borrowedImage.width(), 128);
+        ASSERT_EQ(borrowedImage.height(), 128);
+        EXPECT_GT(borrowedImage.getPixel(64, 64).g(), 0.95f);
+        // More than a DX upload page and more than a Vulkan vertex batch.
+        // Split transfers must not split or reorder the final triangle pair.
+        submitter.reserveDrawStreams();
+        renderer.clear();
+        packets.setTargetRTV(renderer.layerRenderTargetView());
+        submitter.setPrimitiveRenderer3D(&overlay);
+        for (int n = 0; n < 2500; ++n)
+            overlay.draw3DLine({-2.f, -2.f, 0.5f}, {-2.f, -1.f, 0.5f},
+                               ArtifactCore::FloatColor(1.f, 0.f, 0.f, 1.f));
+        overlay.draw3DQuad({-0.5f, -0.5f, 0.5f}, {0.5f, -0.5f, 0.5f},
+                           {0.5f, 0.5f, 0.5f}, {-0.5f, 0.5f, 0.5f},
+                           ArtifactCore::FloatColor(0.f, 0.f, 1.f, 1.f));
+        const auto largeBefore = listCount();
+        const auto largeTriangles = draws(lineKind + 1);
+        submitter.submit(packets, immediate.RawPtr());
+        submitter.setPrimitiveRenderer3D(nullptr);
+        renderer.flushAndWait();
+        EXPECT_EQ(listCount() - largeBefore, 1u);
+        EXPECT_EQ(draws(lineKind + 1) - largeTriangles, 1u);
+        const auto largeImage = renderer.readbackToImageF32();
+        ASSERT_EQ(largeImage.width(), 128);
+        ASSERT_EQ(largeImage.height(), 128);
+        EXPECT_GT(largeImage.getPixel(64, 64).b(), 0.95f);
+        renderer.clear();
+    }
+    packets.setTargetRTV(renderer.layerRenderTargetView());
+    // Neither helper consumes vertex upload bytes. A helper-only list must
+    // still submit and keep its pipelines alive through the completion fence.
+    Artifact::CheckerboardPkt checker{};
+    checker.xform.scale = {128, 128};
+    checker.xform.screenSize = {128, 128};
+    checker.helper.param0 = 8;
+    checker.helper.color1 = {1, 0, 0, 1};
+    checker.helper.color2 = {0, 0, 1, 1};
+    packets.append(checker);
+    Artifact::GridPkt grid{};
+    grid.xform = checker.xform;
+    grid.helper.param0 = 16;
+    grid.helper.param1 = 1;
+    grid.helper._pad[0] = grid.helper._pad[1] = 128;
+    grid.helper.color1 = {0, 1, 0, 0.5f};
+    grid.helper.color2 = {-20, -20, 0, 0};
+    packets.append(grid);
+    ASSERT_NE(listCount, nullptr);
+    const auto viewerStart = listCount();
+    submitter.submit(packets, immediate.RawPtr());
+    renderer.flushAndWait();
+    EXPECT_EQ(listCount() - viewerStart, 1u);
+    const auto viewer = renderer.readbackToImageF32();
+    ASSERT_EQ(viewer.width(), 128);
+    ASSERT_EQ(viewer.height(), 128);
+    EXPECT_GT(viewer.getPixel(1, 1).r(), 0.95f);
+    EXPECT_GT(viewer.getPixel(9, 1).b(), 0.95f);
+    for (int x : {3, 4, 19, 20}) {
+        EXPECT_NEAR(viewer.getPixel(x, 1).g(), 0.5f, 0.02f);
+        EXPECT_NEAR(viewer.getPixel(x, 1).a(), 1.f, 0.02f);
+    }
+    EXPECT_LT(viewer.getPixel(5, 1).g(), 0.02f);
+    renderer.clear();
+    packets.setTargetRTV(renderer.layerRenderTargetView());
+    Artifact::RectOutlinePkt outline{};
+    outline.xform.screenSize = {128, 128};
+    outline.color = {1, 0, 0, 1};
+    auto appendOutline = [&](float x, float width, float height) {
+        outline.xform.offset = {x, 8};
+        outline.xform.scale = {width, height};
+        packets.append(outline);
+    };
+    appendOutline(8, 16, 16);
+    appendOutline(32, 1, 16);
+    appendOutline(40, 16, 1);
+    appendOutline(64, 16, 2);
+    appendOutline(88, 0, 16);
+    const auto outlineStart = listCount();
+    submitter.submit(packets, immediate.RawPtr());
+    renderer.flushAndWait();
+    EXPECT_EQ(listCount() - outlineStart, 1u);
+    const auto edges = renderer.readbackToImageF32();
+    ASSERT_EQ(edges.width(), 128);
+    ASSERT_EQ(edges.height(), 128);
+    // The solid shader attenuates alpha alone before SRC_ALPHA blending.
+    for (int x : {15, 47, 71}) {
+        EXPECT_NEAR(edges.getPixel(x, 8).a(), 7.5f / 16.f, 0.02f);
+        EXPECT_NEAR(edges.getPixel(x, 8).r(), 7.5f / 16.f, 0.02f);
+    }
+    EXPECT_NEAR(edges.getPixel(15, 23).a(), 7.5f / 16.f, 0.02f);
+    for (int x : {8, 23, 32}) EXPECT_NEAR(edges.getPixel(x, 15).a(), 6.5f / 14.f, 0.02f);
+    EXPECT_NEAR(edges.getPixel(71, 9).a(), 7.5f / 16.f, 0.02f);
+    for (int x : {15, 33, 88}) EXPECT_LT(edges.getPixel(x, 15).a(), 0.02f);
+    EXPECT_LT(edges.getPixel(47, 9).a(), 0.02f);
+    renderer.clear();
+    packets.setTargetRTV(renderer.layerRenderTargetView());
+    // Forward/reverse pairs must have complementary alpha in all five modes.
+    Artifact::GradientRectPkt ramp{};
+    ramp.params.startColor = {1, 0, 0, 0.25f};
+    ramp.params.endColor = {0, 0, 1, 1};
+    ramp.params.centerOffset = {0.5f, 0.5f, 0.125f, 1};
+    ramp.params.colorContract = {1, 0, 0, 0};
+    ramp.opacity = 0.5f;
+    ramp.mat.row2 = {0, 0, 1, 0};
+    ramp.mat.row3 = {0, 0, 0, 1};
+    for (int mode = 1; mode <= 5; ++mode) {
+        ramp.mat.row1 = {0, -0.25f, 0, 1.f - (mode - 1) * 0.25f};
+        for (int reverse = 0; reverse < 2; ++reverse) {
+            ramp.mat.row0 = {0.25f, 0, 0, -1.f + reverse * 0.25f};
+            ramp.params.mode = {float(mode), 0, float(reverse), 0.5f};
+            packets.append(ramp);
+        }
+    }
+    const auto gradientStart = listCount();
+    submitter.submit(packets, immediate.RawPtr());
+    renderer.flushAndWait();
+    EXPECT_EQ(listCount() - gradientStart, 1u);
+    const auto ramps = renderer.readbackToImageF32();
+    ASSERT_EQ(ramps.width(), 128);
+    ASSERT_EQ(ramps.height(), 128);
+    for (int y : {6, 22, 38, 54, 70}) {
+        for (int x : {1, 5, 9, 14})
+            EXPECT_NEAR(ramps.getPixel(x, y).a() + ramps.getPixel(x + 16, y).a(), 0.625f, 0.02f);
+    }
+    EXPECT_NEAR(ramps.getPixel(1, 6).a(), 0.125f, 0.02f);
+    EXPECT_NEAR(ramps.getPixel(14, 6).a(), 0.5f, 0.02f);
+    EXPECT_GT(ramps.getPixel(1, 6).r(), ramps.getPixel(1, 6).b());
+    EXPECT_GT(ramps.getPixel(14, 6).b(), ramps.getPixel(14, 6).r());
+
+    renderer.clear();
+    packets.setTargetRTV(renderer.layerRenderTargetView());
+    // x_ndc = (2u - 1)/(1 + u), so the right edge falls at pixel 96.
+    ramp.mat.row0 = {2, 0, 17, -1};
+    ramp.mat.row1 = {0, -2, 23, 1};
+    ramp.mat.row3 = {1, 0, 31, 1};
+    ramp.params.mode = {1, 0, 0, 1};
+    ramp.params.centerOffset = {0.5f, 0.5f, 0, 1};
+    packets.append(ramp);
+    submitter.submit(packets, immediate.RawPtr());
+    renderer.flushAndWait();
+    EXPECT_EQ(listCount() - gradientStart, 2u);
+    const auto projected = renderer.readbackToImageF32();
+    ASSERT_EQ(projected.width(), 128);
+    ASSERT_EQ(projected.height(), 128);
+    EXPECT_NEAR(projected.getPixel(64, 64).a(), 0.3125f, 0.02f);
+    EXPECT_GT(projected.getPixel(95, 64).a(), 0.4f);
+    EXPECT_LT(projected.getPixel(96, 64).a(), 0.02f);
+    renderer.clear();
+    packets.setTargetRTV(renderer.layerRenderTargetView());
+    Artifact::DotLinePkt dots{};
+    dots.xform.offset = {8, 12};
+    dots.xform.scale = {2, 2}; // The original dotted-line shader uses offset only.
+    dots.xform.screenSize = {128, 128};
+    dots.thickness = 4;
+    dots.spacing = 4;
+    for (unsigned i = 0; i < 4; ++i) {
+        auto& v = dots.verts[i];
+        v.pos = {i < 2 ? 0.f : 64.f, i % 2 ? 0.f : 4.f};
+        v.dist = v.pos.x;
+        v.color = {i < 2 ? 1.f : 0.f, 0.f, i < 2 ? 0.f : 1.f, 0.5f};
+    }
+    packets.append(dots);
+    const auto dotStart = listCount();
+    submitter.submit(packets, immediate.RawPtr());
+    renderer.flushAndWait();
+    EXPECT_EQ(listCount() - dotStart, 1u);
+    const auto dotted = renderer.readbackToImageF32();
+    ASSERT_EQ(dotted.width(), 128);
+    ASSERT_EQ(dotted.height(), 128);
+    for (int x = 8; x < 72; x += 8) {
+        EXPECT_NEAR(dotted.getPixel(x + 1, 13).a(), 0.5f, 0.02f);
+        EXPECT_LT(dotted.getPixel(x + 5, 13).a(), 0.02f);
+    }
+    EXPECT_GT(dotted.getPixel(9, 13).r(), 0.9f);
+    EXPECT_GT(dotted.getPixel(67, 13).b(), 0.9f);
+    EXPECT_LT(dotted.getPixel(9, 16).a(), 0.02f);
+    EXPECT_LT(dotted.getPixel(73, 13).a(), 0.02f);
+    renderer.clear();
+    packets.setTargetRTV(renderer.layerRenderTargetView());
+    Artifact::LinePkt line{};
+    line.xform.scale = {1, 1};
+    line.xform.offset = {4, 4};
+    line.xform.screenSize = {128, 128};
+    line.c1 = line.c2 = {0, 0, 1, 1};
+    // First and last visible lines span the two updates of one 96 KiB
+    // vertex buffer. Line 2049 must not overwrite either of them.
+    for (unsigned i = 0; i < 2049; ++i) {
+        const float y = i == 0 ? 4.5f : i == 2047 ? 8.5f : i == 2048 ? 12.5f : -20.5f;
+        line.p1 = {0, y};
+        line.p2 = {80, y};
+        packets.append(line);
+    }
+    Artifact::SolidTriPkt tri{};
+    tri.xform = line.xform;
+    tri.p0 = {0, 24};
+    tri.p1 = {96, 24};
+    tri.p2 = {0, 120};
+    tri.color = {1, 0, 0, 0.5f};
+    packets.append(tri);
+    Artifact::QuadPkt strip{};
+    strip.xform = line.xform;
+    strip.p0 = {8, 40};
+    strip.p1 = {8, 52};
+    strip.p2 = {96, 40};
+    strip.p3 = {96, 52};
+    strip.color = {0, 1, 0, 1};
+    packets.append(strip);
+    Artifact::SolidRectPkt overlay{};
+    overlay.xform.offset = {40, 44};
+    overlay.xform.scale = {16, 8};
+    overlay.xform.screenSize = {128, 128};
+    overlay.color = {0, 0, 1, 1};
+    packets.append(overlay);
+    ASSERT_NE(listCount, nullptr);
+    const auto directBefore = listCount();
+    const auto lines = draws(0);
+    const auto triangles = draws(1);
+    const auto strips = draws(2);
+    submitter.submit(packets, immediate.RawPtr());
+    renderer.flushAndWait();
+    EXPECT_EQ(listCount() - directBefore, 1u);
+    EXPECT_EQ(draws(0) - lines, 2u);
+    EXPECT_EQ(draws(1) - triangles, 1u);
+    EXPECT_EQ(draws(2) - strips, 1u);
+    const auto pixels = renderer.readbackToImageF32();
+    ASSERT_EQ(pixels.width(), 128);
+    ASSERT_EQ(pixels.height(), 128);
+    for (int y : {8, 12, 16}) EXPECT_GT(pixels.getPixel(32, y).b(), 0.95f);
+    EXPECT_NEAR(pixels.getPixel(24, 34).a(), 0.5f, 0.02f);
+    EXPECT_GT(pixels.getPixel(24, 48).g(), 0.95f);
+    EXPECT_GT(pixels.getPixel(48, 48).b(), 0.95f);
+    EXPECT_LT(pixels.getPixel(48, 48).g(), 0.05f);
+    EXPECT_LT(pixels.getPixel(24, 48).r(), 0.05f);
+}
+#endif
+
 TEST(ClonerGpuRenderContractTest,
      DeferredCommandListCanBeRecordedAndFinishedOnWorker)
 {
@@ -514,17 +1908,17 @@ TEST(ClonerGpuRenderContractTest,
     device->CreateDeferredContext(&deferred);
     ASSERT_NE(deferred, nullptr);
 
-    Artifact::ShaderManager shaders(device, Artifact::RenderConfig::MainRTVFormat);
+    Artifact::ShaderManager shaders(device, kMainTargetFormat);
     ASSERT_TRUE(shaders.isInitialized());
     shaders.createShaders();
     shaders.createPSOs();
     Artifact::DiligentImmediateSubmitter submitter;
-    submitter.createBuffers(device, Artifact::RenderConfig::MainRTVFormat);
+    submitter.createBuffers(device, kMainTargetFormat);
     submitter.setPSOs(shaders);
     Artifact::DiligentImmediateSubmitter workerSubmitter;
     // This recorder has its own buffers and SRBs; prepare them before its
     // thread starts and never share them with the immediate submitter.
-    workerSubmitter.createBuffers(device, Artifact::RenderConfig::MainRTVFormat);
+    workerSubmitter.createBuffers(device, kMainTargetFormat);
     workerSubmitter.setPSOs(shaders);
     constexpr std::array<std::uint8_t, 4> spriteTexel{255, 255, 255, 255};
     Diligent::TextureDesc spriteTextureDesc;
@@ -6437,7 +7831,7 @@ TEST(ClonerGpuRenderContractTest,
     constexpr Diligent::Uint32 height = 64;
     Artifact::RenderPipeline pipeline;
     ASSERT_TRUE(pipeline.initialize(device.RawPtr(), width, height,
-                                    Artifact::RenderConfig::LinearColorFormat));
+                                    Artifact::legacyTextureFormat(Artifact::RenderConfig::LinearColorFormat)));
 
     // High-contrast diagonal and horizontal edges make the FXAA dispatch do
     // visible work while keeping all input resident on the GPU.
@@ -6461,7 +7855,7 @@ TEST(ClonerGpuRenderContractTest,
     sourceDesc.Width = width;
     sourceDesc.Height = height;
     sourceDesc.MipLevels = 1;
-    sourceDesc.Format = Artifact::RenderConfig::LinearColorFormat;
+    sourceDesc.Format = Artifact::legacyTextureFormat(Artifact::RenderConfig::LinearColorFormat);
     sourceDesc.Usage = Diligent::USAGE_IMMUTABLE;
     sourceDesc.BindFlags = Diligent::BIND_SHADER_RESOURCE;
     Diligent::TextureSubResData sourceSubresource;
@@ -6781,7 +8175,7 @@ TEST(ClonerGpuRenderContractTest,
 }
 
 TEST(ClonerGpuRenderContractTest,
-     ProjectorCardFallsBackToOwnerAfterDeferredQueueBarrier)
+     ProjectorCardPreservesOwnerOrderAfterDeferredQueueBarrier)
 {
     ArtifactTest::HeadlessRenderer renderer;
     if (!renderer.initialize(128, 128)) {
@@ -7212,6 +8606,10 @@ TEST(ClonerGpuRenderContractTest,
     renderer.flushAndWait();
     EXPECT_EQ(renderer.deferredWorkerSubmitCount(), workerSubmitCountBefore + 1);
 
+#ifdef ARTIFACT_TEST_GRID_DX
+    if (renderer.device()->GetDeviceInfo().Type == Diligent::RENDER_DEVICE_TYPE_D3D12)
+        EXPECT_TRUE(renderer.particleDebugState().contains(QStringLiteral("hostBuffers=0")));
+#endif
     const auto image = renderer.readbackToImageF32();
     ASSERT_EQ(image.width(), 128);
     ASSERT_EQ(image.height(), 128);

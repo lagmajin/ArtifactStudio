@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -41,7 +42,7 @@ TEST(LiquifyEffectContractTest, ZeroAmountPreservesAllPixels)
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(actual[channel], pixels[channel]) << "channel=" << channel;
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, channel), pixels[channel]) << "channel=" << channel;
     }
 }
 

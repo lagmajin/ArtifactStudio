@@ -7,7 +7,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.ParametricEQ;
+import Audio.Effect.Filters;
 import Audio.Segment;
 import Core.ArtifactString;
 
@@ -237,4 +237,3 @@ TEST(AudioParametricEQStandaloneTest, JsonRoundTripPreservesBandsAndBypass)
     EXPECT_FALSE(restored.getBand(1).enabled);
     EXPECT_TRUE(restored.isBypassed());
 }
-

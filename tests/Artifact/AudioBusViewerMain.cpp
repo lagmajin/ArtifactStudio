@@ -25,7 +25,7 @@
 
 import Audio.Bus;
 import Audio.Effect;
-import Audio.Effect.Compressor;
+import Audio.Effect.Dynamics;
 import Audio.Mixer;
 import Audio.Segment;
 import Artifact.Widgets.AudioMixer;

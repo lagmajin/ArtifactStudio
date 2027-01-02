@@ -1,4 +1,3 @@
-#include <BasicMath.hpp>
 #include <Buffer.h>
 #include <DeviceContext.h>
 #include <EngineFactoryVk.h>
@@ -35,6 +34,7 @@
 #include <string>
 #include <utility>
 #include <vector>
+import Math.Vec;
 import Graphics.RayTracingManager;
 import Graphics.GPUcomputeContext;
 import Graphics.MeshRenderer;
@@ -94,7 +94,7 @@ class RayTracingAcceptanceTest : public testing::Test {
         return buffer;
     }
     void addGeometry(const char* id, IBuffer* vertices, Uint32 vertexCount, IBuffer* indices,
-                     Uint32 indexCount, const float4x4& transform = float4x4::Identity(),
+                     Uint32 indexCount, const ArtifactCore::mat4& transform = ArtifactCore::mat4{1.0f},
                      Uint64 geometryRevision = 1, Uint64 topologyRevision = 1,
                      const float* shadingVertices = nullptr,
                      const Uint32* shadingIndices = nullptr,
@@ -354,7 +354,7 @@ TEST_F(RayTracingAcceptanceTest, CapturesMaterialAovsAsFloatBuffers) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("material-aov-triangle", vertexBuffer.RawPtr(), 3,
-        indexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+        indexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
         vertices.data(), indices.data(), normals.data(), uvs.data());
 
     ArtifactCore::RTPbrMaterial material;
@@ -1126,7 +1126,7 @@ TEST_F(RayTracingAcceptanceTest, CapturesTextileFbxLookdevAblations) {
     addGeometry("fabric-sofa-studio-cove", coveVertexBuffer.RawPtr(),
         static_cast<Uint32>(covePositions.size() / 3),
         coveIndexBuffer.RawPtr(), static_cast<Uint32>(coveIndices.size()),
-        float4x4::Identity(), 1, 1, covePositions.data(), coveIndices.data(),
+        ArtifactCore::mat4{1.0f}, 1, 1, covePositions.data(), coveIndices.data(),
         coveNormals.data(), coveUvs.data());
     ArtifactCore::RTPbrMaterial coveMaterial;
     coveMaterial.baseColor[0] = 0.095f;
@@ -1197,7 +1197,7 @@ TEST_F(RayTracingAcceptanceTest, CapturesTextileFbxLookdevAblations) {
     const ArtifactCore::UniString legsId("fabric-sofa-studio-legs");
     addGeometry("fabric-sofa-studio-legs", legVertexBuffer.RawPtr(),
         static_cast<Uint32>(legPositions.size() / 3), legIndexBuffer.RawPtr(),
-        static_cast<Uint32>(legIndices.size()), float4x4::Identity(), 1, 1,
+        static_cast<Uint32>(legIndices.size()), ArtifactCore::mat4{1.0f}, 1, 1,
         legPositions.data(), legIndices.data(), legNormals.data(), legUvs.data());
     ArtifactCore::RTPbrMaterial legsMaterial;
     legsMaterial.baseColor[0] = 0.028f;
@@ -2105,7 +2105,7 @@ TEST_F(RayTracingAcceptanceTest, AppliesClearcoatToDirectLighting) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("clearcoat-isolation", vertexBuffer.RawPtr(), 3,
-                indexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
                 triangleVertices.data(), triangleIndices.data());
 
     ArtifactCore::RTPbrMaterial baseMaterial;
@@ -2537,7 +2537,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsPbrMaterialPerTriangleSlot) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("material-slot-selection", vertexBuffer.RawPtr(), 6,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("material-slot-selection"), vertices.data(), 6,
@@ -5213,7 +5213,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsMaskedOpacityTexturePerMaterialSlot) {
     ASSERT_NE(backVertexBuffer, nullptr);
     ASSERT_NE(backIndexBuffer, nullptr);
     addGeometry("masked-opacity-material-slots", frontVertexBuffer.RawPtr(), 8,
-                frontIndexBuffer.RawPtr(), 12, float4x4::Identity(), 1, 1,
+                frontIndexBuffer.RawPtr(), 12, ArtifactCore::mat4{1.0f}, 1, 1,
                 frontVertices.data(), frontIndices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("masked-opacity-material-slots"),
@@ -5221,7 +5221,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsMaskedOpacityTexturePerMaterialSlot) {
         materialIndices.data(), frontUvs.data(), nullptr,
         mirroredFrontUvs1.data()));
     addGeometry("masked-opacity-slot-background", backVertexBuffer.RawPtr(), 4,
-                backIndexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                backIndexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 backVertices.data(), backIndices.data());
 
     QTemporaryDir opacityDirectory;
@@ -5617,7 +5617,7 @@ TEST_F(RayTracingAcceptanceTest, SamplesOcclusionTextureWithInterpolatedMeshUvs)
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("ao-uv-sampling", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("ao-uv-sampling"), vertices.data(), 4,
@@ -5871,7 +5871,7 @@ TEST_F(RayTracingAcceptanceTest, InterpolatesSrgbVertexColorsAcrossTriangles) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-srgb-vertex-colors", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-srgb-vertex-colors"), vertices.data(), 4,
@@ -5911,7 +5911,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-occlusion-mip", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-occlusion-mip"),
@@ -5985,7 +5985,7 @@ TEST_F(RayTracingAcceptanceTest, SamplesBaseColorAndMetallicRoughnessMaps) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-color-surface-maps", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-color-surface-maps"), vertices.data(), 4,
@@ -6763,7 +6763,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsMetallicAndRoughnessTextureUvSetsTogethe
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-metallic-roughness-uv-sets", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-metallic-roughness-uv-sets"),
@@ -6876,7 +6876,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsIndependentMetallicTextureUvSet) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-metallic-uv-set", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-metallic-uv-set"), vertices.data(), 4,
@@ -7154,7 +7154,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsIndependentRoughnessTextureUvSet) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-roughness-uv-set", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-roughness-uv-set"), vertices.data(), 4,
@@ -7430,7 +7430,7 @@ TEST_F(RayTracingAcceptanceTest, SamplesSrgbAndHdrEmissionTextures) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-emission-texture", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-emission-texture"), vertices.data(), 4,
@@ -7731,7 +7731,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsSheenTextureUvSets) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-sheen-texture-uv-set", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-sheen-texture-uv-set"), vertices.data(), 4,
@@ -8208,7 +8208,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsClearcoatTextureUvSets) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-clearcoat-texture-uv-set", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-clearcoat-texture-uv-set"),
@@ -8662,7 +8662,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-sheen-mips", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-sheen-mips"),
@@ -8764,7 +8764,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-anisotropy-mip", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-anisotropy-mip"),
@@ -8849,7 +8849,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsAnisotropyTextureUvSet) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-anisotropy-uv-set", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-anisotropy-uv-set"), vertices.data(), 4,
@@ -9192,7 +9192,7 @@ TEST_F(RayTracingAcceptanceTest, RotatesScalarAnisotropyInTangentSpace) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-scalar-anisotropy-rotation", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-scalar-anisotropy-rotation"),
@@ -9418,7 +9418,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-ior-fresnel", vertexBuffer.RawPtr(), 3,
-                indexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data(), normals.data());
 
     ArtifactCore::RTSceneLight normalIncidenceLight;
@@ -9609,7 +9609,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-internal-critical-angle", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data(), outwardNormals.data());
 
     ArtifactCore::RTSceneLight zeroAmbientLight;
@@ -9705,7 +9705,7 @@ TEST_F(RayTracingAcceptanceTest, AppliesThinWallTransmissionFresnelAdjustment) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-thin-wall-transmission", vertexBuffer.RawPtr(), 3,
-                indexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data(), normals.data());
 
     ArtifactCore::RTSceneLight zeroAmbientLight;
@@ -9961,7 +9961,7 @@ TEST_F(RayTracingAcceptanceTest, AppliesThinWallTransmissionFresnelAdjustment) {
     addGeometry("pbr-transmission-area-shadow-blocker",
                 areaShadowBlockerVertexBuffer.RawPtr(), 4,
                 areaShadowBlockerIndexBuffer.RawPtr(), 6,
-                float4x4::Identity(), 1, 1,
+                ArtifactCore::mat4{1.0f}, 1, 1,
                 areaShadowBlockerVertices.data(),
                 areaShadowBlockerIndices.data());
     ArtifactCore::RTPbrMaterial areaShadowBlockerMaterial;
@@ -10111,7 +10111,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsTransmissionPerMaterialSlot) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("transmission-material-slots", vertexBuffer.RawPtr(), 6,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data(), normals.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("transmission-material-slots"), vertices.data(),
@@ -10332,7 +10332,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-diffuse-roughness", vertexBuffer.RawPtr(), 3,
-                indexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data(), normals.data());
 
     ArtifactCore::RTSceneLight obliqueLight;
@@ -10410,7 +10410,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-subsurface-diffuse", vertexBuffer.RawPtr(), 3,
-                indexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data(), normals.data());
 
     ArtifactCore::RTSceneLight normalIncidenceLight;
@@ -10665,7 +10665,7 @@ TEST_F(RayTracingAcceptanceTest, MaskedOpacityTextureContinuesRayToRearSurface) 
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("masked-alpha-surfaces", vertexBuffer.RawPtr(), 8,
-                indexBuffer.RawPtr(), 12, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 12, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("masked-alpha-surfaces"), vertices.data(), 8,
@@ -10887,10 +10887,10 @@ TEST_F(RayTracingAcceptanceTest, MaskedOpacityTexturePassesShadowRay) {
     ASSERT_NE(blockerIndexBuffer, nullptr);
 
     addGeometry("masked-shadow-receiver", receiverVertexBuffer.RawPtr(), 4,
-                receiverIndexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                receiverIndexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 receiverVertices.data(), receiverIndices.data());
     addGeometry("masked-shadow-blocker", blockerVertexBuffer.RawPtr(), 4,
-                blockerIndexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                blockerIndexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 blockerVertices.data(), blockerIndices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("masked-shadow-blocker"), blockerVertices.data(),
@@ -11222,10 +11222,10 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(blockerVertexBuffer, nullptr);
     ASSERT_NE(blockerIndexBuffer, nullptr);
     addGeometry("multi-slot-shadow-receiver", receiverVertexBuffer.RawPtr(), 4,
-                receiverIndexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                receiverIndexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 receiverVertices.data(), receiverIndices.data());
     addGeometry("multi-slot-shadow-blockers", blockerVertexBuffer.RawPtr(), 8,
-                blockerIndexBuffer.RawPtr(), 12, float4x4::Identity(), 1, 1,
+                blockerIndexBuffer.RawPtr(), 12, ArtifactCore::mat4{1.0f}, 1, 1,
                 blockerVertices.data(), blockerIndices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("multi-slot-shadow-blockers"),
@@ -11581,7 +11581,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-metallic-roughness-mip", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-metallic-roughness-mip"),
@@ -11663,7 +11663,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-roughness-mip", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-roughness-mip"),
@@ -11744,7 +11744,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-metallic-mip", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-metallic-mip"),
@@ -11826,7 +11826,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-mip-selection", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-mip-selection"), vertices.data(),
@@ -11913,7 +11913,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-emission-mip-selection", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-emission-mip-selection"),
@@ -12030,7 +12030,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-clearcoat-roughness-mip", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-clearcoat-roughness-mip"),
@@ -12115,7 +12115,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-minified-normal-mip-selection", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-minified-normal-mip-selection"),
@@ -12246,7 +12246,7 @@ TEST_F(RayTracingAcceptanceTest, SelectsMipLevelsForMinifiedOpacityTextures) {
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("opacity-minified-mip-selection", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("opacity-minified-mip-selection"),
@@ -12357,7 +12357,7 @@ TEST_F(RayTracingAcceptanceTest, AppliesNormalTextureInPerTriangleTangentSpace) 
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-normal-map", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
     ASSERT_TRUE(manager_->updateShadingGeometry(
         ArtifactCore::UniString("pbr-normal-map"), vertices.data(), 4,
@@ -13083,7 +13083,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("clearcoat-environment", vertexBuffer.RawPtr(), 3,
-                indexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
                 triangleVertices.data(), triangleIndices.data());
 
     ArtifactCore::RTPbrMaterial material;
@@ -13904,7 +13904,7 @@ TEST_F(RayTracingAcceptanceTest, MeshRendererUsesSplitSumFresnelAndDiffuseEnergy
     ASSERT_NE(parityIndexBuffer, nullptr);
     constexpr char kHdrParityGeometryId[] = "stinson-hdr-raster-rt-parity";
     addGeometry(kHdrParityGeometryId, parityVertexBuffer.RawPtr(), 3,
-                parityIndexBuffer.RawPtr(), 3, float4x4::Identity(), 1, 1,
+                parityIndexBuffer.RawPtr(), 3, ArtifactCore::mat4{1.0f}, 1, 1,
                 positions.data(), indices.data(), normals.data());
     ArtifactCore::RTPbrMaterial parityMaterial;
     parityMaterial.baseColor[0] = 0.0f;
@@ -14319,9 +14319,9 @@ TEST_F(RayTracingAcceptanceTest, MeshRendererUsesSplitSumFresnelAndDiffuseEnergy
             << channel;
     }
 
-    auto nonUniformTransform = float4x4::Identity();
-    nonUniformTransform.m00 = 2.0f;
-    nonUniformTransform.m22 = 0.5f;
+    auto nonUniformTransform = ArtifactCore::mat4{1.0f};
+    nonUniformTransform[0][0] = 2.0f;
+    nonUniformTransform[2][2] = 0.5f;
     instance.transform[0] = 2.0f;
     instance.transform[10] = 0.5f;
     renderer.updateInstanceData(&instance, 1);
@@ -14956,7 +14956,7 @@ TEST_F(RayTracingAcceptanceTest, CapturesPbrSphereSweepUnderStinsonHdr) {
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("pbr-visual-review-sphere", vertexBuffer.RawPtr(),
         static_cast<Uint32>(positions.size() / 3), indexBuffer.RawPtr(),
-        static_cast<Uint32>(indices.size()), float4x4::Identity(), 1, 1,
+        static_cast<Uint32>(indices.size()), ArtifactCore::mat4{1.0f}, 1, 1,
         positions.data(), indices.data(), normals.data());
     ArtifactCore::RTRayCamera camera;
     camera.origin[0] = 0.0f;
@@ -15291,16 +15291,16 @@ TEST_F(RayTracingAcceptanceTest, TracesPlaneAndThreeDimensionalMeshGeometry) {
     ASSERT_NE(boxVertexBuffer, nullptr);
     ASSERT_NE(boxIndexBuffer, nullptr);
     addGeometry("plane-layer", planeVertexBuffer.RawPtr(), 4, planeIndexBuffer.RawPtr(), 6,
-                float4x4::Identity(), 1, 1, planeVertices.data(), planeIndices.data());
+                ArtifactCore::mat4{1.0f}, 1, 1, planeVertices.data(), planeIndices.data());
     ArtifactCore::RTPbrMaterial planePbrMaterial;
     planePbrMaterial.baseColor[0] = 0.60f;
     planePbrMaterial.baseColor[1] = 0.20f;
     planePbrMaterial.baseColor[2] = 0.02f;
     ASSERT_TRUE(manager_->setInstancePbrMaterial(ArtifactCore::UniString("plane-layer"),
                                                  planePbrMaterial));
-    auto boxTransform = float4x4::Identity();
-    boxTransform.m30 = -0.5f;
-    boxTransform.m32 = -0.3f;
+    auto boxTransform = ArtifactCore::mat4{1.0f};
+    boxTransform[3][0] = -0.5f;
+    boxTransform[3][2] = -0.3f;
     addGeometry("box-object", boxVertexBuffer.RawPtr(), 8, boxIndexBuffer.RawPtr(), 36,
                 boxTransform, 1, 1, boxVertices.data(), boxIndices.data(), boxNormals.data());
     ArtifactCore::RTPbrMaterial boxPbrMaterial;
@@ -15585,12 +15585,12 @@ TEST_F(RayTracingAcceptanceTest, TracesPlaneAndThreeDimensionalMeshGeometry) {
     ASSERT_TRUE(manager_->traceUnitQuad(context_.RawPtr(), kRayTraceTestImageSize,
                                         kRayTraceTestImageSize));
     // 3D box object.
-    auto scaledBoxTransform = float4x4::Identity();
-    scaledBoxTransform.m00 = 0.5f;
-    scaledBoxTransform.m11 = 0.5f;
-    scaledBoxTransform.m22 = 0.5f;
-    scaledBoxTransform.m30 = -0.5f;
-    scaledBoxTransform.m32 = -0.3f;
+    auto scaledBoxTransform = ArtifactCore::mat4{1.0f};
+    scaledBoxTransform[0][0] = 0.5f;
+    scaledBoxTransform[1][1] = 0.5f;
+    scaledBoxTransform[2][2] = 0.5f;
+    scaledBoxTransform[3][0] = -0.5f;
+    scaledBoxTransform[3][2] = -0.3f;
     ASSERT_TRUE(manager_->updateInstanceTransform(ArtifactCore::UniString("box-object"),
                                                   scaledBoxTransform));
     ASSERT_TRUE(manager_->buildTLAS(context_.RawPtr()));
@@ -15993,7 +15993,7 @@ TEST_F(RayTracingAcceptanceTest,
     ASSERT_NE(vertexBuffer, nullptr);
     ASSERT_NE(indexBuffer, nullptr);
     addGeometry("camera-fov-clamp", vertexBuffer.RawPtr(), 4,
-                indexBuffer.RawPtr(), 6, float4x4::Identity(), 1, 1,
+                indexBuffer.RawPtr(), 6, ArtifactCore::mat4{1.0f}, 1, 1,
                 vertices.data(), indices.data());
 
     ArtifactCore::RTPbrMaterial material;

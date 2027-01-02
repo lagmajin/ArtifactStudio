@@ -17,7 +17,7 @@ artifact_add_standalone_module_interface(AudioPhaserModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Audio/AudioEffect.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactArray.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactString.ixx"
-        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioPhaser.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioSpatialEffects.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS Qt6::Core
 )

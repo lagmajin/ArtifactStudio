@@ -90,7 +90,7 @@ TEST(IdContractTest, MoveConstructionTransfersValueAndLeavesSourceNil)
     Id moved(std::move(source));
     EXPECT_EQ(moved.toString(), QStringLiteral("01234567-89ab-cdef-0123-456789abcdef"));
     EXPECT_TRUE(source.isNil());
-    EXPECT_TRUE(source.toString().isEmpty());
+    EXPECT_EQ(source.toString(), Id::Nil().toString());
 }
 
 TEST(IdContractTest, MoveAssignmentTransfersValueAndLeavesSourceNil)
@@ -100,7 +100,7 @@ TEST(IdContractTest, MoveAssignmentTransfersValueAndLeavesSourceNil)
     destination = std::move(source);
     EXPECT_EQ(destination.toString(), QStringLiteral("fedcba98-7654-3210-fedc-ba9876543210"));
     EXPECT_TRUE(source.isNil());
-    EXPECT_TRUE(source.toString().isEmpty());
+    EXPECT_EQ(source.toString(), Id::Nil().toString());
 }
 
 TEST(IdContractTest, CopyAndMoveSelfAssignmentKeepTheIdentifierValid)
@@ -232,4 +232,13 @@ TEST(IdContractTest, EmbeddedNullSuffixDoesNotTruncateMalformedUuidInput)
     const Id value(input);
 
     EXPECT_TRUE(value.isNil());
+}
+
+TEST(IdContractTest, NetworkByteOrderAndCompactForm)
+{
+    static_assert(sizeof(Id) == 16);
+    const Id id(QStringLiteral("{00112233445566778899aabbccddeeff}"));
+    EXPECT_EQ(id.toString(), QStringLiteral("00112233-4455-6677-8899-aabbccddeeff"));
+    for (int i = 0; i < 16; ++i) EXPECT_EQ(id.getUuid().data()[i], i * 17);
+    EXPECT_TRUE(Id(QStringLiteral("00112233-4455-6677-8899-aabbccddeeff!")).isNil());
 }

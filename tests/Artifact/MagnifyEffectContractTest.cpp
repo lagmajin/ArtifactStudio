@@ -3,7 +3,7 @@
 #include <array>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Magnify;
+import Artifact.Effect.Rasterizer.Distortion;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

@@ -9,7 +9,7 @@ import Artifact.Composition.Abstract;
 import Artifact.Composition.InitParams;
 import Artifact.Effect.Abstract;
 import Artifact.Render.CompositionViewDrawing;
-import BrightnessEffect;
+import Artifact.Effect.ColorCorrection.Channels;
 import Color.Float;
 import Composition3D;
 import Image.ImageF32x4RGBAWithCache;

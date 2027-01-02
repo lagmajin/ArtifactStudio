@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <algorithm>
@@ -8,7 +9,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.PixelSort;
+import Artifact.Effect.Rasterizer.Contextual;
 import Graphics.SurfaceColorContract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
@@ -372,8 +373,8 @@ TEST(PixelSortProEffectContractTest,
 
     ASSERT_EQ(output.image().width(), width);
     ASSERT_EQ(output.image().height(), height);
-    EXPECT_EQ(source.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(source.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
     const float* actual = output.image().rgba32fData();
     const float* original = source.image().rgba32fData();
     ASSERT_NE(actual, nullptr);

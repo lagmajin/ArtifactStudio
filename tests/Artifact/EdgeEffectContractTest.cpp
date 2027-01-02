@@ -7,7 +7,7 @@
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
 import Artifact.Effect.Keying.ChromaKey;
-import Artifact.Effect.Rasterizer.Edge;
+import Artifact.Effect.Rasterizer.Contextual;
 import FloatRGBA;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
@@ -166,4 +166,3 @@ TEST(EdgeEffectContractTest, MotionModeOutputsThresholdedDifferenceFromPreviousF
     EXPECT_FLOAT_EQ(edge.a(), 1.0f);
     EXPECT_FLOAT_EQ(current.image().getPixel(1, 1).r(), 0.8f);
 }
-\n

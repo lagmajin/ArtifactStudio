@@ -6,7 +6,7 @@ import FloatRGBA;
 import Artifact.Effect.Abstract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
-import ShadowHighlightEffect;
+import Artifact.Effect.ColorCorrection.Grading;
 
 using namespace Artifact;
 using namespace ArtifactCore;

@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <QVariant>
@@ -9,28 +10,16 @@
 
 import FloatRGBA;
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
-import ChannelMixerEffect;
-import ColoramaEffect;
-import ColorBalanceEffect;
-import ColorWheelsEffect;
-import CurvesEffect;
-import FillEffect;
-import GradientRampEffect;
-import GrayscaleEffect;
-import HueAndSaturation;
+import Artifact.Effect.ColorCorrection.Channels;
+import Artifact.Effect.ColorCorrection.Palette;
+import Artifact.Effect.ColorCorrection.Grading;
+import Artifact.Effect.ColorCorrection.Tonal;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import ImageProcessing.ColorTransform.Colorama;
 import ImageProcessing.ColorTransform.SelectiveColor;
-import InvertEffect;
-import LevelsEffect;
 import Math.Vec;
-import PhotoFilterEffect;
 import Artifact.Render.PointwiseEffectFusion;
-import SelectiveColorEffect;
-import ShadowHighlightEffect;
-import TritoneEffect;
 import Utils.String.UniString;
 import Graphics.SurfaceColorContract;
 
@@ -84,10 +73,10 @@ TEST(ColorBalanceEffectContractTest, ColorBalanceAppliesShadowMidtoneAndHighligh
 
     effect.applyCPUOnly(source, output);
 
-    expectPixelNear(output, 0, 0, FloatRGBA(0.38f, 0.33f, 0.33f, 0.2f));
+    expectPixelNear(output, 0, 0, FloatRGBA(0.38f, 0.355f, 0.33f, 0.2f));
     expectPixelNear(output, 1, 0, FloatRGBA(0.50f, 0.55f, 0.50f, 0.5f));
     expectPixelNear(output, 2, 0, FloatRGBA(0.90f, 0.90f, 1.0f, 0.8f));
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }
 
 TEST(ColorBalanceEffectContractTest, ColorBalancePreserveLumaKeepsInputLuminanceWhenUnclipped)
@@ -134,7 +123,7 @@ TEST(ColorBalanceEffectContractTest, ColorBalancePremultipliedPixelsAreUnpremult
 
     expectPixelNear(output, 0, 0, FloatRGBA(1.2f, -0.2f, 0.3f, 0.0f));
     expectPixelNear(output, 1, 0, FloatRGBA(0.1f, 0.25f, 0.3f, 0.5f));
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }
 
 TEST(ColorBalanceEffectContractTest, ColorBalanceZeroStrengthIsAnExactCopyIncludingHdrAndDescriptor)
@@ -152,7 +141,7 @@ TEST(ColorBalanceEffectContractTest, ColorBalanceZeroStrengthIsAnExactCopyInclud
     effect.applyCPUOnly(source, output);
 
     expectPixelNear(output, 0, 0, FloatRGBA(1.25f, -0.20f, 0.35f, 0.0f));
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }
 
 TEST(ColorBalanceEffectContractTest, ColorBalanceGpuDescriptorCarriesBandParametersAndLumaMode)

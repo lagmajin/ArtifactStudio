@@ -109,5 +109,3 @@ TEST(GlintStarFilterEffectContractTest, ZeroIntensityPreservesSourceRgba)
         }
     }
 }
-\n
-\n

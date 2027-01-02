@@ -1,3 +1,5 @@
+#include "EffectPixelAssertions.hpp"
+#include <QString>
 #include <gtest/gtest.h>
 
 #include <array>
@@ -8,7 +10,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.PosterizeTime;
+import Artifact.Effect.Rasterizer.TemporalControl;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -103,9 +105,9 @@ TEST(PosterizeTimeEffectContractTest, HoldsSampledFrameWithinOutputRateBucket)
     ASSERT_NE(firstPixels, nullptr);
     ASSERT_NE(heldPixels, nullptr);
     ASSERT_NE(nextPixels, nullptr);
-    EXPECT_FLOAT_EQ(firstPixels[0], 0.2f);
-    EXPECT_FLOAT_EQ(heldPixels[0], 0.2f);
-    EXPECT_FLOAT_EQ(nextPixels[0], 0.6f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(firstPixels, 0), 0.2f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(heldPixels, 0), 0.2f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(nextPixels, 0), 0.6f);
     EXPECT_FLOAT_EQ(nextPixels[3], 0.9f);
 }
 

@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -9,7 +10,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.VectorFlowGlitch;
+import Artifact.Effect.Rasterizer.Motion;
 import Property.Abstract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
@@ -76,7 +77,7 @@ TEST(VectorFlowGlitchEffectContractTest, ZeroNoiseBandPreservesInputPixels)
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(result[channel], pixels[channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, channel), pixels[channel]);
     }
 }
 
@@ -107,13 +108,13 @@ TEST(VectorFlowGlitchEffectContractTest,
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(actual[channel], pixels[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, channel), pixels[channel])
             << "channel=" << channel;
     }
     const float* original = source.image().rgba32fData();
     ASSERT_NE(original, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(original[channel], pixels[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(original, channel), pixels[channel])
             << "source channel=" << channel;
     }
 }

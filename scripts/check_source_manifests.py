@@ -194,10 +194,10 @@ def artifact_pack_sources() -> list[str]:
     for owner in owners:
         modules = packs.get(owner + "_MODULES", [])
         implementations = packs.get(owner + "_IMPL", [])
-        if len(modules) != len(implementations):
-            problems.append(
-                f"Artifact: focused pack {owner} has {len(modules)} modules and {len(implementations)} implementations"
-            )
+        # One interface can own several implementation units. Compare module
+        # names below and check file uniqueness independently.
+        if len(set(implementations)) != len(implementations):
+            problems.append(f"Artifact: duplicate implementation path in focused pack {owner}")
         for path in modules + implementations:
             if not (ROOT / "Artifact" / path).is_file():
                 problems.append(f"Artifact: focused pack source does not exist {path}")
@@ -213,6 +213,8 @@ def artifact_pack_sources() -> list[str]:
                 problems.append(f"Artifact: focused pack interface has no exported module {path}")
                 continue
             module_name = match.group("name")
+            if module_name in interface_names:
+                problems.append(f"Artifact: duplicate interface {module_name} in focused pack {owner}")
             interface_names[module_name] = path
             previous = named_module_owners.setdefault(module_name, owner)
             if previous != owner:
@@ -456,6 +458,13 @@ def artifact_core_pack_wiring() -> list[str]:
                 module_name = module_match.group("name")
                 module_key = (module_kind, module_name)
                 previous = module_owners.setdefault(module_key, (owner, relative))
+                # Multiple implementation units may share their pack's interface.
+                if (
+                    module_kind == "implementation"
+                    and previous[0] == owner
+                    and module_owners.get(("interface", module_name), (None, None))[0] == owner
+                ):
+                    continue
                 if previous != (owner, relative):
                     problems.append(
                         f"ArtifactCore: duplicate {module_kind} module name {module_name} "

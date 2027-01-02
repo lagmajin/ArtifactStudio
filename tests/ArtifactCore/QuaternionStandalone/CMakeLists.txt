@@ -13,6 +13,9 @@ artifact_add_standalone_module_interface(QuaternionModuleInterfaces
     MODULES "${ARTIFACT_CORE_ROOT}/include/Math/Quaternion.ixx"
 )
 
+include("${ARTIFACT_CORE_ROOT}/cmake/Mat4Kernel.cmake")
+artifact_add_mat4_kernel(QuaternionModuleInterfaces)
+
 artifact_add_standalone_gtest(ArtifactCoreQuaternionStandaloneTest
     SOURCES "${CMAKE_CURRENT_LIST_DIR}/../QuaternionStandaloneTest.cpp"
     LINK_LIBS QuaternionModuleInterfaces

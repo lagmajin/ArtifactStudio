@@ -54,7 +54,7 @@ import Artifact.Widgets.CompositionRenderController;
 import Artifact.Service.Project;
 import Animation.Transform2D;
 import Asset.Manager;
-import BrightnessEffect;
+import Artifact.Effect.ColorCorrection.Channels;
 import Core.AI.ImageSegmenter;
 import Core.Diagnostics.FallbackPolicy;
 import Geometry.DepthMeshGenerator;

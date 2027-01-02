@@ -6,27 +6,34 @@
 #include <cstdint>
 #include <cstdlib>
 #include <iostream>
+#include <limits>
 
 #include <QDir>
 #include <QFileInfo>
 #include <QImage>
 #include <QMatrix4x4>
 #include <QPointF>
+#include <QRect>
 #include <QRectF>
 #include <QString>
 #include <QTransform>
 #include <QVector3D>
+#include <QVariant>
 
-#include <DiligentCore/Common/interface/BasicMath.hpp>
 
 #include <opencv2/core.hpp>
 #include <opencv2/imgproc.hpp>
 
+import Math.Vec;
 import Transform.Hlper;
 import Math.Matrix4x4;
 import FloatRGBA;
 import Image.ImageF32x4_RGBA;
 import Animation.Transform3D;
+import Time.Rational;
+import Math.Interpolation.Types;
+import Property.Abstract;
+import Memory.SharedPtr;
 import Shape.Layer;
 
 namespace {
@@ -134,13 +141,12 @@ QVector3D mapCustomMatrix(const ArtifactCore::Matrix4x4& matrix, const QVector3D
                      m[8] * point.x() + m[9] * point.y() + m[10] * point.z() + m[11]);
 }
 
-// Diligent float4x4 is row-major with the translation in row 3, so points are
-// transformed as p' = p * M.
-Diligent::float3 mapDiligentMatrix(const Diligent::float4x4& matrix,
-                                   const Diligent::float3& point)
+// Independent column-major reference for affine layer points.
+ArtifactCore::vec3 mapLayerMatrix(const ArtifactCore::mat4& matrix,
+                                   const ArtifactCore::vec3& point)
 {
-    const auto& m = matrix.m;
-    return Diligent::float3(
+    const auto& m = matrix;
+    return ArtifactCore::vec3(
         point.x * m[0][0] + point.y * m[1][0] + point.z * m[2][0] + m[3][0],
         point.x * m[0][1] + point.y * m[1][1] + point.z * m[2][1] + m[3][1],
         point.x * m[0][2] + point.y * m[1][2] + point.z * m[2][2] + m[3][2]);
@@ -831,7 +837,7 @@ TEST(TransformAnchorContractTest, TwoDimensionalAndThreeDimensionalPathsAgreeOnT
     }
 }
 
-// AnimatableTransform3D stores Diligent row-vector matrices, so the anchored
+// AnimatableTransform3D stores column-vector matrices, so the anchored
 // matrix has to agree with makeLayerTransform2D / makeLayerTransform3D /
 // makeLayerMatrix4x4: the anchor is the pivot and lands on the position.
 TEST(TransformAnchorContractTest, AnimatedMatrixAgreesWithTheOtherTransformPaths)
@@ -844,17 +850,17 @@ TEST(TransformAnchorContractTest, AnimatedMatrixAgreesWithTheOtherTransformPaths
     transform.setCurrentScale(1.7f, 0.65f);
 
     const LayerParams params{120.0, 85.0, 37.0, 1.7, 0.65, 24.0, -13.0};
-    const Diligent::float4x4 anchoredMatrix = transform.getAllMatrix();
+    const ArtifactCore::mat4 anchoredMatrix = transform.getAllMatrix();
 
-    const Diligent::float3 mappedAnchor = mapDiligentMatrix(
-        anchoredMatrix, Diligent::float3(24.0f, -13.0f, 0.0f));
+    const ArtifactCore::vec3 mappedAnchor = mapLayerMatrix(
+        anchoredMatrix, ArtifactCore::vec3(24.0f, -13.0f, 0.0f));
     expectPointNear(QPointF(mappedAnchor.x, mappedAnchor.y),
                     QPointF(120.0, 85.0), 1.0e-2);
 
     for (const QPointF& probe : sampleProbes()) {
-        const Diligent::float3 mapped = mapDiligentMatrix(
+        const ArtifactCore::vec3 mapped = mapLayerMatrix(
             anchoredMatrix,
-            Diligent::float3(static_cast<float>(probe.x()),
+            ArtifactCore::vec3(static_cast<float>(probe.x()),
                              static_cast<float>(probe.y()), 0.0f));
         expectPointNear(QPointF(mapped.x, mapped.y),
                         expectedMappedPoint(params, probe), 1.0e-2);
@@ -862,7 +868,7 @@ TEST(TransformAnchorContractTest, AnimatedMatrixAgreesWithTheOtherTransformPaths
 
     // anchorPosition() reports the anchor in canvas space, which is the position
     // once the anchor is the pivot.
-    const Diligent::float2 reported = transform.anchorPosition();
+    const ArtifactCore::vec2 reported = transform.anchorPosition();
     expectPointNear(QPointF(reported.x, reported.y), QPointF(120.0, 85.0), 1.0e-2);
 }
 
@@ -882,10 +888,10 @@ TEST(TransformAnchorContractTest, AnimatedSnapshotExposesBothMatricesAndAnchorCa
     EXPECT_FLOAT_EQ(snapshot.anchorY, -13.0f);
 
     const QPointF probe(24.0, -13.0);
-    const Diligent::float3 probe3D(static_cast<float>(probe.x()),
+    const ArtifactCore::vec3 probe3D(static_cast<float>(probe.x()),
                                    static_cast<float>(probe.y()), 0.0f);
-    const Diligent::float3 anchored = mapDiligentMatrix(snapshot.matrixWithAnchor, probe3D);
-    const Diligent::float3 unanchored = mapDiligentMatrix(snapshot.matrix, probe3D);
+    const ArtifactCore::vec3 anchored = mapLayerMatrix(snapshot.matrixWithAnchor, probe3D);
+    const ArtifactCore::vec3 unanchored = mapLayerMatrix(snapshot.matrix, probe3D);
 
     // matrixWithAnchor pivots on the anchor; matrix is plain T * R * S.
     expectPointNear(QPointF(anchored.x, anchored.y), expectedMappedPoint(params, probe),
@@ -893,7 +899,7 @@ TEST(TransformAnchorContractTest, AnimatedSnapshotExposesBothMatricesAndAnchorCa
     expectPointNear(QPointF(unanchored.x, unanchored.y),
                     expectedMappedPoint(noAnchor, probe), 1.0e-2);
 
-    // anchorCanvasPosition is the anchor in canvas space, not the translation row.
+    // anchorCanvasPosition is the anchor in canvas space, not the translation column.
     expectPointNear(QPointF(snapshot.anchorCanvasPosition.x,
                             snapshot.anchorCanvasPosition.y),
                     QPointF(120.0, 85.0), 1.0e-2);
@@ -943,4 +949,284 @@ TEST(TransformAnchorContractTest, FractionalAnchorKeepsTheMarkerOnTheRoundedPosi
     const LayerParams params{120.5, 70.5, 30.0, 1.0, 1.0, 110.5, 80.25};
     expectAndSaveAnchorImage(warpMarker(params),
                              QStringLiteral("anchor_fractional.png"));
+}
+
+TEST(TransformAnchorContractTest, PackedChainAndPointsMatchSequentialQtMapping)
+{
+    QMatrix4x4 chain[34];
+    QMatrix4x4 expected;
+    for (int i = 33; i >= 0; --i) {
+        chain[i].translate(i * 0.125f, -0.5f, 1.0f);
+        chain[i].rotate(i + 1.0f, 1, 0, 0);
+        expected *= chain[i];
+    }
+    const auto world = ArtifactCore::evaluateLayerChain(chain, 34);
+    QVector3D points[35], reference[35];
+    for (int i = 0; i < 35; ++i) {
+        points[i] = QVector3D(i, 0.5f*i, -i);
+        reference[i] = expected.map(points[i]);
+    }
+    ArtifactCore::mapLayerPoints(world, points, 35);
+    for (int i = 0; i < 35; ++i)
+        EXPECT_LT((points[i] - reference[i]).length(), 0.001f);
+}
+
+TEST(TransformAnchorContractTest, MixedSnapshotChannelsMatchScalarProperties)
+{
+    using namespace ArtifactCore;
+    using C = TransformChannel;
+    using E = InterpolationType;
+    AnimatableTransform3D transform;
+    transform.setKeyframeTimeScale(24);
+    const C channels[]{C::ScaleZ, C::AnchorX, C::AnchorY, C::AnchorZ};
+    const E modes[]{E::Linear, E::Bezier, E::EaseInOut, E::Constant,
+                    E::EaseIn, E::EaseOut, E::EaseOutIn, E::Smooth,
+                    E::Quadratic, E::Cubic, E::Quartic, E::Quintic,
+                    E::ElasticIn, E::ElasticOut, E::ElasticInOut, E::Cosine,
+                    E::BackIn, E::BackOut, E::BackInOut, E::Sine,
+                    E::BounceIn, E::BounceOut, E::BounceInOut, E::Circular,
+                    E::Exponential, E::Logarithmic, E::CatmullRom, E::Hermite};
+    for (int group = 0; group < 28; group += 4) {
+        for (int i = 0; i < 4; ++i) {
+            auto property = transform.channelProperty(channels[i]);
+            property->clearKeyFrames();
+            if (group == 24) {
+                property->addKeyFrame(RationalTime(-8,24), -3.0f+i, E::Linear,
+                                      0, 0, 1, 1, false);
+                property->addKeyFrame(RationalTime(266,24), 2.0f-i, E::Linear,
+                                      0, 0, 1, 1, false);
+            }
+            property->addKeyFrame(RationalTime(0,24), 1.0f+i, modes[group+i],
+                                  0.25f, -0.4f, 0.75f, 1.4f, false);
+            property->addKeyFrame(RationalTime(257,24), 8.0f-i, E::Linear,
+                                  0, 0, 1, 1, false);
+        }
+        for (int frame = -1; frame <= 258; ++frame) {
+            const RationalTime time(frame, 24);
+            const auto pose = transform.snapshotAt(time);
+            const float actual[]{pose.scaleZ, pose.anchorX, pose.anchorY, pose.anchorZ};
+            for (int i = 0; i < 4; ++i) {
+                const float expected = transform.channelProperty(channels[i])
+                                           ->interpolateValue(time).toFloat();
+                EXPECT_NEAR(actual[i], expected, 1e-5f) << group+i << " frame " << frame;
+            }
+        }
+    }
+}
+
+TEST(TransformAnchorContractTest, AffineChainPreservesEveryParentAndProjectiveMapping)
+{
+    for (bool projective : {false, true}) {
+        QTransform chain[35], expected[35];
+        for (int i = 34; i >= 0; --i) {
+            chain[i].translate(0.25*i, -1.0);
+            chain[i].rotate(2.0+i);
+            if (i == 12) chain[i].scale(-1.0, 0.75);
+            if (projective && i == 17)
+                chain[i] *= QTransform(1,0,0.0001, 0,1,0.0002, 1,2,1);
+            expected[i] = i == 34 ? chain[i] : chain[i]*expected[i+1];
+        }
+        ArtifactCore::evaluateLayerChain2D(chain, 35);
+        for (int i = 0; i < 35; ++i) {
+            QPointF points[19];
+            for (int j = 0; j < 19; ++j) points[j] = QPointF(j, 2.5-j);
+            ArtifactCore::mapLayerPoints2D(chain[i], points, 19);
+            for (int j = 0; j < 19; ++j) {
+                const auto ref = expected[i].map(QPointF(j, 2.5-j));
+                EXPECT_NEAR(points[j].x(), ref.x(), 1e-9);
+                EXPECT_NEAR(points[j].y(), ref.y(), 1e-9);
+            }
+        }
+    }
+}
+
+TEST(TransformAnchorContractTest, SpatialAutomaticAndManualHandlesAreDistinct)
+{
+    using namespace ArtifactCore;
+    AnimatableTransform3D transform;
+    transform.setKeyframeTimeScale(24);
+    auto x = transform.channelProperty(TransformChannel::PositionX);
+    auto y = transform.channelProperty(TransformChannel::PositionY);
+    for (int i = 0; i < 3; ++i) {
+        const RationalTime t(12*i,24);
+        x->addKeyFrame(t, 12.0f*i, InterpolationType::Linear, 0,0,1,1,false);
+        y->addKeyFrame(t, i == 2 ? 12.0f : 0.0f, InterpolationType::Linear, 0,0,1,1,false);
+    }
+    const RationalTime middle(6,24);
+    // Automatic controls (4,0) and (8,-2).
+    EXPECT_NEAR(transform.positionXAt(middle), 6.0f, 1e-5f);
+    EXPECT_NEAR(transform.positionYAt(middle), -0.75f, 1e-5f);
+    PositionSpatialTangents handles;
+    handles.outTangent = ArtifactCore::vec2{4,20};
+    ASSERT_TRUE(transform.setPositionKeyFrameSpatialTangentsAt(RationalTime(0,24), handles));
+    // A manual handle longer than half the segment must not be clipped.
+    EXPECT_NEAR(transform.positionYAt(middle), 6.75f, 1e-5f);
+    EXPECT_NEAR(transform.positionYAt(RationalTime(12,24)), 0.0f, 1e-5f);
+}
+
+TEST(TransformAnchorContractTest, CameraMatricesMatchQtWithShakeAndInheritedScale)
+{
+    const QVector3D eye(17,-9,23), target(2,1,-3), up(0,1,0);
+    QMatrix4x4 reference;
+    reference.lookAt(eye, target, up);
+    const auto view = ArtifactCore::cameraLookAt(eye, target, up);
+    QMatrix4x4 parent;
+    parent.translate(2,4,-7);
+    parent.rotate(25, 1,0,0);
+    parent.scale(-2,0.75f,3);
+    parent.rotate(16, 0,1,0);
+    const QVector3D offset(0.5f,-0.25f,2), rotation(7,13,-25);
+    auto shaken = parent;
+    shaken.translate(offset);
+    shaken.rotate(rotation.x(),1,0,0);
+    shaken.rotate(rotation.y(),0,1,0);
+    shaken.rotate(rotation.z(),0,0,1);
+    const auto actual = ArtifactCore::layerCameraView(parent, offset, rotation);
+    const auto expected = shaken.inverted();
+    for (int i = 0; i < 16; ++i) {
+        EXPECT_NEAR(view.constData()[i], reference.constData()[i], 1e-5f);
+        EXPECT_NEAR(actual.constData()[i], expected.constData()[i], 2e-5f);
+    }
+    bool valid = true;
+    parent.scale(0,1,1);
+    const auto singular = ArtifactCore::inverseCameraMatrix(parent, &valid);
+    EXPECT_FALSE(valid);
+    EXPECT_TRUE(singular.isIdentity());
+}
+
+TEST(TransformAnchorContractTest, ProjectionDepthOrientationAndInverseMatchQt)
+{
+    for (float aspect : {0.5f, 1.0f, 1.77778f}) {
+        for (bool ortho : {false, true}) {
+            for (bool flip : {false, true}) {
+                QMatrix4x4 reference;
+                if (ortho) {
+                    const float w = 8*std::max(1.0f, aspect);
+                    const float h = 6/std::min(1.0f, aspect);
+                    reference.ortho(-w,w,-h,h,1,128);
+                } else {
+                    reference.perspective(58,aspect,1,128);
+                }
+                if (flip) reference(1,1) = -reference(1,1);
+                const auto projection = ArtifactCore::layerCameraProjection(
+                    ortho,58,aspect,16,12,1,128,flip);
+                for (int i = 0; i < 16; ++i)
+                    EXPECT_NEAR(projection.constData()[i], reference.constData()[i], 2e-6f);
+                bool valid = false;
+                const auto inverse = ArtifactCore::inverseCameraMatrix(projection, &valid);
+                ASSERT_TRUE(valid);
+                QVector3D points[]{{0,0,-1},{1,1,-3},{-2,3,-8},{0,0,-128},{2,-1,-12}};
+                QVector3D expected[5];
+                for (int i = 0; i < 5; ++i) expected[i] = points[i];
+                ArtifactCore::mapLayerPoints(projection, points, 5);
+                EXPECT_NEAR(points[0].z(), -1, 1e-6f);
+                EXPECT_NEAR(points[3].z(), 1, 1e-6f);
+                for (int i = 0; i < 5; ++i)
+                    EXPECT_LT((points[i]-reference.map(expected[i])).length(), 3e-6f);
+                ArtifactCore::mapLayerPoints(inverse, points, 5, 1e-6f);
+                for (int i = 0; i < 5; ++i)
+                    EXPECT_LT((points[i]-expected[i]).length(), 0.002f);
+            }
+        }
+    }
+}
+
+TEST(TransformAnchorContractTest, FrustumThresholdOnlyRejectsNearZeroW)
+{
+    QMatrix4x4 matrix;
+    matrix(3,3) = 0;
+    matrix(3,2) = 1;
+    QVector3D points[]{{1,2,0},{2,3,-1e-8f},{1,2,2},{3,4,-2}};
+    ArtifactCore::mapLayerPoints(matrix, points, 4, 1e-6f);
+    EXPECT_TRUE(points[0].isNull());
+    EXPECT_TRUE(points[1].isNull());
+    EXPECT_EQ(points[2], QVector3D(0.5f,1,1));
+    EXPECT_EQ(points[3], QVector3D(-1.5f,-2,1));
+}
+
+TEST(TransformAnchorContractTest, ViewportRoundTripAndRayRespectTopDownOffsets)
+{
+    using namespace ArtifactCore;
+    const QRect viewport(21,37,640,360);
+    QMatrix4x4 view;
+    view.lookAt({2,3,8},{0,0,0},{0,1,0});
+    for (bool ortho : {false,true}) {
+        const auto projection = layerCameraProjection(ortho,53,640.0f/360,12,8,1,128);
+        for (const QVector3D world : {QVector3D(0,0,0),QVector3D(1,-2,1),QVector3D(-1,1,-3)}) {
+            const auto expected = world.project(view,projection,viewport);
+            const auto screen = projectViewportPoint(world,view,projection,viewport);
+            EXPECT_NEAR(screen.x(),expected.x(),1e-4f);
+            EXPECT_NEAR(screen.y(),viewport.y()+viewport.height()-expected.y(),1e-4f);
+            EXPECT_NEAR(screen.z(),expected.z(),1e-6f);
+            EXPECT_LT((unprojectViewportPoint(screen,view,projection,viewport)-world).length(),1e-4f);
+            QVector3D origin, direction;
+            ASSERT_TRUE(viewportPickingRay(screen.toPointF(),view,projection,viewport,origin,direction));
+            EXPECT_NEAR(direction.length(),1,1e-5f);
+            EXPECT_LT(QVector3D::crossProduct(world-origin,direction).length(),1e-4f);
+            EXPECT_GT(QVector3D::dotProduct(world-origin,direction),0);
+            EXPECT_NEAR(projectViewportPoint(origin,view,projection,viewport).z(),0,1e-5f);
+        }
+    }
+    QVector3D origin, direction;
+    EXPECT_FALSE(viewportPickingRay({},view,view,QRect(),origin,direction));
+    QMatrix4x4 singular;
+    singular.fill(0);
+    EXPECT_FALSE(viewportPickingRay({},view,singular,viewport,origin,direction));
+}
+
+TEST(TransformAnchorContractTest, ViewportPickingKeepsNearestAcrossPacketsAndRejectsParallel)
+{
+    using namespace ArtifactCore;
+    const QVector3D origin(0,0,0), direction(0,0,1);
+    QVector3D vertices[15];
+    for (int i = 0; i < 5; ++i) {
+        const float z = i == 1 ? -8.0f : 5.0f-i;
+        vertices[3*i] = {-1,-1,z};
+        vertices[3*i+1] = {1,-1,z};
+        vertices[3*i+2] = {0,1,z};
+    }
+    QMatrix4x4 model;
+    model.translate(0,0,2);
+    EXPECT_FLOAT_EQ(nearestViewportTriangle(origin,direction,model,vertices,5,100),3);
+    EXPECT_FLOAT_EQ(nearestViewportTriangle(origin,direction,model,vertices,4,100),4);
+    EXPECT_FLOAT_EQ(nearestViewportTriangle(origin,direction,model,vertices,5,2),2);
+    EXPECT_FLOAT_EQ(nearestViewportTriangle(origin,{1,0,0},model,vertices,5,100),100);
+    QVector3D point;
+    float t = -1;
+    ASSERT_TRUE(viewportPlaneHit(origin,direction,{0,0,3},direction,1e-6f,point,&t));
+    EXPECT_FLOAT_EQ(t,3);
+    EXPECT_EQ(point,QVector3D(0,0,3));
+    EXPECT_FALSE(viewportPlaneHit(origin,direction,{0,0,-1},direction,1e-6f,point,&t));
+    EXPECT_FALSE(viewportPlaneHit(origin,direction,{0,0,0},{1,0,0},1e-6f,point,&t));
+    EXPECT_FLOAT_EQ(t,3);
+}
+
+TEST(TransformAnchorContractTest, ViewportFrameContainmentAndNearestHandle)
+{
+    const QMatrix4x4 identity;
+    const QRect viewport(0,0,200,100);
+    const QPointF local[]{{-1,1},{1,1},{1,-1},{-1,-1},{0,1},{0,-1},{-1,0},{1,0}};
+    const auto hit = [&](unsigned n, QPointF p) {
+        return ArtifactCore::viewportFrameHit(identity,identity,identity,viewport,local,n,p,9);
+    };
+    EXPECT_EQ(hit(4,{100,50}),0);
+    EXPECT_EQ(hit(4,{200,100}),0);
+    EXPECT_EQ(hit(4,{201,50}),-1);
+    EXPECT_EQ(hit(8,{100,0}),4);
+    EXPECT_EQ(hit(8,{9,9}),0);
+    EXPECT_EQ(hit(8,{100,50}),-1);
+}
+
+TEST(TransformAnchorContractTest, ConservativeCullingHandlesCameraCrossingAndUnknown)
+{
+    using namespace ArtifactCore;
+    QMatrix4x4 m;
+    EXPECT_EQ(classifyViewportBox(m,{1,-1,4},{2,1,9}),ViewportBoxClass::Intersects);
+    EXPECT_EQ(classifyViewportBox(m,{2,-1,-9},{3,1,9}),ViewportBoxClass::Outside);
+    m(3,3) = 0;
+    m(3,2) = -1;
+    EXPECT_EQ(classifyViewportBox(m,{2,-1,-1},{3,1,1}),ViewportBoxClass::Intersects);
+    EXPECT_EQ(classifyViewportBox(m,{-1,-1,1},{1,1,2}),ViewportBoxClass::Outside);
+    m(0,0) = std::numeric_limits<float>::quiet_NaN();
+    EXPECT_EQ(classifyViewportBox(m,{-1,-1,1},{1,1,2}),ViewportBoxClass::Unknown);
 }

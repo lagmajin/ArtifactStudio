@@ -1,6 +1,5 @@
 #include <gtest/gtest.h>
 
-#include <DiligentCore/Common/interface/BasicMath.hpp>
 
 #include <algorithm>
 #include <array>
@@ -8,11 +7,12 @@
 #include <limits>
 
 import Core.Transform.Viewport;
+import Math.Vec;
 
 namespace {
 
 using ArtifactCore::ViewportTransformer;
-using Diligent::float2;
+using ArtifactCore::vec2;
 
 void expectNear(float actual, float expected, float tolerance = 1.0e-3f)
 {
@@ -30,13 +30,13 @@ TEST(ViewportTransformerContractTest, CanvasAndViewportCoordinatesAreInverseWith
     view.SetZoom(1.75f);
     view.SetRotation(37.0f);
 
-    const std::array<float2, 5> points = {
-        float2{0.0f, 0.0f}, float2{640.0f, 0.0f},
-        float2{0.0f, 360.0f}, float2{640.0f, 360.0f},
-        float2{271.5f, 184.25f},
+    const std::array<vec2, 5> points = {
+        vec2{0.0f, 0.0f}, vec2{640.0f, 0.0f},
+        vec2{0.0f, 360.0f}, vec2{640.0f, 360.0f},
+        vec2{271.5f, 184.25f},
     };
     for (const auto& point : points) {
-        const float2 roundTrip = view.ViewportToCanvas(view.CanvasToViewport(point));
+        const vec2 roundTrip = view.ViewportToCanvas(view.CanvasToViewport(point));
         expectNear(roundTrip.x, point.x);
         expectNear(roundTrip.y, point.y);
     }
@@ -51,11 +51,11 @@ TEST(ViewportTransformerContractTest, ZoomAroundViewportPointKeepsCanvasPointAnc
     view.SetZoom(0.6f);
     view.SetRotation(-23.0f);
 
-    const float2 anchor{314.0f, 201.0f};
-    const float2 canvasPoint = view.ViewportToCanvas(anchor);
+    const vec2 anchor{314.0f, 201.0f};
+    const vec2 canvasPoint = view.ViewportToCanvas(anchor);
     view.ZoomAroundViewportPoint(anchor, 2.3f);
 
-    const float2 movedAnchor = view.CanvasToViewport(canvasPoint);
+    const vec2 movedAnchor = view.CanvasToViewport(canvasPoint);
     expectNear(movedAnchor.x, anchor.x);
     expectNear(movedAnchor.y, anchor.y);
     expectNear(view.GetZoom(), 2.3f);
@@ -71,9 +71,9 @@ TEST(ViewportTransformerContractTest,
     view.SetRotation(31.0f);
     view.SetRotation(std::numeric_limits<float>::quiet_NaN());
 
-    const float2 viewportPoint = view.CanvasToViewport({321.0f, 456.0f});
-    const float2 canvasPoint = view.ViewportToCanvas({321.0f, 456.0f});
-    const float2 ndcPoint = view.CanvasToNDC({321.0f, 456.0f});
+    const vec2 viewportPoint = view.CanvasToViewport({321.0f, 456.0f});
+    const vec2 canvasPoint = view.ViewportToCanvas({321.0f, 456.0f});
+    const vec2 ndcPoint = view.CanvasToNDC({321.0f, 456.0f});
 
     EXPECT_TRUE(std::isfinite(view.GetRotation()));
     EXPECT_TRUE(std::isfinite(viewportPoint.x));
@@ -92,7 +92,7 @@ TEST(ViewportTransformerContractTest,
         std::numeric_limits<float>::infinity(),
         -std::numeric_limits<float>::infinity(),
     };
-    const float2 anchor{314.0f, 201.0f};
+    const vec2 anchor{314.0f, 201.0f};
 
     for (const float invalidZoom : invalidZooms) {
         SCOPED_TRACE(invalidZoom);
@@ -106,9 +106,9 @@ TEST(ViewportTransformerContractTest,
         EXPECT_TRUE(std::isfinite(view.GetPan().y));
 
         view.SetZoom(0.75f);
-        const float2 canvasAnchor = view.ViewportToCanvas(anchor);
+        const vec2 canvasAnchor = view.ViewportToCanvas(anchor);
         view.ZoomAroundViewportPoint(anchor, invalidZoom);
-        const float2 projectedAnchor = view.CanvasToViewport(canvasAnchor);
+        const vec2 projectedAnchor = view.CanvasToViewport(canvasAnchor);
         EXPECT_TRUE(std::isfinite(view.GetZoom()));
         EXPECT_TRUE(std::isfinite(view.GetPan().x));
         EXPECT_TRUE(std::isfinite(view.GetPan().y));
@@ -126,16 +126,16 @@ TEST(ViewportTransformerContractTest, ZoomAnchorIsStableAcrossRotationAndZoomBou
     };
     const std::array<float, 3> initialZooms = {0.1f, 0.75f, 3.0f};
     const std::array<float, 4> requestedZooms = {0.0005f, 0.2f, 1.7f, 12.0f};
-    const std::array<float2, 5> anchors = {
-        float2{0.0f, 0.0f}, float2{1280.0f, 0.0f},
-        float2{0.0f, 720.0f}, float2{1280.0f, 720.0f},
-        float2{423.5f, 318.25f},
+    const std::array<vec2, 5> anchors = {
+        vec2{0.0f, 0.0f}, vec2{1280.0f, 0.0f},
+        vec2{0.0f, 720.0f}, vec2{1280.0f, 720.0f},
+        vec2{423.5f, 318.25f},
     };
 
     for (const float rotation : rotations) {
         for (const float initialZoom : initialZooms) {
             for (const float requestedZoom : requestedZooms) {
-                for (const float2 anchor : anchors) {
+                for (const vec2 anchor : anchors) {
                     ViewportTransformer view;
                     view.SetViewportSize(1280.0f, 720.0f);
                     view.SetCanvasSize(1920.0f, 1080.0f);
@@ -143,10 +143,10 @@ TEST(ViewportTransformerContractTest, ZoomAnchorIsStableAcrossRotationAndZoomBou
                     view.SetZoom(initialZoom);
                     view.SetRotation(rotation);
 
-                    const float2 canvasPoint = view.ViewportToCanvas(anchor);
+                    const vec2 canvasPoint = view.ViewportToCanvas(anchor);
                     view.ZoomAroundViewportPoint(anchor, requestedZoom);
 
-                    const float2 reprojectedAnchor = view.CanvasToViewport(canvasPoint);
+                    const vec2 reprojectedAnchor = view.CanvasToViewport(canvasPoint);
                     expectNear(reprojectedAnchor.x, anchor.x, 2.0e-2f);
                     expectNear(reprojectedAnchor.y, anchor.y, 2.0e-2f);
                     expectNear(view.GetZoom(), std::max(0.001f, requestedZoom));
@@ -255,8 +255,8 @@ TEST(ViewportTransformerContractTest, ResetClampsAndNdcUseTopLeftOrigin)
     expectNear(view.GetPan().x, 0.0f);
     expectNear(view.GetPan().y, 0.0f);
 
-    const float2 topLeft = view.CanvasToNDC({0.0f, 0.0f});
-    const float2 bottomRight = view.CanvasToNDC({800.0f, 600.0f});
+    const vec2 topLeft = view.CanvasToNDC({0.0f, 0.0f});
+    const vec2 bottomRight = view.CanvasToNDC({800.0f, 600.0f});
     expectNear(topLeft.x, -1.0f);
     expectNear(topLeft.y, 1.0f);
     expectNear(bottomRight.x, 1.0f);
@@ -269,10 +269,10 @@ TEST(ViewportTransformerContractTest, NdcProjectionMatchesIndependentRotatedPixe
         -180.0f, -73.0f, 0.0f, 121.0f, 180.0f,
     };
     const std::array<float, 4> zooms = {0.001f, 0.25f, 1.0f, 7.0f};
-    const std::array<float2, 5> points = {
-        float2{0.0f, 0.0f}, float2{1920.0f, 0.0f},
-        float2{0.0f, 1080.0f}, float2{1920.0f, 1080.0f},
-        float2{1137.25f, 422.5f},
+    const std::array<vec2, 5> points = {
+        vec2{0.0f, 0.0f}, vec2{1920.0f, 0.0f},
+        vec2{0.0f, 1080.0f}, vec2{1920.0f, 1080.0f},
+        vec2{1137.25f, 422.5f},
     };
 
     for (const float rotation : rotations) {
@@ -287,7 +287,7 @@ TEST(ViewportTransformerContractTest, NdcProjectionMatchesIndependentRotatedPixe
             const float radians = rotation * 0.01745329251994329577f;
             const float cosine = std::cos(radians);
             const float sine = std::sin(radians);
-            for (const float2 point : points) {
+            for (const vec2 point : points) {
                 const float relativeX = point.x - 960.0f;
                 const float relativeY = point.y - 540.0f;
                 const float pixelX =
@@ -297,7 +297,7 @@ TEST(ViewportTransformerContractTest, NdcProjectionMatchesIndependentRotatedPixe
                 const float expectedNdcX = pixelX / 1472.5f * 2.0f - 1.0f;
                 const float expectedNdcY = 1.0f - pixelY / 821.25f * 2.0f;
 
-                const float2 actual = view.CanvasToNDC(point);
+                const vec2 actual = view.CanvasToNDC(point);
                 expectNear(actual.x, expectedNdcX, 2.0e-3f);
                 expectNear(actual.y, expectedNdcY, 2.0e-3f);
             }
@@ -313,7 +313,7 @@ TEST(ViewportTransformerContractTest, FitLeavesViewUnchangedWhenNoUsableViewport
     view.SetPan(32.0f, -18.0f);
     view.SetZoom(1.4f);
 
-    const float2 originalPan = view.GetPan();
+    const vec2 originalPan = view.GetPan();
     const float originalZoom = view.GetZoom();
     view.FitCanvasToViewport(400.0f);
     expectNear(view.GetZoom(), originalZoom);
@@ -335,7 +335,7 @@ TEST(ViewportTransformerContractTest, FillLeavesViewUnchangedWhenNoUsableViewpor
     view.SetPan(-24.0f, 35.0f);
     view.SetZoom(1.6f);
 
-    const float2 originalPan = view.GetPan();
+    const vec2 originalPan = view.GetPan();
     const float originalZoom = view.GetZoom();
     view.FillCanvasToViewport(400.0f);
     expectNear(view.GetZoom(), originalZoom);

@@ -4,7 +4,7 @@
 #include <cmath>
 #include <limits>
 
-import Artifact.Effect.Rasterizer.Ripple;
+import Artifact.Effect.Rasterizer.Distortion;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -130,4 +130,3 @@ TEST(RippleEffectContractTest, SettersClampSpatialParametersAndResetNonFiniteVal
     EXPECT_FLOAT_EQ(effect.frequency(), 0.01f);
     EXPECT_FLOAT_EQ(effect.decay(), 0.005f);
 }
-\n

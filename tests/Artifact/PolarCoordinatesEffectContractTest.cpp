@@ -1,10 +1,11 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
 #include <limits>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.PolarCoordinates;
+import Artifact.Effect.Rasterizer.Distortion;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -53,7 +54,7 @@ TEST(PolarCoordinatesEffectContractTest, ZeroAmountPreservesImageExactly)
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t component = 0; component < pixels.size(); ++component) {
-        EXPECT_FLOAT_EQ(actual[component], pixels[component])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, component), pixels[component])
             << "component=" << component;
     }
 }
@@ -95,7 +96,7 @@ TEST(PolarCoordinatesEffectContractTest, ZeroRadiusPreservesImageEvenAtFullAmoun
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t component = 0; component < pixels.size(); ++component) {
-        EXPECT_FLOAT_EQ(actual[component], pixels[component])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, component), pixels[component])
             << "component=" << component;
     }
 }

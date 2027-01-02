@@ -1,0 +1,80 @@
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -3582,11 +3582,11 @@
+     "${CMAKE_CURRENT_SOURCE_DIR}/include/Shape/TrimPaths.ixx"
+     "${CMAKE_CURRENT_SOURCE_DIR}/include/IO/VectorExport.ixx"
+     "${CMAKE_CURRENT_SOURCE_DIR}/include/IO/IO.ixx"
++)
++set(ARTIFACTCORE_SHAPE_IMPL
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Shape/ShapeGroup.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Shape/ShapeLayer.cpp"
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/Shape/ShapePath.cpp"
+-)
+-set(ARTIFACTCORE_SHAPE_IMPL
+     "${CMAKE_CURRENT_SOURCE_DIR}/src/IO/VectorExport.cpp"
+     # Clipper2 1.5.4 (Boost Software License 1.0, see include/clipper2/LICENSE.txt):
+     # plain non-module TU providing the integer boolean engine used by
+--- a/cmake/ArtifactCoreSources.cmake
++++ b/cmake/ArtifactCoreSources.cmake
+@@ -847,13 +847,13 @@
+     "${CMAKE_CURRENT_LIST_DIR}/../src/Physics/SoftBodySolver.cppm"
+     "${CMAKE_CURRENT_LIST_DIR}/../src/Physics/ClothSolver3D.cppm"
+     "${CMAKE_CURRENT_LIST_DIR}/../src/Render/ImageBuffer.cpp"
+-    "${CMAKE_CURRENT_LIST_DIR}/../src/Shape/ShapeGroup.cpp"
+-    "${CMAKE_CURRENT_LIST_DIR}/../src/Shape/ShapeLayer.cpp"
+-    "${CMAKE_CURRENT_LIST_DIR}/../src/Shape/ShapePath.cpp"
+     "${CMAKE_CURRENT_LIST_DIR}/../src/Tracking/CameraTracker.cppm"
+ )
+ 
+ set(ARTIFACTCORE_IMPL_SOURCES
++    "${CMAKE_CURRENT_LIST_DIR}/../src/Shape/ShapeGroup.cpp"
++    "${CMAKE_CURRENT_LIST_DIR}/../src/Shape/ShapeLayer.cpp"
++    "${CMAKE_CURRENT_LIST_DIR}/../src/Shape/ShapePath.cpp"
+     "${CMAKE_CURRENT_LIST_DIR}/../src/Core/ArtifactString.cpp"
+     "${CMAKE_CURRENT_LIST_DIR}/../src/Serialization/ProjectSerializer.cpp"
+     "${CMAKE_CURRENT_LIST_DIR}/../include/Image/CvMatPaintDevice.cpp"
+--- a/src/Shape/ShapePath.cpp
++++ b/src/Shape/ShapePath.cpp
+@@ -14,10 +14,10 @@
+ #include <limits>
+ #include <numbers>
+ 
+-module Shape.Path:Impl;
++module Shape.Path;
+ 
+ import Container.NamedVector;
+-import Shape.Path;
++
+ import Shape.Types;
+ import Math;
+ import Serialization.JsonAdapter;
+--- a/src/Shape/ShapeLayer.cpp
++++ b/src/Shape/ShapeLayer.cpp
+@@ -23,9 +23,9 @@
+ #include <sstream>
+ #include <vector>
+ 
+-module Shape.Layer:Impl;
+-
+-import Shape.Layer;
++module Shape.Layer;
++
++
+ import Container.NamedVector;
+ 
+ namespace ArtifactCore {
+--- a/src/Shape/ShapeGroup.cpp
++++ b/src/Shape/ShapeGroup.cpp
+@@ -7,9 +7,9 @@
+ #include <functional>
+ #include <QTransform>
+ 
+-module Shape.Group:Impl;
+-
+-import Shape.Group;
++module Shape.Group;
++
++
+ import Container.NamedVector;
+ import Shape.TrimPaths;
+ import Shape.Repeater;

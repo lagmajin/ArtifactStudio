@@ -71,7 +71,7 @@ import Artifact.Render.CompositionViewDrawing;
 import Artifact.Render.Queue.Job;
 import Artifact.Render.Queue.Encoder;
 import Artifact.Render.Queue.Service;
-import BrightnessEffect;
+import Artifact.Effect.ColorCorrection.Channels;
 import Shape.Types;
 import Shape.Operator;
 import Color.Float;

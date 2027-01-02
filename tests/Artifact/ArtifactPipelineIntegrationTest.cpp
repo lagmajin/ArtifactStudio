@@ -55,7 +55,7 @@ import Artifact.Layer.Shape;
 import Artifact.Project.Manager;
 import Artifact.Render.Queue.Job;
 import Artifact.Render.Queue.Service;
-import BrightnessEffect;
+import Artifact.Effect.ColorCorrection.Channels;
 import Color.Float;
 import Frame.Position;
 import Math.Interpolate;

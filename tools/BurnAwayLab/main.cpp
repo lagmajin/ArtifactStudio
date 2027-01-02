@@ -539,23 +539,15 @@ int runGpuParity(int width, int height, float progress, float emberIntensity,
     context->UnmapBuffer(paramsBuffer, Diligent::MAP_WRITE);
 
     const std::string source_text = std::string(kResidentGenericPrelude) + record.shaderBody;
-    static const Diligent::ShaderResourceVariableDesc variables[] = {
-        {Diligent::SHADER_TYPE_COMPUTE, "ResidentGenericParams",
-         Diligent::SHADER_RESOURCE_VARIABLE_TYPE_DYNAMIC},
-        {Diligent::SHADER_TYPE_COMPUTE, "g_InputTexture",
-         Diligent::SHADER_RESOURCE_VARIABLE_TYPE_DYNAMIC},
-        {Diligent::SHADER_TYPE_COMPUTE, "g_OutputTexture",
-         Diligent::SHADER_RESOURCE_VARIABLE_TYPE_DYNAMIC}};
+    static constexpr ArtifactCore::ComputeBinding variables[] = {
+        {"ResidentGenericParams"}, {"g_InputTexture"}, {"g_OutputTexture"}};
     ArtifactCore::GpuContext gpuContext{device, context};
     ArtifactCore::ComputeExecutor executor{gpuContext};
     ArtifactCore::ComputePipelineDesc pipeline;
     pipeline.name = "BurnAwayLab/PSO";
     pipeline.shaderSource = source_text.c_str();
     pipeline.entryPoint = record.entryPoint ? record.entryPoint : "main";
-    pipeline.sourceLanguage = Diligent::SHADER_SOURCE_LANGUAGE_HLSL;
-    pipeline.variables = variables;
-    pipeline.variableCount = 3;
-    pipeline.defaultVariableType = Diligent::SHADER_RESOURCE_VARIABLE_TYPE_STATIC;
+    pipeline.setBindings(variables);
     if (!executor.build(pipeline) || !executor.createShaderResourceBinding(true) ||
         !executor.setBuffer("ResidentGenericParams", paramsBuffer) ||
         !executor.setTextureView("g_InputTexture",

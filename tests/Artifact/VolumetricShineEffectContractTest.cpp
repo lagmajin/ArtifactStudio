@@ -6,6 +6,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
+import Artifact.Render.ROI;
 import Artifact.Effect.Glow;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
@@ -87,4 +88,3 @@ TEST(VolumetricShineEffectContractTest, RoiHintRequiresTheFullFrame)
     EXPECT_EQ(hint.kind, EffectROIHintKind::Glow);
     EXPECT_TRUE(hint.requiresFullFrame);
 }
-\n

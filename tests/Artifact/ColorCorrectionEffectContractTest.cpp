@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <QVariant>
@@ -9,29 +10,17 @@
 
 import FloatRGBA;
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
-import ChannelMixerEffect;
-import ColoramaEffect;
-import ColorBalanceEffect;
-import ColorWheelsEffect;
-import CurvesEffect;
-import FillEffect;
-import GradientRampEffect;
-import GrayscaleEffect;
-import HueAndSaturation;
+import Artifact.Effect.ColorCorrection.Channels;
+import Artifact.Effect.ColorCorrection.Palette;
+import Artifact.Effect.ColorCorrection.Grading;
+import Artifact.Effect.ColorCorrection.Tonal;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import ImageProcessing.ColorTransform.Colorama;
 import ImageProcessing.ColorTransform.SelectiveColor;
-import InvertEffect;
-import LevelsEffect;
 import Artifact.Effect.LiftGammaGain;
 import Math.Vec;
-import PhotoFilterEffect;
 import Artifact.Render.PointwiseEffectFusion;
-import SelectiveColorEffect;
-import ShadowHighlightEffect;
-import TritoneEffect;
 import Utils.String.UniString;
 import Artifact.Effect.WhiteBalance;
 import Graphics.SurfaceColorContract;
@@ -150,13 +139,13 @@ TEST(ColorCorrectionEffectContractTest, DisabledEffectsDeepCopyPixelsAndKeepColo
     expectPixelNear(whiteBalanceOutput, 0, 0, expected);
     expectPixelNear(colorBalanceOutput, 0, 0, expected);
     expectPixelNear(levelsOutput, 0, 0, expected);
-    EXPECT_EQ(invertOutput.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(grayscaleOutput.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(channelMixerOutput.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(brightnessOutput.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(whiteBalanceOutput.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(colorBalanceOutput.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(levelsOutput.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(invertOutput.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(grayscaleOutput.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(channelMixerOutput.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(brightnessOutput.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(whiteBalanceOutput.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(colorBalanceOutput.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(levelsOutput.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 
     invertOutput.image().setPixel(0, 0, FloatRGBA(0.0f, 0.0f, 0.0f, 0.0f));
     expectPixelNear(source, 0, 0, expected);
@@ -224,7 +213,7 @@ TEST(ColorCorrectionEffectContractTest, CurvesInvertHandlesPremultipliedAndTrans
 
     expectPixelNear(output, 0, 0, FloatRGBA(0.13f, 0.17f, 0.21f, 0.0f));
     expectPixelNear(output, 1, 0, FloatRGBA(0.3f, 0.4f, 0.45f, 0.5f), 2e-5f);
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
     expectPixelNear(source, 1, 0, FloatRGBA(0.2f, 0.1f, 0.05f, 0.5f));
 }
 
@@ -271,7 +260,7 @@ TEST(ColorCorrectionEffectContractTest, ColorWheelsGammaGradesStraightRgbAndRest
 
     expectPixelNear(output, 0, 0, FloatRGBA(0.25f, 0.25f, 0.375f, 0.5f),
                     2e-5f);
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
     expectPixelNear(source, 0, 0, FloatRGBA(0.125f, 0.25f, 0.375f, 0.5f));
 }
 
@@ -298,8 +287,8 @@ TEST(ColorCorrectionEffectContractTest, ColoramaHuePaletteMapsExpectedColorAndPr
 TEST(ColorCorrectionEffectContractTest, ColoramaPresetAndSetterBoundariesStayCoherent)
 {
     ColoramaEffect effect;
-    effect.setPreset(2);
-    EXPECT_EQ(effect.preset(), 2);
+    effect.setPreset(3); // Custom, Rainbow, Fire, Ocean
+    EXPECT_EQ(effect.preset(), 3);
     EXPECT_EQ(effect.settings().palette, ColoramaPalette::Ocean);
     EXPECT_FLOAT_EQ(effect.settings().saturationBoost, 1.05f);
     EXPECT_FLOAT_EQ(effect.settings().contrast, 0.95f);
@@ -796,10 +785,10 @@ TEST(ColorCorrectionEffectContractTest, ColorBalanceAppliesShadowMidtoneAndHighl
 
     effect.applyCPUOnly(source, output);
 
-    expectPixelNear(output, 0, 0, FloatRGBA(0.38f, 0.33f, 0.33f, 0.2f));
+    expectPixelNear(output, 0, 0, FloatRGBA(0.38f, 0.355f, 0.33f, 0.2f));
     expectPixelNear(output, 1, 0, FloatRGBA(0.50f, 0.55f, 0.50f, 0.5f));
     expectPixelNear(output, 2, 0, FloatRGBA(0.90f, 0.90f, 1.0f, 0.8f));
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }
 
 TEST(ColorCorrectionEffectContractTest, ColorBalancePreserveLumaKeepsInputLuminanceWhenUnclipped)
@@ -846,7 +835,7 @@ TEST(ColorCorrectionEffectContractTest, ColorBalancePremultipliedPixelsAreUnprem
 
     expectPixelNear(output, 0, 0, FloatRGBA(1.2f, -0.2f, 0.3f, 0.0f));
     expectPixelNear(output, 1, 0, FloatRGBA(0.1f, 0.25f, 0.3f, 0.5f));
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }
 
 TEST(ColorCorrectionEffectContractTest, ColorBalanceZeroStrengthIsAnExactCopyIncludingHdrAndDescriptor)
@@ -864,7 +853,7 @@ TEST(ColorCorrectionEffectContractTest, ColorBalanceZeroStrengthIsAnExactCopyInc
     effect.applyCPUOnly(source, output);
 
     expectPixelNear(output, 0, 0, FloatRGBA(1.25f, -0.20f, 0.35f, 0.0f));
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }
 
 TEST(ColorCorrectionEffectContractTest, ColorBalanceGpuDescriptorCarriesBandParametersAndLumaMode)

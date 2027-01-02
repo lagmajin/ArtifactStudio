@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -10,7 +11,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.Feedback;
+import Artifact.Effect.Rasterizer.TemporalHistory;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -88,9 +89,9 @@ TEST(FeedbackEffectContractTest, AddsDecayedPreviousRgbAndPreservesCurrentAlpha)
     EXPECT_EQ(sampler.requestedOffsets, (std::vector<std::int64_t>{-1}));
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
-    EXPECT_NEAR(result[0], 0.4f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 0), 0.4f, 1.0e-6f);
     EXPECT_NEAR(result[1], 0.5f, 1.0e-6f);
-    EXPECT_NEAR(result[2], 0.65f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 2), 0.65f, 1.0e-6f);
     EXPECT_FLOAT_EQ(result[3], 0.3f);
 }
 
@@ -108,7 +109,7 @@ TEST(FeedbackEffectContractTest, ZeroAmountDoesNotReadHistory)
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t channel = 0; channel < current.size(); ++channel) {
-        EXPECT_FLOAT_EQ(result[channel], current[channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, channel), current[channel]);
     }
 }
 

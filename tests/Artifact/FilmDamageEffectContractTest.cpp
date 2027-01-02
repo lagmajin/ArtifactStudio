@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -9,7 +10,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.FilmDamage;
+import Artifact.Effect.Rasterizer.Digital;
 import Graphics.SurfaceColorContract;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
@@ -207,10 +208,10 @@ TEST(FilmDamageEffectContractTest,
     ASSERT_NE(expected, nullptr);
     ASSERT_NE(repeated, nullptr);
     ASSERT_NE(actual, nullptr);
-    EXPECT_EQ(source.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(outOfPlace.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(repeatedOutOfPlace.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(inPlaceSurface.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(source.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(outOfPlace.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(repeatedOutOfPlace.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(inPlaceSurface.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
     EXPECT_NE(actual, original);
     for (std::size_t channel = 0;
          channel < source.image().totalPixels() * 4; ++channel) {

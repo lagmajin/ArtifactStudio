@@ -17,19 +17,41 @@ artifact_add_standalone_module_interface(AudioCompressorModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Audio/AudioEffect.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactArray.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactString.ixx"
-        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioCompressor.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioDynamicsEffects.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS Qt6::Core
 )
 
+# The unified Audio.Effect.Dynamics module declares every Dynamics effect
+# class, so its interface object references all of their vtables. Link the
+# whole group's implementation units even though the test targets Compressor.
+set(_audio_dynamics_implementation_sources
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioBitCrusher.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioCompressor.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioDeEsser.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioExpander.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioTapeSaturation.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioTransientShaper.cpp"
+)
+
 artifact_add_standalone_module_implementation(AudioCompressorUnderTest
-    SOURCES "${ARTIFACT_CORE_ROOT}/src/Audio/AudioCompressor.cpp"
+    SOURCES ${_audio_dynamics_implementation_sources}
     LINK_LIBS AudioCompressorModuleInterfaces Qt6::Core
-    INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
+    # include/Audio resolves the sources' relative "../Define/DllExportMacro.hpp"
+    # to the real include/Define/DllExportMacro.hpp.
+    INCLUDE_DIRS
+        "${ARTIFACT_CORE_ROOT}/include"
+        "${ARTIFACT_CORE_ROOT}/include/Audio"
 )
 
 if(MSVC)
     add_dependencies(AudioCompressorUnderTest AudioCompressorModuleInterfaces)
+    if(CMAKE_GENERATOR MATCHES "^Ninja")
+        # The helper disables module scanning on implementation sources;
+        # re-enable it so Ninja dyndep supplies the Audio.Effect.Dynamics BMI.
+        set_source_files_properties(${_audio_dynamics_implementation_sources}
+            PROPERTIES CXX_SCAN_FOR_MODULES ON)
+    endif()
 endif()
 
 artifact_add_standalone_gtest(ArtifactCoreAudioCompressorStandaloneTest

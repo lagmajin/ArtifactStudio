@@ -1,5 +1,6 @@
 module;
 
+#include "../../Artifact/include/Render/LegacySurfaceFormat.hpp"
 #include <windows.h>
 
 #include <cstring>
@@ -199,7 +200,7 @@ bool GpuProgramMonitorRenderer::Impl::createPipeline(Diligent::IRenderDevice* de
     graphics.NumRenderTargets = 1;
     graphics.RTVFormats[0] = deviceManager.swapChain()
         ? deviceManager.swapChain()->GetDesc().ColorBufferFormat
-        : Artifact::RenderConfig::MainRTVFormat;
+        : Artifact::legacyTextureFormat(Artifact::RenderConfig::MainRTVFormat);
     graphics.PrimitiveTopology = Diligent::PRIMITIVE_TOPOLOGY_TRIANGLE_LIST;
     graphics.RasterizerDesc.CullMode = Diligent::CULL_MODE_NONE;
     graphics.DepthStencilDesc.DepthEnable = False;

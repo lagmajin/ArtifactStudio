@@ -4,7 +4,7 @@
 #include <cstddef>
 
 import Artifact.Effect.Abstract;
-import BlackAndWhiteEffect;
+import Artifact.Effect.ColorCorrection.Tonal;
 import FloatRGBA;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;

@@ -9,7 +9,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.TapeSaturation;
+import Audio.Effect.Dynamics;
 import Audio.Segment;
 import Core.ArtifactString;
 

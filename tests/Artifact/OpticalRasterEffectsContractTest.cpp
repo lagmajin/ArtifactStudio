@@ -3,8 +3,8 @@
 #include <array>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.ChromaticAberration;
-import Artifact.Effect.Rasterizer.Vignette;
+import Artifact.Effect.Rasterizer.Chromatic;
+import Artifact.Effect.Rasterizer.Finishing;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 

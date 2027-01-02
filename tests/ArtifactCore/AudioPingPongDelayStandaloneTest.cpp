@@ -9,7 +9,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.PingPongDelay;
+import Audio.Effect.TimeFX;
 import Audio.Segment;
 import Core.ArtifactString;
 

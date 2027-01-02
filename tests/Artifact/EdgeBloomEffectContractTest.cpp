@@ -1,3 +1,4 @@
+#include <gtest/gtest.h>
 #include <array>
 #include <cstddef>
 
@@ -100,7 +101,8 @@ TEST(EdgeBloomEffectContractTest, ZeroTintMixAddsEqualWhiteBloomToEveryColorChan
     effect.setThreshold(0.1f);
     effect.setThresholdSoftness(0.0f);
     effect.setRadius(0.5f);
-    effect.setAmount(1.0f);
+    // Leave headroom so saturation cannot clip one channel first.
+    effect.setAmount(0.1f);
     effect.setEdgeBoost(0.0f);
     effect.setTintMix(0.0f);
 

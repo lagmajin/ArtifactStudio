@@ -9,28 +9,16 @@
 
 import FloatRGBA;
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
-import ChannelMixerEffect;
-import ColoramaEffect;
-import ColorBalanceEffect;
-import ColorWheelsEffect;
-import CurvesEffect;
-import FillEffect;
-import GradientRampEffect;
-import GrayscaleEffect;
-import HueAndSaturation;
+import Artifact.Effect.ColorCorrection.Channels;
+import Artifact.Effect.ColorCorrection.Palette;
+import Artifact.Effect.ColorCorrection.Grading;
+import Artifact.Effect.ColorCorrection.Tonal;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import ImageProcessing.ColorTransform.Colorama;
 import ImageProcessing.ColorTransform.SelectiveColor;
-import InvertEffect;
-import LevelsEffect;
 import Math.Vec;
-import PhotoFilterEffect;
 import Artifact.Render.PointwiseEffectFusion;
-import SelectiveColorEffect;
-import ShadowHighlightEffect;
-import TritoneEffect;
 import Utils.String.UniString;
 import Graphics.SurfaceColorContract;
 
@@ -86,8 +74,8 @@ TEST(ColoramaEffectContractTest, ColoramaHuePaletteMapsExpectedColorAndPreserves
 TEST(ColoramaEffectContractTest, ColoramaPresetAndSetterBoundariesStayCoherent)
 {
     ColoramaEffect effect;
-    effect.setPreset(2);
-    EXPECT_EQ(effect.preset(), 2);
+    effect.setPreset(3); // Custom, Rainbow, Fire, Ocean
+    EXPECT_EQ(effect.preset(), 3);
     EXPECT_EQ(effect.settings().palette, ColoramaPalette::Ocean);
     EXPECT_FLOAT_EQ(effect.settings().saturationBoost, 1.05f);
     EXPECT_FLOAT_EQ(effect.settings().contrast, 0.95f);

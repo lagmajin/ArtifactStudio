@@ -10,7 +10,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.Echo;
+import Artifact.Effect.Rasterizer.TemporalSampling;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -120,7 +120,8 @@ TEST(EchoEffectContractTest, MixModeAppliesDecayWeightedSequentialBlends)
     EXPECT_NEAR(result[0], 0.475f, 1.0e-6f);
     EXPECT_NEAR(result[1], 0.475f, 1.0e-6f);
     EXPECT_NEAR(result[2], 0.475f, 1.0e-6f);
-    EXPECT_NEAR(result[3], 0.475f, 1.0e-6f);
+    // Alpha follows the same two blends with different source values.
+    EXPECT_NEAR(result[3], (0.4f * 0.5f + 0.2f * 0.5f) * 0.75f + 0.8f * 0.25f, 1.0e-6f);
 }
 
 TEST(EchoEffectContractTest, SettersClampAndResetNonFiniteValues)

@@ -5,7 +5,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Distort.DisplacementMap;
-import Artifact.Effect.Rasterizer.Ripple;
+import Artifact.Effect.Rasterizer.Distortion;
 import Artifact.Effect.Wave;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;

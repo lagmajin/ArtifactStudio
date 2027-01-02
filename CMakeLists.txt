@@ -726,7 +726,13 @@ if(MSVC)
         # グローバル include path に追加 (DiligentEngine サブディレクトリにも伝播)
         include_directories("${_ATL_INCLUDE_DIR}")
         if(EXISTS "${_MSVC_INCLUDE_DIR}/vcruntime.h")
-            include_directories("${_MSVC_INCLUDE_DIR}")
+            if(ARTIFACT_COMPILER_CLANG_CL)
+                # Keep Clang's intrinsic headers ahead of the MSVC fallback and
+                # exclude STL diagnostics from third-party /WX builds.
+                include_directories(SYSTEM "${_MSVC_INCLUDE_DIR}")
+            else()
+                include_directories("${_MSVC_INCLUDE_DIR}")
+            endif()
         endif()
         # Do not inject Windows SDK include paths into CMAKE_<LANG>_FLAGS.
         # They precede target include directories and make Diligent's
@@ -760,10 +766,6 @@ if(MSVC)
         set(HAS_ATL  TRUE CACHE INTERNAL "ATL is available"  FORCE)
         set(HAS_D3D11 TRUE CACHE INTERNAL "D3D11 headers available" FORCE)
         set(HAS_D3D12 TRUE CACHE INTERNAL "D3D12 headers available" FORCE)
-        set(D3D11_SUPPORTED TRUE CACHE INTERNAL "D3D11 backend available" FORCE)
-        set(D3D12_SUPPORTED TRUE CACHE INTERNAL "D3D12 backend available" FORCE)
-        # D3D11/D3D12 サポートフラグも強制更新（再 configure で古い FALSE が残る対策）
-        set(D3D11_SUPPORTED TRUE CACHE INTERNAL "D3D11 is supported" FORCE)
         set(D3D12_SUPPORTED TRUE CACHE INTERNAL "D3D12 is supported" FORCE)
         # VCToolsInstallDir は atlmfc を含む VS ツールセットルートを指す
         get_filename_component(_ATL_VCTOOLS_ROOT "${_ATL_INCLUDE_DIR}/../.." ABSOLUTE)
@@ -911,6 +913,7 @@ if(WIN32 AND ARTIFACT_ENABLE_DIRECTSTORAGE AND
     message(STATUS
         "DirectStorage SDK ${_ARTIFACT_DIRECTSTORAGE_SDK_VERSION} acquired from official NuGet package")
 endif()
+set(DILIGENT_BUILD_TOOLS   OFF CACHE BOOL "" FORCE)
 set(DILIGENT_BUILD_SAMPLES OFF CACHE BOOL "" FORCE)
 set(DILIGENT_BUILD_FX      OFF CACHE BOOL "" FORCE)
 
@@ -948,8 +951,6 @@ function(_artifact_enable_directory_unity _dir _force)
         # pxr/base/ts defines inf/OPEN/CLOSED in anonymous namespaces in
         # multiple files; amalgamation redefines them. Keep it non-unity.
         # Diligent-ShaderTools amalgamation breaks on SPIRV-Tools headers.
-        # TextureLoader/AssetLoader include stb implementation headers in
-        # several TUs, which redefines symbols under amalgamation.
         # GraphicsEngineD3D12/GraphicsTools unity blobs lose Windows API
         # macro state (CreateDirectory/intrinsics) from amalgamation order.
         # tf/gf/vt amalgamation breaks (instantiateSingleton once-only
@@ -957,7 +958,6 @@ function(_artifact_enable_directory_unity _dir _force)
         if(_t STREQUAL "ts" OR _t STREQUAL "tf" OR _t STREQUAL "gf" OR _t STREQUAL "vt" OR
            _t STREQUAL "sdf" OR _t STREQUAL "usd" OR _t STREQUAL "sdr" OR _t STREQUAL "usdGeom" OR
            _t STREQUAL "Diligent-ShaderTools" OR
-           _t STREQUAL "Diligent-TextureLoader" OR _t STREQUAL "Diligent-AssetLoader" OR
            _t STREQUAL "Diligent-GraphicsEngineD3D12-static" OR _t STREQUAL "Diligent-GraphicsTools")
             continue()
         endif()
@@ -1401,9 +1401,6 @@ set(CMAKE_CXX_MODULE_STD "${_artifact_cxx_module_std_for_usd}" CACHE BOOL "Resto
 # ---------------------------------------------------------------------------
 # Project targets use C++ modules heavily; enable scanning for local code.
 set(CMAKE_CXX_SCAN_FOR_MODULES ON)
-# Math.Vec and other application modules use GLM GTX extensions. Set the
-# opt-in consistently for local targets, including C++ module dependency scans.
-add_compile_definitions(GLM_ENABLE_EXPERIMENTAL)
 add_subdirectory(ArtifactCore)
 # Artifact's standalone text GPU runtimes still link the historical
 # ArtifactCoreTextRuntime name. Keep that dependency mapped to the current
@@ -1471,6 +1468,7 @@ if(ARTIFACT_COMPILER_CLANG_CL AND WIN32)
 endif()
 add_subdirectory(ArtifactWidgets)
 add_subdirectory(Artifact)
+include(experiments/DTextGpuLab/Canvas.cmake)
 # Keep the UI capture executable as an explicit target while excluding its
 # additional application link from the default build when tests are disabled.
 if(NOT ARTIFACT_BUILD_TESTS AND TARGET ArtifactUiTest)
@@ -1957,6 +1955,9 @@ if(ARTIFACT_BUILD_COMPOSITION_PLAYBACK_STRESS_TEST)
         "${CMAKE_CURRENT_SOURCE_DIR}/tests/Artifact/CompositionPlaybackStressMain.cpp"
     )
     target_link_libraries(ArtifactCompositionPlaybackStressTest PRIVATE ArtifactAppRuntime)
+    if(ARTIFACT_D_ASYNC_COMPUTE AND ARTIFACT_D_CANVAS MATCHES "^(dx|both)$")
+        target_compile_definitions(ArtifactCompositionPlaybackStressTest PRIVATE ARTIFACT_D_ASYNC_COMPUTE=1)
+    endif()
     target_include_directories(ArtifactCompositionPlaybackStressTest PRIVATE
         "${CMAKE_CURRENT_SOURCE_DIR}/Artifact/include"
         "${CMAKE_CURRENT_SOURCE_DIR}/third_party/verdigris/src"

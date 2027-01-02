@@ -20,7 +20,7 @@ artifact_add_standalone_module_interface(AudioParametricEQModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Container/ContainerDebug.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Container/ContainerDebugRegistry.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Container/NamedVector.ixx"
-        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioParametricEQ.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioFiltersEffects.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS Qt6::Core
 )

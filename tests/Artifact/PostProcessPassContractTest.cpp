@@ -1,6 +1,9 @@
+#include <utility>
+#include <variant>
 #include <gtest/gtest.h>
 
 #include <DeviceContext.h>
+#include <Fence.h>
 #include <Texture.h>
 #include <TextureView.h>
 #include <QJsonArray>
@@ -11,6 +14,8 @@
 #include <algorithm>
 #include <array>
 #include <cmath>
+#include <chrono>
+#include <thread>
 #include <cstddef>
 #include <cstring>
 #include <cstdlib>
@@ -34,6 +39,7 @@ import Graphics.LayerBlendPipeline;
 import Graphics.Shader.Compute.HLSL.Blend;
 import Graphics.Shader.Compute.HLSL.LUT3D;
 import Graphics.Shader.HLSL.Basics.Pixel;
+import Graphics.Shader.Set;
 import Layer.Blend;
 import Memory.SharedPtr;
 
@@ -45,6 +51,11 @@ using ArtifactTest::VulkanGpuDevice;
 constexpr unsigned kWidth = 9;
 constexpr unsigned kHeight = 9;
 constexpr std::size_t kPixelCount = kWidth * kHeight;
+// Red varies fastest. Each voxel stores (1-r, 1-g, 1-b).
+constexpr std::array<float, 24> invertRgbLut{
+    1,1,1,  0,1,1,  1,0,1,  0,0,1,
+    1,1,0,  0,1,0,  1,0,0,  0,0,0};
+
 constexpr unsigned kDofCaptureWidth = 160;
 constexpr unsigned kDofCaptureHeight = 96;
 constexpr std::size_t kDofCapturePixelCount =
@@ -78,6 +89,12 @@ protected:
         if (!gpu_.initialize()) {
             GTEST_SKIP() << "Diligent Vulkan headless device is unavailable on this host";
         }
+    }
+
+    void TearDown() override
+    {
+        // Even tests that reject a dispatch can record initialization work.
+        if (auto* context = gpu_.context()) context->Flush();
     }
 
     VulkanGpuDevice gpu_;
@@ -151,6 +168,88 @@ bool writeDofCapturePpm(const std::filesystem::path& path,
     return image.good();
 }
 
+TEST(RenderCommandBufferContractTest, GridPrepassFollowsPacketOwnership)
+{
+    Artifact::RenderCommandBuffer worker, merged, recording;
+    worker.reserve(1);
+    merged.reserve(1);
+    EXPECT_FALSE(worker.hasGridDispatch());
+    ASSERT_TRUE(worker.tryAppend(Artifact::ClonerGridDispatchPkt{}));
+    EXPECT_TRUE(worker.hasGridDispatch());
+    ASSERT_TRUE(merged.tryAppendBuffer(worker));
+    EXPECT_FALSE(worker.hasGridDispatch());
+    EXPECT_TRUE(merged.hasGridDispatch());
+    merged.swapContents(recording);
+    EXPECT_FALSE(merged.hasGridDispatch());
+    EXPECT_TRUE(recording.hasGridDispatch());
+    recording.reset();
+    EXPECT_FALSE(recording.hasGridDispatch());
+}
+
+TEST(RenderCommandBufferContractTest, GridDispatchLookupSurvivesMergeAndRejectsForeignRanges)
+{
+    Artifact::RenderCommandBuffer worker, merged;
+    worker.reserve(2);
+    merged.reserve(3);
+    Artifact::ClonerGridDispatchPkt grid;
+    grid.dispatchId = 17;
+    grid.params.outputOffset = 4;
+    grid.params.outputCapacity = 32;
+    grid.params.candidateCount = 3;
+    EXPECT_TRUE(grid.contains(4, 4));
+    EXPECT_TRUE(grid.contains(7, 1));
+    EXPECT_FALSE(grid.contains(3, 1));
+    EXPECT_FALSE(grid.contains(7, 2));
+    EXPECT_FALSE(grid.contains(4, 0));
+    EXPECT_FALSE(grid.contains(4, 0xffffffffu));
+    ASSERT_TRUE(worker.tryAppend(std::move(grid)));
+    Artifact::ClonerSpriteXformPkt sprite;
+    sprite.dispatchId = 17;
+    sprite.placementDispatchPacketIndex = 0;
+    ASSERT_TRUE(worker.tryAppend(std::move(sprite)));
+    Artifact::ClonerGridDispatchPkt other;
+    other.dispatchId = 18;
+    ASSERT_TRUE(merged.tryAppend(std::move(other)));
+    ASSERT_TRUE(merged.tryAppendBuffer(worker));
+    const auto& moved = std::get<Artifact::ClonerSpriteXformPkt>(merged.packets()[2]);
+    EXPECT_EQ(moved.placementDispatchPacketIndex, 1u);
+    EXPECT_NE(merged.gridDispatch(moved.placementDispatchPacketIndex, moved.dispatchId), nullptr);
+    EXPECT_EQ(merged.gridDispatch(0, moved.dispatchId), nullptr);
+    EXPECT_EQ(merged.gridDispatch(1, 0), nullptr);
+    EXPECT_EQ(merged.gridDispatch(2, 17), nullptr);
+    merged.reset();
+    EXPECT_EQ(merged.gridDispatch(1, 17), nullptr);
+}
+
+TEST(RenderCommandBufferContractTest, ResourceCopyMoveAndReplacementBalanceReferences)
+{
+    struct Resource {
+        int references = 0;
+        void AddRef() { ++references; }
+        void Release() { --references; }
+    } first, second;
+    using Lease = Artifact::CommandResource<Resource>;
+    static_assert(sizeof(Lease) == sizeof(Resource*));
+    {
+        Lease a(&first);
+        Lease b = a;
+        EXPECT_EQ(first.references, 2);
+        Lease c = std::move(b);
+        EXPECT_FALSE(b);
+        EXPECT_EQ(first.references, 2);
+        c = c.get();
+        EXPECT_EQ(first.references, 2);
+        a = &second;
+        EXPECT_EQ(first.references, 1);
+        EXPECT_EQ(second.references, 1);
+        a = std::move(c);
+        EXPECT_FALSE(c);
+        EXPECT_EQ(second.references, 0);
+        EXPECT_EQ(a.get(), &first);
+    }
+    EXPECT_EQ(first.references, 0);
+}
+
 TEST(FinalPostProcessContractTest, StackRequiresAnEnabledLutAndClearResetsIt)
 {
     ArtifactCore::GpuContext context;
@@ -196,6 +295,71 @@ TEST(FinalPostProcessContractTest,
     EXPECT_FALSE(postProcess.hasActiveLUT());
 }
 
+TEST_F(PostProcessPassGpuContractTest, ResidentBlendChainPreservesPixelsOutsideRegion)
+{
+    auto context = std::make_shared<ArtifactCore::GpuContext>(gpu_.device(), gpu_.context());
+    ArtifactCore::LayerBlendPipeline pipeline{ArtifactCore::SharedPtr<ArtifactCore::GpuContext>(context)};
+    ASSERT_TRUE(pipeline.initialize());
+    std::array<float, kPixelCount * 4> pixels{};
+    constexpr auto stride = kWidth * 4 * sizeof(float);
+    auto base = createTexture(gpu_.device(), "Transparent", TEX_FORMAT_RGBA32_FLOAT,
+                              BIND_SHADER_RESOURCE, pixels.data(), stride);
+    for (unsigned i = 0; i < kPixelCount; ++i) {
+        pixels[4*i] = 2.f;
+        pixels[4*i+1] = -.5f;
+        pixels[4*i+2] = .25f;
+        pixels[4*i+3] = .5f;
+    }
+    auto src = createTexture(gpu_.device(), "HDR", TEX_FORMAT_RGBA32_FLOAT,
+                             BIND_SHADER_RESOURCE, pixels.data(), stride);
+    auto a = createTexture(gpu_.device(), "A", TEX_FORMAT_RGBA32_FLOAT,
+                           BIND_SHADER_RESOURCE | BIND_UNORDERED_ACCESS, nullptr, 0);
+    auto b = createTexture(gpu_.device(), "B", TEX_FORMAT_RGBA32_FLOAT,
+                           BIND_SHADER_RESOURCE | BIND_UNORDERED_ACCESS, nullptr, 0);
+    ASSERT_TRUE(base && src && a && b);
+    auto srv = [](ITexture* t) { return t->GetDefaultView(TEXTURE_VIEW_SHADER_RESOURCE); };
+    auto uav = [](ITexture* t) { return t->GetDefaultView(TEXTURE_VIEW_UNORDERED_ACCESS); };
+    constexpr auto normal = ArtifactCore::BlendMode::Normal;
+    ASSERT_TRUE(pipeline.blend(gpu_.context(), srv(src), srv(base), uav(a), normal, .5f));
+    ASSERT_TRUE(pipeline.blend(gpu_.context(), srv(src), srv(a), uav(b), normal, .5f));
+    ASSERT_TRUE(pipeline.blend(gpu_.context(), srv(src), srv(b), uav(a), normal, .5f, {1,2,7,5}));
+    EXPECT_FALSE(pipeline.blend(gpu_.context(), srv(src), srv(a), uav(a), normal, 1.f));
+    // Reuse B only after its final read has been recorded on this queue.
+    ASSERT_TRUE(pipeline.crossfade(gpu_.context(), srv(src), srv(base), uav(b),
+                                   .5f, {0,0,kWidth,kHeight}, .5f, 1.f));
+    RefCntAutoPtr<IFence> completion;
+    FenceDesc desc;
+    desc.Name = "Resident blend completion";
+    gpu_.device()->CreateFence(desc, &completion);
+    ASSERT_NE(completion, nullptr);
+    gpu_.context()->EnqueueSignal(completion, 1);
+    gpu_.context()->Flush();
+    // Only the test polls for completion, once for the entire chain.
+    const auto deadline = std::chrono::steady_clock::now() + std::chrono::seconds(10);
+    while (completion->GetCompletedValue() < 1) {
+        ASSERT_TRUE(std::chrono::steady_clock::now() < deadline);
+        std::this_thread::yield();
+    }
+    ASSERT_TRUE(readbackRgba32f(gpu_, a, pixels));
+    for (unsigned y = 0; y < kHeight; ++y) {
+        for (unsigned x = 0; x < kWidth; ++x) {
+            const float alpha = x >= 1 && x < 8 && y >= 2 && y < 7 ? .578125f : .25f;
+            const auto i = 4 * (y * kWidth + x);
+            EXPECT_EQ(pixels[i], 2 * alpha);
+            EXPECT_EQ(pixels[i+1], -.5f * alpha);
+            EXPECT_EQ(pixels[i+2], .25f * alpha);
+            EXPECT_EQ(pixels[i+3], alpha);
+        }
+    }
+    ASSERT_TRUE(readbackRgba32f(gpu_, b, pixels));
+    for (unsigned i = 0; i < kPixelCount; ++i) {
+        EXPECT_EQ(pixels[4*i], 2.f);
+        EXPECT_EQ(pixels[4*i+1], -.5f);
+        EXPECT_EQ(pixels[4*i+2], .25f);
+        EXPECT_EQ(pixels[4*i+3], .125f);
+    }
+}
+
 TEST_F(PostProcessPassGpuContractTest, UploadedLutTransformsPixelsAndRejectsMissingTransform)
 {
     ArtifactCore::GpuContext context(gpu_.device(), gpu_.context());
@@ -225,10 +389,6 @@ TEST_F(PostProcessPassGpuContractTest, UploadedLutTransformsPixelsAndRejectsMiss
     EXPECT_FALSE(postProcess.apply(
         gpu_.context(), inputSrv, outputUav, kWidth, kHeight));
 
-    constexpr std::array<float, 24> invertRgbLut{
-        1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     postProcess.updateFromColorLUT(invertRgbLut.data(), 2);
     ASSERT_TRUE(postProcess.hasActiveLUT());
     ASSERT_TRUE(postProcess.apply(
@@ -332,10 +492,6 @@ TEST_F(PostProcessPassGpuContractTest, LutRejectsMismatchedOutputDimensionsWitho
     auto* outputUav = outputTexture->GetDefaultView(TEXTURE_VIEW_UNORDERED_ACCESS);
     ASSERT_NE(inputSrv, nullptr);
     ASSERT_NE(outputUav, nullptr);
-    constexpr std::array<float, 24> invertRgbLut{
-        1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     postProcess.updateFromColorLUT(invertRgbLut.data(), 2);
     ASSERT_TRUE(postProcess.hasActiveLUT());
 
@@ -1742,10 +1898,6 @@ TEST_F(PostProcessPassGpuContractTest, Lut3dShaderHotReloadSwapsAndKeepsLastGood
     ASSERT_NE(inputSrv, nullptr);
     ASSERT_NE(outputUav, nullptr);
 
-    constexpr std::array<float, 24> invertRgbLut{
-        1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     postProcess.updateFromColorLUT(invertRgbLut.data(), 2);
     ASSERT_TRUE(postProcess.hasActiveLUT());
 
@@ -1845,10 +1997,6 @@ TEST_F(PostProcessPassGpuContractTest, Lut3dShaderHotReloadCommandChannelDrivesR
     ASSERT_NE(inputSrv, nullptr);
     ASSERT_NE(outputUav, nullptr);
 
-    constexpr std::array<float, 24> invertRgbLut{
-        1.0f, 1.0f, 1.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        1.0f, 1.0f, 0.0f, 0.0f, 1.0f, 1.0f, 1.0f, 0.0f,
-        0.0f, 1.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f, 0.0f};
     postProcess.updateFromColorLUT(invertRgbLut.data(), 2);
     ASSERT_TRUE(postProcess.hasActiveLUT());
 
@@ -2265,6 +2413,15 @@ TEST_F(PostProcessPassGpuContractTest,
         return pixel;
     };
 
+    const auto checkSharedLineShaders = [&]() {
+        const auto line = shaders.lineShaders();
+        const auto thick = shaders.thickLineShaders();
+        ASSERT_NE(line.VS, nullptr);
+        ASSERT_NE(line.PS, nullptr);
+        EXPECT_EQ(line.VS, thick.VS);
+        EXPECT_EQ(line.PS, thick.PS);
+    };
+    checkSharedLineShaders();
     const auto lineBefore = shaders.linePsoAndSrb().pPSO;
     const auto thickBefore = shaders.thickLinePsoAndSrb().pPSO;
     const auto triangleBefore = shaders.solidTrianglePsoAndSrb().pPSO;
@@ -2291,6 +2448,7 @@ TEST_F(PostProcessPassGpuContractTest,
     EXPECT_GT(shaders.pipelineGeneration(), generationBefore);
     EXPECT_NE(shaders.linePsoAndSrb().pPSO, lineBefore);
     EXPECT_NE(shaders.thickLinePsoAndSrb().pPSO, thickBefore);
+    checkSharedLineShaders();
     EXPECT_NE(shaders.solidTrianglePsoAndSrb().pPSO, triangleBefore);
     EXPECT_NE(shaders.gizmo3DPsoAndSrb().pPSO, gizmoBefore);
     EXPECT_NE(shaders.gizmo3DTrianglePsoAndSrb().pPSO, gizmoTriangleBefore);
@@ -2559,6 +2717,9 @@ TEST_F(PostProcessPassGpuContractTest,
     const auto solidTransformBefore = shaders.solidRectTransformPsoAndSrb().pPSO;
     const auto gradientBefore = shaders.gradientRectPsoAndSrb().pPSO;
     const auto outlineBefore = shaders.outlinePsoAndSrb().pPSO;
+    ASSERT_NE(outlineBefore, nullptr);
+    EXPECT_EQ(shaders.outlinePsoAndSrb().pPSO, outlineBefore);
+    EXPECT_EQ(shaders.spriteSampler().RawPtr(), shaders.glyphAtlasSampler().RawPtr());
     const auto checkerBefore = shaders.checkerboardPsoAndSrb().pPSO;
     const auto gridBefore = shaders.gridPsoAndSrb().pPSO;
     const auto batchBefore = shaders.batchSolidRectPsoAndSrb().pPSO;

@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -72,7 +73,7 @@ TEST(ChromaticGlowEffectContractTest, ThresholdAboveEveryPixelPreservesImage)
     const float* outputPixels = output.image().rgba32fData();
     ASSERT_NE(outputPixels, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_NEAR(outputPixels[channel], pixels[channel], 1.0e-6f)
+        EXPECT_NEAR(effect_test::rgbaChannel(outputPixels, channel), pixels[channel], 1.0e-6f)
             << "channel=" << channel;
     }
 }
@@ -108,5 +109,3 @@ TEST(ChromaticGlowEffectContractTest, ZeroIntensityPreservesBrightInputExactly)
             << "channel=" << channel;
     }
 }
-
-\n

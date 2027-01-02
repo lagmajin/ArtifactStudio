@@ -17,19 +17,44 @@ artifact_add_standalone_module_interface(AudioHighLowPassModuleInterfaces
         "${ARTIFACT_CORE_ROOT}/include/Audio/AudioEffect.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactArray.ixx"
         "${ARTIFACT_CORE_ROOT}/include/Core/ArtifactString.ixx"
-        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioHighLowPass.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Container/ContainerDebug.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Container/ContainerDebugRegistry.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Container/NamedVector.ixx"
+        "${ARTIFACT_CORE_ROOT}/include/Audio/AudioFiltersEffects.ixx"
     INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
     LINK_LIBS Qt6::Core
 )
 
+# The unified Audio.Effect.Filters module declares every filter effect class,
+# so its interface object references all of their vtables. Link the whole
+# group's implementation units even though the test targets HighLowPass.
+set(_audio_filters_implementation_sources
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioBassTreble.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioDCBlocker.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioHighLowPass.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioParametricEQ.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioSpectrum.cpp"
+    "${ARTIFACT_CORE_ROOT}/src/Audio/AudioTone.cpp"
+)
+
 artifact_add_standalone_module_implementation(AudioHighLowPassUnderTest
-    SOURCES "${ARTIFACT_CORE_ROOT}/src/Audio/AudioHighLowPass.cpp"
+    SOURCES ${_audio_filters_implementation_sources}
     LINK_LIBS AudioHighLowPassModuleInterfaces Qt6::Core
-    INCLUDE_DIRS "${ARTIFACT_CORE_ROOT}/include"
+    # include/Audio resolves the sources' relative "../Define/DllExportMacro.hpp"
+    # to the real include/Define/DllExportMacro.hpp.
+    INCLUDE_DIRS
+        "${ARTIFACT_CORE_ROOT}/include"
+        "${ARTIFACT_CORE_ROOT}/include/Audio"
 )
 
 if(MSVC)
     add_dependencies(AudioHighLowPassUnderTest AudioHighLowPassModuleInterfaces)
+    if(CMAKE_GENERATOR MATCHES "^Ninja")
+        # The helper disables module scanning on implementation sources;
+        # re-enable it so Ninja dyndep supplies the Audio.Effect.Filters BMI.
+        set_source_files_properties(${_audio_filters_implementation_sources}
+            PROPERTIES CXX_SCAN_FOR_MODULES ON)
+    endif()
 endif()
 
 artifact_add_standalone_gtest(ArtifactCoreAudioHighLowPassStandaloneTest

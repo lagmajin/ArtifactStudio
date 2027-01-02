@@ -9,6 +9,7 @@
 import Audio.Bus;
 import Audio.Effect;
 import Audio.Mixer;
+import Audio.Panner;
 import Audio.Segment;
 import Core.ArtifactString;
 import Memory.SharedPtr;
@@ -16,6 +17,18 @@ import Memory.SharedPtr;
 using namespace ArtifactCore;
 
 namespace {
+// Keep centre gain at unity when checking routing, send levels and latency.
+// Equal-power panning would also scale each stage by sqrt(1/2).
+// Leave headroom for summed signals before the bus soft clipper at 0.9.
+constexpr float kRoutingInput = 0.25f;
+
+void useUnityCentreGain(AudioMixer& mixer)
+{
+    for (const auto& bus : mixer.getAllBuses()) {
+        bus->setPanningMode(PanningMode::StereoBalance);
+    }
+}
+
 class ReportedLatencyEffect final : public AudioEffect {
 public:
     explicit ReportedLatencyEffect(const qint64 latency) : latency_(latency) {}
@@ -59,6 +72,23 @@ AudioSegment makeStereoInput(const float value, const int frames = 4)
 }
 }
 
+TEST(AudioMixerRoutingTest, DefaultEqualPowerCentreGainAppliesAtSourceAndMaster)
+{
+    AudioMixer mixer;
+    const auto source = mixer.createBus(String("Source"));
+    ASSERT_TRUE(source);
+    source->clearInput(4, 48000);
+    source->addInput(makeStereoInput(1.0f));
+    auto output = makeStereoInput(0.0f);
+    mixer.process(output);
+
+    ASSERT_EQ(output.channelCount(), 2);
+    ASSERT_EQ(output.frameCount(), 4);
+    for (const auto& channel : output.channelData) {
+        for (float sample : channel) EXPECT_NEAR(sample, 0.5f, 0.00001f);
+    }
+}
+
 TEST(AudioMixerRoutingTest, PreFaderSendUsesSignalBeforeBusFader)
 {
     AudioMixer mixer;
@@ -75,6 +105,7 @@ TEST(AudioMixerRoutingTest, PreFaderSendUsesSignalBeforeBusFader)
               AudioRoutingResult::Applied);
 
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(target->getSideChainBuffer().channelCount(), 2);
@@ -91,11 +122,13 @@ TEST(AudioMixerRoutingTest, PostFaderSendUsesSignalAfterBusFader)
 
     source->setVolume(-6.0206f);
     source->clearInput(4, 48000);
+    target->clearInput(4, 48000);
     source->addInput(makeStereoInput(1.0f));
     ASSERT_EQ(mixer.addSideChainSend(source, target, 1.0f),
               AudioRoutingResult::Applied);
 
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(target->getSideChainBuffer().channelCount(), 2);
@@ -125,6 +158,7 @@ TEST(AudioMixerRoutingTest, MixedPreAndPostFaderSendsAccumulateIndependently)
               AudioRoutingResult::Applied);
 
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     const auto& sidechain = target->getSideChainBuffer();
@@ -169,6 +203,7 @@ TEST(AudioMixerRoutingTest, SurroundSidechainDownmixesAndTruncatesToTargetBlock)
               AudioRoutingResult::Applied);
 
     AudioSegment output = makeStereoInput(0.0f, 4);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     const auto& sidechain = target->getSideChainBuffer();
@@ -214,6 +249,7 @@ TEST(AudioMixerRoutingTest, SameLayoutMalformedInputIsSanitizedAndTruncatedSafel
     source->addInput(malformed);
 
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     const AudioSegment& mixed = source->getOutputBuffer();
@@ -257,15 +293,16 @@ TEST(AudioMixerRoutingTest, PrimaryPathsAlignAcrossBlockBoundaries)
 
     auto shortInput = makeStereoInput(0.0f);
     auto longInput = makeStereoInput(0.0f);
-    shortInput.channelData[0][3] = 1.0f;
-    shortInput.channelData[1][3] = 1.0f;
-    longInput.channelData[0][3] = 1.0f;
-    longInput.channelData[1][3] = 1.0f;
+    shortInput.channelData[0][3] = kRoutingInput;
+    shortInput.channelData[1][3] = kRoutingInput;
+    longInput.channelData[0][3] = kRoutingInput;
+    longInput.channelData[1][3] = kRoutingInput;
     shortPath->clearInput(4, 48000);
     longPath->clearInput(4, 48000);
     shortPath->addInput(shortInput);
     longPath->addInput(longInput);
     AudioSegment firstBlock = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(firstBlock);
     for (const auto& channel : firstBlock.channelData) {
         for (const float sample : channel) EXPECT_FLOAT_EQ(sample, 0.0f);
@@ -286,7 +323,7 @@ TEST(AudioMixerRoutingTest, PrimaryPathsAlignAcrossBlockBoundaries)
     mixer.process(thirdBlock);
     for (const auto& channel : thirdBlock.channelData) {
         ASSERT_EQ(channel.size(), 4);
-        EXPECT_NEAR(channel[0], 2.0f, 1.0e-5f);
+        EXPECT_NEAR(channel[0] / kRoutingInput, 2.0f, 1.0e-5f);
         EXPECT_FLOAT_EQ(channel[1], 0.0f);
         EXPECT_FLOAT_EQ(channel[2], 0.0f);
         EXPECT_FLOAT_EQ(channel[3], 0.0f);
@@ -318,6 +355,7 @@ TEST(AudioMixerRoutingTest, BecomingAGroupClearsStaleSourceLatencyCompensation)
     compensatedSource->addInput(impulse);
 
     AudioSegment firstBlock = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(firstBlock);
     for (const auto& channel : firstBlock.channelData) {
         for (const float sample : channel) EXPECT_FLOAT_EQ(sample, 0.0f);
@@ -359,12 +397,13 @@ TEST(AudioMixerRoutingTest, InvalidSidechainAmountLeavesExistingSendUnchanged)
 
     source->clearInput(4, 48000);
     target->clearInput(4, 48000);
-    source->addInput(makeStereoInput(1.0f));
+    source->addInput(makeStereoInput(kRoutingInput));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(target->getSideChainBuffer().channelCount(), 2);
-    EXPECT_NEAR(target->getSideChainBuffer().channelData[0][0], 0.25f, 0.001f);
+    EXPECT_NEAR(target->getSideChainBuffer().channelData[0][0] / kRoutingInput, 0.25f, 0.001f);
 }
 
 TEST(AudioMixerRoutingTest, FiniteSidechainAmountsClampToUnitInterval)
@@ -379,17 +418,18 @@ TEST(AudioMixerRoutingTest, FiniteSidechainAmountsClampToUnitInterval)
 
     source->clearInput(4, 48000);
     target->clearInput(4, 48000);
-    source->addInput(makeStereoInput(1.0f));
+    source->addInput(makeStereoInput(kRoutingInput));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
     ASSERT_EQ(target->getSideChainBuffer().channelCount(), 2);
-    EXPECT_NEAR(target->getSideChainBuffer().channelData[0][0], 1.0f, 0.001f);
+    EXPECT_NEAR(target->getSideChainBuffer().channelData[0][0] / kRoutingInput, 1.0f, 0.001f);
 
     EXPECT_EQ(mixer.addSideChainSend(source, target, -0.5f),
               AudioRoutingResult::Applied);
     source->clearInput(4, 48000);
     target->clearInput(4, 48000);
-    source->addInput(makeStereoInput(1.0f));
+    source->addInput(makeStereoInput(kRoutingInput));
     output = makeStereoInput(0.0f);
     mixer.process(output);
     ASSERT_EQ(target->getSideChainBuffer().channelCount(), 2);
@@ -424,12 +464,13 @@ TEST(AudioMixerRoutingTest, LegacySidechainSourceMigratesToActiveSend)
     ASSERT_TRUE(restoredTarget);
     restoredSource->clearInput(4, 48000);
     restoredTarget->clearInput(4, 48000);
-    restoredSource->addInput(makeStereoInput(1.0f));
+    restoredSource->addInput(makeStereoInput(kRoutingInput));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(restored);
     restored.process(output);
 
     ASSERT_EQ(restoredTarget->getSideChainBuffer().channelCount(), 2);
-    EXPECT_NEAR(restoredTarget->getSideChainBuffer().channelData[0][0], 1.0f, 0.001f);
+    EXPECT_NEAR(restoredTarget->getSideChainBuffer().channelData[0][0] / kRoutingInput, 1.0f, 0.001f);
 }
 
 TEST(AudioMixerRoutingTest, PreFaderSendModeSurvivesSerialization)
@@ -453,6 +494,7 @@ TEST(AudioMixerRoutingTest, PreFaderSendModeSurvivesSerialization)
     restoredTarget->clearInput(4, 48000);
     restoredSource->addInput(makeStereoInput(1.0f));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(restored);
     restored.process(output);
 
     ASSERT_EQ(restoredTarget->getSideChainBuffer().channelCount(), 2);
@@ -572,6 +614,7 @@ TEST(AudioMixerRoutingTest, VcaVolumeControlsMemberOutput)
     member->clearInput(4, 48000);
     member->addInput(makeStereoInput(1.0f));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(output.channelCount(), 2);
@@ -595,6 +638,7 @@ TEST(AudioMixerRoutingTest, MultipleVcasMultiplyMemberGain)
     member->clearInput(4, 48000);
     member->addInput(makeStereoInput(1.0f));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(output.channelCount(), 2);
@@ -618,6 +662,7 @@ TEST(AudioMixerRoutingTest, ReassigningSameVcaMemberDoesNotDuplicateItsGain)
     member->clearInput(4, 48000);
     member->addInput(makeStereoInput(1.0f));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(output.channelCount(), 2);
@@ -639,12 +684,13 @@ TEST(AudioMixerRoutingTest, RemovingVcaMembershipStopsApplyingItsGain)
     EXPECT_TRUE(mixer.getVcaMembers(vca).empty());
 
     member->clearInput(4, 48000);
-    member->addInput(makeStereoInput(1.0f));
+    member->addInput(makeStereoInput(kRoutingInput));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(output.channelCount(), 2);
-    EXPECT_NEAR(output.channelData[0][0], 1.0f, 0.001f);
+    EXPECT_NEAR(output.channelData[0][0] / kRoutingInput, 1.0f, 0.001f);
 }
 
 TEST(AudioMixerRoutingTest,
@@ -693,19 +739,20 @@ TEST(AudioMixerRoutingTest,
     source->clearInput(4, 48000);
     child->clearInput(4, 48000);
     survivor->clearInput(4, 48000);
-    source->addInput(makeStereoInput(1.0f));
-    child->addInput(makeStereoInput(2.0f));
+    source->addInput(makeStereoInput(kRoutingInput));
+    child->addInput(makeStereoInput(2.0f * kRoutingInput));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(output.channelCount(), 2);
     ASSERT_EQ(output.frameCount(), 4);
     for (const auto& channel : output.channelData) {
         for (const float sample : channel)
-            EXPECT_NEAR(sample, 3.0f, 0.001f);
+            EXPECT_NEAR(sample / kRoutingInput, 3.0f, 0.001f);
     }
     ASSERT_EQ(survivor->getSideChainBuffer().channelCount(), 2);
-    EXPECT_NEAR(survivor->getSideChainBuffer().channelData[0][0],
+    EXPECT_NEAR(survivor->getSideChainBuffer().channelData[0][0] / kRoutingInput,
                 0.25f, 0.001f);
 }
 
@@ -727,16 +774,17 @@ TEST(AudioMixerRoutingTest, SoloedGroupKeepsItsChildrenAndMutesSiblingRoutes)
 
     child->clearInput(4, 48000);
     sibling->clearInput(4, 48000);
-    child->addInput(makeStereoInput(1.0f));
-    sibling->addInput(makeStereoInput(2.0f));
+    child->addInput(makeStereoInput(kRoutingInput));
+    sibling->addInput(makeStereoInput(2.0f * kRoutingInput));
     AudioSegment output = makeStereoInput(0.0f);
+    useUnityCentreGain(mixer);
     mixer.process(output);
 
     ASSERT_EQ(output.channelCount(), 2);
     ASSERT_EQ(output.frameCount(), 4);
     for (const auto& channel : output.channelData) {
         for (const float sample : channel) {
-            EXPECT_NEAR(sample, 1.0f, 0.001f);
+            EXPECT_NEAR(sample / kRoutingInput, 1.0f, 0.001f);
         }
     }
 }

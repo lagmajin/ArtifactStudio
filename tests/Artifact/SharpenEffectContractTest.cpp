@@ -5,7 +5,7 @@
 #include <limits>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Sharpen;
+import Artifact.Effect.Rasterizer.Filters;
 import FloatRGBA;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;

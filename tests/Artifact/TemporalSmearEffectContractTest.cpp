@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -10,7 +11,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.TemporalSmear;
+import Artifact.Effect.Rasterizer.TemporalHistory;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -57,7 +58,7 @@ void expectPixelsEqual(
     const float* actual = image.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < expected.size(); ++channel) {
-        EXPECT_FLOAT_EQ(actual[channel], expected[channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, channel), expected[channel]);
     }
 }
 

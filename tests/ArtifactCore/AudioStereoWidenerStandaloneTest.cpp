@@ -8,7 +8,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.StereoWidener;
+import Audio.Effect.Spatial;
 import Audio.Segment;
 import Core.ArtifactString;
 import Core.ArtifactString;

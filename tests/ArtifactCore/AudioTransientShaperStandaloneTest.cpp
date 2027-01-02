@@ -9,7 +9,7 @@
 #include <limits>
 #include <utility>
 
-import Audio.Effect.TransientShaper;
+import Audio.Effect.Dynamics;
 import Audio.Segment;
 import Core.ArtifactString;
 

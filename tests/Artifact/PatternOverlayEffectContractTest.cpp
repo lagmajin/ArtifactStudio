@@ -8,7 +8,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import FillEffect;
+import Artifact.Effect.ColorCorrection.Tonal;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import Utils.String.UniString;

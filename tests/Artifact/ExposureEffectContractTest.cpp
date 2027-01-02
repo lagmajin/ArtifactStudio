@@ -8,7 +8,7 @@
 #include <limits>
 
 import Artifact.Render.PointwiseEffectFusion;
-import ExposureEffect;
+import Artifact.Effect.ColorCorrection.Channels;
 import FloatRGBA;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;

@@ -6,7 +6,7 @@
 #include <limits>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Edge;
+import Artifact.Effect.Rasterizer.Contextual;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -118,4 +118,3 @@ TEST(RimLightEffectContractTest, SettingsNormalizeAnglesAndClampRanges)
     EXPECT_FLOAT_EQ(effect.intensity(), 1.5f);
     EXPECT_FLOAT_EQ(effect.mix(), 1.0f);
 }
-\n

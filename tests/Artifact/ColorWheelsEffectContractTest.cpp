@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <QVariant>
@@ -9,28 +10,17 @@
 
 import FloatRGBA;
 import Artifact.Effect.Abstract;
-import BrightnessEffect;
-import ChannelMixerEffect;
-import ColoramaEffect;
-import ColorBalanceEffect;
-import ColorWheelsEffect;
-import CurvesEffect;
-import FillEffect;
-import GradientRampEffect;
-import GrayscaleEffect;
-import HueAndSaturation;
+import ColorCollection.ColorGrading;
+import Artifact.Effect.ColorCorrection.Channels;
+import Artifact.Effect.ColorCorrection.Palette;
+import Artifact.Effect.ColorCorrection.Grading;
+import Artifact.Effect.ColorCorrection.Tonal;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import ImageProcessing.ColorTransform.Colorama;
 import ImageProcessing.ColorTransform.SelectiveColor;
-import InvertEffect;
-import LevelsEffect;
 import Math.Vec;
-import PhotoFilterEffect;
 import Artifact.Render.PointwiseEffectFusion;
-import SelectiveColorEffect;
-import ShadowHighlightEffect;
-import TritoneEffect;
 import Utils.String.UniString;
 import Graphics.SurfaceColorContract;
 
@@ -78,7 +68,7 @@ TEST(ColorWheelsEffectContractTest, ColorWheelsGammaGradesStraightRgbAndRestores
 
     expectPixelNear(output, 0, 0, FloatRGBA(0.25f, 0.25f, 0.375f, 0.5f),
                     2e-5f);
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
     expectPixelNear(source, 0, 0, FloatRGBA(0.125f, 0.25f, 0.375f, 0.5f));
 }
 
@@ -101,11 +91,11 @@ TEST(ColorWheelsEffectContractTest, DefaultWheelsPreservePremultipliedImageAndDe
     const float* actual = output.image().rgba32fData();
     ASSERT_NE(actual, nullptr);
     for (std::size_t channel = 0; channel < pixels.size(); ++channel) {
-        EXPECT_FLOAT_EQ(actual[channel], pixels[channel])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(actual, channel), pixels[channel])
             << "channel=" << channel;
     }
-    EXPECT_EQ(output.image().colorDescriptor(), descriptor);
-    EXPECT_EQ(source.image().colorDescriptor(), descriptor);
+    EXPECT_EQ(output.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
+    EXPECT_EQ(source.image().colorDescriptor(), effect_test::storedDescriptor(descriptor));
 }
 
 TEST(ColorWheelsEffectContractTest, OffsetGammaGainModelAppliesOffsetAndPreservesAlpha)

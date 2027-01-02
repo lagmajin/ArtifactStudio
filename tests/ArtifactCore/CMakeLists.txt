@@ -564,11 +564,6 @@ artifact_add_test(ArtifactCoreViewportTransformerContractTest
     LIBS
         ArtifactCore
 )
-target_include_directories(ArtifactCoreViewportTransformerContractTest PRIVATE
-    "${CMAKE_SOURCE_DIR}/libs/DiligentEngine"
-    "${CMAKE_SOURCE_DIR}/libs/DiligentEngine/DiligentCore/Common/interface"
-    "${CMAKE_SOURCE_DIR}/libs/DiligentEngine/DiligentCore/Primitives/interface"
-)
 set_tests_properties(ArtifactCoreViewportTransformerContractTest PROPERTIES
     LABELS "viewport;transform;coordinates;cpu;contract"
 )
@@ -624,11 +619,6 @@ artifact_add_test(ArtifactCoreTransformAnchorContractTest
     LIBS
         ArtifactCore
         ArtifactCoreShape
-)
-target_include_directories(ArtifactCoreTransformAnchorContractTest PRIVATE
-    "${CMAKE_SOURCE_DIR}/libs/DiligentEngine"
-    "${CMAKE_SOURCE_DIR}/libs/DiligentEngine/DiligentCore/Common/interface"
-    "${CMAKE_SOURCE_DIR}/libs/DiligentEngine/DiligentCore/Primitives/interface"
 )
 target_compile_definitions(ArtifactCoreTransformAnchorContractTest PRIVATE
     "ARTIFACT_TRANSFORM_ANCHOR_BASELINE_DIR=\"${CMAKE_CURRENT_SOURCE_DIR}/baselines/transform-anchor\""
@@ -2097,6 +2087,9 @@ artifact_add_test(ArtifactCoreMeshGeometryTest
         ArtifactCore
     GROUP ArtifactCoreContractTests
 )
+if(ARTIFACT_CORE_D_MAT4 AND TARGET ArtifactCoreMeshGeometryTest)
+    target_compile_definitions(ArtifactCoreMeshGeometryTest PRIVATE ARTIFACT_D_MAT4=1)
+endif()
 artifact_add_test(ArtifactCoreMeshLodContractTest
     SOURCES
         MeshLodContractTest.cpp
@@ -2667,6 +2660,50 @@ if(WIN32 AND LDC2_EXECUTABLE)
     )
     set_tests_properties(ArtifactCoreDSlabFrameInteropContractTest PROPERTIES
         LABELS "dslab;interop;c-abi;cpu;contract;core"
+        TIMEOUT 120
+    )
+endif()
+
+if(ARTIFACT_CORE_D_CHANNEL_MIXER)
+    artifact_add_test(ArtifactCoreDChannelMixerContractTest
+        SOURCES ChannelMixerKernelContractTest.cpp
+        LIBS ArtifactCore
+    )
+    set_tests_properties(ArtifactCoreDChannelMixerContractTest PROPERTIES
+        LABELS "dslab;interop;color;contract;core"
+        TIMEOUT 120
+    )
+endif()
+
+if(ARTIFACT_CORE_D_COLOR_BALANCE)
+    artifact_add_test(ArtifactCoreDColorBalanceContractTest
+        SOURCES ColorBalanceKernelContractTest.cpp
+        LIBS ArtifactCore
+    )
+    set_tests_properties(ArtifactCoreDColorBalanceContractTest PROPERTIES
+        LABELS "dslab;interop;color;contract;core"
+        TIMEOUT 120
+    )
+endif()
+
+if(ARTIFACT_CORE_D_TRITONE)
+    artifact_add_test(ArtifactCoreDTritoneContractTest
+        SOURCES TritoneKernelContractTest.cpp
+        LIBS ArtifactCore
+    )
+    set_tests_properties(ArtifactCoreDTritoneContractTest PROPERTIES
+        LABELS "dslab;interop;color;contract;core"
+        TIMEOUT 120
+    )
+endif()
+
+if(ARTIFACT_CORE_D_SOLID_FILL)
+    artifact_add_test(ArtifactCoreDSolidFillContractTest
+        SOURCES SolidFillKernelContractTest.cpp
+        LIBS ArtifactCore
+    )
+    set_tests_properties(ArtifactCoreDSolidFillContractTest PROPERTIES
+        LABELS "dslab;interop;color;contract;core"
         TIMEOUT 120
     )
 endif()

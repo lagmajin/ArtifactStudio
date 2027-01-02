@@ -4,7 +4,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Keying.ChromaKey;
-import Artifact.Effect.Rasterizer.Edge;
+import Artifact.Effect.Rasterizer.Contextual;
 import FloatRGBA;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;

@@ -13,7 +13,7 @@ import Artifact.Effect.Abstract;
 import FloatRGBA;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
-import PosterizeEffect;
+import Artifact.Effect.ColorCorrection.Tonal;
 
 using namespace Artifact;
 using namespace ArtifactCore;

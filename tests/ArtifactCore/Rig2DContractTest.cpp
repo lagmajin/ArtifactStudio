@@ -5,6 +5,9 @@
 #include <QJsonValue>
 #include <QString>
 #include <QVariant>
+#include <QList>
+#include <QMatrix4x4>
+#include <QVector4D>
 #include <QVector2D>
 
 #include <cmath>
@@ -448,4 +451,24 @@ TEST(Rig2DContractTest, SkinMeshJsonSanitizesWeightsAndDropsInvalidTriangleIndic
     EXPECT_EQ(mesh.vertices()[2].boneIndices[0], -1);
     ASSERT_EQ(mesh.restPositions().size(), 3u);
     EXPECT_EQ(mesh.restPositions()[2], QVector2D(5.0f, 6.0f));
+}
+
+TEST(Rig2DContractTest, SolversUpdateTheVisibleTipOfAUnitChain)
+{
+    for (int solver = 0; solver < 3; ++solver) {
+        SCOPED_TRACE(solver);
+        Rig2D rig;
+        auto* root = rig.addBone(QStringLiteral("root"));
+        auto* elbow = rig.addBone(QStringLiteral("elbow"), root);
+        auto* tip = rig.addBone(QStringLiteral("tip"), elbow);
+        root->setLocalTransform(transformAt(0,0));
+        elbow->setLocalTransform(transformAt(1,0));
+        tip->setLocalTransform(transformAt(1,0));
+        rig.update();
+        const QVector2D goal(1,1), pole(0,1);
+        if (solver == 0) rig.solveTwoBoneIK(root,elbow,tip,goal,&pole);
+        if (solver == 1) rig.solveCCDIK(tip,goal,20,1e-4f);
+        if (solver == 2) rig.solveFABRIK({root,elbow,tip},goal,20,1e-4f);
+        expectVectorNear(tip->globalMatrix().column(3).toVector2D(),1,1);
+    }
 }

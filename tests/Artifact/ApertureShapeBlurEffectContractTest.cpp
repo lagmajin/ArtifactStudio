@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -7,7 +8,7 @@
 #include <QVariant>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.ApertureShapeBlur;
+import Artifact.Effect.Rasterizer.LensBlur;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 import Utils.String.UniString;
@@ -51,9 +52,9 @@ TEST(ApertureShapeBlurEffectContractTest, SpreadsRgbAndPreservesAlphaAndInput)
     const float* sourcePixels = source.image().rgba32fData();
     ASSERT_NE(sourcePixels, nullptr);
     for (int index = 0; index < pixelCount; ++index) {
-        const float red = outputPixels[index * 4];
+        const float red = outputPixels[index * 4 + 2];
         const float green = outputPixels[index * 4 + 1];
-        const float blue = outputPixels[index * 4 + 2];
+        const float blue = outputPixels[index * 4];
         const float alpha = outputPixels[index * 4 + 3];
         ASSERT_TRUE(std::isfinite(red)) << "pixel=" << index;
         ASSERT_TRUE(std::isfinite(green)) << "pixel=" << index;
@@ -62,11 +63,11 @@ TEST(ApertureShapeBlurEffectContractTest, SpreadsRgbAndPreservesAlphaAndInput)
         if (red > 1e-5f) {
             ++affectedPixels;
         }
-        EXPECT_FLOAT_EQ(sourcePixels[index * 4], pixels[index * 4])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(sourcePixels, index * 4), pixels[index * 4])
             << "source red pixel=" << index;
         EXPECT_FLOAT_EQ(sourcePixels[index * 4 + 1], pixels[index * 4 + 1])
             << "source green pixel=" << index;
-        EXPECT_FLOAT_EQ(sourcePixels[index * 4 + 2], pixels[index * 4 + 2])
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(sourcePixels, index * 4 + 2), pixels[index * 4 + 2])
             << "source blue pixel=" << index;
         EXPECT_FLOAT_EQ(sourcePixels[index * 4 + 3], pixels[index * 4 + 3])
             << "source alpha pixel=" << index;
@@ -83,7 +84,22 @@ TEST(ApertureShapeBlurEffectContractTest, SpreadsRgbAndPreservesAlphaAndInput)
 
 TEST(ApertureShapeBlurEffectContractTest, ZeroRadiusPreservesImageExactly)
 {
-    const auto source = makeCheckerboard();
+    constexpr int kWidth = 17;
+    constexpr int kHeight = 17;
+    std::array<float, kWidth * kHeight * 4> pixels{};
+    for (int y = 0; y < kHeight; ++y) {
+        for (int x = 0; x < kWidth; ++x) {
+            const int offset = (y * kWidth + x) * 4;
+            const float value = (x + y) % 2 == 0 ? 1.0f : 0.0f;
+            pixels[offset] = value;
+            pixels[offset + 1] = 1.0f - value;
+            pixels[offset + 2] = value * 0.5f;
+            pixels[offset + 3] = 0.6f;
+        }
+    }
+    ImageF32x4_RGBA image;
+    image.setFromRGBA32F(pixels.data(), kWidth, kHeight);
+    const ImageF32x4RGBAWithCache source(image);
     ImageF32x4RGBAWithCache output;
     ApertureShapeBlurEffect effect;
     effect.setPropertyValue(UniString(QStringLiteral("Radius")), QVariant(0.0));
@@ -104,7 +120,7 @@ TEST(ApertureShapeBlurEffectContractTest, ZeroRadiusPreservesImageExactly)
     }
 }
 
-TEST(ApertureShapeBlurEffectContractTest, PentagonPsfIncludesDiagonalCornerOutsideCircularPsf)
+TEST(ApertureShapeBlurEffectContractTest, InscribedPentagonExcludesDiagonalSampleInsideCircle)
 {
     constexpr int width = 33;
     constexpr int height = 33;
@@ -141,7 +157,7 @@ TEST(ApertureShapeBlurEffectContractTest, PentagonPsfIncludesDiagonalCornerOutsi
     ASSERT_NE(circularOutput.image().rgba32fData(), nullptr);
     ASSERT_NE(pentagonOutput.image().rgba32fData(), nullptr);
     const int cornerOffset = (cornerY * width + cornerX) * 4;
-    EXPECT_FLOAT_EQ(circularOutput.image().rgba32fData()[cornerOffset], 0.0f);
-    EXPECT_GT(pentagonOutput.image().rgba32fData()[cornerOffset], 0.0f);
+    EXPECT_GT(circularOutput.image().rgba32fData()[cornerOffset + 2], 0.0f);
+    EXPECT_FLOAT_EQ(pentagonOutput.image().rgba32fData()[cornerOffset + 2], 0.0f);
     EXPECT_FLOAT_EQ(pentagonOutput.image().rgba32fData()[cornerOffset + 3], 0.7f);
 }

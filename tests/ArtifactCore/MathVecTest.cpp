@@ -2,8 +2,6 @@
 #include <QMatrix4x4>
 #include <QVector2D>
 #include <QVector3D>
-#include <glm/glm.hpp>
-#include <glm/gtc/matrix_transform.hpp>
 
 #include <cmath>
 #include <limits>
@@ -18,17 +16,17 @@ constexpr float kEps = 1e-5f;
 
 }
 
-TEST(MathVecTest, AliasTypesAreGlm)
+TEST(MathVecTest, NativeTypesHavePackedLayout)
 {
-    static_assert(std::is_same_v<vec3, glm::vec3>);
-    static_assert(std::is_same_v<mat4, glm::mat4>);
+    static_assert(sizeof(vec3) == 3 * sizeof(float));
+    static_assert(sizeof(mat4) == 16 * sizeof(float));
 
     vec3 v(1.0f, 2.0f, 3.0f);
     EXPECT_FLOAT_EQ(v.x, 1.0f);
     EXPECT_FLOAT_EQ(v.y, 2.0f);
     EXPECT_FLOAT_EQ(v.z, 3.0f);
 
-    // glm API がそのまま使える
+    // ベクトルの加算
     const vec3 sum = v + vec3(1.0f);
     EXPECT_TRUE(epsilonEqual(sum, vec3(2.0f, 3.0f, 4.0f)));
 }
@@ -41,7 +39,7 @@ TEST(MathVecTest, SafeNormalizeHandlesZeroVector)
 
     // 通常ベクトルは長さ 1
     const vec3 normal = safeNormalize(vec3(3.0f, 0.0f, 4.0f));
-    EXPECT_NEAR(glm::length(normal), 1.0f, kEps);
+    EXPECT_NEAR(std::sqrt(vectorLengthSquared(normal)), 1.0f, kEps);
     EXPECT_TRUE(std::isfinite(normal.x));
     EXPECT_TRUE(std::isfinite(normal.y));
     EXPECT_TRUE(std::isfinite(normal.z));
@@ -60,7 +58,7 @@ TEST(MathVecTest, SafeNormalizeSupportsVec2AndExplicitFallbacks)
     EXPECT_TRUE(epsilonEqual(safeNormalize(zero, fallback), fallback));
 
     const vec2 normal = safeNormalize(vec2(3.0f, 4.0f));
-    EXPECT_NEAR(glm::length(normal), 1.0f, kEps);
+    EXPECT_NEAR(std::sqrt(vectorLengthSquared(normal)), 1.0f, kEps);
     EXPECT_NEAR(normal.x, 0.6f, kEps);
     EXPECT_NEAR(normal.y, 0.8f, kEps);
 }
@@ -120,8 +118,8 @@ TEST(MathVecTest, QVectorRoundTripPreservesComponents)
 
 TEST(MathVecTest, MatrixRoundTripPreservesValues)
 {
-    // glm::translate で非自明行列を作り、Qt 往復で数値一致を確認
-    const mat4 glmMat = glm::translate(mat4(1.0f), vec3(1.0f, 2.0f, 3.0f));
+    // translationMatrix で非自明行列を作り、Qt 往復で数値一致を確認
+    const mat4 glmMat = translationMatrix(vec3(1.0f, 2.0f, 3.0f));
 
     const QMatrix4x4 qtMat = toQMatrix4x4(glmMat);
 

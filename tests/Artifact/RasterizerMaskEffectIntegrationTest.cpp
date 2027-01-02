@@ -13,8 +13,8 @@
 #include <QSize>
 #include <QString>
 
-import Artifact.Effect.Rasterizer.Blur;
-import Artifact.Effect.Rasterizer.DropShadow;
+import Artifact.Effect.Rasterizer.Surface;
+import Artifact.Effect.Rasterizer.Shadows;
 import Artifact.Effect.Context;
 import Artifact.Layer.Abstract;
 import Artifact.Layer.Factory;

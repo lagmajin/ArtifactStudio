@@ -411,6 +411,31 @@ set_tests_properties(ArtifactRenderContextLodContractTest PROPERTIES
     LABELS "render;lod;resolution;cpu;contract"
 )
 
+if(ARTIFACT_D_CANVAS MATCHES "^(dx|vk|both)$")
+    artifact_add_test(ArtifactDCanvasContractTest
+        SOURCES DCanvasContractTest.cpp
+        LIBS ArtifactRender ArtifactCore
+        LABELS render dslab gpu
+        TIMEOUT 90 RUN_SERIAL)
+    set_property(TEST ArtifactDCanvasContractTest APPEND PROPERTY ENVIRONMENT_MODIFICATION
+        "PATH=path_list_prepend:${CMAKE_BINARY_DIR}/WinPixEventRuntime/bin/x64")
+    if(TARGET ArtifactDCanvasVk)
+        target_compile_definitions(ArtifactDCanvasContractTest PRIVATE ARTIFACT_TEST_CANVAS_VK=1)
+    endif()
+    if(ARTIFACT_D_CANVAS STREQUAL "both")
+        target_compile_definitions(ArtifactDCanvasContractTest PRIVATE ARTIFACT_D_CANVAS_BOTH=1)
+        target_link_libraries(ArtifactDCanvasContractTest PRIVATE ArtifactDCanvasVk)
+        set_tests_properties(ArtifactDCanvasContractTest PROPERTIES ENVIRONMENT "ARTIFACT_RENDER_BACKEND=dx12")
+        add_test(NAME ArtifactDCanvasVkContractTest COMMAND ArtifactDCanvasContractTest)
+        get_property(_canvas_env TEST ArtifactDCanvasContractTest PROPERTY ENVIRONMENT_MODIFICATION)
+        set_tests_properties(ArtifactDCanvasVkContractTest PROPERTIES
+            ENVIRONMENT "ARTIFACT_RENDER_BACKEND=vk"
+            ENVIRONMENT_MODIFICATION "${_canvas_env}"
+            LABELS "render;dslab;gpu;vulkan" TIMEOUT 90 RUN_SERIAL TRUE)
+        unset(_canvas_env)
+    endif()
+endif()
+
 artifact_add_test(ArtifactTileGridContractTest
     SOURCES
         TileGridContractTest.cpp
@@ -1920,9 +1945,10 @@ set_tests_properties(ArtifactMosaicEffectContractTest PROPERTIES
         BASE_DIRS
             "${CMAKE_CURRENT_SOURCE_DIR}/../../Artifact/include"
         FILES
-            "${CMAKE_CURRENT_SOURCE_DIR}/../../Artifact/include/Effects/ColorCorrection/LUTEffect.ixx"
+            "${CMAKE_CURRENT_SOURCE_DIR}/../../Artifact/include/Effects/ColorCorrection/DisplayEffects.ixx"
     )
     set_tests_properties(ArtifactImageEffectsContractTests PROPERTIES
+        ENVIRONMENT "ARTIFACT_KEYING_REAL_FIXTURE=${CMAKE_CURRENT_SOURCE_DIR}/fixtures/keying/voa-green-screen-frame-2s.jpg"
         LABELS "effect;image-effect;cpu;contract"
     )
 
@@ -2010,6 +2036,9 @@ if(ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
         LIBS
             ArtifactRender
     )
+    if(ARTIFACT_D_ASYNC_COMPUTE AND ARTIFACT_D_CANVAS MATCHES "^(dx|both)$")
+        target_compile_definitions(ArtifactOfflineRendererContractTest PRIVATE ARTIFACT_D_ASYNC_COMPUTE=1)
+    endif()
     set_tests_properties(ArtifactOfflineRendererContractTest PROPERTIES
         LABELS "renderer;gpu;offline;contract"
         TIMEOUT 180
@@ -2110,6 +2139,13 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
             ArtifactRender
             ArtifactAppRuntime
     )
+    if(D3D12_SUPPORTED AND ARTIFACT_D_CANVAS MATCHES "^(dx|both)$")
+        target_compile_definitions(ArtifactClonerGpuRenderContractTest PRIVATE ARTIFACT_TEST_GRID_DX=1)
+    endif()
+    if(VULKAN_SUPPORTED AND TARGET ArtifactDCanvasVk)
+        target_compile_definitions(ArtifactClonerGpuRenderContractTest PRIVATE ARTIFACT_TEST_GRID_VK=1)
+        target_link_libraries(ArtifactClonerGpuRenderContractTest PRIVATE ArtifactDCanvasVk "${ARTIFACT_CANVAS_VK}")
+    endif()
     if(WIN32)
         find_package(Qt6QOffscreenIntegrationPlugin CONFIG REQUIRED
             PATHS "${Qt6Gui_DIR}" NO_DEFAULT_PATH
@@ -2136,6 +2172,15 @@ if((ARTIFACT_BUILD_TESTS OR ARTIFACT_ENABLE_OFFLINE_RENDER_TEST)
         set_tests_properties(ArtifactClonerGpuRenderContractTest PROPERTIES
             ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:ArtifactClonerGpuRenderContractTest>/platforms;ARTIFACT_RENDER_BACKEND=d3d12"
         )
+    endif()
+
+    if(VULKAN_SUPPORTED AND D3D12_SUPPORTED AND ARTIFACT_D_CANVAS MATCHES "^(dx|both)$")
+        add_test(NAME ArtifactClonerNativeDxContractTest COMMAND ArtifactClonerGpuRenderContractTest
+            --gtest_filter=ClonerGpuRenderContractTest.Native*Sprites*:ClonerGpuRenderContractTest.NativePrimitiveTransfers*)
+        set_tests_properties(ArtifactClonerNativeDxContractTest PROPERTIES
+            LABELS "cloner;renderer;gpu;headless;d3d12;contract"
+            ENVIRONMENT "QT_QPA_PLATFORM=offscreen;QT_QPA_PLATFORM_PLUGIN_PATH=$<TARGET_FILE_DIR:ArtifactClonerGpuRenderContractTest>/platforms;ARTIFACT_RENDER_BACKEND=d3d12"
+            TIMEOUT 90 RUN_SERIAL TRUE)
     endif()
 
     artifact_add_test(ArtifactPyroSmokeLookdevRAndTest

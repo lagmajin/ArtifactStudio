@@ -54,6 +54,13 @@ import Artifact.Service.Playback;
 import Color.Float;
 import Utils.String.UniString;
 
+#ifdef ARTIFACT_D_ASYNC_COMPUTE
+extern "C" unsigned long long dg_view_presents();
+extern "C" unsigned long long dg_depth_clears();
+extern "C" unsigned long long dg_renderer_submissions();
+extern "C" unsigned long long dg_layer_creations();
+#endif
+
 namespace {
 
 struct StressConfig {
@@ -86,6 +93,7 @@ public:
         status_->setTextInteractionFlags(Qt::TextSelectableByMouse);
         layout->addWidget(status_);
         viewport_ = new Artifact::ArtifactCompositionRenderWidget(central);
+        viewport_->setMinimumSize(320,180);
         layout->addWidget(viewport_, 1);
         setCentralWidget(central);
         if (!prepare()) {
@@ -132,6 +140,12 @@ public:
             {QStringLiteral("frame"), playback_ ? playback_->currentFrame().framePosition() : -1},
             {QStringLiteral("droppedFrames"), playback_ ? playback_->droppedFrameCount() : 0},
             {QStringLiteral("observedPresentedFrames"), playback_ ? playback_->observedPresentedFrameCount() : 0},
+#ifdef ARTIFACT_D_ASYNC_COMPUTE
+            {QStringLiteral("nativePresents"), static_cast<qint64>(dg_view_presents())},
+            {QStringLiteral("nativeDepthClears"), static_cast<qint64>(dg_depth_clears())},
+            {QStringLiteral("nativeBlends"), static_cast<qint64>(dg_renderer_submissions())},
+            {QStringLiteral("nativeTargets"), static_cast<qint64>(dg_layer_creations())},
+#endif
             {QStringLiteral("runActive"), runActive_},
             {QStringLiteral("runElapsedMs"), runTimer_.isValid() ? runTimer_.elapsed() : 0},
             {QStringLiteral("frameChangeSamples"), frameAdvances_},
@@ -640,6 +654,12 @@ private:
         previousFrame_ = frame;
         samples_.append(QJsonObject{
             {QStringLiteral("elapsedMs"), now},
+#ifdef ARTIFACT_D_ASYNC_COMPUTE
+            {QStringLiteral("nativePresents"), static_cast<qint64>(dg_view_presents())},
+            {QStringLiteral("nativeDepthClears"), static_cast<qint64>(dg_depth_clears())},
+            {QStringLiteral("nativeBlends"), static_cast<qint64>(dg_renderer_submissions())},
+#endif
+            {QStringLiteral("observedPresentedFrames"), playback_->observedPresentedFrameCount()},
             {QStringLiteral("frame"), frame},
             {QStringLiteral("playing"), playback_->isPlaying()},
             {QStringLiteral("droppedFrames"), playback_->droppedFrameCount()}});
@@ -661,8 +681,20 @@ private:
             killTimer(sampleTimerId_);
             sampleTimerId_ = 0;
         }
-        if (playback_) { playback_->stop(); playback_->waitForStop(); }
         const qint64 elapsed = runTimer_.isValid() ? runTimer_.elapsed() : 0;
+        if (playback_) {
+            playback_->stop();
+            // Allow the existing queued transport updates to run before
+            // comparing the service with the widget. Exclude teardown time.
+            QElapsedTimer settle;
+            settle.start();
+            while ((!playback_->isStopped() || !transportWidgetMatchesService()) &&
+                   settle.elapsed() < 1000) {
+                QCoreApplication::processEvents(QEventLoop::ExcludeUserInputEvents,10);
+                QThread::msleep(1);
+            }
+            playback_->waitForStop();
+        }
         QJsonArray compositionIds;
         for (const auto& composition : compositions_)
             if (composition) compositionIds.append(composition->id().toString());
@@ -716,7 +748,11 @@ private:
 
     void refresh()
     {
-        status_->setText(QString::fromUtf8(QJsonDocument(state()).toJson(QJsonDocument::Indented)));
+        // Full diagnostics stay in the report. A multiline JSON label could
+        // consume the entire layout and leave the swap chain zero pixels high.
+        status_->setText(QStringLiteral("%1 layers   |   %2 fps   |   Frame %3")
+            .arg(config_.layersPerComposition).arg(config_.fps)
+            .arg(playback_ ? playback_->currentFrame().framePosition() : -1));
     }
 
     StressConfig config_;

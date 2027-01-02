@@ -3,9 +3,8 @@
 #include <array>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.Bricks;
-import Artifact.Effect.Rasterizer.LinearWipe;
-import Artifact.Effect.Rasterizer.Stripes;
+import Artifact.Effect.Rasterizer.Patterns;
+import Artifact.Effect.Rasterizer.Filters;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -103,7 +102,8 @@ TEST(PatternAndTransitionEffectsContractTest, LinearWipeReducesAlphaAcrossImageA
     const auto last = output.image().getPixel(3, 0);
     EXPECT_NEAR(first.a(), 0.75f, 1.0e-6f);
     EXPECT_NEAR(middle.a(), 0.375f, 1.0e-6f);
-    EXPECT_NEAR(last.a(), 0.0f, 1.0e-6f);
+    // The last sample is at x / width = 3/4 on the smoothstep ramp.
+    EXPECT_NEAR(last.a(), 0.75f * (1.0f - 0.75f * 0.75f * 1.5f), 1.0e-6f);
     EXPECT_NEAR(middle.r(), 0.8f, 1.0e-6f);
     EXPECT_NEAR(middle.g(), 0.4f, 1.0e-6f);
     EXPECT_NEAR(source.image().getPixel(2, 0).a(), 0.75f, 1.0e-6f);

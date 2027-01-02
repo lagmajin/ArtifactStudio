@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -5,7 +6,7 @@
 #include <limits>
 
 import Artifact.Effect.Abstract;
-import Artifact.Effect.Rasterizer.SlitScan;
+import Artifact.Effect.Rasterizer.TemporalHistory;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -49,13 +50,13 @@ TEST(SlitScanEffectContractTest, AdvancesAutoSlitAndDecaysEarlierSlices)
 
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
-    EXPECT_NEAR(result[0], 0.4f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 0), 0.4f, 1.0e-6f);
     EXPECT_NEAR(result[1], 0.2f, 1.0e-6f);
-    EXPECT_NEAR(result[2], 0.1f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 2), 0.1f, 1.0e-6f);
     EXPECT_FLOAT_EQ(result[3], 0.5f);
-    EXPECT_FLOAT_EQ(result[4], 0.6f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 4), 0.6f);
     EXPECT_FLOAT_EQ(result[5], 0.7f);
-    EXPECT_FLOAT_EQ(result[6], 0.8f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 6), 0.8f);
     EXPECT_FLOAT_EQ(result[7], 1.0f);
     EXPECT_FLOAT_EQ(result[8], 0.0f);
     EXPECT_FLOAT_EQ(result[9], 0.0f);
@@ -90,7 +91,7 @@ TEST(SlitScanEffectContractTest, VerticalDirectionWritesSelectedRowAcrossWidth)
         EXPECT_FLOAT_EQ(result[channel], 0.0f);
     }
     for (std::size_t channel = 0; channel < 12; ++channel) {
-        EXPECT_FLOAT_EQ(result[12 + channel], pixels[12 + channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 12 + channel), pixels[12 + channel]);
     }
 }
 

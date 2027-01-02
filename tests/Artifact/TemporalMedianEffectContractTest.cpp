@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -11,7 +12,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.TemporalMedian;
+import Artifact.Effect.Rasterizer.TemporalHistory;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -93,9 +94,9 @@ TEST(TemporalMedianEffectContractTest, ReplacesEveryChannelWithPastFrameMedian)
               (std::vector<std::int64_t>{-1, -2, -3}));
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
-    EXPECT_FLOAT_EQ(result[0], 0.3f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 0), 0.3f);
     EXPECT_FLOAT_EQ(result[1], 0.5f);
-    EXPECT_FLOAT_EQ(result[2], 0.4f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 2), 0.4f);
     EXPECT_FLOAT_EQ(result[3], 0.3f);
 }
 
@@ -115,9 +116,9 @@ TEST(TemporalMedianEffectContractTest, LogicalRedSelectionBlendsOnlyRedBackingCh
 
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
-    EXPECT_FLOAT_EQ(result[0], 0.9f);
+    EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, 2), 0.6f);
     EXPECT_FLOAT_EQ(result[1], 0.4f);
-    EXPECT_NEAR(result[2], (0.6f + 0.4f) * 0.5f, 1.0e-6f);
+    EXPECT_NEAR(effect_test::rgbaChannel(result, 0), (0.9f + 0.3f) * 0.5f, 1.0e-6f);
     EXPECT_FLOAT_EQ(result[3], 0.7f);
 }
 

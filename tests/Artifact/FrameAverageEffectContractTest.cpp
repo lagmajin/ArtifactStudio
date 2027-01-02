@@ -1,3 +1,4 @@
+#include "EffectPixelAssertions.hpp"
 #include <gtest/gtest.h>
 
 #include <array>
@@ -10,7 +11,7 @@
 
 import Artifact.Effect.Abstract;
 import Artifact.Effect.Context;
-import Artifact.Effect.Rasterizer.FrameAverage;
+import Artifact.Effect.Rasterizer.TemporalSampling;
 import Image.ImageF32x4RGBAWithCache;
 import Image.ImageF32x4_RGBA;
 
@@ -114,7 +115,7 @@ TEST(FrameAverageEffectContractTest, ZeroTemporalWeightUsesCurrentFrameWithoutSa
     const float* result = output.image().rgba32fData();
     ASSERT_NE(result, nullptr);
     for (std::size_t channel = 0; channel < current.size(); ++channel) {
-        EXPECT_FLOAT_EQ(result[channel], current[channel]);
+        EXPECT_FLOAT_EQ(effect_test::rgbaChannel(result, channel), current[channel]);
     }
 }
 

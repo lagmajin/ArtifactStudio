@@ -14,6 +14,8 @@ import Text.GlyphAtlas;
 import Text.Animator;
 import Text.ShapingBackend;
 import Text.Style;
+import Text.LayoutContract;
+import Utils.String.UniString;
 
 using namespace ArtifactCore;
 
@@ -78,6 +80,7 @@ TEST(TextGlyphRasterTest, GlyphAtlasContainsRasterizedCoveragePixels)
     }
     EXPECT_GT(coveredPixels, 0u);
 
+    const auto generation = atlas.generation();
     atlas.clearDirty();
     const GlyphRect cached = atlas.acquire(key, font);
     EXPECT_EQ(cached.atlasX, glyph.atlasX);
@@ -85,6 +88,10 @@ TEST(TextGlyphRasterTest, GlyphAtlasContainsRasterizedCoveragePixels)
     EXPECT_EQ(cached.width, glyph.width);
     EXPECT_EQ(cached.height, glyph.height);
     EXPECT_FALSE(atlas.isDirty());
+    EXPECT_EQ(atlas.generation(), generation);
+    atlas.clear();
+    EXPECT_NE(atlas.generation(), generation);
+    EXPECT_TRUE(atlas.dirtyRegion().fullUpload);
 }
 
 TEST(TextGlyphRasterTest, ShapedAnimatorSelectionStillRasterizesEachGlyph)
